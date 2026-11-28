@@ -28,6 +28,12 @@ Use the verification guide to record evidence, the local USD calculator to compa
 | Français | [Vérifiez une app](https://ziontechgroup.com/fr/apps/app-verification-guide.html) | [Comparez un scénario](https://ziontechgroup.com/fr/apps/finops-scenario-estimator.html) | [Préparez un pilote](https://ziontechgroup.com/fr/apps/finops-pilot-guide.html) |
 | Deutsch | [Eine App prüfen](https://ziontechgroup.com/de/apps/app-verification-guide.html) | [Ein Szenario vergleichen](https://ziontechgroup.com/de/apps/finops-scenario-estimator.html) | [Einen Pilotversuch planen](https://ziontechgroup.com/de/apps/finops-pilot-guide.html) |
 
+## Asset return verification — five languages
+
+[English](https://ziontechgroup.com/zion-app-network/asset-return-verification-guide.html) · [Português](https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-pt-br.html) · [Español](https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-es.html) · [Français](https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-fr.html) · [Deutsch](https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-de.html)
+
+A manual guide for recording the expected asset ID and the serial number observed at return. In the fictional example, a serial mismatch keeps the notebook unavailable until a reviewer resolves it. Each edition links to its local completion pack, equipment lifecycle guide and free online Discovery.
+
 ## Field Service Completion Pack — five languages
 
 [English](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html) · [Português](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html) · [Español](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html) · [Français](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html) · [Deutsch](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html)
