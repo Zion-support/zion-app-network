@@ -81,6 +81,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 hrefs={a['href'] for a in p.find('a')}
                 prefix='/' if locale=='en' else '/'+locale+'/'
                 self.assertIn(prefix+'apps/',hrefs)
+                self.assertEqual([a['href'] for a in p.find('a') if a.get('class') == 'brand'], [f'/{locale}/'])
                 english_discovery = locale == 'en' and model['id'] in {'service-request', 'catalog-navigation', 'asset-return-verification'}
                 discovery_path = model['locales'][locale].get('discoveryPath', prefix+'discovery/')
                 if english_discovery:
