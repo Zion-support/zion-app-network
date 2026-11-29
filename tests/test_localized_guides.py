@@ -29,7 +29,7 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
     def test_all_maintained_families_have_complete_distinct_translations(self):
-        self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','green-education','infrastructure','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request'})
+        self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','green-education','infrastructure','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification'})
         for model in self.models:
             for locale in guides.LOCALES:
                 c=model['locales'][locale]
@@ -81,13 +81,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 hrefs={a['href'] for a in p.find('a')}
                 prefix='/' if locale=='en' else '/'+locale+'/'
                 self.assertIn(prefix+'apps/',hrefs)
-                english_discovery = locale == 'en' and model['id'] in {'service-request', 'catalog-navigation'}
-                discovery_path = '/en/discovery/' if english_discovery else prefix+'discovery/'
+                self.assertEqual([a['href'] for a in p.find('a') if a.get('class') == 'brand'], [f'/{locale}/'])
+                english_discovery = locale == 'en' and model['id'] in {'service-request', 'catalog-navigation', 'asset-return-verification'}
+                discovery_path = model['locales'][locale].get('discoveryPath', prefix+'discovery/')
+                if english_discovery:
+                    self.assertEqual(discovery_path, '/en/discovery/')
                 self.assertIn(discovery_path,hrefs)
                 if english_discovery:
                     anchors = p.find('a')
                     self.assertEqual(sum(a['href']==discovery_path for a in anchors),3)
-                    self.assertEqual([a.get('hreflang') for a in anchors if a['href']==guides.ORIGIN+discovery_path],['en'])
+                    absolute_links = [a.get('hreflang') for a in anchors if a['href']==guides.ORIGIN+discovery_path]
+                    expected = [] if model['id'] == 'asset-return-verification' else ['en']
+                    self.assertEqual(absolute_links, expected)
                     self.assertTrue({'/discovery/',guides.ORIGIN+'/discovery/'}.isdisjoint(hrefs))
                 self.assertIn('/zion-app-network/directory-'+locale+'.html',hrefs)
                 for sibling in self.models:

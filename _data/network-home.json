@@ -87,7 +87,8 @@
       "sla_calculator": "/sla-calculator/",
       "ai_governance": "/ai-governance-checklist/",
       "operational_planning": "/apps/operational-planning-tools.html",
-      "showcase": "/apps-network-showcase/"
+      "showcase": "/apps-network-showcase/",
+      "asset_return": "/zion-app-network/asset-return-verification-guide.html"
     },
     "pt": {
       "home": "/pt/",
@@ -113,7 +114,8 @@
       "sla_calculator": "/pt/sla-calculator/",
       "ai_governance": "/pt/ai-governance-checklist/",
       "operational_planning": "/pt/apps/operational-planning-tools.html",
-      "showcase": "/pt/apps-network-showcase/"
+      "showcase": "/pt/apps-network-showcase/",
+      "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html"
     },
     "es": {
       "home": "/es/",
@@ -139,7 +141,8 @@
       "sla_calculator": "/es/sla-calculator/",
       "ai_governance": "/es/ai-governance-checklist/",
       "operational_planning": "/es/apps/operational-planning-tools.html",
-      "showcase": "/es/apps-network-showcase/"
+      "showcase": "/es/apps-network-showcase/",
+      "asset_return": "/zion-app-network/asset-return-verification-guide-es.html"
     },
     "fr": {
       "home": "/fr/",
@@ -165,7 +168,8 @@
       "sla_calculator": "/fr/sla-calculator/",
       "ai_governance": "/fr/ai-governance-checklist/",
       "operational_planning": "/fr/apps/operational-planning-tools.html",
-      "showcase": "/fr/apps-network-showcase/"
+      "showcase": "/fr/apps-network-showcase/",
+      "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html"
     },
     "de": {
       "home": "/de/",
@@ -191,7 +195,8 @@
       "sla_calculator": "/de/sla-calculator/",
       "ai_governance": "/de/ai-governance-checklist/",
       "operational_planning": "/de/apps/operational-planning-tools.html",
-      "showcase": "/de/apps-network-showcase/"
+      "showcase": "/de/apps-network-showcase/",
+      "asset_return": "/zion-app-network/asset-return-verification-guide-de.html"
     }
   },
   "locales": {
@@ -342,6 +347,13 @@
           "title": "Service completion record",
           "description": "Keep work performed, test results, open items and customer acceptance clearly documented.",
           "label": "Prepare the completion record"
+        },
+        {
+          "id": "asset-return-verification",
+          "route": "asset_return",
+          "title": "Verify returned IT assets",
+          "description": "Reconcile the expected and observed serial numbers before putting a returned device back in stock.",
+          "label": "Open the asset return guide"
         },
         {
           "id": "sla-planning-calculator",
@@ -551,6 +563,13 @@
           "label": "Preparar o registro de conclusão"
         },
         {
+          "id": "asset-return-verification",
+          "route": "asset_return",
+          "title": "Confira os ativos de TI devolvidos",
+          "description": "Compare o número de série esperado com o observado antes de disponibilizar um equipamento devolvido em estoque.",
+          "label": "Abra o guia de devolução de ativos"
+        },
+        {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
           "title": "Indisponibilidade e créditos de SLA",
@@ -756,6 +775,13 @@
           "title": "Registro de cierre del servicio",
           "description": "Documente con claridad trabajos realizados, resultados de pruebas, asuntos pendientes y aceptación del cliente.",
           "label": "Preparar el registro de cierre"
+        },
+        {
+          "id": "asset-return-verification",
+          "route": "asset_return",
+          "title": "Verifica los activos informáticos devueltos",
+          "description": "Compara el número de serie esperado con el observado antes de reincorporar un equipo devuelto al inventario disponible.",
+          "label": "Abre la guía de devolución de activos"
         },
         {
           "id": "sla-planning-calculator",
@@ -965,6 +991,13 @@
           "label": "Préparer le dossier de clôture"
         },
         {
+          "id": "asset-return-verification",
+          "route": "asset_return",
+          "title": "Vérifier le matériel informatique retourné",
+          "description": "Comparez le numéro de série attendu au numéro relevé avant de remettre un appareil retourné dans le stock disponible.",
+          "label": "Ouvrir le guide des retours de matériel"
+        },
+        {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
           "title": "Indisponibilité et crédits SLA",
@@ -1170,6 +1203,13 @@
           "title": "Dokumentation des Serviceabschlusses",
           "description": "Dokumentieren Sie erledigte Arbeiten, Testergebnisse, offene Punkte und Kundenabnahme nachvollziehbar.",
           "label": "Abschlussdokumentation vorbereiten"
+        },
+        {
+          "id": "asset-return-verification",
+          "route": "asset_return",
+          "title": "Zurückgegebene IT-Geräte prüfen",
+          "description": "Gleichen Sie die erwartete mit der abgelesenen Seriennummer ab, bevor ein zurückgegebenes Gerät wieder als verfügbar gilt.",
+          "label": "Leitfaden zur Geräterückgabe öffnen"
         },
         {
           "id": "sla-planning-calculator",

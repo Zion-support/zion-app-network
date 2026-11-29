@@ -49,7 +49,7 @@ def render(guide, locale, guides):
     c, u = guide['locales'][locale], UI[locale]
     prefix = '/' if locale == 'en' else '/' + locale + '/'
     discovery_path = c.get('discoveryPath', prefix+'discovery/')
-    home = '/' if locale == 'pt' else '/' + locale + '/'
+    home = '/' + locale + '/'
     canonical = ORIGIN + route(guide, locale)
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
     languages = ''.join(link(route(guide,l), UI[l]['name'], f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"' + (' aria-current="page"' if l == locale else '')) for l in LOCALES)

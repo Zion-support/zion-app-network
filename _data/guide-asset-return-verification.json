@@ -1,0 +1,230 @@
+{
+  "id": "asset-return-verification",
+  "basePath": "asset-return-verification-guide",
+  "showInRelatedGuides": false,
+  "relatedGuideIds": [
+    "service-request"
+  ],
+  "locales": {
+    "en": {
+      "discoveryPath": "/en/discovery/",
+      "title": "Verify returned IT assets",
+      "description": "Reconcile the expected and observed serial numbers before putting a returned device back in stock.",
+      "intro": "Record the expected asset ID and serial number from the return order. Read the serial number on the device and log it as a separate observation with the date, time and reviewer.",
+      "scope": "This guide is a manual procedure. Record actual evidence in your approved asset system and use its authorization process for any stock release.",
+      "sections": [
+        {
+          "id": "verify-return",
+          "title": "Hold mismatched returns for review",
+          "intro": "Keep the device out of available stock while the assigned reviewer checks the return order and device identification. Record the reason for the hold and the reviewer’s decision.",
+          "resources": [
+            {
+              "name": "Check the asset’s next step",
+              "description": "Review whether the device is ready for reuse, repair or another disposition after its identity has been verified.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html"
+            },
+            {
+              "name": "Document the handoff",
+              "description": "Use the completion record to capture the checks performed, outstanding exceptions and the person responsible for the next action.",
+              "href": "/zion-app-network/field-service-completion-pack-2026.html"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Record the expected identifiers",
+          "body": "Take the asset ID and expected serial number from the approved return order."
+        },
+        {
+          "title": "Capture the observed serial number",
+          "body": "Keep the observed serial number, timestamp and reviewer separate from the expected values."
+        },
+        {
+          "title": "Record the decision",
+          "body": "Keep the hold active until the responsible reviewer resolves the discrepancy and records the authorized disposition."
+        }
+      ],
+      "example": {
+        "title": "Fictional return of notebook NB-042",
+        "body": "The return order expects serial TESTE-042. The returned notebook shows TESTE-024. Keep the notebook unavailable in inventory and send the discrepancy to a human reviewer. A locker-open event records compartment access only. Device identity requires its own evidence."
+      }
+    },
+    "pt": {
+      "discoveryPath": "/discovery/",
+      "title": "Confira os ativos de TI devolvidos",
+      "description": "Compare o número de série esperado com o observado antes de disponibilizar um equipamento devolvido em estoque.",
+      "intro": "Registre o patrimônio e o número de série esperado a partir da ordem de devolução. Leia a série no equipamento e registre esse dado em separado, com data, hora e responsável pela conferência.",
+      "scope": "Este guia descreve um procedimento manual. Registre as evidências reais no sistema de ativos autorizado e siga o fluxo de aprovação desse sistema antes de liberar o equipamento em estoque.",
+      "sections": [
+        {
+          "id": "verify-return",
+          "title": "Mantenha devoluções divergentes em revisão",
+          "intro": "Mantenha o equipamento indisponível enquanto o responsável confere a ordem de devolução e a identificação do ativo. Registre o motivo do bloqueio e a decisão tomada.",
+          "resources": [
+            {
+              "name": "Avalie o destino do ativo",
+              "description": "Após confirmar a identidade do equipamento, avalie se ele segue para reutilização, reparo ou outro destino.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html"
+            },
+            {
+              "name": "Documente a entrega",
+              "description": "Use o registro de encerramento para anotar as verificações, as pendências e o responsável pela próxima ação.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Registre os identificadores esperados",
+          "body": "Consulte o patrimônio e o número de série esperado na ordem de devolução aprovada."
+        },
+        {
+          "title": "Registre a série observada",
+          "body": "Anote a série observada, a data e hora e o responsável em campos separados dos valores esperados."
+        },
+        {
+          "title": "Registre a decisão",
+          "body": "Mantenha o bloqueio até que o responsável resolva a divergência e registre o destino autorizado."
+        }
+      ],
+      "example": {
+        "title": "Devolução fictícia do notebook NB-042",
+        "body": "A ordem de devolução indica a série TESTE-042. O notebook devolvido apresenta TESTE-024. Mantenha o notebook indisponível no estoque e encaminhe a divergência para revisão humana. O evento de abertura do compartimento registra apenas o acesso. A identificação do ativo exige uma evidência própria."
+      }
+    },
+    "es": {
+      "discoveryPath": "/es/discovery/",
+      "title": "Verifica los activos informáticos devueltos",
+      "description": "Compara el número de serie esperado con el observado antes de reincorporar un equipo devuelto al inventario disponible.",
+      "intro": "Registra el identificador del activo y el número de serie esperado que figuran en la orden de devolución. Lee el número de serie del equipo y anótalo por separado junto con la fecha, la hora y la persona que lo verificó.",
+      "scope": "Esta guía describe un procedimiento manual. Registra la evidencia real en el sistema de activos autorizado y sigue su proceso de aprobación antes de liberar el equipo en el inventario.",
+      "sections": [
+        {
+          "id": "verify-return",
+          "title": "Bloquea las devoluciones con discrepancias",
+          "intro": "Mantén el equipo fuera del inventario disponible mientras la persona responsable verifica la orden de devolución y la identificación del activo. Documenta el motivo del bloqueo y su decisión.",
+          "resources": [
+            {
+              "name": "Evalúa el destino del activo",
+              "description": "Una vez verificada la identidad, evalúa si procede reutilizar el equipo, repararlo o darle otro destino.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html"
+            },
+            {
+              "name": "Documenta la entrega",
+              "description": "Usa el registro de cierre para documentar las verificaciones, las incidencias pendientes y quién se encarga de la siguiente acción.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-es.html"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Registra los identificadores esperados",
+          "body": "Consulta el identificador del activo y el número de serie en la orden de devolución aprobada."
+        },
+        {
+          "title": "Anota el número de serie observado",
+          "body": "Registra por separado el número observado, la fecha y hora y la persona que lo verificó."
+        },
+        {
+          "title": "Documenta la decisión",
+          "body": "Mantén el bloqueo hasta que la persona responsable resuelva la discrepancia y documente el destino autorizado."
+        }
+      ],
+      "example": {
+        "title": "Devolución ficticia del portátil NB-042",
+        "body": "La orden de devolución indica la serie TESTE-042. El portátil devuelto muestra TESTE-024. Mantén el portátil fuera del inventario disponible y remite la discrepancia a una persona para que la revise. El evento de apertura del compartimento solo registra el acceso. La identidad del activo requiere su propia evidencia."
+      }
+    },
+    "fr": {
+      "discoveryPath": "/fr/discovery/",
+      "title": "Vérifier le matériel informatique retourné",
+      "description": "Comparez le numéro de série attendu au numéro relevé avant de remettre un appareil retourné dans le stock disponible.",
+      "intro": "Relevez l’identifiant de l’actif et le numéro de série attendu sur l’ordre de retour. Lisez le numéro de série sur l’appareil, puis consignez-le séparément avec la date, l’heure et le nom de la personne chargée du contrôle.",
+      "scope": "Ce guide décrit une procédure manuelle. Enregistrez les preuves réelles dans le système de gestion des actifs approuvé et suivez son processus d’autorisation avant toute remise en stock.",
+      "sections": [
+        {
+          "id": "verify-return",
+          "title": "Bloquer les retours présentant un écart",
+          "intro": "Gardez l’appareil hors du stock disponible pendant que le responsable vérifie l’ordre de retour et l’identité de l’actif. Consignez le motif du blocage et la décision prise.",
+          "resources": [
+            {
+              "name": "Déterminer le devenir du matériel",
+              "description": "Une fois l’identité confirmée, déterminez si l’appareil doit être réutilisé, réparé ou orienté vers une autre filière.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html"
+            },
+            {
+              "name": "Documenter la remise du matériel",
+              "description": "Utilisez le compte rendu de clôture pour consigner les contrôles, les points en suspens et la personne responsable de l’action suivante.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Consigner les identifiants attendus",
+          "body": "Relevez l’identifiant de l’actif et le numéro de série attendu dans l’ordre de retour approuvé."
+        },
+        {
+          "title": "Relever le numéro de série observé",
+          "body": "Consignez le numéro observé, la date et l’heure, ainsi que le nom de la personne chargée du contrôle dans des champs distincts."
+        },
+        {
+          "title": "Consigner la décision",
+          "body": "Maintenez le blocage jusqu’à ce que le responsable résolve l’écart et consigne la destination autorisée."
+        }
+      ],
+      "example": {
+        "title": "Retour fictif de l’ordinateur portable NB-042",
+        "body": "L’ordre de retour indique le numéro TESTE-042. L’ordinateur retourné porte le numéro TESTE-024. Gardez l’ordinateur hors du stock disponible et transmettez l’écart à une personne chargée de l’examiner. L’ouverture du compartiment atteste uniquement d’un accès. L’identité de l’appareil exige une preuve distincte."
+      }
+    },
+    "de": {
+      "discoveryPath": "/de/discovery/",
+      "title": "Zurückgegebene IT-Geräte prüfen",
+      "description": "Gleichen Sie die erwartete mit der abgelesenen Seriennummer ab, bevor ein zurückgegebenes Gerät wieder als verfügbar gilt.",
+      "intro": "Übernehmen Sie die Inventarnummer und erwartete Seriennummer aus dem Rückgabeauftrag. Lesen Sie die Seriennummer am Gerät ab und erfassen Sie sie separat mit Datum, Uhrzeit und prüfender Person.",
+      "scope": "Dieser Leitfaden beschreibt ein manuelles Verfahren. Erfassen Sie tatsächliche Nachweise im freigegebenen Inventarsystem und befolgen Sie dessen Freigabeverfahren, bevor das Gerät wieder in den verfügbaren Bestand aufgenommen wird.",
+      "sections": [
+        {
+          "id": "verify-return",
+          "title": "Rückgaben bei Abweichungen sperren",
+          "intro": "Halten Sie das Gerät aus dem verfügbaren Bestand heraus, während die zuständige Person den Rückgabeauftrag und die Geräteidentität prüft. Dokumentieren Sie den Grund der Sperre und die Entscheidung.",
+          "resources": [
+            {
+              "name": "Die weitere Verwendung prüfen",
+              "description": "Klären Sie nach bestätigter Identität, ob das Gerät weiterverwendet, repariert oder anderweitig behandelt werden soll.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html"
+            },
+            {
+              "name": "Die Übergabe dokumentieren",
+              "description": "Halten Sie im Abschlussprotokoll die durchgeführten Prüfungen, offene Punkte und die Zuständigkeit für den nächsten Schritt fest.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-de.html"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Erwartete Kennungen erfassen",
+          "body": "Entnehmen Sie dem genehmigten Rückgabeauftrag die Inventarnummer und die erwartete Seriennummer."
+        },
+        {
+          "title": "Abgelesene Seriennummer erfassen",
+          "body": "Erfassen Sie die abgelesene Nummer, Datum und Uhrzeit sowie die prüfende Person in getrennten Feldern."
+        },
+        {
+          "title": "Entscheidung dokumentieren",
+          "body": "Halten Sie die Sperre aufrecht, bis die zuständige Person die Abweichung geklärt und die weitere Verwendung dokumentiert hat."
+        }
+      ],
+      "example": {
+        "title": "Fiktive Rückgabe des Notebooks NB-042",
+        "body": "Im Rückgabeauftrag steht die Seriennummer TESTE-042. Auf dem zurückgegebenen Notebook steht TESTE-024. Sperren Sie das Notebook für den verfügbaren Bestand und legen Sie die Abweichung einer zuständigen Person zur Prüfung vor. Das Öffnungsereignis erfasst lediglich den Zugriff auf das Fach. Die Geräteidentität muss separat belegt werden."
+      }
+    }
+  }
+}
