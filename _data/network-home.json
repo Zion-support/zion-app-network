@@ -88,7 +88,8 @@
       "ai_governance": "/ai-governance-checklist/",
       "operational_planning": "/apps/operational-planning-tools.html",
       "showcase": "/apps-network-showcase/",
-      "asset_return": "/zion-app-network/asset-return-verification-guide.html"
+      "asset_return": "/zion-app-network/asset-return-verification-guide.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html"
     },
     "pt": {
       "home": "/pt/",
@@ -115,7 +116,8 @@
       "ai_governance": "/pt/ai-governance-checklist/",
       "operational_planning": "/pt/apps/operational-planning-tools.html",
       "showcase": "/pt/apps-network-showcase/",
-      "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html"
+      "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html"
     },
     "es": {
       "home": "/es/",
@@ -142,7 +144,8 @@
       "ai_governance": "/es/ai-governance-checklist/",
       "operational_planning": "/es/apps/operational-planning-tools.html",
       "showcase": "/es/apps-network-showcase/",
-      "asset_return": "/zion-app-network/asset-return-verification-guide-es.html"
+      "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html"
     },
     "fr": {
       "home": "/fr/",
@@ -169,7 +172,8 @@
       "ai_governance": "/fr/ai-governance-checklist/",
       "operational_planning": "/fr/apps/operational-planning-tools.html",
       "showcase": "/fr/apps-network-showcase/",
-      "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html"
+      "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html"
     },
     "de": {
       "home": "/de/",
@@ -196,7 +200,8 @@
       "ai_governance": "/de/ai-governance-checklist/",
       "operational_planning": "/de/apps/operational-planning-tools.html",
       "showcase": "/de/apps-network-showcase/",
-      "asset_return": "/zion-app-network/asset-return-verification-guide-de.html"
+      "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html"
     }
   },
   "locales": {
@@ -368,6 +373,13 @@
           "title": "AI governance self-assessment",
           "description": "Review ten controls and identify which ones still need evidence before an AI pilot. Your answers are a planning aid, not an audit, certification or deployment approval.",
           "label": "Review the controls"
+        },
+        {
+          "id": "form-builder-planning",
+          "title": "Plan a request form with AI Form Builder",
+          "description": "Map fields, routing and acceptance checks before prototyping with AI Form Builder.",
+          "route": "form_builder_planning",
+          "label": "Plan your form"
         }
       ],
       "collections_eyebrow": "Explore by topic",
@@ -582,6 +594,13 @@
           "title": "Autoavaliação de governança de IA",
           "description": "Revise dez controles e identifique quais ainda precisam de evidências antes de um piloto de IA. Suas respostas apoiam o planejamento; não equivalem a auditoria, certificação ou aprovação para implementar.",
           "label": "Revisar os controles"
+        },
+        {
+          "id": "form-builder-planning",
+          "title": "Planeje um formulário com o AI Form Builder",
+          "description": "Defina campos, encaminhamento e critérios de aceite antes de prototipar com o AI Form Builder.",
+          "route": "form_builder_planning",
+          "label": "Planeje seu formulário"
         }
       ],
       "collections_eyebrow": "Explore por assunto",
@@ -796,6 +815,13 @@
           "title": "Autoevaluación de gobernanza de IA",
           "description": "Revise diez controles e identifique cuáles necesitan evidencias antes de un piloto de IA. Sus respuestas apoyan la planificación; no equivalen a una auditoría, certificación o autorización de implementación.",
           "label": "Revisar los controles"
+        },
+        {
+          "id": "form-builder-planning",
+          "title": "Planifica un formulario con AI Form Builder",
+          "description": "Define los campos, las rutas y los criterios de aceptación antes de crear un prototipo con AI Form Builder.",
+          "route": "form_builder_planning",
+          "label": "Planifica tu formulario"
         }
       ],
       "collections_eyebrow": "Explore por tema",
@@ -1010,6 +1036,13 @@
           "title": "Autoévaluation de gouvernance IA",
           "description": "Examinez dix contrôles et repérez ceux qui nécessitent encore des preuves avant un pilote IA. Vos réponses facilitent la préparation ; elles ne constituent ni un audit, ni une certification, ni une autorisation de déploiement.",
           "label": "Examiner les contrôles"
+        },
+        {
+          "id": "form-builder-planning",
+          "title": "Préparer un formulaire avec AI Form Builder",
+          "description": "Définissez les champs, les règles d’orientation et les critères de validation avant de créer un prototype avec AI Form Builder.",
+          "route": "form_builder_planning",
+          "label": "Préparer le formulaire"
         }
       ],
       "collections_eyebrow": "Explorer par thème",
@@ -1224,6 +1257,13 @@
           "title": "Selbsteinschätzung zur KI-Governance",
           "description": "Prüfen Sie zehn Kontrollen und erkennen Sie, wo vor einem KI-Pilotprojekt noch Nachweise fehlen. Ihre Angaben unterstützen die Planung; sie ersetzen weder Audit noch Zertifizierung oder Freigabe zur Umsetzung.",
           "label": "Kontrollen prüfen"
+        },
+        {
+          "id": "form-builder-planning",
+          "title": "Ein Anfrageformular mit AI Form Builder planen",
+          "description": "Legen Sie Felder, Weiterleitung und Abnahmekriterien fest, bevor Sie mit AI Form Builder einen Prototyp erstellen.",
+          "route": "form_builder_planning",
+          "label": "Formular planen"
         }
       ],
       "collections_eyebrow": "Nach Thema entdecken",

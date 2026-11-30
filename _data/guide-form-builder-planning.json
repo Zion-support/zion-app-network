@@ -1,0 +1,232 @@
+{
+  "id": "form-builder-planning",
+  "basePath": "form-builder-planning-guide",
+  "showInRelatedGuides": false,
+  "locales": {
+    "en": {
+      "discoveryPath": "/en/discovery/#dq",
+      "title": "Plan a request form with AI Form Builder",
+      "description": "Map fields, routing and acceptance checks before prototyping with AI Form Builder.",
+      "intro": "Choose one request type. Identify who reviews each submission and what evidence shows it reached the correct queue.",
+      "scope": "Use this guide to prepare a prototype with synthetic data. Review access, retention and integrations with the process owner before using live submissions.",
+      "sections": [
+        {
+          "id": "starting-point",
+          "title": "Choose a starting point",
+          "intro": "Choose one request type. Identify who reviews each submission and what evidence shows it reached the correct queue.",
+          "resources": [
+            {
+              "name": "Compare your Discovery options",
+              "description": "Review the available app paths before choosing a form or a broader workflow.",
+              "href": "/apps/discovery-app-paths.html"
+            },
+            {
+              "name": "Open AI Form Builder",
+              "description": "Explore the product guide and compare its scope with the workflow you mapped.",
+              "href": "/ai-form-builder/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Define the minimum fields",
+          "body": "List the data the reviewer needs and mark which fields are required."
+        },
+        {
+          "title": "Map the decision",
+          "body": "Assign an owner to each route and define how to handle missing or conflicting information."
+        },
+        {
+          "title": "Check the handoff",
+          "body": "Test a valid submission, an incomplete request and a submission that should be escalated."
+        }
+      ],
+      "example": {
+        "title": "Example: equipment request",
+        "body": "Use a fictional laptop request to check that complete submissions reach IT and incomplete ones get clear feedback."
+      }
+    },
+    "pt": {
+      "discoveryPath": "/pt/discovery/#dq",
+      "title": "Planeje um formulário com o AI Form Builder",
+      "description": "Defina campos, encaminhamento e critérios de aceite antes de prototipar com o AI Form Builder.",
+      "intro": "Escolha um tipo de solicitação. Identifique quem revisa cada envio e como comprovar que ele chegou à fila correta.",
+      "scope": "Use dados fictícios no protótipo. Antes de receber solicitações reais, revise acessos, retenção e integrações com o responsável pelo processo.",
+      "sections": [
+        {
+          "id": "starting-point",
+          "title": "Escolha um ponto de partida",
+          "intro": "Escolha um tipo de solicitação. Identifique quem revisa cada envio e como comprovar que ele chegou à fila correta.",
+          "resources": [
+            {
+              "name": "Compare as opções do Discovery",
+              "description": "Veja os percursos disponíveis antes de escolher um formulário ou um fluxo mais amplo.",
+              "href": "/pt/apps/discovery-app-paths.html"
+            },
+            {
+              "name": "Abra o AI Form Builder",
+              "description": "Consulte o guia do produto e compare seu escopo com o fluxo que você mapeou.",
+              "href": "/ai-form-builder/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Defina os campos mínimos",
+          "body": "Liste os dados necessários para a triagem e marque quais campos são obrigatórios."
+        },
+        {
+          "title": "Mapeie a decisão",
+          "body": "Atribua um responsável a cada fila e defina como tratar informações ausentes ou conflitantes."
+        },
+        {
+          "title": "Teste o encaminhamento",
+          "body": "Teste um envio válido, um pedido incompleto e um pedido que precise ser escalado."
+        }
+      ],
+      "example": {
+        "title": "Exemplo: solicitação de equipamento",
+        "body": "Use um pedido fictício de notebook para verificar se solicitações completas chegam à TI e se pedidos incompletos recebem instruções claras."
+      }
+    },
+    "es": {
+      "discoveryPath": "/es/discovery/#dq",
+      "title": "Planifica un formulario con AI Form Builder",
+      "description": "Define los campos, las rutas y los criterios de aceptación antes de crear un prototipo con AI Form Builder.",
+      "intro": "Elige un tipo de solicitud. Identifica quién revisa cada envío y cómo comprobar que llegó a la cola correcta.",
+      "scope": "Usa datos ficticios en el prototipo. Revisa los accesos, la retención y las integraciones con la persona responsable antes de recibir solicitudes reales.",
+      "sections": [
+        {
+          "id": "starting-point",
+          "title": "Elige un punto de partida",
+          "intro": "Elige un tipo de solicitud. Identifica quién revisa cada envío y cómo comprobar que llegó a la cola correcta.",
+          "resources": [
+            {
+              "name": "Compara las opciones de Discovery",
+              "description": "Revisa las rutas de aplicaciones antes de elegir un formulario o un flujo más amplio.",
+              "href": "/es/apps/discovery-app-paths.html"
+            },
+            {
+              "name": "Abre AI Form Builder",
+              "description": "Consulta la guía del producto y compara su alcance con el flujo que has definido.",
+              "href": "/ai-form-builder/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Define los campos mínimos",
+          "body": "Enumera los datos necesarios para la revisión y marca los campos obligatorios."
+        },
+        {
+          "title": "Diseña las rutas",
+          "body": "Asigna un responsable a cada cola y define cómo gestionar información incompleta o contradictoria."
+        },
+        {
+          "title": "Prueba la derivación",
+          "body": "Prueba un envío válido, una solicitud incompleta y un caso que deba escalarse."
+        }
+      ],
+      "example": {
+        "title": "Ejemplo: solicitud de equipo",
+        "body": "Utiliza una solicitud ficticia de un portátil para comprobar que los casos completos llegan a TI y que los incompletos reciben indicaciones claras."
+      }
+    },
+    "fr": {
+      "discoveryPath": "/fr/discovery/#dq",
+      "title": "Préparer un formulaire avec AI Form Builder",
+      "description": "Définissez les champs, les règles d’orientation et les critères de validation avant de créer un prototype avec AI Form Builder.",
+      "intro": "Choisissez un type de demande. Identifiez qui examine chaque formulaire et comment vérifier qu’il arrive dans la bonne file.",
+      "scope": "Utilisez des données fictives pour le prototype. Validez les accès, la conservation et les intégrations avec le responsable du processus avant de traiter des demandes réelles.",
+      "sections": [
+        {
+          "id": "starting-point",
+          "title": "Choisir un point de départ",
+          "intro": "Choisissez un type de demande. Identifiez qui examine chaque formulaire et comment vérifier qu’il arrive dans la bonne file.",
+          "resources": [
+            {
+              "name": "Comparer les options de Discovery",
+              "description": "Consultez les parcours proposés avant de choisir un formulaire ou un processus plus complet.",
+              "href": "/fr/apps/discovery-app-paths.html"
+            },
+            {
+              "name": "Ouvrir AI Form Builder",
+              "description": "Consultez le guide produit et comparez son périmètre au processus que vous avez décrit.",
+              "href": "/ai-form-builder/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Définir les champs essentiels",
+          "body": "Listez les données nécessaires au traitement et indiquez les champs obligatoires."
+        },
+        {
+          "title": "Définir les règles d’orientation",
+          "body": "Attribuez un responsable à chaque file et précisez comment traiter les informations manquantes ou contradictoires."
+        },
+        {
+          "title": "Tester la transmission",
+          "body": "Testez une demande valide, une demande incomplète et un cas qui doit être transmis à un niveau supérieur."
+        }
+      ],
+      "example": {
+        "title": "Exemple de demande de matériel",
+        "body": "Utilisez une demande fictive d’ordinateur portable pour vérifier que les dossiers complets arrivent au service informatique et que les autres reçoivent des instructions claires."
+      }
+    },
+    "de": {
+      "discoveryPath": "/de/discovery/#dq",
+      "title": "Ein Anfrageformular mit AI Form Builder planen",
+      "description": "Legen Sie Felder, Weiterleitung und Abnahmekriterien fest, bevor Sie mit AI Form Builder einen Prototyp erstellen.",
+      "intro": "Wählen Sie eine Anfrageart. Legen Sie fest, wer jede Einreichung prüft und wie sich die korrekte Zuordnung nachweisen lässt.",
+      "scope": "Verwenden Sie im Prototyp fiktive Daten. Klären Sie Zugriffsrechte, Aufbewahrung und Integrationen mit der Prozessverantwortung, bevor Sie echte Anfragen annehmen.",
+      "sections": [
+        {
+          "id": "starting-point",
+          "title": "Einen Einstieg wählen",
+          "intro": "Wählen Sie eine Anfrageart. Legen Sie fest, wer jede Einreichung prüft und wie sich die korrekte Zuordnung nachweisen lässt.",
+          "resources": [
+            {
+              "name": "Discovery-Optionen vergleichen",
+              "description": "Prüfen Sie die verfügbaren App-Pfade, bevor Sie ein Formular oder einen umfassenderen Ablauf wählen.",
+              "href": "/de/apps/discovery-app-paths.html"
+            },
+            {
+              "name": "AI Form Builder öffnen",
+              "description": "Lesen Sie den Produktleitfaden und vergleichen Sie seinen Umfang mit dem geplanten Ablauf.",
+              "href": "/ai-form-builder/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pflichtfelder festlegen",
+          "body": "Listen Sie die für die Prüfung nötigen Angaben auf und kennzeichnen Sie die Pflichtfelder."
+        },
+        {
+          "title": "Weiterleitung planen",
+          "body": "Weisen Sie jeder Warteschlange eine verantwortliche Person zu und legen Sie den Umgang mit fehlenden oder widersprüchlichen Angaben fest."
+        },
+        {
+          "title": "Übergabe testen",
+          "body": "Testen Sie eine vollständige Anfrage, eine unvollständige Anfrage und einen Fall, der eskaliert werden muss."
+        }
+      ],
+      "example": {
+        "title": "Beispiel für eine Geräteanfrage",
+        "body": "Prüfen Sie mit einer fiktiven Notebook-Anfrage, ob vollständige Vorgänge bei der IT landen und fehlende Angaben verständlich zurückgemeldet werden."
+      }
+    }
+  }
+}
