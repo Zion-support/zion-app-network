@@ -1308,5 +1308,8 @@
         "body": "Beginnen Sie bei einem fiktiven Wartungseinsatz mit der Übergabecheckliste für Umfang, Zugang und Ersatzteile. Definieren Sie mit der Betriebscheckliste die erwarteten Verbindungstests. Halten Sie anschließend Ergebnisse, offene Probleme und Kundenabnahme getrennt in der Abschlussdokumentation fest. Dokumentieren Sie für einen oder mehrere Standorte die tatsächliche Besuchsfolge und den genehmigten Umfang vor jeder zusätzlichen Zusage."
       }
     }
-  }
+  },
+  "relatedGuideIds": [
+    "form-builder-planning"
+  ]
 }
