@@ -21,6 +21,12 @@
               "language": "en"
             },
             {
+              "name": "Choose your next step after Discovery",
+              "href": "https://ziontechgroup.com/apps/discovery-app-paths.html",
+              "description": "Use a guide or calculator to prepare a field visit, compare hardware quotes, or evaluate a cloud cost change.",
+              "language": "en"
+            },
+            {
               "name": "First measured win guide",
               "href": "https://ziontechgroup.com/apps/discovery-first-win-guide.html",
               "description": "Set a baseline, an owner and a small experiment before widening the scope.",
@@ -273,6 +279,12 @@
               "name": "Discovery gratuito e online",
               "href": "https://ziontechgroup.com/pt/discovery/",
               "description": "Mapeie um processo e leia o relatório no navegador. Solicitar o envio por e-mail não confirma recebimento na caixa de entrada.",
+              "language": "pt"
+            },
+            {
+              "name": "Escolha o próximo passo após o Discovery",
+              "href": "https://ziontechgroup.com/pt/apps/discovery-app-paths.html",
+              "description": "Use um guia ou uma calculadora para preparar uma visita técnica, comparar cotações de hardware ou avaliar uma mudança nos custos de nuvem.",
               "language": "pt"
             },
             {
@@ -531,6 +543,12 @@
               "language": "es"
             },
             {
+              "name": "Elija el siguiente paso después de Discovery",
+              "href": "https://ziontechgroup.com/es/apps/discovery-app-paths.html",
+              "description": "Use una guía o una calculadora para preparar una visita técnica, comparar cotizaciones de hardware o evaluar un cambio en los costes de la nube.",
+              "language": "es"
+            },
+            {
               "name": "Guía del primer resultado medible",
               "href": "https://ziontechgroup.com/es/apps/discovery-first-win-guide.html",
               "description": "Defina una referencia inicial, un responsable y un experimento pequeño antes de ampliar el alcance.",
@@ -786,6 +804,12 @@
               "language": "fr"
             },
             {
+              "name": "Choisir la prochaine étape après Discovery",
+              "href": "https://ziontechgroup.com/fr/apps/discovery-app-paths.html",
+              "description": "Utilisez un guide ou un calculateur pour préparer une intervention sur site, comparer des devis de matériel ou évaluer une variation des coûts du cloud.",
+              "language": "fr"
+            },
+            {
               "name": "Guide du premier résultat mesurable",
               "href": "https://ziontechgroup.com/fr/apps/discovery-first-win-guide.html",
               "description": "Définissez une référence initiale, un responsable et une petite expérimentation avant d’élargir le périmètre.",
@@ -1038,6 +1062,12 @@
               "name": "Kostenloser Online-Discovery-Check",
               "href": "https://ziontechgroup.com/de/discovery/",
               "description": "Beschreiben Sie einen Prozess und lesen Sie den Bericht im Browser. Eine Versandanforderung bestätigt keinen Eingang im E-Mail-Postfach.",
+              "language": "de"
+            },
+            {
+              "name": "Den nächsten Schritt nach Discovery wählen",
+              "href": "https://ziontechgroup.com/de/apps/discovery-app-paths.html",
+              "description": "Nutzen Sie einen Leitfaden oder Rechner, um einen Vor-Ort-Einsatz vorzubereiten, Hardwareangebote zu vergleichen oder eine Änderung der Cloud-Kosten zu bewerten.",
               "language": "de"
             },
             {
