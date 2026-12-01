@@ -104,7 +104,10 @@ def run(site, release_sha='', source_run_id=''):
                     if target != route and site+target not in urls: issues.append('Missing language switch: '+lang)
                 if page.alternates.get('x-default') != [site+family[0]]: issues.append('Wrong x-default')
                 if page.forms: issues.append('Unexpected form in informational guide')
-                if site+localized_discovery(i) not in urls: issues.append('Missing localized Discovery link')
+                destinations = {site + localized_discovery(i)}
+                destinations.update(site + path for group_name, language, path in ALIASES
+                                    if group_name == 'discovery' and language == i)
+                if destinations.isdisjoint(urls): issues.append('Missing localized Discovery link')
                 if group=='field' and 'data-field-evidence-gates=' not in text: issues.append('Missing evidence gates')
                 if group=='batch' and site+FIELD[i] not in urls: issues.append('Missing field guide interlink')
                 if group=='ops' and site+EVIDENCE[i] not in urls: issues.append('Missing Evidence checklist interlink')

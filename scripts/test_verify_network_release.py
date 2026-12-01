@@ -85,6 +85,18 @@ class OfflineReleaseQATests(TestCase):
             report = release_qa.run(SITE)
         self.assertIn('/pt/discovery/: Wrong or duplicate free Discovery canonical', report['errors'])
 
+    def test_guides_accept_portuguese_alias_only_for_portuguese_readers(self):
+        def guide_links(url):
+            status, final, mime, body = fake_fetch(url)
+            path = urlparse(url).path
+            if path in release_qa.OPS[:2]:
+                previous = release_qa.localized_discovery(release_qa.OPS.index(path))
+                body = body.replace('<a href="' + previous + '">Go</a>', '<a href="/pt/discovery/">Go</a>')
+            return status, final, mime, body
+        with patch.object(release_qa, 'get', side_effect=guide_links):
+            errors = release_qa.run(SITE)['errors']
+        self.assertEqual(errors, [release_qa.OPS[0] + ': Missing localized Discovery link'])
+
     def test_mismatched_hreflang_fails_closed(self):
         with patch.object(release_qa,'get',side_effect=lambda u: fake_fetch(u,bad_alternate=True)): report=release_qa.run(SITE)
         self.assertFalse(report['pass']); self.assertTrue(any('Wrong or duplicate hreflang: fr' in e for e in report['errors']))
