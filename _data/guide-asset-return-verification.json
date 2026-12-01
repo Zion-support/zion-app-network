@@ -41,6 +41,10 @@
           "body": "Keep the observed serial number, timestamp and reviewer separate from the expected values."
         },
         {
+          "title": "Verify a returned drive’s capacity",
+          "body": "If the invoice and the part catalog list different capacities, record both with their sources. Match the physical drive’s serial number to its label or a read-only inventory report for that drive. Keep capacity unconfirmed until the reviewer can link the observed value to that serial number."
+        },
+        {
           "title": "Record the decision",
           "body": "Keep the hold active until the responsible reviewer resolves the discrepancy and records the authorized disposition."
         }
@@ -83,6 +87,10 @@
         {
           "title": "Registre a série observada",
           "body": "Anote a série observada, a data e hora e o responsável em campos separados dos valores esperados."
+        },
+        {
+          "title": "Confira a capacidade de um disco devolvido",
+          "body": "Se a nota fiscal e o catálogo da peça indicarem capacidades diferentes, registre ambas e suas fontes. Confira a série e a capacidade na etiqueta do disco ou em um inventário de somente leitura que identifique a mesma unidade. Mantenha a capacidade pendente até o responsável vincular o valor observado à série."
         },
         {
           "title": "Registre a decisão",
@@ -129,6 +137,10 @@
           "body": "Registra por separado el número observado, la fecha y hora y la persona que lo verificó."
         },
         {
+          "title": "Verifique la capacidad de un disco devuelto",
+          "body": "Si la factura y el catálogo de la pieza indican capacidades distintas, registre ambos valores y sus fuentes. Compruebe el número de serie y la capacidad en la etiqueta del disco o en un informe de inventario de solo lectura que identifique esa unidad. Mantenga la capacidad pendiente hasta que el responsable vincule el valor observado con ese número de serie."
+        },
+        {
           "title": "Documenta la decisión",
           "body": "Mantén el bloqueo hasta que la persona responsable resuelva la discrepancia y documente el destino autorizado."
         }
@@ -173,6 +185,10 @@
           "body": "Consignez le numéro observé, la date et l’heure, ainsi que le nom de la personne chargée du contrôle dans des champs distincts."
         },
         {
+          "title": "Vérifier la capacité d’un disque retourné",
+          "body": "Si la facture et le catalogue de pièces indiquent des capacités différentes, consignez les deux valeurs et leurs sources. Relevez le numéro de série et la capacité sur l’étiquette du disque ou dans un inventaire en lecture seule qui identifie ce disque. Laissez la capacité en attente de confirmation jusqu’à ce que la personne responsable puisse relier la valeur observée au numéro de série."
+        },
+        {
           "title": "Consigner la décision",
           "body": "Maintenez le blocage jusqu’à ce que le responsable résolve l’écart et consigne la destination autorisée."
         }
@@ -215,6 +231,10 @@
         {
           "title": "Abgelesene Seriennummer erfassen",
           "body": "Erfassen Sie die abgelesene Nummer, Datum und Uhrzeit sowie die prüfende Person in getrennten Feldern."
+        },
+        {
+          "title": "Die Kapazität eines zurückgegebenen Laufwerks prüfen",
+          "body": "Wenn Rechnung und Teilekatalog unterschiedliche Kapazitäten angeben, erfassen Sie beide Werte mit ihrer Quelle. Lesen Sie Seriennummer und Kapazität am Typenschild oder in einem schreibgeschützten Inventarbericht für genau dieses Laufwerk ab. Lassen Sie die Kapazität offen, bis die zuständige Person den abgelesenen Wert der Seriennummer zuordnen kann."
         },
         {
           "title": "Entscheidung dokumentieren",
