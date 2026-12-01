@@ -60,7 +60,8 @@ class Page(HTMLParser):
             self.h1.append(data.strip())
 
 def localized_discovery(i):
-    return '/discovery/' if i==0 else '/' + ('pt' if i==1 else LANGS[i]) + '/discovery/'
+    locale = 'pt' if LANGS[i] == 'pt-BR' else LANGS[i]
+    return f'/{locale}/discovery/'
 
 def verify(root:Path):
     errors=[]
