@@ -16,6 +16,14 @@ Use o Discovery para avaliar como o Comercial pode conferir formato, material, a
 
 [Começar o Discovery online gratuito](https://ziontechgroup.com/discovery/) · [Escolher um recurso para a próxima etapa](https://ziontechgroup.com/apps/discovery-app-paths.html) · [Consultar planos e opções de pagamento](https://ziontechgroup.com/plans/)
 
+## AI Form Builder — five languages
+
+A planning guide for request forms with required fields, conditional questions and a named reviewer. The examples cover replacing a network device, handling a delivery exception and approving an expense. The guide uses fictional scenarios and does not submit requests.
+
+[English](https://ziontechgroup.com/ai-form-builder/) · [Português](https://ziontechgroup.com/pt/ai-form-builder/) · [Español](https://ziontechgroup.com/es/ai-form-builder/) · [Français](https://ziontechgroup.com/fr/ai-form-builder/) · [Deutsch](https://ziontechgroup.com/de/ai-form-builder/)
+
+Each edition links to the local Apps catalog, Discovery questionnaire and IT operations guide.
+
 ## App verification and FinOps — five languages
 
 Use the verification guide to record evidence, the local USD calculator to compare assumptions, and the manual pilot guide to review fictional positive and negative scenarios. These pages do not connect to cloud accounts or execute a pilot; modeled results are not measured savings.

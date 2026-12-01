@@ -12,6 +12,14 @@ Complete A–Z index of every repository in the Zion Tech Group App Network, wit
 
 **Unique repository links in this index: 190**
 
+## AI Form Builder — five languages
+
+A planning guide for request forms with required fields, conditional questions and a named reviewer. The examples cover replacing a network device, handling a delivery exception and approving an expense. The guide uses fictional scenarios and does not submit requests.
+
+[English](https://ziontechgroup.com/ai-form-builder/) · [Português](https://ziontechgroup.com/pt/ai-form-builder/) · [Español](https://ziontechgroup.com/es/ai-form-builder/) · [Français](https://ziontechgroup.com/fr/ai-form-builder/) · [Deutsch](https://ziontechgroup.com/de/ai-form-builder/)
+
+Each edition links to the local Apps catalog, Discovery questionnaire and IT operations guide.
+
 ## AI Apps (15)
 
 | Repository | What it does | Live app |
