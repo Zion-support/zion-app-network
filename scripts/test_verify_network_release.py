@@ -17,14 +17,14 @@ def family_for(route):
     raise AssertionError('Unknown route '+route)
 
 def page(route,bad_alternate=False,missing_interlink=False,missing_support_link=False,paid_discovery=False):
-    if route in release_qa.HOME:
-        pos=release_qa.HOME.index(route); locale=[1,0,2,3,4][pos]
+    if route in release_qa.HOME or route=='/en/':
+        locale=0 if route=='/en/' else release_qa.HOME.index(route); pos=locale
         links=[release_qa.FIELD[locale],release_qa.BATCH[locale]]
         return ('<html lang="%s"><head><link rel="stylesheet" href="/styles/app.css"></head>'
                 '<body><h1>Home %d</h1><section data-batch113-promo="1"></section>%s</body></html>' %
                 (release_qa.LANGS[locale],pos,''.join('<a href="%s">Link</a>'%x for x in links)))
-    if route in release_qa.DISCOVERY:
-        i=release_qa.DISCOVERY.index(route)
+    if route in release_qa.DISCOVERY or route=='/pt/discovery/':
+        i=1 if route=='/pt/discovery/' else release_qa.DISCOVERY.index(route)
         alts=''.join('<link rel="alternate" hreflang="%s" href="%s">'%(lang,SITE+target)
                      for lang,target in zip(release_qa.LANGS,release_qa.DISCOVERY))
         alts+='<link rel="alternate" hreflang="x-default" href="%s">'%(SITE+release_qa.DISCOVERY[0])
@@ -32,7 +32,7 @@ def page(route,bad_alternate=False,missing_interlink=False,missing_support_link=
         return ('<html lang="%s"><head><link rel="canonical" href="%s">%s'
                 '<link rel="stylesheet" href="/styles/app.css"></head><body><h1>%s</h1>'
                 '<p>%s</p><form><input name="process"></form>%s</body></html>' %
-                (release_qa.LANGS[i],SITE+route,alts,release_qa.FREE_HEADINGS[i],
+                (release_qa.LANGS[i],SITE+release_qa.DISCOVERY[i],alts,release_qa.FREE_HEADINGS[i],
                  statement,''.join('<a href="%s">Language</a>'%u for u in release_qa.DISCOVERY)))
     group,family=family_for(route); i=family.index(route)
     alt=[(lang,SITE+target) for lang,target in zip(release_qa.LANGS,family)]
@@ -56,15 +56,35 @@ def fake_fetch(url,bad_alternate=False,outage=None,missing_interlink=False,missi
     route=urlparse(url).path
     if route=='/styles/app.css': return 200,url,'text/css','body { color: black; }'
     if outage==route: raise OSError('simulated outage')
-    known=set(release_qa.HOME+release_qa.DISCOVERY)
+    known=set(release_qa.HOME+release_qa.DISCOVERY) | {'/en/', '/pt/discovery/'}
     for family in release_qa.FAMILIES.values(): known.update(family)
     if route not in known: raise AssertionError('Unexpected network request '+url)
     return 200,url,'text/html',page(route,bad_alternate,missing_interlink,missing_support_link,paid_discovery)
 
 class OfflineReleaseQATests(TestCase):
-    def test_all_50_pages_and_css_pass_valid_fixture(self):
+    def test_all_52_pages_and_css_pass_valid_fixture(self):
         with patch.object(release_qa,'get',side_effect=fake_fetch): report=release_qa.run(SITE)
-        self.assertTrue(report['pass'],report['errors']); self.assertEqual(len(report['pages']),50); self.assertEqual(len(report['assets']),1)
+        self.assertTrue(report['pass'],report['errors']); self.assertEqual(len(report['pages']),52); self.assertEqual(len(report['assets']),1)
+    def test_published_language_routes_and_aliases(self):
+        with patch.object(release_qa,'get',side_effect=fake_fetch):
+            rows = release_qa.run(SITE)['pages']
+        langs = {row['route']: row['lang'] for row in rows}
+        for route in ['/', '/en/', '/en/discovery/']:
+            self.assertEqual(langs[route], 'en')
+        for route in ['/pt/', '/discovery/', '/pt/discovery/']:
+            self.assertEqual(langs[route], 'pt-BR')
+
+    def test_portuguese_discovery_alias_rejects_self_canonical(self):
+        def wrong_alias(url):
+            status, final, mime, body = fake_fetch(url)
+            if urlparse(url).path == '/pt/discovery/':
+                body = body.replace('rel="canonical" href="' + SITE + '/discovery/"',
+                                    'rel="canonical" href="' + SITE + '/pt/discovery/"')
+            return status, final, mime, body
+        with patch.object(release_qa,'get',side_effect=wrong_alias):
+            report = release_qa.run(SITE)
+        self.assertIn('/pt/discovery/: Wrong or duplicate free Discovery canonical', report['errors'])
+
     def test_mismatched_hreflang_fails_closed(self):
         with patch.object(release_qa,'get',side_effect=lambda u: fake_fetch(u,bad_alternate=True)): report=release_qa.run(SITE)
         self.assertFalse(report['pass']); self.assertTrue(any('Wrong or duplicate hreflang: fr' in e for e in report['errors']))

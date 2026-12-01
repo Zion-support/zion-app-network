@@ -6,7 +6,7 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 LANGS = ['en', 'pt-BR', 'es', 'fr', 'de']
-HOME = ['/', '/en/', '/es/', '/fr/', '/de/']
+HOME = ['/', '/pt/', '/es/', '/fr/', '/de/']
 FIELD = ['/apps/field-service-evidence-guide' + s + '.html' for s in ['', '.pt-br', '.es', '.fr', '.de']]
 BATCH = ['/zion-app-network/app-network-batch113-oct07' + s + '.html' for s in ['', '-pt', '-es', '-fr', '-de']]
 OPS = ['/zion-app-network/app-network-operations-reliability-2026' + s + '.html' for s in ['', '-pt-br', '-es', '-fr', '-de']]
@@ -16,20 +16,22 @@ SUPPORT = ['/zion-app-network/app-network-sept26-support' + s + '.html' for s in
 FIELD_DIRECTORY = ['/zion-app-network/app-network-sept26-support-field' + s + '.html' for s in SUFFIX]
 EQUIPMENT = ['/zion-app-network/equipment-lifecycle-decision-guide-2026' + s + '.html' for s in SUFFIX]
 PILOT = ['/zion-app-network/app-to-pilot-paths-2026' + s + '.html' for s in SUFFIX]
-DISCOVERY = ['/discovery/', '/pt/discovery/', '/es/discovery/', '/fr/discovery/', '/de/discovery/']
+DISCOVERY = ['/en/discovery/', '/discovery/', '/es/discovery/', '/fr/discovery/', '/de/discovery/']
+# Test both public aliases as well as their language's canonical route.
+ALIASES = [('home', 0, '/en/'), ('discovery', 1, '/pt/discovery/')]
 FREE_HEADINGS = [
-    'Free AI & Automation Discovery',
-    'Discovery gratuito de IA e automação',
-    'Discovery gratuito de IA y automatización',
-    'Discovery IA et automatisation gratuit',
-    'Kostenlose KI- und Automatisierungs-Discovery',
+    'Free online AI & IT Discovery',
+    'Discovery de Automação e IA online e gratuito',
+    'Discovery de IA y TI gratuito y en línea',
+    'Discovery IA et informatique gratuit en ligne',
+    'Kostenloser Online-Discovery für KI und IT',
 ]
 FREE_STATEMENTS = [
     'No payment or meeting is required.',
-    'Nenhum pagamento ou reunião é necessário.',
+    'Não é necessário pagamento.',
     'No se requiere pago ni reunión.',
-    "Aucun paiement ni rendez-vous n'est requis.",
-    'Keine Zahlung und kein Termin erforderlich.',
+    "Aucun paiement ni rendez-vous obligatoire.",
+    'Zahlung und Besprechung sind nicht erforderlich.',
 ]
 FAMILIES = {'field': FIELD, 'batch': BATCH, 'ops': OPS, 'evidence': EVIDENCE,
             'support': SUPPORT, 'fielddir': FIELD_DIRECTORY, 'equipment': EQUIPMENT, 'pilot': PILOT}
@@ -77,16 +79,15 @@ def run(site, release_sha='', source_run_id=''):
             if mime!='text/html': issues.append('Response is not HTML')
             if urlparse(final).path!=route: issues.append('Unexpected redirect')
             if not ''.join(page.heading): issues.append('Missing main heading')
-            locale_index=[1,0,2,3,4][i] if group=='home' else i
-            wanted_lang=LANGS[locale_index]
+            wanted_lang=LANGS[i]
             if page.lang.lower()!=wanted_lang.lower(): issues.append('Wrong document language: '+page.lang)
             urls={urljoin(site+route,link) for link in page.links}
             if group=='home':
                 if 'data-batch113-promo=' not in text: issues.append('Missing insurance promotion')
-                if site+FIELD[locale_index] not in urls: issues.append('Missing same-language field guide')
-                if site+BATCH[locale_index] not in urls: issues.append('Missing same-language insurance showcase')
+                if site+FIELD[i] not in urls: issues.append('Missing same-language field guide')
+                if site+BATCH[i] not in urls: issues.append('Missing same-language insurance showcase')
             elif group=='discovery':
-                if page.canonical != [site+route]: issues.append('Wrong or duplicate free Discovery canonical')
+                if page.canonical != [site+DISCOVERY[i]]: issues.append('Wrong or duplicate free Discovery canonical')
                 for lang,target in zip(LANGS,DISCOVERY):
                     if page.alternates.get(lang) != [site+target]: issues.append('Wrong or duplicate Discovery hreflang: '+lang)
                     if site+target not in urls: issues.append('Missing Discovery language switch: '+lang)
@@ -120,6 +121,7 @@ def run(site, release_sha='', source_run_id=''):
     groups=[('home',HOME),('field',FIELD),('batch',BATCH),('ops',OPS),('evidence',EVIDENCE),
             ('support',SUPPORT),('fielddir',FIELD_DIRECTORY),('equipment',EQUIPMENT),('pilot',PILOT),('discovery',DISCOVERY)]
     items=[(g,i,p) for g,paths in groups for i,p in enumerate(paths)]
+    items.extend(ALIASES)
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         results=list(pool.map(check,items))
     for row in results:
@@ -139,7 +141,7 @@ def run(site, release_sha='', source_run_id=''):
             errors.append(asset+': '+str(exc))
     return {
         'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        'scope':'50 HTML routes and same-origin stylesheets; GET-only, no browser execution or form submissions; Discovery form structure is inspected',
+        'scope':'52 HTML routes and same-origin stylesheets; GET-only, no browser execution or form submissions; Discovery form structure is inspected',
         'release_sha':release_sha,
         'source_run_id':str(source_run_id or ''),
         'pass':not errors,
@@ -157,6 +159,6 @@ if __name__=='__main__':
     args=parser.parse_args()
     report=run(args.site,args.release_sha,args.source_run_id)
     with open(args.output,'w',encoding='utf-8') as output: json.dump(report,output,ensure_ascii=False,indent=2)
-    print(('PASS' if report['pass'] else 'FAIL')+': 50 scoped HTML routes, '+str(len(report['assets']))+' stylesheets')
+    print(('PASS' if report['pass'] else 'FAIL')+f": {len(report['pages'])} scoped HTML routes, "+str(len(report['assets']))+' stylesheets')
     for error in report['errors']: print(error)
     raise SystemExit(0 if report['pass'] else 1)
