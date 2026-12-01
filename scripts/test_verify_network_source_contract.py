@@ -40,6 +40,18 @@ class SourceContractTests(TestCase):
             (root/mod.FAMILIES['ops'][4][0]).unlink()
             self.assertTrue(any('missing source file' in e for e in mod.verify(root)))
         finally: td.cleanup()
+    def test_english_guide_linking_to_portuguese_discovery_fails(self):
+        def mutate(family, i, filename, body):
+            if family == 'ops' and i == 0:
+                return body.replace('href="/en/discovery/"', 'href="/discovery/"')
+            return body
+
+        td, root = self.fixture(mutate)
+        try:
+            self.assertTrue(any('Discovery' in error for error in mod.verify(root)))
+        finally:
+            td.cleanup()
+
     def test_wrong_canonical_fails(self):
         def mutate(family,i,filename,body):
             if family=='evidence' and i==2:
