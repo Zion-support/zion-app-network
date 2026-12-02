@@ -46,7 +46,7 @@ A manual guide for recording the expected asset ID and the serial number observe
 
 [English](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html) · [Português](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html) · [Español](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html) · [Français](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html) · [Deutsch](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html)
 
-A practical completion handoff: approved scope, actual work, verification evidence, open items and explicit client acceptance. Copy the blank report into an existing service thread. Static, printable content with no data entry, storage or submission.
+A practical completion handoff: approved scope, actual work, verification evidence, open items and explicit client acceptance. Copy the blank report into an existing service thread. Static, printable content with no data entry, storage or submission. The template records visit start and finish and explains which activities count toward the total. [See a field service example](https://ziontechgroup.com/apps/field-service-evidence-guide.html#service-time-record).
 
 ## AI App Selection — five-language evidence scorecard
 
