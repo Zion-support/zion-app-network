@@ -31,6 +31,21 @@ Quando um cliente abre um chamado sobre um equipamento alugado, a primeira infor
 2. [Prepare o relatório da visita](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html). Registre trabalho, evidência do teste e pendências.
 3. [Experimente o Discovery online gratuito](https://ziontechgroup.com/discovery/). Use um caso fictício para escolher quais campos testar com a sua equipe.
 
+### Conferência de acessórios na devolução de um kit
+
+Em uma locação de um medidor de espessura, o balcão encontrou o aparelho e o transdutor na maleta. O catálogo incluía dois cabos, mas nenhum voltou na maleta. Neste exemplo fictício, a ficha de retirada permite distinguir o que o cliente recebeu do que era opcional.
+
+| Item | Retirada | Devolução | Ação do balcão |
+| --- | --- | --- | --- |
+| Medidor M-07 | 1 | 1 | Conferir o identificador e registrar o retorno. |
+| Transdutor T-02 | 1 | 1 | Conferir o modelo entregue. |
+| Cabo C-03 | 1 | 0 | Manter a pendência aberta e perguntar se o cabo ficou no local de uso. |
+| Cabo de extensão opcional | 0 | 0 | Encerrar a linha sem cobrança. |
+
+Se a quantidade na retirada estiver em branco, peça o comprovante à equipe que entregou a maleta antes de atribuir a falta ao cliente. O retorno físico e a liberação técnica para a próxima locação são decisões separadas.
+
+Para testar a ficha, use o [Discovery gratuito em português](https://ziontechgroup.com/pt/discovery/#dq) com um kit fictício. Escolha um critério de aceite simples para o teste. Verifique se outra pessoa consegue identificar o único item pendente usando apenas a ficha.
+
 ## Triagem de pedidos de orçamento para rótulos e embalagens
 
 Use o Discovery para avaliar como o Comercial pode conferir formato, material, acabamento, tiragem, revisão da arte e prazo antes de encaminhar o pedido para análise técnica.
