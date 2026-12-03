@@ -29,6 +29,53 @@
               "href": "/zion-app-network/field-service-completion-pack-2026.html"
             }
           ]
+        },
+        {
+          "id": "rental-kit",
+          "title": "Check the contents of a returned rental kit",
+          "intro": "In this fictional example, the case comes back with a thickness gauge and a transducer. The catalog lists two cables. Check the signed issue record to see which cable went out with this customer.",
+          "table": {
+            "caption": "Rental counter reconciliation",
+            "columns": [
+              "Item",
+              "Issued",
+              "Returned",
+              "Next action"
+            ],
+            "rows": [
+              [
+                "Gauge M-07",
+                1,
+                1,
+                "Match the identifier and record the return."
+              ],
+              [
+                "Transducer T-02",
+                1,
+                1,
+                "Check the model against the issue record."
+              ],
+              [
+                "Cable C-03",
+                1,
+                0,
+                "Leave the item open. Ask whether the cable is still at the worksite."
+              ],
+              [
+                "Optional extension cable",
+                0,
+                0,
+                "Close this line without a charge. The extension was never issued."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Design the return form",
+              "description": "Use AI Form Builder’s planning guide to separate quantities issued and returned, record the evidence and assign the missing item to a reviewer.",
+              "href": "/zion-app-network/form-builder-planning-guide.html"
+            }
+          ]
         }
       ],
       "steps": [
@@ -55,7 +102,7 @@
       }
     },
     "pt": {
-      "discoveryPath": "/discovery/",
+      "discoveryPath": "/pt/discovery/",
       "title": "Confira os ativos de TI devolvidos",
       "description": "Compare o número de série esperado com o observado antes de disponibilizar um equipamento devolvido em estoque.",
       "intro": "Registre o patrimônio e o número de série esperado a partir da ordem de devolução. Leia a série no equipamento e registre esse dado em separado, com data, hora e responsável pela conferência.",
@@ -75,6 +122,53 @@
               "name": "Documente a entrega",
               "description": "Use o registro de encerramento para anotar as verificações, as pendências e o responsável pela próxima ação.",
               "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html"
+            }
+          ]
+        },
+        {
+          "id": "rental-kit",
+          "title": "Confira os acessórios de um kit de locação",
+          "intro": "Neste exemplo fictício, a maleta volta com o medidor de espessura e o transdutor. O catálogo lista dois cabos. Consulte a ficha de retirada assinada para identificar qual deles o cliente recebeu.",
+          "table": {
+            "caption": "Conferência no balcão de locação",
+            "columns": [
+              "Item",
+              "Retirado",
+              "Devolvido",
+              "Próxima ação"
+            ],
+            "rows": [
+              [
+                "Medidor M-07",
+                1,
+                1,
+                "Confira o identificador e registre a devolução."
+              ],
+              [
+                "Transdutor T-02",
+                1,
+                1,
+                "Compare o modelo com a ficha de retirada."
+              ],
+              [
+                "Cabo C-03",
+                1,
+                0,
+                "Mantenha a pendência aberta. Pergunte se o cabo ficou no local de uso."
+              ],
+              [
+                "Cabo de extensão opcional",
+                0,
+                0,
+                "Encerre a linha sem cobrança. A extensão não foi retirada."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Planeje a ficha de devolução",
+              "description": "Use o guia do AI Form Builder para separar as quantidades retiradas e devolvidas, registrar a evidência e atribuir a pendência a um responsável.",
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html"
             }
           ]
         }
@@ -125,6 +219,53 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html"
             }
           ]
+        },
+        {
+          "id": "rental-kit",
+          "title": "Comprueba los accesorios de un equipo de alquiler",
+          "intro": "En este ejemplo ficticio, el maletín vuelve con el medidor de espesor y el transductor. El catálogo incluye dos cables. Consulta el albarán de entrega firmado para saber qué cable recibió el cliente.",
+          "table": {
+            "caption": "Comprobación en el mostrador de alquiler",
+            "columns": [
+              "Artículo",
+              "Entregado",
+              "Devuelto",
+              "Siguiente paso"
+            ],
+            "rows": [
+              [
+                "Medidor M-07",
+                1,
+                1,
+                "Verifica el identificador y registra la devolución."
+              ],
+              [
+                "Transductor T-02",
+                1,
+                1,
+                "Comprueba el modelo en el albarán de entrega."
+              ],
+              [
+                "Cable C-03",
+                1,
+                0,
+                "Deja la incidencia abierta. Pregunta si el cable se quedó en el lugar de trabajo."
+              ],
+              [
+                "Cable alargador opcional",
+                0,
+                0,
+                "Cierra la línea sin cargo. El alargador nunca se entregó."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Diseña el formulario de devolución",
+              "description": "Usa la guía de AI Form Builder para separar las cantidades entregadas y devueltas, registrar la evidencia y asignar la incidencia a una persona responsable.",
+              "href": "/zion-app-network/form-builder-planning-guide-es.html"
+            }
+          ]
         }
       ],
       "steps": [
@@ -137,8 +278,8 @@
           "body": "Registra por separado el número observado, la fecha y hora y la persona que lo verificó."
         },
         {
-          "title": "Verifique la capacidad de un disco devuelto",
-          "body": "Si la factura y el catálogo de la pieza indican capacidades distintas, registre ambos valores y sus fuentes. Compruebe el número de serie y la capacidad en la etiqueta del disco o en un informe de inventario de solo lectura que identifique esa unidad. Mantenga la capacidad pendiente hasta que el responsable vincule el valor observado con ese número de serie."
+          "title": "Comprueba la capacidad de un disco devuelto",
+          "body": "Si la factura y el catálogo de piezas indican capacidades distintas, registra ambos valores y sus fuentes. Comprueba el número de serie y la capacidad en la etiqueta del disco o en un informe de inventario de solo lectura que identifique esa unidad. Deja la capacidad pendiente hasta que la persona responsable vincule el valor observado con ese número de serie."
         },
         {
           "title": "Documenta la decisión",
@@ -171,6 +312,53 @@
               "name": "Documenter la remise du matériel",
               "description": "Utilisez le compte rendu de clôture pour consigner les contrôles, les points en suspens et la personne responsable de l’action suivante.",
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html"
+            }
+          ]
+        },
+        {
+          "id": "rental-kit",
+          "title": "Contrôler les accessoires d’un kit de location",
+          "intro": "Dans cet exemple fictif, la mallette revient avec une jauge d’épaisseur et son transducteur. Le catalogue mentionne deux câbles. Consultez le bon de sortie signé pour savoir lequel a été remis au client.",
+          "table": {
+            "caption": "Contrôle au comptoir de location",
+            "columns": [
+              "Article",
+              "Qté remise",
+              "Qté rendue",
+              "Suite à donner"
+            ],
+            "rows": [
+              [
+                "Jauge M-07",
+                1,
+                1,
+                "Vérifiez l’identifiant et consignez le retour."
+              ],
+              [
+                "Transducteur T-02",
+                1,
+                1,
+                "Vérifiez le modèle sur le bon de sortie."
+              ],
+              [
+                "Câble C-03",
+                1,
+                0,
+                "Gardez le dossier ouvert. Demandez si le câble est resté sur le site."
+              ],
+              [
+                "Rallonge en option",
+                0,
+                0,
+                "Clôturez cette ligne sans facturation. La rallonge n’a jamais été remise."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Concevoir la fiche de retour",
+              "description": "Le guide d’AI Form Builder explique comment distinguer les quantités remises et rendues, consigner le justificatif et attribuer le suivi du câble manquant.",
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html"
             }
           ]
         }
@@ -219,6 +407,53 @@
               "name": "Die Übergabe dokumentieren",
               "description": "Halten Sie im Abschlussprotokoll die durchgeführten Prüfungen, offene Punkte und die Zuständigkeit für den nächsten Schritt fest.",
               "href": "/zion-app-network/field-service-completion-pack-2026-de.html"
+            }
+          ]
+        },
+        {
+          "id": "rental-kit",
+          "title": "Zubehör bei der Rückgabe eines Mietsets prüfen",
+          "intro": "In diesem fiktiven Beispiel kommen das Schichtdickenmessgerät und der Messkopf im Koffer zurück. Der Katalog führt zwei Kabel auf. Prüfen Sie am unterschriebenen Ausgabebeleg, welches Kabel der Kunde erhalten hat.",
+          "table": {
+            "caption": "Abgleich an der Miettheke",
+            "columns": [
+              "Artikel",
+              "Ausgegeben",
+              "Zurückgegeben",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "Messgerät M-07",
+                1,
+                1,
+                "Kennung abgleichen und Rückgabe erfassen."
+              ],
+              [
+                "Messkopf T-02",
+                1,
+                1,
+                "Modell mit dem Ausgabebeleg abgleichen."
+              ],
+              [
+                "Kabel C-03",
+                1,
+                0,
+                "Vorgang offenlassen. Fragen Sie nach, ob das Kabel am Einsatzort liegt."
+              ],
+              [
+                "Optionales Verlängerungskabel",
+                0,
+                0,
+                "Position ohne Berechnung abschließen. Die Verlängerung wurde nie ausgegeben."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Rückgabeformular entwerfen",
+              "description": "Mit dem Leitfaden zum AI Form Builder können Sie Ausgabe- und Rückgabemengen getrennt erfassen, Belege zuordnen und eine zuständige Person für das fehlende Kabel festlegen.",
+              "href": "/zion-app-network/form-builder-planning-guide-de.html"
             }
           ]
         }
