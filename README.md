@@ -8,6 +8,16 @@ Interconnected apps, tools, workflow concepts and field playbooks by [Zion Tech 
 - 🌐 Hub page: https://ziontechgroup.com/zion-app-network/
 - 🗂️ [Master index](APPS_INDEX.md) · [Catalog](CATALOG.md) · [Insurance catalog supplement](CATALOG-INSURANCE-EVIDENCE.md)
 
+## Assistência técnica de equipamentos em locação
+
+Quando um cliente abre um chamado sobre um equipamento alugado, a primeira informação útil para a equipe de campo é onde o ativo está agora. O endereço do contrato pode ser diferente do local da visita.
+
+**Exemplo fictício.** Uma câmara refrigerada identificada como CF-014 mudou de galpão. O chamado informa uma falha às 08h40, mas o cadastro ainda aponta para o endereço de entrega. O Comercial confirma o local e quem libera a entrada. O técnico recebe o relato original, o identificador do ativo e a janela de acesso. Após a visita, registra o que executou, o resultado do teste e quem acompanhou o aceite.
+
+1. [Monte a ficha de abertura no guia AI Form Builder](https://ziontechgroup.com/pt/ai-form-builder/). Inclua identificação, endereço atual, horário do relato e contato no local.
+2. [Prepare o relatório da visita](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html). Registre trabalho, evidência do teste e pendências.
+3. [Experimente o Discovery online gratuito](https://ziontechgroup.com/discovery/). Use um caso fictício para escolher quais campos testar com a sua equipe.
+
 ## Triagem de pedidos de orçamento para rótulos e embalagens
 
 Use o Discovery para avaliar como o Comercial pode conferir formato, material, acabamento, tiragem, revisão da arte e prazo antes de encaminhar o pedido para análise técnica.
