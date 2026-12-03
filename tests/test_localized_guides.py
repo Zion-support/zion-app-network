@@ -42,6 +42,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len({s['id'] for s in c['sections']}),len(c['sections']))
                 self.assertEqual(set(guides.UI[locale]),set(guides.UI['en']))
 
+    def test_rental_kit_reconciles_the_same_four_items_in_each_language(self):
+        guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        form = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        for locale in guides.LOCALES:
+            section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'rental-kit')
+            rows = section['table']['rows']
+            self.assertEqual([row[1:3] for row in rows], [[1, 1], [1, 1], [1, 0], [0, 0]])
+            self.assertEqual([row[0].split()[-1] for row in rows[:3]], ['M-07', 'T-02', 'C-03'])
+            self.assertEqual(section['resources'][0]['href'], guides.route(form, locale))
+            page = Page(guides.render(guide, locale, self.models))
+            self.assertEqual(len(page.find('caption')), 1)
+            self.assertCountEqual([th['scope'] for th in page.find('th')], ['col']*4 + ['row']*4)
+            self.assertIn('#rental-kit', [a['href'] for a in page.find('a')])
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:

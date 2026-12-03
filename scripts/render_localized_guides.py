@@ -37,6 +37,19 @@ def valid_href(value):
 def link(href, label, attrs=''):
     return f'<a href="{esc(valid_href(href))}"{attrs}>{esc(label)}</a>'
 
+def comparison_table(table):
+    if not table:
+        return ''
+    headings = ''.join(f'<th scope="col">{esc(label)}</th>' for label in table['columns'])
+    rows = []
+    for item, *values in table['rows']:
+        if len(values) + 1 != len(table['columns']):
+            raise ValueError('Table row does not match its column headings')
+        cells = ''.join(f'<td>{esc(value)}</td>' for value in values)
+        rows.append(f'<tr><th scope="row">{esc(item)}</th>{cells}</tr>')
+    return (f'<table class="guide-table"><caption>{esc(table["caption"])}</caption>'
+            f'<thead><tr>{headings}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+
 def load_guides():
     files = sorted((ROOT / '_data').glob('guide-*.json'))
     guides = [json.loads(f.read_text()) for f in files if f.name != 'guide-ui.json']
@@ -69,7 +82,8 @@ def render(guide, locale, guides):
                 language_note = f'<span class="language-note">{esc(u["unverifiedLanguage"])}</span>'
                 attrs = ''
             cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],u["open"],attrs)}{source}</div>{language_note}</article>')
-        sections.append(f'<section class="section" id="{esc(section["id"])}" aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p><div class="grid">{"".join(cards)}</div></section>')
+        table = comparison_table(section.get('table'))
+        sections.append(f'<section class="section" id="{esc(section["id"])}" aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}<div class="grid">{"".join(cards)}</div></section>')
     steps = ''.join(f'<li><h3>{esc(s["title"])}</h3><p>{esc(s["body"])}</p></li>' for s in c['steps'])
     # A staged family can link outward without rewriting every existing guide.
     related_ids = set(guide.get('relatedGuideIds', []))
