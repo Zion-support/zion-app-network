@@ -8,6 +8,19 @@ Interconnected apps, tools, workflow concepts and field playbooks by [Zion Tech 
 - 🌐 Hub page: https://ziontechgroup.com/zion-app-network/
 - 🗂️ [Master index](APPS_INDEX.md) · [Catalog](CATALOG.md) · [Insurance catalog supplement](CATALOG-INSURANCE-EVIDENCE.md)
 
+## Índice de revisões de plantas digitalizadas
+
+Um índice pode ajudar quem recebe um lote de PDFs a localizar a revisão de uma prancha antes de imprimir ou distribuir o desenho. Para testar o fluxo, use cópias fictícias e mantenha o nome do arquivo original em cada linha.
+
+| Arquivo de exemplo | Número no carimbo | Revisão lida | Decisão |
+| --- | --- | --- | --- |
+| eletrica-01.pdf | EL-017 | B | Registrar número e revisão no índice. |
+| eletrica-02.pdf | EL-017 | Ilegível | Encaminhar o carimbo para conferência e manter o registro anterior. |
+
+No [guia AI Form Builder](https://ziontechgroup.com/pt/ai-form-builder/), defina os campos de identificação, disciplina, revisão e responsável pela conferência. Compare o índice sugerido com a leitura humana do mesmo lote. Conte as revisões corretas, as incorretas e as que ficaram para revisão antes de ampliar o piloto. A decisão de liberar um desenho cabe à equipe responsável pelo acervo.
+
+O [Discovery online gratuito](https://ziontechgroup.com/pt/discovery/#dq) ajuda a definir o lote de teste e o critério de aceite. Para uma implantação, consulte o [escopo e os preços dos planos da Zion](https://ziontechgroup.com/#paid-ai-services).
+
 ## Assistência técnica de equipamentos em locação
 
 Quando um cliente abre um chamado sobre um equipamento alugado, a primeira informação útil para a equipe de campo é onde o ativo está agora. O endereço do contrato pode ser diferente do local da visita.
