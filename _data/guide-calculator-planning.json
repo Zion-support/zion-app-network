@@ -1,0 +1,480 @@
+{
+  "id": "calculator-planning",
+  "basePath": "app-network-batch40-sept25",
+  "showInRelatedGuides": false,
+  "relatedGuideIds": [
+    "catalog-navigation"
+  ],
+  "locales": {
+    "en": {
+      "discoveryPath": "/en/discovery/#dq",
+      "title": "Plan costs, staffing and recovery for an IT project",
+      "description": "Choose among six planning resources for meeting time, staffing, model costs, return on investment, recovery or capacity.",
+      "intro": "Start with the decision you need to make. Compare staffing options in hours, model usage in tokens and recovery objectives in units of time.",
+      "scope": "These are planning estimates. Confirm assumptions with the people who own the budget and the service before making a commitment.",
+      "sections": [
+        {
+          "id": "planning-tools",
+          "title": "Choose a planning resource",
+          "intro": "Pick the question closest to your decision and keep a copy of the inputs you use.",
+          "resources": [
+            {
+              "name": "Meeting cost",
+              "description": "Compare meeting duration, frequency and participant time.",
+              "href": "https://ziontechgroup.com/meeting-cost-calculator/",
+              "source": "https://github.com/Zion-support/meeting-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "IT staffing",
+              "description": "Estimate the staff time a team needs to cover its workload.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "source": "https://github.com/Zion-support/it-staffing-calculator",
+              "language": "en"
+            },
+            {
+              "name": "AI model costs",
+              "description": "Compare model usage and unit prices for the same workload.",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "source": "https://github.com/Zion-support/ai-model-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "AI return on investment",
+              "description": "Estimate expected benefits and implementation costs over the same period.",
+              "href": "https://ziontechgroup.com/zion-ai-roi-calculator/",
+              "source": "https://github.com/Zion-support/zion-ai-roi-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Recovery objectives",
+              "description": "Separate the time needed to restore service (RTO) from the amount of data loss a service can tolerate (RPO).",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "source": "https://github.com/Zion-support/rto-rpo-planner",
+              "language": "en"
+            },
+            {
+              "name": "Capacity planning",
+              "description": "Compare forecast demand with available infrastructure capacity.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "source": "https://github.com/Zion-support/ai-capacity-planner",
+              "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "more-planning",
+          "title": "Related planning resources",
+          "intro": "Compare the estimate with another scenario or review implementation options.",
+          "resources": [
+            {
+              "name": "Return on investment in five languages",
+              "description": "Open the local ROI calculator and compare two scenarios using the same time period.",
+              "href": "https://ziontechgroup.com/roi-calculator/"
+            },
+            {
+              "name": "Implementation plans",
+              "description": "Review the published implementation options.",
+              "href": "https://ziontechgroup.com/en/plans/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "State the decision",
+          "body": "Write down what will change if the estimate supports your proposal."
+        },
+        {
+          "title": "Use one time period",
+          "body": "Convert weekly and annual inputs to the same period before adding or comparing them."
+        },
+        {
+          "title": "Test a second scenario",
+          "body": "Change one assumption, such as participant count, and record how much the result changes."
+        }
+      ],
+      "example": {
+        "title": "A shorter weekly meeting",
+        "body": "Six people attending a 30-minute meeting use three person-hours. Across four meetings that is twelve person-hours. Reducing each meeting to 20 minutes brings the total to eight, saving four person-hours over those four meetings."
+      }
+    },
+    "pt": {
+      "discoveryPath": "/pt/discovery/#dq",
+      "title": "Planeje custos, equipe e recuperação de um projeto de TI",
+      "description": "Escolha entre seis recursos para estimar tempo de reunião, equipe, custos de modelos, retorno sobre o investimento, recuperação e capacidade.",
+      "intro": "Comece pela decisão que precisa tomar. Compare alternativas de equipe em horas, uso de modelos em tokens e objetivos de recuperação em unidades de tempo.",
+      "scope": "Os resultados são estimativas de planejamento. Valide as premissas com os responsáveis pelo orçamento e pelo serviço antes de assumir um compromisso.",
+      "sections": [
+        {
+          "id": "planning-tools",
+          "title": "Escolha um recurso de planejamento",
+          "intro": "Identifique a pergunta mais próxima da sua decisão e guarde uma cópia dos dados usados.",
+          "resources": [
+            {
+              "name": "Custo de reuniões",
+              "description": "Compare a duração, a frequência e o tempo dos participantes.",
+              "href": "https://ziontechgroup.com/meeting-cost-calculator/",
+              "source": "https://github.com/Zion-support/meeting-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Dimensionamento da equipe de TI",
+              "description": "Estime as horas necessárias para a equipe atender à demanda.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "source": "https://github.com/Zion-support/it-staffing-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Custos de modelos de IA",
+              "description": "Compare consumo e preços unitários de modelos para a mesma carga de trabalho.",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "source": "https://github.com/Zion-support/ai-model-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Retorno sobre o investimento em IA",
+              "description": "Estime benefícios e custos de implantação no mesmo período.",
+              "href": "https://ziontechgroup.com/zion-ai-roi-calculator/",
+              "source": "https://github.com/Zion-support/zion-ai-roi-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Objetivos de recuperação",
+              "description": "Separe o tempo para restabelecer o serviço (RTO) da perda de dados que o serviço pode tolerar (RPO).",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "source": "https://github.com/Zion-support/rto-rpo-planner",
+              "language": "en"
+            },
+            {
+              "name": "Planejamento de capacidade",
+              "description": "Compare a demanda prevista com a capacidade disponível de infraestrutura.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "source": "https://github.com/Zion-support/ai-capacity-planner",
+              "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "more-planning",
+          "title": "Outros recursos de planejamento",
+          "intro": "Compare a estimativa com outro cenário ou consulte as opções de implantação.",
+          "resources": [
+            {
+              "name": "Retorno sobre o investimento em cinco idiomas",
+              "description": "Abra a calculadora de ROI em português e compare dois cenários para o mesmo período.",
+              "href": "https://ziontechgroup.com/roi-calculator/pt/"
+            },
+            {
+              "name": "Planos de implantação",
+              "description": "Consulte as opções de implantação publicadas.",
+              "href": "https://ziontechgroup.com/en/plans/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Defina a decisão",
+          "body": "Anote o que mudará se a estimativa sustentar a proposta."
+        },
+        {
+          "title": "Use um período comum",
+          "body": "Converta os dados semanais e anuais para o mesmo período antes de somar ou comparar."
+        },
+        {
+          "title": "Teste um segundo cenário",
+          "body": "Altere uma premissa, como o número de participantes, e registre quanto o resultado varia."
+        }
+      ],
+      "example": {
+        "title": "Uma reunião semanal mais curta",
+        "body": "Seis pessoas em uma reunião de 30 minutos consomem três horas de trabalho no total. Quatro reuniões somam doze horas. Se cada reunião passar a durar 20 minutos, o total cai para oito horas. A equipe recupera quatro horas nessas quatro reuniões."
+      }
+    },
+    "es": {
+      "discoveryPath": "/es/discovery/#dq",
+      "title": "Planifica costes, personal y recuperación para un proyecto de TI",
+      "description": "Elige entre seis recursos para estimar tiempo de reuniones, personal, costes de modelos, retorno de la inversión, recuperación y capacidad.",
+      "intro": "Empieza por la decisión que necesitas tomar. Compara las opciones de personal en horas, el uso de modelos en tokens y los objetivos de recuperación en unidades de tiempo.",
+      "scope": "Los resultados son estimaciones de planificación. Valida los supuestos con los responsables del presupuesto y del servicio antes de asumir un compromiso.",
+      "sections": [
+        {
+          "id": "planning-tools",
+          "title": "Elige un recurso de planificación",
+          "intro": "Busca la pregunta que se ajuste a tu decisión y guarda una copia de los datos utilizados.",
+          "resources": [
+            {
+              "name": "Coste de las reuniones",
+              "description": "Compara la duración, la frecuencia y el tiempo que dedica cada participante.",
+              "href": "https://ziontechgroup.com/meeting-cost-calculator/",
+              "source": "https://github.com/Zion-support/meeting-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Dotación de personal de TI",
+              "description": "Estima las horas de personal necesarias para cubrir la carga de trabajo.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "source": "https://github.com/Zion-support/it-staffing-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Costes de modelos de IA",
+              "description": "Compara el consumo y los precios unitarios de distintos modelos con la misma carga de trabajo.",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "source": "https://github.com/Zion-support/ai-model-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Retorno de la inversión en IA",
+              "description": "Estima los beneficios y los costes de implantación durante el mismo periodo.",
+              "href": "https://ziontechgroup.com/zion-ai-roi-calculator/",
+              "source": "https://github.com/Zion-support/zion-ai-roi-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Objetivos de recuperación",
+              "description": "Distingue el tiempo necesario para restablecer el servicio (RTO) de la pérdida de datos que puede tolerar (RPO).",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "source": "https://github.com/Zion-support/rto-rpo-planner",
+              "language": "en"
+            },
+            {
+              "name": "Planificación de capacidad",
+              "description": "Compara la demanda prevista con la capacidad disponible de la infraestructura.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "source": "https://github.com/Zion-support/ai-capacity-planner",
+              "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "more-planning",
+          "title": "Otros recursos de planificación",
+          "intro": "Contrasta la estimación con otro escenario o consulta las opciones de implantación.",
+          "resources": [
+            {
+              "name": "Retorno de la inversión en cinco idiomas",
+              "description": "Abre la calculadora de ROI en español y compara dos escenarios para el mismo periodo.",
+              "href": "https://ziontechgroup.com/roi-calculator/es/"
+            },
+            {
+              "name": "Planes de implantación",
+              "description": "Consulta las opciones de implantación publicadas.",
+              "href": "https://ziontechgroup.com/en/plans/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Define la decisión",
+          "body": "Anota qué cambiará si la estimación respalda tu propuesta."
+        },
+        {
+          "title": "Utiliza un periodo común",
+          "body": "Convierte los datos semanales y anuales al mismo periodo antes de sumarlos o compararlos."
+        },
+        {
+          "title": "Prueba un segundo escenario",
+          "body": "Cambia un supuesto, como el número de participantes, y registra cuánto varía el resultado."
+        }
+      ],
+      "example": {
+        "title": "Una reunión semanal más corta",
+        "body": "Seis personas en una reunión de 30 minutos dedican en conjunto tres horas de trabajo. Cuatro reuniones suman doce horas. Si cada reunión dura 20 minutos, el total baja a ocho. El equipo recupera cuatro horas en esas cuatro reuniones."
+      }
+    },
+    "fr": {
+      "discoveryPath": "/fr/discovery/#dq",
+      "title": "Planifier les coûts, les effectifs et la reprise d’un projet informatique",
+      "description": "Choisissez parmi six ressources pour estimer le temps de réunion, les effectifs, les coûts des modèles, le retour sur investissement, la reprise et la capacité.",
+      "intro": "Partez de la décision à prendre. Comparez les effectifs en heures de travail, la consommation des modèles en jetons et les objectifs de reprise en unités de temps.",
+      "scope": "Les résultats sont des estimations. Validez vos hypothèses avec les responsables du budget et du service avant de prendre un engagement.",
+      "sections": [
+        {
+          "id": "planning-tools",
+          "title": "Choisir une ressource de planification",
+          "intro": "Repérez la question qui correspond à votre décision et conservez une copie des données utilisées.",
+          "resources": [
+            {
+              "name": "Coût des réunions",
+              "description": "Comparez la durée, la fréquence et le temps consacré par les participants.",
+              "href": "https://ziontechgroup.com/meeting-cost-calculator/",
+              "source": "https://github.com/Zion-support/meeting-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Effectifs informatiques",
+              "description": "Estimez le nombre d’heures de travail nécessaires pour couvrir la charge de l’équipe.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "source": "https://github.com/Zion-support/it-staffing-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Coûts des modèles d’IA",
+              "description": "Comparez la consommation et le prix unitaire de plusieurs modèles pour une même charge.",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "source": "https://github.com/Zion-support/ai-model-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Retour sur investissement de l’IA",
+              "description": "Estimez les bénéfices attendus et les coûts de mise en œuvre sur la même période.",
+              "href": "https://ziontechgroup.com/zion-ai-roi-calculator/",
+              "source": "https://github.com/Zion-support/zion-ai-roi-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Objectifs de reprise",
+              "description": "Distinguez le délai de rétablissement du service (RTO) de la perte de données qu’il peut tolérer (RPO).",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "source": "https://github.com/Zion-support/rto-rpo-planner",
+              "language": "en"
+            },
+            {
+              "name": "Planification de la capacité",
+              "description": "Comparez la demande prévue avec la capacité disponible de l’infrastructure.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "source": "https://github.com/Zion-support/ai-capacity-planner",
+              "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "more-planning",
+          "title": "Autres ressources de planification",
+          "intro": "Comparez votre estimation à un autre scénario ou consultez les options de mise en œuvre.",
+          "resources": [
+            {
+              "name": "Retour sur investissement en cinq langues",
+              "description": "Ouvrez le calculateur de retour sur investissement en français et comparez deux scénarios sur la même période.",
+              "href": "https://ziontechgroup.com/roi-calculator/fr/"
+            },
+            {
+              "name": "Offres de mise en œuvre",
+              "description": "Consultez les options de mise en œuvre publiées.",
+              "href": "https://ziontechgroup.com/en/plans/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Préciser la décision",
+          "body": "Notez ce qui changera si l’estimation justifie votre proposition."
+        },
+        {
+          "title": "Choisir une période commune",
+          "body": "Ramenez les données hebdomadaires et annuelles à la même période avant de les additionner ou de les comparer."
+        },
+        {
+          "title": "Tester un deuxième scénario",
+          "body": "Modifiez une hypothèse, par exemple le nombre de participants, puis notez l’effet sur le résultat."
+        }
+      ],
+      "example": {
+        "title": "Réduire la durée d’une réunion hebdomadaire",
+        "body": "Six personnes réunies pendant 30 minutes consacrent ensemble trois heures de travail à la réunion. Quatre réunions représentent douze heures. Si chacune dure 20 minutes, le total passe à huit heures, soit quatre heures gagnées sur ces quatre réunions."
+      }
+    },
+    "de": {
+      "discoveryPath": "/de/discovery/#dq",
+      "title": "Kosten, Personal und Wiederanlauf eines IT-Projekts planen",
+      "description": "Sechs Planungshilfen unterstützen die Schätzung von Besprechungszeit, Personalbedarf, Modellkosten, Kapitalrendite, Wiederherstellungszielen und Kapazität.",
+      "intro": "Beginnen Sie mit der anstehenden Entscheidung. Vergleichen Sie Personalvarianten in Arbeitsstunden, die Modellnutzung in Token und Wiederherstellungsziele in Zeiteinheiten.",
+      "scope": "Die Ergebnisse sind Planungsschätzungen. Stimmen Sie die Annahmen mit den Verantwortlichen für Budget und Betrieb ab, bevor Sie eine Zusage machen.",
+      "sections": [
+        {
+          "id": "planning-tools",
+          "title": "Eine Planungshilfe auswählen",
+          "intro": "Wählen Sie die Frage, die zu Ihrer Entscheidung passt, und bewahren Sie die verwendeten Eingabewerte auf.",
+          "resources": [
+            {
+              "name": "Kosten von Besprechungen",
+              "description": "Vergleichen Sie Dauer, Häufigkeit und Zeitaufwand der Teilnehmenden.",
+              "href": "https://ziontechgroup.com/meeting-cost-calculator/",
+              "source": "https://github.com/Zion-support/meeting-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Personalbedarf in der IT",
+              "description": "Schätzen Sie die Arbeitsstunden, die ein Team für sein Aufgabenvolumen benötigt.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "source": "https://github.com/Zion-support/it-staffing-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Kosten von KI-Modellen",
+              "description": "Vergleichen Sie Nutzung und Stückpreise verschiedener Modelle bei gleicher Arbeitslast.",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "source": "https://github.com/Zion-support/ai-model-cost-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Kapitalrendite eines KI-Projekts",
+              "description": "Schätzen Sie den erwarteten Nutzen und die Einführungskosten für denselben Zeitraum.",
+              "href": "https://ziontechgroup.com/zion-ai-roi-calculator/",
+              "source": "https://github.com/Zion-support/zion-ai-roi-calculator",
+              "language": "en"
+            },
+            {
+              "name": "Wiederherstellungsziele",
+              "description": "Unterscheiden Sie die Zeit bis zur Wiederherstellung des Dienstes (RTO) vom tolerierbaren Datenverlust (RPO).",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "source": "https://github.com/Zion-support/rto-rpo-planner",
+              "language": "en"
+            },
+            {
+              "name": "Kapazitätsplanung",
+              "description": "Vergleichen Sie den erwarteten Bedarf mit der verfügbaren Infrastrukturkapazität.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "source": "https://github.com/Zion-support/ai-capacity-planner",
+              "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "more-planning",
+          "title": "Weitere Planungshilfen",
+          "intro": "Vergleichen Sie die Schätzung mit einem weiteren Szenario oder prüfen Sie die Möglichkeiten zur Umsetzung.",
+          "resources": [
+            {
+              "name": "Kapitalrendite in fünf Sprachen",
+              "description": "Öffnen Sie den ROI-Rechner auf Deutsch und vergleichen Sie zwei Szenarien für denselben Zeitraum.",
+              "href": "https://ziontechgroup.com/roi-calculator/de/"
+            },
+            {
+              "name": "Angebote zur Umsetzung",
+              "description": "Sehen Sie sich die veröffentlichten Optionen zur Umsetzung an.",
+              "href": "https://ziontechgroup.com/en/plans/",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Die Entscheidung festhalten",
+          "body": "Notieren Sie, was sich ändert, wenn die Schätzung Ihren Vorschlag stützt."
+        },
+        {
+          "title": "Einen gemeinsamen Zeitraum wählen",
+          "body": "Rechnen Sie Wochen- und Jahreswerte vor dem Addieren oder Vergleichen auf denselben Zeitraum um."
+        },
+        {
+          "title": "Ein zweites Szenario prüfen",
+          "body": "Ändern Sie eine Annahme, etwa die Teilnehmerzahl, und halten Sie die Auswirkung auf das Ergebnis fest."
+        }
+      ],
+      "example": {
+        "title": "Eine kürzere wöchentliche Besprechung",
+        "body": "Sechs Personen wenden für eine Besprechung von 30 Minuten zusammen drei Arbeitsstunden auf. Vier Besprechungen ergeben zwölf Stunden. Dauert jede nur 20 Minuten, sinkt der Gesamtaufwand auf acht Stunden. Das Team gewinnt bei diesen vier Terminen vier Arbeitsstunden."
+      }
+    }
+  }
+}

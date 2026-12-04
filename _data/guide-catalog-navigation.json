@@ -1310,6 +1310,7 @@
     }
   },
   "relatedGuideIds": [
-    "form-builder-planning"
+    "form-builder-planning",
+    "calculator-planning"
   ]
 }
