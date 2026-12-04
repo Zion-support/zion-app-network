@@ -1,0 +1,27 @@
+{% assign archive = site.data.archive_tables %}
+{% assign table = archive.tables[page.table] %}
+{% assign ui = archive.locales[page.locale] %}
+{% assign copy = table.copy[page.locale] %}
+{% assign base = '/zion-app-network/' | append: table.stem %}
+<!doctype html>
+<html lang="{{ ui.lang }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ copy.title | escape }} | Zion Tech Group</title>
+<meta name="description" content="{{ copy.intro | escape }}">
+<link rel="canonical" href="https://ziontechgroup.com{{ base }}{{ ui.suffix }}.html">
+{% for pair in archive.locales %}{% assign other = pair[1] %}<link rel="alternate" hreflang="{{ other.lang }}" href="https://ziontechgroup.com{{ base }}{{ other.suffix }}.html">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com{{ base }}.html">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+</head>
+<body>
+<a class="skip" href="#apps">{{ ui.skip }}</a>
+<header><div class="wrap top"><a class="brand" href="{{ ui.href }}">Zion Tech Group</a>
+<nav aria-label="{{ ui.catalog }}"><a href="/{{ ui.prefix }}apps-network/">{{ ui.catalog }}</a><a href="/{{ page.locale }}/discovery/#dq">{{ ui.discovery }}</a></nav></div>
+<nav class="wrap languages" aria-label="{{ ui.language }}">{% for pair in archive.locales %}{% assign other = pair[1] %}<a href="{{ base }}{{ other.suffix }}.html" lang="{{ other.lang }}" hreflang="{{ other.lang }}"{% if other.lang == ui.lang %} aria-current="page"{% endif %}>{{ other.name }}</a>{% endfor %}</nav></header>
+<main class="wrap" id="apps" tabindex="-1"><h1>{{ copy.title | escape }}</h1>
+<p class="lead">{{ copy.intro | escape }}</p><p>{{ copy.example | escape }}</p>
+<table class="guide-table"><thead><tr><th scope="col">{{ ui.app }}</th><th scope="col">{{ ui.project }}</th><th scope="col">{{ ui.source }}</th></tr></thead>
+<tbody>{% for app in table.apps %}<tr><th scope="row">{{ app.name | escape }}</th><td>{% if app.href != '' %}<a href="{{ app.href | escape }}" aria-label="{{ ui.open }} · {{ app.name | escape }}">{{ ui.open }}</a>{% else %}{{ ui.source_only }}{% endif %}</td><td><a href="{{ app.repo | escape }}" aria-label="{{ ui.source }} · {{ app.name | escape }}">GitHub</a></td></tr>{% endfor %}</tbody></table>
+</main><footer><div class="wrap"><nav aria-label="Zion Tech Group"><a href="/{{ ui.prefix }}apps-network/">{{ ui.catalog }}</a><a href="https://github.com/Zion-support/zion-app-network/blob/main/NETWORK.md">{{ ui.history }}</a><a href="mailto:commercial@ziontechgroup.com">{{ ui.contact }}</a></nav></div></footer>
+</body></html>
