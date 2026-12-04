@@ -24,7 +24,7 @@ Banking, Insurance, Pharma, Education, Media & Entertainment, Energy & Utilities
 - Homepage spotlights: [APP_NETWORK_SPOTLIGHT_CREATIVE_MEDIA.md](https://github.com/Zion-support/zion-support.github.io/blob/main/APP_NETWORK_SPOTLIGHT_CREATIVE_MEDIA.md) · [APP_NETWORK_SPOTLIGHT_INDUSTRY_SUITES.md](https://github.com/Zion-support/zion-support.github.io/blob/main/APP_NETWORK_SPOTLIGHT_INDUSTRY_SUITES.md)
 - Network spotlights: [spotlights/creative-media.md](https://github.com/Zion-support/zion-network/blob/main/spotlights/creative-media.md) · [spotlights/industry-verticals.md](https://github.com/Zion-support/zion-network/blob/main/spotlights/industry-verticals.md)
 - Master index: [APPS_INDEX.md](./APPS_INDEX.md) · [CATALOG.md](./CATALOG.md) · [INTERLINKS.md](./INTERLINKS.md)
-- 🏠 https://ziontechgroup.com · 🔎 Discovery $99: https://ziontechgroup.com/discovery/
+- 🏠 https://ziontechgroup.com · 🔎 Free online Discovery · https://ziontechgroup.com/en/discovery/#dq
 
 ---
 © 2026 Zion Tech Group

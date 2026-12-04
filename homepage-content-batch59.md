@@ -3,7 +3,7 @@
 Copy-paste ready blocks for https://ziontechgroup.com (homepage + /tools/). Live showcase: https://ziontechgroup.com/zion-app-network/app-network-batch59-sept27.html
 
 ## Hero blurb
-**New: Manufacturing & Industrial Ops AI.** Six interlinked apps that schedule, inspect, maintain, measure, de-risk and decarbonize your factory — from [Zion Tech Group](https://ziontechgroup.com/). Start with a [$99 Discovery](https://ziontechgroup.com/discovery/) or see [plans & pricing](https://ziontechgroup.com/en/plans/).
+**New: Manufacturing & Industrial Ops AI.** Six interlinked apps that schedule, inspect, maintain, measure, de-risk and decarbonize your factory — from [Zion Tech Group](https://ziontechgroup.com/). Start with [free online Discovery](https://ziontechgroup.com/en/discovery/#dq) or see [plans & pricing](https://ziontechgroup.com/en/plans/).
 
 ## App cards
 - **Production Schedule AI** — Constraint-based scheduling, changeover optimization, order prioritization. → https://ziontechgroup.com/production-schedule-ai/
