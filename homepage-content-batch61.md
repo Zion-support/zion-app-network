@@ -12,7 +12,7 @@ Six AI apps that lift RevPAR, delight guests and cut waste:
 - 🍽️ [Restaurant Waste Reducer](https://ziontechgroup.com/restaurant-waste-reducer/) — cut food cost 10–20%
 - 🛡️ [Travel Risk Monitor](https://ziontechgroup.com/travel-risk-monitor/) — duty-of-care, automated
 
-CTA: Start with a **$99 AI Discovery** → https://ziontechgroup.com/discovery/ · See plans → https://ziontechgroup.com/en/plans/
+CTA: Start with **free online Discovery** → https://ziontechgroup.com/en/discovery/#dq · See plans → https://ziontechgroup.com/en/plans/
 
 ## Hero block (PT-BR)
 **Novidade: Suíte de IA para Hotelaria & Turismo — Batch 61**
@@ -28,7 +28,7 @@ CTA: Comece com um **Discovery de IA por R$99** → https://ziontechgroup.com/di
 
 ## SEO meta
 - Title: Hospitality & Travel AI Apps — Hotel Pricing, Guest Experience, Demand Forecasting | Zion Tech Group
-- Description: Six new AI apps for hospitality: dynamic hotel pricing, guest messaging, itinerary building, event demand forecasting, restaurant waste reduction and travel risk monitoring. Start with a $99 AI Discovery.
+- Description: Six new AI apps for hospitality: dynamic hotel pricing, guest messaging, itinerary building, event demand forecasting, restaurant waste reduction and travel risk monitoring. Start with free online Discovery.
 - Keywords: hotel revenue management AI, guest experience automation, travel itinerary AI, event demand forecasting, restaurant food waste AI, travel risk management
 
 ## Social copy
