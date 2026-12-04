@@ -89,7 +89,8 @@
       "operational_planning": "/apps/operational-planning-tools.html",
       "showcase": "/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html",
+      "all_apps": "/apps-network/"
     },
     "pt": {
       "home": "/pt/",
@@ -117,7 +118,8 @@
       "operational_planning": "/pt/apps/operational-planning-tools.html",
       "showcase": "/pt/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html",
+      "all_apps": "/pt/apps-network/"
     },
     "es": {
       "home": "/es/",
@@ -145,7 +147,8 @@
       "operational_planning": "/es/apps/operational-planning-tools.html",
       "showcase": "/es/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html",
+      "all_apps": "/es/apps-network/"
     },
     "fr": {
       "home": "/fr/",
@@ -173,7 +176,8 @@
       "operational_planning": "/fr/apps/operational-planning-tools.html",
       "showcase": "/fr/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html",
+      "all_apps": "/fr/apps-network/"
     },
     "de": {
       "home": "/de/",
@@ -201,7 +205,8 @@
       "operational_planning": "/de/apps/operational-planning-tools.html",
       "showcase": "/de/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html",
+      "all_apps": "/de/apps-network/"
     }
   },
   "locales": {
@@ -217,7 +222,8 @@
         "catalog": "App catalog",
         "guides": "Guide collections",
         "discovery": "Free Discovery",
-        "directory": "Network directory"
+        "directory": "Network directory",
+        "all_apps": "Explore all apps by category"
       },
       "eyebrow": "Zion App Network",
       "title": "Turn your next IT task into a clear plan.",
@@ -363,9 +369,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "SLA downtime and credits",
-          "description": "Compare permitted downtime with an outage scenario and calculate illustrative credits. Uses a simple linear model; contractual caps, tiers and exclusions require separate review.",
-          "label": "Calculate a scenario"
+          "title": "How much downtime fits your SLA?",
+          "description": "A service covered around the clock for 30 days has 720 covered hours. At 99.9% availability, its downtime budget is 43.2 minutes. If an incident lasts one hour, 16.8 minutes exceed the budget. Enter the hours covered by your agreement before estimating a credit.",
+          "label": "Check the downtime budget"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -438,7 +444,8 @@
         "catalog": "Catálogo de apps",
         "guides": "Coleções de guias",
         "discovery": "Discovery gratuito",
-        "directory": "Diretório da rede"
+        "directory": "Diretório da rede",
+        "all_apps": "Explorar todos os apps por categoria"
       },
       "eyebrow": "Rede de Apps Zion",
       "title": "Transforme sua próxima tarefa de TI em um plano claro.",
@@ -584,9 +591,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "Indisponibilidade e créditos de SLA",
-          "description": "Compare a indisponibilidade permitida com um cenário de interrupção e calcule créditos ilustrativos. O modelo é linear; limites, faixas e exclusões do contrato precisam de revisão separada.",
-          "label": "Calcular um cenário"
+          "title": "Quanto tempo de indisponibilidade seu SLA permite?",
+          "description": "Um serviço com cobertura de 24 horas por dia durante 30 dias soma 720 horas. Com meta de 99,9% de disponibilidade, o limite é de 43,2 minutos. Uma interrupção de uma hora ultrapassa esse limite em 16,8 minutos. Confira o período de cobertura do contrato antes de estimar um crédito.",
+          "label": "Calcular o limite de indisponibilidade"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -659,7 +666,8 @@
         "catalog": "Catálogo de apps",
         "guides": "Colecciones de guías",
         "discovery": "Discovery gratuito",
-        "directory": "Directorio de la red"
+        "directory": "Directorio de la red",
+        "all_apps": "Explorar todas las aplicaciones por categoría"
       },
       "eyebrow": "Red de Apps Zion",
       "title": "Convierta su próxima tarea de TI en un plan claro.",
@@ -805,9 +813,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "Inactividad y créditos de SLA",
-          "description": "Compare la inactividad permitida con un escenario de interrupción y calcule créditos ilustrativos. El modelo es lineal; los límites, tramos y exclusiones del contrato requieren revisión por separado.",
-          "label": "Calcular un escenario"
+          "title": "¿Cuánto tiempo de inactividad permite su SLA?",
+          "description": "Un servicio con cobertura continua durante 30 días suma 720 horas. Con un objetivo de disponibilidad del 99,9 %, admite 43,2 minutos de inactividad. Una interrupción de una hora supera ese límite en 16,8 minutos. Compruebe el período cubierto por el contrato antes de estimar un crédito.",
+          "label": "Calcular el tiempo de inactividad permitido"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -880,7 +888,8 @@
         "catalog": "Catalogue d’apps",
         "guides": "Collections de guides",
         "discovery": "Discovery gratuit",
-        "directory": "Annuaire du réseau"
+        "directory": "Annuaire du réseau",
+        "all_apps": "Parcourir toutes les applications par catégorie"
       },
       "eyebrow": "Réseau d’apps Zion",
       "title": "Donnez un cap clair à votre prochaine tâche IT.",
@@ -1026,9 +1035,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "Indisponibilité et crédits SLA",
-          "description": "Comparez l’indisponibilité autorisée à un scénario de panne et calculez des crédits indicatifs. Le modèle est linéaire ; les plafonds, paliers et exclusions du contrat demandent un examen distinct.",
-          "label": "Calculer un scénario"
+          "title": "Quelle durée d’indisponibilité votre SLA autorise-t-il ?",
+          "description": "Un service couvert en continu pendant 30 jours totalise 720 heures. Un objectif de disponibilité de 99,9 % autorise 43,2 minutes d’arrêt. Une interruption d’une heure dépasse ce seuil de 16,8 minutes. Vérifiez la période couverte par votre contrat avant d’estimer un avoir.",
+          "label": "Calculer la durée d’arrêt autorisée"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -1101,7 +1110,8 @@
         "catalog": "App-Katalog",
         "guides": "Leitfadensammlungen",
         "discovery": "Kostenloses Discovery",
-        "directory": "Netzwerkverzeichnis"
+        "directory": "Netzwerkverzeichnis",
+        "all_apps": "Alle Apps nach Kategorie durchsuchen"
       },
       "eyebrow": "Zion App-Netzwerk",
       "title": "Planen Sie den nächsten Schritt für Ihre IT.",
@@ -1247,9 +1257,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "Ausfallzeiten und SLA-Gutschriften",
-          "description": "Vergleichen Sie zulässige Ausfallzeiten mit einem Störungsszenario und berechnen Sie beispielhafte Gutschriften. Das Modell ist linear; Vertragsobergrenzen, Staffelungen und Ausschlüsse müssen gesondert geprüft werden.",
-          "label": "Szenario berechnen"
+          "title": "Wie viel Ausfallzeit erlaubt Ihr SLA?",
+          "description": "Bei durchgehender Abdeckung über 30 Tage beträgt die vereinbarte Betriebszeit 720 Stunden. Bei 99,9 % Verfügbarkeit dürfen davon 43,2 Minuten ausfallen. Eine einstündige Störung überschreitet dieses Zeitbudget um 16,8 Minuten. Prüfen Sie den vertraglichen Abrechnungszeitraum, bevor Sie eine Gutschrift berechnen.",
+          "label": "Zulässige Ausfallzeit berechnen"
         },
         {
           "id": "ai-governance-self-assessment",
