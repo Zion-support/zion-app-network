@@ -97,13 +97,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(prefix+'apps/',hrefs)
                 self.assertEqual([a['href'] for a in p.find('a') if a.get('class') == 'brand'], [f'/{locale}/'])
                 english_discovery = locale == 'en' and model['id'] in {'service-request', 'catalog-navigation', 'asset-return-verification'}
-                discovery_path = model['locales'][locale].get('discoveryPath', prefix+'discovery/')
+                discovery_path = model['locales'][locale].get('discoveryPath', f'/{locale}/discovery/')
                 if english_discovery:
                     self.assertEqual(discovery_path, '/en/discovery/')
                 self.assertIn(discovery_path,hrefs)
+                anchors = p.find('a')
+                self.assertEqual(sum(a['href']==discovery_path for a in anchors),3)
+                if locale == 'en':
+                    self.assertNotIn('/discovery/',hrefs)
                 if english_discovery:
-                    anchors = p.find('a')
-                    self.assertEqual(sum(a['href']==discovery_path for a in anchors),3)
                     absolute_links = [a.get('hreflang') for a in anchors if a['href']==guides.ORIGIN+discovery_path]
                     expected = [] if model['id'] == 'asset-return-verification' else ['en']
                     self.assertEqual(absolute_links, expected)
