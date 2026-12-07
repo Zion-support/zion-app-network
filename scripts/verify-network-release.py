@@ -107,6 +107,7 @@ def run(site, release_sha='', source_run_id=''):
                 destinations = {site + localized_discovery(i)}
                 destinations.update(site + path for group_name, language, path in ALIASES
                                     if group_name == 'discovery' and language == i)
+                destinations.update({destination + '#dq' for destination in destinations})
                 if destinations.isdisjoint(urls): issues.append('Missing localized Discovery link')
                 if group=='field' and 'data-field-evidence-gates=' not in text: issues.append('Missing evidence gates')
                 if group=='batch' and site+FIELD[i] not in urls: issues.append('Missing field guide interlink')
