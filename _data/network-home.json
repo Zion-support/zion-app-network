@@ -89,7 +89,8 @@
       "operational_planning": "/apps/operational-planning-tools.html",
       "showcase": "/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html",
+      "all_apps": "/apps-network/"
     },
     "pt": {
       "home": "/pt/",
@@ -117,7 +118,8 @@
       "operational_planning": "/pt/apps/operational-planning-tools.html",
       "showcase": "/pt/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html",
+      "all_apps": "/pt/apps-network/"
     },
     "es": {
       "home": "/es/",
@@ -145,7 +147,8 @@
       "operational_planning": "/es/apps/operational-planning-tools.html",
       "showcase": "/es/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html",
+      "all_apps": "/es/apps-network/"
     },
     "fr": {
       "home": "/fr/",
@@ -173,7 +176,8 @@
       "operational_planning": "/fr/apps/operational-planning-tools.html",
       "showcase": "/fr/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html",
+      "all_apps": "/fr/apps-network/"
     },
     "de": {
       "home": "/de/",
@@ -201,7 +205,8 @@
       "operational_planning": "/de/apps/operational-planning-tools.html",
       "showcase": "/de/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html"
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html",
+      "all_apps": "/de/apps-network/"
     }
   },
   "locales": {
@@ -217,7 +222,8 @@
         "catalog": "App catalog",
         "guides": "Guide collections",
         "discovery": "Free Discovery",
-        "directory": "Network directory"
+        "directory": "Network directory",
+        "all_apps": "Explore all apps by category"
       },
       "eyebrow": "Zion App Network",
       "title": "Turn your next IT task into a clear plan.",
@@ -318,7 +324,7 @@
           "heading_id": "field-quote-readiness-title",
           "route": "field_quote",
           "title": "Field quote preparation",
-          "description": "List supplier and labor costs, travel, freight, local taxes and import charges separately, with currency, validity and exclusions. Confirm the cost evidence before requesting a formal quote.",
+          "description": "List supplier and labor costs, travel, freight, local taxes and import charges separately, with currency, validity and exclusions. Confirm the cost evidence before requesting a formal quote. Example: for existing CAT6 links, request per-link results, a technical report, the certifier model and calibration status, and a visual rack inspection. Quote installation, relocation or repair separately.",
           "label": "Prepare the quote inputs"
         },
         {
@@ -363,9 +369,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "SLA downtime and credits",
-          "description": "Compare permitted downtime with an outage scenario and calculate illustrative credits. Uses a simple linear model; contractual caps, tiers and exclusions require separate review.",
-          "label": "Calculate a scenario"
+          "title": "How much downtime fits your SLA?",
+          "description": "A service covered around the clock for 30 days has 720 covered hours. At 99.9% availability, its downtime budget is 43.2 minutes. If an incident lasts one hour, 16.8 minutes exceed the budget. Enter the hours covered by your agreement before estimating a credit.",
+          "label": "Check the downtime budget"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -419,7 +425,7 @@
       "language_title": "Find your starting point in your language.",
       "language_intro": "Choose a translated starting point and follow the links to useful tools and guides.",
       "discovery_title": "Not sure where to begin?",
-      "discovery_intro": "Start with free online Discovery. Describe a process and view a report with suggested next steps.",
+      "discovery_intro": "Start with free online Discovery, with no card or meeting required. Describe a process and view a report with suggested next steps.",
       "discovery_note": "Your report appears immediately in the browser. Email delivery is requested for you and commercial@ziontechgroup.com; check whether the page confirms provider acceptance or offers a manual alternative.",
       "footer_summary": "Choose a resource, review its scope and agree on the next step with your team.",
       "footer_nav_label": "Footer navigation",
@@ -438,7 +444,8 @@
         "catalog": "Catálogo de apps",
         "guides": "Coleções de guias",
         "discovery": "Discovery gratuito",
-        "directory": "Diretório da rede"
+        "directory": "Diretório da rede",
+        "all_apps": "Explorar todos os apps por categoria"
       },
       "eyebrow": "Rede de Apps Zion",
       "title": "Transforme sua próxima tarefa de TI em um plano claro.",
@@ -539,7 +546,7 @@
           "heading_id": "field-quote-readiness-title",
           "route": "field_quote",
           "title": "Preparação de cotação de campo",
-          "description": "Discrimine custos de fornecedor e mão de obra, viagens, frete, tributos locais e importação, com moeda, validade e exclusões. Confirme as evidências dos custos antes de solicitar a cotação formal.",
+          "description": "Discrimine custos de fornecedor e mão de obra, viagens, frete, tributos locais e importação, com moeda, validade e exclusões. Confirme as evidências dos custos antes de solicitar a cotação formal. Exemplo: para enlaces CAT6 existentes, solicite resultados por enlace, laudo técnico, modelo e situação da calibração do certificador, além de inspeção visual do rack. Cote instalação, remanejamento ou reparo separadamente.",
           "label": "Preparar os dados da cotação"
         },
         {
@@ -584,9 +591,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "Indisponibilidade e créditos de SLA",
-          "description": "Compare a indisponibilidade permitida com um cenário de interrupção e calcule créditos ilustrativos. O modelo é linear; limites, faixas e exclusões do contrato precisam de revisão separada.",
-          "label": "Calcular um cenário"
+          "title": "Quanto tempo de indisponibilidade seu SLA permite?",
+          "description": "Um serviço com cobertura de 24 horas por dia durante 30 dias soma 720 horas. Com meta de 99,9% de disponibilidade, o limite é de 43,2 minutos. Uma interrupção de uma hora ultrapassa esse limite em 16,8 minutos. Confira o período de cobertura do contrato antes de estimar um crédito.",
+          "label": "Calcular o limite de indisponibilidade"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -640,7 +647,7 @@
       "language_title": "Encontre o ponto de partida no seu idioma.",
       "language_intro": "Escolha um ponto de partida traduzido e siga os links para ferramentas e guias úteis.",
       "discovery_title": "Ainda não sabe por onde começar?",
-      "discovery_intro": "Comece pelo Discovery gratuito e online. Descreva um processo e visualize um relatório com sugestões de próximos passos.",
+      "discovery_intro": "Comece pelo Discovery gratuito e online, sem cartão e sem reunião obrigatória. Descreva um processo e visualize um relatório com sugestões de próximos passos.",
       "discovery_note": "O relatório aparece imediatamente no navegador. O envio por e-mail é solicitado para você e commercial@ziontechgroup.com; confira se a página confirma a aceitação pelo provedor ou oferece uma alternativa manual.",
       "footer_summary": "Escolha um recurso, confira o escopo e combine o próximo passo com sua equipe.",
       "footer_nav_label": "Navegação do rodapé",
@@ -659,7 +666,8 @@
         "catalog": "Catálogo de apps",
         "guides": "Colecciones de guías",
         "discovery": "Discovery gratuito",
-        "directory": "Directorio de la red"
+        "directory": "Directorio de la red",
+        "all_apps": "Explorar todas las aplicaciones por categoría"
       },
       "eyebrow": "Red de Apps Zion",
       "title": "Convierta su próxima tarea de TI en un plan claro.",
@@ -760,7 +768,7 @@
           "heading_id": "field-quote-readiness-title",
           "route": "field_quote",
           "title": "Preparación de presupuesto de campo",
-          "description": "Desglose los costos del proveedor y de mano de obra, viajes, transporte, impuestos locales e importación, con moneda, vigencia y exclusiones. Confirme las evidencias de costos antes de solicitar una cotización formal.",
+          "description": "Desglose los costos del proveedor y de mano de obra, viajes, transporte, impuestos locales e importación, con moneda, vigencia y exclusiones. Confirme las evidencias de costos antes de solicitar una cotización formal. Ejemplo: para enlaces CAT6 existentes, solicite resultados por enlace, informe técnico, modelo y estado de calibración del certificador, además de una inspección visual del rack. Presupueste instalación, reorganización o reparación por separado.",
           "label": "Preparar los datos del presupuesto"
         },
         {
@@ -805,9 +813,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "Inactividad y créditos de SLA",
-          "description": "Compare la inactividad permitida con un escenario de interrupción y calcule créditos ilustrativos. El modelo es lineal; los límites, tramos y exclusiones del contrato requieren revisión por separado.",
-          "label": "Calcular un escenario"
+          "title": "¿Cuánto tiempo de inactividad permite su SLA?",
+          "description": "Un servicio con cobertura continua durante 30 días suma 720 horas. Con un objetivo de disponibilidad del 99,9 %, admite 43,2 minutos de inactividad. Una interrupción de una hora supera ese límite en 16,8 minutos. Compruebe el período cubierto por el contrato antes de estimar un crédito.",
+          "label": "Calcular el tiempo de inactividad permitido"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -861,7 +869,7 @@
       "language_title": "Encuentre su punto de partida en su idioma.",
       "language_intro": "Elija un punto de partida traducido y siga los enlaces a herramientas y guías útiles.",
       "discovery_title": "¿Aún no sabe por dónde empezar?",
-      "discovery_intro": "Empiece con Discovery gratuito y online. Describa un proceso y consulte un informe con sugerencias para los siguientes pasos.",
+      "discovery_intro": "Empiece con Discovery gratuito y online, sin tarjeta ni reunión obligatoria. Describa un proceso y consulte un informe con sugerencias para los siguientes pasos.",
       "discovery_note": "El informe aparece de inmediato en el navegador. Se solicita el envío por correo para usted y commercial@ziontechgroup.com; compruebe si la página confirma la aceptación del proveedor u ofrece una alternativa manual.",
       "footer_summary": "Elija un recurso, revise su alcance y acuerde el siguiente paso con su equipo.",
       "footer_nav_label": "Navegación del pie de página",
@@ -880,7 +888,8 @@
         "catalog": "Catalogue d’apps",
         "guides": "Collections de guides",
         "discovery": "Discovery gratuit",
-        "directory": "Annuaire du réseau"
+        "directory": "Annuaire du réseau",
+        "all_apps": "Parcourir toutes les applications par catégorie"
       },
       "eyebrow": "Réseau d’apps Zion",
       "title": "Donnez un cap clair à votre prochaine tâche IT.",
@@ -981,7 +990,7 @@
           "heading_id": "field-quote-readiness-title",
           "route": "field_quote",
           "title": "Préparation d’un devis d’intervention",
-          "description": "Détaillez séparément les coûts du fournisseur et de main-d’œuvre, les déplacements, le transport, les taxes locales et les frais d’importation, avec devise, validité et exclusions. Vérifiez les justificatifs avant de demander un devis formel.",
+          "description": "Détaillez séparément les coûts du fournisseur et de main-d’œuvre, les déplacements, le transport, les taxes locales et les frais d’importation, avec devise, validité et exclusions. Vérifiez les justificatifs avant de demander un devis formel. Exemple : pour des liaisons CAT6 existantes, demandez les résultats par liaison, un rapport technique, le modèle et l’état d’étalonnage du testeur de certification, ainsi qu’une inspection visuelle de la baie. Chiffrez séparément toute installation, réorganisation ou réparation.",
           "label": "Préparer les éléments du devis"
         },
         {
@@ -1026,9 +1035,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "Indisponibilité et crédits SLA",
-          "description": "Comparez l’indisponibilité autorisée à un scénario de panne et calculez des crédits indicatifs. Le modèle est linéaire ; les plafonds, paliers et exclusions du contrat demandent un examen distinct.",
-          "label": "Calculer un scénario"
+          "title": "Quelle durée d’indisponibilité votre SLA autorise-t-il ?",
+          "description": "Un service couvert en continu pendant 30 jours totalise 720 heures. Un objectif de disponibilité de 99,9 % autorise 43,2 minutes d’arrêt. Une interruption d’une heure dépasse ce seuil de 16,8 minutes. Vérifiez la période couverte par votre contrat avant d’estimer un avoir.",
+          "label": "Calculer la durée d’arrêt autorisée"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -1082,7 +1091,7 @@
       "language_title": "Trouvez votre point de départ dans votre langue.",
       "language_intro": "Choisissez un point de départ traduit et suivez les liens vers des outils et guides utiles.",
       "discovery_title": "Vous hésitez sur le point de départ ?",
-      "discovery_intro": "Commencez par Discovery gratuit en ligne. Décrivez un processus et consultez un rapport proposant les prochaines étapes.",
+      "discovery_intro": "Commencez par Discovery gratuit en ligne, sans carte bancaire ni rendez-vous obligatoire. Décrivez un processus et consultez un rapport proposant les prochaines étapes.",
       "discovery_note": "Le rapport apparaît immédiatement dans le navigateur. Son envoi par e-mail est demandé pour vous et commercial@ziontechgroup.com ; vérifiez si la page confirme l’acceptation du prestataire ou propose une solution manuelle.",
       "footer_summary": "Choisissez une ressource, vérifiez son périmètre et convenez de la prochaine étape avec votre équipe.",
       "footer_nav_label": "Navigation de pied de page",
@@ -1101,7 +1110,8 @@
         "catalog": "App-Katalog",
         "guides": "Leitfadensammlungen",
         "discovery": "Kostenloses Discovery",
-        "directory": "Netzwerkverzeichnis"
+        "directory": "Netzwerkverzeichnis",
+        "all_apps": "Alle Apps nach Kategorie durchsuchen"
       },
       "eyebrow": "Zion App-Netzwerk",
       "title": "Planen Sie den nächsten Schritt für Ihre IT.",
@@ -1202,7 +1212,7 @@
           "heading_id": "field-quote-readiness-title",
           "route": "field_quote",
           "title": "Vorbereitung eines Serviceangebots",
-          "description": "Führen Sie Lieferanten- und Arbeitskosten, Reisen, Fracht, lokale Steuern und Einfuhrkosten getrennt auf, einschließlich Währung, Gültigkeit und Ausschlüssen. Prüfen Sie die Kostennachweise, bevor Sie ein verbindliches Angebot anfordern.",
+          "description": "Führen Sie Lieferanten- und Arbeitskosten, Reisen, Fracht, lokale Steuern und Einfuhrkosten getrennt auf, einschließlich Währung, Gültigkeit und Ausschlüssen. Prüfen Sie die Kostennachweise, bevor Sie ein verbindliches Angebot anfordern. Beispiel: Fordern Sie für vorhandene CAT6-Strecken Einzelergebnisse, einen Prüfbericht, Modell und Kalibrierstatus des Zertifizierungsgeräts sowie eine Sichtprüfung des Racks an. Lassen Sie Installation, Umbauten oder Reparatur separat anbieten.",
           "label": "Angebotsgrundlagen vorbereiten"
         },
         {
@@ -1247,9 +1257,9 @@
         {
           "id": "sla-planning-calculator",
           "route": "sla_calculator",
-          "title": "Ausfallzeiten und SLA-Gutschriften",
-          "description": "Vergleichen Sie zulässige Ausfallzeiten mit einem Störungsszenario und berechnen Sie beispielhafte Gutschriften. Das Modell ist linear; Vertragsobergrenzen, Staffelungen und Ausschlüsse müssen gesondert geprüft werden.",
-          "label": "Szenario berechnen"
+          "title": "Wie viel Ausfallzeit erlaubt Ihr SLA?",
+          "description": "Bei durchgehender Abdeckung über 30 Tage beträgt die vereinbarte Betriebszeit 720 Stunden. Bei 99,9 % Verfügbarkeit dürfen davon 43,2 Minuten ausfallen. Eine einstündige Störung überschreitet dieses Zeitbudget um 16,8 Minuten. Prüfen Sie den vertraglichen Abrechnungszeitraum, bevor Sie eine Gutschrift berechnen.",
+          "label": "Zulässige Ausfallzeit berechnen"
         },
         {
           "id": "ai-governance-self-assessment",
@@ -1303,7 +1313,7 @@
       "language_title": "Finden Sie Ihren Einstieg in Ihrer Sprache.",
       "language_intro": "Wählen Sie einen übersetzten Einstieg und folgen Sie den Links zu hilfreichen Werkzeugen und Leitfäden.",
       "discovery_title": "Sie wissen noch nicht, wo Sie beginnen sollen?",
-      "discovery_intro": "Starten Sie mit dem kostenlosen Online-Discovery. Beschreiben Sie einen Prozess und lesen Sie einen Bericht mit Vorschlägen für die nächsten Schritte.",
+      "discovery_intro": "Starten Sie mit dem kostenlosen Online-Discovery, ohne Kreditkarte und ohne verpflichtenden Termin. Beschreiben Sie einen Prozess und lesen Sie einen Bericht mit Vorschlägen für die nächsten Schritte.",
       "discovery_note": "Der Bericht erscheint sofort im Browser. Der E-Mail-Versand an Sie und commercial@ziontechgroup.com wird angefordert; prüfen Sie, ob die Seite die Annahme durch den Anbieter bestätigt oder eine manuelle Alternative anbietet.",
       "footer_summary": "Wählen Sie eine Ressource, prüfen Sie deren Umfang und vereinbaren Sie im Team den nächsten Schritt.",
       "footer_nav_label": "Fußzeilennavigation",

@@ -1,0 +1,280 @@
+{
+  "locales": {
+    "en": {
+      "name": "English",
+      "language": "Language",
+      "catalog": "Apps catalog",
+      "discovery": "Free online Discovery",
+      "app": "Application",
+      "project": "Project page",
+      "source": "Source repository",
+      "open": "Open page",
+      "source_only": "Source only",
+      "history": "Historical network directory",
+      "contact": "Contact Zion",
+      "skip": "Skip to the apps",
+      "lang": "en",
+      "prefix": "",
+      "suffix": "",
+      "href": "/en/"
+    },
+    "pt": {
+      "name": "Português",
+      "language": "Idioma",
+      "catalog": "Catálogo de apps",
+      "discovery": "Discovery online gratuito",
+      "app": "Aplicação",
+      "project": "Página do projeto",
+      "source": "Repositório de código",
+      "open": "Abrir página",
+      "source_only": "Apenas código-fonte",
+      "history": "Diretório histórico da rede",
+      "contact": "Falar com a Zion",
+      "skip": "Ir para os apps",
+      "lang": "pt-BR",
+      "prefix": "pt/",
+      "suffix": "-pt",
+      "href": "/pt/"
+    },
+    "es": {
+      "name": "Español",
+      "language": "Idioma",
+      "catalog": "Catálogo de aplicaciones",
+      "discovery": "Discovery gratuito en línea",
+      "app": "Aplicación",
+      "project": "Página del proyecto",
+      "source": "Repositorio de código",
+      "open": "Abrir página",
+      "source_only": "Solo código fuente",
+      "history": "Directorio histórico de la red",
+      "contact": "Contactar con Zion",
+      "skip": "Ir a las aplicaciones",
+      "lang": "es",
+      "prefix": "es/",
+      "suffix": "-es",
+      "href": "/es/"
+    },
+    "fr": {
+      "name": "Français",
+      "language": "Langue",
+      "catalog": "Catalogue des applications",
+      "discovery": "Discovery gratuit en ligne",
+      "app": "Application",
+      "project": "Page du projet",
+      "source": "Dépôt de code",
+      "open": "Ouvrir la page",
+      "source_only": "Code source uniquement",
+      "history": "Répertoire historique du réseau",
+      "contact": "Contacter Zion",
+      "skip": "Accéder aux applications",
+      "lang": "fr",
+      "prefix": "fr/",
+      "suffix": "-fr",
+      "href": "/fr/"
+    },
+    "de": {
+      "name": "Deutsch",
+      "language": "Sprache",
+      "catalog": "App-Katalog",
+      "discovery": "Kostenloser Online-Discovery-Fragebogen",
+      "app": "Anwendung",
+      "project": "Projektseite",
+      "source": "Quellcode-Repository",
+      "open": "Seite öffnen",
+      "source_only": "Nur Quellcode",
+      "history": "Historisches Netzwerkverzeichnis",
+      "contact": "Zion kontaktieren",
+      "skip": "Zu den Apps springen",
+      "lang": "de",
+      "prefix": "de/",
+      "suffix": "-de",
+      "href": "/de/"
+    }
+  },
+  "tables": {
+    "batch31": {
+      "stem": "app-network-batch31-sept24",
+      "copy": {
+        "en": {
+          "title": "Product content, sales and field scheduling",
+          "intro": "The 24 September 2026 catalog listed twelve projects in a network of 772 repositories, including 495 AI apps and 277 field-service repositories.",
+          "example": "For a field visit, compare Field Tech Scheduler with AI Smart Hands Scheduler. Check which project records the site, time zone and technician availability before choosing a trial."
+        },
+        "pt": {
+          "title": "Conteúdo de produto, vendas e agendamento de campo",
+          "intro": "O catálogo de 24 de setembro de 2026 reuniu doze projetos em uma rede de 772 repositórios, dos quais 495 eram de apps de IA e 277 de serviços de campo.",
+          "example": "Para planejar uma visita, compare o Field Tech Scheduler com o AI Smart Hands Scheduler. Verifique qual projeto registra o local, o fuso horário e a disponibilidade do técnico antes de iniciar um teste."
+        },
+        "es": {
+          "title": "Contenido de producto, ventas y programación de visitas",
+          "intro": "El catálogo del 24 de septiembre de 2026 reunió doce proyectos en una red de 772 repositorios, con 495 aplicaciones de IA y 277 repositorios de servicios de campo.",
+          "example": "Para planificar una visita, compare Field Tech Scheduler con AI Smart Hands Scheduler. Compruebe cuál registra el lugar, la zona horaria y la disponibilidad del técnico antes de iniciar una prueba."
+        },
+        "fr": {
+          "title": "Contenu produit, ventes et planification des interventions",
+          "intro": "Le catalogue du 24 septembre 2026 recensait douze projets dans un réseau de 772 dépôts, dont 495 pour les applications d’IA et 277 pour les interventions sur site.",
+          "example": "Pour préparer une intervention, comparez Field Tech Scheduler et AI Smart Hands Scheduler. Vérifiez quel projet consigne le site, le fuseau horaire et la disponibilité du technicien avant de lancer un essai."
+        },
+        "de": {
+          "title": "Produkttexte, Vertrieb und Einsatzplanung",
+          "intro": "Der Katalog vom 24. September 2026 führte zwölf Projekte in einem Netzwerk von 772 Repositories auf. Davon entfielen 495 auf KI-Apps und 277 auf den Außendienst.",
+          "example": "Vergleichen Sie für einen Einsatz Field Tech Scheduler und AI Smart Hands Scheduler. Prüfen Sie vor einem Test, welches Projekt Standort, Zeitzone und Verfügbarkeit der Fachkraft erfasst."
+        }
+      },
+      "apps": [
+        {
+          "name": "AI Product Description Writer",
+          "href": "https://ziontechgroup.com/ai-product-description-writer/",
+          "repo": "https://github.com/Zion-support/ai-product-description-writer"
+        },
+        {
+          "name": "Lead Score Copilot",
+          "href": "https://ziontechgroup.com/lead-score-copilot/",
+          "repo": "https://github.com/Zion-support/lead-score-copilot"
+        },
+        {
+          "name": "Landing Page A/B Tester",
+          "href": "https://ziontechgroup.com/landing-page-ab-tester/",
+          "repo": "https://github.com/Zion-support/landing-page-ab-tester"
+        },
+        {
+          "name": "ETL Pipeline Monitor",
+          "href": "https://ziontechgroup.com/etl-pipeline-monitor/",
+          "repo": "https://github.com/Zion-support/etl-pipeline-monitor"
+        },
+        {
+          "name": "Metric Anomaly Alerter",
+          "href": "https://ziontechgroup.com/metric-anomaly-alerter/",
+          "repo": "https://github.com/Zion-support/metric-anomaly-alerter"
+        },
+        {
+          "name": "Report Scheduler AI",
+          "href": "https://ziontechgroup.com/report-scheduler-ai/",
+          "repo": "https://github.com/Zion-support/report-scheduler-ai"
+        },
+        {
+          "name": "Accessibility Statement Gen",
+          "href": "https://ziontechgroup.com/accessibility-statement-gen/",
+          "repo": "https://github.com/Zion-support/accessibility-statement-gen"
+        },
+        {
+          "name": "Zion Agent Contract Tester",
+          "href": "https://ziontechgroup.com/zion-agent-contract-tester/",
+          "repo": "https://github.com/Zion-support/zion-agent-contract-tester"
+        },
+        {
+          "name": "AI Tender Scout",
+          "href": "https://ziontechgroup.com/ai-tender-scout/",
+          "repo": "https://github.com/Zion-support/ai-tender-scout"
+        },
+        {
+          "name": "Licitação Radar",
+          "href": "https://ziontechgroup.com/licitacao-radar/",
+          "repo": "https://github.com/Zion-support/licitacao-radar"
+        },
+        {
+          "name": "Field Tech Scheduler",
+          "href": "https://ziontechgroup.com/field-tech-scheduler/",
+          "repo": "https://github.com/Zion-support/field-tech-scheduler"
+        },
+        {
+          "name": "AI Smart Hands Scheduler",
+          "href": "",
+          "repo": "https://github.com/Zion-support/ai-smart-hands-scheduler"
+        }
+      ]
+    },
+    "batch33": {
+      "stem": "app-network-batch33-sept25",
+      "copy": {
+        "en": {
+          "title": "Field service and revenue analysis",
+          "intro": "The 25 September 2026 catalog featured twelve field-service and revenue projects in a network of 772 repositories.",
+          "example": "To plan two visits on the same day, start with Dispatch Window Optimizer and Route Density Planner. Record each access window, the travel time between sites and who can accept the work."
+        },
+        "pt": {
+          "title": "Serviços de campo e análise de receita",
+          "intro": "O catálogo de 25 de setembro de 2026 destacou doze projetos de serviços de campo e receita em uma rede de 772 repositórios.",
+          "example": "Para planejar duas visitas no mesmo dia, comece pelo Dispatch Window Optimizer e pelo Route Density Planner. Registre os horários de acesso, o tempo de deslocamento e quem pode dar o aceite em cada local."
+        },
+        "es": {
+          "title": "Servicios de campo y análisis de ingresos",
+          "intro": "El catálogo del 25 de septiembre de 2026 presentó doce proyectos de servicios de campo e ingresos en una red de 772 repositorios.",
+          "example": "Para planificar dos visitas el mismo día, empiece por Dispatch Window Optimizer y Route Density Planner. Anote los horarios de acceso, el tiempo de traslado y quién puede aceptar el trabajo en cada sede."
+        },
+        "fr": {
+          "title": "Interventions sur site et analyse des revenus",
+          "intro": "Le catalogue du 25 septembre 2026 présentait douze projets liés aux interventions sur site et aux revenus dans un réseau de 772 dépôts.",
+          "example": "Pour prévoir deux interventions le même jour, commencez par Dispatch Window Optimizer et Route Density Planner. Notez les créneaux d’accès, le temps de trajet et la personne qui peut réceptionner le travail sur chaque site."
+        },
+        "de": {
+          "title": "Außendienst und Erlösanalyse",
+          "intro": "Der Katalog vom 25. September 2026 stellte zwölf Projekte für Außendienst und Erlösanalyse aus einem Netzwerk von 772 Repositories vor.",
+          "example": "Beginnen Sie bei zwei Einsätzen am selben Tag mit Dispatch Window Optimizer und Route Density Planner. Halten Sie die Zutrittszeiten, die Fahrtzeit zwischen den Standorten und die für die Abnahme zuständige Person fest."
+        }
+      },
+      "apps": [
+        {
+          "name": "Dispatch Window Optimizer",
+          "href": "https://ziontechgroup.com/dispatch-window-optimizer/",
+          "repo": "https://github.com/Zion-support/dispatch-window-optimizer"
+        },
+        {
+          "name": "Route Density Planner",
+          "href": "",
+          "repo": "https://github.com/Zion-support/route-density-planner"
+        },
+        {
+          "name": "Technician Coach AI",
+          "href": "https://ziontechgroup.com/technician-coach-ai/",
+          "repo": "https://github.com/Zion-support/technician-coach-ai"
+        },
+        {
+          "name": "Site Survey Planner",
+          "href": "https://ziontechgroup.com/site-survey-planner/",
+          "repo": "https://github.com/Zion-support/site-survey-planner"
+        },
+        {
+          "name": "Warranty Claim Triager",
+          "href": "https://ziontechgroup.com/warranty-claim-triager/",
+          "repo": "https://github.com/Zion-support/warranty-claim-triager"
+        },
+        {
+          "name": "Fleet Fuel Optimizer",
+          "href": "https://ziontechgroup.com/fleet-fuel-optimizer/",
+          "repo": "https://github.com/Zion-support/fleet-fuel-optimizer"
+        },
+        {
+          "name": "Depot Stock Balancer",
+          "href": "https://ziontechgroup.com/depot-stock-balancer/",
+          "repo": "https://github.com/Zion-support/depot-stock-balancer"
+        },
+        {
+          "name": "Churn Radar",
+          "href": "https://ziontechgroup.com/churn-radar/",
+          "repo": "https://github.com/Zion-support/churn-radar"
+        },
+        {
+          "name": "Revenue Leak Detector",
+          "href": "https://ziontechgroup.com/revenue-leak-detector/",
+          "repo": "https://github.com/Zion-support/revenue-leak-detector"
+        },
+        {
+          "name": "FinOps Autopilot",
+          "href": "https://ziontechgroup.com/finops-autopilot/",
+          "repo": "https://github.com/Zion-support/finops-autopilot"
+        },
+        {
+          "name": "Cloud Budget Guard",
+          "href": "https://ziontechgroup.com/cloud-budget-guard/",
+          "repo": "https://github.com/Zion-support/cloud-budget-guard"
+        },
+        {
+          "name": "Quote Builder AI",
+          "href": "https://ziontechgroup.com/quote-builder-ai/",
+          "repo": "https://github.com/Zion-support/quote-builder-ai"
+        }
+      ]
+    }
+  }
+}

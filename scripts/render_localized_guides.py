@@ -61,7 +61,7 @@ def load_guides():
 def render(guide, locale, guides):
     c, u = guide['locales'][locale], UI[locale]
     prefix = '/' if locale == 'en' else '/' + locale + '/'
-    discovery_path = c.get('discoveryPath', prefix+'discovery/')
+    discovery_path = c.get('discoveryPath', '/' + locale + '/discovery/')
     home = '/' + locale + '/'
     canonical = ORIGIN + route(guide, locale)
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)

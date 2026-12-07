@@ -23,7 +23,7 @@ Your dashboards are only as good as the pipelines behind them. The Zion App Netw
 
 ## CTA row
 
-[Explore all 530+ apps](https://ziontechgroup.com/apps/) · [Plans](https://ziontechgroup.com/en/plans/) · [Book a $99 Discovery](https://ziontechgroup.com/discovery/)
+[Explore all 530+ apps](https://ziontechgroup.com/apps/) · [Plans](https://ziontechgroup.com/en/plans/) · [Free online Discovery](https://ziontechgroup.com/en/discovery/#dq)
 
 ## Cross-links
 
