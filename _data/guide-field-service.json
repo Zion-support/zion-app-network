@@ -10,6 +10,56 @@
       "scope": "This is a planning guide, not a confirmed service booking. Before any purchase, reservation or dispatch, obtain formal written client confirmation of the exact scope and price, the client's PO and a separate, specific Zion operational release. Availability, coverage and service targets require written verification; resource names alone do not establish working AI, live monitoring or automatic dispatch.",
       "sections": [
         {
+          "id": "service-intake",
+          "title": "Prepare one request before asking for availability",
+          "intro": "Share the completed fields in your existing email conversation with Zion or authorized service record. Mark missing items as open and name who will confirm them.",
+          "table": {
+            "caption": "Field visit intake: information to confirm before a quote",
+            "columns": [
+              "Field",
+              "What to record"
+            ],
+            "rows": [
+              [
+                "Task and outcome",
+                "Describe the exact task, reported symptoms and business impact, number of visits, permitted work, exclusions and the result the client will review."
+              ],
+              [
+                "Site and contacts",
+                "Confirm country, city, full site address and relevant building or room. Identify the onsite contact, remote technical support and person authorized to approve the work."
+              ],
+              [
+                "Window and duration",
+                "State the requested date, local time zone, access window, estimated work duration and response deadline. Treat technician availability as pending until confirmed in writing."
+              ],
+              [
+                "Equipment and parts",
+                "Record equipment model and quantity, required part number and compatibility evidence. State who supplies each part, its verified availability and any shipping or import requirements."
+              ],
+              [
+                "Access and preparation",
+                "Confirm access registration, qualifications, tools, remote support and prerequisites. Keep credentials and access codes out of the request summary."
+              ],
+              [
+                "Tests and evidence",
+                "Agree checks before and after the visit, expected evidence, rollback or stop conditions and the person who will review completion and exceptions."
+              ],
+              [
+                "Approval status",
+                "Track the exact scope and price awaiting formal written client confirmation, the PO number and the separate, specific Zion operational release. All three are required before any purchase, reservation or dispatch."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Service Request Guide",
+              "description": "Use the existing guide to prepare the request, collect appropriate evidence and review the handoff. Free online Discovery is available when the service scope still needs clarification.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html",
+              "language": "en"
+            }
+          ]
+        },
+        {
           "id": "service-workflow",
           "title": "A practical workflow for one field visit",
           "intro": "Follow these three resources in order. Keep the approved scope, evidence references and open questions together in the authorized service record.",
@@ -158,6 +208,56 @@
       "intro": "Comece pelo trabalho a executar. Use o guia de Evidências Operacionais, revise o checklist local de Passagem de Visita Técnica e prepare o Registro de Conclusão de Serviço. Mantenha as seis referências de apps disponíveis para avaliar uma futura ferramenta ou integração.",
       "scope": "Este é um guia de planejamento, não um agendamento confirmado. Antes de qualquer compra, reserva ou despacho, obtenha confirmação formal escrita do cliente para o escopo e preço exatos, a PO do cliente e uma liberação operacional específica e separada da Zion. Disponibilidade, cobertura e metas de serviço exigem verificação escrita; os nomes dos recursos, por si só, não comprovam IA funcional, monitoramento ao vivo ou despacho automático.",
       "sections": [
+        {
+          "id": "service-intake",
+          "title": "Prepare uma solicitação antes de consultar disponibilidade",
+          "intro": "Envie os campos preenchidos na conversa de e-mail já aberta com a Zion ou no registro de serviço autorizado. Marque os itens ausentes como pendentes e indique quem os confirmará.",
+          "table": {
+            "caption": "Triagem da visita técnica: informações a confirmar antes da cotação",
+            "columns": [
+              "Campo",
+              "O que registrar"
+            ],
+            "rows": [
+              [
+                "Tarefa e resultado",
+                "Descreva a tarefa exata, os sintomas relatados e o impacto no negócio, o número de visitas, o trabalho permitido, as exclusões e o resultado que o cliente avaliará."
+              ],
+              [
+                "Local e contatos",
+                "Confirme país, cidade, endereço completo e prédio ou sala pertinente. Identifique o contato no local, o suporte técnico remoto e a pessoa autorizada a aprovar o trabalho."
+              ],
+              [
+                "Janela e duração",
+                "Informe a data solicitada, o fuso horário local, a janela de acesso, a duração estimada e o prazo para resposta. Considere a disponibilidade do técnico pendente até a confirmação por escrito."
+              ],
+              [
+                "Equipamentos e peças",
+                "Registre modelo e quantidade dos equipamentos, código da peça necessária e evidência de compatibilidade. Informe quem fornece cada peça, a disponibilidade verificada e eventuais requisitos de transporte ou importação."
+              ],
+              [
+                "Acesso e preparação",
+                "Confirme cadastro de acesso, qualificações, ferramentas, suporte remoto e pré-requisitos. Mantenha credenciais e códigos de acesso fora do resumo da solicitação."
+              ],
+              [
+                "Testes e evidências",
+                "Combine verificações antes e depois da visita, evidências esperadas, condições de reversão ou interrupção e quem revisará a conclusão e as exceções."
+              ],
+              [
+                "Situação das aprovações",
+                "Registre o escopo e preço exatos sujeitos à confirmação formal escrita do cliente, o número da PO e a liberação operacional específica e separada da Zion. Os três são obrigatórios antes de qualquer compra, reserva ou despacho."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Guia de Solicitação de Serviço",
+              "description": "Use o guia existente para preparar a solicitação, reunir evidências adequadas e revisar a passagem. O Discovery online gratuito está disponível quando o escopo do serviço ainda precisa ser esclarecido.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html",
+              "language": "pt"
+            }
+          ]
+        },
         {
           "id": "service-workflow",
           "title": "Um fluxo prático para uma visita técnica",
@@ -308,6 +408,56 @@
       "scope": "Esta es una guía de planificación, no una reserva de servicio confirmada. Antes de cualquier compra, reserva o movilización, obtenga la confirmación formal por escrito del cliente sobre el alcance y precio exactos, su orden de compra (PO) y una autorización operativa específica y separada de Zion. La disponibilidad, cobertura y objetivos de servicio requieren verificación escrita; los nombres de los recursos no acreditan por sí solos IA funcional, supervisión en vivo ni movilización automática.",
       "sections": [
         {
+          "id": "service-intake",
+          "title": "Prepare una solicitud antes de consultar disponibilidad",
+          "intro": "Comparta los campos completados en la conversación de correo ya abierta con Zion o en el registro de servicio autorizado. Marque los datos faltantes como pendientes e indique quién los confirmará.",
+          "table": {
+            "caption": "Preparación de la visita técnica: información que confirmar antes de cotizar",
+            "columns": [
+              "Campo",
+              "Qué registrar"
+            ],
+            "rows": [
+              [
+                "Tarea y resultado",
+                "Describa la tarea exacta, los síntomas comunicados y el impacto en el negocio, el número de visitas, el trabajo permitido, las exclusiones y el resultado que revisará el cliente."
+              ],
+              [
+                "Sitio y contactos",
+                "Confirme país, ciudad, dirección completa y edificio o sala correspondiente. Identifique al contacto en el sitio, al soporte técnico remoto y a la persona autorizada para aprobar el trabajo."
+              ],
+              [
+                "Ventana y duración",
+                "Indique la fecha solicitada, la zona horaria local, la ventana de acceso, la duración estimada y el plazo de respuesta. Considere pendiente la disponibilidad del técnico hasta recibir confirmación escrita."
+              ],
+              [
+                "Equipos y piezas",
+                "Registre modelo y cantidad de equipos, referencia de la pieza necesaria y evidencia de compatibilidad. Indique quién suministra cada pieza, su disponibilidad verificada y los requisitos de transporte o importación."
+              ],
+              [
+                "Acceso y preparación",
+                "Confirme el registro de acceso, las cualificaciones, las herramientas, el soporte remoto y los requisitos previos. Excluya credenciales y códigos de acceso del resumen de la solicitud."
+              ],
+              [
+                "Pruebas y evidencias",
+                "Acuerde comprobaciones antes y después de la visita, evidencias esperadas, condiciones de reversión o parada y quién revisará la finalización y las excepciones."
+              ],
+              [
+                "Estado de las aprobaciones",
+                "Registre el alcance y precio exactos sujetos a confirmación formal escrita del cliente, el número de PO y la autorización operativa específica y separada de Zion. Los tres son obligatorios antes de cualquier compra, reserva o envío de personal."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Guía de Solicitud de Servicio",
+              "description": "Utilice la guía existente para preparar la solicitud, reunir evidencias adecuadas y revisar el traspaso. El Discovery online gratuito está disponible cuando aún debe aclararse el alcance del servicio.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html",
+              "language": "es"
+            }
+          ]
+        },
+        {
           "id": "service-workflow",
           "title": "Un proceso práctico para una visita técnica",
           "intro": "Siga estos tres recursos en orden. Conserve el alcance aprobado, las referencias de las pruebas y las preguntas abiertas en el registro de servicio autorizado.",
@@ -457,6 +607,56 @@
       "scope": "Il s’agit d’un guide de préparation, pas d’une réservation de service confirmée. Avant tout achat, réservation ou mobilisation, obtenez la confirmation formelle écrite du client sur le périmètre et le prix exacts, son bon de commande (PO) et une autorisation opérationnelle spécifique et distincte de Zion. Disponibilité, couverture et objectifs de service exigent une vérification écrite ; le nom des ressources ne prouve ni IA opérationnelle, ni supervision en direct, ni mobilisation automatique.",
       "sections": [
         {
+          "id": "service-intake",
+          "title": "Préparer une demande avant de vérifier les disponibilités",
+          "intro": "Transmettez les champs remplis dans votre conversation par courriel déjà ouverte avec Zion ou dans le dossier de service autorisé. Signalez les informations manquantes et indiquez qui les confirmera.",
+          "table": {
+            "caption": "Préparation de l’intervention : informations à confirmer avant le devis",
+            "columns": [
+              "Champ",
+              "Informations à consigner"
+            ],
+            "rows": [
+              [
+                "Tâche et résultat",
+                "Décrivez la tâche exacte, les symptômes signalés et leur impact sur l’activité, le nombre de visites, les travaux autorisés, les exclusions et le résultat que le client examinera."
+              ],
+              [
+                "Site et contacts",
+                "Confirmez le pays, la ville, l’adresse complète et le bâtiment ou local concerné. Identifiez le contact sur site, l’assistance technique à distance et la personne habilitée à approuver les travaux."
+              ],
+              [
+                "Créneau et durée",
+                "Indiquez la date demandée, le fuseau horaire local, le créneau d’accès, la durée estimée et le délai de réponse. La disponibilité du technicien reste à confirmer par écrit."
+              ],
+              [
+                "Équipements et pièces",
+                "Consignez les modèles et quantités, la référence de la pièce nécessaire et les preuves de compatibilité. Précisez qui fournit chaque pièce, sa disponibilité vérifiée et les exigences de transport ou d’importation."
+              ],
+              [
+                "Accès et préparation",
+                "Confirmez l’enregistrement des accès, les qualifications, les outils, l’assistance à distance et les prérequis. Excluez les identifiants et codes d’accès du résumé de la demande."
+              ],
+              [
+                "Tests et preuves",
+                "Convenez des contrôles avant et après l’intervention, des preuves attendues, des conditions de retour arrière ou d’arrêt et de la personne chargée de vérifier la clôture et les exceptions."
+              ],
+              [
+                "État des approbations",
+                "Consignez le périmètre et le prix exacts soumis à la confirmation formelle écrite du client, le numéro de bon de commande et l’autorisation opérationnelle spécifique et distincte de Zion. Les trois sont obligatoires avant tout achat, réservation ou mobilisation."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Guide de Demande de Service",
+              "description": "Utilisez le guide existant pour préparer la demande, recueillir les preuves appropriées et vérifier la transmission. Le Discovery gratuit en ligne est disponible lorsque le périmètre du service reste à préciser.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html",
+              "language": "fr"
+            }
+          ]
+        },
+        {
           "id": "service-workflow",
           "title": "Un parcours pratique pour une intervention sur site",
           "intro": "Suivez ces trois ressources dans l’ordre. Conservez périmètre approuvé, références des preuves et questions ouvertes dans le dossier de service autorisé.",
@@ -605,6 +805,56 @@
       "intro": "Beginnen Sie mit der auszuführenden Arbeit. Nutzen Sie den Leitfaden für Betriebsnachweise, prüfen Sie die lokale Checkliste zur Einsatzübergabe und erstellen Sie anschließend die Dokumentation des Serviceabschlusses. Die sechs bestehenden App-Verweise bleiben für die Bewertung künftiger Werkzeuge oder Integrationen verfügbar.",
       "scope": "Dies ist ein Planungsleitfaden, keine bestätigte Servicebuchung. Vor Kauf, Reservierung oder Entsendung benötigen Sie die formelle schriftliche Kundenbestätigung für den genauen Umfang und Preis, die Kundenbestellung (PO) sowie eine separate, konkrete betriebliche Freigabe von Zion. Verfügbarkeit, Abdeckung und Serviceziele müssen schriftlich geprüft werden; Ressourcennamen allein belegen weder funktionsfähige KI noch Live-Überwachung oder automatische Einsatzsteuerung.",
       "sections": [
+        {
+          "id": "service-intake",
+          "title": "Eine Anfrage vorbereiten, bevor Sie Verfügbarkeit prüfen",
+          "intro": "Teilen Sie die ausgefüllten Angaben im bestehenden E-Mail-Verlauf mit Zion oder im autorisierten Servicevorgang. Kennzeichnen Sie fehlende Angaben als offen und benennen Sie, wer sie bestätigen wird.",
+          "table": {
+            "caption": "Vorbereitung des Vor-Ort-Einsatzes: Angaben vor der Angebotserstellung",
+            "columns": [
+              "Feld",
+              "Zu dokumentierende Angaben"
+            ],
+            "rows": [
+              [
+                "Aufgabe und Ergebnis",
+                "Beschreiben Sie die genaue Aufgabe, gemeldete Symptome und geschäftliche Auswirkungen, die Anzahl der Besuche, erlaubte Arbeiten, Ausschlüsse und das vom Kunden zu prüfende Ergebnis."
+              ],
+              [
+                "Standort und Kontakte",
+                "Bestätigen Sie Land, Stadt, vollständige Anschrift und betroffenes Gebäude oder Zimmer. Benennen Sie den Kontakt vor Ort, die technische Fernunterstützung und die zur Freigabe der Arbeiten befugte Person."
+              ],
+              [
+                "Zeitfenster und Dauer",
+                "Nennen Sie Wunschtermin, lokale Zeitzone, Zugangsfenster, geschätzte Arbeitsdauer und Antwortfrist. Die Verfügbarkeit des Technikers bleibt bis zur schriftlichen Bestätigung offen."
+              ],
+              [
+                "Geräte und Ersatzteile",
+                "Dokumentieren Sie Gerätemodell und Menge, benötigte Teilenummer und Kompatibilitätsnachweise. Geben Sie Lieferverantwortung, bestätigte Verfügbarkeit sowie Versand- oder Importanforderungen für jedes Teil an."
+              ],
+              [
+                "Zugang und Vorbereitung",
+                "Bestätigen Sie Zugangsanmeldung, Qualifikationen, Werkzeuge, Fernunterstützung und Voraussetzungen. Nehmen Sie keine Zugangsdaten oder Zugangscodes in die Zusammenfassung der Anfrage auf."
+              ],
+              [
+                "Prüfungen und Nachweise",
+                "Vereinbaren Sie Prüfungen vor und nach dem Einsatz, erwartete Nachweise, Rücksetz- oder Abbruchbedingungen sowie die für Abschluss und Ausnahmen zuständige prüfende Person."
+              ],
+              [
+                "Freigabestatus",
+                "Dokumentieren Sie den genauen Umfang und Preis zur formellen schriftlichen Kundenbestätigung, die Bestellnummer (PO) sowie Zions separate, konkrete betriebliche Freigabe. Alle drei sind vor Kauf, Reservierung oder Entsendung erforderlich."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Leitfaden für Serviceanfragen",
+              "description": "Nutzen Sie den bestehenden Leitfaden, um die Anfrage vorzubereiten, geeignete Nachweise zu sammeln und die Übergabe zu prüfen. Kostenloses Online-Discovery steht zur Verfügung, wenn der Leistungsumfang noch geklärt werden muss.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html",
+              "language": "de"
+            }
+          ]
+        },
         {
           "id": "service-workflow",
           "title": "Ein praktischer Ablauf für einen Vor-Ort-Einsatz",
