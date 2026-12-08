@@ -12,7 +12,7 @@
         {
           "id": "service-intake",
           "title": "Prepare one request before asking for availability",
-          "intro": "Copy the fields below into the existing approved email thread or service record. This static guide does not collect or send information. Mark missing items as open and assign an owner; share site and contact details only in the authorized record.",
+          "intro": "Share the completed fields in your existing email conversation with Zion or authorized service record. Mark missing items as open and name who will confirm them.",
           "table": {
             "caption": "Field visit intake: information to confirm before a quote",
             "columns": [
@@ -211,7 +211,7 @@
         {
           "id": "service-intake",
           "title": "Prepare uma solicitação antes de consultar disponibilidade",
-          "intro": "Copie os campos abaixo para a thread de e-mail existente ou o registro de serviço autorizado. Este guia estático não coleta nem envia informações. Marque itens ausentes como pendentes e atribua um responsável; compartilhe detalhes do local e dos contatos apenas no registro autorizado.",
+          "intro": "Envie os campos preenchidos na conversa de e-mail já aberta com a Zion ou no registro de serviço autorizado. Marque os itens ausentes como pendentes e indique quem os confirmará.",
           "table": {
             "caption": "Triagem da visita técnica: informações a confirmar antes da cotação",
             "columns": [
@@ -410,7 +410,7 @@
         {
           "id": "service-intake",
           "title": "Prepare una solicitud antes de consultar disponibilidad",
-          "intro": "Copie los campos siguientes en el hilo de correo existente o en el registro de servicio autorizado. Esta guía estática no recopila ni envía información. Marque los datos faltantes como pendientes y asigne un responsable; comparta los detalles del sitio y los contactos solo en el registro autorizado.",
+          "intro": "Comparta los campos completados en la conversación de correo ya abierta con Zion o en el registro de servicio autorizado. Marque los datos faltantes como pendientes e indique quién los confirmará.",
           "table": {
             "caption": "Preparación de la visita técnica: información que confirmar antes de cotizar",
             "columns": [
@@ -609,7 +609,7 @@
         {
           "id": "service-intake",
           "title": "Préparer une demande avant de vérifier les disponibilités",
-          "intro": "Copiez les champs ci-dessous dans le fil de courriel existant ou le dossier de service autorisé. Ce guide statique ne collecte ni ne transmet de données. Signalez les informations manquantes et attribuez un responsable ; partagez les détails du site et les coordonnées uniquement dans le dossier autorisé.",
+          "intro": "Transmettez les champs remplis dans votre conversation par courriel déjà ouverte avec Zion ou dans le dossier de service autorisé. Signalez les informations manquantes et indiquez qui les confirmera.",
           "table": {
             "caption": "Préparation de l’intervention : informations à confirmer avant le devis",
             "columns": [
@@ -808,7 +808,7 @@
         {
           "id": "service-intake",
           "title": "Eine Anfrage vorbereiten, bevor Sie Verfügbarkeit prüfen",
-          "intro": "Übernehmen Sie die folgenden Felder in den bestehenden E-Mail-Verlauf oder den autorisierten Servicevorgang. Dieser statische Leitfaden erfasst und versendet keine Informationen. Kennzeichnen Sie fehlende Angaben als offen und benennen Sie Verantwortliche; teilen Sie Standort- und Kontaktdaten nur im autorisierten Vorgang.",
+          "intro": "Teilen Sie die ausgefüllten Angaben im bestehenden E-Mail-Verlauf mit Zion oder im autorisierten Servicevorgang. Kennzeichnen Sie fehlende Angaben als offen und benennen Sie, wer sie bestätigen wird.",
           "table": {
             "caption": "Vorbereitung des Vor-Ort-Einsatzes: Angaben vor der Angebotserstellung",
             "columns": [
