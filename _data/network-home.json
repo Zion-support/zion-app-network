@@ -383,9 +383,9 @@
         {
           "id": "form-builder-planning",
           "title": "Plan a request form with AI Form Builder",
-          "description": "Map fields, routing and acceptance checks before prototyping with AI Form Builder.",
+          "description": "Prepare a service request, spot conflicting asset details and carry the approved scope into a completion report.",
           "route": "form_builder_planning",
-          "label": "Plan your form"
+          "label": "Connect the request to its completion report"
         }
       ],
       "collections_eyebrow": "Explore by topic",
@@ -605,9 +605,9 @@
         {
           "id": "form-builder-planning",
           "title": "Planeje um formulário com o AI Form Builder",
-          "description": "Defina campos, encaminhamento e critérios de aceite antes de prototipar com o AI Form Builder.",
+          "description": "Prepare um pedido de serviço, identifique divergências no equipamento e leve o escopo aprovado até o relatório de conclusão.",
           "route": "form_builder_planning",
-          "label": "Planeje seu formulário"
+          "label": "Conecte o pedido ao relatório de conclusão"
         }
       ],
       "collections_eyebrow": "Explore por assunto",
@@ -827,9 +827,9 @@
         {
           "id": "form-builder-planning",
           "title": "Planifica un formulario con AI Form Builder",
-          "description": "Define los campos, las rutas y los criterios de aceptación antes de crear un prototipo con AI Form Builder.",
+          "description": "Prepara una solicitud de servicio, identifica discrepancias del equipo y lleva el alcance aprobado al informe de cierre.",
           "route": "form_builder_planning",
-          "label": "Planifica tu formulario"
+          "label": "Conecta la solicitud con su informe de cierre"
         }
       ],
       "collections_eyebrow": "Explore por tema",
@@ -1049,9 +1049,9 @@
         {
           "id": "form-builder-planning",
           "title": "Préparer un formulaire avec AI Form Builder",
-          "description": "Définissez les champs, les règles d’orientation et les critères de validation avant de créer un prototype avec AI Form Builder.",
+          "description": "Préparez une demande de service, repérez les incohérences du matériel et transmettez le périmètre approuvé au compte rendu de clôture.",
           "route": "form_builder_planning",
-          "label": "Préparer le formulaire"
+          "label": "Relier la demande à son compte rendu de clôture"
         }
       ],
       "collections_eyebrow": "Explorer par thème",
@@ -1271,9 +1271,9 @@
         {
           "id": "form-builder-planning",
           "title": "Ein Anfrageformular mit AI Form Builder planen",
-          "description": "Legen Sie Felder, Weiterleitung und Abnahmekriterien fest, bevor Sie mit AI Form Builder einen Prototyp erstellen.",
+          "description": "Bereiten Sie eine Serviceanfrage vor, erkennen Sie widersprüchliche Geräteangaben und übernehmen Sie den freigegebenen Umfang in den Abschlussbericht.",
           "route": "form_builder_planning",
-          "label": "Formular planen"
+          "label": "Anfrage und Abschlussbericht verbinden"
         }
       ],
       "collections_eyebrow": "Nach Thema entdecken",

@@ -27,6 +27,55 @@
               "language": "en"
             }
           ]
+        },
+        {
+          "id": "request-to-completion",
+          "title": "Carry a request through to the completion report",
+          "intro": "Keep the site, asset and approved task attached to one request. Before routing it, check whether the details agree and name the person who will resolve any gap.",
+          "table": {
+            "caption": "Fictional example: a switch replacement request",
+            "columns": [
+              "Field",
+              "Example received",
+              "Review action"
+            ],
+            "rows": [
+              [
+                "Site",
+                "Branch Alpha; delivery address not confirmed",
+                "Ask the local contact to confirm the visit address."
+              ],
+              [
+                "Asset",
+                "Scope says SW-014; label photo says SW-015",
+                "Keep the change pending until the owner confirms the intended device."
+              ],
+              [
+                "Access",
+                "Requested window; no named access contact",
+                "Record who grants access and confirm the time zone."
+              ],
+              [
+                "Acceptance",
+                "Link test and written customer acceptance",
+                "Carry the test result, open items and reviewer into the completion report."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Review the form fields",
+              "description": "Use the AI Form Builder guide to define required fields and route incomplete requests to a named reviewer.",
+              "href": "/ai-form-builder/",
+              "language": "en"
+            },
+            {
+              "name": "Prepare the completion report",
+              "description": "Keep the request identifier with the approved scope, work performed, evidence and customer acceptance.",
+              "href": "/zion-app-network/field-service-completion-pack-2026.html",
+              "language": "en"
+            }
+          ]
         }
       ],
       "steps": [
@@ -68,8 +117,57 @@
             {
               "name": "Abra o AI Form Builder",
               "description": "Consulte o guia do produto e compare seu escopo com o fluxo que você mapeou.",
-              "href": "/ai-form-builder/",
-              "language": "en"
+              "href": "/pt/ai-form-builder/",
+              "language": "pt"
+            }
+          ]
+        },
+        {
+          "id": "request-to-completion",
+          "title": "Leve a solicitação até o relatório de conclusão",
+          "intro": "Mantenha a unidade, o equipamento e a tarefa aprovada vinculados a um único pedido. Antes de encaminhá-lo, confira se os dados concordam e indique quem resolverá cada pendência.",
+          "table": {
+            "caption": "Exemplo fictício: pedido de substituição de um switch",
+            "columns": [
+              "Campo",
+              "Exemplo recebido",
+              "Ação de revisão"
+            ],
+            "rows": [
+              [
+                "Unidade",
+                "Filial Alfa; endereço da visita não confirmado",
+                "Peça ao contato local que confirme o endereço da visita."
+              ],
+              [
+                "Equipamento",
+                "Escopo informa SW-014; foto da etiqueta mostra SW-015",
+                "Mantenha a alteração pendente até o responsável confirmar o equipamento correto."
+              ],
+              [
+                "Acesso",
+                "Janela solicitada; nenhum contato de acesso definido",
+                "Registre quem libera a entrada e confirme o fuso horário."
+              ],
+              [
+                "Aceite",
+                "Teste do link e aceite escrito do cliente",
+                "Leve o resultado do teste, as pendências e o responsável pela revisão ao relatório final."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Revise os campos do formulário",
+              "description": "Use o guia do AI Form Builder para definir campos obrigatórios e encaminhar pedidos incompletos a um responsável.",
+              "href": "/pt/ai-form-builder/",
+              "language": "pt"
+            },
+            {
+              "name": "Prepare o relatório de conclusão",
+              "description": "Mantenha o identificador do pedido junto ao escopo aprovado, ao trabalho realizado, às evidências e ao aceite do cliente.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html",
+              "language": "pt"
             }
           ]
         }
@@ -113,8 +211,57 @@
             {
               "name": "Abre AI Form Builder",
               "description": "Consulta la guía del producto y compara su alcance con el flujo que has definido.",
-              "href": "/ai-form-builder/",
-              "language": "en"
+              "href": "/es/ai-form-builder/",
+              "language": "es"
+            }
+          ]
+        },
+        {
+          "id": "request-to-completion",
+          "title": "Lleva la solicitud hasta el informe de cierre",
+          "intro": "Mantén la sede, el equipo y la tarea aprobada vinculados a una sola solicitud. Antes de enviarla, comprueba que los datos coincidan y asigna a una persona cada punto pendiente.",
+          "table": {
+            "caption": "Ejemplo ficticio: solicitud de sustitución de un switch",
+            "columns": [
+              "Campo",
+              "Ejemplo recibido",
+              "Acción de revisión"
+            ],
+            "rows": [
+              [
+                "Sede",
+                "Sucursal Alfa; dirección de visita sin confirmar",
+                "Pide al contacto local que confirme la dirección de la visita."
+              ],
+              [
+                "Equipo",
+                "El alcance indica SW-014; la etiqueta muestra SW-015",
+                "Mantén el cambio pendiente hasta que el responsable confirme el equipo correcto."
+              ],
+              [
+                "Acceso",
+                "Ventana solicitada; sin contacto de acceso",
+                "Registra quién autoriza la entrada y confirma la zona horaria."
+              ],
+              [
+                "Aceptación",
+                "Prueba del enlace y aceptación escrita del cliente",
+                "Incluye el resultado, los pendientes y el revisor en el informe de cierre."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Revisa los campos del formulario",
+              "description": "Usa la guía de AI Form Builder para definir los campos obligatorios y dirigir las solicitudes incompletas a un responsable.",
+              "href": "/es/ai-form-builder/",
+              "language": "es"
+            },
+            {
+              "name": "Prepara el informe de cierre",
+              "description": "Conserva el identificador de la solicitud junto con el alcance aprobado, el trabajo realizado, las evidencias y la aceptación.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-es.html",
+              "language": "es"
             }
           ]
         }
@@ -158,8 +305,57 @@
             {
               "name": "Ouvrir AI Form Builder",
               "description": "Consultez le guide produit et comparez son périmètre au processus que vous avez décrit.",
-              "href": "/ai-form-builder/",
-              "language": "en"
+              "href": "/fr/ai-form-builder/",
+              "language": "fr"
+            }
+          ]
+        },
+        {
+          "id": "request-to-completion",
+          "title": "Reliez la demande au compte rendu de clôture",
+          "intro": "Conservez le site, le matériel et la tâche approuvée dans une seule demande. Avant de la transmettre, vérifiez la cohérence des informations et désignez un responsable pour chaque point à clarifier.",
+          "table": {
+            "caption": "Exemple fictif : demande de remplacement d’un commutateur",
+            "columns": [
+              "Champ",
+              "Exemple reçu",
+              "Action de vérification"
+            ],
+            "rows": [
+              [
+                "Site",
+                "Agence Alpha ; adresse de visite non confirmée",
+                "Demandez au contact local de confirmer l’adresse de la visite."
+              ],
+              [
+                "Matériel",
+                "Le périmètre indique SW-014 ; l’étiquette montre SW-015",
+                "Gardez la modification en attente jusqu’à confirmation du matériel par le responsable."
+              ],
+              [
+                "Accès",
+                "Créneau demandé ; aucun contact d’accès désigné",
+                "Notez qui autorise l’entrée et confirmez le fuseau horaire."
+              ],
+              [
+                "Acceptation",
+                "Test du lien et acceptation écrite du client",
+                "Reportez le résultat, les points ouverts et le responsable de la vérification dans le compte rendu."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Vérifier les champs du formulaire",
+              "description": "Utilisez le guide AI Form Builder pour définir les champs obligatoires et orienter les demandes incomplètes vers un responsable.",
+              "href": "/fr/ai-form-builder/",
+              "language": "fr"
+            },
+            {
+              "name": "Préparer le compte rendu de clôture",
+              "description": "Conservez l’identifiant de la demande avec le périmètre approuvé, le travail effectué, les preuves et l’acceptation du client.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html",
+              "language": "fr"
             }
           ]
         }
@@ -203,8 +399,57 @@
             {
               "name": "AI Form Builder öffnen",
               "description": "Lesen Sie den Produktleitfaden und vergleichen Sie seinen Umfang mit dem geplanten Ablauf.",
-              "href": "/ai-form-builder/",
-              "language": "en"
+              "href": "/de/ai-form-builder/",
+              "language": "de"
+            }
+          ]
+        },
+        {
+          "id": "request-to-completion",
+          "title": "Die Anfrage mit dem Abschlussbericht verbinden",
+          "intro": "Halten Sie Standort, Gerät und freigegebene Aufgabe in einer Anfrage zusammen. Prüfen Sie vor der Weiterleitung, ob die Angaben übereinstimmen, und benennen Sie für jede offene Frage eine verantwortliche Person.",
+          "table": {
+            "caption": "Fiktives Beispiel: Austausch eines Switches",
+            "columns": [
+              "Feld",
+              "Eingegangene Angaben",
+              "Prüfschritt"
+            ],
+            "rows": [
+              [
+                "Standort",
+                "Filiale Alpha; Einsatzadresse nicht bestätigt",
+                "Lassen Sie die Einsatzadresse vom örtlichen Kontakt bestätigen."
+              ],
+              [
+                "Gerät",
+                "Auftrag nennt SW-014; Typenschild zeigt SW-015",
+                "Lassen Sie die Änderung offen, bis die verantwortliche Person das richtige Gerät bestätigt."
+              ],
+              [
+                "Zugang",
+                "Zeitfenster angefragt; kein Zugangskontakt benannt",
+                "Notieren Sie, wer den Zutritt freigibt, und bestätigen Sie die Zeitzone."
+              ],
+              [
+                "Abnahme",
+                "Verbindungstest und schriftliche Kundenabnahme",
+                "Übernehmen Sie Testergebnis, offene Punkte und prüfende Person in den Abschlussbericht."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Formularfelder prüfen",
+              "description": "Nutzen Sie den AI Form Builder Leitfaden, um Pflichtfelder festzulegen und unvollständige Anfragen an eine verantwortliche Person weiterzuleiten.",
+              "href": "/de/ai-form-builder/",
+              "language": "de"
+            },
+            {
+              "name": "Abschlussbericht vorbereiten",
+              "description": "Bewahren Sie die Anfragekennung zusammen mit freigegebenem Umfang, ausgeführten Arbeiten, Nachweisen und Kundenabnahme auf.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-de.html",
+              "language": "de"
             }
           ]
         }
