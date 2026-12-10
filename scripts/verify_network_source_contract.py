@@ -118,6 +118,15 @@ def verify(root:Path):
                                if url in network_destinations]
                 if network_links != [localized_home]*want:
                     errors.append(f'{filename}: expected {want} same-language app network link(s) to {localized_home}')
+                company_home=SITE+f'/{locale}/'
+                home_destinations={SITE+'/',SITE+'/en/'} | {
+                    SITE+f'/{loc}/' for loc,_ in OPERATIONS_NETWORK_LINKS.values()
+                }
+                home_links=[url for url in (urljoin(expected,href) for href in page.links)
+                            if url in home_destinations]
+                home_count=2 if LANGS[i]=='pt-BR' else 1
+                if home_links != [company_home]*home_count:
+                    errors.append(f'{filename}: expected {home_count} same-language Zion homepage link(s) to {company_home}')
 
     for family,values in headings.items():
         if len(values)==5 and len(set(values))!=5:

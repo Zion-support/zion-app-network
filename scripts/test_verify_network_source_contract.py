@@ -26,6 +26,10 @@ def html(family,i):
         links+='<a href="/zion-app-network/home-pt.html">Network nav</a><a href="/zion-app-network/home-pt.html">Explore network</a>'
     if family=='ops' and mod.LANGS[i] in ('es','fr','de'):
         links+=f'<a href="/zion-app-network/home-{mod.LANGS[i]}.html">Network nav</a>'
+    if family=='ops' and mod.LANGS[i]=='pt-BR':
+        links+='<a href="/pt/">Zion Tech Group</a><a href="/pt/">Back to Zion</a>'
+    if family=='ops' and mod.LANGS[i] in ('es','fr','de'):
+        links+=f'<a href="/{mod.LANGS[i]}/">Zion Tech Group</a>'
     links+=f'<a href="{other_route}">Sibling</a>'
     return f'<html lang="{mod.LANGS[i]}"><head><link rel="canonical" href="{mod.SITE}{route}">{alts}</head><body><h1>{family} {mod.LANGS[i]}</h1>{links}</body></html>'
 
@@ -88,6 +92,22 @@ class SourceContractTests(TestCase):
                     td,root=self.fixture(mutate)
                     try: self.assertTrue(any('expected 1 same-language app network link(s)' in e for e in mod.verify(root)))
                     finally: td.cleanup()
+
+    def test_localized_operations_hubs_reject_wrong_zion_homepage(self):
+        labels={'pt-BR':('Zion Tech Group','Back to Zion'),
+                'es':('Zion Tech Group',),'fr':('Zion Tech Group',),'de':('Zion Tech Group',)}
+        for language,names in labels.items():
+            locale='pt' if language=='pt-BR' else language
+            for label in names:
+                for destination in ('/','/en/','/de/' if locale!='de' else '/fr/'):
+                    with self.subTest(language=language,label=label,destination=destination):
+                        def mutate(family,i,filename,body):
+                            if family=='ops' and mod.LANGS[i]==language:
+                                return body.replace(f'href="/{locale}/">{label}', f'href="{destination}">{label}')
+                            return body
+                        td,root=self.fixture(mutate)
+                        try: self.assertTrue(any('same-language Zion homepage link(s)' in e for e in mod.verify(root)))
+                        finally: td.cleanup()
 
     def test_missing_locale_file_fails(self):
         td,root=self.fixture()
