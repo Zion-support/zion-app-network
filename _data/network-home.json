@@ -357,7 +357,7 @@
           "heading_id": "field-visit-handoff-title",
           "route": "handoff",
           "title": "Field visit handoff",
-          "description": "Check the agreed scope, access window, technician and parts. Obtain written client confirmation and a purchase order (PO) before booking, buying or dispatching.",
+          "description": "Check the agreed scope, access window, technician and parts. Before booking, buying or dispatching, obtain written client acceptance of the scope and price, the matching purchase order (PO), and separate operational clearance from Zion.",
           "label": "Prepare the handoff"
         },
         {
@@ -584,7 +584,7 @@
           "heading_id": "field-visit-handoff-title",
           "route": "handoff",
           "title": "Passagem de visita técnica",
-          "description": "Confira escopo acordado, janela de acesso, técnico e peças. Obtenha confirmação escrita do cliente e pedido de compra (PO) antes de reservar, comprar ou despachar.",
+          "description": "Confira escopo acordado, janela de acesso, técnico e peças. Antes de reservar, comprar ou despachar, obtenha o aceite escrito do cliente para o escopo e o preço, o pedido de compra (PO) correspondente e a liberação operacional separada da Zion.",
           "label": "Preparar a passagem da visita"
         },
         {
@@ -811,7 +811,7 @@
           "heading_id": "field-visit-handoff-title",
           "route": "handoff",
           "title": "Traspaso de visita técnica",
-          "description": "Revise el alcance acordado, la ventana de acceso, el técnico y las piezas. Obtenga confirmación escrita del cliente y una orden de compra (PO) antes de reservar, comprar o enviar personal.",
+          "description": "Revise el alcance acordado, la ventana de acceso, el técnico y las piezas. Antes de reservar, comprar o movilizar al personal, obtenga la aceptación escrita del cliente del alcance y del precio, la orden de compra (PO) correspondiente y la autorización operativa de Zion por separado.",
           "label": "Preparar el traspaso"
         },
         {
@@ -1038,7 +1038,7 @@
           "heading_id": "field-visit-handoff-title",
           "route": "handoff",
           "title": "Préparation d’une visite technique",
-          "description": "Vérifiez le périmètre convenu, le créneau d’accès, le technicien et les pièces. Obtenez la confirmation écrite du client et un bon de commande (PO) avant toute réservation, tout achat ou toute intervention sur site.",
+          "description": "Vérifiez le périmètre convenu, le créneau d’accès, le technicien et les pièces. Avant de réserver, d’acheter ou de mobiliser un technicien, obtenez l’accord écrit du client sur le périmètre et le prix, le bon de commande (PO) correspondant et la validation opérationnelle distincte de Zion.",
           "label": "Préparer la transmission"
         },
         {
@@ -1265,7 +1265,7 @@
           "heading_id": "field-visit-handoff-title",
           "route": "handoff",
           "title": "Übergabe eines Technikereinsatzes",
-          "description": "Prüfen Sie den vereinbarten Umfang, das Zugangsfenster, den Techniker und die Ersatzteile. Holen Sie die schriftliche Kundenbestätigung und eine Bestellung (PO) ein, bevor Sie reservieren, kaufen oder einen Vor-Ort-Einsatz veranlassen.",
+          "description": "Prüfen Sie den vereinbarten Umfang, das Zugangsfenster, den Techniker und die Ersatzteile. Holen Sie vor jeder Reservierung, jedem Einkauf oder jeder Entsendung die schriftliche Zustimmung des Kunden zu Umfang und Preis, die dazugehörige Bestellung (PO) und die gesonderte operative Freigabe von Zion ein.",
           "label": "Einsatzübergabe vorbereiten"
         },
         {
