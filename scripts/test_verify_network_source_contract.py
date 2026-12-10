@@ -22,6 +22,8 @@ def html(family,i):
         links+=''.join(f'<a href="/discovery/">{label}</a>' for label in labels)
     else:
         links+=f'<a href="{mod.localized_discovery(i)}">Discovery</a>'
+    if family=='ops' and mod.LANGS[i]=='pt-BR':
+        links+='<a href="/zion-app-network/home-pt.html">Network nav</a><a href="/zion-app-network/home-pt.html">Explore network</a>'
     links+=f'<a href="{other_route}">Sibling</a>'
     return f'<html lang="{mod.LANGS[i]}"><head><link rel="canonical" href="{mod.SITE}{route}">{alts}</head><body><h1>{family} {mod.LANGS[i]}</h1>{links}</body></html>'
 
@@ -59,6 +61,17 @@ class SourceContractTests(TestCase):
                     return body
                 td,root=self.fixture(mutate)
                 try: self.assertTrue(any('all 3 links must link directly to the canonical Discovery' in e for e in mod.verify(root)))
+                finally: td.cleanup()
+
+    def test_portuguese_operations_hub_rejects_english_network_in_either_link(self):
+        for label in ('Network nav', 'Explore network'):
+            with self.subTest(label=label):
+                def mutate(family,i,filename,body):
+                    if family=='ops' and mod.LANGS[i]=='pt-BR':
+                        return body.replace(f'href="/zion-app-network/home-pt.html">{label}', f'href="/zion-app-network/">{label}')
+                    return body
+                td,root=self.fixture(mutate)
+                try: self.assertTrue(any('both network links must lead to the Portuguese app network' in e for e in mod.verify(root)))
                 finally: td.cleanup()
 
     def test_missing_locale_file_fails(self):
