@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 SITE='https://ziontechgroup.com'
 LANGS=['en','pt-BR','es','fr','de']
 PT_DISCOVERY_LINK_COUNTS={'ops':3,'evidence':2}
+OPERATIONS_NETWORK_LINKS={'pt-BR':('pt',2),'es':('es',1),'fr':('fr',1),'de':('de',1)}
 
 FAMILIES={
     'ops':[
@@ -106,13 +107,17 @@ def verify(root:Path):
                     errors.append(f'{filename}: all {want} links must link directly to the canonical Discovery')
             elif SITE+localized_discovery(i) not in absolute:
                 errors.append(f'{filename}: missing localized Discovery link')
-            if family=='ops' and LANGS[i]=='pt-BR':
+            if family=='ops' and LANGS[i] in OPERATIONS_NETWORK_LINKS:
+                locale,want=OPERATIONS_NETWORK_LINKS[LANGS[i]]
                 network_root=SITE+'/zion-app-network/'
-                portuguese_home=network_root+'home-pt.html'
+                localized_home=network_root+f'home-{locale}.html'
+                network_destinations={network_root,network_root+'index.html'} | {
+                    network_root+f'home-{loc}.html' for loc,_ in OPERATIONS_NETWORK_LINKS.values()
+                }
                 network_links=[url for url in (urljoin(expected,href) for href in page.links)
-                               if url in {network_root, portuguese_home}]
-                if network_links != [portuguese_home]*2:
-                    errors.append(f'{filename}: both network links must lead to the Portuguese app network')
+                               if url in network_destinations]
+                if network_links != [localized_home]*want:
+                    errors.append(f'{filename}: expected {want} same-language app network link(s) to {localized_home}')
 
     for family,values in headings.items():
         if len(values)==5 and len(set(values))!=5:
