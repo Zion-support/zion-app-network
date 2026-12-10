@@ -176,6 +176,20 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn('focus-visible', source)
                 self.assertIn('@media', source)
 
+    def test_field_quote_landmarks_are_localized(self):
+        expected = {
+            "en": ("Languages", "Workflow"),
+            "pt-BR": ("Idiomas", "Etapas da cotação"),
+            "es": ("Idiomas", "Pasos de la cotización"),
+            "fr": ("Langues", "Étapes du devis"),
+            "de": ("Sprachen", "Schritte zur Angebotserstellung"),
+        }
+        for filename, lang, _, _, source, _ in self.each_page():
+            with self.subTest(filename=filename):
+                languages, steps = expected[lang]
+                self.assertEqual(source.count(f'<nav class="lang" aria-label="{languages}">'), 1)
+                self.assertEqual(source.count(f'<section class="grid" aria-label="{steps}">'), 1)
+
     def test_hub_reciprocal_entry_points(self):
         # Each complete landing now links to the worksheet in its own language.
         # Preserve the public fragments independently of the HTML rendering method.
