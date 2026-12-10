@@ -132,7 +132,7 @@ def render(data: dict, language: dict) -> str:
 <p class="lead">{esc(copy['intro'])}</p><div class="actions">{link('catalog', copy['primary'], 'button')}{link('discovery', copy['secondary'], 'secondary-button')}</div></div>
 <aside class="hero-panel" aria-labelledby="hero-panel-title"><h2 id="hero-panel-title">{esc(copy['hero_panel_title'])}</h2><ol class="hero-steps">{steps}</ol></aside>
 </section>
-<nav class="section-nav" aria-label="{esc(copy['page_nav_label'])}"><a href="#app-network-start-here-2026">{esc(copy['paths_nav'])}</a><a href="#resources">{esc(copy['resources_nav'])}</a><a href="#showcases-2026">{esc(copy['collections_nav'])}</a><a href="#network-languages">{esc(copy['language_label'])}</a></nav>
+<nav class="section-nav" aria-label="{esc(copy['page_nav_label'])}"><a href="#app-network-start-here-2026">{esc(copy['paths_nav'])}</a><a href="#resources">{esc(copy['resources_nav'])}</a><a href="#showcases-2026">{esc(copy['collections_nav'])}</a><a href="#network-languages">{esc(copy['start_guide_nav'])}</a></nav>
 <section class="section" id="app-network-start-here-2026" aria-labelledby="app-network-start-here-heading">
 <div class="section-heading"><p class="eyebrow">{esc(copy['paths_eyebrow'])}</p><h2 id="app-network-start-here-heading">{esc(copy['paths_title'])}</h2><p class="section-intro">{esc(copy['paths_intro'])}</p></div>
 <div class="path-grid">{paths}</div></section>
