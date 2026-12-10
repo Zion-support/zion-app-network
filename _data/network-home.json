@@ -90,7 +90,8 @@
       "showcase": "/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html",
-      "all_apps": "/apps-network/"
+      "all_apps": "/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     },
     "pt": {
       "home": "/pt/",
@@ -119,7 +120,8 @@
       "showcase": "/pt/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html",
-      "all_apps": "/pt/apps-network/"
+      "all_apps": "/pt/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     },
     "es": {
       "home": "/es/",
@@ -148,7 +150,8 @@
       "showcase": "/es/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html",
-      "all_apps": "/es/apps-network/"
+      "all_apps": "/es/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     },
     "fr": {
       "home": "/fr/",
@@ -177,7 +180,8 @@
       "showcase": "/fr/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html",
-      "all_apps": "/fr/apps-network/"
+      "all_apps": "/fr/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     },
     "de": {
       "home": "/de/",
@@ -206,7 +210,8 @@
       "showcase": "/de/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html",
-      "all_apps": "/de/apps-network/"
+      "all_apps": "/de/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     }
   },
   "locales": {
@@ -255,11 +260,15 @@
       "paths": [
         {
           "title": "A time-sensitive datacenter request",
-          "description": "Start the email brief with the city, equipment model, symptoms, task and desired date, time and time zone. State the access requirements and acceptance criteria so the scope can be reviewed.",
+          "description": "Start the email brief with the city, equipment model, symptoms, task and desired date, time and time zone. State the access requirements and acceptance criteria so the scope can be reviewed. If you need a quote, list labor, travel, parts and taxes separately.",
           "links": [
             {
               "route": "service_request",
               "label": "Prepare the service request"
+            },
+            {
+              "route": "field_quote_preview",
+              "label": "Review quote preparation"
             },
             {
               "route": "handoff",
@@ -478,11 +487,15 @@
       "paths": [
         {
           "title": "Uma solicitação urgente para o datacenter",
-          "description": "Comece o resumo por e-mail com cidade, modelo do equipamento, sintomas, tarefa e data, horário e fuso desejados. Informe os requisitos de acesso e os critérios de aceite para permitir a revisão do escopo.",
+          "description": "Comece o resumo por e-mail com cidade, modelo do equipamento, sintomas, tarefa e data, horário e fuso desejados. Informe os requisitos de acesso e os critérios de aceite para permitir a revisão do escopo. Se precisar de uma cotação, separe mão de obra, deslocamento, peças e tributos.",
           "links": [
             {
               "route": "service_request",
               "label": "Preparar a solicitação de serviço"
+            },
+            {
+              "route": "field_quote_preview",
+              "label": "Ver como preparar a cotação"
             },
             {
               "route": "handoff",
@@ -701,11 +714,15 @@
       "paths": [
         {
           "title": "Una solicitud urgente para el centro de datos",
-          "description": "Empiece el resumen por correo con la ciudad, el modelo del equipo, los síntomas, la tarea y la fecha, hora y zona horaria deseadas. Incluya los requisitos de acceso y los criterios de aceptación para revisar el alcance.",
+          "description": "Empiece el resumen por correo con la ciudad, el modelo del equipo, los síntomas, la tarea y la fecha, hora y zona horaria deseadas. Incluya los requisitos de acceso y los criterios de aceptación para revisar el alcance. Si necesita una cotización, desglose la mano de obra, los desplazamientos, las piezas y los impuestos.",
           "links": [
             {
               "route": "service_request",
               "label": "Preparar la solicitud de servicio"
+            },
+            {
+              "route": "field_quote_preview",
+              "label": "Ver cómo preparar la cotización"
             },
             {
               "route": "handoff",
@@ -924,11 +941,15 @@
       "paths": [
         {
           "title": "Une demande urgente pour le centre de données",
-          "description": "Commencez le résumé par e-mail avec la ville, le modèle du matériel, les symptômes, la tâche ainsi que la date, l’heure et le fuseau horaire souhaités. Précisez les conditions d’accès et les critères de réception pour examiner le périmètre.",
+          "description": "Commencez le résumé par e-mail avec la ville, le modèle du matériel, les symptômes, la tâche ainsi que la date, l’heure et le fuseau horaire souhaités. Précisez les conditions d’accès et les critères de réception pour examiner le périmètre. Si vous avez besoin d’un devis, détaillez séparément la main-d’œuvre, les déplacements, les pièces et les taxes.",
           "links": [
             {
               "route": "service_request",
               "label": "Préparer la demande d’intervention"
+            },
+            {
+              "route": "field_quote_preview",
+              "label": "Voir comment préparer le devis"
             },
             {
               "route": "handoff",
@@ -1147,11 +1168,15 @@
       "paths": [
         {
           "title": "Eine dringende Anfrage für das Rechenzentrum",
-          "description": "Beginnen Sie die E-Mail mit Ort, Gerätemodell, Symptomen, Aufgabe sowie gewünschtem Datum, Uhrzeit und Zeitzone. Ergänzen Sie Zugangsvoraussetzungen und Abnahmekriterien, damit der Umfang geprüft werden kann.",
+          "description": "Beginnen Sie die E-Mail mit Ort, Gerätemodell, Symptomen, Aufgabe sowie gewünschtem Datum, Uhrzeit und Zeitzone. Ergänzen Sie Zugangsvoraussetzungen und Abnahmekriterien, damit der Umfang geprüft werden kann. Wenn Sie ein Angebot benötigen, führen Sie Arbeit, Anfahrt, Ersatzteile und Steuern getrennt auf.",
           "links": [
             {
               "route": "service_request",
               "label": "Serviceanfrage vorbereiten"
+            },
+            {
+              "route": "field_quote_preview",
+              "label": "Angebotsvorbereitung ansehen"
             },
             {
               "route": "handoff",
