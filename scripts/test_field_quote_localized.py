@@ -101,6 +101,8 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertNotIn("Commencer le Discovery gratuit", source)
                 self.assertNotIn("Kostenloses Discovery starten", source)
                 self.assertNotIn("https://ziontechgroup.com/discovery/", tags.links)
+                discovery_locale = "pt" if directory_lang == "pt-br" else directory_lang
+                self.assertEqual(tags.links.count(f"https://ziontechgroup.com/{discovery_locale}/discovery/#dq"), 1)
                 for dead in ("es", "fr", "de"):
                     self.assertNotIn(f"https://ziontechgroup.com/{dead}/discovery/", tags.links)
 
