@@ -91,6 +91,15 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 if lang != "en":
                     self.assertNotIn(BASE, nav.links)
 
+    def test_catalog_links_keep_worksheet_language(self):
+        for filename, lang, directory_lang, _, _, tags in self.each_page():
+            with self.subTest(worksheet=filename):
+                english = "https://ziontechgroup.com/apps/"
+                destination = english if lang == "en" else f"https://ziontechgroup.com/{directory_lang}/apps/"
+                self.assertEqual(tags.links.count(destination), 2)
+                if lang != "en":
+                    self.assertNotIn(english, tags.links)
+
     def test_no_dead_or_misleading_paid_discovery_calls_to_action(self):
         for filename, _, directory_lang, label, source, tags in self.each_page():
             with self.subTest(filename=filename):
