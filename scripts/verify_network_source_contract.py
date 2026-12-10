@@ -106,6 +106,13 @@ def verify(root:Path):
                     errors.append(f'{filename}: all {want} links must link directly to the canonical Discovery')
             elif SITE+localized_discovery(i) not in absolute:
                 errors.append(f'{filename}: missing localized Discovery link')
+            if family=='ops' and LANGS[i]=='pt-BR':
+                network_root=SITE+'/zion-app-network/'
+                portuguese_home=network_root+'home-pt.html'
+                network_links=[url for url in (urljoin(expected,href) for href in page.links)
+                               if url in {network_root, portuguese_home}]
+                if network_links != [portuguese_home]*2:
+                    errors.append(f'{filename}: both network links must lead to the Portuguese app network')
 
     for family,values in headings.items():
         if len(values)==5 and len(set(values))!=5:
