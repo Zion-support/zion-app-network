@@ -10,6 +10,7 @@ from urllib.parse import urljoin
 
 SITE='https://ziontechgroup.com'
 LANGS=['en','pt-BR','es','fr','de']
+LANGUAGE_NAMES=['English','Português','Español','Français','Deutsch']
 PT_DISCOVERY_LINK_COUNTS={'ops':3,'evidence':2}
 OPERATIONS_NETWORK_LINKS={'pt-BR':('pt',2),'es':('es',1),'fr':('fr',1),'de':('de',1)}
 
@@ -37,6 +38,9 @@ class Page(HTMLParser):
         self.canonical=[]
         self.alternates={}
         self.links=[]
+        self.localized_links=[]
+        self.current_languages=[]
+        self.language_fragment=None
         self.h1=[]
         self.in_h1=False
         self.feed(text)
@@ -46,6 +50,10 @@ class Page(HTMLParser):
             self.lang=a.get('lang','')
         elif tag=='a' and a.get('href'):
             self.links.append(a['href'])
+            if a.get('lang') or a.get('hreflang'):
+                self.language_fragment=(tag,a,[])
+        elif tag=='span' and a.get('aria-current')=='page' and a.get('lang'):
+            self.language_fragment=(tag,a,[])
         elif tag=='h1':
             self.in_h1=True
         elif tag=='link':
@@ -57,7 +65,17 @@ class Page(HTMLParser):
     def handle_endtag(self,tag):
         if tag=='h1':
             self.in_h1=False
+        if self.language_fragment and tag==self.language_fragment[0]:
+            _,attrs,parts=self.language_fragment
+            label=' '.join(''.join(parts).split())
+            if tag=='a':
+                self.localized_links.append((attrs['href'],attrs.get('lang'),attrs.get('hreflang'),label))
+            else:
+                self.current_languages.append((attrs['lang'],label))
+            self.language_fragment=None
     def handle_data(self,data):
+        if self.language_fragment:
+            self.language_fragment[2].append(data)
         if self.in_h1 and data.strip():
             self.h1.append(data.strip())
 
@@ -97,6 +115,17 @@ def verify(root:Path):
             for target in routes:
                 if target != route and SITE+target not in absolute:
                     errors.append(f'{filename}: missing language switch to {target}')
+            if family=='ops':
+                switch_urls={SITE+target for target in routes}
+                actual=[(urljoin(expected,href),lang,hreflang,label)
+                        for href,lang,hreflang,label in page.localized_links
+                        if urljoin(expected,href) in switch_urls]
+                wanted=[(SITE+target,lang,lang,label)
+                        for target,lang,label in zip(routes,LANGS,LANGUAGE_NAMES) if target!=route]
+                if sorted(actual,key=lambda item:item[0]) != sorted(wanted,key=lambda item:item[0]):
+                    errors.append(f'{filename}: language links must name each destination in its own language')
+                if page.current_languages != [(LANGS[i],LANGUAGE_NAMES[i])]:
+                    errors.append(f'{filename}: language switch must mark the current edition')
             if LANGS[i]=='pt-BR':
                 canonical=SITE+'/discovery/'
                 alias=SITE+localized_discovery(i)
