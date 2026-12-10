@@ -146,5 +146,19 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(len(tags.ids), len(set(tags.ids)))
 
 
+    def test_visit_handoff_reciprocal_locales(self):
+        for filename, lang, _, _, _, tags in self.each_page():
+            with self.subTest(worksheet=filename):
+                expected = filename.replace("field-quote-readiness-", "field-visit-handoff-", 1)
+                handoff_links = [
+                    link for link in tags.links if "field-visit-handoff-2026" in link
+                ]
+                self.assertEqual(handoff_links, [expected])
+                handoff = Tags()
+                handoff.feed((ROOT / expected).read_text(encoding="utf-8"))
+                self.assertEqual(handoff.html_lang, lang)
+                self.assertIn(BASE + filename, handoff.links)
+
+
 if __name__ == "__main__":
     unittest.main()
