@@ -422,7 +422,8 @@
         }
       ],
       "all_guides": "Explore all guide collections",
-      "language_title": "Find your starting point in your language.",
+      "start_guide_nav": "Start Here guide",
+      "language_title": "Open the Start Here guide in your language.",
       "language_intro": "Choose a translated starting point and follow the links to useful tools and guides.",
       "discovery_title": "Not sure where to begin?",
       "discovery_intro": "Start with free online Discovery, with no card or meeting required. Describe a process and view a report with suggested next steps.",
@@ -644,7 +645,8 @@
         }
       ],
       "all_guides": "Explorar todas as coleções de guias",
-      "language_title": "Encontre o ponto de partida no seu idioma.",
+      "start_guide_nav": "Guia Comece aqui",
+      "language_title": "Abra o guia Comece aqui no seu idioma.",
       "language_intro": "Escolha um ponto de partida traduzido e siga os links para ferramentas e guias úteis.",
       "discovery_title": "Ainda não sabe por onde começar?",
       "discovery_intro": "Comece pelo Discovery gratuito e online, sem cartão e sem reunião obrigatória. Descreva um processo e visualize um relatório com sugestões de próximos passos.",
@@ -866,7 +868,8 @@
         }
       ],
       "all_guides": "Explorar todas las colecciones de guías",
-      "language_title": "Encuentre su punto de partida en su idioma.",
+      "start_guide_nav": "Guía Empiece aquí",
+      "language_title": "Abra la guía Empiece aquí en su idioma.",
       "language_intro": "Elija un punto de partida traducido y siga los enlaces a herramientas y guías útiles.",
       "discovery_title": "¿Aún no sabe por dónde empezar?",
       "discovery_intro": "Empiece con Discovery gratuito y online, sin tarjeta ni reunión obligatoria. Describa un proceso y consulte un informe con sugerencias para los siguientes pasos.",
@@ -1088,7 +1091,8 @@
         }
       ],
       "all_guides": "Explorer toutes les collections de guides",
-      "language_title": "Trouvez votre point de départ dans votre langue.",
+      "start_guide_nav": "Guide Commencez ici",
+      "language_title": "Ouvrez le guide Commencez ici dans votre langue.",
       "language_intro": "Choisissez un point de départ traduit et suivez les liens vers des outils et guides utiles.",
       "discovery_title": "Vous hésitez sur le point de départ ?",
       "discovery_intro": "Commencez par Discovery gratuit en ligne, sans carte bancaire ni rendez-vous obligatoire. Décrivez un processus et consultez un rapport proposant les prochaines étapes.",
@@ -1310,7 +1314,8 @@
         }
       ],
       "all_guides": "Alle Leitfadensammlungen entdecken",
-      "language_title": "Finden Sie Ihren Einstieg in Ihrer Sprache.",
+      "start_guide_nav": "Einstiegsleitfaden",
+      "language_title": "Öffnen Sie den Einstiegsleitfaden in Ihrer Sprache.",
       "language_intro": "Wählen Sie einen übersetzten Einstieg und folgen Sie den Links zu hilfreichen Werkzeugen und Leitfäden.",
       "discovery_title": "Sie wissen noch nicht, wo Sie beginnen sollen?",
       "discovery_intro": "Starten Sie mit dem kostenlosen Online-Discovery, ohne Kreditkarte und ohne verpflichtenden Termin. Beschreiben Sie einen Prozess und lesen Sie einen Bericht mit Vorschlägen für die nächsten Schritte.",
