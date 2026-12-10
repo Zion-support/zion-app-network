@@ -123,7 +123,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertNotIn("Commencer le Discovery gratuit", source)
                 self.assertNotIn("Kostenloses Discovery starten", source)
                 self.assertNotIn("https://ziontechgroup.com/discovery/", tags.links)
-                discovery_path = "/discovery/" if directory_lang == "pt-br" else f"/{directory_lang}/discovery/"
+                discovery_path = "/discovery/" if directory_lang == "pt" else f"/{directory_lang}/discovery/"
                 self.assertEqual(tags.links.count(f"https://ziontechgroup.com{discovery_path}#dq"), 1)
 
     def test_portuguese_field_guides_use_canonical_discovery(self):
@@ -136,7 +136,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 expected = "https://ziontechgroup.com/discovery/" + ("#dq" if guide == "field-visit-handoff" else "")
                 self.assertEqual(links, [expected] * count)
 
-    def test_localized_quote_discovery_keeps_required_fragment(self):
+    def test_localized_quote_discovery_links_require_questionnaire_anchor(self):
         for filename, _, _, _, _, tags in self.each_page():
             with self.subTest(filename=filename):
                 for dead in ("es", "fr", "de"):
