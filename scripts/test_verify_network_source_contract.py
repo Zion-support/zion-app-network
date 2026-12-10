@@ -16,7 +16,12 @@ def html(family,i):
     other_route=mod.FAMILIES[other][i][1]
     alts=''.join(f'<link rel="alternate" hreflang="{lang}" href="{mod.SITE}{target}">' for lang,target in zip(mod.LANGS,routes))
     alts+=f'<link rel="alternate" hreflang="x-default" href="{mod.SITE}{routes[0]}">'
-    links=''.join(f'<a href="{target}">{lang}</a>' for lang,target in zip(mod.LANGS,routes))
+    if family=='ops':
+        links=''.join(f'<a href="{target}" lang="{lang}" hreflang="{lang}">{label}</a>'
+                      if target!=route else f'<span lang="{lang}" aria-current="page">{label}</span>'
+                      for lang,target,label in zip(mod.LANGS,routes,mod.LANGUAGE_NAMES))
+    else:
+        links=''.join(f'<a href="{target}">{lang}</a>' for lang,target in zip(mod.LANGS,routes))
     if mod.LANGS[i]=='pt-BR':
         labels=('Discovery nav','Discovery body','Discovery pilot') if family=='ops' else ('Discovery nav','Discovery body')
         links+=''.join(f'<a href="/discovery/">{label}</a>' for label in labels)
@@ -109,6 +114,24 @@ class SourceContractTests(TestCase):
                         try: self.assertTrue(any('same-language Zion homepage link(s)' in e for e in mod.verify(root)))
                         finally: td.cleanup()
 
+    def test_operations_switcher_requires_native_name_and_language_metadata(self):
+        old='lang="fr" hreflang="fr">Français'
+        for replacement in ('lang="fr" hreflang="fr">FR','>Français','lang="es" hreflang="fr">Français',
+                            'lang="fr" hreflang="en">Français'):
+            with self.subTest(replacement=replacement):
+                def mutate(family,i,filename,body):
+                    return body.replace(old,replacement) if family=='ops' and i==0 else body
+                td,root=self.fixture(mutate)
+                try: self.assertTrue(any('language links must name each destination' in e for e in mod.verify(root)))
+                finally: td.cleanup()
+
+    def test_operations_switcher_requires_current_language_marker(self):
+        def mutate(family,i,filename,body):
+            return body.replace('aria-current="page"','aria-current="false"') if family=='ops' and i==4 else body
+        td,root=self.fixture(mutate)
+        try: self.assertTrue(any('language switch must mark the current edition' in e for e in mod.verify(root)))
+        finally: td.cleanup()
+
     def test_missing_locale_file_fails(self):
         td,root=self.fixture()
         try:
@@ -136,7 +159,7 @@ class SourceContractTests(TestCase):
         def mutate(family,i,filename,body):
             if family=='ops' and i==0:
                 target=mod.FAMILIES[family][4][1]
-                return body.replace(f'<a href="{target}">{mod.LANGS[4]}</a>','')
+                return body.replace(f'<a href="{target}" lang="de" hreflang="de">Deutsch</a>','')
             return body
         td,root=self.fixture(mutate)
         try: self.assertTrue(any('missing language switch to' in e for e in mod.verify(root)))
