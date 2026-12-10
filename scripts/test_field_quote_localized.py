@@ -100,6 +100,19 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 if lang != "en":
                     self.assertNotIn(english, tags.links)
 
+    def test_zion_homepage_link_keeps_worksheet_language(self):
+        for filename, lang, directory_lang, _, source, _ in self.each_page():
+            with self.subTest(worksheet=filename):
+                header_nav = re.findall(r'<nav aria-label="Zion">.*?</nav>', source, re.S)
+                self.assertEqual(len(header_nav), 1)
+                nav = Tags()
+                nav.feed(header_nav[0])
+                home = "https://ziontechgroup.com/"
+                destination = home if lang == "en" else home + f"{directory_lang}/"
+                self.assertEqual(nav.links.count(destination), 1)
+                if lang != "en":
+                    self.assertNotIn(home, nav.links)
+
     def test_no_dead_or_misleading_paid_discovery_calls_to_action(self):
         for filename, _, directory_lang, label, source, tags in self.each_page():
             with self.subTest(filename=filename):
