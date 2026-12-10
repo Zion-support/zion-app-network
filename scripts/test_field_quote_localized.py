@@ -196,6 +196,23 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn(BASE + filename, handoff.links)
 
 
+    def test_operations_closeout_links_to_localized_completion_report(self):
+        for filename, lang, _, _ in CASES:
+            suffix = filename.removeprefix("field-quote-readiness-2026")
+            checklist_name = "app-network-operations-evidence-checklist-2026" + suffix
+            report_name = "field-service-completion-pack-2026" + suffix
+            expected = report_name + "#report"
+            with self.subTest(checklist=checklist_name):
+                checklist = Tags()
+                checklist.feed((ROOT / checklist_name).read_text(encoding="utf-8"))
+                self.assertEqual(checklist.html_lang, lang)
+                report_links = [link for link in checklist.links if "field-service-completion-pack-2026" in link]
+                self.assertEqual(report_links, [expected])
+                report = Tags()
+                report.feed((ROOT / report_name).read_text(encoding="utf-8"))
+                self.assertEqual(report.html_lang, lang)
+                self.assertEqual(report.ids.count("report"), 1)
+
     def test_handoff_stop_rule_links_to_localized_service_request(self):
         for filename, lang, _, _ in CASES:
             handoff_name = filename.replace("field-quote-readiness-", "field-visit-handoff-", 1)
