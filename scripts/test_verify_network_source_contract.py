@@ -17,8 +17,9 @@ def html(family,i):
     alts=''.join(f'<link rel="alternate" hreflang="{lang}" href="{mod.SITE}{target}">' for lang,target in zip(mod.LANGS,routes))
     alts+=f'<link rel="alternate" hreflang="x-default" href="{mod.SITE}{routes[0]}">'
     links=''.join(f'<a href="{target}">{lang}</a>' for lang,target in zip(mod.LANGS,routes))
-    if family=='evidence' and mod.LANGS[i]=='pt-BR':
-        links+='<a href="/discovery/">Discovery nav</a><a href="/discovery/">Discovery body</a>'
+    if mod.LANGS[i]=='pt-BR':
+        labels=('Discovery nav','Discovery body','Discovery pilot') if family=='ops' else ('Discovery nav','Discovery body')
+        links+=''.join(f'<a href="/discovery/">{label}</a>' for label in labels)
     else:
         links+=f'<a href="{mod.localized_discovery(i)}">Discovery</a>'
     links+=f'<a href="{other_route}">Sibling</a>'
@@ -47,6 +48,17 @@ class SourceContractTests(TestCase):
                     return body
                 td,root=self.fixture(mutate)
                 try: self.assertTrue(any('must link directly to the canonical Discovery' in e for e in mod.verify(root)))
+                finally: td.cleanup()
+
+    def test_portuguese_operations_hub_rejects_alias_in_any_link(self):
+        for label in ('Discovery nav', 'Discovery body', 'Discovery pilot'):
+            with self.subTest(label=label):
+                def mutate(family,i,filename,body):
+                    if family=='ops' and mod.LANGS[i]=='pt-BR':
+                        return body.replace(f'href="/discovery/">{label}', f'href="/pt/discovery/">{label}')
+                    return body
+                td,root=self.fixture(mutate)
+                try: self.assertTrue(any('all 3 links must link directly to the canonical Discovery' in e for e in mod.verify(root)))
                 finally: td.cleanup()
 
     def test_missing_locale_file_fails(self):
