@@ -10,6 +10,7 @@ from urllib.parse import urljoin
 
 SITE='https://ziontechgroup.com'
 LANGS=['en','pt-BR','es','fr','de']
+PT_DISCOVERY_LINK_COUNTS={'ops':3,'evidence':2}
 
 FAMILIES={
     'ops':[
@@ -95,11 +96,14 @@ def verify(root:Path):
             for target in routes:
                 if target != route and SITE+target not in absolute:
                     errors.append(f'{filename}: missing language switch to {target}')
-            if family=='evidence' and LANGS[i]=='pt-BR':
-                discovery_links=[urljoin(expected,href) for href in page.links
-                                 if urljoin(expected,href) in {SITE+'/discovery/', SITE+localized_discovery(i)}]
-                if discovery_links != [SITE+'/discovery/']*2:
-                    errors.append(f'{filename}: header and body must link directly to the canonical Discovery')
+            if LANGS[i]=='pt-BR':
+                canonical=SITE+'/discovery/'
+                alias=SITE+localized_discovery(i)
+                discovery_links=[url for url in (urljoin(expected,href) for href in page.links)
+                                 if url in {canonical, alias}]
+                want=PT_DISCOVERY_LINK_COUNTS[family]
+                if discovery_links != [canonical]*want:
+                    errors.append(f'{filename}: all {want} links must link directly to the canonical Discovery')
             elif SITE+localized_discovery(i) not in absolute:
                 errors.append(f'{filename}: missing localized Discovery link')
 
