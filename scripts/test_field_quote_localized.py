@@ -160,5 +160,25 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn(BASE + filename, handoff.links)
 
 
+    def test_handoff_stop_rule_links_to_localized_service_request(self):
+        for filename, lang, _, _ in CASES:
+            handoff_name = filename.replace("field-quote-readiness-", "field-visit-handoff-", 1)
+            request_name = filename.replace("field-quote-readiness-", "datacenter-service-request-guide-", 1)
+            with self.subTest(handoff=handoff_name):
+                handoff_text = (ROOT / handoff_name).read_text(encoding="utf-8")
+                handoff = Tags()
+                handoff.feed(handoff_text)
+                self.assertEqual(handoff.html_lang, lang)
+                links = [link for link in handoff.links if "datacenter-service-request-guide-2026" in link]
+                self.assertEqual(links, [BASE + request_name])
+                stop_rule = re.findall(r'<aside class="warning" aria-labelledby="stop-title">.*?</aside>', handoff_text, re.S)
+                self.assertEqual(len(stop_rule), 1)
+                self.assertIn(f'href="{BASE + request_name}"', stop_rule[0])
+                request = Tags()
+                request.feed((ROOT / request_name).read_text(encoding="utf-8"))
+                self.assertEqual(request.html_lang, lang)
+                self.assertIn(BASE + handoff_name, request.links)
+
+
 if __name__ == "__main__":
     unittest.main()
