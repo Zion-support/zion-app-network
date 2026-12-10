@@ -90,7 +90,8 @@
       "showcase": "/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html",
-      "all_apps": "/apps-network/"
+      "all_apps": "/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     },
     "pt": {
       "home": "/pt/",
@@ -119,7 +120,8 @@
       "showcase": "/pt/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html",
-      "all_apps": "/pt/apps-network/"
+      "all_apps": "/pt/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     },
     "es": {
       "home": "/es/",
@@ -148,7 +150,8 @@
       "showcase": "/es/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html",
-      "all_apps": "/es/apps-network/"
+      "all_apps": "/es/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     },
     "fr": {
       "home": "/fr/",
@@ -177,7 +180,8 @@
       "showcase": "/fr/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html",
-      "all_apps": "/fr/apps-network/"
+      "all_apps": "/fr/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     },
     "de": {
       "home": "/de/",
@@ -206,7 +210,8 @@
       "showcase": "/de/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html",
-      "all_apps": "/de/apps-network/"
+      "all_apps": "/de/apps-network/",
+      "field_quote_preview": "#field-quote-readiness-2026"
     }
   },
   "locales": {
@@ -262,8 +267,8 @@
               "label": "Prepare the service request"
             },
             {
-              "route": "field_quote",
-              "label": "Prepare the quote inputs"
+              "route": "field_quote_preview",
+              "label": "Review quote preparation"
             },
             {
               "route": "handoff",
@@ -489,8 +494,8 @@
               "label": "Preparar a solicitação de serviço"
             },
             {
-              "route": "field_quote",
-              "label": "Preparar os dados da cotação"
+              "route": "field_quote_preview",
+              "label": "Ver como preparar a cotação"
             },
             {
               "route": "handoff",
@@ -716,8 +721,8 @@
               "label": "Preparar la solicitud de servicio"
             },
             {
-              "route": "field_quote",
-              "label": "Preparar los datos del presupuesto"
+              "route": "field_quote_preview",
+              "label": "Ver cómo preparar la cotización"
             },
             {
               "route": "handoff",
@@ -943,8 +948,8 @@
               "label": "Préparer la demande d’intervention"
             },
             {
-              "route": "field_quote",
-              "label": "Préparer les éléments du devis"
+              "route": "field_quote_preview",
+              "label": "Voir comment préparer le devis"
             },
             {
               "route": "handoff",
@@ -1170,8 +1175,8 @@
               "label": "Serviceanfrage vorbereiten"
             },
             {
-              "route": "field_quote",
-              "label": "Angebotsgrundlagen vorbereiten"
+              "route": "field_quote_preview",
+              "label": "Angebotsvorbereitung ansehen"
             },
             {
               "route": "handoff",
