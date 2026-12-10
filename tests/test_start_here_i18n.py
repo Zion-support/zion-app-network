@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +48,26 @@ class StartHereI18nTest(unittest.TestCase):
         self.assertIn('id="app-network-start-here-2026"', text)
         for filename in PAGES.values():
             self.assertIn(f"/zion-app-network/{filename}", text)
+
+
+    def test_visit_checklist_follows_quote_in_matching_locale(self):
+        for locale, filename in PAGES.items():
+            with self.subTest(locale=locale):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                suffix = filename.removeprefix("app-network-start-here-2026").removesuffix(".html")
+                handoff = f"field-visit-handoff-2026{suffix}.html"
+                target = f"/zion-app-network/{handoff}"
+                quote = f"/zion-app-network/field-quote-readiness-2026{suffix}.html"
+                anchors = re.findall(r'<a\b[^>]*href="([^"]*field-visit-handoff-2026[^"]*)"', text)
+                self.assertEqual(anchors, [target])
+                cards = re.findall(r'<article class="card step">.*?</article>', text, flags=re.S)
+                containing = [card for card in cards if f'href="{target}"' in card]
+                self.assertEqual(len(containing), 1)
+                self.assertIn(f'href="{quote}"', containing[0])
+                self.assertLess(containing[0].index(f'href="{quote}"'), containing[0].index(f'href="{target}"'))
+                destination = (ROOT / handoff).read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{locale}">', destination)
+
 
 if __name__ == "__main__":
     unittest.main()
