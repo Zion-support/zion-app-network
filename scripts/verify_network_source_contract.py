@@ -95,7 +95,12 @@ def verify(root:Path):
             for target in routes:
                 if target != route and SITE+target not in absolute:
                     errors.append(f'{filename}: missing language switch to {target}')
-            if SITE+localized_discovery(i) not in absolute:
+            if family=='evidence' and LANGS[i]=='pt-BR':
+                discovery_links=[urljoin(expected,href) for href in page.links
+                                 if urljoin(expected,href) in {SITE+'/discovery/', SITE+localized_discovery(i)}]
+                if discovery_links != [SITE+'/discovery/']*2:
+                    errors.append(f'{filename}: header and body must link directly to the canonical Discovery')
+            elif SITE+localized_discovery(i) not in absolute:
                 errors.append(f'{filename}: missing localized Discovery link')
 
     for family,values in headings.items():
