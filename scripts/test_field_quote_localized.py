@@ -212,6 +212,8 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 report.feed((ROOT / report_name).read_text(encoding="utf-8"))
                 self.assertEqual(report.html_lang, lang)
                 self.assertEqual(report.ids.count("report"), 1)
+                back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
+                self.assertEqual(back_links, [checklist_name])
 
     def test_handoff_stop_rule_links_to_localized_service_request(self):
         for filename, lang, _, _ in CASES:
