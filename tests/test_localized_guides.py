@@ -304,6 +304,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(calculator, locale, self.models)
                 self.assertIn('id="planning-tools"', target)
 
+    def test_green_energy_audit_opens_local_meter_reading_example(self):
+        showcase = next(g for g in self.models if g['id'] == 'green-education')
+        energy = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(energy, locale) + '#energy-water'
+                page = guides.render(showcase, locale, self.models)
+                section = page.split('id="energy"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                self.assertLess(section.index('Energy Audit Copilot'), section.index(destination))
+                target = guides.render(energy, locale, self.models)
+                example = target.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('M-07', example)
+                self.assertIn('M-12', example)
+
     def test_q4_platform_opens_the_local_controlled_change_guide(self):
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
         reliability = next(g for g in self.models if g['id'] == 'reliability-sre')
