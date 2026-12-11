@@ -280,6 +280,28 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
                 self.assertEqual(back_links, [checklist_name])
 
+    def test_completion_pack_links_to_localized_missing_evidence_guide(self):
+        labels = {"en":"Resolve missing or mismatched field records","pt-BR":"Esclareça lacunas ou divergências nos registros de campo","es":"Aclare registros de campo incompletos o discrepantes","fr":"Clarifier les pièces de terrain manquantes ou discordantes","de":"Fehlende oder widersprüchliche Feldunterlagen klären"}
+        for worksheet, lang, _, _ in CASES:
+            suffix = worksheet.removeprefix("field-quote-readiness-2026").removesuffix(".html")
+            report_name = "field-service-completion-pack-2026" + suffix + ".html"
+            guide_name = "field-documentation-readiness" + suffix + ".html"
+            evidence_name = "app-network-operations-evidence-checklist-2026" + suffix + ".html"
+            with self.subTest(locale=lang):
+                source = (ROOT / report_name).read_text(encoding="utf-8")
+                report = Tags()
+                report.feed(source)
+                path = source.split('<section aria-labelledby="explore">', 1)[1].split("</section>", 1)[0]
+                expected = f'<a href="{guide_name}" hreflang="{lang}">{labels[lang]}</a>'
+                self.assertEqual(path.count(expected), 1)
+                self.assertEqual(report.links.count(guide_name), 1)
+                self.assertEqual(report.links[report.links.index(guide_name) - 1], evidence_name)
+                self.assertEqual(report.ids.count("report"), 1)
+                target = Tags()
+                target.feed((ROOT / guide_name).read_text(encoding="utf-8"))
+                self.assertEqual(target.html_lang, lang)
+                self.assertIn(report_name, target.links)
+
     def test_handoff_resources_region_uses_the_localized_visible_heading(self):
         expected = {"en": "Start Here", "pt-BR": "Comece aqui", "es": "Empiece aquí",
                     "fr": "Commencez ici", "de": "Hier beginnen"}
