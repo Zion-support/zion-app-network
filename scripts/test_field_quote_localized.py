@@ -302,6 +302,21 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(target.html_lang, lang)
                 self.assertIn(report_name, target.links)
 
+    def test_portuguese_field_documentation_footer_keeps_visitor_locale(self):
+        name = "field-documentation-readiness-pt-br.html"
+        source = (ROOT / name).read_text(encoding="utf-8")
+        footers = re.findall(r"<footer\b[^>]*>.*?</footer>", source, re.S)
+        self.assertEqual(len(footers), 1)
+        tags = Tags()
+        tags.feed(footers[0])
+        self.assertEqual(tags.links, [
+            "https://ziontechgroup.com/pt/",
+            BASE + "home-pt.html",
+            "https://ziontechgroup.com/discovery/",
+            "https://ziontechgroup.com/plans/",
+            "https://github.com/Zion-support/zion-app-network",
+        ])
+
     def test_completion_pack_avoids_unpublished_localized_service_plans(self):
         cases = {
             "en": ("en/plans/", "Service plans</a>"),
