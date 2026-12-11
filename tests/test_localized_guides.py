@@ -120,6 +120,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertTrue((ROOT / guides.local_path(q4, locale)).exists())
 
+    def test_legal_ops_separates_signature_status_from_version_evidence(self):
+        guide = next(g for g in self.models if g['id'] == 'legal-ops')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'review-status')
+                table = section['table']
+                self.assertEqual(len(table['columns']), 3)
+                self.assertEqual(len(table['rows']), 2)
+                self.assertIn('L-03', table['rows'][0][0])
+                self.assertIn('ENV-07', table['rows'][1][0])
+                self.assertIn('3', table['rows'][0][1])
+                self.assertIn('2', table['rows'][1][1])
+                html = guides.render(guide, locale, self.models)
+                self.assertIn(guides.comparison_table(table), html.split('id="review-status"', 1)[1].split('</section>', 1)[0])
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
