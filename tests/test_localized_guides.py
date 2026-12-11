@@ -257,6 +257,18 @@ class LocalizedGuideTests(unittest.TestCase):
                         [guides.route(target, locale)],
                     )
 
+    def test_planning_guide_links_to_manual_cost_calculator_in_each_locale(self):
+        guide = next(g for g in self.models if g['id'] == 'calculator-planning')
+        for locale in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=locale):
+                prefix = '' if locale == 'en' else '/' + locale
+                href = 'https://ziontechgroup.com' + prefix + '/roi-calc/'
+                resources = guide['locales'][locale]['sections'][0]['resources']
+                self.assertEqual(guide['locales'][locale]['sections'][0]['id'], 'planning-tools')
+                self.assertEqual([r['href'] for r in resources].count(href), 1)
+                self.assertEqual(resources[1]['href'], href)
+                self.assertEqual(resources[1]['language'], locale)
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
