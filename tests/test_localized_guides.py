@@ -304,6 +304,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(calculator, locale, self.models)
                 self.assertIn('id="planning-tools"', target)
 
+    def test_form_builder_rental_intake_uses_the_local_checkout_example(self):
+        form_builder = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        rental = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(form_builder, locale, self.models)
+                intake = html.split('id="return-intake"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('C-03', intake)
+                self.assertEqual(len([a for a in Page(html).find('a') if a['href'] == '#return-intake']), 1)
+                href = guides.route(rental, locale) + '#rental-kit'
+                links = [a for a in Page(intake).find('a') if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
+                rental_html = guides.render(rental, locale, self.models)
+                kit = rental_html.split('id="rental-kit"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('C-03', kit)
+
     def test_green_energy_audit_opens_local_meter_reading_example(self):
         showcase = next(g for g in self.models if g['id'] == 'green-education')
         energy = next(g for g in self.models if g['id'] == 'people-energy')
