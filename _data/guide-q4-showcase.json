@@ -232,6 +232,26 @@
           "id": "governance",
           "title": "Governance, risk and compliance",
           "intro": "Keep requirements, source evidence and accountable human review visible throughout each assessment.",
+          "table": {
+            "caption": "Fictional supplier review: a received document is not access approval",
+            "columns": [
+              "Review item",
+              "Evidence in this example",
+              "Next action"
+            ],
+            "rows": [
+              [
+                "Document DOC-05",
+                "The supplier's document was received; the reviewer has not checked its scope or validity.",
+                "Record receipt as received, not verified."
+              ],
+              [
+                "Access ACC-05",
+                "The supplier requests access to a shared folder; the workspace owner has not approved it.",
+                "Keep sharing pending. Ask the owner to review the purpose, scope and duration before making any change."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "AI governance self-assessment",
@@ -535,6 +555,26 @@
           "id": "governance",
           "title": "Governança, riscos e conformidade",
           "intro": "Mantenha requisitos, evidências de origem e revisão humana responsável visíveis em cada avaliação.",
+          "table": {
+            "caption": "Avaliação fictícia de fornecedor: receber o documento não aprova o acesso",
+            "columns": [
+              "Item da revisão",
+              "Evidência no exemplo",
+              "Próxima ação"
+            ],
+            "rows": [
+              [
+                "Documento DOC-05",
+                "O documento do fornecedor chegou, mas o responsável ainda não conferiu o escopo nem a validade.",
+                "Registre o recebimento sem marcar a verificação como concluída."
+              ],
+              [
+                "Acesso ACC-05",
+                "O fornecedor pede acesso a uma pasta compartilhada, mas o responsável pelo espaço ainda não aprovou.",
+                "Mantenha o compartilhamento pendente. Peça ao responsável que avalie a finalidade, o escopo e a duração antes de qualquer alteração."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Autoavaliação de governança de IA",
@@ -838,6 +878,26 @@
           "id": "governance",
           "title": "Gobernanza, riesgos y cumplimiento",
           "intro": "Mantenga visibles los requisitos, las evidencias originales y la revisión humana responsable durante cada evaluación.",
+          "table": {
+            "caption": "Evaluación ficticia de un proveedor: recibir un documento no autoriza el acceso",
+            "columns": [
+              "Elemento de revisión",
+              "Evidencia en el ejemplo",
+              "Siguiente acción"
+            ],
+            "rows": [
+              [
+                "Documento DOC-05",
+                "Se recibió el documento del proveedor, pero la persona revisora aún no ha comprobado su alcance ni su validez.",
+                "Registre la recepción sin marcar el documento como verificado."
+              ],
+              [
+                "Acceso ACC-05",
+                "El proveedor solicita acceso a una carpeta compartida, pero la persona responsable del espacio aún no lo ha aprobado.",
+                "Mantenga pendiente el acceso. Pida que se revisen la finalidad, el alcance y la duración antes de hacer cambios."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Autoevaluación de gobernanza de IA",
@@ -1141,6 +1201,26 @@
           "id": "governance",
           "title": "Gouvernance, risques et conformité",
           "intro": "Rendez les exigences, les preuves sources et la responsabilité de la validation humaine explicites dans chaque évaluation.",
+          "table": {
+            "caption": "Évaluation fictive d’un fournisseur : recevoir un document n’autorise pas l’accès",
+            "columns": [
+              "Point à examiner",
+              "Éléments dans l’exemple",
+              "Suite à donner"
+            ],
+            "rows": [
+              [
+                "Document DOC-05",
+                "Le document du fournisseur a été reçu, mais sa portée et sa validité n’ont pas encore été vérifiées.",
+                "Consignez la réception sans marquer le document comme vérifié."
+              ],
+              [
+                "Accès ACC-05",
+                "Le fournisseur demande l’accès à un dossier partagé, sans approbation de la personne responsable de l’espace.",
+                "Laissez le partage en attente. Faites examiner la finalité, le périmètre et la durée avant toute modification."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Autoévaluation de gouvernance IA",
@@ -1444,6 +1524,26 @@
           "id": "governance",
           "title": "Unternehmensführung, Risiken und Compliance",
           "intro": "Halten Sie Anforderungen, Originalbelege und die Verantwortung für menschliche Prüfungen in jeder Bewertung fest.",
+          "table": {
+            "caption": "Fiktive Lieferantenprüfung: Ein eingegangenes Dokument ist keine Zugriffsfreigabe",
+            "columns": [
+              "Prüfpunkt",
+              "Nachweis im Beispiel",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "Dokument DOC-05",
+                "Das Lieferantendokument ist eingegangen, aber Umfang und Gültigkeit wurden noch nicht geprüft.",
+                "Erfassen Sie den Eingang, ohne das Dokument als geprüft zu markieren."
+              ],
+              [
+                "Zugriff ACC-05",
+                "Der Lieferant beantragt Zugriff auf einen geteilten Ordner. Die zuständige Person für den Arbeitsbereich hat ihn noch nicht freigegeben.",
+                "Lassen Sie die Freigabe offen. Lassen Sie Zweck, Umfang und Dauer prüfen, bevor etwas geändert wird."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "KI-Governance-Selbsteinschätzung",

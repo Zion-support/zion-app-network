@@ -163,6 +163,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 self.assertIn(guides.comparison_table(table), html.split('id="people-planning"', 1)[1].split('</section>', 1)[0])
 
+    def test_q4_supplier_example_keeps_document_receipt_and_sharing_review_separate(self):
+        guide = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'governance')
+                table = section['table']
+                self.assertEqual(len(table['columns']), 3)
+                self.assertEqual(len(table['rows']), 2)
+                self.assertIn('DOC-05', table['rows'][0][0])
+                self.assertIn('ACC-05', table['rows'][1][0])
+                self.assertNotEqual(table['rows'][0][2], table['rows'][1][2])
+                html = guides.render(guide, locale, self.models)
+                self.assertIn(guides.comparison_table(table), html.split('id="governance"', 1)[1].split('</section>', 1)[0])
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
