@@ -337,13 +337,11 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 expected = BASE + handoff_name
                 reciprocal = [href for href in request.links
                               if href.split("#", 1)[0] == expected]
-                self.assertEqual(len(reciprocal), 1)
-                href = reciprocal[0]
-                if "#" in href:
-                    self.assertEqual(href, expected + "#checklist-title")
-                    self.assertEqual(handoff.ids.count("checklist-title"), 1)
-                else:
-                    self.assertEqual(href, expected)
+                anchored = expected + "#checklist-title"
+                self.assertIn(anchored, reciprocal)
+                self.assertEqual(handoff.ids.count("checklist-title"), 1)
+                self.assertEqual(len(reciprocal), len(set(reciprocal)))
+                self.assertTrue(set(reciprocal) <= {expected, anchored})
 
 
 if __name__ == "__main__":
