@@ -84,6 +84,38 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [expected, guides.ORIGIN + expected, expected, expected])
                 self.assertEqual(product_links[1].get('hreflang'), guides.UI[locale]['lang'])
 
+    def test_catalog_field_workflow_opens_the_locale_checklist_and_report(self):
+        guide = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        labels = {
+            'en': ('Open the field visit checklist', 'Open the completion report'),
+            'pt': ('Abrir o checklist da visita técnica', 'Abrir o relatório de conclusão'),
+            'es': ('Abrir la lista de la visita técnica', 'Abrir el informe de finalización'),
+            'fr': ('Ouvrir la liste de la visite technique', 'Ouvrir le compte rendu de réalisation'),
+            'de': ('Checkliste für den Vor-Ort-Einsatz öffnen', 'Abschlussbericht öffnen'),
+        }
+        for locale, names in labels.items():
+            with self.subTest(locale=locale):
+                step_id = f'field-ticket-{locale}'
+                step = next(s for s in guide['locales'][locale]['sections'] if s['id'] == step_id)
+                rendered = guides.render(guide, locale, self.models)
+                entry = rendered.index(f'id="{step_id}"')
+                section_html = rendered[entry:rendered.index('</section>', entry)]
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                lang = guides.UI[locale]['lang']
+                for resource, (stem, fragment), label in zip(
+                    step['resources'][-2:],
+                    [('field-visit-handoff-2026', 'checklist-title'), ('field-service-completion-pack-2026', 'report')],
+                    names,
+                ):
+                    filename = stem + suffix + '.html'
+                    href = guides.ORIGIN + '/zion-app-network/' + filename + '#' + fragment
+                    self.assertEqual(resource['href'], href)
+                    tag = f'<a href="{href}" hreflang="{lang}">{guides.esc(label)}</a>'
+                    self.assertEqual(section_html.count(tag), 1)
+                    target = Page((ROOT / filename).read_text())
+                    self.assertEqual(target.find('html')[0]['lang'], lang)
+                    self.assertEqual(sum(attrs.get('id') == fragment for _, attrs in target.tags), 1)
+
     def test_rental_kit_reconciles_the_same_four_items_in_each_language(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')

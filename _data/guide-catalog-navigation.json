@@ -140,13 +140,15 @@
             },
             {
               "name": "Field visit handoff checklist",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#checklist-title",
+              "linkLabel": "Open the field visit checklist",
               "description": "Use the local interactive checklist to review site, engineer and authorization evidence.",
               "language": "en"
             },
             {
               "name": "Service completion pack",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#report",
+              "linkLabel": "Open the completion report",
               "description": "Record completed work, exceptions, test results and separate customer acceptance.",
               "language": "en"
             }
@@ -402,13 +404,15 @@
             },
             {
               "name": "Checklist de passagem de visita técnica",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html#checklist-title",
+              "linkLabel": "Abrir o checklist da visita técnica",
               "description": "Use o checklist interativo local para revisar evidências do local, do técnico e das autorizações.",
               "language": "pt"
             },
             {
               "name": "Registro de conclusão de serviço",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "linkLabel": "Abrir o relatório de conclusão",
               "description": "Registre trabalho concluído, exceções, resultados dos testes e o aceite separado do cliente.",
               "language": "pt"
             }
@@ -663,13 +667,15 @@
             },
             {
               "name": "Lista de traspaso de visita técnica",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#checklist-title",
+              "linkLabel": "Abrir la lista de la visita técnica",
               "description": "Use la lista interactiva local para revisar evidencias del sitio, del técnico y de las autorizaciones.",
               "language": "es"
             },
             {
               "name": "Registro de cierre del servicio",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "linkLabel": "Abrir el informe de finalización",
               "description": "Registre trabajo completado, excepciones, resultados de pruebas y aceptación separada del cliente.",
               "language": "es"
             }
@@ -924,13 +930,15 @@
             },
             {
               "name": "Liste de préparation d’une visite technique",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#checklist-title",
+              "linkLabel": "Ouvrir la liste de la visite technique",
               "description": "Utilisez la liste interactive locale pour revoir les preuves concernant le site, le technicien et les autorisations.",
               "language": "fr"
             },
             {
               "name": "Dossier de clôture d’intervention",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "linkLabel": "Ouvrir le compte rendu de réalisation",
               "description": "Consignez travaux réalisés, exceptions, résultats des tests et acceptation distincte du client.",
               "language": "fr"
             }
@@ -1185,13 +1193,15 @@
             },
             {
               "name": "Checkliste zur Einsatzübergabe",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html#checklist-title",
+              "linkLabel": "Checkliste für den Vor-Ort-Einsatz öffnen",
               "description": "Prüfen Sie mit der lokalen interaktiven Liste die Nachweise zu Standort, Techniker und Freigaben.",
               "language": "de"
             },
             {
               "name": "Dokumentation des Serviceabschlusses",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "linkLabel": "Abschlussbericht öffnen",
               "description": "Erfassen Sie erledigte Arbeiten, Ausnahmen, Testergebnisse und die getrennte Kundenabnahme.",
               "language": "de"
             }
