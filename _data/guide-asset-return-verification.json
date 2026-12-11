@@ -82,7 +82,8 @@
             {
               "name": "Design the return form",
               "description": "Use AI Form Builder’s planning guide to separate quantities issued and returned, record the evidence and assign the missing item to a reviewer.",
-              "href": "/zion-app-network/form-builder-planning-guide.html"
+              "href": "/zion-app-network/form-builder-planning-guide.html#return-intake",
+              "linkLabel": "Open the rental return form example"
             }
           ]
         }
@@ -185,7 +186,8 @@
             {
               "name": "Planeje a ficha de devolução",
               "description": "Use o guia do AI Form Builder para separar as quantidades retiradas e devolvidas, registrar a evidência e atribuir a pendência a um responsável.",
-              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html"
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#return-intake",
+              "linkLabel": "Abrir o exemplo de ficha de devolução"
             }
           ]
         }
@@ -288,7 +290,8 @@
             {
               "name": "Diseña el formulario de devolución",
               "description": "Usa la guía de AI Form Builder para separar las cantidades entregadas y devueltas, registrar la evidencia y asignar la incidencia a una persona responsable.",
-              "href": "/zion-app-network/form-builder-planning-guide-es.html"
+              "href": "/zion-app-network/form-builder-planning-guide-es.html#return-intake",
+              "linkLabel": "Abrir el ejemplo de ficha de devolución"
             }
           ]
         }
@@ -391,7 +394,8 @@
             {
               "name": "Concevoir la fiche de retour",
               "description": "Le guide d’AI Form Builder explique comment distinguer les quantités remises et rendues, consigner le justificatif et attribuer le suivi du câble manquant.",
-              "href": "/zion-app-network/form-builder-planning-guide-fr.html"
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html#return-intake",
+              "linkLabel": "Ouvrir l’exemple de fiche de retour"
             }
           ]
         }
@@ -494,7 +498,8 @@
             {
               "name": "Rückgabeformular entwerfen",
               "description": "Mit dem Leitfaden zum AI Form Builder können Sie Ausgabe- und Rückgabemengen getrennt erfassen, Belege zuordnen und eine zuständige Person für das fehlende Kabel festlegen.",
-              "href": "/zion-app-network/form-builder-planning-guide-de.html"
+              "href": "/zion-app-network/form-builder-planning-guide-de.html#return-intake",
+              "linkLabel": "Beispiel für das Rückgabeformular öffnen"
             }
           ]
         }
