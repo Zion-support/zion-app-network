@@ -161,6 +161,20 @@ class LocalizedGuideTests(unittest.TestCase):
                     [guides.route(form, locale)],
                 )
 
+    def test_field_and_reliability_guides_link_to_each_other_in_the_same_locale(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        reliability = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for source, destination in ((field, reliability), (reliability, field)):
+                    page = Page(guides.render(source, locale, self.models))
+                    expected = guides.route(destination, locale)
+                    siblings = {guides.route(destination, other) for other in guides.LOCALES}
+                    self.assertEqual(
+                        [a['href'] for a in page.find('a') if a['href'] in siblings],
+                        [expected],
+                    )
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
