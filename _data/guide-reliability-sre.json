@@ -119,6 +119,13 @@
               "source": "https://github.com/Zion-support/chaos-engineering-ai",
               "description": "Use as a reference for a human-reviewed resilience experiment plan. Begin with a tabletop exercise or isolated test environment, explicit authorization, bounded impact and a tested stop-and-restore procedure.",
               "language": "en"
+            },
+            {
+              "name": "Evidence from a restore test",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04.html#reliability",
+              "description": "See why a successful backup job is not enough to accept recovery. In the fictional example, a missing required record means documenting the gap and repeating the test, not proceeding with the release.",
+              "language": "en",
+              "linkLabel": "Read the restore test example"
             }
           ]
         },
@@ -246,6 +253,13 @@
               "source": "https://github.com/Zion-support/chaos-engineering-ai",
               "description": "Use como referência para um plano de teste de resiliência revisado por pessoas. Comece com uma simulação de mesa ou ambiente isolado, autorização explícita, impacto limitado e procedimento testado de parada e recuperação.",
               "language": "en"
+            },
+            {
+              "name": "Evidências de um teste de restauração",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-pt-br.html#reliability",
+              "description": "Veja por que o sucesso da tarefa de backup não basta para aceitar a recuperação. No exemplo fictício, quando falta um registro obrigatório, a ação é registrar a pendência e repetir o teste, não prosseguir com a liberação.",
+              "language": "pt",
+              "linkLabel": "Ver o exemplo de teste de restauração"
             }
           ]
         },
@@ -373,6 +387,13 @@
               "source": "https://github.com/Zion-support/chaos-engineering-ai",
               "description": "Úselo como referencia para un plan de resiliencia revisado por personas. Empiece con un ejercicio de mesa o un entorno aislado, autorización explícita, impacto limitado y un procedimiento probado de parada y recuperación.",
               "language": "en"
+            },
+            {
+              "name": "Evidencias de una prueba de restauración",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-es.html#reliability",
+              "description": "Vea por qué una copia de seguridad exitosa no basta para aceptar la recuperación. En el ejemplo ficticio, si falta un registro obligatorio, documente la incidencia y repita la prueba en lugar de autorizar el despliegue.",
+              "language": "es",
+              "linkLabel": "Ver el ejemplo de prueba de restauración"
             }
           ]
         },
@@ -500,6 +521,13 @@
               "source": "https://github.com/Zion-support/chaos-engineering-ai",
               "description": "Utilisez cette référence pour préparer une expérience de résilience validée par des personnes. Commencez par un exercice sur table ou un environnement isolé, avec autorisation explicite, impact limité et procédure d’arrêt et de rétablissement testée.",
               "language": "en"
+            },
+            {
+              "name": "Éléments de preuve d’un test de restauration",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-fr.html#reliability",
+              "description": "Une sauvegarde réussie ne suffit pas à valider la récupération. Dans l’exemple fictif, un enregistrement obligatoire manque : consignez l’écart et répétez le test au lieu d’autoriser la mise en production.",
+              "language": "fr",
+              "linkLabel": "Voir l’exemple de test de restauration"
             }
           ]
         },
@@ -627,6 +655,13 @@
               "source": "https://github.com/Zion-support/chaos-engineering-ai",
               "description": "Nutzen Sie die Referenz für einen von Menschen geprüften Resilienztestplan. Beginnen Sie mit einer Plansimulation oder isolierten Testumgebung, ausdrücklicher Genehmigung, begrenzten Auswirkungen und einem getesteten Abbruch- und Wiederherstellungsverfahren.",
               "language": "en"
+            },
+            {
+              "name": "Nachweise aus einem Wiederherstellungstest",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-de.html#reliability",
+              "description": "Eine erfolgreiche Sicherung reicht nicht aus, um die Wiederherstellung freizugeben. Im fiktiven Beispiel fehlt ein Pflichtdatensatz: Die Abweichung wird dokumentiert und der Test wiederholt, statt die Freigabe zu erteilen.",
+              "language": "de",
+              "linkLabel": "Beispiel zum Wiederherstellungstest öffnen"
             }
           ]
         },
