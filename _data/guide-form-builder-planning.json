@@ -20,8 +20,15 @@
           "intro": "Choose one request type. Identify who reviews each submission and what evidence shows it reached the correct queue.",
           "resources": [
             {
-              "name": "Compare your Discovery options",
-              "description": "Review the available app paths before choosing a form or a broader workflow.",
+              "name": "Start with free online Discovery",
+              "description": "If you have not mapped the request yet, use the questionnaire to identify the process and its reviewer before choosing a form.",
+              "href": "/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Open the free Discovery questionnaire"
+            },
+            {
+              "name": "Choose a next step after Discovery",
+              "description": "Already completed Discovery? Compare the available guides and tools before choosing a form or a broader workflow.",
               "href": "/apps/discovery-app-paths.html"
             },
             {
@@ -148,8 +155,15 @@
           "intro": "Escolha um tipo de solicitação. Identifique quem revisa cada envio e como comprovar que ele chegou à fila correta.",
           "resources": [
             {
-              "name": "Compare as opções do Discovery",
-              "description": "Veja os percursos disponíveis antes de escolher um formulário ou um fluxo mais amplo.",
+              "name": "Comece pelo Discovery gratuito",
+              "description": "Se ainda não definiu a solicitação, use o questionário para identificar o processo e quem o revisa antes de escolher um formulário.",
+              "href": "/pt/discovery/#dq",
+              "language": "pt",
+              "linkLabel": "Abrir o questionário gratuito"
+            },
+            {
+              "name": "Escolha o próximo passo após o Discovery",
+              "description": "Já concluiu o Discovery? Compare guias e ferramentas antes de escolher um formulário ou um fluxo mais amplo.",
               "href": "/pt/apps/discovery-app-paths.html"
             },
             {
@@ -276,8 +290,15 @@
           "intro": "Elige un tipo de solicitud. Identifica quién revisa cada envío y cómo comprobar que llegó a la cola correcta.",
           "resources": [
             {
-              "name": "Compara las opciones de Discovery",
-              "description": "Revisa las rutas de aplicaciones antes de elegir un formulario o un flujo más amplio.",
+              "name": "Empiece con Discovery gratuito",
+              "description": "Si aún no ha definido la solicitud, use el cuestionario para identificar el proceso y quién lo revisará antes de elegir un formulario.",
+              "href": "/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Abrir el cuestionario gratuito"
+            },
+            {
+              "name": "Elija el siguiente paso después de Discovery",
+              "description": "¿Ya completó Discovery? Compare las guías y herramientas antes de elegir un formulario o un proceso más amplio.",
               "href": "/es/apps/discovery-app-paths.html"
             },
             {
@@ -404,8 +425,15 @@
           "intro": "Choisissez un type de demande. Identifiez qui examine chaque formulaire et comment vérifier qu’il arrive dans la bonne file.",
           "resources": [
             {
-              "name": "Comparer les options de Discovery",
-              "description": "Consultez les parcours proposés avant de choisir un formulaire ou un processus plus complet.",
+              "name": "Commencez par Discovery gratuit",
+              "description": "Si la demande n’est pas encore définie, utilisez le questionnaire pour identifier le processus et la personne qui le vérifiera avant de choisir un formulaire.",
+              "href": "/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Ouvrir le questionnaire gratuit"
+            },
+            {
+              "name": "Choisissez la prochaine étape après Discovery",
+              "description": "Vous avez déjà terminé Discovery ? Comparez les guides et outils avant de choisir un formulaire ou un processus plus complet.",
               "href": "/fr/apps/discovery-app-paths.html"
             },
             {
@@ -532,8 +560,15 @@
           "intro": "Wählen Sie eine Anfrageart. Legen Sie fest, wer jede Einreichung prüft und wie sich die korrekte Zuordnung nachweisen lässt.",
           "resources": [
             {
-              "name": "Discovery-Optionen vergleichen",
-              "description": "Prüfen Sie die verfügbaren App-Pfade, bevor Sie ein Formular oder einen umfassenderen Ablauf wählen.",
+              "name": "Mit dem kostenlosen Discovery-Check beginnen",
+              "description": "Falls die Anfrage noch nicht geklärt ist, erfassen Sie mit dem Fragebogen den Prozess und die zuständige Person, bevor Sie ein Formular auswählen.",
+              "href": "/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlosen Fragebogen öffnen"
+            },
+            {
+              "name": "Nächsten Schritt nach Discovery wählen",
+              "description": "Discovery bereits abgeschlossen? Vergleichen Sie Leitfäden und Tools, bevor Sie ein Formular oder einen umfassenderen Ablauf auswählen.",
               "href": "/de/apps/discovery-app-paths.html"
             },
             {
