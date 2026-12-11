@@ -108,6 +108,13 @@
               "href": "https://ziontechgroup.com/learning-outcome-dashboard/",
               "description": "Reference for an outcomes dashboard. Agree on metric definitions, cohort boundaries and data completeness before comparing courses or interpreting changes.",
               "language": "en"
+            },
+            {
+              "name": "Set the evidence for continuing a teaching pilot",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase.html#pilot-decision",
+              "description": "Agree on the learning objective and an observation an educator can review. Set a stopping rule before the trial; operational outcomes do not demonstrate learning.",
+              "language": "en",
+              "linkLabel": "Open the pilot decision guide"
             }
           ]
         },
@@ -431,6 +438,13 @@
               "href": "https://ziontechgroup.com/learning-outcome-dashboard/",
               "description": "Referência para um painel de resultados de aprendizagem. Combine as definições dos indicadores, os limites dos grupos e a completude dos dados antes de comparar cursos ou interpretar mudanças.",
               "language": "en"
+            },
+            {
+              "name": "Defina a evidência para continuar um piloto de ensino",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase-pt-br.html#pilot-decision",
+              "description": "Combine o objetivo de aprendizagem e uma observação que um educador possa revisar. Defina antes do teste quando interrompê-lo; um resultado operacional não comprova aprendizagem.",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de decisão do piloto"
             }
           ]
         },
@@ -754,6 +768,13 @@
               "href": "https://ziontechgroup.com/learning-outcome-dashboard/",
               "description": "Referencia para un panel de resultados de aprendizaje. Acuerde las definiciones de los indicadores, los límites de las cohortes y la integridad de los datos antes de comparar cursos o interpretar cambios.",
               "language": "en"
+            },
+            {
+              "name": "Defina las evidencias para continuar un piloto educativo",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase-es.html#pilot-decision",
+              "description": "Acuerde el objetivo de aprendizaje y una observación que pueda revisar un educador. Defina antes de la prueba cuándo detenerla; un resultado operativo no demuestra aprendizaje.",
+              "language": "es",
+              "linkLabel": "Abrir la guía para decidir sobre el piloto"
             }
           ]
         },
@@ -1077,6 +1098,13 @@
               "href": "https://ziontechgroup.com/learning-outcome-dashboard/",
               "description": "Référence pour un tableau de résultats d’apprentissage. Convenez des définitions des indicateurs, du périmètre des cohortes et de la complétude des données avant de comparer les cours ou d’interpréter les évolutions.",
               "language": "en"
+            },
+            {
+              "name": "Définissez les preuves nécessaires pour poursuivre un pilote pédagogique",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase-fr.html#pilot-decision",
+              "description": "Convenez d’un objectif d’apprentissage et d’une observation qu’un enseignant peut examiner. Fixez une règle d’arrêt avant le test ; un résultat opérationnel ne prouve pas un apprentissage.",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide de décision du pilote"
             }
           ]
         },
@@ -1400,6 +1428,13 @@
               "href": "https://ziontechgroup.com/learning-outcome-dashboard/",
               "description": "Referenz für eine Übersicht der Lernergebnisse. Vereinbaren Sie Kennzahlendefinitionen, Gruppengrenzen und Datenvollständigkeit, bevor Sie Kurse vergleichen oder Veränderungen interpretieren.",
               "language": "en"
+            },
+            {
+              "name": "Nachweise für die Fortsetzung eines Unterrichtspiloten festlegen",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase-de.html#pilot-decision",
+              "description": "Vereinbaren Sie ein Lernziel und eine Beobachtung, die eine Lehrkraft prüfen kann. Legen Sie vor dem Versuch eine Abbruchregel fest. Ein betriebliches Ergebnis belegt keinen Lernerfolg.",
+              "language": "de",
+              "linkLabel": "Leitfaden zur Pilotentscheidung öffnen"
             }
           ]
         },
