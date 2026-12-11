@@ -65,7 +65,7 @@
   "routes": {
     "en": {
       "home": "/en/",
-      "catalog": "/apps/",
+      "catalog": "/apps-network/",
       "directory": "/zion-app-network/directory-en.html",
       "guides": "/zion-app-network/catalog-navigation.html",
       "discovery": "/en/discovery/",
@@ -95,7 +95,7 @@
     },
     "pt": {
       "home": "/pt/",
-      "catalog": "/pt/apps/",
+      "catalog": "/pt/apps-network/",
       "directory": "/zion-app-network/directory-pt.html",
       "guides": "/zion-app-network/catalog-navigation-pt-br.html",
       "discovery": "/discovery/",
@@ -125,7 +125,7 @@
     },
     "es": {
       "home": "/es/",
-      "catalog": "/es/apps/",
+      "catalog": "/es/apps-network/",
       "directory": "/zion-app-network/directory-es.html",
       "guides": "/zion-app-network/catalog-navigation-es.html",
       "discovery": "/es/discovery/",
@@ -155,7 +155,7 @@
     },
     "fr": {
       "home": "/fr/",
-      "catalog": "/fr/apps/",
+      "catalog": "/fr/apps-network/",
       "directory": "/zion-app-network/directory-fr.html",
       "guides": "/zion-app-network/catalog-navigation-fr.html",
       "discovery": "/fr/discovery/",
@@ -185,7 +185,7 @@
     },
     "de": {
       "home": "/de/",
-      "catalog": "/de/apps/",
+      "catalog": "/de/apps-network/",
       "directory": "/zion-app-network/directory-de.html",
       "guides": "/zion-app-network/catalog-navigation-de.html",
       "discovery": "/de/discovery/",
