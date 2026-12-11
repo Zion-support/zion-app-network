@@ -1,6 +1,7 @@
 {
   "id": "green-education",
   "basePath": "app/network-green-energy-education-showcase",
+  "fullCatalog": true,
   "locales": {
     "en": {
       "title": "Energy and education: plan a measurable pilot",
