@@ -1,3 +1,4 @@
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import unittest
@@ -18,6 +19,44 @@ EXPECTED_ROUTES = [
     "/zion-app-network/app-network-operations-evidence-checklist-2026",
 ]
 
+CATALOG_CTAS = {
+    "en": ("Browse Apps", "/apps-network/"),
+    "pt-BR": ("Explorar Apps", "/pt/apps-network/"),
+    "es": ("Explorar Apps", "/es/apps-network/"),
+    "fr": ("Explorer les Apps", "/fr/apps-network/"),
+    "de": ("Apps entdecken", "/de/apps-network/"),
+}
+JOURNEY_ROOT = "https://ziontechgroup.com/zion-app-network/"
+
+
+class JourneyLinks(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.anchors = []
+        self.alternates = []
+        self._anchor = None
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "a":
+            self._anchor = (attrs.get("href"), [])
+        if tag == "link" and "alternate" in (attrs.get("rel") or "").split():
+            if "hreflang" in attrs:
+                self.alternates.append((attrs["hreflang"], attrs.get("href")))
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._anchor is not None:
+            href, text = self._anchor
+            self.anchors.append((" ".join("".join(text).split()), href))
+            self._anchor = None
+
+    def handle_data(self, data):
+        if self._anchor is not None:
+            self._anchor[1].append(data)
+
+
 class StartHereI18nTest(unittest.TestCase):
     def test_all_locales_exist_and_share_release_marker(self):
         for locale, filename in PAGES.items():
@@ -27,13 +66,22 @@ class StartHereI18nTest(unittest.TestCase):
             self.assertIn("commercial@ziontechgroup.com", text, filename)
 
     def test_each_page_links_all_five_languages(self):
-        expected = list(PAGES.values())
-        for filename in PAGES.values():
-            text = (ROOT / filename).read_text(encoding="utf-8")
-            for target in expected:
-                self.assertIn(target, text, f"{filename} missing {target}")
-            for hreflang in ("en", "pt-BR", "es", "fr", "de", "x-default"):
-                self.assertIn(f'hreflang="{hreflang}"', text, f"{filename} missing {hreflang}")
+        expected = [(lang, JOURNEY_ROOT + path) for lang, path in PAGES.items()]
+        expected.append(("x-default", JOURNEY_ROOT + PAGES["en"]))
+        for locale, filename in PAGES.items():
+            with self.subTest(locale=locale):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                for target in PAGES.values():
+                    self.assertIn(target, text, f"{filename} missing {target}")
+                self.assertCountEqual(JourneyLinks(text).alternates, expected)
+
+    def test_both_app_ctas_link_directly_to_localized_catalog(self):
+        for locale, filename in PAGES.items():
+            with self.subTest(locale=locale):
+                label, expected = CATALOG_CTAS[locale]
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                routes = [href for name, href in JourneyLinks(text).anchors if name == label]
+                self.assertEqual(routes, [expected, expected])
 
     def test_each_page_links_core_journey(self):
         for filename in PAGES.values():
