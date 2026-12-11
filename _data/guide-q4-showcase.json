@@ -234,6 +234,12 @@
           "intro": "Keep requirements, source evidence and accountable human review visible throughout each assessment.",
           "resources": [
             {
+              "name": "AI governance self-assessment",
+              "href": "https://ziontechgroup.com/ai-governance-checklist/",
+              "description": "Review ten self-reported controls and identify questions to discuss before a pilot. The count does not certify compliance.",
+              "language": "en"
+            },
+            {
               "name": "Vendor Risk Assessor",
               "href": "https://ziontechgroup.com/vendor-risk-assessor/",
               "description": "Define supplier assessment questions and the evidence needed for each answer. Keep conclusions, exceptions and approval with the responsible reviewer.",
@@ -530,6 +536,12 @@
           "title": "Governança, riscos e conformidade",
           "intro": "Mantenha requisitos, evidências de origem e revisão humana responsável visíveis em cada avaliação.",
           "resources": [
+            {
+              "name": "Autoavaliação de governança de IA",
+              "href": "https://ziontechgroup.com/pt/ai-governance-checklist/",
+              "description": "Revise dez controles declarados e identifique perguntas para discutir antes de um piloto. A contagem não certifica conformidade.",
+              "language": "pt"
+            },
             {
               "name": "Vendor Risk Assessor",
               "href": "https://ziontechgroup.com/vendor-risk-assessor/",
@@ -828,6 +840,12 @@
           "intro": "Mantenga visibles los requisitos, las evidencias originales y la revisión humana responsable durante cada evaluación.",
           "resources": [
             {
+              "name": "Autoevaluación de gobernanza de IA",
+              "href": "https://ziontechgroup.com/es/ai-governance-checklist/",
+              "description": "Revise diez controles declarados e identifique preguntas para discutir antes de un piloto. El recuento no certifica el cumplimiento normativo.",
+              "language": "es"
+            },
+            {
               "name": "Vendor Risk Assessor",
               "href": "https://ziontechgroup.com/vendor-risk-assessor/",
               "description": "Defina las preguntas de evaluación de proveedores y las evidencias necesarias para cada respuesta. Mantenga las conclusiones, excepciones y aprobación bajo la responsabilidad del revisor.",
@@ -1125,6 +1143,12 @@
           "intro": "Rendez les exigences, les preuves sources et la responsabilité de la validation humaine explicites dans chaque évaluation.",
           "resources": [
             {
+              "name": "Autoévaluation de gouvernance IA",
+              "href": "https://ziontechgroup.com/fr/ai-governance-checklist/",
+              "description": "Examinez dix contrôles déclarés et repérez les questions à discuter avant un pilote. Le décompte ne certifie pas la conformité.",
+              "language": "fr"
+            },
+            {
               "name": "Vendor Risk Assessor",
               "href": "https://ziontechgroup.com/vendor-risk-assessor/",
               "description": "Définissez les questions d’évaluation des fournisseurs et les preuves attendues pour chaque réponse. Confiez les conclusions, les exceptions et la validation au responsable de l’examen.",
@@ -1421,6 +1445,12 @@
           "title": "Unternehmensführung, Risiken und Compliance",
           "intro": "Halten Sie Anforderungen, Originalbelege und die Verantwortung für menschliche Prüfungen in jeder Bewertung fest.",
           "resources": [
+            {
+              "name": "KI-Governance-Selbsteinschätzung",
+              "href": "https://ziontechgroup.com/de/ai-governance-checklist/",
+              "description": "Prüfen Sie zehn selbst angegebene Kontrollen und sammeln Sie offene Fragen vor einem Piloten. Die Anzahl bestätigt keine Regelkonformität.",
+              "language": "de"
+            },
             {
               "name": "Vendor Risk Assessor",
               "href": "https://ziontechgroup.com/vendor-risk-assessor/",
