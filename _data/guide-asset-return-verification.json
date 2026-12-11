@@ -25,6 +25,13 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html"
             },
             {
+              "name": "If the final destination is not documented",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-destination-example",
+              "description": "Receiving a device confirms a handoff, not its final destination. Compare the asset identifier, shipment reference and destination evidence before closing the record.",
+              "language": "en",
+              "linkLabel": "Open the fictional destination evidence example"
+            },
+            {
               "name": "Document the handoff",
               "description": "Use the completion record to capture the checks performed, outstanding exceptions and the person responsible for the next action.",
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
@@ -119,6 +126,13 @@
               "name": "Avalie o destino do ativo",
               "description": "Após confirmar a identidade do equipamento, avalie se ele segue para reutilização, reparo ou outro destino.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html"
+            },
+            {
+              "name": "Se o destino final ainda não estiver documentado",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-destination-example",
+              "description": "Receber o equipamento confirma a entrega, não o destino final. Compare o identificador do ativo, a referência do lote e o comprovante de destino antes de encerrar o registro.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de comprovação de destino"
             },
             {
               "name": "Documente a entrega",
@@ -217,6 +231,13 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html"
             },
             {
+              "name": "Si el destino final aún no está documentado",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-destination-example",
+              "description": "Recibir el equipo confirma la entrega, no su destino final. Compare el identificador del activo, la referencia del lote y el comprobante del destino antes de cerrar el registro.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de comprobación del destino"
+            },
+            {
               "name": "Documenta la entrega",
               "description": "Usa el registro de cierre para documentar las verificaciones, las incidencias pendientes y quién se encarga de la siguiente acción.",
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
@@ -313,6 +334,13 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html"
             },
             {
+              "name": "Si la destination finale n’est pas documentée",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-destination-example",
+              "description": "La réception du matériel confirme la remise, pas sa destination finale. Comparez l’identifiant du matériel, la référence du lot et le justificatif de destination avant de clôturer le dossier.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif de preuve de destination"
+            },
+            {
               "name": "Documenter la remise du matériel",
               "description": "Utilisez le compte rendu de clôture pour consigner les contrôles, les points en suspens et la personne responsable de l’action suivante.",
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
@@ -407,6 +435,13 @@
               "name": "Die weitere Verwendung prüfen",
               "description": "Klären Sie nach bestätigter Identität, ob das Gerät weiterverwendet, repariert oder anderweitig behandelt werden soll.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html"
+            },
+            {
+              "name": "Wenn der endgültige Verbleib noch nicht dokumentiert ist",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-destination-example",
+              "description": "Der Empfang des Geräts bestätigt die Übergabe, nicht den endgültigen Verbleib. Gleichen Sie Gerätekennung, Chargenreferenz und Verbleibsnachweis ab, bevor Sie den Vorgang abschließen.",
+              "language": "de",
+              "linkLabel": "Fiktives Beispiel zum Verbleibsnachweis öffnen"
             },
             {
               "name": "Die Übergabe dokumentieren",
