@@ -244,6 +244,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_catalog_field_guides_open_the_local_rental_return_example(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        returns = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(returns, locale) + '#rental-kit'
+                page = guides.render(catalog, locale, self.models)
+                field = page.split(f'id="field-ticket-{locale}"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(field).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(returns, locale, self.models)
+                self.assertIn('C-03', target.split('id="rental-kit"', 1)[1].split('</section>', 1)[0])
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
