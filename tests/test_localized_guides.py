@@ -269,6 +269,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(resources[1]['href'], href)
                 self.assertEqual(resources[1]['language'], locale)
 
+    def test_q4_governance_starts_with_the_localized_self_assessment(self):
+        guide = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=locale):
+                target = 'https://ziontechgroup.com' + ('' if locale == 'en' else '/' + locale) + '/ai-governance-checklist/'
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'governance')
+                self.assertEqual([r['href'] for r in section['resources']].count(target), 1)
+                self.assertEqual(section['resources'][0]['href'], target)
+                self.assertEqual(section['resources'][0]['language'], locale)
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
