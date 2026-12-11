@@ -28,6 +28,13 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Compare a draft with an approved review playbook. Keep suggested edits separate from accepted wording and refer open questions to a qualified reviewer.",
               "language": "en"
+            },
+            {
+              "name": "Check who may see the file before sharing",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase.html#governance",
+              "description": "A document can be received or reviewed without granting a supplier access to the folder. See a worked example of keeping those decisions separate.",
+              "language": "en",
+              "linkLabel": "Open the supplier document example"
             }
           ]
         },
@@ -116,6 +123,13 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Compare uma minuta com um roteiro de revisão aprovado. Separe alterações sugeridas do texto aceito e encaminhe dúvidas a um revisor qualificado.",
               "language": "en"
+            },
+            {
+              "name": "Confira quem pode ver o arquivo antes de compartilhar",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-pt.html#governance",
+              "description": "Receber ou revisar um documento não autoriza acesso do fornecedor à pasta. Veja um exemplo de como manter essas decisões separadas.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de documento do fornecedor"
             }
           ]
         },
@@ -204,6 +218,13 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Compare un borrador con un procedimiento de revisión aprobado. Separe los cambios sugeridos del texto aceptado y remita las preguntas a un revisor cualificado.",
               "language": "en"
+            },
+            {
+              "name": "Compruebe quién puede ver el archivo antes de compartirlo",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-es.html#governance",
+              "description": "Recibir o revisar un documento no autoriza el acceso del proveedor a la carpeta. Vea un ejemplo de cómo separar ambas decisiones.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de documento del proveedor"
             }
           ]
         },
@@ -292,6 +313,13 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Comparez un projet à une procédure de revue approuvée. Séparez les modifications suggérées du texte accepté et transmettez les questions à une personne qualifiée.",
               "language": "en"
+            },
+            {
+              "name": "Vérifier qui peut voir le fichier avant de le partager",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-fr.html#governance",
+              "description": "La réception ou la revue d’un document n’autorise pas le fournisseur à accéder au dossier. Voyez comment distinguer ces deux décisions.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de document fournisseur"
             }
           ]
         },
@@ -380,6 +408,13 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Vergleichen Sie einen Entwurf mit einer freigegebenen Prüfvorgabe. Trennen Sie Änderungsvorschläge vom akzeptierten Wortlaut und geben Sie offene Fragen an eine qualifizierte Person weiter.",
               "language": "en"
+            },
+            {
+              "name": "Vor dem Teilen prüfen, wer die Datei sehen darf",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-de.html#governance",
+              "description": "Der Eingang oder die Prüfung eines Dokuments gibt einem Lieferanten noch keinen Zugriff auf den Ordner. Das Beispiel zeigt, wie Sie beide Entscheidungen trennen.",
+              "language": "de",
+              "linkLabel": "Beispiel zum Lieferantendokument öffnen"
             }
           ]
         },
