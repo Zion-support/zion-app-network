@@ -72,7 +72,8 @@ def render(guide, locale, guides):
     for section in c['sections']:
         cards = []
         for resource in section['resources']:
-            source = link(resource['source'],u['source']) if resource.get('source') else ''
+            source_attrs = f' aria-label="{esc(u["source"] + ": " + resource["name"])}"'
+            source = link(resource['source'],u['source'],source_attrs) if resource.get('source') else ''
             lang = resource.get('language', locale)
             language_note = f'<span class="language-note">{esc(u["english"])}</span>' if lang == 'en' and locale != 'en' else ''
             attrs = f' hreflang="{esc(UI.get(lang,{"lang":lang})["lang"])}"'
@@ -81,7 +82,10 @@ def render(guide, locale, guides):
             elif lang == 'und':
                 language_note = f'<span class="language-note">{esc(u["unverifiedLanguage"])}</span>'
                 attrs = ''
-            cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],resource.get("linkLabel",u["open"]),attrs)}{source}</div>{language_note}</article>')
+            label = resource.get("linkLabel",u["open"])
+            if label == u["open"]:
+                attrs += f' aria-label="{esc(label + ": " + resource["name"])}"'
+            cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
         sections.append(f'<section class="section" id="{esc(section["id"])}" aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}<div class="grid">{"".join(cards)}</div></section>')
     steps = ''.join(f'<li><h3>{esc(s["title"])}</h3><p>{esc(s["body"])}</p></li>' for s in c['steps'])
@@ -108,7 +112,7 @@ def render(guide, locale, guides):
 <div class="guide-contents"><p>{esc(u['contents'])}</p><nav aria-label="{esc(u['contents'])}">{toc}<a href="#practice">{esc(u['steps'])}</a></nav></div>
 {''.join(sections)}
 <section class="section" id="practice" aria-labelledby="practice-title"><h2 id="practice-title">{esc(u['steps'])}</h2><ol class="steps">{steps}</ol><div class="example"><p class="eyebrow">{esc(u['example'])}</p><h3>{esc(c['example']['title'])}</h3><p>{esc(c['example']['body'])}</p></div><aside class="scope" aria-labelledby="scope-title"><h2 id="scope-title">{esc(u['scope'])}</h2><p>{esc(c['scope'])}</p></aside></section>
-<section class="section" aria-labelledby="related-title"><h2 id="related-title">{esc(u['related'])}</h2><nav class="related" aria-label="{esc(u['related'])}">{related}</nav>{legacy}</section>
+<section class="section" aria-labelledby="related-title"><h2 id="related-title">{esc(u['related'])}</h2><p class="section-intro">{esc(u['relatedText'])}</p><nav class="related" aria-label="{esc(u['related'])}">{related}</nav>{legacy}</section>
 <section class="section discovery" aria-labelledby="discovery-title"><h2 id="discovery-title">{esc(u['discovery'])}</h2><p>{esc(u['discoveryText'])}</p><div class="actions">{link(discovery_path,u['discovery'],' class="button"')}{link(prefix+'apps/',u['catalog'])}</div></section>
 </main><footer><div class="wrap"><p>{esc(u['footer'])}</p><nav aria-label="{esc(u['catalog'])}">{navigation}{link('https://github.com/Zion-support/zion-app-network',u['source'])}</nav><p>Zion Tech Group</p></div></footer></body></html>
 '''
