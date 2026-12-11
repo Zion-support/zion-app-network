@@ -28,6 +28,7 @@ class Tags(HTMLParser):
         self.inputs = {}
         self.buttons = []
         self.nav_labels = []
+        self.link_attributes = []
 
     def handle_starttag(self, tag, attrs):
         props = dict(attrs)
@@ -37,6 +38,7 @@ class Tags(HTMLParser):
             self.ids.append(props["id"])
         if tag == "a":
             self.links.append(props.get("href", ""))
+            self.link_attributes.append(props)
         if tag == "link" and props.get("rel") == "alternate":
             self.alternates.append((props.get("hreflang"), props.get("href")))
         if tag == "link" and props.get("rel") == "canonical":
@@ -81,6 +83,22 @@ class FieldQuoteReleaseTests(unittest.TestCase):
         for filename, _, _, _, _, tags in self.each_page():
             with self.subTest(filename=filename):
                 self.assertTrue(ALL_FILES.issubset(set(tags.links)))
+
+    def test_worksheet_language_names_and_destination_metadata(self):
+        native_names = ["English", "Português", "Español", "Français", "Deutsch"]
+        for filename, lang, _, _, source, _ in self.each_page():
+            with self.subTest(filename=filename):
+                navs = re.findall(r'<nav class="lang"[^>]*>.*?</nav>', source, re.S)
+                self.assertEqual(len(navs), 1)
+                nav = Tags()
+                nav.feed(navs[0])
+                self.assertEqual(re.findall(r'<a\b[^>]*>([^<]+)</a>', navs[0]), native_names)
+                self.assertEqual(
+                    [(a.get("href"), a.get("lang"), a.get("hreflang"), a.get("aria-current"))
+                     for a in nav.link_attributes],
+                    [(target, locale, locale, "page" if locale == lang else None)
+                     for target, locale, _, _ in CASES],
+                )
 
     def test_app_network_header_keeps_worksheet_language(self):
         for filename, lang, directory_lang, _, source, _ in self.each_page():
