@@ -296,6 +296,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(education, locale, self.models)
                 self.assertIn('id="pilot-decision"', target)
 
+    def test_govtech_inspection_opens_the_local_field_documentation_example(self):
+        govtech = next(g for g in self.models if g['id'] == 'govtech')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'field-documentation-readiness' + suffix + '.html'
+                destination = 'https://ziontechgroup.com/zion-app-network/' + filename + '#report-handoff-example'
+                html = guides.render(govtech, locale, self.models)
+                section = html.split('id="operations"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
