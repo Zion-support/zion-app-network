@@ -39,6 +39,12 @@
               "language": "en"
             },
             {
+              "name": "Plan a small, reversible pilot",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026.html",
+              "description": "Turn your chosen app into a bounded test: define the evidence, a stopping rule and who reviews the result.",
+              "language": "en"
+            },
+            {
               "name": "AI agent risk checklist: prepare a pilot you can review",
               "href": "https://ziontechgroup.com/blog/enterprise-ai-agent-risk-checklist/",
               "description": "Define data access, permitted actions, cost assumptions and review evidence before running an AI agent pilot. Explore the related Zion tools and guides.",
@@ -306,6 +312,12 @@
               "name": "Matriz de evidências para escolher um app",
               "href": "https://ziontechgroup.com/zion-app-network/app-selection-evidence-scorecard-2026-pt-br.html",
               "description": "Compare as evidências de um recurso e identifique o que ainda precisa de revisão.",
+              "language": "pt"
+            },
+            {
+              "name": "Planejar um piloto pequeno e reversível",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-pt-br.html",
+              "description": "Transforme o app escolhido em um teste delimitado: defina as evidências, a regra de parada e quem revisará o resultado.",
               "language": "pt"
             },
             {
@@ -578,6 +590,12 @@
               "language": "es"
             },
             {
+              "name": "Planificar un piloto pequeño y reversible",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-es.html",
+              "description": "Convierta la app elegida en una prueba acotada: defina la evidencia, la regla de parada y quién revisará el resultado.",
+              "language": "es"
+            },
+            {
               "name": "Lista de verificación de riesgos de agentes de IA: prepare un piloto para revisión",
               "href": "https://ziontechgroup.com/es/blog/enterprise-ai-agent-risk-checklist/",
               "description": "Defina el acceso a datos, las acciones permitidas, los supuestos de coste y las evidencias de revisión antes de ejecutar un piloto con agentes de IA. Explore los recursos relacionados de Zion.",
@@ -847,6 +865,12 @@
               "language": "fr"
             },
             {
+              "name": "Préparer un pilote limité et réversible",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-fr.html",
+              "description": "Transformez l’app choisie en un essai limité : définissez les preuves attendues, le critère d’arrêt et la personne chargée d’examiner le résultat.",
+              "language": "fr"
+            },
+            {
               "name": "Risques liés aux agents d’IA : préparer un pilote vérifiable",
               "href": "https://ziontechgroup.com/fr/blog/enterprise-ai-agent-risk-checklist/",
               "description": "Définissez les accès aux données, les actions permises, les hypothèses de coût et les éléments à vérifier avant un pilote d’agent d’IA. Découvrez les outils et guides Zion associés.",
@@ -1113,6 +1137,12 @@
               "name": "App-Bewertung anhand von Nachweisen",
               "href": "https://ziontechgroup.com/zion-app-network/app-selection-evidence-scorecard-2026-de.html",
               "description": "Vergleichen Sie die Nachweise einer Ressource und erkennen Sie offene Prüfpunkte.",
+              "language": "de"
+            },
+            {
+              "name": "Einen kleinen, reversiblen Pilotversuch planen",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-de.html",
+              "description": "Machen Sie aus der gewählten App einen begrenzten Test: Legen Sie Nachweise, Abbruchkriterien und die für die Prüfung zuständige Person fest.",
               "language": "de"
             },
             {
