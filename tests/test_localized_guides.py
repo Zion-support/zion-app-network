@@ -257,6 +257,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(returns, locale, self.models)
                 self.assertIn('C-03', target.split('id="rental-kit"', 1)[1].split('</section>', 1)[0])
 
+    def test_catalog_operational_planning_opens_the_local_supplier_governance_example(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(q4, locale) + '#governance'
+                page = guides.render(catalog, locale, self.models)
+                section = page.split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(q4, locale, self.models)
+                self.assertIn('DOC-05', target.split('id="governance"', 1)[1].split('</section>', 1)[0])
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:

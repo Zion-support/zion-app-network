@@ -76,6 +76,13 @@
               "language": "en"
             },
             {
+              "name": "Review an example of sharing with a supplier",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase.html#governance",
+              "description": "Use this fictional example to separate document receipt from permission to share a folder. Have the responsible person review purpose, scope and duration before any action.",
+              "language": "en",
+              "linkLabel": "Open the supplier governance example"
+            },
+            {
               "name": "Operational planning tools",
               "href": "https://ziontechgroup.com/apps/operational-planning-tools.html",
               "description": "Choose between the three tools, review their methods and continue to related resources in the same language.",
@@ -357,6 +364,13 @@
               "href": "https://ziontechgroup.com/pt/ai-governance-checklist/",
               "description": "Revise dez controles declarados e identifique perguntas para discutir antes de um piloto. A contagem não certifica conformidade.",
               "language": "pt"
+            },
+            {
+              "name": "Revise um exemplo de compartilhamento com fornecedor",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-pt.html#governance",
+              "description": "Use este exemplo fictício para separar o recebimento de um documento da autorização para compartilhar uma pasta. Peça ao responsável que revise finalidade, escopo e duração antes de qualquer ação.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de governança de fornecedor"
             },
             {
               "name": "Ferramentas de planejamento operacional",
@@ -641,6 +655,13 @@
               "language": "es"
             },
             {
+              "name": "Revise un ejemplo de uso compartido con un proveedor",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-es.html#governance",
+              "description": "Use este ejemplo ficticio para distinguir la recepción de un documento de la autorización para compartir una carpeta. Pida a la persona responsable que revise la finalidad, el alcance y la duración antes de actuar.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de gobernanza de proveedores"
+            },
+            {
               "name": "Herramientas de planificación operativa",
               "href": "https://ziontechgroup.com/es/apps/operational-planning-tools.html",
               "description": "Elija entre las tres herramientas, revise sus métodos y continúe con recursos relacionados en el mismo idioma.",
@@ -923,6 +944,13 @@
               "language": "fr"
             },
             {
+              "name": "Examinez un exemple de partage avec un fournisseur",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-fr.html#governance",
+              "description": "Utilisez cet exemple fictif pour distinguer la réception d’un document de l’autorisation de partager un dossier. Faites vérifier la finalité, le périmètre et la durée avant toute action.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de gouvernance des fournisseurs"
+            },
+            {
               "name": "Outils de planification opérationnelle",
               "href": "https://ziontechgroup.com/fr/apps/operational-planning-tools.html",
               "description": "Choisissez parmi les trois outils, examinez leurs méthodes et poursuivez avec des ressources associées dans la même langue.",
@@ -1203,6 +1231,13 @@
               "href": "https://ziontechgroup.com/de/ai-governance-checklist/",
               "description": "Prüfen Sie zehn selbst angegebene Kontrollen und sammeln Sie offene Fragen vor einem Piloten. Die Anzahl bestätigt keine Regelkonformität.",
               "language": "de"
+            },
+            {
+              "name": "Ein Beispiel zur Freigabe für einen Lieferanten prüfen",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-de.html#governance",
+              "description": "Trennen Sie in diesem fiktiven Beispiel den Eingang eines Dokuments von der Berechtigung zur Ordnerfreigabe. Lassen Sie Zweck, Umfang und Dauer vor jeder Änderung prüfen.",
+              "language": "de",
+              "linkLabel": "Governance-Beispiel zur Lieferantenfreigabe öffnen"
             },
             {
               "name": "Werkzeuge für die operative Planung",
