@@ -99,6 +99,19 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [expected, guides.ORIGIN + expected, expected, expected])
                 self.assertEqual(product_links[1].get('hreflang'), guides.UI[locale]['lang'])
 
+    def test_catalog_starting_point_links_to_localized_pilot_planning(self):
+        guide = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        for locale in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                href = 'https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026' + suffix + '.html'
+                section = guide['locales'][locale]['sections'][0]
+                self.assertEqual(section['id'], 'start-here-' + locale)
+                links = [item['href'] for item in section['resources']]
+                self.assertEqual(links.count(href), 1)
+                self.assertIn('app-selection-evidence-scorecard-2026', links[links.index(href) - 1])
+                self.assertEqual(section['resources'][links.index(href)]['language'], locale)
+
     def test_catalog_field_workflow_opens_the_locale_checklist_and_report(self):
         guide = next(g for g in self.models if g['id'] == 'catalog-navigation')
         labels = {
