@@ -191,6 +191,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(actions[1]['hreflang'], guides.UI[locale]['lang'])
                 self.assertEqual(len(actions), 3)
 
+    def test_calculator_recovery_targets_link_to_local_restore_evidence(self):
+        planning = next(g for g in self.models if g['id'] == 'calculator-planning')
+        infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                href = 'https://ziontechgroup.com' + guides.route(infrastructure, locale) + '#reliability'
+                html = guides.render(planning, locale, self.models)
+                section = html.split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
+                actions = Page(section).find('a')
+                self.assertIn('https://ziontechgroup.com/rto-rpo-planner/', [a['href'] for a in actions])
+                self.assertEqual([a['hreflang'] for a in actions if a['href'] == href], [guides.UI[locale]['lang']])
+                target = guides.render(infrastructure, locale, self.models)
+                self.assertIn('RT-04', target.split('id="reliability"', 1)[1].split('</section>', 1)[0])
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
