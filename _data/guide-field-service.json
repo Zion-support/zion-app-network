@@ -1,5 +1,6 @@
 {
   "id": "field-service",
+  "fullCatalog": true,
   "basePath": "app/network-field-service-showcase",
   "showInRelatedGuides": false,
   "locales": {
