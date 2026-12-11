@@ -151,6 +151,13 @@
               "language": "en"
             },
             {
+              "name": "Verify a returned rental kit",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide.html#rental-kit",
+              "description": "Compare the signed issue record with what came back. Keep a missing issued item open; do not mark an optional item as missing if it was never issued.",
+              "language": "en",
+              "linkLabel": "Open the fictional rental-return example"
+            },
+            {
               "name": "Field visit handoff checklist",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#checklist-title",
               "linkLabel": "Open the field visit checklist",
@@ -425,6 +432,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-pt-br.html",
               "description": "Compare os identificadores da obra, datas, arquivos e fotos. Use três registros fictícios e um modelo de e-mail para pedir complementos antes da revisão de engenharia.",
               "language": "pt"
+            },
+            {
+              "name": "Confira a devolução de um kit de locação",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-pt-br.html#rental-kit",
+              "description": "Compare a ficha de retirada assinada com os acessórios devolvidos. Mantenha pendente o item entregue que não voltou; não trate como faltante um opcional que nunca saiu.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de devolução"
             },
             {
               "name": "Checklist de passagem de visita técnica",
@@ -702,6 +716,13 @@
               "language": "es"
             },
             {
+              "name": "Compruebe la devolución de un equipo de alquiler",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-es.html#rental-kit",
+              "description": "Compare la ficha de entrega firmada con los accesorios devueltos. Mantenga pendiente el elemento entregado que no volvió; no marque como faltante un accesorio opcional que nunca se entregó.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de devolución"
+            },
+            {
               "name": "Lista de traspaso de visita técnica",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#checklist-title",
               "linkLabel": "Abrir la lista de la visita técnica",
@@ -977,6 +998,13 @@
               "language": "fr"
             },
             {
+              "name": "Vérifiez le retour d’un kit de location",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-fr.html#rental-kit",
+              "description": "Comparez la fiche de remise signée aux accessoires rendus. Laissez en suspens un accessoire remis mais non rendu ; ne signalez pas comme manquant un accessoire facultatif qui n’a jamais été remis.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif de retour"
+            },
+            {
               "name": "Liste de préparation d’une visite technique",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#checklist-title",
               "linkLabel": "Ouvrir la liste de la visite technique",
@@ -1250,6 +1278,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-de.html",
               "description": "Vergleichen Sie Standortkennungen, Zeitangaben, Dateien und Fotos. Drei fiktive Datensätze und eine E-Mail-Vorlage helfen, fehlende Nachweise vor der technischen Prüfung anzufordern.",
               "language": "de"
+            },
+            {
+              "name": "Rückgabe eines Mietsets abgleichen",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-de.html#rental-kit",
+              "description": "Vergleichen Sie den unterschriebenen Ausgabebeleg mit dem zurückgegebenen Zubehör. Lassen Sie ein ausgegebenes, nicht zurückgegebenes Teil offen. Ein nie ausgegebenes optionales Teil ist kein Fehlbestand.",
+              "language": "de",
+              "linkLabel": "Fiktives Rückgabebeispiel öffnen"
             },
             {
               "name": "Checkliste zur Einsatzübergabe",
