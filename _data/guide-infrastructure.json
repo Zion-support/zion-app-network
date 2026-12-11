@@ -49,6 +49,26 @@
           "id": "reliability",
           "title": "Infrastructure and recovery readiness",
           "intro": "Keep calculation inputs, observed measurements and example data distinct. Use real test evidence to support a service or equipment decision.",
+          "table": {
+            "caption": "Fictional example: a successful backup is not a verified restore",
+            "columns": [
+              "Check",
+              "Observed evidence",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Backup BK-04",
+                "The job log reports success for the intended backup.",
+                "Keep the job log; it does not prove recovery."
+              ],
+              [
+                "Restore test RT-04",
+                "In an isolated test environment, a file opened but the required reference record was missing.",
+                "Do not accept the restore. Record the gap, review it with the designated owner, and repeat the test."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "AI Infrastructure Monitor",
@@ -145,6 +165,26 @@
           "id": "reliability",
           "title": "Infraestrutura e preparação para recuperação",
           "intro": "Separe os dados usados nos cálculos, as medições observadas e os exemplos. Fundamente decisões de serviço ou equipamento em evidências de testes reais.",
+          "table": {
+            "caption": "Exemplo fictício: backup concluído não comprova restauração",
+            "columns": [
+              "Verificação",
+              "Evidência observada",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "Backup BK-04",
+                "O registro da tarefa indica sucesso para o backup esperado.",
+                "Guarde o registro da tarefa: ele não comprova recuperação."
+              ],
+              [
+                "Teste de restauração RT-04",
+                "Em ambiente isolado de teste, um arquivo abriu, mas faltou o registro de referência obrigatório.",
+                "Não aceite a restauração. Registre a pendência, revise com o responsável designado e repita o teste."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "AI Infrastructure Monitor",
@@ -241,6 +281,26 @@
           "id": "reliability",
           "title": "Infraestructura y preparación para la recuperación",
           "intro": "Diferencie los datos introducidos, las mediciones observadas y los ejemplos. Fundamente las decisiones de servicio o equipamiento en pruebas reales.",
+          "table": {
+            "caption": "Ejemplo ficticio: una copia completada no demuestra la restauración",
+            "columns": [
+              "Comprobación",
+              "Evidencia observada",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "Copia de seguridad BK-04",
+                "El registro de la tarea indica que la copia prevista se completó correctamente.",
+                "Conserve el registro de la tarea: no demuestra la recuperación."
+              ],
+              [
+                "Prueba de restauración RT-04",
+                "En un entorno de pruebas aislado se abrió un archivo, pero faltaba el registro de referencia requerido.",
+                "No acepte la restauración. Documente la incidencia, revísela con la persona responsable y repita la prueba."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "AI Infrastructure Monitor",
@@ -337,6 +397,26 @@
           "id": "reliability",
           "title": "Infrastructure et préparation de la reprise",
           "intro": "Distinguez les valeurs de calcul, les mesures observées et les exemples. Appuyez toute décision de service ou d’équipement sur des preuves de tests réels.",
+          "table": {
+            "caption": "Exemple fictif : une sauvegarde réussie ne prouve pas la restauration",
+            "columns": [
+              "Contrôle",
+              "Éléments observés",
+              "Décision"
+            ],
+            "rows": [
+              [
+                "Sauvegarde BK-04",
+                "Le journal de la tâche signale la réussite de la sauvegarde prévue.",
+                "Conservez le journal : il ne prouve pas la récupération."
+              ],
+              [
+                "Test de restauration RT-04",
+                "Dans un environnement de test isolé, un fichier s’est ouvert, mais l’enregistrement de référence obligatoire manquait.",
+                "Ne validez pas la restauration. Consignez l’écart, examinez-le avec la personne responsable et répétez le test."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "AI Infrastructure Monitor",
@@ -433,6 +513,26 @@
           "id": "reliability",
           "title": "Infrastruktur und Wiederherstellungsbereitschaft",
           "intro": "Trennen Sie Recheneingaben, beobachtete Messwerte und Beispieldaten. Stützen Sie Dienstleistungs- oder Geräteentscheidungen auf tatsächliche Testnachweise.",
+          "table": {
+            "caption": "Fiktives Beispiel: Eine erfolgreiche Sicherung belegt keine Wiederherstellung",
+            "columns": [
+              "Prüfung",
+              "Beobachteter Nachweis",
+              "Entscheidung"
+            ],
+            "rows": [
+              [
+                "Sicherung BK-04",
+                "Das Auftragsprotokoll meldet die vorgesehene Sicherung als erfolgreich.",
+                "Bewahren Sie das Protokoll auf: Es belegt keine Wiederherstellung."
+              ],
+              [
+                "Wiederherstellungstest RT-04",
+                "In einer isolierten Testumgebung ließ sich eine Datei öffnen, aber der erforderliche Referenzdatensatz fehlte.",
+                "Geben Sie die Wiederherstellung nicht frei. Dokumentieren Sie die Abweichung, klären Sie sie mit der zuständigen Person und wiederholen Sie den Test."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "AI Infrastructure Monitor",
