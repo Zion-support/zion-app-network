@@ -27,6 +27,12 @@
               "language": "en"
             },
             {
+              "name": "Manual workload cost calculator",
+              "href": "https://ziontechgroup.com/roi-calc/",
+              "description": "Estimate monthly and annual manual-work costs from hours and your hourly rate. This tool does not calculate investment returns.",
+              "language": "en"
+            },
+            {
               "name": "IT staffing",
               "description": "Estimate the staff time a team needs to cover its workload.",
               "href": "https://ziontechgroup.com/it-staffing-calculator/",
@@ -119,6 +125,12 @@
               "href": "https://ziontechgroup.com/meeting-cost-calculator/",
               "source": "https://github.com/Zion-support/meeting-cost-calculator",
               "language": "en"
+            },
+            {
+              "name": "Calculadora de custo do trabalho manual",
+              "href": "https://ziontechgroup.com/pt/roi-calc/",
+              "description": "Estime o custo mensal e anual do trabalho manual com suas horas e seu custo por hora. Esta ferramenta não calcula retorno sobre investimento.",
+              "language": "pt"
             },
             {
               "name": "Dimensionamento da equipe de TI",
@@ -215,6 +227,12 @@
               "language": "en"
             },
             {
+              "name": "Calculadora del coste del trabajo manual",
+              "href": "https://ziontechgroup.com/es/roi-calc/",
+              "description": "Estime el coste mensual y anual del trabajo manual con sus horas y su coste por hora. Esta herramienta no calcula el retorno de la inversión.",
+              "language": "es"
+            },
+            {
               "name": "Dotación de personal de TI",
               "description": "Estima las horas de personal necesarias para cubrir la carga de trabajo.",
               "href": "https://ziontechgroup.com/it-staffing-calculator/",
@@ -309,6 +327,12 @@
               "language": "en"
             },
             {
+              "name": "Calculateur du coût du travail manuel",
+              "href": "https://ziontechgroup.com/fr/roi-calc/",
+              "description": "Estimez le coût mensuel et annuel du travail manuel à partir de vos heures et de votre coût horaire. Cet outil ne calcule pas le retour sur investissement.",
+              "language": "fr"
+            },
+            {
               "name": "Effectifs informatiques",
               "description": "Estimez le nombre d’heures de travail nécessaires pour couvrir la charge de l’équipe.",
               "href": "https://ziontechgroup.com/it-staffing-calculator/",
@@ -401,6 +425,12 @@
               "href": "https://ziontechgroup.com/meeting-cost-calculator/",
               "source": "https://github.com/Zion-support/meeting-cost-calculator",
               "language": "en"
+            },
+            {
+              "name": "Kostenrechner für manuelle Arbeit",
+              "href": "https://ziontechgroup.com/de/roi-calc/",
+              "description": "Schätzen Sie monatliche und jährliche Kosten manueller Arbeit aus Ihren Stunden und Stundenkosten. Dieses Werkzeug berechnet keine Kapitalrendite.",
+              "language": "de"
             },
             {
               "name": "Personalbedarf in der IT",
