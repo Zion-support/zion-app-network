@@ -218,6 +218,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
                 self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
 
+    def test_service_request_rack_preparation_reaches_the_local_checklist(self):
+        model = next(g for g in self.models if g['id'] == 'service-request')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'field-visit-handoff-2026' + suffix + '.html'
+                destination = 'https://ziontechgroup.com/zion-app-network/' + filename + '#checklist-title'
+                html = guides.render(model, locale, self.models)
+                quote = html.split('id="prepare-quote"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(quote).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
+                self.assertIn('id="checklist-title"', (ROOT / filename).read_text())
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
