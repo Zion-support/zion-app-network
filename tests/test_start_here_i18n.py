@@ -98,6 +98,23 @@ class StartHereI18nTest(unittest.TestCase):
             self.assertIn(f"/zion-app-network/{filename}", text)
 
 
+    def test_quote_example_opens_in_the_journey_language(self):
+        for locale, filename in PAGES.items():
+            with self.subTest(locale=locale):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                suffix = filename.removeprefix("app-network-start-here-2026").removesuffix(".html")
+                target = f"field-quote-readiness-2026{suffix}.html"
+                href = "/zion-app-network/" + target + "#quote-cost-evidence-example"
+                link = f'<a href="{href}" hreflang="{locale}">'
+                self.assertEqual(text.count(href), 1)
+                cards = re.findall(r'<article class="card step">.*?</article>', text, flags=re.S)
+                quote_card = next(card for card in cards if f'href="/zion-app-network/{target}"' in card)
+                self.assertIn(link, quote_card)
+                self.assertLess(quote_card.index(link), quote_card.index("field-visit-handoff-2026"))
+                destination = (ROOT / target).read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{locale}">', destination)
+                self.assertEqual(destination.count('id="quote-cost-evidence-example"'), 1)
+
     def test_visit_checklist_follows_quote_in_matching_locale(self):
         for locale, filename in PAGES.items():
             with self.subTest(locale=locale):
