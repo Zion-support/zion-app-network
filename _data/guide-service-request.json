@@ -75,13 +75,15 @@
             {
               "name": "Review the field visit handoff",
               "description": "After the scope is agreed, use the browser checklist to review access, technician evidence, parts and the separate approval records. Treat a proposed technician or time slot as unconfirmed until the responsible team verifies it in writing.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#checklist-title",
+              "linkLabel": "Open the field visit checklist",
               "language": "en"
             },
             {
               "name": "Prepare the service completion report",
               "description": "Use the copyable template to define the expected report in advance: actual work, timestamps, test results, exceptions, open items and the client's separate acceptance. Keep each remaining action attached to an owner.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#report",
+              "linkLabel": "Open the completion report",
               "language": "en"
             },
             {
@@ -181,13 +183,15 @@
             {
               "name": "Revise a passagem da visita técnica",
               "description": "Depois de acordar o escopo, use o checklist no navegador para revisar acesso, evidências do técnico, peças e os registros separados de aprovação. Considere técnico ou horário proposto como não confirmado até a verificação escrita pela equipe responsável.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html#checklist-title",
+              "linkLabel": "Abrir o checklist da visita técnica",
               "language": "pt"
             },
             {
               "name": "Prepare o relatório de conclusão do serviço",
               "description": "Use o modelo copiável para definir antecipadamente o relatório esperado: trabalho realizado, horários, resultados dos testes, exceções, pendências e aceite separado do cliente. Mantenha cada ação restante associada a um responsável.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "linkLabel": "Abrir o relatório de conclusão",
               "language": "pt"
             },
             {
@@ -281,13 +285,15 @@
             {
               "name": "Revise el traspaso de la visita técnica",
               "description": "Tras acordar el alcance, use la lista del navegador para revisar acceso, evidencias del técnico, piezas y registros separados de aprobación. Considere al técnico o al horario propuestos como no confirmados hasta que el equipo responsable los verifique por escrito.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#checklist-title",
+              "linkLabel": "Abrir la lista de la visita técnica",
               "language": "es"
             },
             {
               "name": "Prepare el informe de finalización del servicio",
               "description": "Use la plantilla copiable para definir de antemano el informe esperado: trabajo realizado, horarios, resultados de pruebas, excepciones, pendientes y aceptación separada del cliente. Mantenga cada acción restante vinculada a un responsable.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "linkLabel": "Abrir el informe de finalización",
               "language": "es"
             },
             {
@@ -381,13 +387,15 @@
             {
               "name": "Revoyez la transmission de la visite technique",
               "description": "Une fois le périmètre convenu, utilisez la liste dans le navigateur pour vérifier l’accès, les justificatifs du technicien, les pièces et les approbations distinctes. Un technicien ou un créneau proposé reste non confirmé tant que l’équipe responsable ne l’a pas vérifié par écrit.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#checklist-title",
+              "linkLabel": "Ouvrir la liste de la visite technique",
               "language": "fr"
             },
             {
               "name": "Préparez le rapport de réalisation du service",
               "description": "Utilisez le modèle à copier pour définir à l’avance le rapport attendu : travaux réalisés, horaires, résultats des tests, exceptions, points ouverts et acceptation distincte du client. Associez chaque action restante à un responsable.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "linkLabel": "Ouvrir le compte rendu de réalisation",
               "language": "fr"
             },
             {
@@ -481,13 +489,15 @@
             {
               "name": "Prüfen Sie die Übergabe des Vor-Ort-Einsatzes",
               "description": "Prüfen Sie nach Vereinbarung des Umfangs mit der Browser-Checkliste den Zugang, Qualifikationsnachweise, Teile und separate Freigabedokumente. Ein vorgeschlagener Techniker oder Termin bleibt unbestätigt, bis das verantwortliche Team ihn schriftlich verifiziert.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html#checklist-title",
+              "linkLabel": "Checkliste für den Vor-Ort-Einsatz öffnen",
               "language": "de"
             },
             {
               "name": "Bereiten Sie den Serviceabschlussbericht vor",
               "description": "Definieren Sie mit der kopierbaren Vorlage vorab den erwarteten Bericht: tatsächliche Arbeiten, Zeitpunkte, Prüfergebnisse, Abweichungen, offene Punkte und separate Kundenabnahme. Weisen Sie jeder verbleibenden Aufgabe eine verantwortliche Person zu.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "linkLabel": "Abschlussbericht öffnen",
               "language": "de"
             },
             {

@@ -81,7 +81,7 @@ def render(guide, locale, guides):
             elif lang == 'und':
                 language_note = f'<span class="language-note">{esc(u["unverifiedLanguage"])}</span>'
                 attrs = ''
-            cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],u["open"],attrs)}{source}</div>{language_note}</article>')
+            cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],resource.get("linkLabel",u["open"]),attrs)}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
         sections.append(f'<section class="section" id="{esc(section["id"])}" aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}<div class="grid">{"".join(cards)}</div></section>')
     steps = ''.join(f'<li><h3>{esc(s["title"])}</h3><p>{esc(s["body"])}</p></li>' for s in c['steps'])

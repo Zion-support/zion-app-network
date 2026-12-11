@@ -42,6 +42,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len({s['id'] for s in c['sections']}),len(c['sections']))
                 self.assertEqual(set(guides.UI[locale]),set(guides.UI['en']))
 
+    def test_service_request_uses_distinct_localized_handoff_and_report_actions(self):
+        model = next(g for g in self.models if g['id'] == 'service-request')
+        labels = {
+            'en': ('Open the field visit checklist', 'Open the completion report'),
+            'pt': ('Abrir o checklist da visita técnica', 'Abrir o relatório de conclusão'),
+            'es': ('Abrir la lista de la visita técnica', 'Abrir el informe de finalización'),
+            'fr': ('Ouvrir la liste de la visite technique', 'Ouvrir le compte rendu de réalisation'),
+            'de': ('Checkliste für den Vor-Ort-Einsatz öffnen', 'Abschlussbericht öffnen'),
+        }
+        for locale, names in labels.items():
+            with self.subTest(locale=locale):
+                section = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'review-handoff')
+                html = guides.render(model, locale, self.models)
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                lang = guides.UI[locale]['lang']
+                for resource, (stem, fragment), label in zip(
+                    section['resources'][:2],
+                    [('field-visit-handoff-2026', 'checklist-title'), ('field-service-completion-pack-2026', 'report')],
+                    names,
+                ):
+                    filename = stem + suffix + '.html'
+                    href = guides.ORIGIN + '/zion-app-network/' + filename + '#' + fragment
+                    self.assertEqual(resource['href'], href)
+                    tag = f'<a href="{href}" hreflang="{lang}">{guides.esc(label)}</a>'
+                    self.assertEqual(html.count(tag), 1)
+                    target = Page((ROOT / filename).read_text())
+                    self.assertEqual(target.find('html')[0]['lang'], lang)
+                    ids = [attrs.get('id') for _, attrs in target.tags]
+                    self.assertEqual(ids.count(fragment), 1)
+
     def test_rental_kit_reconciles_the_same_four_items_in_each_language(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
