@@ -61,6 +61,13 @@
               "language": "en"
             },
             {
+              "name": "Compare recovery targets with test evidence",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04.html#reliability",
+              "description": "RTO and RPO are targets, not measurements. Before calling them met, review what was actually recovered and whether the required records were present.",
+              "language": "en",
+              "linkLabel": "Open the fictional restore-test example"
+            },
+            {
               "name": "Capacity planning",
               "description": "Compare forecast demand with available infrastructure capacity.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/",
@@ -159,6 +166,13 @@
               "href": "https://ziontechgroup.com/rto-rpo-planner/",
               "source": "https://github.com/Zion-support/rto-rpo-planner",
               "language": "en"
+            },
+            {
+              "name": "Compare as metas de recuperação com as evidências do teste",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-pt-br.html#reliability",
+              "description": "RTO e RPO são metas, não medições. Antes de considerá-las atendidas, confira o que foi recuperado e se os registros obrigatórios estavam presentes.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de restauração"
             },
             {
               "name": "Planejamento de capacidade",
@@ -261,6 +275,13 @@
               "language": "en"
             },
             {
+              "name": "Compare los objetivos de recuperación con la evidencia de la prueba",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-es.html#reliability",
+              "description": "RTO y RPO son objetivos, no mediciones. Antes de darlos por cumplidos, compruebe qué se recuperó y si estaban presentes los registros requeridos.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de restauración"
+            },
+            {
               "name": "Planificación de capacidad",
               "description": "Compara la demanda prevista con la capacidad disponible de la infraestructura.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/",
@@ -361,6 +382,13 @@
               "language": "en"
             },
             {
+              "name": "Comparez les objectifs de reprise aux résultats du test",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-fr.html#reliability",
+              "description": "Le RTO et le RPO sont des objectifs, pas des mesures. Avant de conclure qu’ils sont atteints, vérifiez ce qui a été restauré et la présence des enregistrements requis.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif de restauration"
+            },
+            {
               "name": "Planification de la capacité",
               "description": "Comparez la demande prévue avec la capacité disponible de l’infrastructure.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/",
@@ -459,6 +487,13 @@
               "href": "https://ziontechgroup.com/rto-rpo-planner/",
               "source": "https://github.com/Zion-support/rto-rpo-planner",
               "language": "en"
+            },
+            {
+              "name": "Wiederherstellungsziele mit Testergebnissen vergleichen",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-de.html#reliability",
+              "description": "RTO und RPO sind Ziele, keine Messwerte. Prüfen Sie vor einer Freigabe, was wiederhergestellt wurde und ob die erforderlichen Datensätze vorhanden sind.",
+              "language": "de",
+              "linkLabel": "Fiktives Beispiel zum Wiederherstellungstest öffnen"
             },
             {
               "name": "Kapazitätsplanung",
