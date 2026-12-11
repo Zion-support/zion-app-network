@@ -4,6 +4,7 @@
   "basePath": "datacenter-service-request-guide-2026",
   "showInRelatedGuides": false,
   "relatedGuideIds": [
+    "asset-return-verification",
     "catalog-navigation",
     "field-service",
     "reliability-sre",
