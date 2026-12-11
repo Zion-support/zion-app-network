@@ -304,6 +304,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(calculator, locale, self.models)
                 self.assertIn('id="planning-tools"', target)
 
+    def test_q4_platform_opens_the_local_controlled_change_guide(self):
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        reliability = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(reliability, locale) + '#controlled-change'
+                page = guides.render(q4, locale, self.models)
+                section = page.split('id="platform"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(reliability, locale, self.models)
+                self.assertIn('id="controlled-change"', target)
+                self.assertLess(section.index('Zion DevOps Automation'), section.index(destination))
+                self.assertLess(section.index(destination), section.index('Zion Agents'))
+
     def test_q4_education_opens_the_local_pilot_decision_section(self):
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
         education = next(g for g in self.models if g['id'] == 'green-education')
