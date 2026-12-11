@@ -49,13 +49,29 @@ class DirectoryTests(unittest.TestCase):
         for page in self.pages.values():
             navs=Document(self.render(page)).attrs('nav');self.assertEqual(len(navs),4)
             self.assertTrue(all(a.get('aria-label') for a in navs))
-    def test_four_existing_cards_and_four_service_cards(self):
+    def test_four_existing_cards_and_five_service_cards(self):
         for page in self.pages.values():
-            self.assertEqual(len(Document(self.render(page)).attrs('article')),8)
+            self.assertEqual(len(Document(self.render(page)).attrs('article')),9)
     def test_scoped_service_content_and_distinct_translations(self):
         self.assertEqual(len({p['services']['heading'] for p in self.pages.values()}),5)
         for page in self.pages.values():
-            self.assertEqual(len(page['services']['cards']),4);self.assertTrue(page['services']['note'])
+            self.assertEqual(len(page['services']['cards']),5);self.assertTrue(page['services']['note'])
+    def test_field_documentation_card_opens_the_same_language_guide(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = 'field-documentation-readiness' + suffix + '.html'
+                href = '/zion-app-network/' + name
+                cards = page['services']['cards']
+                self.assertEqual(cards[2][3], page['routes'][3])
+                self.assertEqual(cards[3][3], href)
+                self.assertTrue(cards[4][3].endswith('#report'))
+                links = [a.get('href') for a in Document(self.render(page)).attrs('a')]
+                self.assertEqual(links.count(href), 1)
+                self.assertEqual(Document((ROOT / name).read_text()).attrs('html')[0]['lang'], page['lang'])
+        for index in (0, 1, 2):
+            self.assertEqual(len({p['services']['cards'][3][index] for p in self.pages.values()}), 5)
+
     def test_reversible_experiment_has_localized_guide_or_live_portuguese_planner(self):
         expected = {
             'en': '/apps/discovery-first-win-guide.html',
