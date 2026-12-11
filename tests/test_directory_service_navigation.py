@@ -49,13 +49,13 @@ class DirectoryTests(unittest.TestCase):
         for page in self.pages.values():
             navs=Document(self.render(page)).attrs('nav');self.assertEqual(len(navs),4)
             self.assertTrue(all(a.get('aria-label') for a in navs))
-    def test_four_existing_cards_and_three_service_cards(self):
+    def test_four_existing_cards_and_four_service_cards(self):
         for page in self.pages.values():
-            self.assertEqual(len(Document(self.render(page)).attrs('article')),7)
+            self.assertEqual(len(Document(self.render(page)).attrs('article')),8)
     def test_scoped_service_content_and_distinct_translations(self):
         self.assertEqual(len({p['services']['heading'] for p in self.pages.values()}),5)
         for page in self.pages.values():
-            self.assertEqual(len(page['services']['cards']),3);self.assertTrue(page['services']['note'])
+            self.assertEqual(len(page['services']['cards']),4);self.assertTrue(page['services']['note'])
     def test_reversible_experiment_has_localized_guide_or_live_portuguese_planner(self):
         expected = {
             'en': '/apps/discovery-first-win-guide.html',
@@ -78,6 +78,21 @@ class DirectoryTests(unittest.TestCase):
         for loc,page in self.pages.items():
             suffix='' if loc=='en' else '-'+('pt-br' if loc=='pt' else loc)
             self.assertEqual(page['routes'][3],'/zion-app-network/app-network-operations-evidence-checklist-2026'+suffix+'.html')
+    def test_field_closeout_links_have_same_language_and_report_section(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = 'field-service-completion-pack-2026' + suffix + '.html'
+                href = '/zion-app-network/' + name + '#report'
+                links = [a.get('href') for a in Document(self.render(page)).attrs('a')]
+                self.assertEqual(links.count(href), 1)
+                self.assertEqual(page['services']['cards'][-1][3], href)
+                target = Document((ROOT / name).read_text())
+                self.assertEqual(target.attrs('html')[0]['lang'], page['lang'])
+                self.assertEqual(len([a for a in target.attrs('section') if a.get('id') == 'report']), 1)
+        for index in (0, 1, 2):
+            self.assertEqual(len({p['services']['cards'][-1][index] for p in self.pages.values()}), 5)
+
     def test_discovery_link_is_localized(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
