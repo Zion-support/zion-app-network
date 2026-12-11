@@ -80,6 +80,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('BK-04', evidence)
                 self.assertIn('RT-04', evidence)
 
+    def test_property_maintenance_links_to_define_the_local_technical_request(self):
+        property_guide = next(g for g in self.models if g['id'] == 'real-estate')
+        service_request = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                href = 'https://ziontechgroup.com' + guides.route(service_request, locale) + '#define-request'
+                html = guides.render(property_guide, locale, self.models)
+                section = html.split('id="property-resources"', 1)[1].split('</section>', 1)[0]
+                destinations = [a for a in Page(section).find('a') if a.get('href') == href]
+                self.assertEqual(len(destinations), 1)
+                self.assertEqual(destinations[0]['hreflang'], guides.UI[locale]['lang'])
+                self.assertIn('id="define-request"', guides.render(service_request, locale, self.models))
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
