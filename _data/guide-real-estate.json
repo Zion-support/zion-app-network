@@ -66,6 +66,13 @@
               "source": "https://github.com/Zion-support/facility-maintenance-planner"
             },
             {
+              "name": "Turn a maintenance need into a service brief",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
+              "description": "For a datacenter or technical equipment room, describe the task, the equipment affected, the site contact, the access limits and what a useful result would look like. A brief is not authorization to dispatch or carry out work.",
+              "language": "en",
+              "linkLabel": "Open the technical service request guide"
+            },
+            {
               "name": "Real Estate Market Radar",
               "href": "https://ziontechgroup.com/real-estate-market-radar/",
               "description": "Compare price trends, available inventory and demand by area and period. Check data freshness, coverage and assumptions before interpreting a market signal.",
@@ -195,6 +202,13 @@
               "description": "Defina prioridades de manutenção, histórico de serviços, limites de agenda e responsáveis contratados. Avalie sugestões preditivas com base nos registros e nas ordens de serviço aprovadas.",
               "language": "en",
               "source": "https://github.com/Zion-support/facility-maintenance-planner"
+            },
+            {
+              "name": "Transforme uma necessidade de manutenção em solicitação técnica",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
+              "description": "Para um datacenter ou uma sala técnica, descreva a tarefa, os equipamentos afetados, o contato no local, os limites de acesso e o resultado esperado. A solicitação não autoriza o envio de um técnico nem a execução do serviço.",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de solicitação técnica"
             },
             {
               "name": "Real Estate Market Radar",
@@ -328,6 +342,13 @@
               "source": "https://github.com/Zion-support/facility-maintenance-planner"
             },
             {
+              "name": "Convierta una necesidad de mantenimiento en una solicitud técnica",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
+              "description": "Para un centro de datos o una sala técnica, describa la tarea, los equipos afectados, el contacto en el lugar, los límites de acceso y el resultado esperado. La solicitud no autoriza el envío de personal ni la ejecución del trabajo.",
+              "language": "es",
+              "linkLabel": "Abrir la guía de solicitud técnica"
+            },
+            {
               "name": "Real Estate Market Radar",
               "href": "https://ziontechgroup.com/real-estate-market-radar/",
               "description": "Compare tendencias de precios, oferta disponible y demanda por zona y período. Compruebe la actualidad, cobertura y supuestos de los datos antes de interpretar una señal del mercado.",
@@ -459,6 +480,13 @@
               "source": "https://github.com/Zion-support/facility-maintenance-planner"
             },
             {
+              "name": "Transformez un besoin de maintenance en demande technique",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
+              "description": "Pour un centre de données ou un local technique, décrivez la tâche, les équipements concernés, le contact sur place, les limites d’accès et le résultat attendu. La demande n’autorise ni le déplacement d’un technicien ni les travaux.",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide de demande d’intervention"
+            },
+            {
               "name": "Real Estate Market Radar",
               "href": "https://ziontechgroup.com/real-estate-market-radar/",
               "description": "Comparez les tendances de prix, l’offre disponible et la demande par zone et période. Vérifiez l’actualité, la couverture et les hypothèses des données avant d’interpréter un signal de marché.",
@@ -588,6 +616,13 @@
               "description": "Definieren Sie Wartungsprioritäten, Servicehistorie, Terminbeschränkungen und Dienstleister. Prüfen Sie vorausschauende Vorschläge anhand vorhandener Unterlagen und freigegebener Arbeitsaufträge.",
               "language": "en",
               "source": "https://github.com/Zion-support/facility-maintenance-planner"
+            },
+            {
+              "name": "Aus einem Wartungsbedarf eine technische Anfrage machen",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
+              "description": "Beschreiben Sie für ein Rechenzentrum oder einen Technikraum die Aufgabe, betroffene Geräte, den Kontakt vor Ort, die Zugangsgrenzen und das erwartete Ergebnis. Die Anfrage ist keine Freigabe für einen Einsatz oder die Durchführung von Arbeiten.",
+              "language": "de",
+              "linkLabel": "Leitfaden für technische Anfragen öffnen"
             },
             {
               "name": "Real Estate Market Radar",
