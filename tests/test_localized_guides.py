@@ -64,6 +64,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 rendered = guides.render(model, locale, self.models)
                 self.assertIn(guides.comparison_table(table), rendered.split('id="reliability"', 1)[1].split('</section>', 1)[0])
 
+    def test_sre_change_review_opens_the_local_restore_evidence_example(self):
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                href = 'https://ziontechgroup.com' + guides.route(infrastructure, locale) + '#reliability'
+                html = guides.render(sre, locale, self.models)
+                section = html.split('id="controlled-change"', 1)[1].split('</section>', 1)[0]
+                destinations = [a for a in Page(section).find('a') if a.get('href') == href]
+                self.assertEqual(len(destinations), 1)
+                self.assertEqual(destinations[0]['hreflang'], guides.UI[locale]['lang'])
+                target = guides.render(infrastructure, locale, self.models)
+                evidence = target.split('id="reliability"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('BK-04', evidence)
+                self.assertIn('RT-04', evidence)
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
