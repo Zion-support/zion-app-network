@@ -70,7 +70,11 @@
     <nav class="primary" aria-label="{{ c.nav_labels[0] | escape }}">
       <a href="{{ c.home | escape }}">{{ c.nav[0] | escape }}</a>
       <a href="{{ c.entry.start_route | escape }}">{{ c.entry.start_label | escape }}</a>
+      {% if c.locale == 'pt' %}
+      <a href="/pt/apps-network/">{{ c.entry.apps_label | escape }}</a>
+      {% else %}
       <a href="{{ c.prefix | escape }}apps/">{{ c.entry.apps_label | escape }}</a>
+      {% endif %}
       <a href="{{ discovery_path | escape }}">{{ c.nav[1] | escape }}</a>
       <a href="{{ c.entry.scorecard_route | escape }}">{{ c.entry.scorecard_label | escape }}</a>
       <a href="{{ c.entry.collections_route | escape }}">{{ c.entry.collections_label | escape }}</a>
