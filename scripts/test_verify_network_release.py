@@ -46,7 +46,7 @@ def page(route,bad_alternate=False,missing_interlink=False,missing_support_link=
     if group=='support' and not missing_support_link: links.append(release_qa.FIELD_DIRECTORY[i])
     if group=='fielddir': links.extend([release_qa.SUPPORT[i],release_qa.EQUIPMENT[i],release_qa.PILOT[i]])
     if group=='equipment': links.append(release_qa.PILOT[i])
-    if group=='pilot': links.append(release_qa.EQUIPMENT[i])
+    if group=='pilot': links.extend([release_qa.EQUIPMENT[i], release_qa.APP_CATALOG[i]])
     marker='<section data-field-evidence-gates="1"></section>' if group=='field' else ''
     return ('<html lang="%s"><head><link rel="canonical" href="%s">%s<link rel="stylesheet" href="/styles/app.css"></head>'
             '<body><h1>%s %d</h1>%s%s</body></html>' %
@@ -65,6 +65,16 @@ class OfflineReleaseQATests(TestCase):
     def test_all_52_pages_and_css_pass_valid_fixture(self):
         with patch.object(release_qa,'get',side_effect=fake_fetch): report=release_qa.run(SITE)
         self.assertTrue(report['pass'],report['errors']); self.assertEqual(len(report['pages']),52); self.assertEqual(len(report['assets']),1)
+    def test_pilot_rejects_general_app_landing_instead_of_full_catalog(self):
+        def wrong_catalog(url):
+            status, final, mime, body = fake_fetch(url)
+            if urlparse(url).path == release_qa.PILOT[1]:
+                body = body.replace('href="/pt/apps-network/"', 'href="/pt/apps/"')
+            return status, final, mime, body
+        with patch.object(release_qa, 'get', side_effect=wrong_catalog):
+            errors = release_qa.run(SITE)['errors']
+        self.assertEqual(errors, [release_qa.PILOT[1] + ': Missing localized full app catalog interlink from Pilot'])
+
     def test_published_language_routes_and_aliases(self):
         with patch.object(release_qa,'get',side_effect=fake_fetch):
             rows = release_qa.run(SITE)['pages']
