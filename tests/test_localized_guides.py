@@ -293,6 +293,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(services['resources'][1]['language'], locale)
                 self.assertEqual(form['locales'][locale]['sections'][0]['id'], 'starting-point')
 
+    def test_green_education_exposes_the_localized_pilot_stop_example(self):
+        guide = next(g for g in self.models if g['id'] == 'green-education')
+        for locale in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                href = '/zion-app-network/app-to-pilot-paths-2026' + suffix + '.html#pilot-acceptance-example'
+                sections = guide['locales'][locale]['sections']
+                self.assertEqual([section['id'] for section in sections], ['energy', 'education', 'pilot-decision'])
+                self.assertEqual([r['href'] for r in sections[-1]['resources']], [href])
+                self.assertEqual(sections[-1]['resources'][0]['language'], locale)
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
