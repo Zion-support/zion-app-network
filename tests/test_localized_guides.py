@@ -145,6 +145,22 @@ class LocalizedGuideTests(unittest.TestCase):
             self.assertCountEqual([th['scope'] for th in page.find('th')], ['col']*4 + ['row']*4)
             self.assertIn('#rental-kit', [a['href'] for a in page.find('a')])
 
+    def test_form_builder_and_asset_return_have_localized_round_trip(self):
+        form = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        asset_return = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                form_page = Page(guides.render(form, locale, self.models))
+                asset_page = Page(guides.render(asset_return, locale, self.models))
+                self.assertEqual(
+                    [a['href'] for a in form_page.find('a') if 'asset-return-verification-guide' in a['href']],
+                    [guides.route(asset_return, locale)],
+                )
+                self.assertEqual(
+                    [a['href'] for a in asset_page.find('a') if 'form-builder-planning-guide' in a['href']],
+                    [guides.route(form, locale)],
+                )
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
