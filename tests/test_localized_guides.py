@@ -177,6 +177,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 self.assertIn(guides.comparison_table(table), html.split('id="governance"', 1)[1].split('</section>', 1)[0])
 
+    def test_form_planning_start_distinguishes_questionnaire_from_after_discovery_paths(self):
+        model = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                section = html.split('id="starting-point"', 1)[1].split('</section>', 1)[0]
+                actions = Page(section).find('a')
+                self.assertEqual(actions[0]['href'], model['locales'][locale]['discoveryPath'])
+                self.assertTrue(actions[0]['href'].endswith('/discovery/#dq'))
+                self.assertTrue(actions[1]['href'].endswith('/apps/discovery-app-paths.html'))
+                self.assertEqual(actions[0]['hreflang'], guides.UI[locale]['lang'])
+                self.assertEqual(actions[1]['hreflang'], guides.UI[locale]['lang'])
+                self.assertEqual(len(actions), 3)
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
@@ -494,7 +508,12 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(discovery_path, '/en/discovery/')
                 self.assertIn(discovery_path,hrefs)
                 anchors = p.find('a')
-                self.assertEqual(sum(a['href']==discovery_path for a in anchors),3)
+                contextual = []
+                if model['id'] == 'form-builder-planning':
+                    start = guides.render(model, locale, self.models).split('id="starting-point"', 1)[1].split('</section>', 1)[0]
+                    contextual = [a for a in Page(start).find('a') if a['href'] == discovery_path]
+                    self.assertEqual(len(contextual), 1)
+                self.assertEqual(sum(a['href'] == discovery_path for a in anchors) - len(contextual), 3)
                 if locale == 'en':
                     self.assertNotIn('/discovery/',hrefs)
                 if english_discovery:
