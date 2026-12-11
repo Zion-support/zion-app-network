@@ -3,6 +3,9 @@
   "fullCatalog": true,
   "basePath": "form-builder-planning-guide",
   "showInRelatedGuides": false,
+  "relatedGuideIds": [
+    "asset-return-verification"
+  ],
   "locales": {
     "en": {
       "discoveryPath": "/en/discovery/#dq",
