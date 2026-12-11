@@ -269,9 +269,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 p=Page(guides.render(model,locale,self.models))
                 hrefs={a['href'] for a in p.find('a')}
                 prefix='/' if locale=='en' else '/'+locale+'/'
-                expected_catalog = prefix + ('apps-network/' if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure'} else 'apps/')
+                expected_catalog = prefix + ('apps-network/' if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate'} else 'apps/')
                 self.assertEqual(sum(a['href'] == expected_catalog for a in p.find('a')), 3)
-                if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure'}:
+                if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate'}:
                     self.assertNotIn(prefix + 'apps/', hrefs)
                 self.assertEqual([a['href'] for a in p.find('a') if a.get('class') == 'brand'], [f'/{locale}/'])
                 english_discovery = locale == 'en' and model['id'] in {'service-request', 'catalog-navigation', 'asset-return-verification'}
