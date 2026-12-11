@@ -22,7 +22,8 @@
     "discoveryText": "Start with the free online Discovery to organize your needs and view a report. Check the submission result before relying on email delivery.",
     "legacy": "Earlier collections (English)",
     "collection": "Collection",
-    "unverifiedLanguage": "Destination language not verified"
+    "unverifiedLanguage": "Destination language not verified",
+    "relatedText": "Carry the result of one resource into the next: keep the assumptions, check which fields the next tool accepts and test the handoff with fictional data before using real records."
   },
   "pt": {
     "lang": "pt-BR",
@@ -47,7 +48,8 @@
     "discoveryText": "Comece pelo Discovery gratuito e online para organizar suas necessidades e visualizar um relatório. Confira o resultado da solicitação antes de contar com o envio por e-mail.",
     "legacy": "Coleções anteriores (em inglês)",
     "collection": "Coleção",
-    "unverifiedLanguage": "Idioma do destino não verificado"
+    "unverifiedLanguage": "Idioma do destino não verificado",
+    "relatedText": "Leve o resultado de um recurso para o próximo: preserve as premissas, confira quais campos a próxima ferramenta aceita e teste a transferência com dados fictícios antes de usar registros reais."
   },
   "es": {
     "lang": "es",
@@ -72,7 +74,8 @@
     "discoveryText": "Empiece con Discovery gratuito y online para organizar sus necesidades y ver un informe. Compruebe el resultado de la solicitud antes de contar con la entrega por correo.",
     "legacy": "Colecciones anteriores (en inglés)",
     "collection": "Colección",
-    "unverifiedLanguage": "Idioma de destino no verificado"
+    "unverifiedLanguage": "Idioma de destino no verificado",
+    "relatedText": "Lleve el resultado de un recurso al siguiente: conserve los supuestos, compruebe qué campos acepta la próxima herramienta y pruebe la transferencia con datos ficticios antes de usar registros reales."
   },
   "fr": {
     "lang": "fr",
@@ -97,7 +100,8 @@
     "discoveryText": "Commencez par Discovery gratuit en ligne pour organiser vos besoins et consulter un rapport. Vérifiez le résultat de la demande avant de compter sur la réception par courriel.",
     "legacy": "Collections précédentes (en anglais)",
     "collection": "Collection",
-    "unverifiedLanguage": "Langue de destination non vérifiée"
+    "unverifiedLanguage": "Langue de destination non vérifiée",
+    "relatedText": "Transmettez le résultat d’une ressource à la suivante : conservez les hypothèses, vérifiez les champs acceptés par le prochain outil et testez le transfert avec des données fictives avant d’utiliser des dossiers réels."
   },
   "de": {
     "lang": "de",
@@ -122,6 +126,7 @@
     "discoveryText": "Beginnen Sie mit dem kostenlosen Online-Discovery, um Ihren Bedarf zu ordnen und einen Bericht anzuzeigen. Prüfen Sie das Ergebnis der Anfrage, bevor Sie sich auf die E-Mail-Zustellung verlassen.",
     "legacy": "Frühere Sammlungen (Englisch)",
     "collection": "Sammlung",
-    "unverifiedLanguage": "Sprache der Zielseite nicht verifiziert"
+    "unverifiedLanguage": "Sprache der Zielseite nicht verifiziert",
+    "relatedText": "Übertragen Sie das Ergebnis einer Ressource in den nächsten Schritt: Bewahren Sie die Annahmen auf, prüfen Sie die vom nächsten Werkzeug akzeptierten Felder und testen Sie die Übergabe mit fiktiven Daten, bevor Sie echte Datensätze verwenden."
   }
 }

@@ -42,6 +42,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len({s['id'] for s in c['sections']}),len(c['sections']))
                 self.assertEqual(set(guides.UI[locale]),set(guides.UI['en']))
 
+    def test_generic_resource_links_identify_each_card(self):
+        for model in self.models:
+            for locale in guides.LOCALES:
+                ui = guides.UI[locale]
+                html = guides.render(model, locale, self.models)
+                links = Page(html).find('a')
+                names = [a.get('aria-label') for a in links]
+                for section in model['locales'][locale]['sections']:
+                    for resource in section['resources']:
+                        if resource.get('linkLabel', ui['open']) == ui['open']:
+                            self.assertIn(ui['open'] + ': ' + resource['name'], names)
+                        if resource.get('source'):
+                            self.assertIn(ui['source'] + ': ' + resource['name'], names)
+                self.assertEqual(html.count(guides.esc(ui['relatedText'])), 1)
+
     def test_service_request_uses_distinct_localized_handoff_and_report_actions(self):
         model = next(g for g in self.models if g['id'] == 'service-request')
         labels = {
