@@ -205,6 +205,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(infrastructure, locale, self.models)
                 self.assertIn('RT-04', target.split('id="reliability"', 1)[1].split('</section>', 1)[0])
 
+    def test_field_showcase_links_incomplete_evidence_to_the_local_example(self):
+        model = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'field-documentation-readiness' + suffix + '.html'
+                html = guides.render(model, locale, self.models)
+                work = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                destination = 'https://ziontechgroup.com/zion-app-network/' + filename + '#report-handoff-example'
+                links = [a for a in Page(work).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
+                self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:

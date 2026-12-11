@@ -85,6 +85,13 @@
               "description": "Static, copyable report template for your approved service thread or reporting system. Record technician findings and client acceptance separately; the page does not submit a report.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html",
               "language": "en"
+            },
+            {
+              "name": "If field evidence is missing",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness.html#report-handoff-example",
+              "description": "Before closing the report, record what is missing, who owns it and when they can update the team. An open item is not customer acceptance.",
+              "language": "en",
+              "linkLabel": "Open the fictional incomplete-evidence example"
             }
           ]
         },
@@ -284,6 +291,13 @@
               "description": "Modelo estático e copiável para a thread de serviço ou sistema de registro autorizado. Separe o relato do técnico do aceite do cliente; a página não envia um relatório.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html",
               "language": "pt"
+            },
+            {
+              "name": "Se faltarem evidências da visita",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-pt-br.html#report-handoff-example",
+              "description": "Antes de fechar o relatório, registre o que falta, quem vai resolver a pendência e quando pode atualizar a equipe. Uma pendência não equivale ao aceite do cliente.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de evidência incompleta"
             }
           ]
         },
@@ -483,6 +497,13 @@
               "description": "Plantilla estática que puede copiarse en el hilo de servicio o sistema autorizado. Separe el informe del técnico de la aceptación del cliente; la página no envía informes.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html",
               "language": "es"
+            },
+            {
+              "name": "Si faltan evidencias de la visita",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-es.html#report-handoff-example",
+              "description": "Antes de cerrar el informe, anote lo que falta, quién resolverá la cuestión y cuándo podrá informar al equipo. Una incidencia pendiente no equivale a la aceptación del cliente.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de evidencia incompleta"
             }
           ]
         },
@@ -682,6 +703,13 @@
               "description": "Modèle statique à copier dans le fil de service ou le système autorisé. Séparez le compte rendu du technicien de l’acceptation du client ; la page n’envoie aucun rapport.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html",
               "language": "fr"
+            },
+            {
+              "name": "S’il manque des éléments de preuve après l’intervention",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-fr.html#report-handoff-example",
+              "description": "Avant de clôturer le compte rendu, notez ce qui manque, la personne responsable et la date de la prochaine mise à jour. Un point en suspens ne vaut pas acceptation du client.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif de preuve incomplète"
             }
           ]
         },
@@ -881,6 +909,13 @@
               "description": "Statische, kopierbare Berichtsvorlage für den genehmigten Serviceverlauf oder das Berichtssystem. Trennen Sie Technikerbericht und Kundenabnahme; die Seite versendet keinen Bericht.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html",
               "language": "de"
+            },
+            {
+              "name": "Wenn Nachweise vom Vor-Ort-Einsatz fehlen",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-de.html#report-handoff-example",
+              "description": "Halten Sie vor Abschluss des Berichts fest, was fehlt, wer zuständig ist und wann das Team eine Rückmeldung erhält. Ein offener Punkt gilt nicht als Kundenabnahme.",
+              "language": "de",
+              "linkLabel": "Fiktives Beispiel für fehlende Nachweise öffnen"
             }
           ]
         },
