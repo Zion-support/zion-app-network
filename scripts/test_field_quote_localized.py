@@ -163,6 +163,15 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 for dead in ("es", "fr", "de"):
                     self.assertNotIn(f"https://ziontechgroup.com/{dead}/discovery/", tags.links)
 
+    def test_cost_evidence_example_precedes_local_calculator(self):
+        for filename, _, _, _, source, tags in self.each_page():
+            with self.subTest(filename=filename):
+                self.assertEqual(tags.ids.count("quote-cost-evidence-example"), 1)
+                self.assertEqual(tags.ids.count("quote-cost-evidence-title"), 1)
+                self.assertIn('aria-labelledby="quote-cost-evidence-title"', source)
+                self.assertLess(source.index('id="quote-cost-evidence-example"'), source.index('id="labor"'))
+                self.assertLess(source.index('id="labor"'), source.index('id="calculate"'))
+
     def test_all_in_cost_fields_and_nonbinding_floor(self):
         for filename, _, _, _, source, tags in self.each_page():
             with self.subTest(filename=filename):
