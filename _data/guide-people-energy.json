@@ -152,7 +152,27 @@
               "description": "Review water-use evidence using meter boundaries, time periods and a relevant output measure. Investigate suspected leaks through authorized inspection; a resource description does not prove real-time detection or measured savings.",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional example: compare like-for-like meter readings before claiming savings",
+            "columns": [
+              "Metering record",
+              "Observed consumption",
+              "Next action"
+            ],
+            "rows": [
+              [
+                "Meter M-07 · reference week",
+                "420 kWh over seven days for the whole building.",
+                "Record the meter boundary, dates and occupancy."
+              ],
+              [
+                "Meter M-12 · following week",
+                "330 kWh over seven days for one floor only.",
+                "Do not count the 90 kWh difference as savings. Compare the same meter over equivalent weeks and check occupancy, operating hours and weather."
+              ]
+            ]
+          }
         },
         {
           "id": "source-history",
@@ -301,7 +321,27 @@
               "description": "Revise evidências de consumo de água com limites de medição, períodos e uma medida pertinente de produção. Investigue suspeitas de vazamento por inspeção autorizada; uma descrição não comprova detecção em tempo real nem economia medida.",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemplo fictício: compare medições equivalentes antes de apontar economia",
+            "columns": [
+              "Registro de medição",
+              "Consumo observado",
+              "Próxima ação"
+            ],
+            "rows": [
+              [
+                "Medidor M-07 · semana de referência",
+                "420 kWh em sete dias no prédio inteiro.",
+                "Registre o perímetro do medidor, as datas e a ocupação."
+              ],
+              [
+                "Medidor M-12 · semana seguinte",
+                "330 kWh em sete dias, apenas em um andar.",
+                "Não trate a diferença de 90 kWh como economia. Compare o mesmo medidor em semanas equivalentes e confira a ocupação, os horários de operação e o clima."
+              ]
+            ]
+          }
         },
         {
           "id": "source-history",
@@ -450,7 +490,27 @@
               "description": "Revise las pruebas de consumo de agua con límites de medición, periodos y una medida de producción pertinente. Investigue posibles fugas mediante inspección autorizada; una descripción no demuestra detección en tiempo real ni ahorro medido.",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Ejemplo ficticio: compare mediciones equivalentes antes de atribuir un ahorro",
+            "columns": [
+              "Registro de medición",
+              "Consumo observado",
+              "Siguiente acción"
+            ],
+            "rows": [
+              [
+                "Contador M-07 · semana de referencia",
+                "420 kWh en siete días en todo el edificio.",
+                "Anote el perímetro de medición, las fechas y la ocupación."
+              ],
+              [
+                "Contador M-12 · semana siguiente",
+                "330 kWh en siete días, solo en una planta.",
+                "No contabilice la diferencia de 90 kWh como ahorro. Compare el mismo contador en semanas equivalentes y revise la ocupación, los horarios de funcionamiento y las condiciones meteorológicas."
+              ]
+            ]
+          }
         },
         {
           "id": "source-history",
@@ -599,7 +659,27 @@
               "description": "Examinez les consommations d’eau avec périmètres de comptage, périodes et mesure de production pertinente. Faites examiner les fuites suspectées par une inspection autorisée ; une description ne prouve ni détection en temps réel ni économies mesurées.",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemple fictif : comparer des relevés équivalents avant de conclure à des économies",
+            "columns": [
+              "Relevé",
+              "Consommation observée",
+              "Suite à donner"
+            ],
+            "rows": [
+              [
+                "Compteur M-07 · semaine de référence",
+                "420 kWh sur sept jours pour l’ensemble du bâtiment.",
+                "Notez le périmètre de comptage, les dates et l’occupation."
+              ],
+              [
+                "Compteur M-12 · semaine suivante",
+                "330 kWh sur sept jours pour un seul étage.",
+                "Ne comptabilisez pas l’écart de 90 kWh comme une économie. Comparez le même compteur sur des semaines équivalentes, puis vérifiez l’occupation, les horaires de fonctionnement et la météo."
+              ]
+            ]
+          }
         },
         {
           "id": "source-history",
@@ -748,7 +828,27 @@
               "description": "Prüfen Sie Wasserverbrauchsnachweise mit Messgrenzen, Zeiträumen und einer passenden Produktionsgröße. Lassen Sie vermutete Lecks autorisiert untersuchen; eine Ressourcenbeschreibung belegt weder Echtzeiterkennung noch gemessene Einsparungen.",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktives Beispiel: Nur vergleichbare Messwerte erlauben Rückschlüsse auf Einsparungen",
+            "columns": [
+              "Messprotokoll",
+              "Gemessener Verbrauch",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "Zähler M-07 · Referenzwoche",
+                "420 kWh in sieben Tagen für das gesamte Gebäude.",
+                "Halten Sie Messgrenze, Datumsbereich und Belegung fest."
+              ],
+              [
+                "Zähler M-12 · Folgewoche",
+                "330 kWh in sieben Tagen für nur eine Etage.",
+                "Werten Sie die Differenz von 90 kWh nicht als Einsparung. Vergleichen Sie denselben Zähler in vergleichbaren Wochen und prüfen Sie Belegung, Betriebszeiten und Wetter."
+              ]
+            ]
+          }
         },
         {
           "id": "source-history",
