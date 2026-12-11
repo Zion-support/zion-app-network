@@ -107,6 +107,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / target).read_text())
 
+    def test_field_service_q4_card_keeps_the_selected_language(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(field, locale, self.models)
+                section = html.split('id="network-references"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(section).find('a') if 'network-q4-2026-showcase' in a.get('href', '')]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0]['href'], 'https://ziontechgroup.com' + guides.route(q4, locale))
+                self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
+                self.assertTrue((ROOT / guides.local_path(q4, locale)).exists())
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
@@ -375,7 +388,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 continue
             for locale in guides.LOCALES:
                 hrefs={a['href'] for a in Page(guides.render(model,locale,self.models)).find('a')}
-                self.assertTrue(set(self.original[model['id']])<=hrefs,(model['id'],locale))
+                expected = set(self.original[model['id']])
+                if model['id'] == 'field-service':
+                    q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+                    # The Q4 resource survives as the exact equivalent in the visitor's language.
+                    expected.remove('https://ziontechgroup.com' + guides.route(q4, 'en'))
+                    expected.add('https://ziontechgroup.com' + guides.route(q4, locale))
+                self.assertTrue(expected <= hrefs, (model['id'], locale))
 
     def test_published_files_have_reciprocal_metadata_and_accessible_structure(self):
         for model in self.models:
