@@ -2,6 +2,7 @@
   "id": "infrastructure",
   "basePath": "app-network-batch77-oct04",
   "relatedGuideIds": ["reliability-sre"],
+  "fullCatalog": true,
   "locales": {
     "en": {
       "title": "Infrastructure and space operations: assess the evidence",
