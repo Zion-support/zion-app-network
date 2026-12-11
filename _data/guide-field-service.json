@@ -3,6 +3,9 @@
   "fullCatalog": true,
   "basePath": "app/network-field-service-showcase",
   "showInRelatedGuides": false,
+  "relatedGuideIds": [
+    "reliability-sre"
+  ],
   "locales": {
     "en": {
       "title": "Field service: from scope to documented completion",
