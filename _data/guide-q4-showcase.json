@@ -210,6 +210,13 @@
               "language": "en"
             },
             {
+              "name": "Define when to stop or roll back a release",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27.html#controlled-change",
+              "description": "Before a test rollout, record the baseline, agree on the stop condition and document how to recover. The guide helps prepare the review; it does not authorize a release.",
+              "language": "en",
+              "linkLabel": "Open the controlled-change guide"
+            },
+            {
               "name": "Zion Agents",
               "href": "https://ziontechgroup.com/zion-agents/",
               "description": "Review this separate resource and its documented agent scope before considering an integration.",
@@ -538,6 +545,13 @@
               "href": "https://ziontechgroup.com/zion-devops-automation/",
               "description": "Relacione tarefas de compilação, publicação e operação aos responsáveis, às aprovações e aos planos de reversão. Avalie o fluxo antes de ativá-lo em um ambiente compartilhado.",
               "language": "en"
+            },
+            {
+              "name": "Defina quando interromper ou reverter uma implantação",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-pt-br.html#controlled-change",
+              "description": "Antes de uma implantação de teste, registre a linha de base, combine a condição de parada e documente como recuperar o ambiente. O guia ajuda a preparar a revisão; não autoriza a publicação.",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de mudanças controladas"
             },
             {
               "name": "Zion Agents",
@@ -870,6 +884,13 @@
               "language": "en"
             },
             {
+              "name": "Defina cuándo detener o revertir un despliegue",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-es.html#controlled-change",
+              "description": "Antes de un despliegue de prueba, registre la línea base, acuerde la condición de parada y documente cómo recuperar el entorno. La guía ayuda a preparar la revisión; no autoriza el despliegue.",
+              "language": "es",
+              "linkLabel": "Abrir la guía de cambios controlados"
+            },
+            {
               "name": "Zion Agents",
               "href": "https://ziontechgroup.com/zion-agents/",
               "description": "Revise este recurso independiente y el alcance documentado de sus agentes antes de considerar una integración.",
@@ -1200,6 +1221,13 @@
               "language": "en"
             },
             {
+              "name": "Définir quand arrêter ou annuler un déploiement",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-fr.html#controlled-change",
+              "description": "Avant un déploiement de test, consignez la référence, convenez de la condition d’arrêt et documentez le retour à l’état initial. Le guide aide à préparer la revue ; il n’autorise pas de mise en production.",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide des changements contrôlés"
+            },
+            {
               "name": "Zion Agents",
               "href": "https://ziontechgroup.com/zion-agents/",
               "description": "Examinez cette ressource distincte et le périmètre documenté des agents avant d’envisager une intégration.",
@@ -1528,6 +1556,13 @@
               "href": "https://ziontechgroup.com/zion-devops-automation/",
               "description": "Ordnen Sie Build-, Freigabe- und Betriebsaufgaben Verantwortlichen, Genehmigungen und Rückfallplänen zu. Bewerten Sie einen Ablauf, bevor Sie ihn in einer gemeinsamen Umgebung aktivieren.",
               "language": "en"
+            },
+            {
+              "name": "Festlegen, wann ein Rollout gestoppt oder zurückgesetzt wird",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-de.html#controlled-change",
+              "description": "Halten Sie vor einem Test-Rollout den Ausgangszustand, die Abbruchbedingung und den Wiederherstellungsweg fest. Der Leitfaden hilft bei der Vorbereitung der Prüfung; er erteilt keine Freigabe.",
+              "language": "de",
+              "linkLabel": "Leitfaden für kontrollierte Änderungen öffnen"
             },
             {
               "name": "Zion Agents",
