@@ -280,6 +280,23 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
                 self.assertEqual(back_links, [checklist_name])
 
+    def test_handoff_resources_region_uses_the_localized_visible_heading(self):
+        expected = {"en": "Start Here", "pt-BR": "Comece aqui", "es": "Empiece aquí",
+                    "fr": "Commencez ici", "de": "Hier beginnen"}
+        for worksheet, lang, _, _ in CASES:
+            name = worksheet.replace("field-quote-readiness-", "field-visit-handoff-", 1)
+            with self.subTest(handoff=name):
+                source = (ROOT / name).read_text(encoding="utf-8")
+                headings = re.findall(
+                    r'<section aria-labelledby="handoff-resources-title">\s*'
+                    r'<h2 id="handoff-resources-title">([^<]+)</h2>', source,
+                )
+                self.assertEqual(headings, [expected[lang]])
+                self.assertNotIn('aria-label="Zion Apps Network resources"', source)
+                tags = Tags()
+                tags.feed(source)
+                self.assertEqual(tags.ids.count("handoff-resources-title"), 1)
+
     def test_handoff_stop_rule_links_to_localized_service_request(self):
         for filename, lang, _, _ in CASES:
             handoff_name = filename.replace("field-quote-readiness-", "field-visit-handoff-", 1)
