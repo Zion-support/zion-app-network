@@ -33,6 +33,14 @@
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Reference for an outcomes dashboard. Agree on metric definitions, cohort boundaries and data completeness before comparing courses or interpreting changes.", "language": "en"},
             {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Reference for reviewing tutoring sessions. Define permitted source material and review criteria; ask the tutor to validate observations and proposed follow-up activities.", "language": "en"}
           ]
+        },
+        {
+          "id": "pilot-decision",
+          "title": "Decide whether to continue the pilot",
+          "intro": "Use separate evidence thresholds and stopping rules for facilities and education. A result in one does not answer the other.",
+          "resources": [
+            {"name": "Review the fictional example of stopping a pilot", "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example", "description": "See how a reviewer responds when a pilot falls below its agreed threshold.", "language": "en"}
+          ]
         }
       ],
       "steps": [
@@ -70,6 +78,14 @@
             {"name": "Curriculum Alignment Checker", "href": "https://ziontechgroup.com/curriculum-alignment-checker/", "description": "Referência para um piloto de mapeamento curricular. Relacione cada objetivo à referência curricular aplicável e a uma atividade de exemplo; peça ao educador que revise lacunas e correspondências.", "language": "en"},
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Referência para um painel de resultados de aprendizagem. Combine as definições dos indicadores, os limites dos grupos e a completude dos dados antes de comparar cursos ou interpretar mudanças.", "language": "en"},
             {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referência para revisar sessões de tutoria. Defina quais materiais podem ser utilizados e os critérios de revisão; peça ao tutor que valide as observações e as atividades de acompanhamento propostas.", "language": "en"}
+          ]
+        },
+        {
+          "id": "pilot-decision",
+          "title": "Decida se vale continuar o piloto",
+          "intro": "Defina critérios de evidência e regras de parada separados para infraestrutura e ensino. O resultado de uma área não responde pela outra.",
+          "resources": [
+            {"name": "Veja o exemplo fictício de interrupção de um piloto", "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example", "description": "Veja como a pessoa responsável pela revisão age quando um piloto não atinge o critério combinado.", "language": "pt"}
           ]
         }
       ],
@@ -109,6 +125,14 @@
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Referencia para un panel de resultados de aprendizaje. Acuerde las definiciones de los indicadores, los límites de las cohortes y la integridad de los datos antes de comparar cursos o interpretar cambios.", "language": "en"},
             {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referencia para revisar sesiones de tutoría. Defina el material que se puede utilizar y los criterios de revisión; pida al tutor que valide las observaciones y las actividades de seguimiento propuestas.", "language": "en"}
           ]
+        },
+        {
+          "id": "pilot-decision",
+          "title": "Decida si conviene continuar el piloto",
+          "intro": "Defina criterios de evidencia y reglas de parada distintos para instalaciones y enseñanza. El resultado de un área no resuelve la otra.",
+          "resources": [
+            {"name": "Vea el ejemplo ficticio de cuándo detener un piloto", "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example", "description": "Vea cómo actúa la persona revisora cuando un piloto no alcanza el criterio acordado.", "language": "es"}
+          ]
         }
       ],
       "steps": [
@@ -147,6 +171,14 @@
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Référence pour un tableau de résultats d’apprentissage. Convenez des définitions des indicateurs, du périmètre des cohortes et de la complétude des données avant de comparer les cours ou d’interpréter les évolutions.", "language": "en"},
             {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Référence pour examiner des séances de tutorat. Définissez les supports autorisés et les critères de revue ; demandez au tuteur de valider les observations et les activités de suivi proposées.", "language": "en"}
           ]
+        },
+        {
+          "id": "pilot-decision",
+          "title": "Décidez s’il faut poursuivre le pilote",
+          "intro": "Fixez des critères de preuve et des règles d’arrêt distincts pour les locaux et l’enseignement. Le résultat d’un domaine ne répond pas pour l’autre.",
+          "resources": [
+            {"name": "Voir l’exemple fictif d’un arrêt de pilote", "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example", "description": "Voyez comment la personne chargée de la revue réagit lorsque le pilote n’atteint pas le seuil convenu.", "language": "fr"}
+          ]
         }
       ],
       "steps": [
@@ -184,6 +216,14 @@
             {"name": "Curriculum Alignment Checker", "href": "https://ziontechgroup.com/curriculum-alignment-checker/", "description": "Referenz für einen Pilotversuch zur Lehrplanzuordnung. Verknüpfen Sie jedes Lernziel mit dem geltenden Standard und einer Beispielaufgabe; lassen Sie Lücken und Zuordnungen durch eine Lehrkraft prüfen.", "language": "en"},
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Referenz für eine Übersicht der Lernergebnisse. Vereinbaren Sie Kennzahlendefinitionen, Gruppengrenzen und Datenvollständigkeit, bevor Sie Kurse vergleichen oder Veränderungen interpretieren.", "language": "en"},
             {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referenz zur Prüfung von Tutorien. Legen Sie zulässiges Ausgangsmaterial und Prüfkriterien fest; lassen Sie Beobachtungen und vorgeschlagene Folgeaufgaben durch die betreuende Lehrkraft bestätigen.", "language": "en"}
+          ]
+        },
+        {
+          "id": "pilot-decision",
+          "title": "Über die Fortsetzung des Pilotversuchs entscheiden",
+          "intro": "Legen Sie für Gebäudebetrieb und Unterricht getrennte Nachweiskriterien und Abbruchregeln fest. Ein Ergebnis in einem Bereich beantwortet nicht die Frage des anderen.",
+          "resources": [
+            {"name": "Fiktives Beispiel zum Stopp eines Pilotversuchs", "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example", "description": "Sehen Sie, wie die prüfende Person vorgeht, wenn ein Pilotversuch den vereinbarten Schwellenwert verfehlt.", "language": "de"}
           ]
         }
       ],
