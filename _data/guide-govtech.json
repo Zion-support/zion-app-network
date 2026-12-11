@@ -1,5 +1,6 @@
 {
   "id": "govtech",
+  "fullCatalog": true,
   "basePath": "app-network-batch79-oct05",
   "locales": {
     "en": {
