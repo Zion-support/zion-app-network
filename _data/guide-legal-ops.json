@@ -35,6 +35,26 @@
           "id": "review-status",
           "title": "Issue review and signature status",
           "intro": "Make each status traceable to evidence and an accountable reviewer.",
+          "table": {
+            "caption": "Fictional example: signed does not mean the approved version was signed",
+            "columns": [
+              "Evidence to compare",
+              "What the example shows",
+              "Next action"
+            ],
+            "rows": [
+              [
+                "Approved copy L-03",
+                "The reviewer approved version 3.",
+                "Keep a reference to the approved copy in the authorized records."
+              ],
+              [
+                "Envelope ENV-07",
+                "The provider shows “signed” but the attached copy is version 2.",
+                "Do not mark the approved version as signed. Record the mismatch and ask the designated reviewer to reconcile it."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Legal Risk Scorer",
@@ -103,6 +123,26 @@
           "id": "review-status",
           "title": "Revisão de questões e status de assinatura",
           "intro": "Torne cada status rastreável a uma evidência e a um revisor responsável.",
+          "table": {
+            "caption": "Exemplo fictício: status assinado não comprova assinatura da versão aprovada",
+            "columns": [
+              "Evidência para comparar",
+              "O que o exemplo mostra",
+              "Próxima ação"
+            ],
+            "rows": [
+              [
+                "Cópia aprovada L-03",
+                "O responsável pela revisão aprovou a versão 3.",
+                "Guarde a referência à cópia aprovada no sistema autorizado."
+              ],
+              [
+                "Envelope ENV-07",
+                "O provedor indica «assinado», mas a cópia anexada é a versão 2.",
+                "Não marque a versão aprovada como assinada. Registre a divergência e peça ao responsável que confira as duas versões."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Legal Risk Scorer",
@@ -171,6 +211,26 @@
           "id": "review-status",
           "title": "Revisión de cuestiones y estado de firma",
           "intro": "Haga que cada estado pueda rastrearse hasta una prueba y un revisor responsable.",
+          "table": {
+            "caption": "Ejemplo ficticio: el estado firmado no acredita la firma de la versión aprobada",
+            "columns": [
+              "Evidencia que comparar",
+              "Qué muestra el ejemplo",
+              "Siguiente acción"
+            ],
+            "rows": [
+              [
+                "Copia aprobada L-03",
+                "La persona revisora aprobó la versión 3.",
+                "Conserve la referencia a la copia aprobada en el registro autorizado."
+              ],
+              [
+                "Sobre ENV-07",
+                "El proveedor indica «firmado», pero la copia adjunta es la versión 2.",
+                "No marque la versión aprobada como firmada. Documente la discrepancia y pida a la persona responsable que coteje ambas versiones."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Legal Risk Scorer",
@@ -239,6 +299,26 @@
           "id": "review-status",
           "title": "Examen des questions et statut de signature",
           "intro": "Rattachez chaque statut à une preuve et à un responsable de revue.",
+          "table": {
+            "caption": "Exemple fictif : le statut signé ne prouve pas que la version approuvée a été signée",
+            "columns": [
+              "Éléments à comparer",
+              "Constat dans l’exemple",
+              "Suite à donner"
+            ],
+            "rows": [
+              [
+                "Copie approuvée L-03",
+                "La personne chargée de la révision a approuvé la version 3.",
+                "Conservez la référence de la copie approuvée dans le système autorisé."
+              ],
+              [
+                "Enveloppe ENV-07",
+                "Le prestataire affiche « signé », mais la pièce jointe est la version 2.",
+                "Ne marquez pas la version approuvée comme signée. Consignez l’écart et demandez à la personne responsable de comparer les deux versions."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Legal Risk Scorer",
@@ -307,6 +387,26 @@
           "id": "review-status",
           "title": "Prüffragen und Signaturstatus",
           "intro": "Machen Sie jeden Status anhand von Belegen und einer verantwortlichen prüfenden Person nachvollziehbar.",
+          "table": {
+            "caption": "Fiktives Beispiel: Der Status „unterzeichnet“ gilt nicht automatisch für die freigegebene Version",
+            "columns": [
+              "Vergleichsnachweis",
+              "Beobachtung im Beispiel",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "Freigegebene Kopie L-03",
+                "Die zuständige Person hat Version 3 freigegeben.",
+                "Halten Sie den Verweis auf die freigegebene Kopie im zugelassenen System fest."
+              ],
+              [
+                "Signaturumschlag ENV-07",
+                "Der Anbieter meldet „unterzeichnet“, aber die beigefügte Kopie ist Version 2.",
+                "Markieren Sie die freigegebene Version nicht als unterzeichnet. Dokumentieren Sie die Abweichung und lassen Sie beide Versionen von der zuständigen Person abgleichen."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Legal Risk Scorer",
