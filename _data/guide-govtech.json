@@ -6,7 +6,7 @@
     "en": {
       "title": "GovTech and public-service planning",
       "description": "Explore eight public-service reference pages, prepare a small review sample, and define the evidence and human decisions needed before a pilot.",
-      "intro": "Choose one administrative question before exploring the network. These eight references connect service information, document review, public budgets and infrastructure planning to a clear next step.",
+      "intro": "Choose one administrative question before exploring the network. These resources connect service information, document review, public budgets and infrastructure planning to a clear next step.",
       "scope": "This guide supports planning and human review. Publication of a landing page does not establish working AI or an official service. It does not approve permits or grants, dispatch emergencies, control traffic, certify asset safety or profile individuals.",
       "sections": [
         {
@@ -19,6 +19,12 @@
               "href": "https://ziontechgroup.com/digital-service-navigator/",
               "source": "https://github.com/Zion-support/digital-service-navigator",
               "description": "Map the official service page, document list and human contact. Check that the reference answers match the current official instructions.",
+              "language": "en"
+            },
+            {
+              "name": "Plan how requests will be received",
+              "description": "Define the minimum fields, the responsible reviewer and how to confirm receipt before any pilot. Use fictitious examples, not real applications.",
+              "href": "/zion-app-network/form-builder-planning-guide.html#starting-point",
               "language": "en"
             },
             {
@@ -102,7 +108,7 @@
     "pt": {
       "title": "GovTech e planejamento de serviços públicos",
       "description": "Explore oito páginas de referência para serviços públicos, prepare uma amostra de revisão e defina as evidências e decisões humanas necessárias antes de um piloto.",
-      "intro": "Escolha uma questão administrativa antes de explorar a rede. Estas oito referências conectam informações de serviços, revisão documental, orçamento público e planejamento de infraestrutura a um próximo passo claro.",
+      "intro": "Escolha uma questão administrativa antes de explorar a rede. Estes recursos conectam informações de serviços, revisão documental, orçamento público e planejamento de infraestrutura a um próximo passo claro.",
       "scope": "Este guia apoia planejamento e revisão humana. A publicação de uma página não comprova IA funcional nem um serviço oficial. O guia não aprova licenças ou benefícios, despacha emergências, controla o trânsito, certifica a segurança de ativos nem traça perfis individuais.",
       "sections": [
         {
@@ -116,6 +122,12 @@
               "source": "https://github.com/Zion-support/digital-service-navigator",
               "description": "Mapeie a página oficial do serviço, a lista de documentos e o contato humano. Confira se as respostas de referência correspondem às instruções oficiais atuais.",
               "language": "en"
+            },
+            {
+              "name": "Planeje o recebimento de solicitações",
+              "description": "Defina os campos mínimos, quem fará a revisão e como confirmar o recebimento antes de um piloto. Use exemplos fictícios, não pedidos reais.",
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#starting-point",
+              "language": "pt"
             },
             {
               "name": "Permit Application Triage",
@@ -198,7 +210,7 @@
     "es": {
       "title": "GovTech y planificación de servicios públicos",
       "description": "Explore ocho páginas de referencia de servicios públicos, prepare una muestra de revisión y defina las pruebas y decisiones humanas necesarias antes de un piloto.",
-      "intro": "Elija una cuestión administrativa antes de explorar la red. Estas ocho referencias conectan información de servicios, revisión documental, presupuestos públicos y planificación de infraestructura con un siguiente paso claro.",
+      "intro": "Elija una cuestión administrativa antes de explorar la red. Estos recursos conectan información de servicios, revisión documental, presupuestos públicos y planificación de infraestructura con un siguiente paso claro.",
       "scope": "Esta guía apoya la planificación y la revisión humana. Publicar una página no demuestra IA funcional ni un servicio oficial. La guía no aprueba permisos o ayudas, despacha emergencias, controla el tráfico, certifica la seguridad de activos ni elabora perfiles individuales.",
       "sections": [
         {
@@ -212,6 +224,12 @@
               "source": "https://github.com/Zion-support/digital-service-navigator",
               "description": "Identifique la página oficial del servicio, la lista de documentos y el contacto humano. Compruebe que las respuestas de referencia coincidan con las instrucciones oficiales actuales.",
               "language": "en"
+            },
+            {
+              "name": "Planifique la recepción de solicitudes",
+              "description": "Defina los campos mínimos, quién revisará cada solicitud y cómo confirmar su recepción antes del piloto. Use ejemplos ficticios, no solicitudes reales.",
+              "href": "/zion-app-network/form-builder-planning-guide-es.html#starting-point",
+              "language": "es"
             },
             {
               "name": "Permit Application Triage",
@@ -294,7 +312,7 @@
     "fr": {
       "title": "GovTech et préparation des services publics",
       "description": "Explorez huit pages de référence sur les services publics, préparez un échantillon de contrôle et définissez les preuves et décisions humaines nécessaires avant un pilote.",
-      "intro": "Choisissez une question administrative avant d’explorer le réseau. Ces huit références relient information sur les services, examen documentaire, budgets publics et préparation des infrastructures à une prochaine étape précise.",
+      "intro": "Choisissez une question administrative avant d’explorer le réseau. Ces ressources relient information sur les services, examen documentaire, budgets publics et préparation des infrastructures à une prochaine étape précise.",
       "scope": "Ce guide accompagne la préparation et la revue humaine. La publication d’une page ne prouve ni une IA opérationnelle ni un service officiel. Il n’approuve aucun permis ou financement, ne déclenche aucun secours, ne commande pas la circulation, ne certifie pas la sécurité des équipements et ne profile pas les personnes.",
       "sections": [
         {
@@ -308,6 +326,12 @@
               "source": "https://github.com/Zion-support/digital-service-navigator",
               "description": "Identifiez la page officielle du service, les documents requis et le contact humain. Vérifiez que les réponses de référence correspondent aux consignes officielles actuelles.",
               "language": "en"
+            },
+            {
+              "name": "Préparez la réception des demandes",
+              "description": "Définissez les champs indispensables, la personne chargée de la revue et la confirmation de réception avant le pilote. Utilisez des exemples fictifs, pas de vraies demandes.",
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html#starting-point",
+              "language": "fr"
             },
             {
               "name": "Permit Application Triage",
@@ -390,7 +414,7 @@
     "de": {
       "title": "GovTech und Planung öffentlicher Dienstleistungen",
       "description": "Prüfen Sie acht Referenzseiten zu öffentlichen Dienstleistungen und legen Sie Stichprobe, Nachweise und menschliche Entscheidungen vor einem Pilotprojekt fest.",
-      "intro": "Wählen Sie zunächst eine Verwaltungsfrage. Diese acht Referenzen verbinden Dienstleistungsinformationen, Dokumentenprüfung, öffentliche Haushalte und Infrastrukturplanung mit einem klaren nächsten Schritt.",
+      "intro": "Wählen Sie zunächst eine Verwaltungsfrage. Diese Ressourcen verbinden Dienstleistungsinformationen, Dokumentenprüfung, öffentliche Haushalte und Infrastrukturplanung mit einem klaren nächsten Schritt.",
       "scope": "Dieser Leitfaden unterstützt Planung und menschliche Prüfung. Eine veröffentlichte Seite belegt weder funktionsfähige KI noch eine amtliche Dienstleistung. Der Leitfaden genehmigt keine Anträge oder Fördermittel, disponiert keine Notfälle, steuert keinen Verkehr, bestätigt keine Anlagensicherheit und erstellt keine Personenprofile.",
       "sections": [
         {
@@ -404,6 +428,12 @@
               "source": "https://github.com/Zion-support/digital-service-navigator",
               "description": "Erfassen Sie die amtliche Serviceseite, erforderliche Unterlagen und einen menschlichen Kontakt. Prüfen Sie Referenzantworten gegen die aktuellen amtlichen Hinweise.",
               "language": "en"
+            },
+            {
+              "name": "Den Eingang von Anfragen planen",
+              "description": "Legen Sie vor einem Pilotversuch Mindestfelder, die prüfende Person und die Eingangsbestätigung fest. Verwenden Sie fiktive Beispiele, keine echten Anträge.",
+              "href": "/zion-app-network/form-builder-planning-guide-de.html#starting-point",
+              "language": "de"
             },
             {
               "name": "Permit Application Triage",

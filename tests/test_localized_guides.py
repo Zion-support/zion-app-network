@@ -279,6 +279,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(section['resources'][0]['href'], target)
                 self.assertEqual(section['resources'][0]['language'], locale)
 
+    def test_govtech_services_link_to_localized_intake_planning(self):
+        guide = next(g for g in self.models if g['id'] == 'govtech')
+        form = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        for locale in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                href = '/zion-app-network/form-builder-planning-guide' + suffix + '.html#starting-point'
+                services = guide['locales'][locale]['sections'][0]
+                self.assertEqual(services['id'], 'services')
+                self.assertEqual([a['href'] for a in services['resources']].count(href), 1)
+                self.assertEqual(services['resources'][1]['href'], href)
+                self.assertEqual(services['resources'][1]['language'], locale)
+                self.assertEqual(form['locales'][locale]['sections'][0]['id'], 'starting-point')
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
