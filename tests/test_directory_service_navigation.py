@@ -85,6 +85,18 @@ class DirectoryTests(unittest.TestCase):
                 hrefs = [a.get('href') for a in links]
                 discovery_links = [href for href in hrefs if href and href.endswith('/discovery/')]
                 self.assertEqual(discovery_links, [DISCOVERY_ROUTES[loc]] * 3)
+    def test_homepage_links_and_featured_section_use_the_selected_language(self):
+        expected_home = {'en': '/en/', 'pt': '/pt/', 'es': '/es/', 'fr': '/fr/', 'de': '/de/'}
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                links = Document(self.render(page)).attrs('a')
+                hrefs = [a.get('href') for a in links]
+                home = expected_home[loc]
+                self.assertEqual(hrefs.count(home), 2)
+                self.assertEqual(hrefs.count(home + '#app-paths-home'), 1)
+                self.assertNotIn('/', hrefs)
+                self.assertNotIn('/#app-paths-home', hrefs)
+
     def test_core_navigation_keeps_the_selected_language(self):
         for loc,page in self.pages.items():
             suffix='' if loc=='en' else '-'+('pt-br' if loc=='pt' else loc)
