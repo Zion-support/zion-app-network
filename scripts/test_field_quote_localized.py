@@ -254,6 +254,22 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn(BASE + filename, handoff.links)
 
 
+    def test_equipment_guide_shows_a_separate_destination_record(self):
+        for worksheet, lang, _, _ in CASES:
+            with self.subTest(locale=lang):
+                suffix = worksheet.removeprefix("field-quote-readiness-2026").removesuffix(".html")
+                source = (ROOT / ("equipment-lifecycle-decision-guide-2026" + suffix + ".html")).read_text(encoding="utf-8")
+                blocks = re.findall(r'<section class="panel" id="equipment-destination-example".*?</section>', source, re.S)
+                self.assertEqual(len(blocks), 1)
+                block = blocks[0]
+                self.assertIn('aria-labelledby="equipment-destination-title"', block)
+                self.assertIn('<h2 id="equipment-destination-title">', block)
+                self.assertEqual(block.count("<p>"), 2)
+                for paragraph in re.findall(r'<p>(.*?)</p>', block):
+                    self.assertIn("EX-004", paragraph)
+                    self.assertIn("EX-B07", paragraph)
+                self.assertLess(source.index(block), source.index('<section class="panel"><h2>'))
+
     def test_pilot_example_uses_the_same_stop_decision_in_all_locales(self):
         for worksheet, lang, _, _ in CASES:
             with self.subTest(locale=lang):
