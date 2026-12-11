@@ -482,17 +482,23 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 stop_rule = re.findall(r'<aside class="warning" aria-labelledby="stop-title">.*?</aside>', handoff_text, re.S)
                 self.assertEqual(len(stop_rule), 1)
                 self.assertIn(f'href="{BASE + request_name}"', stop_rule[0])
+                request_source = (ROOT / request_name).read_text(encoding="utf-8")
                 request = Tags()
-                request.feed((ROOT / request_name).read_text(encoding="utf-8"))
+                request.feed(request_source)
                 self.assertEqual(request.html_lang, lang)
                 expected = BASE + handoff_name
+                anchored = expected + "#checklist-title"
                 reciprocal = [href for href in request.links
                               if href.split("#", 1)[0] == expected]
-                anchored = expected + "#checklist-title"
-                self.assertIn(anchored, reciprocal)
+                self.assertEqual(reciprocal, [anchored, anchored])
+                for section_id in ("prepare-quote", "review-handoff"):
+                    section = request_source.split(f'id="{section_id}"', 1)[1].split("</section>", 1)[0]
+                    scoped = Tags()
+                    scoped.feed(section)
+                    self.assertEqual([href for href in scoped.links if href.startswith(expected)], [anchored])
+                    self.assertEqual([link["hreflang"] for link in scoped.link_attributes
+                                      if link.get("href") == anchored], [lang])
                 self.assertEqual(handoff.ids.count("checklist-title"), 1)
-                self.assertEqual(len(reciprocal), len(set(reciprocal)))
-                self.assertTrue(set(reciprocal) <= {expected, anchored})
 
 
 if __name__ == "__main__":
