@@ -16,6 +16,7 @@ SUPPORT = ['/zion-app-network/app-network-sept26-support' + s + '.html' for s in
 FIELD_DIRECTORY = ['/zion-app-network/app-network-sept26-support-field' + s + '.html' for s in SUFFIX]
 EQUIPMENT = ['/zion-app-network/equipment-lifecycle-decision-guide-2026' + s + '.html' for s in SUFFIX]
 PILOT = ['/zion-app-network/app-to-pilot-paths-2026' + s + '.html' for s in SUFFIX]
+APP_CATALOG = ['/apps-network/', '/pt/apps-network/', '/es/apps-network/', '/fr/apps-network/', '/de/apps-network/']
 DISCOVERY = ['/en/discovery/', '/discovery/', '/es/discovery/', '/fr/discovery/', '/de/discovery/']
 # Test both public aliases as well as their language's canonical route.
 ALIASES = [('home', 0, '/en/'), ('discovery', 1, '/pt/discovery/')]
@@ -118,7 +119,9 @@ def run(site, release_sha='', source_run_id=''):
                     for name,target in [('Support',SUPPORT[i]),('Equipment',EQUIPMENT[i]),('Pilot',PILOT[i])]:
                         if site+target not in urls: issues.append('Missing '+name+' interlink from Field directory')
                 if group=='equipment' and site+PILOT[i] not in urls: issues.append('Missing Pilot interlink from Equipment')
-                if group=='pilot' and site+EQUIPMENT[i] not in urls: issues.append('Missing Equipment interlink from Pilot')
+                if group=='pilot':
+                    if site+EQUIPMENT[i] not in urls: issues.append('Missing Equipment interlink from Pilot')
+                    if site+APP_CATALOG[i] not in urls: issues.append('Missing localized full app catalog interlink from Pilot')
             return {'group':group,'route':route,'status':status,'lang':page.lang,'heading':' '.join(page.heading),'errors':issues,'assets':[urljoin(site+route,p) for p in page.styles]}
         except Exception as exc:
             return {'group':group,'route':route,'errors':[str(exc)],'assets':[]}
