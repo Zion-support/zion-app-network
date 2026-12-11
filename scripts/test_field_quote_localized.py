@@ -27,6 +27,7 @@ class Tags(HTMLParser):
         self.canonicals = []
         self.inputs = {}
         self.buttons = []
+        self.nav_labels = []
 
     def handle_starttag(self, tag, attrs):
         props = dict(attrs)
@@ -44,6 +45,8 @@ class Tags(HTMLParser):
             self.inputs[props.get("id")] = props
         if tag == "button":
             self.buttons.append(props)
+        if tag == "nav":
+            self.nav_labels.append(props.get("aria-label"))
 
 
 class FieldQuoteReleaseTests(unittest.TestCase):
@@ -223,6 +226,21 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(handoff.html_lang, lang)
                 self.assertIn(BASE + filename, handoff.links)
 
+
+    def test_completion_pack_language_navigation_has_localized_name(self):
+        labels = {"en": "Languages", "pt-BR": "Idiomas", "es": "Idiomas",
+                  "fr": "Langues", "de": "Sprachen"}
+        names = [item[0].replace("field-quote-readiness-", "field-service-completion-pack-", 1)
+                 for item in CASES]
+        for name, (_, lang, _, _) in zip(names, CASES):
+            with self.subTest(report=name):
+                source = (ROOT / name).read_text(encoding="utf-8")
+                navs = re.findall(r"<nav\b[^>]*>.*?</nav>", source, re.S)
+                self.assertEqual(len(navs), 1)
+                nav = Tags()
+                nav.feed(navs[0])
+                self.assertEqual(nav.nav_labels, [labels[lang]])
+                self.assertEqual(nav.links, names)
 
     def test_operations_closeout_links_to_localized_completion_report(self):
         for filename, lang, _, _ in CASES:
