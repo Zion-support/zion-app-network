@@ -135,6 +135,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 self.assertIn(guides.comparison_table(table), html.split('id="review-status"', 1)[1].split('</section>', 1)[0])
 
+    def test_property_lease_card_opens_local_signature_version_example(self):
+        property_guide = next(g for g in self.models if g['id'] == 'real-estate')
+        legal = next(g for g in self.models if g['id'] == 'legal-ops')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                href = 'https://ziontechgroup.com' + guides.route(legal, locale) + '#review-status'
+                html = guides.render(property_guide, locale, self.models)
+                section = html.split('id="property-resources"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(section).find('a') if a.get('href') == href]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
+                target = guides.render(legal, locale, self.models)
+                self.assertIn('ENV-07', target.split('id="review-status"', 1)[1].split('</section>', 1)[0])
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:

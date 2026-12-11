@@ -45,6 +45,13 @@
               "source": "https://github.com/Zion-support/lease-abstraction-ai"
             },
             {
+              "name": "Check which lease version was signed",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch80-oct05.html#review-status",
+              "description": "Before relying on extracted terms, have the designated reviewer compare the approved lease version with the copy in the signing envelope. The fictional example shows why the provider status alone is not enough.",
+              "language": "en",
+              "linkLabel": "Open the signature-version example"
+            },
+            {
               "name": "Tenant Screening Copilot",
               "href": "https://ziontechgroup.com/tenant-screening-copilot/",
               "description": "Evaluate document checks and screening summaries with relevant, permitted criteria. Keep housing decisions and their explanations with an authorized human reviewer.",
@@ -181,6 +188,13 @@
               "description": "Planeje uma extração de exemplo de cláusulas, datas, aluguéis e obrigações contratuais. Confira cada item no contrato original antes de utilizá-lo.",
               "language": "en",
               "source": "https://github.com/Zion-support/lease-abstraction-ai"
+            },
+            {
+              "name": "Confira qual versão do contrato de locação foi assinada",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch80-oct05-pt-br.html#review-status",
+              "description": "Antes de usar os dados extraídos, peça ao responsável pela revisão que compare a versão aprovada do contrato com a cópia no envelope de assinatura. O exemplo fictício mostra por que o status do provedor não basta.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de conferência de versão"
             },
             {
               "name": "Tenant Screening Copilot",
@@ -321,6 +335,13 @@
               "source": "https://github.com/Zion-support/lease-abstraction-ai"
             },
             {
+              "name": "Compruebe qué versión del contrato de arrendamiento se firmó",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch80-oct05-es.html#review-status",
+              "description": "Antes de usar los datos extraídos, pida a la persona revisora que compare la versión aprobada del contrato con la copia del sobre de firma. El ejemplo ficticio muestra por qué el estado del proveedor no basta.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de comprobación de versión"
+            },
+            {
               "name": "Tenant Screening Copilot",
               "href": "https://ziontechgroup.com/tenant-screening-copilot/",
               "description": "Evalúe la revisión de documentos y los resúmenes de selección con criterios pertinentes y permitidos. Mantenga las decisiones sobre vivienda y sus explicaciones bajo revisión humana autorizada.",
@@ -459,6 +480,13 @@
               "source": "https://github.com/Zion-support/lease-abstraction-ai"
             },
             {
+              "name": "Vérifiez quelle version du bail a été signée",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch80-oct05-fr.html#review-status",
+              "description": "Avant d’utiliser les données extraites, demandez à la personne chargée de la révision de comparer la version approuvée du bail à la copie de l’enveloppe de signature. L’exemple fictif montre pourquoi le statut du prestataire ne suffit pas.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de vérification de version"
+            },
+            {
               "name": "Tenant Screening Copilot",
               "href": "https://ziontechgroup.com/tenant-screening-copilot/",
               "description": "Évaluez les contrôles documentaires et les synthèses de candidature selon des critères pertinents et autorisés. Confiez les décisions de location et leurs justifications à une personne habilitée.",
@@ -595,6 +623,13 @@
               "description": "Planen Sie eine probeweise Erfassung von Mietvertragsklauseln, Terminen, Mieten und Pflichten. Gleichen Sie jeden Eintrag vor der Nutzung mit dem Originalvertrag ab.",
               "language": "en",
               "source": "https://github.com/Zion-support/lease-abstraction-ai"
+            },
+            {
+              "name": "Prüfen, welche Fassung des Mietvertrags unterzeichnet wurde",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch80-oct05-de.html#review-status",
+              "description": "Lassen Sie vor der Nutzung extrahierter Angaben die freigegebene Vertragsfassung mit der Kopie im Signaturumschlag abgleichen. Das fiktive Beispiel zeigt, warum der Status des Anbieters allein nicht genügt.",
+              "language": "de",
+              "linkLabel": "Beispiel zur Versionsprüfung öffnen"
             },
             {
               "name": "Tenant Screening Copilot",
