@@ -47,6 +47,13 @@
               "language": "en"
             },
             {
+              "name": "Pair the cost estimate with a pilot decision rule",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example",
+              "description": "Compare costs using the same workload. Before testing, agree separately on a quality threshold and who will review it. A lower estimate is not evidence that the model passes.",
+              "language": "en",
+              "linkLabel": "Open the fictional pilot stopping example"
+            },
+            {
               "name": "AI return on investment",
               "description": "Estimate expected benefits and implementation costs over the same period.",
               "href": "https://ziontechgroup.com/zion-ai-roi-calculator/",
@@ -152,6 +159,13 @@
               "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
               "source": "https://github.com/Zion-support/ai-model-cost-calculator",
               "language": "en"
+            },
+            {
+              "name": "Compare a estimativa de custo com o critério do piloto",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example",
+              "description": "Compare custos usando a mesma carga de trabalho. Antes do teste, defina separadamente um critério de qualidade e quem vai revisá-lo. Uma estimativa menor não demonstra que o modelo passou.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de interrupção do piloto"
             },
             {
               "name": "Retorno sobre o investimento em IA",
@@ -261,6 +275,13 @@
               "language": "en"
             },
             {
+              "name": "Vincule la estimación de costes con el criterio del piloto",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example",
+              "description": "Compare los costes con la misma carga de trabajo. Antes de probar, acuerde por separado un umbral de calidad y quién lo revisará. Una estimación inferior no demuestra que el modelo haya superado la prueba.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de interrupción del piloto"
+            },
+            {
               "name": "Retorno de la inversión en IA",
               "description": "Estima los beneficios y los costes de implantación durante el mismo periodo.",
               "href": "https://ziontechgroup.com/zion-ai-roi-calculator/",
@@ -368,6 +389,13 @@
               "language": "en"
             },
             {
+              "name": "Associez l’estimation des coûts à un critère de décision du pilote",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example",
+              "description": "Comparez les coûts pour la même charge de travail. Avant l’essai, convenez séparément d’un seuil de qualité et de la personne chargée de l’examiner. Une estimation plus basse ne prouve pas la réussite du modèle.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif d’arrêt du pilote"
+            },
+            {
               "name": "Retour sur investissement de l’IA",
               "description": "Estimez les bénéfices attendus et les coûts de mise en œuvre sur la même période.",
               "href": "https://ziontechgroup.com/zion-ai-roi-calculator/",
@@ -473,6 +501,13 @@
               "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
               "source": "https://github.com/Zion-support/ai-model-cost-calculator",
               "language": "en"
+            },
+            {
+              "name": "Kostenschätzung mit einer Entscheidungsregel für den Pilotversuch verbinden",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example",
+              "description": "Vergleichen Sie Kosten für dieselbe Arbeitslast. Vereinbaren Sie vor dem Test getrennt eine Qualitätsschwelle und die zuständige Person. Eine niedrigere Schätzung belegt nicht, dass das Modell den Test besteht.",
+              "language": "de",
+              "linkLabel": "Fiktives Beispiel zum Pilotabbruch öffnen"
             },
             {
               "name": "Kapitalrendite eines KI-Projekts",
