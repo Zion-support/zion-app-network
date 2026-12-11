@@ -175,6 +175,19 @@ class LocalizedGuideTests(unittest.TestCase):
                         [expected],
                     )
 
+    def test_service_request_and_asset_return_guides_link_in_the_same_locale(self):
+        request = next(g for g in self.models if g['id'] == 'service-request')
+        returns = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for source, destination in ((request, returns), (returns, request)):
+                    page = Page(guides.render(source, locale, self.models))
+                    sibling_routes = {guides.route(destination, other) for other in guides.LOCALES}
+                    self.assertEqual(
+                        [a['href'] for a in page.find('a') if a['href'] in sibling_routes],
+                        [guides.route(destination, locale)],
+                    )
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
