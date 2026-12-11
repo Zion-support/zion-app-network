@@ -68,7 +68,11 @@ class ScorecardContract(unittest.TestCase):
                 self.assertIn("/zion-app-network/" + NAME + ".js", page.links)
                 self.assertIn(BASE + "field-quote-readiness-2026" + suffix + ".html", page.links)
                 self.assertIn(BASE + "app-network-operations-evidence-checklist-2026" + suffix + ".html", page.links)
-                self.assertIn("https://ziontechgroup.com/zion-app-network/", page.links)
+                code = "pt" if lang == "pt-BR" else lang
+                hub = BASE if code == "en" else BASE + f"home-{code}.html"
+                self.assertEqual(page.anchors[hub], 2)
+                if code != "en":
+                    self.assertEqual(page.anchors[BASE], 0)
                 self.assertNotIn("fetch(", content)
                 self.assertNotIn("XMLHttpRequest", content)
                 self.assertNotIn("action=", content)
