@@ -184,6 +184,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), live_section)
         self.assertEqual(len(captions), len(guides.LOCALES))
 
+    def test_legal_review_opens_the_local_supplier_sharing_example(self):
+        legal = next(g for g in self.models if g['id'] == 'legal-ops')
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                href = 'https://ziontechgroup.com' + guides.route(q4, locale) + '#governance'
+                html = guides.render(legal, locale, self.models)
+                docs = html.split('id="documents"', 1)[1].split('</section>', 1)[0]
+                direct = [a for a in Page(docs).find('a') if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                target = guides.render(q4, locale, self.models)
+                governance = target.split('id="governance"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('DOC-05', governance)
+                self.assertIn('ACC-05', governance)
+
     def test_q4_supplier_example_keeps_document_receipt_and_sharing_review_separate(self):
         guide = next(g for g in self.models if g['id'] == 'q4-showcase')
         for locale in guides.LOCALES:
