@@ -115,7 +115,8 @@ class DirectoryTests(unittest.TestCase):
     def test_core_navigation_keeps_the_selected_language(self):
         for loc,page in self.pages.items():
             suffix='' if loc=='en' else '-'+('pt-br' if loc=='pt' else loc)
-            wanted={page['home'],page['prefix']+'apps/',DISCOVERY_ROUTES[loc],
+            apps_route = '/pt/apps-network/' if loc == 'pt' else page['prefix'] + 'apps/'
+            wanted={page['home'],apps_route,DISCOVERY_ROUTES[loc],
                     '/zion-app-network/app-network-start-here-2026'+suffix+'.html',
                     '/zion-app-network/app-selection-evidence-scorecard-2026'+suffix+'.html',
                     '/zion-app-network/catalog-navigation'+suffix+'.html'}
