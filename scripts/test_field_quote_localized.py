@@ -302,6 +302,26 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(target.html_lang, lang)
                 self.assertIn(report_name, target.links)
 
+    def test_completion_pack_avoids_unpublished_localized_service_plans(self):
+        cases = {
+            "en": ("en/plans/", "Service plans</a>"),
+            "pt-BR": ("plans/", 'hreflang="pt-BR">Planos de serviço</a>'),
+            "es": ("en/plans/", 'hreflang="en">Planes de servicio (en inglés)</a>'),
+            "fr": ("en/plans/", 'hreflang="en">Offres de service (en anglais)</a>'),
+            "de": ("en/plans/", 'hreflang="en">Serviceangebote (auf Englisch)</a>'),
+        }
+        for worksheet, lang, locale, _ in CASES:
+            with self.subTest(locale=lang):
+                name = worksheet.replace("field-quote-readiness", "field-service-completion-pack", 1)
+                source = (ROOT / name).read_text(encoding="utf-8")
+                page = Tags()
+                page.feed(source)
+                route, label = cases[lang]
+                href = "https://ziontechgroup.com/" + route
+                self.assertEqual([link for link in page.links if link.endswith("/plans/")], [href])
+                self.assertIn(label, source)
+                self.assertEqual(page.ids.count("report"), 1)
+
     def test_handoff_resources_region_uses_the_localized_visible_heading(self):
         expected = {"en": "Start Here", "pt-BR": "Comece aqui", "es": "Empiece aquí",
                     "fr": "Commencez ici", "de": "Hier beginnen"}
