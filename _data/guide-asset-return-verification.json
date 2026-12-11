@@ -1,5 +1,6 @@
 {
   "id": "asset-return-verification",
+  "fullCatalog": true,
   "basePath": "asset-return-verification-guide",
   "showInRelatedGuides": false,
   "relatedGuideIds": [
