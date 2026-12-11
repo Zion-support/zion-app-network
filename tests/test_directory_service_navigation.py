@@ -93,6 +93,17 @@ class DirectoryTests(unittest.TestCase):
         for index in (0, 1, 2):
             self.assertEqual(len({p['services']['cards'][-1][index] for p in self.pages.values()}), 5)
 
+    def test_footer_network_guide_uses_the_existing_localized_start_page(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = 'app-network-start-here-2026' + suffix + '.html'
+                href = '/zion-app-network/' + name
+                hrefs = [a.get('href') for a in Document(self.render(page)).attrs('a')]
+                self.assertEqual(hrefs.count(href), 2)  # header and footer
+                self.assertNotIn(page['prefix'] + 'apps/network-start-here.html', hrefs)
+                self.assertEqual(Document((ROOT / name).read_text()).attrs('html')[0]['lang'], page['lang'])
+
     def test_discovery_link_is_localized(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
