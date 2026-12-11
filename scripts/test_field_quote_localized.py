@@ -316,6 +316,22 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     expected.append(attrs)
                 self.assertEqual(nav.link_attributes, expected)
 
+    def test_operations_sla_card_links_to_the_calculator_in_its_language(self):
+        for worksheet, lang, _, _ in CASES:
+            with self.subTest(locale=lang):
+                suffix = worksheet.removeprefix("field-quote-readiness-2026").removesuffix(".html")
+                source = (ROOT / ("app-network-operations-reliability-2026" + suffix + ".html")).read_text(encoding="utf-8")
+                cards = re.findall(r'<article class="card">.*?</article>', source, re.S)
+                self.assertEqual(len(cards), 4)
+                self.assertIn("SLA", cards[-1])
+                link = Tags()
+                link.feed(cards[-1])
+                prefix = "" if lang == "en" else "/pt" if lang == "pt-BR" else "/" + lang
+                href = "https://ziontechgroup.com" + prefix + "/sla-calculator/"
+                self.assertEqual(link.links.count(href), 1)
+                self.assertIn({"href": href, "hreflang": lang}, link.link_attributes)
+                self.assertEqual(source.count(href), 1)
+
     def test_handoff_and_completion_language_navigation_has_localized_name(self):
         labels = {"en": "Languages", "pt-BR": "Idiomas", "es": "Idiomas",
                   "fr": "Langues", "de": "Sprachen"}
