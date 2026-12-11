@@ -264,10 +264,19 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 block = blocks[0]
                 self.assertIn('aria-labelledby="equipment-destination-title"', block)
                 self.assertIn('<h2 id="equipment-destination-title">', block)
-                self.assertEqual(block.count("<p>"), 2)
-                for paragraph in re.findall(r'<p>(.*?)</p>', block):
+                paragraphs = re.findall(r'<p>(.*?)</p>', block)
+                self.assertEqual(len(paragraphs), 3)
+                for paragraph in paragraphs[:2]:
                     self.assertIn("EX-004", paragraph)
                     self.assertIn("EX-B07", paragraph)
+                href = "field-service-completion-pack-2026" + suffix + ".html#report"
+                links = Tags()
+                links.feed(paragraphs[2])
+                self.assertEqual(links.link_attributes, [{"href": href, "hreflang": lang}])
+                target = Tags()
+                target.feed((ROOT / href.split("#", 1)[0]).read_text(encoding="utf-8"))
+                self.assertEqual(target.html_lang, lang)
+                self.assertEqual(target.ids.count("report"), 1)
                 self.assertLess(source.index(block), source.index('<section class="panel"><h2>'))
 
     def test_pilot_example_uses_the_same_stop_decision_in_all_locales(self):
