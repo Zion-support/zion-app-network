@@ -78,6 +78,7 @@
       "operations": "/zion-app-network/app-network-operations-reliability-2026.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026.html",
+      "field_documentation": "/zion-app-network/field-documentation-readiness.html",
       "completion": "/zion-app-network/field-service-completion-pack-2026.html",
       "sales": "/zion-app-network/app-network-batch76-oct04.html",
       "communications": "/apps/discovery-showcase.html",
@@ -108,6 +109,7 @@
       "operations": "/zion-app-network/app-network-operations-reliability-2026-pt-br.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-pt-br.html",
+      "field_documentation": "/zion-app-network/field-documentation-readiness-pt-br.html",
       "completion": "/zion-app-network/field-service-completion-pack-2026-pt-br.html",
       "sales": "/zion-app-network/app-network-batch76-oct04-pt.html",
       "communications": "/apps/discovery-showcase-pt.html",
@@ -138,6 +140,7 @@
       "operations": "/zion-app-network/app-network-operations-reliability-2026-es.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-es.html",
+      "field_documentation": "/zion-app-network/field-documentation-readiness-es.html",
       "completion": "/zion-app-network/field-service-completion-pack-2026-es.html",
       "sales": "/zion-app-network/app-network-batch76-oct04-es.html",
       "communications": "/apps/discovery-showcase-es.html",
@@ -168,6 +171,7 @@
       "operations": "/zion-app-network/app-network-operations-reliability-2026-fr.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-fr.html",
+      "field_documentation": "/zion-app-network/field-documentation-readiness-fr.html",
       "completion": "/zion-app-network/field-service-completion-pack-2026-fr.html",
       "sales": "/zion-app-network/app-network-batch76-oct04-fr.html",
       "communications": "/apps/discovery-showcase-fr.html",
@@ -198,6 +202,7 @@
       "operations": "/zion-app-network/app-network-operations-reliability-2026-de.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-de.html",
+      "field_documentation": "/zion-app-network/field-documentation-readiness-de.html",
       "completion": "/zion-app-network/field-service-completion-pack-2026-de.html",
       "sales": "/zion-app-network/app-network-batch76-oct04-de.html",
       "communications": "/apps/discovery-showcase-de.html",
@@ -273,6 +278,10 @@
             {
               "route": "handoff",
               "label": "Review the visit handoff"
+            },
+            {
+              "route": "field_documentation",
+              "label": "Review the field documentation"
             },
             {
               "route": "completion",
@@ -502,6 +511,10 @@
               "label": "Revisar a passagem da visita"
             },
             {
+              "route": "field_documentation",
+              "label": "Conferir a documentação de campo"
+            },
+            {
               "route": "completion",
               "label": "Prepare o registro de conclusão"
             }
@@ -727,6 +740,10 @@
             {
               "route": "handoff",
               "label": "Revisar el traspaso de la visita"
+            },
+            {
+              "route": "field_documentation",
+              "label": "Revisar la documentación de campo"
             },
             {
               "route": "completion",
@@ -956,6 +973,10 @@
               "label": "Revoir la préparation de la visite"
             },
             {
+              "route": "field_documentation",
+              "label": "Vérifier la documentation de terrain"
+            },
+            {
               "route": "completion",
               "label": "Préparer le compte rendu de fin de service"
             }
@@ -1181,6 +1202,10 @@
             {
               "route": "handoff",
               "label": "Einsatzübergabe prüfen"
+            },
+            {
+              "route": "field_documentation",
+              "label": "Felddokumentation prüfen"
             },
             {
               "route": "completion",
