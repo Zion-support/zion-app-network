@@ -319,6 +319,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 rental_html = guides.render(rental, locale, self.models)
                 kit = rental_html.split('id="rental-kit"', 1)[1].split('</section>', 1)[0]
                 self.assertIn('C-03', kit)
+                reverse_href = guides.route(form_builder, locale) + '#return-intake'
+                reverse = [a for a in Page(kit).find('a') if 'form-builder-planning-guide' in a['href']]
+                self.assertEqual([(a['href'], a['hreflang']) for a in reverse], [(reverse_href, guides.UI[locale]['lang'])])
+                for page_html, fragment in ((html, 'return-intake'), (rental_html, 'rental-kit')):
+                    page = Page(page_html)
+                    self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                    self.assertEqual(sum(attrs.get('id') == fragment for _, attrs in page.tags), 1)
 
     def test_green_energy_audit_opens_local_meter_reading_example(self):
         showcase = next(g for g in self.models if g['id'] == 'green-education')
@@ -513,7 +520,7 @@ class LocalizedGuideTests(unittest.TestCase):
             rows = section['table']['rows']
             self.assertEqual([row[1:3] for row in rows], [[1, 1], [1, 1], [1, 0], [0, 0]])
             self.assertEqual([row[0].split()[-1] for row in rows[:3]], ['M-07', 'T-02', 'C-03'])
-            self.assertEqual(section['resources'][0]['href'], guides.route(form, locale))
+            self.assertEqual(section['resources'][0]['href'], guides.route(form, locale) + '#return-intake')
             page = Page(guides.render(guide, locale, self.models))
             self.assertEqual(len(page.find('caption')), 1)
             self.assertCountEqual([th['scope'] for th in page.find('th')], ['col']*4 + ['row']*4)
@@ -532,7 +539,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 )
                 self.assertEqual(
                     [a['href'] for a in asset_page.find('a') if 'form-builder-planning-guide' in a['href']],
-                    [guides.route(form, locale)],
+                    [guides.route(form, locale) + '#return-intake'],
                 )
 
     def test_field_and_reliability_guides_link_to_each_other_in_the_same_locale(self):
