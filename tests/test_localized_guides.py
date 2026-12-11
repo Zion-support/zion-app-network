@@ -149,6 +149,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(legal, locale, self.models)
                 self.assertIn('ENV-07', target.split('id="review-status"', 1)[1].split('</section>', 1)[0])
 
+    def test_people_onboarding_keeps_equipment_and_access_evidence_separate(self):
+        guide = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'people-planning')
+                table = section['table']
+                self.assertEqual(len(table['columns']), 3)
+                self.assertEqual(len(table['rows']), 2)
+                self.assertIn('EQ-03', table['rows'][0][0])
+                self.assertIn('AC-03', table['rows'][1][0])
+                self.assertNotEqual(table['rows'][0][2], table['rows'][1][2])
+                html = guides.render(guide, locale, self.models)
+                self.assertIn(guides.comparison_table(table), html.split('id="people-planning"', 1)[1].split('</section>', 1)[0])
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:

@@ -54,6 +54,26 @@
           "id": "people-planning",
           "title": "Prepare onboarding and agreed coverage",
           "intro": "Use documented tasks and confirmed availability. A responsible person approves access and any staffing commitment.",
+          "table": {
+            "caption": "Fictional onboarding: separate equipment delivery from access approval",
+            "columns": [
+              "Checklist item",
+              "Verified evidence",
+              "Next action"
+            ],
+            "rows": [
+              [
+                "Equipment EQ-03",
+                "The equipment handoff was recorded.",
+                "Mark only the equipment step complete."
+              ],
+              [
+                "Access AC-03",
+                "A request exists, but the authorized owner has not approved access.",
+                "Keep access pending. Send the request reference to the owner for review; do not activate access automatically."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "HR Onboarding Copilot",
@@ -183,6 +203,26 @@
           "id": "people-planning",
           "title": "Prepare a integração e a cobertura acordada",
           "intro": "Use tarefas documentadas e disponibilidade confirmada. Uma pessoa responsável aprova acessos e compromissos de alocação.",
+          "table": {
+            "caption": "Integração fictícia: entrega de equipamento não é aprovação de acesso",
+            "columns": [
+              "Item da lista",
+              "Evidência verificada",
+              "Próxima ação"
+            ],
+            "rows": [
+              [
+                "Equipamento EQ-03",
+                "A entrega do equipamento foi registrada.",
+                "Marque somente a etapa de equipamento como concluída."
+              ],
+              [
+                "Acesso AC-03",
+                "Há uma solicitação, mas o responsável autorizado ainda não aprovou o acesso.",
+                "Mantenha o acesso pendente. Encaminhe a referência da solicitação para revisão; não ative o acesso automaticamente."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "HR Onboarding Copilot",
@@ -312,6 +352,26 @@
           "id": "people-planning",
           "title": "Prepare la incorporación y la cobertura acordada",
           "intro": "Use tareas documentadas y disponibilidad confirmada. Una persona responsable aprueba el acceso y cualquier compromiso de personal.",
+          "table": {
+            "caption": "Incorporación ficticia: entregar el equipo no equivale a aprobar el acceso",
+            "columns": [
+              "Elemento de la lista",
+              "Evidencia verificada",
+              "Siguiente acción"
+            ],
+            "rows": [
+              [
+                "Equipo EQ-03",
+                "Se registró la entrega del equipo.",
+                "Marque como completado solo el paso de entrega."
+              ],
+              [
+                "Acceso AC-03",
+                "Hay una solicitud, pero la persona autorizada no ha aprobado el acceso.",
+                "Mantenga el acceso pendiente. Envíe la referencia de la solicitud para revisión; no active el acceso automáticamente."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "HR Onboarding Copilot",
@@ -441,6 +501,26 @@
           "id": "people-planning",
           "title": "Préparer l’accueil et la couverture convenue",
           "intro": "Utilisez des tâches documentées et des disponibilités confirmées. Une personne responsable approuve les accès et tout engagement de personnel.",
+          "table": {
+            "caption": "Intégration fictive : remettre le matériel ne vaut pas autorisation d’accès",
+            "columns": [
+              "Point à vérifier",
+              "Élément vérifié",
+              "Suite à donner"
+            ],
+            "rows": [
+              [
+                "Matériel EQ-03",
+                "La remise du matériel a été enregistrée.",
+                "Marquez uniquement l’étape de remise du matériel comme terminée."
+              ],
+              [
+                "Accès AC-03",
+                "Une demande existe, mais la personne habilitée n’a pas approuvé l’accès.",
+                "Laissez l’accès en attente. Transmettez la référence de la demande pour examen, sans activer l’accès automatiquement."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "HR Onboarding Copilot",
@@ -570,6 +650,26 @@
           "id": "people-planning",
           "title": "Einarbeitung und vereinbarte Abdeckung vorbereiten",
           "intro": "Nutzen Sie dokumentierte Aufgaben und bestätigte Verfügbarkeit. Eine verantwortliche Person genehmigt Zugänge und jede Personalzusage.",
+          "table": {
+            "caption": "Fiktive Einarbeitung: Geräteübergabe und Zugriffsfreigabe getrennt prüfen",
+            "columns": [
+              "Prüfpunkt",
+              "Bestätigter Nachweis",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "Gerät EQ-03",
+                "Die Geräteübergabe wurde dokumentiert.",
+                "Markieren Sie nur die Geräteübergabe als abgeschlossen."
+              ],
+              [
+                "Zugriff AC-03",
+                "Eine Anfrage liegt vor, doch die zuständige Person hat den Zugriff noch nicht freigegeben.",
+                "Lassen Sie den Zugriff offen. Leiten Sie die Referenz der Anfrage zur Prüfung weiter, ohne den Zugriff automatisch zu aktivieren."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "HR Onboarding Copilot",
