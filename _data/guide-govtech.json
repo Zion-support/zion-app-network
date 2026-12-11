@@ -77,6 +77,13 @@
               "language": "en"
             },
             {
+              "name": "Prepare the evidence for inspection review",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness.html#report-handoff-example",
+              "description": "Compare identifiers, dates and photos with the agreed reference. If a record is missing, name the owner and when they can follow up. A documentation check is not a safety determination.",
+              "language": "en",
+              "linkLabel": "Open the fictional field documentation example"
+            },
+            {
               "name": "Public Budget Explorer AI",
               "href": "https://ziontechgroup.com/public-budget-explorer-ai/",
               "source": "https://github.com/Zion-support/public-budget-explorer-ai",
@@ -177,6 +184,13 @@
               "source": "https://github.com/Zion-support/infrastructure-asset-inspector",
               "description": "Organize registros de ativos, evidências de inspeções datadas e dúvidas pendentes para profissionais qualificados. Uma página de referência não determina a segurança do ativo.",
               "language": "en"
+            },
+            {
+              "name": "Prepare as evidências para revisão da inspeção",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-pt-br.html#report-handoff-example",
+              "description": "Compare identificadores, datas e fotos com a referência combinada. Se faltar um registro, indique quem vai resolver a pendência e quando dará retorno. Conferir a documentação não é atestar a segurança.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de documentação de campo"
             },
             {
               "name": "Public Budget Explorer AI",
@@ -281,6 +295,13 @@
               "language": "en"
             },
             {
+              "name": "Prepare las evidencias para revisar una inspección",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-es.html#report-handoff-example",
+              "description": "Compare los identificadores, las fechas y las fotos con la referencia acordada. Si falta un registro, indique quién lo completará y cuándo dará una actualización. Revisar la documentación no equivale a certificar la seguridad.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de documentación de campo"
+            },
+            {
               "name": "Public Budget Explorer AI",
               "href": "https://ziontechgroup.com/public-budget-explorer-ai/",
               "source": "https://github.com/Zion-support/public-budget-explorer-ai",
@@ -383,6 +404,13 @@
               "language": "en"
             },
             {
+              "name": "Préparez les éléments de preuve à examiner après l’inspection",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-fr.html#report-handoff-example",
+              "description": "Comparez les identifiants, les dates et les photos au référentiel convenu. S’il manque un élément, consignez qui en est responsable et quand une mise à jour est prévue. La vérification des documents ne constitue pas un avis de sécurité.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif de documentation de terrain"
+            },
+            {
               "name": "Public Budget Explorer AI",
               "href": "https://ziontechgroup.com/public-budget-explorer-ai/",
               "source": "https://github.com/Zion-support/public-budget-explorer-ai",
@@ -483,6 +511,13 @@
               "source": "https://github.com/Zion-support/infrastructure-asset-inspector",
               "description": "Ordnen Sie Anlagenunterlagen, datierte Prüfbelege und offene Fragen für qualifizierte Prüfer. Eine Referenzseite ist kein Nachweis der Anlagensicherheit.",
               "language": "en"
+            },
+            {
+              "name": "Nachweise für die Prüfung einer Inspektion vorbereiten",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-de.html#report-handoff-example",
+              "description": "Gleichen Sie Kennungen, Daten und Fotos mit der vereinbarten Referenz ab. Fehlt ein Nachweis, halten Sie die Zuständigkeit und den Zeitpunkt der Rückmeldung fest. Eine Dokumentenprüfung ist keine Sicherheitsfreigabe.",
+              "language": "de",
+              "linkLabel": "Fiktives Beispiel zur Einsatzdokumentation öffnen"
             },
             {
               "name": "Public Budget Explorer AI",
