@@ -245,6 +245,28 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn(BASE + filename, handoff.links)
 
 
+    def test_pilot_guide_selector_announces_each_language(self):
+        names = ("English", "Português", "Español", "Français", "Deutsch")
+        variants = [(lang, name.removeprefix("field-quote-readiness-2026").removesuffix(".html"))
+                    for name, lang, _, _ in CASES]
+        for lang, suffix in variants:
+            with self.subTest(locale=lang):
+                name = "app-to-pilot-paths-2026" + suffix + ".html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                navs = re.findall(r'<nav class="lang"[^>]*>.*?</nav>', source, re.S)
+                self.assertEqual(len(navs), 1)
+                nav = Tags()
+                nav.feed(navs[0])
+                self.assertEqual(re.findall(r'<a\b[^>]*>([^<]*)</a>', navs[0]), list(names))
+                expected = []
+                for to_lang, to_suffix in variants:
+                    attrs = {"lang": to_lang, "hreflang": to_lang,
+                             "href": "app-to-pilot-paths-2026" + to_suffix + ".html"}
+                    if to_lang == lang:
+                        attrs["aria-current"] = "page"
+                    expected.append(attrs)
+                self.assertEqual(nav.link_attributes, expected)
+
     def test_handoff_and_completion_language_navigation_has_localized_name(self):
         labels = {"en": "Languages", "pt-BR": "Idiomas", "es": "Idiomas",
                   "fr": "Langues", "de": "Sprachen"}
