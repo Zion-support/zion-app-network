@@ -1,5 +1,6 @@
 {
   "id": "reliability-sre",
+  "fullCatalog": true,
   "basePath": "app-network-batch57-sept27",
   "showInRelatedGuides": false,
   "relatedGuideIds": [
