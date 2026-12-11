@@ -245,6 +245,21 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn(BASE + filename, handoff.links)
 
 
+    def test_pilot_example_uses_the_same_stop_decision_in_all_locales(self):
+        for worksheet, lang, _, _ in CASES:
+            with self.subTest(locale=lang):
+                suffix = worksheet.removeprefix("field-quote-readiness-2026").removesuffix(".html")
+                source = (ROOT / ("app-to-pilot-paths-2026" + suffix + ".html")).read_text(encoding="utf-8")
+                examples = re.findall(r'<section class="card" id="pilot-acceptance-example".*?</section>', source, re.S)
+                self.assertEqual(len(examples), 1)
+                example = examples[0]
+                self.assertIn('aria-labelledby="pilot-acceptance-title"', example)
+                self.assertIn('<h2 id="pilot-acceptance-title">', example)
+                for number in ('17', '18', '20', '3'):
+                    self.assertRegex(example, rf'\b{number}\b')
+                self.assertEqual(example.count('<strong>'), 2)
+                self.assertLess(source.index(example), source.index('aria-labelledby="pilot-privacy-title"'))
+
     def test_pilot_guide_selector_announces_each_language(self):
         names = ("English", "Português", "Español", "Français", "Deutsch")
         variants = [(lang, name.removeprefix("field-quote-readiness-2026").removesuffix(".html"))
