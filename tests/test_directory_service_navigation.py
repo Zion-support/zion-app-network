@@ -5,6 +5,13 @@ import yaml
 from liquid import Environment
 
 ROOT = Path(__file__).resolve().parents[1]
+DISCOVERY_ROUTES = {
+    'en': '/en/discovery/',
+    'pt': '/discovery/',
+    'es': '/es/discovery/',
+    'fr': '/fr/discovery/',
+    'de': '/de/discovery/',
+}
 class Document(HTMLParser):
     def __init__(self, text):
         super().__init__(); self.tags=[]; self.feed(text)
@@ -76,14 +83,12 @@ class DirectoryTests(unittest.TestCase):
             with self.subTest(locale=loc):
                 links = Document(self.render(page)).attrs('a')
                 hrefs = [a.get('href') for a in links]
-                self.assertEqual(hrefs.count(f'/{loc}/discovery/'), 3)
-                self.assertNotIn('/discovery/', hrefs)
-                for other in set(self.pages) - {loc}:
-                    self.assertNotIn(f'/{other}/discovery/', hrefs)
+                discovery_links = [href for href in hrefs if href and href.endswith('/discovery/')]
+                self.assertEqual(discovery_links, [DISCOVERY_ROUTES[loc]] * 3)
     def test_core_navigation_keeps_the_selected_language(self):
         for loc,page in self.pages.items():
             suffix='' if loc=='en' else '-'+('pt-br' if loc=='pt' else loc)
-            wanted={page['home'],page['prefix']+'apps/',f'/{loc}/discovery/',
+            wanted={page['home'],page['prefix']+'apps/',DISCOVERY_ROUTES[loc],
                     '/zion-app-network/app-network-start-here-2026'+suffix+'.html',
                     '/zion-app-network/app-selection-evidence-scorecard-2026'+suffix+'.html',
                     '/zion-app-network/catalog-navigation'+suffix+'.html'}

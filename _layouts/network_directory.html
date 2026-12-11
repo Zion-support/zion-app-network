@@ -1,4 +1,4 @@
-{% assign c = page %}{% assign discovery_path = c.prefix | append: 'discovery/' %}{% if c.locale == 'en' %}{% assign discovery_path = '/en/discovery/' %}{% endif %}
+{% assign c = page %}{% assign discovery_path = c.prefix | append: 'discovery/' %}{% if c.locale == 'en' %}{% assign discovery_path = '/en/discovery/' %}{% elsif c.locale == 'pt' %}{% assign discovery_path = '/discovery/' %}{% endif %}
 {% assign languages = 'en,pt,es,fr,de' | split: ',' %}
 {% assign names = 'English,Português,Español,Français,Deutsch' | split: ',' %}
 <!doctype html>
