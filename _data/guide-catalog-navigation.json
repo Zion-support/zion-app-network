@@ -265,6 +265,7 @@
       }
     },
     "pt": {
+      "discoveryPath": "/discovery/",
       "title": "Encontre um caminho claro pela rede de apps Zion",
       "description": "Escolha guias traduzidos, ferramentas locais e registros de origem para planejamento, produtividade e serviços em campo.",
       "intro": "Comece pela tarefa que precisa concluir. Siga um guia prático ou uma ferramenta local e leve o resultado à próxima etapa com um responsável pela revisão.",
@@ -277,7 +278,7 @@
           "resources": [
             {
               "name": "Discovery gratuito e online",
-              "href": "https://ziontechgroup.com/pt/discovery/",
+              "href": "https://ziontechgroup.com/discovery/",
               "description": "Mapeie um processo e leia o relatório no navegador. Solicitar o envio por e-mail não confirma recebimento na caixa de entrada.",
               "language": "pt"
             },

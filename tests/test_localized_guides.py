@@ -72,6 +72,18 @@ class LocalizedGuideTests(unittest.TestCase):
                     ids = [attrs.get('id') for _, attrs in target.tags]
                     self.assertEqual(ids.count(fragment), 1)
 
+    def test_catalog_discovery_links_use_canonical_destination_in_each_language(self):
+        guide = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                expected = '/discovery/' if locale == 'pt' else f'/{locale}/discovery/'
+                page = Page(guides.render(guide, locale, self.models))
+                product_links = [a for a in page.find('a')
+                                 if urlsplit(a['href']).path.endswith('/discovery/')]
+                self.assertEqual([a['href'] for a in product_links],
+                                 [expected, guides.ORIGIN + expected, expected, expected])
+                self.assertEqual(product_links[1].get('hreflang'), guides.UI[locale]['lang'])
+
     def test_rental_kit_reconciles_the_same_four_items_in_each_language(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
