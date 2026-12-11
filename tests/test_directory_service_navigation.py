@@ -115,8 +115,11 @@ class DirectoryTests(unittest.TestCase):
     def test_core_navigation_keeps_the_selected_language(self):
         for loc,page in self.pages.items():
             suffix='' if loc=='en' else '-'+('pt-br' if loc=='pt' else loc)
-            apps_route = '/pt/apps-network/' if loc == 'pt' else page['prefix'] + 'apps/'
-            wanted={page['home'],apps_route,DISCOVERY_ROUTES[loc],
+            catalog_routes = {
+                'en': '/apps-network/', 'pt': '/pt/apps-network/',
+                'es': '/es/apps-network/', 'fr': '/fr/apps-network/', 'de': '/de/apps-network/',
+            }
+            wanted={page['home'],catalog_routes[loc],DISCOVERY_ROUTES[loc],
                     '/zion-app-network/app-network-start-here-2026'+suffix+'.html',
                     '/zion-app-network/app-selection-evidence-scorecard-2026'+suffix+'.html',
                     '/zion-app-network/catalog-navigation'+suffix+'.html'}
@@ -130,7 +133,9 @@ class DirectoryTests(unittest.TestCase):
                 def handle_endtag(self,tag):
                     if tag=='nav':self.active=False
             with self.subTest(locale=loc):
-                self.assertEqual(set(Primary(self.render(page)).links),wanted)
+                actual = Primary(self.render(page)).links
+                self.assertEqual(set(actual), wanted)
+                self.assertEqual(len(actual), len(wanted))
     def test_new_directory_copy_has_complete_locale_parity(self):
         fields={'label','start_label','apps_label','scorecard_label','collections_label','resources_heading',
                 'resources_intro','intents','start_route','scorecard_route','collections_route'}
