@@ -334,7 +334,16 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 request = Tags()
                 request.feed((ROOT / request_name).read_text(encoding="utf-8"))
                 self.assertEqual(request.html_lang, lang)
-                self.assertIn(BASE + handoff_name, request.links)
+                expected = BASE + handoff_name
+                reciprocal = [href for href in request.links
+                              if href.split("#", 1)[0] == expected]
+                self.assertEqual(len(reciprocal), 1)
+                href = reciprocal[0]
+                if "#" in href:
+                    self.assertEqual(href, expected + "#checklist-title")
+                    self.assertEqual(handoff.ids.count("checklist-title"), 1)
+                else:
+                    self.assertEqual(href, expected)
 
 
 if __name__ == "__main__":
