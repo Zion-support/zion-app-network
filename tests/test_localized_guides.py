@@ -42,6 +42,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len({s['id'] for s in c['sections']}),len(c['sections']))
                 self.assertEqual(set(guides.UI[locale]),set(guides.UI['en']))
 
+    def test_infrastructure_distinguishes_backup_success_from_restore_acceptance(self):
+        model = next(g for g in self.models if g['id'] == 'infrastructure')
+        captions = {
+            "en": "Fictional example: a successful backup is not a verified restore",
+            "pt": "Exemplo fictício: backup concluído não comprova restauração",
+            "es": "Ejemplo ficticio: una copia completada no demuestra la restauración",
+            "fr": "Exemple fictif : une sauvegarde réussie ne prouve pas la restauration",
+            "de": "Fiktives Beispiel: Eine erfolgreiche Sicherung belegt keine Wiederherstellung"
+        }
+        for locale, caption in captions.items():
+            with self.subTest(locale=locale):
+                section = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'reliability')
+                table = section['table']
+                self.assertEqual(table['caption'], caption)
+                self.assertEqual(len(table['columns']), 3)
+                self.assertEqual(len(table['rows']), 2)
+                self.assertIn('BK-04', table['rows'][0][0])
+                self.assertIn('RT-04', table['rows'][1][0])
+                self.assertNotEqual(table['rows'][0][2], table['rows'][1][2])
+                rendered = guides.render(model, locale, self.models)
+                self.assertIn(guides.comparison_table(table), rendered.split('id="reliability"', 1)[1].split('</section>', 1)[0])
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
