@@ -270,6 +270,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(q4, locale, self.models)
                 self.assertIn('DOC-05', target.split('id="governance"', 1)[1].split('</section>', 1)[0])
 
+    def test_infrastructure_capacity_opens_local_planning_calculators(self):
+        infra = next(g for g in self.models if g['id'] == 'infrastructure')
+        calculator = next(g for g in self.models if g['id'] == 'calculator-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(calculator, locale) + '#planning-tools'
+                html = guides.render(infra, locale, self.models)
+                section = html.split('id="reliability"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(calculator, locale, self.models)
+                self.assertIn('id="planning-tools"', target)
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
