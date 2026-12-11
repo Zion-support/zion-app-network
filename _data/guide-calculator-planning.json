@@ -1,5 +1,6 @@
 {
   "id": "calculator-planning",
+  "fullCatalog": true,
   "basePath": "app-network-batch40-sept25",
   "showInRelatedGuides": false,
   "relatedGuideIds": [
