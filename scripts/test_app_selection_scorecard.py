@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://ziontechgroup.com/zion-app-network/"
@@ -17,6 +18,7 @@ class Page(HTMLParser):
         self.alternates = {}
         self.ids = set()
         self.links = set()
+        self.anchors = Counter()
         self.selects = []
         self.in_h1 = False
         self.h1 = ""
@@ -26,7 +28,9 @@ class Page(HTMLParser):
         if tag == "html": self.lang = a.get("lang", "")
         if a.get("id"): self.ids.add(a["id"])
         if tag == "select": self.selects.append(a.get("id"))
-        if tag == "a" and a.get("href"): self.links.add(a["href"])
+        if tag == "a" and a.get("href"):
+            self.links.add(a["href"])
+            self.anchors[a["href"]] += 1
         if tag == "script" and a.get("src"): self.links.add(a["src"])
         if tag == "link":
             if a.get("rel") == "canonical": self.canonical.append(a.get("href"))
@@ -69,6 +73,15 @@ class ScorecardContract(unittest.TestCase):
                 self.assertNotIn("XMLHttpRequest", content)
                 self.assertNotIn("action=", content)
         self.assertEqual(len(set(headings)), 5)
+    def test_catalog_navigation_uses_the_full_localized_catalog(self):
+        for lang, suffix in LOCALES:
+            with self.subTest(locale=lang):
+                locale_path = "" if lang == "en" else ("pt/" if lang == "pt-BR" else lang + "/")
+                page = Page((ROOT / (NAME + suffix + ".html")).read_text(encoding="utf-8"))
+                self.assertEqual(page.anchors[f"/{locale_path}apps-network/"], 2)
+                self.assertEqual(page.anchors[f"/{locale_path}apps/"], 0)
+                self.assertEqual(page.anchors["#main"], 1)
+
     def test_client_script_is_local_only(self):
         code = (ROOT / (NAME + ".js")).read_text(encoding="utf-8")
         for forbidden in ("fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage", "eval("):
