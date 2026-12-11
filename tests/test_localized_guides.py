@@ -283,6 +283,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(calculator, locale, self.models)
                 self.assertIn('id="planning-tools"', target)
 
+    def test_q4_education_opens_the_local_pilot_decision_section(self):
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        education = next(g for g in self.models if g['id'] == 'green-education')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(education, locale) + '#pilot-decision'
+                page = guides.render(q4, locale, self.models)
+                section = page.split('id="education"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(education, locale, self.models)
+                self.assertIn('id="pilot-decision"', target)
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
