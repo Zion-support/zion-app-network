@@ -201,6 +201,23 @@ class LocalizedGuideTests(unittest.TestCase):
                         [guides.route(destination, locale)],
                     )
 
+    def test_showcase_contact_cards_open_discovery_in_the_same_language(self):
+        for model in self.models:
+            if model['id'] not in {'q4-showcase', 'real-estate'}:
+                continue
+            for locale in guides.LOCALES:
+                with self.subTest(guide=model['id'], locale=locale):
+                    html = guides.render(model, locale, self.models)
+                    routes = [
+                        urlsplit(a['href']).path for a in Page(html).find('a')
+                        if urlsplit(a['href']).path.endswith('/discovery/')
+                    ]
+                    self.assertEqual(routes, [f'/{locale}/discovery/'] * 4)
+                    self.assertEqual(
+                        [a['href'] for a in Page(html).find('a') if a['href'].startswith('mailto:')],
+                        ['mailto:commercial@ziontechgroup.com'],
+                    )
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
