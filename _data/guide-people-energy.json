@@ -1,6 +1,7 @@
 {
   "id": "people-energy",
   "basePath": "app-network-batch78-oct04",
+  "fullCatalog": true,
   "showInRelatedGuides": false,
   "relatedGuideIds": [
     "catalog-navigation",
