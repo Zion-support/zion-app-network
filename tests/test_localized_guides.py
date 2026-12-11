@@ -508,7 +508,12 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(discovery_path, '/en/discovery/')
                 self.assertIn(discovery_path,hrefs)
                 anchors = p.find('a')
-                self.assertEqual(sum(a['href']==discovery_path for a in anchors),3)
+                contextual = []
+                if model['id'] == 'form-builder-planning':
+                    start = guides.render(model, locale, self.models).split('id="starting-point"', 1)[1].split('</section>', 1)[0]
+                    contextual = [a for a in Page(start).find('a') if a['href'] == discovery_path]
+                    self.assertEqual(len(contextual), 1)
+                self.assertEqual(sum(a['href'] == discovery_path for a in anchors) - len(contextual), 3)
                 if locale == 'en':
                     self.assertNotIn('/discovery/',hrefs)
                 if english_discovery:
