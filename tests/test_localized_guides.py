@@ -322,6 +322,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
                 self.assertIn('id="equipment-destination-example"', (ROOT / filename).read_text())
 
+    def test_calculator_model_cost_opens_local_pilot_stopping_example(self):
+        planner = next(g for g in self.models if g['id'] == 'calculator-planning')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'app-to-pilot-paths-2026' + suffix + '.html'
+                destination = 'https://ziontechgroup.com/zion-app-network/' + filename + '#pilot-acceptance-example'
+                html = guides.render(planner, locale, self.models)
+                section = html.split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                self.assertIn('id="pilot-acceptance-example"', (ROOT / filename).read_text())
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
