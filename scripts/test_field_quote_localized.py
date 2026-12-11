@@ -300,7 +300,11 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 target = Tags()
                 target.feed((ROOT / guide_name).read_text(encoding="utf-8"))
                 self.assertEqual(target.html_lang, lang)
-                self.assertIn(report_name, target.links)
+                self.assertEqual(target.links.count(report_name + "#report"), 1)
+                self.assertNotIn(report_name, target.links)
+                self.assertIn({"href": report_name + "#report", "hreflang": lang}, target.link_attributes)
+                self.assertEqual(report.ids.count("report"), 1)
+                self.assertEqual(target.ids.count("report-handoff-example"), 1)
 
     def test_portuguese_field_documentation_footer_keeps_visitor_locale(self):
         name = "field-documentation-readiness-pt-br.html"
