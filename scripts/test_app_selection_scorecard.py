@@ -86,6 +86,19 @@ class ScorecardContract(unittest.TestCase):
                 self.assertEqual(page.anchors[f"/{locale_path}apps/"], 0)
                 self.assertEqual(page.anchors["#main"], 1)
 
+    def test_scorecard_leads_to_localized_pilot_planning(self):
+        for lang, suffix in LOCALES:
+            with self.subTest(locale=lang):
+                source = (ROOT / (NAME + suffix + ".html")).read_text(encoding="utf-8")
+                page = Page(source)
+                href = BASE + "app-to-pilot-paths-2026" + suffix + ".html"
+                self.assertEqual(page.anchors[href], 1)
+                self.assertIn(f'<a href="{href}" hreflang="{lang}">', source)
+                locale_path = "pt" if lang == "pt-BR" else lang
+                self.assertEqual(page.anchors[f"/{locale_path}/"], 2)
+                self.assertEqual(page.anchors["/"], 0)
+                self.assertTrue((ROOT / ("app-to-pilot-paths-2026" + suffix + ".html")).is_file())
+
     def test_client_script_is_local_only(self):
         code = (ROOT / (NAME + ".js")).read_text(encoding="utf-8")
         for forbidden in ("fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage", "eval("):
