@@ -139,6 +139,12 @@
               "language": "en"
             },
             {
+              "name": "Review field documentation",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness.html",
+              "description": "Compare site identifiers, timestamps, files and photos. Use three fictional records and a sample email to request missing evidence before engineering review.",
+              "language": "en"
+            },
+            {
               "name": "Field visit handoff checklist",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#checklist-title",
               "linkLabel": "Open the field visit checklist",
@@ -400,6 +406,12 @@
               "name": "Checklist de evidências operacionais",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html",
               "description": "Defina pré-requisitos, verificações esperadas e evidências antes de começar o trabalho.",
+              "language": "pt"
+            },
+            {
+              "name": "Conferência da documentação de campo",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-pt-br.html",
+              "description": "Compare os identificadores da obra, datas, arquivos e fotos. Use três registros fictícios e um modelo de e-mail para pedir complementos antes da revisão de engenharia.",
               "language": "pt"
             },
             {
@@ -666,6 +678,12 @@
               "language": "es"
             },
             {
+              "name": "Revisión de la documentación de campo",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-es.html",
+              "description": "Compare identificadores de la obra, fechas, archivos y fotos. Use tres registros ficticios y un modelo de correo para pedir lo que falta antes de la revisión técnica.",
+              "language": "es"
+            },
+            {
               "name": "Lista de traspaso de visita técnica",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#checklist-title",
               "linkLabel": "Abrir la lista de la visita técnica",
@@ -929,6 +947,12 @@
               "language": "fr"
             },
             {
+              "name": "Vérifier la documentation de terrain",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-fr.html",
+              "description": "Comparez les identifiants du site, les dates, les fichiers et les photos. Trois dossiers fictifs et un modèle de courriel aident à demander les pièces manquantes avant la revue technique.",
+              "language": "fr"
+            },
+            {
               "name": "Liste de préparation d’une visite technique",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#checklist-title",
               "linkLabel": "Ouvrir la liste de la visite technique",
@@ -1189,6 +1213,12 @@
               "name": "Checkliste für Betriebsnachweise",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-operations-evidence-checklist-2026-de.html",
               "description": "Definieren Sie Voraussetzungen, erwartete Prüfungen und Nachweise vor Arbeitsbeginn.",
+              "language": "de"
+            },
+            {
+              "name": "Felddokumentation prüfen",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-de.html",
+              "description": "Vergleichen Sie Standortkennungen, Zeitangaben, Dateien und Fotos. Drei fiktive Datensätze und eine E-Mail-Vorlage helfen, fehlende Nachweise vor der technischen Prüfung anzufordern.",
               "language": "de"
             },
             {
