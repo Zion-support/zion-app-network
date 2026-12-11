@@ -513,7 +513,7 @@ class LocalizedGuideTests(unittest.TestCase):
             rows = section['table']['rows']
             self.assertEqual([row[1:3] for row in rows], [[1, 1], [1, 1], [1, 0], [0, 0]])
             self.assertEqual([row[0].split()[-1] for row in rows[:3]], ['M-07', 'T-02', 'C-03'])
-            self.assertEqual(section['resources'][0]['href'], guides.route(form, locale))
+            self.assertEqual(section['resources'][0]['href'], guides.route(form, locale) + '#return-intake')
             page = Page(guides.render(guide, locale, self.models))
             self.assertEqual(len(page.find('caption')), 1)
             self.assertCountEqual([th['scope'] for th in page.find('th')], ['col']*4 + ['row']*4)
@@ -525,14 +525,20 @@ class LocalizedGuideTests(unittest.TestCase):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 form_page = Page(guides.render(form, locale, self.models))
-                asset_page = Page(guides.render(asset_return, locale, self.models))
+                asset_html = guides.render(asset_return, locale, self.models)
+                asset_page = Page(asset_html)
+                kit = asset_html.split('id="rental-kit"', 1)[1].split('</section>', 1)[0]
+                form_destination = guides.route(form, locale) + '#return-intake'
+                direct = [link for link in Page(kit).find('a') if link['href'] == form_destination]
+                self.assertEqual([link['hreflang'] for link in direct], [guides.UI[locale]['lang']])
+                self.assertIn('id="return-intake"', guides.render(form, locale, self.models))
                 self.assertEqual(
                     [a['href'] for a in form_page.find('a') if 'asset-return-verification-guide' in a['href']],
                     [guides.route(asset_return, locale) + '#rental-kit', guides.route(asset_return, locale)],
                 )
                 self.assertEqual(
                     [a['href'] for a in asset_page.find('a') if 'form-builder-planning-guide' in a['href']],
-                    [guides.route(form, locale)],
+                    [guides.route(form, locale) + '#return-intake'],
                 )
 
     def test_field_and_reliability_guides_link_to_each_other_in_the_same_locale(self):
