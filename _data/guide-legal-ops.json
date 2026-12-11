@@ -2,6 +2,7 @@
   "id": "legal-ops",
   "basePath": "app-network-batch80-oct05",
   "fullCatalog": true,
+  "relatedGuideIds": ["form-builder-planning"],
   "locales": {
     "en": {
       "title": "Legal operations: documents, review and signature evidence",

@@ -244,6 +244,19 @@ class LocalizedGuideTests(unittest.TestCase):
                         [guides.route(target, locale)],
                     )
 
+    def test_legal_review_and_form_planning_link_in_the_same_locale(self):
+        legal = next(g for g in self.models if g['id'] == 'legal-ops')
+        forms = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for source, target in ((legal, forms), (forms, legal)):
+                    siblings = {guides.route(target, lang) for lang in guides.LOCALES}
+                    links = Page(guides.render(source, locale, self.models)).find('a')
+                    self.assertEqual(
+                        [a['href'] for a in links if a['href'] in siblings],
+                        [guides.route(target, locale)],
+                    )
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
