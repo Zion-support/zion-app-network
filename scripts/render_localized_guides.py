@@ -61,7 +61,7 @@ def load_guides():
 def render(guide, locale, guides):
     c, u = guide['locales'][locale], UI[locale]
     prefix = '/' if locale == 'en' else '/' + locale + '/'
-    catalog_path = prefix + ('apps-network/' if guide['id'] == 'catalog-navigation' else 'apps/')
+    catalog_path = prefix + ('apps-network/' if guide['id'] == 'catalog-navigation' or guide.get('fullCatalog', False) else 'apps/')
     discovery_path = c.get('discoveryPath', '/' + locale + '/discovery/')
     home = '/' + locale + '/'
     canonical = ORIGIN + route(guide, locale)
