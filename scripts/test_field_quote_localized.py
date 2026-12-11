@@ -297,6 +297,26 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 tags.feed(source)
                 self.assertEqual(tags.ids.count("handoff-resources-title"), 1)
 
+    def test_handoff_resources_take_readers_to_localized_completion_report(self):
+        labels = {"en": "Prepare the completion report", "pt-BR": "Preparar o relatório de conclusão",
+                  "es": "Preparar el informe de finalización", "fr": "Préparer le compte rendu",
+                  "de": "Abschlussbericht vorbereiten"}
+        for worksheet, lang, _, _ in CASES:
+            name = worksheet.replace("field-quote-readiness-", "field-visit-handoff-", 1)
+            report = worksheet.replace("field-quote-readiness-", "field-service-completion-pack-", 1)
+            with self.subTest(handoff=name):
+                source = (ROOT / name).read_text(encoding="utf-8")
+                regions = re.findall(r'<section aria-labelledby="handoff-resources-title">.*?</section>',
+                                     source, re.S)
+                self.assertEqual(len(regions), 1)
+                first_link = re.search(r'<a href="([^"]+)">([^<]+)</a>', regions[0])
+                self.assertIsNotNone(first_link)
+                self.assertEqual(first_link.groups(), (BASE + report + "#report", labels[lang]))
+                target = Tags()
+                target.feed((ROOT / report).read_text(encoding="utf-8"))
+                self.assertEqual(target.html_lang, lang)
+                self.assertEqual(target.ids.count("report"), 1)
+
     def test_handoff_stop_rule_links_to_localized_service_request(self):
         for filename, lang, _, _ in CASES:
             handoff_name = filename.replace("field-quote-readiness-", "field-visit-handoff-", 1)
