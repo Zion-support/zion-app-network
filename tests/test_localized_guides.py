@@ -528,7 +528,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 asset_page = Page(guides.render(asset_return, locale, self.models))
                 self.assertEqual(
                     [a['href'] for a in form_page.find('a') if 'asset-return-verification-guide' in a['href']],
-                    [guides.route(asset_return, locale)],
+                    [guides.route(asset_return, locale) + '#rental-kit', guides.route(asset_return, locale)],
                 )
                 self.assertEqual(
                     [a['href'] for a in asset_page.find('a') if 'form-builder-planning-guide' in a['href']],
