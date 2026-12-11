@@ -27,7 +27,8 @@
             {
               "name": "Document the handoff",
               "description": "Use the completion record to capture the checks performed, outstanding exceptions and the person responsible for the next action.",
-              "href": "/zion-app-network/field-service-completion-pack-2026.html"
+              "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
+              "linkLabel": "Open the completion report template"
             }
           ]
         },
@@ -122,7 +123,8 @@
             {
               "name": "Documente a entrega",
               "description": "Use o registro de encerramento para anotar as verificações, as pendências e o responsável pela próxima ação.",
-              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html"
+              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "linkLabel": "Abrir o modelo de relatório de conclusão"
             }
           ]
         },
@@ -217,7 +219,8 @@
             {
               "name": "Documenta la entrega",
               "description": "Usa el registro de cierre para documentar las verificaciones, las incidencias pendientes y quién se encarga de la siguiente acción.",
-              "href": "/zion-app-network/field-service-completion-pack-2026-es.html"
+              "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "linkLabel": "Abrir el modelo de informe de finalización"
             }
           ]
         },
@@ -312,7 +315,8 @@
             {
               "name": "Documenter la remise du matériel",
               "description": "Utilisez le compte rendu de clôture pour consigner les contrôles, les points en suspens et la personne responsable de l’action suivante.",
-              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html"
+              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "linkLabel": "Ouvrir le modèle de compte rendu de réalisation"
             }
           ]
         },
@@ -407,7 +411,8 @@
             {
               "name": "Die Übergabe dokumentieren",
               "description": "Halten Sie im Abschlussprotokoll die durchgeführten Prüfungen, offene Punkte und die Zuständigkeit für den nächsten Schritt fest.",
-              "href": "/zion-app-network/field-service-completion-pack-2026-de.html"
+              "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "linkLabel": "Vorlage für den Abschlussbericht öffnen"
             }
           ]
         },
