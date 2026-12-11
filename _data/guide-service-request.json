@@ -1,5 +1,6 @@
 {
   "id": "service-request",
+  "fullCatalog": true,
   "basePath": "datacenter-service-request-guide-2026",
   "showInRelatedGuides": false,
   "relatedGuideIds": [
