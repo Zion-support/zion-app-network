@@ -163,6 +163,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 self.assertIn(guides.comparison_table(table), html.split('id="people-planning"', 1)[1].split('</section>', 1)[0])
 
+    def test_energy_baseline_example_keeps_meter_boundaries_separate(self):
+        guide = next(g for g in self.models if g['id'] == 'people-energy')
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'energy-water')
+                table = section['table']
+                self.assertEqual(len(table['columns']), 3)
+                self.assertEqual(len(table['rows']), 2)
+                reference, following = table['rows']
+                self.assertIn('M-07', reference[0])
+                self.assertIn('M-12', following[0])
+                self.assertIn('420 kWh', reference[1])
+                self.assertIn('330 kWh', following[1])
+                self.assertIn('90 kWh', following[2])
+                captions.add(table['caption'])
+                html = guides.render(guide, locale, self.models)
+                live_section = html.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), live_section)
+        self.assertEqual(len(captions), len(guides.LOCALES))
+
     def test_q4_supplier_example_keeps_document_receipt_and_sharing_review_separate(self):
         guide = next(g for g in self.models if g['id'] == 'q4-showcase')
         for locale in guides.LOCALES:
