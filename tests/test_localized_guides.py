@@ -231,6 +231,19 @@ class LocalizedGuideTests(unittest.TestCase):
                         ['mailto:commercial@ziontechgroup.com'],
                     )
 
+    def test_energy_pilot_and_people_energy_guides_link_in_the_same_locale(self):
+        pilot = next(g for g in self.models if g['id'] == 'green-education')
+        planning = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for source, target in ((pilot, planning), (planning, pilot)):
+                    siblings = {guides.route(target, lang) for lang in guides.LOCALES}
+                    hrefs = Page(guides.render(source, locale, self.models)).find('a')
+                    self.assertEqual(
+                        [a['href'] for a in hrefs if a['href'] in siblings],
+                        [guides.route(target, locale)],
+                    )
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
