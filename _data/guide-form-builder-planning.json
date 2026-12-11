@@ -83,8 +83,9 @@
             {
               "name": "Prepare the completion report",
               "description": "Keep the request identifier with the approved scope, work performed, evidence and customer acceptance.",
-              "href": "/zion-app-network/field-service-completion-pack-2026.html",
-              "language": "en"
+              "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
+              "language": "en",
+              "linkLabel": "Open the completion report template"
             }
           ]
         },
@@ -218,8 +219,9 @@
             {
               "name": "Prepare o relatório de conclusão",
               "description": "Mantenha o identificador do pedido junto ao escopo aprovado, ao trabalho realizado, às evidências e ao aceite do cliente.",
-              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html",
-              "language": "pt"
+              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "language": "pt",
+              "linkLabel": "Abrir o modelo de relatório de conclusão"
             }
           ]
         },
@@ -353,8 +355,9 @@
             {
               "name": "Prepara el informe de cierre",
               "description": "Conserva el identificador de la solicitud junto con el alcance aprobado, el trabajo realizado, las evidencias y la aceptación.",
-              "href": "/zion-app-network/field-service-completion-pack-2026-es.html",
-              "language": "es"
+              "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "language": "es",
+              "linkLabel": "Abrir el modelo de informe de finalización"
             }
           ]
         },
@@ -488,8 +491,9 @@
             {
               "name": "Préparer le compte rendu de clôture",
               "description": "Conservez l’identifiant de la demande avec le périmètre approuvé, le travail effectué, les preuves et l’acceptation du client.",
-              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html",
-              "language": "fr"
+              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "language": "fr",
+              "linkLabel": "Ouvrir le modèle de compte rendu de réalisation"
             }
           ]
         },
@@ -623,8 +627,9 @@
             {
               "name": "Abschlussbericht vorbereiten",
               "description": "Bewahren Sie die Anfragekennung zusammen mit freigegebenem Umfang, ausgeführten Arbeiten, Nachweisen und Kundenabnahme auf.",
-              "href": "/zion-app-network/field-service-completion-pack-2026-de.html",
-              "language": "de"
+              "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "language": "de",
+              "linkLabel": "Vorlage für den Abschlussbericht öffnen"
             }
           ]
         },
