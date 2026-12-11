@@ -16,12 +16,9 @@ def html(family,i):
     other_route=mod.FAMILIES[other][i][1]
     alts=''.join(f'<link rel="alternate" hreflang="{lang}" href="{mod.SITE}{target}">' for lang,target in zip(mod.LANGS,routes))
     alts+=f'<link rel="alternate" hreflang="x-default" href="{mod.SITE}{routes[0]}">'
-    if family=='ops':
-        links=''.join(f'<a href="{target}" lang="{lang}" hreflang="{lang}">{label}</a>'
-                      if target!=route else f'<span lang="{lang}" aria-current="page">{label}</span>'
-                      for lang,target,label in zip(mod.LANGS,routes,mod.LANGUAGE_NAMES))
-    else:
-        links=''.join(f'<a href="{target}">{lang}</a>' for lang,target in zip(mod.LANGS,routes))
+    links=''.join(f'<a href="{target}" lang="{lang}" hreflang="{lang}">{label}</a>'
+                  if target!=route else f'<span lang="{lang}" aria-current="page">{label}</span>'
+                  for lang,target,label in zip(mod.LANGS,routes,mod.LANGUAGE_NAMES))
     if mod.LANGS[i]=='pt-BR':
         labels=('Discovery nav','Discovery body','Discovery pilot') if family=='ops' else ('Discovery nav','Discovery body')
         links+=''.join(f'<a href="/discovery/">{label}</a>' for label in labels)
@@ -114,23 +111,26 @@ class SourceContractTests(TestCase):
                         try: self.assertTrue(any('same-language Zion homepage link(s)' in e for e in mod.verify(root)))
                         finally: td.cleanup()
 
-    def test_operations_switcher_requires_native_name_and_language_metadata(self):
+    def test_switcher_requires_native_name_and_language_metadata(self):
         old='lang="fr" hreflang="fr">Français'
-        for replacement in ('lang="fr" hreflang="fr">FR','>Français','lang="es" hreflang="fr">Français',
-                            'lang="fr" hreflang="en">Français'):
-            with self.subTest(replacement=replacement):
-                def mutate(family,i,filename,body):
-                    return body.replace(old,replacement) if family=='ops' and i==0 else body
-                td,root=self.fixture(mutate)
-                try: self.assertTrue(any('language links must name each destination' in e for e in mod.verify(root)))
-                finally: td.cleanup()
+        for expected_family in ('ops','evidence'):
+            for replacement in ('lang="fr" hreflang="fr">FR','>Français','lang="es" hreflang="fr">Français',
+                                'lang="fr" hreflang="en">Français'):
+                with self.subTest(family=expected_family,replacement=replacement):
+                    def mutate(family,i,filename,body):
+                        return body.replace(old,replacement) if family==expected_family and i==0 else body
+                    td,root=self.fixture(mutate)
+                    try: self.assertTrue(any('language links must name each destination' in e for e in mod.verify(root)))
+                    finally: td.cleanup()
 
-    def test_operations_switcher_requires_current_language_marker(self):
-        def mutate(family,i,filename,body):
-            return body.replace('aria-current="page"','aria-current="false"') if family=='ops' and i==4 else body
-        td,root=self.fixture(mutate)
-        try: self.assertTrue(any('language switch must mark the current edition' in e for e in mod.verify(root)))
-        finally: td.cleanup()
+    def test_switcher_requires_current_language_marker(self):
+        for expected_family in ('ops','evidence'):
+            with self.subTest(family=expected_family):
+                def mutate(family,i,filename,body):
+                    return body.replace('aria-current="page"','aria-current="false"') if family==expected_family and i==4 else body
+                td,root=self.fixture(mutate)
+                try: self.assertTrue(any('language switch must mark the current edition' in e for e in mod.verify(root)))
+                finally: td.cleanup()
 
     def test_missing_locale_file_fails(self):
         td,root=self.fixture()
@@ -146,14 +146,18 @@ class SourceContractTests(TestCase):
         td,root=self.fixture(mutate)
         try: self.assertTrue(any('canonical must be exactly' in e for e in mod.verify(root)))
         finally: td.cleanup()
-    def test_current_language_label_without_self_link_is_valid(self):
-        def mutate(family,i,filename,body):
-            _,route=mod.FAMILIES[family][i]
-            return body.replace(f'<a href="{route}">{mod.LANGS[i]}</a>',
-                                f'<span aria-current="page">{mod.LANGS[i]}</span>')
-        td,root=self.fixture(mutate)
-        try: self.assertEqual(mod.verify(root),[])
-        finally: td.cleanup()
+    def test_switcher_rejects_self_link_for_current_language(self):
+        for expected_family in ('ops','evidence'):
+            with self.subTest(family=expected_family):
+                def mutate(family,i,filename,body):
+                    if family==expected_family and i==0:
+                        _,route=mod.FAMILIES[family][i]
+                        return body.replace('<span lang="en" aria-current="page">English</span>',
+                                            f'<a href="{route}" lang="en" hreflang="en">English</a>')
+                    return body
+                td,root=self.fixture(mutate)
+                try: self.assertTrue(any('language switch must mark the current edition' in e for e in mod.verify(root)))
+                finally: td.cleanup()
 
     def test_missing_foreign_language_switch_fails(self):
         def mutate(family,i,filename,body):

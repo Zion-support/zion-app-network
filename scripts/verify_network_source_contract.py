@@ -115,17 +115,16 @@ def verify(root:Path):
             for target in routes:
                 if target != route and SITE+target not in absolute:
                     errors.append(f'{filename}: missing language switch to {target}')
-            if family=='ops':
-                switch_urls={SITE+target for target in routes}
-                actual=[(urljoin(expected,href),lang,hreflang,label)
-                        for href,lang,hreflang,label in page.localized_links
-                        if urljoin(expected,href) in switch_urls]
-                wanted=[(SITE+target,lang,lang,label)
-                        for target,lang,label in zip(routes,LANGS,LANGUAGE_NAMES) if target!=route]
-                if sorted(actual,key=lambda item:item[0]) != sorted(wanted,key=lambda item:item[0]):
-                    errors.append(f'{filename}: language links must name each destination in its own language')
-                if page.current_languages != [(LANGS[i],LANGUAGE_NAMES[i])]:
-                    errors.append(f'{filename}: language switch must mark the current edition')
+            switch_urls={SITE+target for target in routes}
+            actual=[(urljoin(expected,href),lang,hreflang,label)
+                    for href,lang,hreflang,label in page.localized_links
+                    if urljoin(expected,href) in switch_urls]
+            wanted=[(SITE+target,lang,lang,label)
+                    for target,lang,label in zip(routes,LANGS,LANGUAGE_NAMES) if target!=route]
+            if sorted(actual,key=lambda item:item[0]) != sorted(wanted,key=lambda item:item[0]):
+                errors.append(f'{filename}: language links must name each destination in its own language')
+            if page.current_languages != [(LANGS[i],LANGUAGE_NAMES[i])]:
+                errors.append(f'{filename}: language switch must mark the current edition')
             if LANGS[i]=='pt-BR':
                 canonical=SITE+'/discovery/'
                 alias=SITE+localized_discovery(i)
