@@ -92,6 +92,13 @@
               "language": "en"
             },
             {
+              "name": "Carry the capacity scenario into project planning",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25.html#planning-tools",
+              "description": "Record the demand baseline, growth assumptions and date. Then review staffing and operating costs separately; a projection is not approved capacity or budget.",
+              "language": "en",
+              "linkLabel": "Open the IT planning calculators"
+            },
+            {
               "name": "AI Backup Integrity",
               "href": "https://ziontechgroup.com/ai-backup-integrity/",
               "source": "https://github.com/Zion-support/ai-backup-integrity",
@@ -206,6 +213,13 @@
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "description": "Calculadora local de cenários de crescimento com valores informados e fórmulas fixas. Os alertas do gráfico são ilustrativos, não medições de utilização; compare as premissas com a demanda observada e os limites reais.",
               "language": "en"
+            },
+            {
+              "name": "Leve o cenário de capacidade ao planejamento do projeto",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-pt-br.html#planning-tools",
+              "description": "Registre a demanda de referência, as premissas de crescimento e a data. Depois, avalie equipe e custos operacionais separadamente: uma projeção não comprova capacidade nem orçamento aprovado.",
+              "language": "pt",
+              "linkLabel": "Abrir as calculadoras de planejamento de TI"
             },
             {
               "name": "AI Backup Integrity",
@@ -324,6 +338,13 @@
               "language": "en"
             },
             {
+              "name": "Lleve el escenario de capacidad a la planificación del proyecto",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-es.html#planning-tools",
+              "description": "Anote la demanda de referencia, los supuestos de crecimiento y la fecha. Después, revise por separado el personal y los costes operativos: una proyección no demuestra capacidad ni presupuesto aprobado.",
+              "language": "es",
+              "linkLabel": "Abrir las calculadoras de planificación de TI"
+            },
+            {
               "name": "AI Backup Integrity",
               "href": "https://ziontechgroup.com/ai-backup-integrity/",
               "source": "https://github.com/Zion-support/ai-backup-integrity",
@@ -440,6 +461,13 @@
               "language": "en"
             },
             {
+              "name": "Intégrez le scénario de capacité à la préparation du projet",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-fr.html#planning-tools",
+              "description": "Consignez la demande de référence, les hypothèses de croissance et la date. Examinez ensuite séparément les effectifs et les coûts d’exploitation : une projection ne prouve ni la capacité réelle ni un budget approuvé.",
+              "language": "fr",
+              "linkLabel": "Ouvrir les calculateurs de planification informatique"
+            },
+            {
               "name": "AI Backup Integrity",
               "href": "https://ziontechgroup.com/ai-backup-integrity/",
               "source": "https://github.com/Zion-support/ai-backup-integrity",
@@ -554,6 +582,13 @@
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "description": "Lokaler Rechner für Wachstumsszenarien mit eingegebenen Ausgangswerten und festen Formeln. Die Diagrammwarnungen sind illustrativ, keine Auslastungsmessungen; vergleichen Sie Annahmen mit beobachtetem Bedarf und tatsächlichen Grenzen.",
               "language": "en"
+            },
+            {
+              "name": "Das Kapazitätsszenario in die Projektplanung übernehmen",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-de.html#planning-tools",
+              "description": "Halten Sie den Bedarfsbasiswert, die Wachstumsannahmen und das Datum fest. Prüfen Sie danach Personal und Betriebskosten getrennt: Eine Prognose belegt weder tatsächliche Kapazität noch ein genehmigtes Budget.",
+              "language": "de",
+              "linkLabel": "Rechner für die IT-Planung öffnen"
             },
             {
               "name": "AI Backup Integrity",
