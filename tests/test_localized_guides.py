@@ -188,6 +188,19 @@ class LocalizedGuideTests(unittest.TestCase):
                         [guides.route(destination, locale)],
                     )
 
+    def test_infrastructure_and_sre_guides_link_in_the_same_locale(self):
+        infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
+        reliability = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for source, destination in ((infrastructure, reliability), (reliability, infrastructure)):
+                    page = Page(guides.render(source, locale, self.models))
+                    sibling_routes = {guides.route(destination, other) for other in guides.LOCALES}
+                    self.assertEqual(
+                        [a['href'] for a in page.find('a') if a['href'] in sibling_routes],
+                        [guides.route(destination, locale)],
+                    )
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
