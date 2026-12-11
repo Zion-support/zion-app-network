@@ -93,6 +93,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destinations[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="define-request"', guides.render(service_request, locale, self.models))
 
+    def test_asset_return_links_directly_to_the_local_completion_template(self):
+        model = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                target = 'field-service-completion-pack-2026' + suffix + '.html'
+                html = guides.render(model, locale, self.models)
+                section = html.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(section).find('a') if target in a.get('href', '')]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0]['href'], '/zion-app-network/' + target + '#report')
+                self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
+                self.assertIn('id="report"', (ROOT / target).read_text())
+
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
             for locale in guides.LOCALES:
