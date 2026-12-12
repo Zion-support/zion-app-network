@@ -146,6 +146,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / target).read_text())
 
+    def test_operations_hub_field_card_opens_the_local_service_intake(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                file = ROOT / ('app-network-operations-reliability-2026' + suffix + '.html')
+                html = file.read_text()
+                card = html.split('<div class="grid">', 1)[1].split('</article>', 1)[0]
+                href = guides.local_path(field, locale) + '#service-intake'
+                self.assertEqual(
+                    [a for a in Page(card).find('a') if 'network-field-service-showcase' in a['href']],
+                    [{'href': href, 'hreflang': guides.UI[locale]['lang']}],
+                )
+                target = Page((ROOT / guides.local_path(field, locale)).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(sum(a.get('id') == 'service-intake' for _, a in target.tags), 1)
+
     def test_field_showcase_portuguese_discovery_uses_the_canonical_path(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         expected = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
