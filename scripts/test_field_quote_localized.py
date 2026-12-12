@@ -368,7 +368,8 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(report.html_lang, lang)
                 self.assertEqual(report.ids.count("report"), 1)
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
-                self.assertEqual(back_links, [checklist_name])
+                self.assertEqual(back_links, [checklist_name + '#before-closure'])
+                self.assertEqual(checklist.ids.count('before-closure'), 1)
 
     def test_completion_pack_links_to_localized_missing_evidence_guide(self):
         labels = {"en":"Resolve missing or mismatched field records","pt-BR":"Esclareça lacunas ou divergências nos registros de campo","es":"Aclare registros de campo incompletos o discrepantes","fr":"Clarifier les pièces de terrain manquantes ou discordantes","de":"Fehlende oder widersprüchliche Feldunterlagen klären"}
@@ -385,7 +386,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 expected = f'<a href="{guide_name}" hreflang="{lang}">{labels[lang]}</a>'
                 self.assertEqual(path.count(expected), 1)
                 self.assertEqual(report.links.count(guide_name), 1)
-                self.assertEqual(report.links[report.links.index(guide_name) - 1], evidence_name)
+                self.assertEqual(report.links[report.links.index(guide_name) - 1], evidence_name + '#before-closure')
                 self.assertEqual(report.ids.count("report"), 1)
                 target = Tags()
                 target.feed((ROOT / guide_name).read_text(encoding="utf-8"))
