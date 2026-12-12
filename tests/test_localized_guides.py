@@ -735,6 +735,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == anchor],
                                  [anchor])
 
+    def test_completion_incident_timing_returns_to_local_sre_evidence(self):
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = f'field-service-completion-pack-2026{suffix}.html'
+                target = f'app-network-batch57-sept27{suffix}.html'
+                anchor = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
+                src = (ROOT / source).read_text()
+                section = src.split(f'<section aria-labelledby="{anchor}">', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(section).find('a'), [
+                    {'href': f'field-visit-handoff-2026{suffix}.html#checklist-title', 'hreflang': lang},
+                    {'href': f'{target}#incident-evidence', 'hreflang': lang},
+                ])
+                html = guides.render(sre, locale, self.models)
+                evidence = html.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(html).find('html')[0]['lang'], lang)
+                self.assertIn({'href': f'{guides.ORIGIN}/zion-app-network/{source}#{anchor}',
+                               'hreflang': lang}, Page(evidence).find('a'))
+
     def test_equipment_lifecycle_opens_the_full_local_app_catalog(self):
         routes = {
             'en': ('', 'Explore App Network'),
