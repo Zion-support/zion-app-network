@@ -451,6 +451,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
                 self.assertIn('id="equipment-destination-example"', (ROOT / filename).read_text())
 
+    def test_planning_cost_example_compares_the_same_period_in_each_locale(self):
+        guide = next(g for g in self.models if g['id'] == 'calculator-planning')
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'more-planning')
+                table = section['table']
+                self.assertEqual(len(table['rows']), 3)
+                original, pilot, difference = table['rows']
+                self.assertIn(str(10 * 40), original[2])
+                self.assertIn(str(4 * 40 + 140), pilot[2])
+                self.assertIn(str(10 * 40 - (4 * 40 + 140)), difference[2])
+                captions.add(table['caption'])
+                html = guides.render(guide, locale, self.models)
+                costs = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), costs)
+        self.assertEqual(len(captions), len(guides.LOCALES))
+
     def test_staffing_example_separates_weekly_capacity_from_peak_coverage(self):
         guide = next(g for g in self.models if g['id'] == 'calculator-planning')
         captions = set()
