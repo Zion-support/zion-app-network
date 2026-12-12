@@ -193,10 +193,10 @@
               "language": "en"
             },
             {
-              "name": "Zion homepage in Portuguese",
-              "description": "Return to the company's Portuguese homepage for service information and current navigation.",
-              "href": "https://ziontechgroup.com",
-              "language": "pt"
+              "name": "Zion homepage",
+              "description": "Return to Zion’s English homepage for service information and current navigation.",
+              "href": "https://ziontechgroup.com/en/",
+              "language": "en"
             }
           ]
         }
@@ -406,9 +406,9 @@
               "language": "en"
             },
             {
-              "name": "Página inicial da Zion em português",
+              "name": "Página inicial da Zion",
               "description": "Volte à página inicial em português para consultar serviços e a navegação atual.",
-              "href": "https://ziontechgroup.com",
+              "href": "https://ziontechgroup.com/pt/",
               "language": "pt"
             }
           ]
@@ -619,10 +619,10 @@
               "language": "en"
             },
             {
-              "name": "Página inicial de Zion en portugués",
-              "description": "Vuelva a la página inicial en portugués para consultar servicios y navegación actual.",
-              "href": "https://ziontechgroup.com",
-              "language": "pt"
+              "name": "Página inicial de Zion",
+              "description": "Vuelva a la página inicial en español para consultar servicios y navegación actual.",
+              "href": "https://ziontechgroup.com/es/",
+              "language": "es"
             }
           ]
         }
@@ -832,10 +832,10 @@
               "language": "en"
             },
             {
-              "name": "Accueil Zion en portugais",
-              "description": "Revenez à l’accueil en portugais pour consulter les services et la navigation actuelle.",
-              "href": "https://ziontechgroup.com",
-              "language": "pt"
+              "name": "Accueil de Zion",
+              "description": "Revenez à l’accueil de Zion en français pour consulter les services et la navigation actuelle.",
+              "href": "https://ziontechgroup.com/fr/",
+              "language": "fr"
             }
           ]
         }
@@ -1045,10 +1045,10 @@
               "language": "en"
             },
             {
-              "name": "Zion-Startseite auf Portugiesisch",
-              "description": "Kehren Sie zur portugiesischen Startseite mit Serviceinformationen und aktueller Navigation zurück.",
-              "href": "https://ziontechgroup.com",
-              "language": "pt"
+              "name": "Zion-Startseite",
+              "description": "Kehren Sie zur deutschsprachigen Zion-Startseite mit Serviceinformationen und aktueller Navigation zurück.",
+              "href": "https://ziontechgroup.com/de/",
+              "language": "de"
             }
           ]
         }
