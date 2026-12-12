@@ -152,5 +152,25 @@ class StartHereI18nTest(unittest.TestCase):
                 self.assertEqual(destination.count('id="acceptance-pending-example"'), 1)
 
 
+    def test_pending_acceptance_example_returns_to_the_same_language_closure_step(self):
+        for locale, filename in PAGES.items():
+            with self.subTest(locale=locale):
+                journey = (ROOT / filename).read_text(encoding="utf-8")
+                suffix = filename.removeprefix("app-network-start-here-2026").removesuffix(".html")
+                checklist_name = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                return_href = filename + "#operational-evidence-step"
+                target = '<h2 id="operational-evidence-step" tabindex="-1">'
+                self.assertEqual(journey.count('id="operational-evidence-step"'), 1)
+                cards = re.findall(r'<article class="card step">.*?</article>', journey, flags=re.S)
+                closure = [card for card in cards if target in card]
+                self.assertEqual(len(closure), 1)
+                self.assertIn(f'{checklist_name}#acceptance-pending-example', closure[0])
+                checklist = (ROOT / checklist_name).read_text(encoding="utf-8")
+                self.assertEqual(checklist.count(f'href="{return_href}"'), 1)
+                example = checklist.split('id="acceptance-pending-example"', 1)[1]
+                next_paragraph = example.split('</dl>', 1)[1].split('</p>', 1)[0]
+                self.assertIn(f'<p><a href="{return_href}" hreflang="{locale}">', next_paragraph)
+
+
 if __name__ == "__main__":
     unittest.main()
