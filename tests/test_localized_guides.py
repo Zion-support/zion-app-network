@@ -747,6 +747,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('M-07', example)
                 self.assertIn('M-12', example)
 
+    def test_batch96_returns_to_the_local_q4_property_section(self):
+        real_estate = next(g for g in self.models if g['id'] == 'real-estate')
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source = guides.render(real_estate, locale, self.models)
+                references = source.split('id="original-references"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(references).find('a') if 'network-q4-2026-showcase' in a['href']]
+                expected = guides.ORIGIN + guides.route(q4, locale) + '#property'
+                self.assertEqual(links, [{'href': expected, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual(len(Page(references).find('a')), 5)
+                q4_html = guides.render(q4, locale, self.models)
+                property_section = q4_html.split('id="property"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.ORIGIN + guides.route(real_estate, locale) + '#property-resources',
+                              [a['href'] for a in Page(property_section).find('a')])
+
     def test_q4_property_link_opens_the_local_batch96_resources(self):
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
         property_guide = next(g for g in self.models if g['id'] == 'real-estate')
