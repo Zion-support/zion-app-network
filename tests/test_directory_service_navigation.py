@@ -63,7 +63,7 @@ class DirectoryTests(unittest.TestCase):
                 name = 'field-documentation-readiness' + suffix + '.html'
                 href = '/zion-app-network/' + name
                 cards = page['services']['cards']
-                self.assertEqual(cards[2][3], page['routes'][3])
+                self.assertEqual(cards[2][3], '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html')
                 self.assertEqual(cards[3][3], href)
                 self.assertTrue(cards[4][3].endswith('#report'))
                 links = [a.get('href') for a in Document(self.render(page)).attrs('a')]
@@ -90,10 +90,17 @@ class DirectoryTests(unittest.TestCase):
                     self.assertNotIn('/automation-pilot-planner/' + loc + '/',
                                      [a.get('href') for a in links])
 
-    def test_evidence_route_matches_localized_checklist(self):
-        for loc,page in self.pages.items():
-            suffix='' if loc=='en' else '-'+('pt-br' if loc=='pt' else loc)
-            self.assertEqual(page['routes'][3],'/zion-app-network/app-network-operations-evidence-checklist-2026'+suffix+'.html')
+    def test_visit_and_evidence_cards_render_distinct_local_checklists(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                handoff = '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#checklist-title'
+                evidence = '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html'
+                self.assertEqual(page['routes'][3], handoff)
+                self.assertEqual(page['services']['cards'][2][3], evidence)
+                links = [a['href'] for a in Document(self.render(page)).attrs('a')]
+                self.assertEqual(links.count(handoff), 1)
+                self.assertEqual(links.count(evidence), 1)
     def test_field_closeout_links_have_same_language_and_report_section(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
