@@ -514,6 +514,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
 
+    def test_sre_incident_evidence_opens_the_matching_timing_example(self):
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                filename = f'field-service-completion-pack-2026{suffix}.html'
+                anchor = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
+                html = guides.render(sre, locale, self.models)
+                evidence = html.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
+                links = Page(evidence).find('a')
+                href = f'{guides.ORIGIN}/zion-app-network/{filename}#{anchor}'
+                self.assertEqual([a for a in links if a['href'].split('#')[0].endswith(filename)],
+                                 [{'href': href, 'hreflang': lang}])
+                self.assertIn('network-industry-planning', links[-1]['href'])
+                destination = Page((ROOT / filename).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == anchor],
+                                 [anchor])
+
     def test_lifecycle_compares_temporary_availability_in_five_locales(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
