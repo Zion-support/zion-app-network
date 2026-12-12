@@ -81,7 +81,27 @@
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional staffing example: weekly capacity does not guarantee coverage",
+            "columns": [
+              "Input",
+              "Fictional estimate",
+              "What to check"
+            ],
+            "rows": [
+              [
+                "Weekly workload",
+                "40 hours of demand; 40 staff-hours available.",
+                "The totals balance, but say nothing about timing."
+              ],
+              [
+                "Peak window",
+                "Tuesday, 09:00–11:00: four staff-hours of work due; one person available for two hours.",
+                "Two staff-hours remain uncovered. Confirm backup or move work that can wait before promising that window."
+              ]
+            ]
+          }
         },
         {
           "id": "more-planning",
@@ -195,7 +215,27 @@
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemplo fictício: capacidade semanal não garante cobertura no horário de pico",
+            "columns": [
+              "Dado",
+              "Estimativa fictícia",
+              "O que conferir"
+            ],
+            "rows": [
+              [
+                "Carga semanal",
+                "40 horas de demanda; 40 horas de equipe disponíveis.",
+                "O total fecha, mas não mostra em quais horários a equipe está disponível."
+              ],
+              [
+                "Janela de pico",
+                "Terça-feira, das 9h às 11h: quatro horas de trabalho precisam ser feitas; só uma pessoa pode trabalhar por duas horas.",
+                "Faltam duas horas de cobertura. Confirme a retaguarda ou reagende o que pode esperar antes de prometer atendimento nessa janela."
+              ]
+            ]
+          }
         },
         {
           "id": "more-planning",
@@ -309,7 +349,27 @@
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Ejemplo ficticio: la capacidad semanal no garantiza cobertura en horas punta",
+            "columns": [
+              "Dato",
+              "Estimación ficticia",
+              "Qué comprobar"
+            ],
+            "rows": [
+              [
+                "Carga semanal",
+                "40 horas de demanda; 40 horas de personal disponibles.",
+                "Los totales cuadran, pero no indican en qué horarios está disponible el equipo."
+              ],
+              [
+                "Franja punta",
+                "Martes, de 09:00 a 11:00: hay cuatro horas de trabajo por realizar; solo una persona está disponible durante dos horas.",
+                "Faltan dos horas de cobertura. Confirme un refuerzo o reprograme lo que pueda esperar antes de comprometer esa franja."
+              ]
+            ]
+          }
         },
         {
           "id": "more-planning",
@@ -423,7 +483,27 @@
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemple fictif : la capacité hebdomadaire ne garantit pas la couverture en période de pointe",
+            "columns": [
+              "Donnée",
+              "Estimation fictive",
+              "Point à vérifier"
+            ],
+            "rows": [
+              [
+                "Charge hebdomadaire",
+                "40 heures de travail à réaliser ; 40 heures de personnel disponibles.",
+                "Les totaux s’équilibrent, mais n’indiquent pas les horaires de disponibilité."
+              ],
+              [
+                "Créneau de pointe",
+                "Mardi, de 9 h à 11 h : quatre heures de travail doivent être réalisées ; une seule personne est disponible deux heures.",
+                "Il manque deux heures de couverture. Confirmez un renfort ou décalez les tâches qui peuvent attendre avant de vous engager sur ce créneau."
+              ]
+            ]
+          }
         },
         {
           "id": "more-planning",
@@ -537,7 +617,27 @@
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktives Beispiel: Wochenkapazität garantiert keine Abdeckung zu Spitzenzeiten",
+            "columns": [
+              "Eingabe",
+              "Fiktive Schätzung",
+              "Was zu prüfen ist"
+            ],
+            "rows": [
+              [
+                "Wochenaufwand",
+                "40 Stunden Arbeitsbedarf; 40 Personalstunden verfügbar.",
+                "Die Summen stimmen überein, zeigen aber nicht, wann Personal verfügbar ist."
+              ],
+              [
+                "Spitzenzeit",
+                "Dienstag, 09:00–11:00 Uhr: Vier Arbeitsstunden fallen an; eine Person steht zwei Stunden zur Verfügung.",
+                "Zwei Personalstunden fehlen. Klären Sie eine Vertretung oder verschieben Sie Aufgaben, die warten können, bevor Sie dieses Zeitfenster zusagen."
+              ]
+            ]
+          }
         },
         {
           "id": "more-planning",
