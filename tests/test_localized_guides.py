@@ -137,8 +137,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s['id'] for s in content.find('section') if s.get('id') == 'planning-paths'],
                                  ['planning-paths'])
                 planning = target.split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
+                anchors = ('property-resources', 'people-planning', 'incident-evidence')
                 self.assertEqual([(a['href'], a['hreflang']) for a in Page(planning).find('a')],
-                                 [(guides.route(g, locale), lang) for g in destinations])
+                                 [(guides.route(g, locale) + '#' + anchor, lang)
+                                  for g, anchor in zip(destinations, anchors)])
+                for guide, anchor in zip(destinations, anchors):
+                    page = Page((ROOT / guides.local_path(guide, locale)).read_text())
+                    self.assertEqual(page.find('html')[0]['lang'], lang)
+                    self.assertEqual([s['id'] for s in page.find('section') if s.get('id') == anchor],
+                                     [anchor])
 
     def test_field_industry_showcase_discloses_english_in_the_link_name(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
