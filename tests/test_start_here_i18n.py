@@ -134,5 +134,23 @@ class StartHereI18nTest(unittest.TestCase):
                 self.assertIn(f'<html lang="{locale}">', destination)
 
 
+    def test_operational_evidence_links_to_local_pending_acceptance_example(self):
+        for locale, filename in PAGES.items():
+            with self.subTest(locale=locale):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                suffix = filename.removeprefix("app-network-start-here-2026").removesuffix(".html")
+                target = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                general = f"/zion-app-network/{target}"
+                example = general + "#acceptance-pending-example"
+                self.assertEqual(text.count(f'href="{example}"'), 1)
+                cards = re.findall(r'<article class="card step">.*?</article>', text, flags=re.S)
+                closure = [card for card in cards if f'href="{general}"' in card]
+                self.assertEqual(len(closure), 1)
+                self.assertIn(f'<a href="{example}" hreflang="{locale}">', closure[0])
+                destination = (ROOT / target).read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{locale}">', destination)
+                self.assertEqual(destination.count('id="acceptance-pending-example"'), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
