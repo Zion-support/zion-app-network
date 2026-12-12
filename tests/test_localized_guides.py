@@ -514,6 +514,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
 
+    def test_scorecard_opens_the_local_pilot_readiness_example_before_scoring(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                file = f'app-selection-evidence-scorecard-2026{suffix}.html'
+                html = (ROOT / file).read_text()
+                before_score = html.split('<form class="card" id="scorecard-form">', 1)[0]
+                filename = f'app-to-pilot-paths-2026{suffix}.html'
+                guide = f'{guides.ORIGIN}/zion-app-network/{filename}'
+                call_to_action = {'href': guide + '#pilot-readiness-gap', 'hreflang': lang}
+                self.assertEqual([a for a in Page(before_score).find('a')
+                                  if a['href'].startswith(guide)], [call_to_action])
+                page = Page(html)
+                self.assertEqual(page.find('a').count(call_to_action), 1)
+                self.assertIn({'href': guide, 'hreflang': lang}, page.find('a'))
+                self.assertEqual(len(page.find('select')), 5)
+                target = Page((ROOT / filename).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([s['id'] for s in target.find('section')
+                                  if s.get('id') == 'pilot-readiness-gap'], ['pilot-readiness-gap'])
+
     def test_pilot_high_score_example_still_requires_data_review(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
