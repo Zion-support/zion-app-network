@@ -28,6 +28,28 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_customer_success_links_to_local_pending_acceptance_evidence(self):
+        base = "https://ziontechgroup.com/zion-app-network/"
+        stem = "app-network-customer-success-suite-2026"
+        suffixes = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
+        urls = {tag: f"{base}{stem}{suffix}.html" for tag, suffix in suffixes.items()}
+        for tag, suffix in suffixes.items():
+            with self.subTest(locale=tag):
+                page = Page((ROOT / f"{stem}{suffix}.html").read_text())
+                self.assertEqual(page.find("html")[0]["lang"], tag)
+                self.assertEqual([x["href"] for x in page.find("link") if x["rel"] == "canonical"], [urls[tag]])
+                self.assertEqual({x["hreflang"]: x["href"] for x in page.find("link") if x["rel"] == "alternate"}, urls)
+                nav = [x for x in page.find("a") if "lang" in x]
+                self.assertEqual({(x["lang"], x["hreflang"]): x["href"] for x in nav}, {(t, t): u for t, u in urls.items()})
+                self.assertEqual([x["lang"] for x in nav if x.get("aria-current") == "page"], [tag])
+                target = f"app-network-operations-evidence-checklist-2026{'-pt-br' if tag == 'pt-BR' else suffix}.html"
+                links = [x for x in page.find("a") if "data-customer-acceptance-guide" in x]
+                self.assertEqual(links, [{"href": f"/zion-app-network/{target}#acceptance-pending-example",
+                                          "hreflang": tag, "data-customer-acceptance-guide": None}])
+                evidence = Page((ROOT / target).read_text())
+                self.assertEqual(evidence.find("html")[0]["lang"], tag)
+                self.assertEqual([x.get("tabindex") for x in evidence.find("h3") if x.get("id") == "acceptance-pending-example"], ["-1"])
+
     def test_localization_hub_routes_to_matching_published_directory_languages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-multilingual-localization-2026"
@@ -1200,7 +1222,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
                 html = (ROOT / ('app-network-operations-evidence-checklist-2026' + suffix + '.html')).read_text()
                 block = html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
-                example = block.split('<h3 id="acceptance-pending-example">', 1)[1].split('</dl>', 1)[0]
+                example = block.split('<h3 id="acceptance-pending-example" tabindex="-1">', 1)[1].split('</dl>', 1)[0]
                 labels.add(example.split('</h3>', 1)[0])
                 self.assertRegex(example, r'14(?:[:h ]+)10')
                 self.assertIn('16', example)
