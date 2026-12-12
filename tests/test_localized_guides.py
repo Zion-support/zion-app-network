@@ -627,6 +627,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == anchor],
                                  [anchor])
 
+    def test_equipment_lifecycle_opens_the_full_local_app_catalog(self):
+        routes = {
+            'en': ('', 'Explore App Network'),
+            'pt': ('-pt-br', 'Explorar rede de apps'),
+            'es': ('-es', 'Explorar la red de apps'),
+            'fr': ('-fr', 'Explorer le réseau d’apps'),
+            'de': ('-de', 'App-Netzwerk erkunden'),
+        }
+        for locale, (suffix, label) in routes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text()
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                prefix = '' if locale == 'en' else f'/{locale}'
+                self.assertEqual(html.count(f'href="{prefix}/apps-network/">{label}</a>'), 1)
+                self.assertNotIn(f'{prefix}/apps/', [a['href'] for a in page.find('a')])
+
     def test_lifecycle_compares_temporary_availability_in_five_locales(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
