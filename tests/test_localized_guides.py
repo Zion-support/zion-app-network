@@ -527,9 +527,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 example = Page(block)
                 self.assertEqual(example.find('h2'), [{'id': 'equipment-availability-title'}])
                 self.assertEqual(len(example.find('li')), 3)
-                self.assertEqual(example.find('form') + example.find('input') + example.find('a'), [])
+                self.assertEqual(example.find('form') + example.find('input'), [])
+                lang = guides.UI[locale]['lang']
+                target_name = f'asset-return-verification-guide{suffix}.html'
+                self.assertEqual(example.find('a'), [{'href': target_name + '#rental-kit', 'hreflang': lang}])
+                target = Page((ROOT / target_name).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([attrs['id'] for _, attrs in target.tags if attrs.get('id') == 'rental-kit'],
+                                 ['rental-kit'])
+                self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == 'rental-kit'],
+                                 ['rental-kit'])
                 page = Page(html)
-                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(page.find('html')[0]['lang'], lang)
                 self.assertTrue(any(s.get('id') == 'equipment-destination-example' for s in page.find('section')))
 
     def test_directory_separates_visit_preparation_from_operational_evidence(self):
