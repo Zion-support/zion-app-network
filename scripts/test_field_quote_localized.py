@@ -134,6 +134,21 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 if lang != "en":
                     self.assertNotIn(home, nav.links)
 
+    def test_zion_footer_homepage_link_matches_the_worksheet_header(self):
+        for filename, lang, directory_lang, _, source, _ in self.each_page():
+            with self.subTest(worksheet=filename):
+                parts = re.findall(r"<footer\b[^>]*>.*?</footer>", source, re.S)
+                self.assertEqual(len(parts), 1)
+                footer = Tags()
+                footer.feed(parts[0])
+                home = "https://ziontechgroup.com/"
+                expected = {"href": home} if lang == "en" else {
+                    "href": home + f"{directory_lang}/", "hreflang": lang,
+                }
+                self.assertEqual(footer.link_attributes, [
+                    {"href": "https://github.com/Zion-support/zion-app-network"}, expected,
+                ])
+
     def test_no_dead_or_misleading_paid_discovery_calls_to_action(self):
         for filename, _, directory_lang, label, source, tags in self.each_page():
             with self.subTest(filename=filename):
