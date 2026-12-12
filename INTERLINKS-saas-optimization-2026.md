@@ -4,7 +4,7 @@ Master interlink map for the SaaS optimization & ROI cluster, linking all apps a
 
 ## Live hub & showcase
 
-- Hub: `app-network-saas-optimization-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html`
+- Hub: `app-network-saas-optimization-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html`
 - Repo: `zion-saas-optimization` → `https://github.com/Zion-support/zion-saas-optimization`
 
 ## App-cluster interlinks (internal)
