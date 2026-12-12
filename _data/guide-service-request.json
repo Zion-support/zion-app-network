@@ -72,9 +72,9 @@
             {
               "name": "Before mounting a server in a rack",
               "description": "Confirm the server model, rack unit (U) position, usable rack depth, rail compatibility and weight in its installed configuration. Check the manufacturer’s installation manual and site rules for staffing and lifting requirements. Keep the work pending until the rails, lifting method and required staffing are verified. Before committing to the work, record the client’s written approval, purchase order (PO) and Zion’s operational release separately.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#checklist-title",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#rack-readiness-title",
               "language": "en",
-              "linkLabel": "Go to the field visit checklist"
+              "linkLabel": "Open the rack installation example"
             }
           ]
         },
@@ -189,9 +189,9 @@
             {
               "name": "Antes de montar um servidor em rack",
               "description": "Confirme o modelo do servidor, a posição no rack em unidades (U), a profundidade útil, a compatibilidade dos trilhos e o peso na configuração instalada. Consulte o manual de instalação do fabricante e as regras do local para verificar a equipe e o método de elevação exigidos. Mantenha o serviço pendente até confirmar os trilhos, o método de elevação e a equipe necessária. Antes de assumir um compromisso, registre separadamente o aceite por escrito do cliente, a ordem de compra (PO) e a liberação operacional da Zion.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html#checklist-title",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html#rack-readiness-title",
               "language": "pt",
-              "linkLabel": "Ir ao checklist da visita técnica"
+              "linkLabel": "Abrir o exemplo de instalação em rack"
             }
           ]
         },
@@ -306,9 +306,9 @@
             {
               "name": "Antes de montar un servidor en un rack",
               "description": "Confirme el modelo del servidor, la posición en unidades de rack (U), la profundidad útil, la compatibilidad de los rieles y el peso en la configuración instalada. Consulte el manual de instalación del fabricante y las normas del lugar para verificar el personal y el método de elevación exigidos. Mantenga el trabajo pendiente hasta confirmar los rieles, el método de elevación y el personal. Antes de comprometer el trabajo, registre por separado la aprobación por escrito del cliente, la orden de compra (PO) y la autorización operativa de Zion.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#checklist-title",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#rack-readiness-title",
               "language": "es",
-              "linkLabel": "Ir a la lista de la visita técnica"
+              "linkLabel": "Abrir el ejemplo de instalación en rack"
             }
           ]
         },
@@ -423,9 +423,9 @@
             {
               "name": "Avant de monter un serveur en baie",
               "description": "Vérifiez le modèle du serveur, sa position en unités de rack (U), la profondeur utile, la compatibilité des rails et le poids en configuration installée. Consultez la notice du fabricant et les règles du site pour vérifier l’effectif et la méthode de levage requis. Laissez les travaux en attente tant que les rails, la méthode de levage et l’effectif n’ont pas été confirmés. Avant de vous engager, consignez séparément l’accord écrit du client, le bon de commande (PO) et l’autorisation opérationnelle de Zion.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#checklist-title",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#rack-readiness-title",
               "language": "fr",
-              "linkLabel": "Accéder à la liste de la visite technique"
+              "linkLabel": "Ouvrir l’exemple d’installation en baie"
             }
           ]
         },
@@ -540,9 +540,9 @@
             {
               "name": "Vor dem Einbau eines Servers ins Rack",
               "description": "Prüfen Sie Servermodell, Position in Höheneinheiten (HE/U), nutzbare Racktiefe, Schienenkompatibilität und Gewicht im eingebauten Zustand. Prüfen Sie anhand der Herstelleranleitung und der Standortregeln, welches Personal und welche Hebemethode erforderlich sind. Die Arbeiten bleiben ausstehend, bis Schienen, Hebemethode und Personal bestätigt sind. Halten Sie vor einer Zusage die schriftliche Zustimmung des Kunden, den Bestellauftrag (PO) und die operative Freigabe durch Zion getrennt fest.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html#checklist-title",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html#rack-readiness-title",
               "language": "de",
-              "linkLabel": "Zur Checkliste für den Vor-Ort-Einsatz"
+              "linkLabel": "Beispiel zum Rack-Einbau öffnen"
             }
           ]
         },
