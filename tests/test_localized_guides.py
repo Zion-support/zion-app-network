@@ -329,6 +329,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
                 self.assertIn('id="checklist-title"', (ROOT / filename).read_text())
 
+    def test_network_entrance_links_to_localized_industry_planning(self):
+        data = json.loads((ROOT / '_data/network-home.json').read_text())
+        industry = next(g for g in self.models if g['id'] == 'industry-planning')
+        for language in data['languages']:
+            locale = language['code']
+            with self.subTest(locale=locale):
+                path = guides.route(industry, locale)
+                href = path + '#planning-paths'
+                home = (ROOT / language['file']).read_text()
+                card = home.split('id="industry-planning-collection"', 1)[1].split('</article>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(card).find('a')], [href])
+                self.assertEqual([a['href'] for a in Page(home).find('a')
+                                  if 'network-industry-planning' in a['href']], [href])
+                target = Page((ROOT / path.removeprefix('/zion-app-network/')).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], language['lang'])
+                self.assertEqual([s['id'] for s in target.find('section')
+                                  if s.get('id') == 'planning-paths'], ['planning-paths'])
+
     def test_network_entrance_opens_the_local_copyable_completion_report(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
         for language in data['languages']:
