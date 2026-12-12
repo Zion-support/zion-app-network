@@ -70,3 +70,82 @@ test('Does not register handlers without the opted-in guide section', () => {
     window: { addEventListener() { assert.fail('unexpected handler'); } },
   });
 });
+
+const fieldGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments.js'), 'utf8');
+const fieldGuideCases = [
+  ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
+  ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
+];
+
+for (const [family, section, unknown] of fieldGuideCases) {
+  for (const sourceSuffix of suffixes) {
+    test(`Preserve ${section} across every language from ${sourceSuffix || 'English'}`, () => {
+      const file = `${family}${sourceSuffix}.html`;
+      const page = fs.readFileSync(path.join(root, file), 'utf8');
+      const nav = page.match(new RegExp(`<nav data-field-guide-fragment="${section}"[^>]*>(.*?)</nav>`, 's'))[1];
+      const original = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      assert.equal(original.length, 5);
+      assert.deepEqual(original.map((href) => href.split('/').pop()), suffixes.map((s) => `${family}${s}.html`));
+      assert.ok(original.every((href) => !href.includes('#')));
+      assert.ok(page.includes('src="/zion-app-network/assets/preserve-field-guide-fragments.js" defer'));
+      assert.ok(page.includes(`id="${section}" tabindex="-1"`));
+      const makeLink = (href) => ({
+        href,
+        getAttribute(name) { assert.equal(name, 'href'); return this.href; },
+        setAttribute(name, value) { assert.equal(name, 'href'); this.href = value; },
+      });
+      const links = original.map(makeLink);
+      const decoys = [
+        makeLink(`https://example.org/${file}`),
+        makeLink('directory-en.html'),
+        makeLink(`/other/${file}`),
+        makeLink(`${file}?other=1`),
+        makeLink(`${file}#existing`),
+      ];
+      const decoyHrefs = decoys.map((link) => link.href);
+      const handlers = new Map();
+      const origin = 'https://ziontechgroup.com';
+      const window = {
+        location: { hash: '#' + section, origin, href: `${origin}/zion-app-network/${file}#${section}` },
+        addEventListener(name, fn) { handlers.set(name, fn); },
+      };
+      vm.runInNewContext(fieldGuideScript, {
+        URL, window,
+        document: {
+          querySelector(sel) {
+            assert.equal(sel, 'nav[data-field-guide-fragment]');
+            return {
+              getAttribute(name) { assert.equal(name, 'data-field-guide-fragment'); return section; },
+              querySelectorAll(sel) { assert.equal(sel, 'a[lang][href]'); return [...links, ...decoys]; },
+            };
+          },
+          getElementById(id) { return id === section ? {} : null; },
+        },
+      });
+      const getHrefs = () => links.map((link) => link.href);
+      const anchored = original.map((href) => href + '#' + section);
+      assert.deepEqual(getHrefs(), anchored);
+      handlers.get('pageshow')();
+      assert.deepEqual(getHrefs(), anchored);
+      for (const hash of ['', '#main', unknown, '#' + section + '-extra', '#x%20y']) {
+        window.location.hash = hash;
+        handlers.get('hashchange')();
+        assert.deepEqual(getHrefs(), original);
+      }
+      window.location.hash = '#' + section;
+      handlers.get('hashchange')();
+      assert.deepEqual(getHrefs(), anchored);
+      assert.deepEqual(decoys.map((link) => link.href), decoyHrefs);
+    });
+  }
+}
+
+test('Does not handle an unapproved field guide section', () => {
+  vm.runInNewContext(fieldGuideScript, {
+    document: {
+      querySelector() { return { getAttribute() { return 'main'; } }; },
+      getElementById() { assert.fail('unexpected fragment lookup'); },
+    },
+    window: { addEventListener() { assert.fail('unexpected handler'); } },
+  });
+});
