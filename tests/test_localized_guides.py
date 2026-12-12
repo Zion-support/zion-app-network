@@ -107,6 +107,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / target).read_text())
 
+    def test_field_showcase_homepage_keeps_the_visitor_language(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        homes = {guides.ORIGIN + '/' + language + '/' for language in guides.LOCALES}
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(field, locale, self.models)
+                references = html.split('id="network-references"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(references).find('a') if a['href'] in homes or a['href'].rstrip('/') == guides.ORIGIN]
+                self.assertEqual([(a['href'], a['hreflang']) for a in links], [(guides.ORIGIN + '/' + locale + '/', guides.UI[locale]['lang'])])
+
     def test_field_service_q4_card_keeps_the_selected_language(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
@@ -813,6 +823,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     # The Q4 resource survives as the exact equivalent in the visitor's language.
                     expected.remove('https://ziontechgroup.com' + guides.route(q4, 'en'))
                     expected.add('https://ziontechgroup.com' + guides.route(q4, locale))
+                    # The homepage resource also survives in its canonical locale.
+                    expected.remove(guides.ORIGIN)
+                    expected.add(guides.ORIGIN + '/' + locale + '/')
                 self.assertTrue(expected <= hrefs, (model['id'], locale))
 
     def test_published_files_have_reciprocal_metadata_and_accessible_structure(self):
