@@ -2279,6 +2279,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(section['resources'][0]['href'], target)
                 self.assertEqual(section['resources'][0]['language'], locale)
 
+    def test_govtech_and_people_planning_link_back_in_the_same_locale(self):
+        govtech = next(g for g in self.models if g['id'] == 'govtech')
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        self.assertFalse(govtech.get('legacyLinks'))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for source, target in ((govtech, people), (people, govtech)):
+                    html = guides.render(source, locale, self.models)
+                    related = html.split('<nav class="related"', 1)[1].split('</nav>', 1)[0]
+                    target_href = guides.route(target, locale)
+                    self.assertEqual([a['href'] for a in Page(related).find('a')].count(target_href), 1)
+
     def test_govtech_services_link_to_localized_intake_planning(self):
         guide = next(g for g in self.models if g['id'] == 'govtech')
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
