@@ -305,6 +305,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(q4, locale, self.models)
                 self.assertIn('DOC-05', target.split('id="governance"', 1)[1].split('</section>', 1)[0])
 
+    def test_operational_planning_opens_local_shift_guidance(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(catalog, locale, self.models)
+                section = html.split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                route = 'https://ziontechgroup.com' + guides.route(people, locale)
+                direct = [a for a in Page(section).find('a') if a['href'] == route + '#people-planning']
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                collections = html.split(f'id="translated-collections-{locale}"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(route, [a['href'] for a in Page(collections).find('a')])
+                target = guides.render(people, locale, self.models).split('id="people-planning"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('Shift Scheduler AI', target)
+                self.assertIn('#planning-tools', target)
+
     def test_infrastructure_capacity_opens_local_planning_calculators(self):
         infra = next(g for g in self.models if g['id'] == 'infrastructure')
         calculator = next(g for g in self.models if g['id'] == 'calculator-planning')

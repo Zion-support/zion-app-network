@@ -94,6 +94,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/",
               "language": "en",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Plan who can cover a shift",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html#people-planning",
+              "description": "Check confirmed availability and the skills needed for the work. The guide shows why weekly capacity alone does not guarantee a busy window.",
+              "language": "en",
+              "linkLabel": "Open the staffing and shift guide"
             }
           ]
         },
@@ -384,6 +391,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/pt/",
               "language": "pt",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Planeje quem pode cobrir cada turno",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-pt-br.html#people-planning",
+              "description": "Confira a disponibilidade confirmada e as competências necessárias. O guia mostra por que a capacidade semanal, por si só, não garante cobertura no pico.",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de equipe e escalas"
             }
           ]
         },
@@ -673,6 +687,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/es/",
               "language": "es",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Planifique quién puede cubrir cada turno",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-es.html#people-planning",
+              "description": "Compruebe la disponibilidad confirmada y las competencias necesarias. La guía explica por qué la capacidad semanal no garantiza la cobertura en horas punta.",
+              "language": "es",
+              "linkLabel": "Abrir la guía de personal y turnos"
             }
           ]
         },
@@ -962,6 +983,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/fr/",
               "language": "fr",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Identifier qui peut assurer chaque créneau",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-fr.html#people-planning",
+              "description": "Vérifiez les disponibilités confirmées et les compétences requises. Le guide explique pourquoi la capacité hebdomadaire ne garantit pas la couverture en période de pointe.",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide de planification des équipes"
             }
           ]
         },
@@ -1251,6 +1279,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/de/",
               "language": "de",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Planen, wer eine Schicht abdecken kann",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-de.html#people-planning",
+              "description": "Prüfen Sie bestätigte Verfügbarkeit und die nötigen Fähigkeiten. Der Leitfaden zeigt, warum Wochenkapazität keine Abdeckung zur Spitzenzeit garantiert.",
+              "language": "de",
+              "linkLabel": "Leitfaden zur Personal- und Schichtplanung öffnen"
             }
           ]
         },
