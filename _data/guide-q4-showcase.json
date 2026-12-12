@@ -159,6 +159,13 @@
               "href": "https://ziontechgroup.com/energy-audit-copilot/",
               "description": "Reference for an energy-audit pilot. Assemble utility records, operating hours and building context; ask for traceable calculations and a specialist's review of proposed measures.",
               "language": "en"
+            },
+            {
+              "name": "Check the baseline before reporting energy savings",
+              "description": "A reading for the entire building and a reading for one floor cover different areas. Match the area and time period, and check occupancy before using the numbers in an energy or ESG report.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html#energy-water",
+              "language": "en",
+              "linkLabel": "Open the comparable meter readings example"
             }
           ]
         },
@@ -497,6 +504,13 @@
               "href": "https://ziontechgroup.com/energy-audit-copilot/",
               "description": "Referência para um piloto de auditoria energética. Reúna contas de consumo, horários de operação e informações do edifício; peça cálculos rastreáveis e revisão especializada das medidas propostas.",
               "language": "en"
+            },
+            {
+              "name": "Confira a linha de base antes de declarar economia de energia",
+              "description": "Uma leitura do prédio inteiro e outra de um único andar cobrem áreas diferentes. Confira se o perímetro e o período coincidem e considere a ocupação antes de usar os números em um relatório de energia ou ESG.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-pt-br.html#energy-water",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de medições comparáveis"
             }
           ]
         },
@@ -835,6 +849,13 @@
               "href": "https://ziontechgroup.com/energy-audit-copilot/",
               "description": "Referencia para un piloto de auditoría energética. Reúna facturas, horarios de actividad y contexto del edificio; solicite cálculos trazables y una revisión especializada de las medidas propuestas.",
               "language": "en"
+            },
+            {
+              "name": "Compruebe la línea de base antes de declarar un ahorro energético",
+              "description": "Una lectura de todo el edificio y otra de una sola planta abarcan zonas distintas. Compruebe que coincidan el perímetro y el periodo y revise la ocupación antes de usar las cifras en un informe energético o ESG.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-es.html#energy-water",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de mediciones comparables"
             }
           ]
         },
@@ -1173,6 +1194,13 @@
               "href": "https://ziontechgroup.com/energy-audit-copilot/",
               "description": "Référence pour un pilote d’audit énergétique. Rassemblez factures, horaires d’activité et contexte du bâtiment ; demandez des calculs traçables et une revue spécialisée des mesures proposées.",
               "language": "en"
+            },
+            {
+              "name": "Vérifiez la référence avant d’annoncer des économies d’énergie",
+              "description": "Un relevé de tout le bâtiment et un relevé d’un seul étage couvrent des périmètres différents. Vérifiez que le périmètre et la période correspondent, ainsi que l’occupation, avant d’utiliser les chiffres dans un rapport énergétique ou ESG.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-fr.html#energy-water",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de relevés comparables"
             }
           ]
         },
@@ -1511,6 +1539,13 @@
               "href": "https://ziontechgroup.com/energy-audit-copilot/",
               "description": "Referenz für einen Energieaudit-Piloten. Stellen Sie Verbrauchsbelege, Betriebszeiten und Gebäudedaten zusammen; verlangen Sie nachvollziehbare Berechnungen und eine fachliche Prüfung vorgeschlagener Maßnahmen.",
               "language": "en"
+            },
+            {
+              "name": "Vergleichsbasis prüfen, bevor Sie Energieeinsparungen ausweisen",
+              "description": "Ein Messwert für das gesamte Gebäude und ein Messwert für nur ein Stockwerk decken unterschiedliche Bereiche ab. Prüfen Sie Messbereich, Zeitraum und Belegung, bevor Sie die Werte in einem Energie- oder ESG-Bericht verwenden.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-de.html#energy-water",
+              "language": "de",
+              "linkLabel": "Beispiel für vergleichbare Messwerte öffnen"
             }
           ]
         },
