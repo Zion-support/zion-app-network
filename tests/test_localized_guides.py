@@ -593,6 +593,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([section['id'] for section in page.find('section')
                                   if section.get('id') == 'report'], ['report'])
 
+    def test_handoff_returns_to_the_local_directory_resource_choices(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                name = f'field-visit-handoff-2026{suffix}.html'
+                handoff = (ROOT / name).read_text()
+                related = handoff.split('aria-labelledby="handoff-resources-title"', 1)[1].split('</section>', 1)[0]
+                directory_name = f'directory-{locale}.html'
+                directory_url = f'{guides.ORIGIN}/zion-app-network/{directory_name}#resource-paths-title'
+                directory_action = {'href': directory_url, 'hreflang': lang}
+                links = Page(related).find('a')
+                self.assertEqual(links.count(directory_action), 1)
+                self.assertTrue(links[0]['href'].endswith('#report'))
+                self.assertEqual(links[1], directory_action)
+                self.assertEqual(len([i for i in Page(handoff).find('input') if i.get('type') == 'checkbox']), 12)
+                directory = (ROOT / directory_name).read_text()
+                self.assertIn(f'lang: {lang}\n', directory)
+                self.assertIn(f'/zion-app-network/{name}#checklist-title]', directory)
+                layout = Page((ROOT / '_layouts/network_directory.html').read_text())
+                self.assertEqual([h['id'] for h in layout.find('h2') if h.get('id') == 'resource-paths-title'],
+                                 ['resource-paths-title'])
+
     def test_assisted_visit_quote_links_directly_to_local_cost_evidence(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
