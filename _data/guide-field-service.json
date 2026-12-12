@@ -107,7 +107,32 @@
               "language": "en",
               "linkLabel": "Open the site-departure example"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional switch SW-07: record physical work, remote validation and acceptance separately",
+            "columns": [
+              "Milestone",
+              "Recorded status",
+              "Next action"
+            ],
+            "rows": [
+              [
+                "Physical replacement",
+                "The field technician recorded the replacement of SW-07 at the site.",
+                "Keep the equipment identifier and completion time in the existing service record."
+              ],
+              [
+                "Remote validation",
+                "The remote team has not yet recorded a validation result. The replacement record alone does not confirm configuration or successful tests.",
+                "The remote lead records the test result or the open issue and gives the time of the next update."
+              ],
+              [
+                "Customer acceptance",
+                "No written acceptance has been recorded. Keep it pending even if the physical replacement is complete.",
+                "The authorized customer reviewer records a decision after reviewing the test evidence and any exceptions."
+              ]
+            ]
+          }
         },
         {
           "id": "field-resources",
@@ -335,7 +360,32 @@
               "language": "pt",
               "linkLabel": "Abrir o exemplo de saída da visita"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Switch fictício SW-07: separe troca física, validação remota e aceite",
+            "columns": [
+              "Marco",
+              "Situação registrada",
+              "Próxima ação"
+            ],
+            "rows": [
+              [
+                "Troca física",
+                "O técnico de campo registrou a troca do SW-07 no local.",
+                "Mantenha o identificador do equipamento e o horário de conclusão na solicitação já aberta."
+              ],
+              [
+                "Validação remota",
+                "A equipe remota ainda não registrou o resultado da validação. O registro da troca não comprova a configuração nem o sucesso dos testes.",
+                "O responsável pela equipe remota registra o resultado ou a pendência e informa o horário da próxima atualização."
+              ],
+              [
+                "Aceite do cliente",
+                "Ainda não há aceite por escrito. Mantenha o aceite pendente, mesmo com a troca física concluída.",
+                "O responsável autorizado do cliente registra a decisão depois de revisar as evidências dos testes e as exceções."
+              ]
+            ]
+          }
         },
         {
           "id": "field-resources",
@@ -563,7 +613,32 @@
               "language": "es",
               "linkLabel": "Abrir el ejemplo de salida de la visita"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Conmutador ficticio SW-07: separe la sustitución física, la validación remota y la aceptación",
+            "columns": [
+              "Hito",
+              "Estado registrado",
+              "Siguiente acción"
+            ],
+            "rows": [
+              [
+                "Sustitución física",
+                "El técnico de campo registró la sustitución del SW-07 en el sitio.",
+                "Conserve el identificador del equipo y la hora de finalización en la solicitud existente."
+              ],
+              [
+                "Validación remota",
+                "El equipo remoto todavía no registró el resultado de la validación. El registro de sustitución no demuestra la configuración ni el éxito de las pruebas.",
+                "El responsable del equipo remoto registra el resultado o el asunto pendiente e indica la hora de la próxima actualización."
+              ],
+              [
+                "Aceptación del cliente",
+                "No hay aceptación escrita registrada. Manténgala pendiente aunque la sustitución física se haya completado.",
+                "La persona autorizada por el cliente registra su decisión tras revisar las evidencias de las pruebas y las excepciones."
+              ]
+            ]
+          }
         },
         {
           "id": "field-resources",
@@ -791,7 +866,32 @@
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple de départ du site"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Commutateur fictif SW-07 : distinguer le remplacement physique, la validation à distance et l’acceptation",
+            "columns": [
+              "Étape",
+              "Statut consigné",
+              "Prochaine action"
+            ],
+            "rows": [
+              [
+                "Remplacement physique",
+                "Le technicien sur site a consigné le remplacement du SW-07.",
+                "Conservez l’identifiant du matériel et l’heure de fin dans la demande existante."
+              ],
+              [
+                "Validation à distance",
+                "L’équipe à distance n’a pas encore consigné de résultat de validation. Le relevé du remplacement ne prouve ni la configuration ni la réussite des tests.",
+                "Le responsable de l’équipe à distance consigne le résultat ou le point en suspens et indique l’heure de la prochaine mise à jour."
+              ],
+              [
+                "Acceptation du client",
+                "Aucune acceptation écrite n’a été consignée. Elle reste en attente même si le remplacement physique est terminé.",
+                "La personne habilitée côté client consigne sa décision après avoir examiné les preuves des tests et les exceptions."
+              ]
+            ]
+          }
         },
         {
           "id": "field-resources",
@@ -1019,7 +1119,32 @@
               "language": "de",
               "linkLabel": "Beispiel zum Verlassen des Standorts öffnen"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktiver Switch SW-07: Austausch vor Ort, Fernprüfung und Abnahme getrennt erfassen",
+            "columns": [
+              "Meilenstein",
+              "Dokumentierter Status",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "Austausch vor Ort",
+                "Die Fachkraft vor Ort hat den Austausch von SW-07 dokumentiert.",
+                "Halten Sie die Gerätekennung und die Abschlusszeit in der bestehenden Serviceanfrage fest."
+              ],
+              [
+                "Fernprüfung",
+                "Das Remote-Team hat noch kein Prüfergebnis dokumentiert. Der Austausch belegt weder die Konfiguration noch erfolgreiche Tests.",
+                "Die zuständige Person im Remote-Team erfasst das Ergebnis oder den offenen Punkt und nennt den Zeitpunkt der nächsten Meldung."
+              ],
+              [
+                "Kundenabnahme",
+                "Es ist keine schriftliche Abnahme dokumentiert. Sie bleibt offen, auch wenn der Austausch vor Ort abgeschlossen ist.",
+                "Die befugte Person beim Kunden dokumentiert nach Prüfung der Testnachweise und Ausnahmen ihre Entscheidung."
+              ]
+            ]
+          }
         },
         {
           "id": "field-resources",
