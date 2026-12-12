@@ -146,6 +146,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / target).read_text())
 
+    def test_operations_hub_sla_card_opens_the_local_closure_evidence(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                tag = guides.UI[locale]['lang']
+                filename = 'app-network-operations-evidence-checklist-2026' + suffix + '.html'
+                hub = (ROOT / ('app-network-operations-reliability-2026' + suffix + '.html')).read_text()
+                card = hub.split('<div class="grid">', 1)[1].split('</article>', 4)[3]
+                links = Page(card).find('a')
+                self.assertEqual(
+                    [a for a in links if a['href'].startswith('app-network-operations-evidence-checklist-')],
+                    [{'href': filename + '#before-closure', 'hreflang': tag}],
+                )
+                self.assertEqual(sum('/sla-calculator/' in a['href'] for a in links), 1)
+                actions = hub.split('<div class="actions">', 1)[1].split('</div>', 1)[0]
+                self.assertEqual(sum(a['href'] == filename for a in Page(actions).find('a')), 1)
+                checklist = Page((ROOT / filename).read_text())
+                self.assertEqual(checklist.find('html')[0]['lang'], tag)
+                self.assertEqual(sum(a.get('id') == 'before-closure' for _, a in checklist.tags), 1)
+
     def test_operations_hub_incident_card_opens_the_local_restoration_example(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
