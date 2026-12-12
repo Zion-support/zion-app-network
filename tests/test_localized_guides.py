@@ -494,6 +494,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
                 self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
 
+    def test_completion_opens_the_local_written_evidence_request(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'field-service-completion-pack-2026{suffix}.html').read_text()
+                related = source.split('aria-labelledby="explore"', 1)[1].split('</section>', 1)[0]
+                filename = f'field-documentation-readiness{suffix}.html'
+                actions = Page(related).find('a')
+                self.assertEqual([a for a in actions if a['href'].startswith(filename)],
+                                 [{'href': filename + '#pedido-titulo', 'hreflang': lang}])
+                self.assertIn({'href': f'field-visit-handoff-2026{suffix}.html#checklist-title',
+                               'hreflang': lang}, actions)
+                self.assertIn({'href': f'app-network-operations-evidence-checklist-2026{suffix}.html#before-closure',
+                               'hreflang': lang}, actions)
+                destination = Page((ROOT / filename).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
+                                 ['pedido-titulo'])
+
     def test_tape_service_example_links_to_the_local_report(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
