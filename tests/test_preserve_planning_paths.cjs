@@ -11,7 +11,7 @@ const script = fs.readFileSync(path.join(root, 'assets/preserve-planning-paths.j
 const suffixes = ['', '-pt-br', '-es', '-fr', '-de'];
 
 for (const suffix of suffixes) {
-  test(`Preserve only planning paths from ${suffix || 'English'}`, () => {
+  test(`Preserve the two supported guide sections from ${suffix || 'English'}`, () => {
     const page = fs.readFileSync(path.join(root, `app/network-industry-planning${suffix}.html`), 'utf8');
     const nav = page.match(/<nav[^>]+data-preserve-planning-paths[^>]*>(.*?)<\/nav>/s)[1];
     const original = [...nav.matchAll(/<a href="([^"]+)"/g)].map((match) => match[1]);
@@ -28,10 +28,11 @@ for (const suffix of suffixes) {
       location: { hash: '#planning-paths' },
       addEventListener(name, handler) { handlers.set(name, handler); },
     };
+    const available = new Set(['planning-paths', 'browse-collections']);
     vm.runInNewContext(script, {
       window,
       document: {
-        getElementById(id) { return id === 'planning-paths' ? {} : null; },
+        getElementById(id) { return available.has(id) ? {} : null; },
         querySelector(selector) {
           assert.equal(selector, 'nav[data-preserve-planning-paths]');
           return { querySelectorAll(selector) { assert.equal(selector, 'a[hreflang]'); return links; } };
@@ -43,7 +44,16 @@ for (const suffix of suffixes) {
     // Multiple lifecycle events never append the fragment twice.
     handlers.get('pageshow')();
     assert.deepEqual(getHrefs(), anchored);
-    for (const hash of ['#practice', '#planning-paths-extra', '#x%20y', '']) {
+    window.location.hash = '#browse-collections';
+    handlers.get('hashchange')();
+    assert.deepEqual(getHrefs(), original.map((href) => href + '#browse-collections'));
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), original.map((href) => href + '#browse-collections'));
+    available.delete('browse-collections');
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), original);
+    available.add('browse-collections');
+    for (const hash of ['#practice', '#planning-paths-extra', '#browse-collections-extra', '#x%20y', '']) {
       window.location.hash = hash;
       handlers.get('hashchange')();
       assert.deepEqual(getHrefs(), original);
