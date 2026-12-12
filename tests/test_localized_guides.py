@@ -514,6 +514,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
 
+    def test_start_here_keyboard_skip_targets_focusable_local_main(self):
+        locales = {
+            'en': ('', 'Skip to main content', 'Languages'),
+            'pt': ('-pt-br', 'Ir para o conteúdo principal', 'Idiomas'),
+            'es': ('-es', 'Saltar al contenido principal', 'Idiomas'),
+            'fr': ('-fr', 'Aller au contenu principal', 'Langues'),
+            'de': ('-de', 'Zum Hauptinhalt springen', 'Sprachauswahl'),
+        }
+        for locale, (suffix, label, languages) in locales.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'app-network-start-here-2026{suffix}.html').read_text()
+                self.assertIn(f'<body><a class="skip" href="#main">{label}</a>', html)
+                page = Page(html)
+                self.assertEqual(page.find('a')[0], {'class': 'skip', 'href': '#main'})
+                self.assertEqual(page.find('main'), [{'class': 'wrap', 'id': 'main', 'tabindex': '-1'}])
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([a['aria-label'] for a in page.find('nav') if a.get('class') == 'lang'],
+                                 [languages])
+
     def test_sre_incident_evidence_opens_the_matching_timing_example(self):
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
