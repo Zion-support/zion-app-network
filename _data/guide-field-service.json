@@ -106,6 +106,13 @@
               "description": "A technician may leave while an acceptance item is still open. This example shows how to record departure without closing the client’s review.",
               "language": "en",
               "linkLabel": "Open the site-departure example"
+            },
+            {
+              "name": "Continue in the field services catalogue",
+              "description": "Compare the other resources for a field ticket, from intake to the final report.",
+              "href": "/zion-app-network/catalog-navigation.html#field-ticket-en",
+              "language": "en",
+              "linkLabel": "Browse the field ticket resources"
             }
           ],
           "table": {
@@ -359,6 +366,13 @@
               "description": "O técnico pode sair enquanto uma pendência de aceite continua aberta. Veja como registrar a saída sem encerrar a revisão pelo cliente.",
               "language": "pt",
               "linkLabel": "Abrir o exemplo de saída da visita"
+            },
+            {
+              "name": "Continue no catálogo de serviços em campo",
+              "description": "Compare os outros recursos para um chamado de campo, da abertura ao relatório final.",
+              "href": "/zion-app-network/catalog-navigation-pt-br.html#field-ticket-pt",
+              "language": "pt",
+              "linkLabel": "Ver os recursos para chamados de campo"
             }
           ],
           "table": {
@@ -612,6 +626,13 @@
               "description": "El técnico puede salir mientras queda un punto de aceptación pendiente. Vea cómo registrar la salida sin cerrar la revisión del cliente.",
               "language": "es",
               "linkLabel": "Abrir el ejemplo de salida de la visita"
+            },
+            {
+              "name": "Continúe en el catálogo de servicios de campo",
+              "description": "Compare los demás recursos para una solicitud de servicio de campo, desde la apertura hasta el informe final.",
+              "href": "/zion-app-network/catalog-navigation-es.html#field-ticket-es",
+              "language": "es",
+              "linkLabel": "Ver los recursos para solicitudes de campo"
             }
           ],
           "table": {
@@ -865,6 +886,13 @@
               "description": "Le technicien peut quitter les lieux alors qu’un point d’acceptation reste ouvert. Voyez comment consigner son départ sans clore la revue du client.",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple de départ du site"
+            },
+            {
+              "name": "Poursuivre dans le catalogue des services sur site",
+              "description": "Comparez les autres ressources pour une intervention, de l’ouverture de la demande au rapport final.",
+              "href": "/zion-app-network/catalog-navigation-fr.html#field-ticket-fr",
+              "language": "fr",
+              "linkLabel": "Voir les ressources pour les interventions sur site"
             }
           ],
           "table": {
@@ -1118,6 +1146,13 @@
               "description": "Die Fachkraft kann den Standort verlassen, obwohl ein Abnahmepunkt noch offen ist. Das Beispiel zeigt, wie Sie die Abfahrt festhalten, ohne die Kundenprüfung abzuschließen.",
               "language": "de",
               "linkLabel": "Beispiel zum Verlassen des Standorts öffnen"
+            },
+            {
+              "name": "Im Katalog für Vor-Ort-Service weiterlesen",
+              "description": "Vergleichen Sie weitere Ressourcen für einen Vor-Ort-Einsatz, von der Anfrage bis zum Abschlussbericht.",
+              "href": "/zion-app-network/catalog-navigation-de.html#field-ticket-de",
+              "language": "de",
+              "linkLabel": "Ressourcen für Vor-Ort-Einsätze öffnen"
             }
           ],
           "table": {
