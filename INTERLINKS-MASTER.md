@@ -332,8 +332,8 @@ New concept app — the living standard for the 5-language network (EN/PT-BR/ES/
 per-language content matrix, translation toolkit, per-language SEO, and a cultural-localization checklist.
 
 - [zion-multilingual-localization](https://github.com/Zion-support/zion-multilingual-localization) ↔
-  [app-network-multilingual-localization-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-multilingual-localization-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-multilingual-localization-2026.html
+  [app-network-multilingual-localization-2026.html](https://ziontechgroup.com/zion-app-network/app-network-multilingual-localization-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-multilingual-localization-2026.html
 (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-multilingual-localization-2026.md](INTERLINKS-multilingual-localization-2026.md).
 
 ## 🌐 Batch 126 — Content Intelligence & GEO Agent (2026-11-14)

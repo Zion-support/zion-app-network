@@ -537,7 +537,7 @@ per-language content matrix, translation toolkit, per-language SEO, and a cultur
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-multilingual-localization](https://github.com/Zion-support/zion-multilingual-localization) | hreflang standard, per-language content matrix, translation toolkit, SEO-per-language, localisation checklist | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-multilingual-localization-2026.html) |
+| [zion-multilingual-localization](https://github.com/Zion-support/zion-multilingual-localization) | hreflang standard, per-language content matrix, translation toolkit, SEO-per-language, localisation checklist | [Planning](https://ziontechgroup.com/zion-app-network/app-network-multilingual-localization-2026.html) |
 
 ## 🤖 Batch 125 — AI SDR & Multi-Agent Lead Agent (2026-11-14)
 
