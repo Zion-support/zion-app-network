@@ -37,6 +37,13 @@
           },
           "resources": [
             {
+              "name": "Return to the resource collection",
+              "description": "Browse more planning and review resources in English from the catalogue section that links to this guide.",
+              "href": "/zion-app-network/catalog-navigation.html#resource-path-en",
+              "language": "en",
+              "linkLabel": "Return to the English resource collection"
+            },
+            {
               "name": "Historical mining app catalogue",
               "description": "Reference for app concepts, not evidence of operational monitoring or validated prediction.",
               "href": "https://github.com/Zion-support/zion-app-network/blob/main/CATALOG-MINING.md",
@@ -97,6 +104,13 @@
             ]
           },
           "resources": [
+            {
+              "name": "Volte à coleção de recursos",
+              "description": "Explore outros recursos de planejamento e revisão em português na seção do catálogo que leva a este guia.",
+              "href": "/zion-app-network/catalog-navigation-pt-br.html#resource-path-pt",
+              "language": "pt",
+              "linkLabel": "Voltar à coleção de recursos em português"
+            },
             {
               "name": "Catálogo histórico de apps de mineração",
               "description": "Referência de conceitos, não evidência de monitoramento ao vivo nem de previsão validada.",
@@ -159,6 +173,13 @@
           },
           "resources": [
             {
+              "name": "Vuelva a la colección de recursos",
+              "description": "Explore otros recursos de planificación y revisión en español en la sección del catálogo que enlaza a esta guía.",
+              "href": "/zion-app-network/catalog-navigation-es.html#resource-path-es",
+              "language": "es",
+              "linkLabel": "Volver a la colección de recursos en español"
+            },
+            {
               "name": "Catálogo histórico de aplicaciones mineras",
               "description": "Es una referencia de conceptos, no una prueba de monitorización en directo ni de predicción validada.",
               "href": "https://github.com/Zion-support/zion-app-network/blob/main/CATALOG-MINING.md",
@@ -220,6 +241,13 @@
           },
           "resources": [
             {
+              "name": "Revenir à la collection de ressources",
+              "description": "Retrouvez d’autres ressources de préparation et de revue en français dans la section du catalogue qui renvoie à ce guide.",
+              "href": "/zion-app-network/catalog-navigation-fr.html#resource-path-fr",
+              "language": "fr",
+              "linkLabel": "Revenir à la collection de ressources en français"
+            },
+            {
               "name": "Catalogue historique des applications minières",
               "description": "Référence de concepts, pas une preuve de surveillance en direct ni de prévision validée.",
               "href": "https://github.com/Zion-support/zion-app-network/blob/main/CATALOG-MINING.md",
@@ -280,6 +308,13 @@
             ]
           },
           "resources": [
+            {
+              "name": "Zur Ressourcensammlung zurück",
+              "description": "In der Katalogrubrik, die zu diesem Leitfaden führt, finden Sie weitere Ressourcen zur Planung und Prüfung auf Deutsch.",
+              "href": "/zion-app-network/catalog-navigation-de.html#resource-path-de",
+              "language": "de",
+              "linkLabel": "Zur deutschsprachigen Ressourcensammlung zurück"
+            },
             {
               "name": "Historischer Katalog für Bergbau-Apps",
               "description": "Eine Referenz für Konzepte, kein Nachweis für Live-Überwachung oder eine validierte Prognose.",
