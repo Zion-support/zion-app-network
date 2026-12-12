@@ -957,7 +957,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 links = [a for a in report.find('a') if checklist_name in a['href']]
                 self.assertEqual(links, [{'href': checklist_name + '#before-closure', 'hreflang': lang}])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
-                self.assertEqual(Page(closure).find('a'), [{'href': report_name + '#report', 'hreflang': lang}])
+                self.assertEqual(Page(closure).find('a'), [
+                    {'href': report_name + '#report', 'hreflang': lang},
+                    {'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': lang},
+                ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
     def test_completion_pack_has_incident_timing_example_in_every_locale(self):
