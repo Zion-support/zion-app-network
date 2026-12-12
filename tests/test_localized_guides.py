@@ -276,6 +276,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
                 self.assertIn('id="checklist-title"', (ROOT / filename).read_text())
 
+    def test_network_entrance_opens_the_local_copyable_completion_report(self):
+        data = json.loads((ROOT / '_data/network-home.json').read_text())
+        for language in data['languages']:
+            with self.subTest(locale=language['code']):
+                href = data['routes'][language['code']]['completion']
+                path, fragment = href.rsplit('#', 1)
+                self.assertEqual(fragment, 'report')
+                page = Page((ROOT / language['file']).read_text())
+                references = [a['href'] for a in page.find('a') if 'field-service-completion-pack-2026' in a.get('href', '')]
+                self.assertEqual(references, [href, href])
+                target = Page((ROOT / path.removeprefix('/zion-app-network/')).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], language['lang'])
+                self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == fragment], [fragment])
+
     def test_form_builder_handoff_opens_the_local_completion_report_template(self):
         guide = next(g for g in self.models if g['id'] == 'form-builder-planning')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
