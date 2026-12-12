@@ -786,6 +786,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s['id'] for s in target.find('section')
                                   if s.get('id') == 'pilot-readiness-gap'], ['pilot-readiness-gap'])
 
+    def test_app_to_pilot_has_a_localized_keyboard_section_index(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        names = {'en': 'On this page', 'pt': 'Nesta página', 'es': 'En esta página',
+                 'fr': 'Sur cette page', 'de': 'Auf dieser Seite'}
+        targets = ('discovery-scope-example', 'pilot-acceptance-example',
+                   'pilot-readiness-gap', 'pilot-privacy-title')
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
+                page = Page(html)
+                landmark = [n for n in page.find('nav') if n.get('id') == 'pilot-contents']
+                self.assertEqual([n['aria-label'] for n in landmark], [names[locale]])
+                index = html.split('id="pilot-contents"', 1)[1].split('</nav>', 1)[0]
+                self.assertEqual(Page(index).find('a'), [{'href': '#' + target} for target in targets])
+                self.assertLess(html.index('id="pilot-contents"'), html.index('id="' + targets[0] + '"'))
+                for target in targets:
+                    self.assertEqual([a.get('tabindex') for _, a in page.tags if a.get('id') == target], ['-1'])
+
     def test_discovery_scope_example_uses_each_local_first_result_guide(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
