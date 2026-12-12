@@ -168,6 +168,13 @@
               "language": "en"
             },
             {
+              "name": "Record three separate milestones in a field visit",
+              "href": "/zion-app-network/app/network-field-service-showcase.html#service-workflow",
+              "description": "A fictional switch replacement shows why physical completion does not prove remote validation or written customer acceptance.",
+              "language": "en",
+              "linkLabel": "Open the field visit milestone example"
+            },
+            {
               "name": "Review field documentation",
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness.html",
               "description": "Compare site identifiers, timestamps, files and photos. Use three fictional records and a sample email to request missing evidence before engineering review.",
@@ -486,6 +493,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html",
               "description": "Defina pré-requisitos, verificações esperadas e evidências antes de começar o trabalho.",
               "language": "pt"
+            },
+            {
+              "name": "Registre três etapas distintas de uma visita técnica",
+              "href": "/zion-app-network/app/network-field-service-showcase-pt-br.html#service-workflow",
+              "description": "Uma troca fictícia de switch mostra por que a conclusão física não comprova a validação remota nem o aceite escrito do cliente.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo das etapas da visita técnica"
             },
             {
               "name": "Conferência da documentação de campo",
@@ -807,6 +821,13 @@
               "language": "es"
             },
             {
+              "name": "Registre tres etapas distintas de una visita técnica",
+              "href": "/zion-app-network/app/network-field-service-showcase-es.html#service-workflow",
+              "description": "La sustitución ficticia de un conmutador muestra por qué la finalización física no demuestra la validación remota ni la aceptación escrita del cliente.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de etapas de la visita técnica"
+            },
+            {
               "name": "Revisión de la documentación de campo",
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-es.html",
               "description": "Compare identificadores de la obra, fechas, archivos y fotos. Use tres registros ficticios y un modelo de correo para pedir lo que falta antes de la revisión técnica.",
@@ -1126,6 +1147,13 @@
               "language": "fr"
             },
             {
+              "name": "Consignez trois étapes distinctes d’une intervention sur site",
+              "href": "/zion-app-network/app/network-field-service-showcase-fr.html#service-workflow",
+              "description": "Le remplacement fictif d’un commutateur montre pourquoi la fin des travaux sur site ne prouve ni la validation à distance ni l’acceptation écrite du client.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple des étapes d’une intervention"
+            },
+            {
               "name": "Vérifier la documentation de terrain",
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-fr.html",
               "description": "Comparez les identifiants du site, les dates, les fichiers et les photos. Trois dossiers fictifs et un modèle de courriel aident à demander les pièces manquantes avant la revue technique.",
@@ -1443,6 +1471,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-network-operations-evidence-checklist-2026-de.html",
               "description": "Definieren Sie Voraussetzungen, erwartete Prüfungen und Nachweise vor Arbeitsbeginn.",
               "language": "de"
+            },
+            {
+              "name": "Drei Meilensteine eines Vor-Ort-Einsatzes getrennt erfassen",
+              "href": "/zion-app-network/app/network-field-service-showcase-de.html#service-workflow",
+              "description": "Ein fiktiver Switch-Austausch zeigt, warum abgeschlossene Arbeiten vor Ort weder die Fernprüfung noch die schriftliche Kundenabnahme belegen.",
+              "language": "de",
+              "linkLabel": "Beispiel für die Meilensteine eines Einsatzes öffnen"
             },
             {
               "name": "Felddokumentation prüfen",
