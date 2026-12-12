@@ -535,6 +535,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_catalog_replaces_retired_agent_article_with_local_pilot_privacy_checklist(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(catalog, locale, self.models)
+                section = html.split(f'id="start-here-{locale}"', 1)[1].split('</section>', 1)[0]
+                filename = f'app-to-pilot-paths-2026{suffix[locale]}.html'
+                path = f'/zion-app-network/{filename}'
+                links = [a for a in Page(section).find('a') if filename in a['href']]
+                self.assertEqual([a['href'] for a in links], [
+                    guides.ORIGIN + path, path + '#pilot-privacy-title',
+                ])
+                self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']] * 2)
+                self.assertNotIn('enterprise-ai-agent-risk-checklist', section)
+                destination = Page((ROOT / filename).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertIn('pilot-privacy-title', [a.get('id') for a in destination.find('h2')])
+
     def test_catalog_replaces_retired_mining_guide_with_local_sample_review(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         mining = next(g for g in self.models if g['id'] == 'mining-planning')
