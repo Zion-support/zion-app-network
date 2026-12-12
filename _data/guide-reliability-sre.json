@@ -91,6 +91,13 @@
               "source": "https://github.com/Zion-support/zion-ai-incident-runbook",
               "description": "Review procedure requirements: prerequisites, approved commands, expected observations, escalation and recovery. Have an authorized operator check every step; the reference page is not an executable runbook.",
               "language": "en"
+            },
+            {
+              "name": "Compare other industry planning paths",
+              "href": "/zion-app-network/app/network-industry-planning.html#planning-paths",
+              "description": "Return to the planning guide to compare routes for property, teams and IT operations before choosing what to evaluate.",
+              "language": "en",
+              "linkLabel": "Return to industry planning"
             }
           ]
         },
@@ -225,6 +232,13 @@
               "source": "https://github.com/Zion-support/zion-ai-incident-runbook",
               "description": "Revise os requisitos do procedimento: pré-condições, comandos aprovados, observações esperadas, escalonamento e recuperação. Um operador autorizado deve conferir cada etapa; a página de referência não é um procedimento executável.",
               "language": "en"
+            },
+            {
+              "name": "Compare outros caminhos de planejamento por setor",
+              "href": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
+              "description": "Volte ao guia para comparar caminhos para imóveis, equipes e operações de TI antes de escolher o que avaliar.",
+              "language": "pt",
+              "linkLabel": "Voltar ao planejamento por setor"
             }
           ]
         },
@@ -359,6 +373,13 @@
               "source": "https://github.com/Zion-support/zion-ai-incident-runbook",
               "description": "Revise los requisitos del procedimiento: condiciones previas, comandos aprobados, observaciones esperadas, escalado y recuperación. Un operador autorizado debe comprobar cada paso; la referencia no es un procedimiento ejecutable.",
               "language": "en"
+            },
+            {
+              "name": "Compare otras rutas de planificación por sector",
+              "href": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
+              "description": "Vuelva a la guía para comparar rutas para inmuebles, equipos y operaciones de TI antes de decidir qué evaluar.",
+              "language": "es",
+              "linkLabel": "Volver a la planificación por sector"
             }
           ]
         },
@@ -493,6 +514,13 @@
               "source": "https://github.com/Zion-support/zion-ai-incident-runbook",
               "description": "Examinez les prérequis, commandes approuvées, observations attendues, règles d’escalade et de rétablissement. Un opérateur autorisé doit vérifier chaque étape ; la page de référence n’est pas une procédure exécutable.",
               "language": "en"
+            },
+            {
+              "name": "Comparer les autres parcours de planification par secteur",
+              "href": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
+              "description": "Revenez au guide pour comparer les parcours pour l’immobilier, les équipes et l’exploitation informatique avant de choisir quoi évaluer.",
+              "language": "fr",
+              "linkLabel": "Revenir à la planification par secteur"
             }
           ]
         },
@@ -627,6 +655,13 @@
               "source": "https://github.com/Zion-support/zion-ai-incident-runbook",
               "description": "Prüfen Sie Voraussetzungen, freigegebene Befehle, erwartete Beobachtungen, Eskalation und Wiederherstellung. Eine autorisierte Fachkraft muss jeden Schritt prüfen; die Referenzseite ist keine ausführbare Betriebsanweisung.",
               "language": "en"
+            },
+            {
+              "name": "Weitere Planungswege nach Branche vergleichen",
+              "href": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
+              "description": "Kehren Sie zum Leitfaden zurück, um Wege für Immobilien, Teams und IT-Betrieb zu vergleichen, bevor Sie eine Bewertung planen.",
+              "language": "de",
+              "linkLabel": "Zur Branchenplanung zurückkehren"
             }
           ]
         },
