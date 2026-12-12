@@ -287,7 +287,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn('aria-labelledby="equipment-destination-title"', block)
                 self.assertIn('<h2 id="equipment-destination-title">', block)
                 paragraphs = re.findall(r'<p>(.*?)</p>', block)
-                self.assertEqual(len(paragraphs), 3)
+                self.assertEqual(len(paragraphs), 4)
                 for paragraph in paragraphs[:2]:
                     self.assertIn("EX-004", paragraph)
                     self.assertIn("EX-B07", paragraph)
@@ -295,6 +295,11 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 links = Tags()
                 links.feed(paragraphs[2])
                 self.assertEqual(links.link_attributes, [{"href": href, "hreflang": lang}])
+                return_link = Tags()
+                return_link.feed(paragraphs[3])
+                self.assertEqual(return_link.link_attributes, [
+                    {"href": f"field-visit-handoff-2026{suffix}.html#sample-handoff", "hreflang": lang},
+                ])
                 target = Tags()
                 target.feed((ROOT / href.split("#", 1)[0]).read_text(encoding="utf-8"))
                 self.assertEqual(target.html_lang, lang)
