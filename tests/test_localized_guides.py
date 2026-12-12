@@ -903,6 +903,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.count('id="scorecard-pilot-example"'), 1)
                 self.assertLess(target.index('id="scorecard-pilot-example"'), target.index('id="scorecard-form"'))
 
+    def test_scorecard_returns_to_directory_resource_choices_in_the_same_language(self):
+        layout = (ROOT / '_layouts/network_directory.html').read_text()
+        self.assertIn('id="resource-paths-title"', layout)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                name = 'app-selection-evidence-scorecard-2026' + suffix + '.html'
+                tag = guides.UI[locale]['lang']
+                scorecard = (ROOT / name).read_text()
+                href = '/zion-app-network/directory-' + locale + '.html#resource-paths-title'
+                main = scorecard.split('</form>', 1)
+                self.assertNotIn(href, main[0])
+                self.assertEqual([a for a in Page(main[1]).find('a') if a.get('href') == href],
+                                 [{'href': href, 'hreflang': tag}])
+                directory = (ROOT / ('directory-' + locale + '.html')).read_text()
+                self.assertIn('lang: ' + tag + '\n', directory)
+                self.assertIn('scorecard_route: "/zion-app-network/' + name + '"', directory)
+
     def test_scorecard_language_landmark_and_keyboard_skip_are_accessible(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         labels = {'en': 'Languages', 'pt': 'Idiomas', 'es': 'Idiomas',
