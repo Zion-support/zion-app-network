@@ -741,6 +741,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(card.find('li')), 3)
                 self.assertEqual(card.find('form') + card.find('input'), [])
 
+    def test_before_closure_links_to_local_written_missing_evidence_request(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                page = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
+                related = f'field-documentation-readiness{suffix}.html'
+                block = page.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
+                self.assertEqual(Page(block).find('a'), [
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
+                    {'href': f'{related}#pedido-titulo', 'hreflang': lang},
+                ])
+                self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
+                destination = Page((ROOT / related).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
+                                 [{'id': 'pedido-titulo'}])
+
     def test_tape_service_example_links_to_the_local_report(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
