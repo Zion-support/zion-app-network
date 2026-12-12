@@ -432,8 +432,8 @@
         {
           "id": "insurance-evidence-hub",
           "route": "insurance",
-          "title": "Insurance resource evidence",
-          "description": "Check what an insurance resource actually does, which evidence is available and what still needs review before use.",
+          "title": "Verify what an app actually does",
+          "description": "Use the verification guide to distinguish a documented idea from a usable tool, record the evidence and decide what to check before a pilot.",
           "label": "Open the app verification guide"
         },
         {
@@ -670,8 +670,8 @@
         {
           "id": "insurance-evidence-hub",
           "route": "insurance",
-          "title": "Evidências de recursos de seguros",
-          "description": "Confira o que um recurso de seguros realmente faz, as evidências disponíveis e os pontos que precisam de revisão antes do uso.",
+          "title": "Verifique o que um app realmente faz",
+          "description": "Use o guia para distinguir uma ideia documentada de uma ferramenta que pode ser usada, registrar as evidências e decidir o que verificar antes de um piloto.",
           "label": "Abrir o guia de verificação de apps"
         },
         {
@@ -908,8 +908,8 @@
         {
           "id": "insurance-evidence-hub",
           "route": "insurance",
-          "title": "Evidencias de recursos de seguros",
-          "description": "Compruebe qué hace realmente un recurso de seguros, las evidencias disponibles y los puntos que deben revisarse antes de usarlo.",
+          "title": "Compruebe qué hace realmente una aplicación",
+          "description": "Use la guía para distinguir una idea documentada de una herramienta que se puede usar, registrar las evidencias y decidir qué comprobar antes de un piloto.",
           "label": "Abrir la guía de verificación de apps"
         },
         {
@@ -1146,8 +1146,8 @@
         {
           "id": "insurance-evidence-hub",
           "route": "insurance",
-          "title": "Preuves des ressources d’assurance",
-          "description": "Vérifiez les fonctions réelles d’une ressource d’assurance, les preuves disponibles et les points à revoir avant utilisation.",
+          "title": "Vérifiez ce qu’une application fait vraiment",
+          "description": "Le guide vous aide à distinguer une idée documentée d’un outil utilisable, à consigner les preuves et à choisir les vérifications à faire avant un pilote.",
           "label": "Ouvrir le guide de vérification des apps"
         },
         {
@@ -1384,8 +1384,8 @@
         {
           "id": "insurance-evidence-hub",
           "route": "insurance",
-          "title": "Nachweise zu Versicherungsressourcen",
-          "description": "Prüfen Sie die tatsächlichen Funktionen einer Versicherungsressource, vorhandene Nachweise und offene Prüfpunkte vor der Nutzung.",
+          "title": "Prüfen Sie, was eine App tatsächlich kann",
+          "description": "Der Leitfaden hilft, eine dokumentierte Idee von einem nutzbaren Werkzeug zu unterscheiden, Nachweise festzuhalten und die Prüfungen vor einem Pilotversuch festzulegen.",
           "label": "Leitfaden zur App-Prüfung öffnen"
         },
         {
