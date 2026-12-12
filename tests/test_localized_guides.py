@@ -1369,6 +1369,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 plan = next(card for card in cards if 'href="' + guides.ORIGIN + expected_path + '"' in card)
                 self.assertEqual('class="language-note"' in plan, locale in {'es', 'fr', 'de'})
 
+    def test_cost_example_links_to_a_local_operational_review_plan(self):
+        guide = next(g for g in self.models if g['id'] == 'calculator-planning')
+        labels = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                prefix = '/' if locale == 'en' else f'/{locale}/'
+                href = guides.ORIGIN + prefix + 'apps/operational-planning-tools.html#worked-example'
+                html = guides.render(guide, locale, self.models)
+                section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
+                links = Page(section).find('a')
+                self.assertEqual(len(links), 3)
+                self.assertIn('roi-calculator/', links[0]['href'])
+                self.assertTrue(links[1]['href'].endswith('/plans/'))
+                self.assertEqual(links[2], {'href': href, 'hreflang': guides.UI[locale]['lang']})
+                model = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'more-planning')
+                labels.add(model['resources'][-1]['linkLabel'])
+                self.assertIn(guides.comparison_table(model['table']), section)
+        self.assertEqual(len(labels), len(guides.LOCALES))
+
     def test_planning_cost_example_compares_the_same_period_in_each_locale(self):
         guide = next(g for g in self.models if g['id'] == 'calculator-planning')
         captions = set()
