@@ -1401,7 +1401,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 expected_link = {'href': handoff + '#checklist-title', 'hreflang': lang}
                 evidence = f'app-network-batch57-sept27{suffix}.html'
                 expected_return = {'href': evidence + '#incident-evidence', 'hreflang': lang}
-                self.assertEqual(Page(example).find('a'), [expected_link, expected_return])
+                checklist = f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                acceptance_anchor = 'acceptance-pending-example'
+                acceptance = {'href': checklist + '#' + acceptance_anchor, 'hreflang': lang}
+                self.assertEqual(Page(example).find('a'), [expected_link, acceptance, expected_return])
+                destination = Page((ROOT / checklist).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([h['id'] for h in destination.find('h3')
+                                  if h.get('id') == acceptance_anchor], [acceptance_anchor])
                 evidence_page = Page((ROOT / evidence).read_text())
                 self.assertEqual(evidence_page.find('html')[0]['lang'], lang)
                 self.assertEqual([s['id'] for s in evidence_page.find('section')
