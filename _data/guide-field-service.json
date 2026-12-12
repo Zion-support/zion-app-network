@@ -92,6 +92,13 @@
               "description": "Before closing the report, record what is missing, who owns it and when they can update the team. An open item is not customer acceptance.",
               "language": "en",
               "linkLabel": "Open the fictional incomplete-evidence example"
+            },
+            {
+              "name": "Record site departure separately from acceptance",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#departure-example-title",
+              "description": "A technician may leave while an acceptance item is still open. This example shows how to record departure without closing the client’s review.",
+              "language": "en",
+              "linkLabel": "Open the site-departure example"
             }
           ]
         },
@@ -298,6 +305,13 @@
               "description": "Antes de fechar o relatório, registre o que falta, quem vai resolver a pendência e quando pode atualizar a equipe. Uma pendência não equivale ao aceite do cliente.",
               "language": "pt",
               "linkLabel": "Abrir o exemplo fictício de evidência incompleta"
+            },
+            {
+              "name": "Registre a saída do local sem confundir com aceite",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#departure-example-title",
+              "description": "O técnico pode sair enquanto uma pendência de aceite continua aberta. Veja como registrar a saída sem encerrar a revisão pelo cliente.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de saída da visita"
             }
           ]
         },
@@ -504,6 +518,13 @@
               "description": "Antes de cerrar el informe, anote lo que falta, quién resolverá la cuestión y cuándo podrá informar al equipo. Una incidencia pendiente no equivale a la aceptación del cliente.",
               "language": "es",
               "linkLabel": "Abrir el ejemplo ficticio de evidencia incompleta"
+            },
+            {
+              "name": "Registre la salida por separado de la aceptación",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#departure-example-title",
+              "description": "El técnico puede salir mientras queda un punto de aceptación pendiente. Vea cómo registrar la salida sin cerrar la revisión del cliente.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de salida de la visita"
             }
           ]
         },
@@ -710,6 +731,13 @@
               "description": "Avant de clôturer le compte rendu, notez ce qui manque, la personne responsable et la date de la prochaine mise à jour. Un point en suspens ne vaut pas acceptation du client.",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple fictif de preuve incomplète"
+            },
+            {
+              "name": "Distinguer le départ du site de l’acceptation",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#departure-example-title",
+              "description": "Le technicien peut quitter les lieux alors qu’un point d’acceptation reste ouvert. Voyez comment consigner son départ sans clore la revue du client.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de départ du site"
             }
           ]
         },
@@ -916,6 +944,13 @@
               "description": "Halten Sie vor Abschluss des Berichts fest, was fehlt, wer zuständig ist und wann das Team eine Rückmeldung erhält. Ein offener Punkt gilt nicht als Kundenabnahme.",
               "language": "de",
               "linkLabel": "Fiktives Beispiel für fehlende Nachweise öffnen"
+            },
+            {
+              "name": "Abfahrt und Abnahme getrennt erfassen",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#departure-example-title",
+              "description": "Die Fachkraft kann den Standort verlassen, obwohl ein Abnahmepunkt noch offen ist. Das Beispiel zeigt, wie Sie die Abfahrt festhalten, ohne die Kundenprüfung abzuschließen.",
+              "language": "de",
+              "linkLabel": "Beispiel zum Verlassen des Standorts öffnen"
             }
           ]
         },
