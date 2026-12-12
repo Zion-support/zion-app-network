@@ -741,6 +741,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(card.find('li')), 3)
                 self.assertEqual(card.find('form') + card.find('input'), [])
 
+    def test_before_closure_links_to_local_written_missing_evidence_request(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                page = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
+                related = f'field-documentation-readiness{suffix}.html'
+                block = page.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
+                self.assertEqual(Page(block).find('a'), [
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
+                    {'href': f'{related}#pedido-titulo', 'hreflang': lang},
+                ])
+                self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
+                destination = Page((ROOT / related).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
+                                 [{'id': 'pedido-titulo'}])
+
     def test_tape_service_example_links_to_the_local_report(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
@@ -935,7 +953,6 @@ class LocalizedGuideTests(unittest.TestCase):
                 planning = f'https://ziontechgroup.com{prefix}/apps/'
                 self.assertEqual(html.count(f'<a href="{catalog}">Apps</a>'), 1)
                 self.assertNotIn(planning, [a['href'] for a in page.find('a')])
-
     def test_completion_report_and_closeout_evidence_link_to_the_corresponding_sections(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
@@ -952,7 +969,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 links = [a for a in report.find('a') if checklist_name in a['href']]
                 self.assertEqual(links, [{'href': checklist_name + '#before-closure', 'hreflang': lang}])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
-                self.assertEqual(Page(closure).find('a'), [{'href': report_name + '#report', 'hreflang': lang}])
+                self.assertEqual(Page(closure).find('a'), [
+                    {'href': report_name + '#report', 'hreflang': lang},
+                    {'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': lang},
+                ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
     def test_completion_pack_has_incident_timing_example_in_every_locale(self):
