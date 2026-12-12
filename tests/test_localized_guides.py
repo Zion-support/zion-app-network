@@ -512,14 +512,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 report = Page((ROOT / report_path).read_text())
                 self.assertEqual(report.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertIn('report', [a.get('id') for a in report.find('section') + report.find('h2')])
-                report_anchor = '' if locale == 'en' else '#report'
                 self.assertEqual([a['href'] for a in section.find('a')], [
-                    f'{guides.ORIGIN}/zion-app-network/{report_path}{report_anchor}',
+                    f'{guides.ORIGIN}/zion-app-network/{report_path}#report',
                     f'{guides.ORIGIN}{prefix}/discovery/#dq',
                 ])
-                if locale != 'en':
-                    self.assertEqual([a['hreflang'] for a in section.find('a')],
-                                     [guides.UI[locale]['lang']] * 2)
+                self.assertEqual([a['hreflang'] for a in section.find('a')],
+                                 [guides.UI[locale]['lang']] * 2)
 
     def test_service_request_rack_preparation_reaches_the_local_checklist(self):
         model = next(g for g in self.models if g['id'] == 'service-request')
