@@ -207,6 +207,13 @@
           "intro": "These collections describe ideas and evaluation paths. Follow each resource’s capability statement before considering a pilot.",
           "resources": [
             {
+              "name": "Choose a planning path by industry",
+              "href": "/zion-app-network/app/network-industry-planning.html#planning-paths",
+              "description": "Start with the planning task: property and facilities, teams and workplace, or IT operations and reliability.",
+              "language": "en",
+              "linkLabel": "Open the industry planning paths"
+            },
+            {
               "name": "Green energy and education",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase.html",
               "description": "Review energy and learning concepts, their inputs and possible evaluation steps.",
@@ -518,6 +525,13 @@
           "intro": "Estas coleções apresentam ideias e caminhos de avaliação. Confira a capacidade declarada de cada recurso antes de considerar um piloto.",
           "resources": [
             {
+              "name": "Escolha um caminho de planejamento por setor",
+              "href": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
+              "description": "Comece pelo que precisa planejar: imóveis e instalações, equipes e ambiente de trabalho ou operações e confiabilidade de TI.",
+              "language": "pt",
+              "linkLabel": "Abrir os caminhos de planejamento por setor"
+            },
+            {
               "name": "Energia sustentável e educação",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase-pt-br.html",
               "description": "Revise conceitos de energia e aprendizagem, suas entradas e possíveis etapas de avaliação.",
@@ -827,6 +841,13 @@
           "title": "Explore las colecciones traducidas",
           "intro": "Estas colecciones presentan ideas y rutas de evaluación. Compruebe la capacidad declarada de cada recurso antes de considerar un piloto.",
           "resources": [
+            {
+              "name": "Elija un camino de planificación por sector",
+              "href": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
+              "description": "Empiece por lo que necesita planificar: inmuebles e instalaciones, equipos y entorno de trabajo u operaciones y fiabilidad de TI.",
+              "language": "es",
+              "linkLabel": "Abrir los caminos de planificación por sector"
+            },
             {
               "name": "Energía sostenible y educación",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase-es.html",
@@ -1138,6 +1159,13 @@
           "intro": "Ces collections présentent des idées et des parcours d’évaluation. Vérifiez les capacités déclarées de chaque ressource avant d’envisager un pilote.",
           "resources": [
             {
+              "name": "Choisir un parcours de planification par secteur",
+              "href": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
+              "description": "Partez du besoin : immobilier et installations, équipes et environnement de travail, ou exploitation et fiabilité informatiques.",
+              "language": "fr",
+              "linkLabel": "Ouvrir les parcours de planification par secteur"
+            },
+            {
               "name": "Énergie durable et éducation",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase-fr.html",
               "description": "Examinez des concepts d’énergie et d’apprentissage, leurs données d’entrée et les étapes d’évaluation possibles.",
@@ -1447,6 +1475,13 @@
           "title": "Übersetzte Sammlungen entdecken",
           "intro": "Diese Sammlungen beschreiben Ideen und Bewertungswege. Prüfen Sie die angegebenen Funktionen jeder Ressource, bevor Sie einen Piloten erwägen.",
           "resources": [
+            {
+              "name": "Einen Planungsweg nach Branche wählen",
+              "href": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
+              "description": "Beginnen Sie mit der Aufgabe: Immobilien und Einrichtungen, Teams und Arbeitsumgebung oder IT-Betrieb und Zuverlässigkeit.",
+              "language": "de",
+              "linkLabel": "Planungswege nach Branche öffnen"
+            },
             {
               "name": "Nachhaltige Energie und Bildung",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-green-energy-education-showcase-de.html",
