@@ -45,6 +45,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-availability-example",
               "language": "en",
               "linkLabel": "See the equipment availability example"
+            },
+            {
+              "name": "Check what is still needed for a field visit",
+              "description": "Once you know what to inspect, review the site, access, time window and tests before asking about technician availability.",
+              "href": "/zion-app-network/app/network-field-service-showcase.html#service-intake",
+              "language": "en",
+              "linkLabel": "Open the field-service intake checklist"
             }
           ]
         },
@@ -199,6 +206,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
               "language": "pt",
               "linkLabel": "Ver o exemplo de disponibilidade de equipamentos"
+            },
+            {
+              "name": "Confira o que ainda falta para a visita técnica",
+              "description": "Depois de definir o que inspecionar, confira local, acesso, janela e testes antes de consultar a disponibilidade do técnico.",
+              "href": "/zion-app-network/app/network-field-service-showcase-pt-br.html#service-intake",
+              "language": "pt",
+              "linkLabel": "Abrir o checklist de solicitação de serviço em campo"
             }
           ]
         },
@@ -353,6 +367,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-availability-example",
               "language": "es",
               "linkLabel": "Ver el ejemplo de disponibilidad de equipos"
+            },
+            {
+              "name": "Compruebe qué falta para la visita técnica",
+              "description": "Una vez definido qué inspeccionar, revise el lugar, el acceso, la franja horaria y las pruebas antes de consultar la disponibilidad del técnico.",
+              "href": "/zion-app-network/app/network-field-service-showcase-es.html#service-intake",
+              "language": "es",
+              "linkLabel": "Abrir la lista de comprobación de la solicitud de campo"
             }
           ]
         },
@@ -507,6 +528,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-availability-example",
               "language": "fr",
               "linkLabel": "Voir l’exemple de disponibilité du matériel"
+            },
+            {
+              "name": "Vérifier les éléments manquants avant la visite",
+              "description": "Une fois le périmètre de l’inspection défini, vérifiez le site, l’accès, le créneau et les tests avant de demander les disponibilités d’un technicien.",
+              "href": "/zion-app-network/app/network-field-service-showcase-fr.html#service-intake",
+              "language": "fr",
+              "linkLabel": "Ouvrir la liste de préparation de l’intervention"
             }
           ]
         },
@@ -661,6 +689,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
               "language": "de",
               "linkLabel": "Beispiel zur Geräteverfügbarkeit ansehen"
+            },
+            {
+              "name": "Prüfen, was für den Vor-Ort-Einsatz noch fehlt",
+              "description": "Prüfen Sie nach der Festlegung des Prüfumfangs Standort, Zugang, Zeitfenster und Tests, bevor Sie nach der Verfügbarkeit einer Fachkraft fragen.",
+              "href": "/zion-app-network/app/network-field-service-showcase-de.html#service-intake",
+              "language": "de",
+              "linkLabel": "Checkliste für die Vor-Ort-Anfrage öffnen"
             }
           ]
         },
