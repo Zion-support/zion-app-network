@@ -165,6 +165,12 @@
               "source": "https://github.com/Zion-support/water-usage-optimizer",
               "description": "Review water-use evidence using meter boundaries, time periods and a relevant output measure. Investigate suspected leaks through authorized inspection; a resource description does not prove real-time detection or measured savings.",
               "language": "en"
+            },
+            {
+              "name": "When a meter reading is missing",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase.html#energy",
+              "description": "If the meter and measurement boundaries match but one day is missing, compare the three-day example. It shows how to record coverage without treating the missing reading as zero.",
+              "linkLabel": "Read the missing-reading example"
             }
           ],
           "table": {
@@ -348,6 +354,12 @@
               "source": "https://github.com/Zion-support/water-usage-optimizer",
               "description": "Revise evidências de consumo de água com limites de medição, períodos e uma medida pertinente de produção. Investigue suspeitas de vazamento por inspeção autorizada; uma descrição não comprova detecção em tempo real nem economia medida.",
               "language": "en"
+            },
+            {
+              "name": "Quando falta uma leitura do medidor",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-pt-br.html#energy",
+              "description": "Se o medidor e o perímetro forem os mesmos, mas faltar um dia, veja o exemplo de três dias. Ele mostra como registrar a cobertura sem tratar a leitura ausente como zero.",
+              "linkLabel": "Ver o exemplo de leitura ausente"
             }
           ],
           "table": {
@@ -531,6 +543,12 @@
               "source": "https://github.com/Zion-support/water-usage-optimizer",
               "description": "Revise las pruebas de consumo de agua con límites de medición, periodos y una medida de producción pertinente. Investigue posibles fugas mediante inspección autorizada; una descripción no demuestra detección en tiempo real ni ahorro medido.",
               "language": "en"
+            },
+            {
+              "name": "Cuando falta una lectura del contador",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-es.html#energy",
+              "description": "Si se mantienen el contador y el perímetro de medición, pero falta un día, consulte el ejemplo de tres días. Muestra cómo registrar la cobertura sin contar la lectura ausente como cero.",
+              "linkLabel": "Ver el ejemplo de lectura ausente"
             }
           ],
           "table": {
@@ -714,6 +732,12 @@
               "source": "https://github.com/Zion-support/water-usage-optimizer",
               "description": "Examinez les consommations d’eau avec périmètres de comptage, périodes et mesure de production pertinente. Faites examiner les fuites suspectées par une inspection autorisée ; une description ne prouve ni détection en temps réel ni économies mesurées.",
               "language": "en"
+            },
+            {
+              "name": "Quand un relevé de compteur manque",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-fr.html#energy",
+              "description": "Si le compteur et le périmètre de mesure restent identiques mais qu’une journée manque, consultez l’exemple sur trois jours. Il montre comment consigner la couverture sans compter le relevé manquant comme zéro.",
+              "linkLabel": "Voir l’exemple de relevé manquant"
             }
           ],
           "table": {
@@ -897,6 +921,12 @@
               "source": "https://github.com/Zion-support/water-usage-optimizer",
               "description": "Prüfen Sie Wasserverbrauchsnachweise mit Messgrenzen, Zeiträumen und einer passenden Produktionsgröße. Lassen Sie vermutete Lecks autorisiert untersuchen; eine Ressourcenbeschreibung belegt weder Echtzeiterkennung noch gemessene Einsparungen.",
               "language": "en"
+            },
+            {
+              "name": "Wenn ein Zählerwert fehlt",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-de.html#energy",
+              "description": "Wenn Zähler und Messgrenzen gleich bleiben, aber ein Tag fehlt, hilft das Drei-Tage-Beispiel. Es zeigt, wie Sie die Datenabdeckung festhalten, ohne den fehlenden Messwert als null zu zählen.",
+              "linkLabel": "Beispiel für einen fehlenden Messwert lesen"
             }
           ],
           "table": {

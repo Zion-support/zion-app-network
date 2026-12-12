@@ -2463,6 +2463,26 @@ class LocalizedGuideTests(unittest.TestCase):
                     if sibling['id']!=model['id'] and (sibling.get('showInRelatedGuides', True) or sibling['id'] in model.get('relatedGuideIds', [])):
                         self.assertIn(guides.route(sibling,locale),hrefs)
 
+    def test_meter_baseline_opens_the_local_missing_reading_example(self):
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        energy = next(g for g in self.models if g['id'] == 'green-education')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                html = guides.render(people, locale, self.models)
+                source = html.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
+                target_href = guides.route(energy, locale) + '#energy'
+                self.assertEqual([a for a in Page(source).find('a') if a['href'] == target_href],
+                                 [{'href': target_href, 'hreflang': lang}])
+                self.assertEqual(len(Page(source).find('article')), 6)
+                self.assertEqual(len(Page(source).find('table')), 1)
+                dest = guides.render(energy, locale, self.models)
+                self.assertEqual(Page(dest).find('html')[0]['lang'], lang)
+                target = dest.split('id="energy"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(len(Page(target).find('table')), 1)
+                back = guides.ORIGIN + guides.route(people, locale) + '#energy-water'
+                self.assertEqual([a['href'] for a in Page(target).find('a')].count(back), 1)
+
     def test_preserved_portuguese_paths_and_new_family_discovery(self):
         ids={'reliability-sre','people-energy','q4-showcase','real-estate'}
         hub=next(g for g in self.models if g['id']=='catalog-navigation')
