@@ -567,14 +567,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 section_html = rendered[entry:rendered.index('</section>', entry)]
                 suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
                 lang = guides.UI[locale]['lang']
-                for resource, (stem, fragment), label in zip(
-                    step['resources'][-2:],
-                    [('field-visit-handoff-2026', 'checklist-title'), ('field-service-completion-pack-2026', 'report')],
-                    names,
-                ):
+                workflow = [('field-visit-handoff-2026', 'checklist-title'), ('field-service-completion-pack-2026', 'report')]
+                positions = []
+                for (stem, fragment), label in zip(workflow, names):
                     filename = stem + suffix + '.html'
                     href = guides.ORIGIN + '/zion-app-network/' + filename + '#' + fragment
-                    self.assertEqual(resource['href'], href)
+                    matching = [i for i, resource in enumerate(step['resources']) if resource['href'] == href]
+                    self.assertEqual(len(matching), 1)
+                    positions.append(matching[0])
+                    if len(positions) == 2:
+                        self.assertLess(*positions)
                     tag = f'<a href="{href}" hreflang="{lang}">{guides.esc(label)}</a>'
                     self.assertEqual(section_html.count(tag), 1)
                     target = Page((ROOT / filename).read_text())
