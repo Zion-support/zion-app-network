@@ -582,6 +582,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destination.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertIn('pilot-privacy-title', [a.get('id') for a in destination.find('h2')])
 
+    def test_mining_sample_review_returns_to_the_matching_resource_collection(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        mining = next(g for g in self.models if g['id'] == 'mining-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(mining, locale, self.models)
+                sample = html.split('id="sample-coverage"', 1)[1].split('</section>', 1)[0]
+                links = Page(sample).find('a')
+                section_id = f'resource-path-{locale}'
+                expected = guides.route(catalog, locale) + '#' + section_id
+                self.assertEqual(len(links), 2)
+                self.assertEqual(links[0], {'href': expected, 'hreflang': guides.UI[locale]['lang']})
+                self.assertTrue(links[1]['href'].endswith('CATALOG-MINING.md'))
+                self.assertEqual(links[1]['hreflang'], 'en')
+                catalog_html = guides.render(catalog, locale, self.models)
+                section = catalog_html.split(f'id="{section_id}"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.route(mining, locale) + '#sample-coverage',
+                              [a['href'] for a in Page(section).find('a')])
+
     def test_catalog_replaces_retired_mining_guide_with_local_sample_review(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         mining = next(g for g in self.models if g['id'] == 'mining-planning')
