@@ -494,6 +494,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
                 self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
 
+    def test_completion_report_opens_the_local_return_discrepancy_section(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source_name = f'field-service-completion-pack-2026{suffix}.html'
+                target_name = f'asset-return-verification-guide{suffix}.html'
+                source = (ROOT / source_name).read_text()
+                target = (ROOT / target_name).read_text()
+                self.assertEqual(Page(source).find('html')[0]['lang'], lang)
+                self.assertEqual(Page(target).find('html')[0]['lang'], lang)
+                self.assertEqual(source.count('id="report"'), 1)
+                report = source.split('id="report"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(report).find('a') if target_name in a.get('href', '')]
+                self.assertEqual(links, [{'href': f'/zion-app-network/{target_name}#verify-return',
+                                          'hreflang': lang}])
+                self.assertEqual(target.count('id="verify-return"'), 1)
+                returns = target.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(returns).find('h2'), [{'id': 'verify-return-title'}])
+                self.assertIn({'href': f'/zion-app-network/{source_name}#report', 'hreflang': lang},
+                              Page(returns).find('a'))
+
     def test_completion_opens_the_local_written_evidence_request(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
