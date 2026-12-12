@@ -18,6 +18,31 @@
           "id": "starting-point",
           "title": "Choose a starting point",
           "intro": "Choose one request type. Identify who reviews each submission and what evidence shows it reached the correct queue.",
+          "table": {
+            "caption": "Fictional acceptance test: three cases before connecting a live queue",
+            "columns": [
+              "Synthetic case",
+              "Expected evidence",
+              "Fail if"
+            ],
+            "rows": [
+              [
+                "R-01 · Complete request",
+                "One draft is visible to the designated reviewer in the test queue.",
+                "It goes to a different queue or creates more than one work item."
+              ],
+              [
+                "R-02 · Missing required information",
+                "The request stays pending; the reviewer sees what must be clarified.",
+                "It is routed as ready for work."
+              ],
+              [
+                "R-01 · Same request repeated",
+                "The reviewer can see the repeat and there is still just one work item.",
+                "It opens a second task."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Start with free online Discovery",
@@ -200,6 +225,31 @@
           "id": "starting-point",
           "title": "Escolha um ponto de partida",
           "intro": "Escolha um tipo de solicitação. Identifique quem revisa cada envio e como comprovar que ele chegou à fila correta.",
+          "table": {
+            "caption": "Teste de aceite fictício: três casos antes de conectar uma fila real",
+            "columns": [
+              "Caso fictício",
+              "Evidência esperada",
+              "Não passa se"
+            ],
+            "rows": [
+              [
+                "R-01 · Solicitação completa",
+                "Um rascunho aparece na fila de teste para a pessoa responsável pela revisão.",
+                "Vai para outra fila ou gera mais de uma tarefa."
+              ],
+              [
+                "R-02 · Informação obrigatória ausente",
+                "A solicitação fica pendente e quem revisa vê o que precisa ser esclarecido.",
+                "É encaminhada como pronta para execução."
+              ],
+              [
+                "R-01 · Mesma solicitação repetida",
+                "Quem revisa vê a repetição; continua existindo só uma tarefa.",
+                "É criada uma segunda tarefa."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Comece pelo Discovery gratuito",
@@ -382,6 +432,31 @@
           "id": "starting-point",
           "title": "Elige un punto de partida",
           "intro": "Elige un tipo de solicitud. Identifica quién revisa cada envío y cómo comprobar que llegó a la cola correcta.",
+          "table": {
+            "caption": "Prueba de aceptación ficticia: tres casos antes de conectar una cola real",
+            "columns": [
+              "Caso ficticio",
+              "Evidencia esperada",
+              "No supera la prueba si"
+            ],
+            "rows": [
+              [
+                "R-01 · Solicitud completa",
+                "Un borrador aparece en la cola de prueba para la persona encargada de revisarlo.",
+                "Va a otra cola o genera más de una tarea."
+              ],
+              [
+                "R-02 · Falta un dato obligatorio",
+                "La solicitud queda pendiente y quien la revisa ve qué debe aclararse.",
+                "Se envía como lista para ejecutar."
+              ],
+              [
+                "R-01 · Misma solicitud repetida",
+                "Quien revisa ve la repetición y sigue habiendo una sola tarea.",
+                "Se abre una segunda tarea."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Empiece con Discovery gratuito",
@@ -564,6 +639,31 @@
           "id": "starting-point",
           "title": "Choisir un point de départ",
           "intro": "Choisissez un type de demande. Identifiez qui examine chaque formulaire et comment vérifier qu’il arrive dans la bonne file.",
+          "table": {
+            "caption": "Test d’acceptation fictif : trois cas avant de connecter une file réelle",
+            "columns": [
+              "Cas fictif",
+              "Preuve attendue",
+              "Échec si"
+            ],
+            "rows": [
+              [
+                "R-01 · Demande complète",
+                "Un brouillon apparaît dans la file de test pour la personne chargée de la revue.",
+                "Il arrive dans la mauvaise file ou crée plusieurs tâches."
+              ],
+              [
+                "R-02 · Donnée obligatoire manquante",
+                "La demande reste en attente ; la personne chargée de la revue voit le point à préciser.",
+                "Elle est transmise comme prête à être traitée."
+              ],
+              [
+                "R-01 · Même demande reçue deux fois",
+                "La personne chargée de la revue voit le doublon et il n’existe toujours qu’une tâche.",
+                "Une seconde tâche est créée."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Commencez par Discovery gratuit",
@@ -746,6 +846,31 @@
           "id": "starting-point",
           "title": "Einen Einstieg wählen",
           "intro": "Wählen Sie eine Anfrageart. Legen Sie fest, wer jede Einreichung prüft und wie sich die korrekte Zuordnung nachweisen lässt.",
+          "table": {
+            "caption": "Fiktiver Abnahmetest: drei Fälle vor Anbindung einer produktiven Warteschlange",
+            "columns": [
+              "Fiktiver Fall",
+              "Erwarteter Nachweis",
+              "Fehlgeschlagen, wenn"
+            ],
+            "rows": [
+              [
+                "R-01 · Vollständige Anfrage",
+                "Ein Entwurf ist in der Testwarteschlange für die zuständige prüfende Person sichtbar.",
+                "Er landet in der falschen Warteschlange oder erzeugt mehrere Aufgaben."
+              ],
+              [
+                "R-02 · Pflichtangabe fehlt",
+                "Die Anfrage bleibt offen; die prüfende Person sieht, was geklärt werden muss.",
+                "Sie wird als ausführungsbereit weitergeleitet."
+              ],
+              [
+                "R-01 · Dieselbe Anfrage erneut",
+                "Die prüfende Person sieht die Wiederholung. Es bleibt bei einer Aufgabe.",
+                "Eine zweite Aufgabe entsteht."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Mit dem kostenlosen Discovery-Check beginnen",
