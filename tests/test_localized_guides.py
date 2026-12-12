@@ -442,6 +442,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual([h['id'] for h in target.find('h3') if h.get('id') == 'departure-example-title'], ['departure-example-title'])
 
+    def test_service_request_opens_local_written_evidence_request(self):
+        request = next(g for g in self.models if g['id'] == 'service-request')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'field-documentation-readiness' + suffix + '.html'
+                href = guides.ORIGIN + '/zion-app-network/' + filename + '#pedido-titulo'
+                section = guides.render(request, locale, self.models).split('id="prepare-quote"', 1)[1].split('</section>', 1)[0]
+                links = Page(section).find('a')
+                direct = [a for a in links if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                checklist = [a for a in links if 'operations-evidence-checklist' in a['href']]
+                self.assertEqual(len(checklist), 1)
+                self.assertLess(links.index(checklist[0]), links.index(direct[0]))
+                target = Page((ROOT / filename).read_text())
+                self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == 'pedido-titulo'], ['pedido-titulo'])
+
     def test_govtech_inspection_opens_the_local_field_documentation_example(self):
         govtech = next(g for g in self.models if g['id'] == 'govtech')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}

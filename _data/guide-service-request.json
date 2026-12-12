@@ -55,6 +55,13 @@
               "language": "en"
             },
             {
+              "name": "Ask in writing for a missing record",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+              "description": "When an agreed photo or checklist is absent, name the missing item, who should provide it and when the evidence is needed. Keep the item open until it is reviewed.",
+              "language": "en",
+              "linkLabel": "Open the written request example"
+            },
+            {
               "name": "Service cost planner",
               "description": "Build a local planning scenario from supplier fees, labor, equipment, taxes, travel, freight and import costs. Compare markup and margin, then review the supporting evidence before a quotation.",
               "href": "https://ziontechgroup.com/quote-builder-ai/",
@@ -162,6 +169,13 @@
               "description": "Especifique verificações autorizadas, resultados esperados, fotografias ou registros permitidos, responsável por escalonamento e condições de parada. Referencie dados sensíveis no sistema de serviço autorizado, sem copiar senhas ou dados irrestritos de produção para uma demonstração.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html",
               "language": "pt"
+            },
+            {
+              "name": "Peça por escrito uma evidência que falta",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+              "description": "Se uma foto ou checklist combinado estiver faltando, indique o item, quem deve entregá-lo e até quando. Mantenha a pendência aberta até a revisão.",
+              "language": "pt",
+              "linkLabel": "Abrir o modelo de pedido escrito"
             },
             {
               "name": "Planejador de custos de serviço",
@@ -273,6 +287,13 @@
               "language": "es"
             },
             {
+              "name": "Solicite por escrito la evidencia que falta",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+              "description": "Si falta una foto o una lista acordada, indique qué falta, quién debe aportarlo y para cuándo. Mantenga la incidencia abierta hasta la revisión.",
+              "language": "es",
+              "linkLabel": "Abrir el modelo de solicitud escrita"
+            },
+            {
               "name": "Planificador de costes de servicio",
               "description": "Prepare un escenario local con costes de proveedor, mano de obra, equipos, impuestos, desplazamiento, transporte e importación. Compare recargo sobre coste y margen y revise las evidencias antes de cotizar.",
               "href": "https://ziontechgroup.com/quote-builder-ai/es/",
@@ -382,6 +403,13 @@
               "language": "fr"
             },
             {
+              "name": "Demander par écrit un justificatif manquant",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+              "description": "S’il manque une photo ou une liste convenue, précisez l’élément, la personne qui doit le fournir et le délai. Gardez le point ouvert jusqu’à la revue.",
+              "language": "fr",
+              "linkLabel": "Ouvrir le modèle de demande écrite"
+            },
+            {
               "name": "Planificateur de coûts de service",
               "description": "Préparez un scénario local avec les coûts du fournisseur, de main-d’œuvre, de matériel, de taxes, de déplacement, de transport et d’importation. Comparez majoration et marge, puis examinez les justificatifs avant un devis.",
               "href": "https://ziontechgroup.com/quote-builder-ai/fr/",
@@ -489,6 +517,13 @@
               "description": "Definieren Sie autorisierte Prüfungen, erwartete Ergebnisse, erlaubte Fotos oder Protokolle, Eskalationsverantwortliche und Abbruchbedingungen. Verweisen Sie für sensible Unterlagen auf das freigegebene Servicesystem, statt Passwörter oder unbeschränkte Produktionsdaten in eine Demonstration zu kopieren.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-operations-evidence-checklist-2026-de.html",
               "language": "de"
+            },
+            {
+              "name": "Fehlenden Nachweis schriftlich anfordern",
+              "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+              "description": "Fehlt ein vereinbartes Foto oder eine Checkliste, nennen Sie den fehlenden Nachweis, die zuständige Person und den Termin. Lassen Sie den Punkt bis zur Prüfung offen.",
+              "language": "de",
+              "linkLabel": "Beispiel für eine schriftliche Nachfrage öffnen"
             },
             {
               "name": "Planer für Servicekosten",
