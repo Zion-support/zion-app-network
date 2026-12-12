@@ -2592,5 +2592,24 @@ class LocalizedGuideTests(unittest.TestCase):
                               Page(sample).find('a'))
 
 
+    def test_operations_hub_maintenance_card_opens_local_controlled_change(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                hub = (ROOT / f'app-network-operations-reliability-2026{suffix}.html').read_text()
+                sre = f'app-network-batch57-sept27{suffix}.html'
+                href = sre + '#controlled-change'
+                self.assertEqual(hub.count(f'href="{href}"'), 1)
+                card = hub.split('<div class="grid">', 1)[1].split('</article>', 3)[2]
+                links = Page(card).find('a')
+                self.assertEqual([a for a in links if a['href'].endswith('#controlled-change')],
+                                 [{'href': href, 'hreflang': lang}])
+                self.assertIn({'href': f'app-network-batch77-oct04{suffix}.html#reliability', 'hreflang': lang}, links)
+                target = Page((ROOT / sre).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual(sum(s.get('id') == 'controlled-change' for s in target.find('section')), 1)
+
+
 if __name__=='__main__':
     unittest.main()
