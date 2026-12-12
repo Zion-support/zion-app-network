@@ -1047,6 +1047,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('app-selection-evidence-scorecard-2026', links[links.index(href) - 1])
                 self.assertEqual(section['resources'][links.index(href)]['language'], locale)
 
+    def test_catalog_field_workflow_opens_the_local_service_milestone_example(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(catalog, locale, self.models)
+                section = html.split(f'id="field-ticket-{locale}"', 1)[1].split('</section>', 1)[0]
+                links = Page(section).find('a')
+                self.assertEqual(len(links), 9)
+                self.assertIn('operations-evidence-checklist', links[2]['href'])
+                self.assertEqual(links[3], {'href': guides.route(field, locale) + '#service-workflow',
+                                            'hreflang': guides.UI[locale]['lang']})
+                self.assertIn('field-documentation-readiness', links[4]['href'])
+                workflow = guides.render(field, locale, self.models).split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('SW-07', workflow)
+
     def test_catalog_field_workflow_opens_the_locale_checklist_and_report(self):
         guide = next(g for g in self.models if g['id'] == 'catalog-navigation')
         labels = {
