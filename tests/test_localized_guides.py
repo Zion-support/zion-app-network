@@ -975,6 +975,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(services['resources'][1]['language'], locale)
                 self.assertEqual(form['locales'][locale]['sections'][0]['id'], 'starting-point')
 
+    def test_green_education_pilot_reports_rubric_and_review_coverage_separately(self):
+        guide = next(g for g in self.models if g['id'] == 'green-education')
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                education = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'education')
+                table = education['table']
+                captions.add(table['caption'])
+                self.assertEqual(len(table['rows']), 4)
+                self.assertTrue(table['rows'][2][1].startswith('4'))
+                final_row = table['rows'][-1][1]
+                for number in ('12/16', '16/20', '75', '80'):
+                    self.assertIn(number, final_row)
+                html = guides.render(guide, locale, self.models)
+                section = html.split('id="education"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), section)
+                self.assertEqual(Page(section).find('th'),
+                                 [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 4)
+        self.assertEqual(len(captions), len(guides.LOCALES))
+
     def test_green_education_exposes_the_localized_pilot_stop_example(self):
         guide = next(g for g in self.models if g['id'] == 'green-education')
         for locale in ('en', 'pt', 'es', 'fr', 'de'):
