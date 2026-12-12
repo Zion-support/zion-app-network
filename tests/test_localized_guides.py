@@ -149,6 +149,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(legal, locale, self.models)
                 self.assertIn('ENV-07', target.split('id="review-status"', 1)[1].split('</section>', 1)[0])
 
+    def test_people_planning_opens_the_local_peak_staffing_example(self):
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        planning = next(g for g in self.models if g['id'] == 'calculator-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = guides.render(people, locale, self.models).split('id="people-planning"', 1)[1].split('</section>', 1)[0]
+                href = 'https://ziontechgroup.com' + guides.route(planning, locale) + '#planning-tools'
+                direct = [a for a in Page(section).find('a') if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                self.assertLess(section.index('Shift Scheduler AI'), section.index(href))
+                target = next(s for s in planning['locales'][locale]['sections'] if s['id'] == 'planning-tools')
+                rendered = guides.render(planning, locale, self.models).split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(target['table']), rendered)
+
     def test_people_onboarding_keeps_equipment_and_access_evidence_separate(self):
         guide = next(g for g in self.models if g['id'] == 'people-energy')
         for locale in guides.LOCALES:
