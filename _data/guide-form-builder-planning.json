@@ -81,6 +81,13 @@
               "language": "en"
             },
             {
+              "name": "Resolve missing details before handing off the request",
+              "description": "If the site address is unconfirmed or the scope and label identify different devices, ask the responsible contact to verify the details. Update the existing request before handing it off.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
+              "language": "en",
+              "linkLabel": "Open the datacenter request preparation guide"
+            },
+            {
               "name": "Prepare the completion report",
               "description": "Keep the request identifier with the approved scope, work performed, evidence and customer acceptance.",
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
@@ -254,6 +261,13 @@
               "description": "Use o guia do AI Form Builder para definir campos obrigatórios e encaminhar pedidos incompletos a um responsável.",
               "href": "/pt/ai-form-builder/",
               "language": "pt"
+            },
+            {
+              "name": "Resolva as pendências antes de encaminhar a solicitação",
+              "description": "Se o endereço não estiver confirmado ou se o escopo e a etiqueta indicarem equipamentos diferentes, peça ao contato responsável que confira os dados. Atualize a solicitação já aberta antes de encaminhá-la.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de preparação da solicitação de datacenter"
             },
             {
               "name": "Prepare o relatório de conclusão",
@@ -431,6 +445,13 @@
               "language": "es"
             },
             {
+              "name": "Resuelve los datos pendientes antes de derivar la solicitud",
+              "description": "Si no se ha confirmado la dirección o el alcance y la etiqueta identifican equipos distintos, pide al contacto responsable que verifique los datos. Actualiza la solicitud existente antes de derivarla.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
+              "language": "es",
+              "linkLabel": "Abrir la guía de preparación de solicitudes de centro de datos"
+            },
+            {
               "name": "Prepara el informe de cierre",
               "description": "Conserva el identificador de la solicitud junto con el alcance aprobado, el trabajo realizado, las evidencias y la aceptación.",
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
@@ -606,6 +627,13 @@
               "language": "fr"
             },
             {
+              "name": "Clarifiez les informations manquantes avant de transmettre la demande",
+              "description": "Si l’adresse du site reste à confirmer ou si le périmètre et l’étiquette désignent des appareils différents, demandez au contact responsable de vérifier ces informations. Mettez à jour la demande existante avant de la transmettre.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide de préparation des demandes d’intervention en datacenter"
+            },
+            {
               "name": "Préparer le compte rendu de clôture",
               "description": "Conservez l’identifiant de la demande avec le périmètre approuvé, le travail effectué, les preuves et l’acceptation du client.",
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
@@ -779,6 +807,13 @@
               "description": "Nutzen Sie den AI Form Builder Leitfaden, um Pflichtfelder festzulegen und unvollständige Anfragen an eine verantwortliche Person weiterzuleiten.",
               "href": "/de/ai-form-builder/",
               "language": "de"
+            },
+            {
+              "name": "Offene Angaben vor der Übergabe der Anfrage klären",
+              "description": "Wenn die Standortadresse noch nicht bestätigt ist oder Leistungsumfang und Etikett verschiedene Geräte nennen, bitten Sie die zuständige Kontaktperson um Prüfung. Aktualisieren Sie die bestehende Anfrage vor der Übergabe.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
+              "language": "de",
+              "linkLabel": "Leitfaden zur Vorbereitung einer Rechenzentrumsanfrage öffnen"
             },
             {
               "name": "Abschlussbericht vorbereiten",
