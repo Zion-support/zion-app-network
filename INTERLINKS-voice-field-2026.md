@@ -4,7 +4,7 @@ Master interlink map for the voice-field automation cluster, linking all apps an
 
 ## Live hub & showcase
 
-- Hub: `app-network-voice-field-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-voice-field-2026.html`
+- Hub: `app-network-voice-field-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026.html`
 - Repo: `zion-voice-field-automation` → `https://github.com/Zion-support/zion-voice-field-automation`
 
 ## App-cluster interlinks (internal)
