@@ -122,6 +122,45 @@
               "language": "en"
             }
           ]
+        },
+        {
+          "id": "return-intake",
+          "title": "Design a rental return intake form",
+          "intro": "Keep what was issued separate from what came back. Use a fictional return to test whether an unresolved line is sent to the right person instead of closing the whole return.",
+          "table": {
+            "caption": "Fictional example: convert a rental return checklist into form fields",
+            "columns": [
+              "Form field",
+              "What to record",
+              "What the reviewer does"
+            ],
+            "rows": [
+              [
+                "Checkout record",
+                "Reference to the signed checkout record and the item identifier.",
+                "Compare against the actual checkout record, not the product catalog."
+              ],
+              [
+                "Quantities",
+                "Cable C-03: one issued, zero returned.",
+                "Leave only that line pending and record the evidence."
+              ],
+              [
+                "Owner and next update",
+                "Name a reviewer and set the next update.",
+                "Ask the reviewer to reconcile the line before closing it; do not infer a charge."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Compare with the rental-counter example",
+              "description": "See how each accessory is checked against the signed checkout record.",
+              "href": "/zion-app-network/asset-return-verification-guide.html#rental-kit",
+              "language": "en",
+              "linkLabel": "Open the rental-kit checklist"
+            }
+          ]
         }
       ],
       "steps": [
@@ -256,6 +295,45 @@
               "description": "Use o guia de formulários para registrar, ao lado de cada medida, onde ela foi tomada.",
               "href": "/pt/ai-form-builder/",
               "language": "pt"
+            }
+          ]
+        },
+        {
+          "id": "return-intake",
+          "title": "Planeje uma ficha de devolução de locação",
+          "intro": "Separe o que saiu do que voltou. Use uma devolução fictícia para verificar se uma pendência chega ao responsável, sem encerrar toda a devolução.",
+          "table": {
+            "caption": "Exemplo fictício: transforme a conferência da locação em campos de formulário",
+            "columns": [
+              "Campo da ficha",
+              "O que registrar",
+              "Ação de revisão"
+            ],
+            "rows": [
+              [
+                "Ficha de retirada",
+                "Referência à ficha de retirada assinada e identificador do item.",
+                "Use a ficha de retirada efetiva, não o catálogo."
+              ],
+              [
+                "Quantidades",
+                "Cabo C-03: uma unidade retirada, nenhuma devolvida.",
+                "Mantenha somente essa linha pendente e registre a evidência."
+              ],
+              [
+                "Responsável e próxima atualização",
+                "Indique quem fará a revisão e quando dará retorno.",
+                "Concilie a linha antes de encerrá-la; não presuma cobrança."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Compare com o exemplo do balcão de locação",
+              "description": "Veja como conferir cada acessório com a ficha de retirada assinada.",
+              "href": "/zion-app-network/asset-return-verification-guide-pt-br.html#rental-kit",
+              "language": "pt",
+              "linkLabel": "Abrir o checklist do kit de locação"
             }
           ]
         }
@@ -394,6 +472,45 @@
               "language": "es"
             }
           ]
+        },
+        {
+          "id": "return-intake",
+          "title": "Diseñe un formulario de devolución de alquiler",
+          "intro": "Separe lo entregado de lo devuelto. Use una devolución ficticia para comprobar que una incidencia llega a la persona responsable sin cerrar toda la devolución.",
+          "table": {
+            "caption": "Ejemplo ficticio: convierta la lista de devolución en campos de formulario",
+            "columns": [
+              "Campo",
+              "Qué registrar",
+              "Acción de revisión"
+            ],
+            "rows": [
+              [
+                "Registro de retirada",
+                "Referencia al registro de retirada firmado e identificador del artículo.",
+                "Compare con el registro de retirada efectivo, no con el catálogo."
+              ],
+              [
+                "Cantidades",
+                "Cable C-03: una unidad retirada, ninguna devuelta.",
+                "Deje pendiente solo esa línea y registre la evidencia."
+              ],
+              [
+                "Responsable y próxima actualización",
+                "Indique quién revisa y cuándo informará del resultado.",
+                "Concilie la línea antes de cerrarla; no dé por hecho un cargo."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Compare con el ejemplo del mostrador de alquiler",
+              "description": "Vea cómo cotejar cada accesorio con el registro de retirada firmado.",
+              "href": "/zion-app-network/asset-return-verification-guide-es.html#rental-kit",
+              "language": "es",
+              "linkLabel": "Abrir la lista del kit de alquiler"
+            }
+          ]
         }
       ],
       "steps": [
@@ -530,6 +647,45 @@
               "language": "fr"
             }
           ]
+        },
+        {
+          "id": "return-intake",
+          "title": "Préparer une fiche de retour de location",
+          "intro": "Distinguez le matériel remis du matériel rendu. Utilisez un retour fictif pour vérifier que le point en attente est transmis au responsable sans clôturer le retour complet.",
+          "table": {
+            "caption": "Exemple fictif : traduire le contrôle de retour en champs de formulaire",
+            "columns": [
+              "Champ",
+              "Élément à consigner",
+              "Action de contrôle"
+            ],
+            "rows": [
+              [
+                "Fiche de retrait",
+                "Référence de la fiche de retrait signée et identifiant de l’article.",
+                "Comparez avec la fiche de retrait réelle, pas avec le catalogue."
+              ],
+              [
+                "Quantités",
+                "Câble C-03 : un exemplaire remis, aucun rendu.",
+                "Laissez cette seule ligne en attente et conservez le justificatif."
+              ],
+              [
+                "Responsable et prochaine mise à jour",
+                "Désignez la personne chargée du contrôle et fixez la prochaine mise à jour.",
+                "Rapprochez les données avant de clôturer la ligne ; ne présumez pas de facturation."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Comparer avec l’exemple du comptoir de location",
+              "description": "Voyez comment rapprocher chaque accessoire de la fiche de retrait signée.",
+              "href": "/zion-app-network/asset-return-verification-guide-fr.html#rental-kit",
+              "language": "fr",
+              "linkLabel": "Ouvrir la liste de contrôle du kit de location"
+            }
+          ]
         }
       ],
       "steps": [
@@ -664,6 +820,45 @@
               "description": "Halten Sie mithilfe des Formularleitfadens für jedes Maß fest, wo gemessen wurde.",
               "href": "/de/ai-form-builder/",
               "language": "de"
+            }
+          ]
+        },
+        {
+          "id": "return-intake",
+          "title": "Ein Formular für die Mietrückgabe planen",
+          "intro": "Trennen Sie ausgegebene von zurückgegebenen Artikeln. Prüfen Sie anhand einer fiktiven Rückgabe, ob offene Positionen an die zuständige Person gehen, ohne den gesamten Vorgang abzuschließen.",
+          "table": {
+            "caption": "Fiktives Beispiel: Rückgabeprüfung in Formularfelder übertragen",
+            "columns": [
+              "Formularfeld",
+              "Was zu erfassen ist",
+              "Prüfschritt"
+            ],
+            "rows": [
+              [
+                "Ausgabebeleg",
+                "Referenz zum unterschriebenen Ausgabebeleg und Artikelkennung.",
+                "Vergleichen Sie mit dem tatsächlichen Ausgabebeleg, nicht mit dem Katalog."
+              ],
+              [
+                "Mengen",
+                "Kabel C-03: ein Stück ausgegeben, keines zurückgegeben.",
+                "Lassen Sie nur diese Position offen und dokumentieren Sie den Nachweis."
+              ],
+              [
+                "Verantwortung und nächste Rückmeldung",
+                "Benennen Sie eine zuständige Person und legen Sie die nächste Rückmeldung fest.",
+                "Klären Sie die Position vor dem Abschluss; gehen Sie nicht von einer Gebühr aus."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Mit dem Beispiel am Mietschalter vergleichen",
+              "description": "Sehen Sie, wie jedes Zubehörteil mit dem unterschriebenen Ausgabebeleg abgeglichen wird.",
+              "href": "/zion-app-network/asset-return-verification-guide-de.html#rental-kit",
+              "language": "de",
+              "linkLabel": "Checkliste für das Mietset öffnen"
             }
           ]
         }

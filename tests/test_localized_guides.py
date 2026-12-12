@@ -149,6 +149,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(legal, locale, self.models)
                 self.assertIn('ENV-07', target.split('id="review-status"', 1)[1].split('</section>', 1)[0])
 
+    def test_people_planning_opens_the_local_peak_staffing_example(self):
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        planning = next(g for g in self.models if g['id'] == 'calculator-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = guides.render(people, locale, self.models).split('id="people-planning"', 1)[1].split('</section>', 1)[0]
+                href = 'https://ziontechgroup.com' + guides.route(planning, locale) + '#planning-tools'
+                direct = [a for a in Page(section).find('a') if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                self.assertLess(section.index('Shift Scheduler AI'), section.index(href))
+                target = next(s for s in planning['locales'][locale]['sections'] if s['id'] == 'planning-tools')
+                rendered = guides.render(planning, locale, self.models).split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(target['table']), rendered)
+
     def test_people_onboarding_keeps_equipment_and_access_evidence_separate(self):
         guide = next(g for g in self.models if g['id'] == 'people-energy')
         for locale in guides.LOCALES:
@@ -162,6 +176,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertNotEqual(table['rows'][0][2], table['rows'][1][2])
                 html = guides.render(guide, locale, self.models)
                 self.assertIn(guides.comparison_table(table), html.split('id="people-planning"', 1)[1].split('</section>', 1)[0])
+
+    def test_energy_baseline_example_keeps_meter_boundaries_separate(self):
+        guide = next(g for g in self.models if g['id'] == 'people-energy')
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'energy-water')
+                table = section['table']
+                self.assertEqual(len(table['columns']), 3)
+                self.assertEqual(len(table['rows']), 2)
+                reference, following = table['rows']
+                self.assertIn('M-07', reference[0])
+                self.assertIn('M-12', following[0])
+                self.assertIn('420 kWh', reference[1])
+                self.assertIn('330 kWh', following[1])
+                self.assertIn('90 kWh', following[2])
+                captions.add(table['caption'])
+                html = guides.render(guide, locale, self.models)
+                live_section = html.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), live_section)
+        self.assertEqual(len(captions), len(guides.LOCALES))
 
     def test_q4_supplier_example_keeps_document_receipt_and_sharing_review_separate(self):
         guide = next(g for g in self.models if g['id'] == 'q4-showcase')
@@ -243,6 +278,190 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['href'] for a in matching], ['/zion-app-network/' + filename + '#report'])
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
+
+    def test_catalog_field_guides_open_the_local_rental_return_example(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        returns = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(returns, locale) + '#rental-kit'
+                page = guides.render(catalog, locale, self.models)
+                field = page.split(f'id="field-ticket-{locale}"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(field).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(returns, locale, self.models)
+                self.assertIn('C-03', target.split('id="rental-kit"', 1)[1].split('</section>', 1)[0])
+
+    def test_catalog_operational_planning_opens_the_local_supplier_governance_example(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(q4, locale) + '#governance'
+                page = guides.render(catalog, locale, self.models)
+                section = page.split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(q4, locale, self.models)
+                self.assertIn('DOC-05', target.split('id="governance"', 1)[1].split('</section>', 1)[0])
+
+    def test_operational_planning_opens_local_shift_guidance(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(catalog, locale, self.models)
+                section = html.split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                route = 'https://ziontechgroup.com' + guides.route(people, locale)
+                direct = [a for a in Page(section).find('a') if a['href'] == route + '#people-planning']
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                collections = html.split(f'id="translated-collections-{locale}"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(route, [a['href'] for a in Page(collections).find('a')])
+                target = guides.render(people, locale, self.models).split('id="people-planning"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('Shift Scheduler AI', target)
+                self.assertIn('#planning-tools', target)
+
+    def test_infrastructure_capacity_opens_local_planning_calculators(self):
+        infra = next(g for g in self.models if g['id'] == 'infrastructure')
+        calculator = next(g for g in self.models if g['id'] == 'calculator-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(calculator, locale) + '#planning-tools'
+                html = guides.render(infra, locale, self.models)
+                section = html.split('id="reliability"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(calculator, locale, self.models)
+                self.assertIn('id="planning-tools"', target)
+
+    def test_form_builder_rental_intake_uses_the_local_checkout_example(self):
+        form_builder = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        rental = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(form_builder, locale, self.models)
+                intake = html.split('id="return-intake"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('C-03', intake)
+                self.assertEqual(len([a for a in Page(html).find('a') if a['href'] == '#return-intake']), 1)
+                href = guides.route(rental, locale) + '#rental-kit'
+                links = [a for a in Page(intake).find('a') if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
+                rental_html = guides.render(rental, locale, self.models)
+                kit = rental_html.split('id="rental-kit"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('C-03', kit)
+
+    def test_green_energy_audit_opens_local_meter_reading_example(self):
+        showcase = next(g for g in self.models if g['id'] == 'green-education')
+        energy = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(energy, locale) + '#energy-water'
+                page = guides.render(showcase, locale, self.models)
+                section = page.split('id="energy"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                self.assertLess(section.index('Energy Audit Copilot'), section.index(destination))
+                target = guides.render(energy, locale, self.models)
+                example = target.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('M-07', example)
+                self.assertIn('M-12', example)
+
+    def test_q4_platform_opens_the_local_controlled_change_guide(self):
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        reliability = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(reliability, locale) + '#controlled-change'
+                page = guides.render(q4, locale, self.models)
+                section = page.split('id="platform"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(reliability, locale, self.models)
+                self.assertIn('id="controlled-change"', target)
+                self.assertLess(section.index('Zion DevOps Automation'), section.index(destination))
+                self.assertLess(section.index(destination), section.index('Zion Agents'))
+
+    def test_q4_education_opens_the_local_pilot_decision_section(self):
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        education = next(g for g in self.models if g['id'] == 'green-education')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                destination = 'https://ziontechgroup.com' + guides.route(education, locale) + '#pilot-decision'
+                page = guides.render(q4, locale, self.models)
+                section = page.split('id="education"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                target = guides.render(education, locale, self.models)
+                self.assertIn('id="pilot-decision"', target)
+
+    def test_field_workflow_opens_local_departure_and_acceptance_example(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'field-service-completion-pack-2026' + suffix + '.html'
+                href = 'https://ziontechgroup.com/zion-app-network/' + filename + '#departure-example-title'
+                html = guides.render(field, locale, self.models)
+                workflow = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                direct = [a for a in Page(workflow).find('a') if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                self.assertIn(href.split('#', 1)[0], [a['href'] for a in Page(workflow).find('a')])
+                target = Page((ROOT / filename).read_text())
+                self.assertEqual([h['id'] for h in target.find('h3') if h.get('id') == 'departure-example-title'], ['departure-example-title'])
+
+    def test_govtech_inspection_opens_the_local_field_documentation_example(self):
+        govtech = next(g for g in self.models if g['id'] == 'govtech')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'field-documentation-readiness' + suffix + '.html'
+                destination = 'https://ziontechgroup.com/zion-app-network/' + filename + '#report-handoff-example'
+                html = guides.render(govtech, locale, self.models)
+                section = html.split('id="operations"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
+
+    def test_asset_return_links_to_the_local_destination_evidence_example(self):
+        model = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'equipment-lifecycle-decision-guide-2026' + suffix + '.html'
+                destination = '/zion-app-network/' + filename + '#equipment-destination-example'
+                html = guides.render(model, locale, self.models)
+                section = html.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                self.assertIn('id="equipment-destination-example"', (ROOT / filename).read_text())
+
+    def test_staffing_example_separates_weekly_capacity_from_peak_coverage(self):
+        guide = next(g for g in self.models if g['id'] == 'calculator-planning')
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'planning-tools')
+                table = section['table']
+                self.assertEqual(len(table['rows']), 2)
+                self.assertEqual(table['rows'][0][1].count('40'), 2)
+                captions.add(table['caption'])
+                html = guides.render(guide, locale, self.models)
+                planning = html.split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), planning)
+        self.assertEqual(len(captions), len(guides.LOCALES))
+
+    def test_calculator_model_cost_opens_local_pilot_stopping_example(self):
+        planner = next(g for g in self.models if g['id'] == 'calculator-planning')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'app-to-pilot-paths-2026' + suffix + '.html'
+                destination = 'https://ziontechgroup.com/zion-app-network/' + filename + '#pilot-acceptance-example'
+                html = guides.render(planner, locale, self.models)
+                section = html.split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
+                self.assertIn('id="pilot-acceptance-example"', (ROOT / filename).read_text())
 
     def test_generic_resource_links_identify_each_card(self):
         for model in self.models:
@@ -354,7 +573,7 @@ class LocalizedGuideTests(unittest.TestCase):
             rows = section['table']['rows']
             self.assertEqual([row[1:3] for row in rows], [[1, 1], [1, 1], [1, 0], [0, 0]])
             self.assertEqual([row[0].split()[-1] for row in rows[:3]], ['M-07', 'T-02', 'C-03'])
-            self.assertEqual(section['resources'][0]['href'], guides.route(form, locale))
+            self.assertEqual(section['resources'][0]['href'], guides.route(form, locale) + '#return-intake')
             page = Page(guides.render(guide, locale, self.models))
             self.assertEqual(len(page.find('caption')), 1)
             self.assertCountEqual([th['scope'] for th in page.find('th')], ['col']*4 + ['row']*4)
@@ -366,14 +585,20 @@ class LocalizedGuideTests(unittest.TestCase):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 form_page = Page(guides.render(form, locale, self.models))
-                asset_page = Page(guides.render(asset_return, locale, self.models))
+                asset_html = guides.render(asset_return, locale, self.models)
+                asset_page = Page(asset_html)
+                kit = asset_html.split('id="rental-kit"', 1)[1].split('</section>', 1)[0]
+                form_destination = guides.route(form, locale) + '#return-intake'
+                direct = [link for link in Page(kit).find('a') if link['href'] == form_destination]
+                self.assertEqual([link['hreflang'] for link in direct], [guides.UI[locale]['lang']])
+                self.assertIn('id="return-intake"', guides.render(form, locale, self.models))
                 self.assertEqual(
                     [a['href'] for a in form_page.find('a') if 'asset-return-verification-guide' in a['href']],
-                    [guides.route(asset_return, locale)],
+                    [guides.route(asset_return, locale) + '#rental-kit', guides.route(asset_return, locale)],
                 )
                 self.assertEqual(
                     [a['href'] for a in asset_page.find('a') if 'form-builder-planning-guide' in a['href']],
-                    [guides.route(form, locale)],
+                    [guides.route(form, locale) + '#return-intake'],
                 )
 
     def test_field_and_reliability_guides_link_to_each_other_in_the_same_locale(self):

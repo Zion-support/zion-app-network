@@ -25,6 +25,13 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html"
             },
             {
+              "name": "If the final destination is not documented",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-destination-example",
+              "description": "Receiving a device confirms a handoff, not its final destination. Compare the asset identifier, shipment reference and destination evidence before closing the record.",
+              "language": "en",
+              "linkLabel": "Open the fictional destination evidence example"
+            },
+            {
               "name": "Document the handoff",
               "description": "Use the completion record to capture the checks performed, outstanding exceptions and the person responsible for the next action.",
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
@@ -75,7 +82,8 @@
             {
               "name": "Design the return form",
               "description": "Use AI Form Builder’s planning guide to separate quantities issued and returned, record the evidence and assign the missing item to a reviewer.",
-              "href": "/zion-app-network/form-builder-planning-guide.html"
+              "href": "/zion-app-network/form-builder-planning-guide.html#return-intake",
+              "linkLabel": "Open the rental return form example"
             }
           ]
         }
@@ -119,6 +127,13 @@
               "name": "Avalie o destino do ativo",
               "description": "Após confirmar a identidade do equipamento, avalie se ele segue para reutilização, reparo ou outro destino.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html"
+            },
+            {
+              "name": "Se o destino final ainda não estiver documentado",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-destination-example",
+              "description": "Receber o equipamento confirma a entrega, não o destino final. Compare o identificador do ativo, a referência do lote e o comprovante de destino antes de encerrar o registro.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de comprovação de destino"
             },
             {
               "name": "Documente a entrega",
@@ -171,7 +186,8 @@
             {
               "name": "Planeje a ficha de devolução",
               "description": "Use o guia do AI Form Builder para separar as quantidades retiradas e devolvidas, registrar a evidência e atribuir a pendência a um responsável.",
-              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html"
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#return-intake",
+              "linkLabel": "Abrir o exemplo de ficha de devolução"
             }
           ]
         }
@@ -215,6 +231,13 @@
               "name": "Evalúa el destino del activo",
               "description": "Una vez verificada la identidad, evalúa si procede reutilizar el equipo, repararlo o darle otro destino.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html"
+            },
+            {
+              "name": "Si el destino final aún no está documentado",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-destination-example",
+              "description": "Recibir el equipo confirma la entrega, no su destino final. Compare el identificador del activo, la referencia del lote y el comprobante del destino antes de cerrar el registro.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de comprobación del destino"
             },
             {
               "name": "Documenta la entrega",
@@ -267,7 +290,8 @@
             {
               "name": "Diseña el formulario de devolución",
               "description": "Usa la guía de AI Form Builder para separar las cantidades entregadas y devueltas, registrar la evidencia y asignar la incidencia a una persona responsable.",
-              "href": "/zion-app-network/form-builder-planning-guide-es.html"
+              "href": "/zion-app-network/form-builder-planning-guide-es.html#return-intake",
+              "linkLabel": "Abrir el ejemplo de ficha de devolución"
             }
           ]
         }
@@ -311,6 +335,13 @@
               "name": "Déterminer le devenir du matériel",
               "description": "Une fois l’identité confirmée, déterminez si l’appareil doit être réutilisé, réparé ou orienté vers une autre filière.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html"
+            },
+            {
+              "name": "Si la destination finale n’est pas documentée",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-destination-example",
+              "description": "La réception du matériel confirme la remise, pas sa destination finale. Comparez l’identifiant du matériel, la référence du lot et le justificatif de destination avant de clôturer le dossier.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif de preuve de destination"
             },
             {
               "name": "Documenter la remise du matériel",
@@ -363,7 +394,8 @@
             {
               "name": "Concevoir la fiche de retour",
               "description": "Le guide d’AI Form Builder explique comment distinguer les quantités remises et rendues, consigner le justificatif et attribuer le suivi du câble manquant.",
-              "href": "/zion-app-network/form-builder-planning-guide-fr.html"
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html#return-intake",
+              "linkLabel": "Ouvrir l’exemple de fiche de retour"
             }
           ]
         }
@@ -407,6 +439,13 @@
               "name": "Die weitere Verwendung prüfen",
               "description": "Klären Sie nach bestätigter Identität, ob das Gerät weiterverwendet, repariert oder anderweitig behandelt werden soll.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html"
+            },
+            {
+              "name": "Wenn der endgültige Verbleib noch nicht dokumentiert ist",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-destination-example",
+              "description": "Der Empfang des Geräts bestätigt die Übergabe, nicht den endgültigen Verbleib. Gleichen Sie Gerätekennung, Chargenreferenz und Verbleibsnachweis ab, bevor Sie den Vorgang abschließen.",
+              "language": "de",
+              "linkLabel": "Fiktives Beispiel zum Verbleibsnachweis öffnen"
             },
             {
               "name": "Die Übergabe dokumentieren",
@@ -459,7 +498,8 @@
             {
               "name": "Rückgabeformular entwerfen",
               "description": "Mit dem Leitfaden zum AI Form Builder können Sie Ausgabe- und Rückgabemengen getrennt erfassen, Belege zuordnen und eine zuständige Person für das fehlende Kabel festlegen.",
-              "href": "/zion-app-network/form-builder-planning-guide-de.html"
+              "href": "/zion-app-network/form-builder-planning-guide-de.html#return-intake",
+              "linkLabel": "Beispiel für das Rückgabeformular öffnen"
             }
           ]
         }

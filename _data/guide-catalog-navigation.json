@@ -76,6 +76,13 @@
               "language": "en"
             },
             {
+              "name": "Review an example of sharing with a supplier",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase.html#governance",
+              "description": "Use this fictional example to separate document receipt from permission to share a folder. Have the responsible person review purpose, scope and duration before any action.",
+              "language": "en",
+              "linkLabel": "Open the supplier governance example"
+            },
+            {
               "name": "Operational planning tools",
               "href": "https://ziontechgroup.com/apps/operational-planning-tools.html",
               "description": "Choose between the three tools, review their methods and continue to related resources in the same language.",
@@ -87,6 +94,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/",
               "language": "en",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Plan who can cover a shift",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html#people-planning",
+              "description": "Check confirmed availability and the skills needed for the work. The guide shows why weekly capacity alone does not guarantee a busy window.",
+              "language": "en",
+              "linkLabel": "Open the staffing and shift guide"
             }
           ]
         },
@@ -149,6 +163,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness.html",
               "description": "Compare site identifiers, timestamps, files and photos. Use three fictional records and a sample email to request missing evidence before engineering review.",
               "language": "en"
+            },
+            {
+              "name": "Verify a returned rental kit",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide.html#rental-kit",
+              "description": "Compare the signed issue record with what came back. Keep a missing issued item open; do not mark an optional item as missing if it was never issued.",
+              "language": "en",
+              "linkLabel": "Open the fictional rental-return example"
             },
             {
               "name": "Field visit handoff checklist",
@@ -352,6 +373,13 @@
               "language": "pt"
             },
             {
+              "name": "Revise um exemplo de compartilhamento com fornecedor",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-pt.html#governance",
+              "description": "Use este exemplo fictício para separar o recebimento de um documento da autorização para compartilhar uma pasta. Peça ao responsável que revise finalidade, escopo e duração antes de qualquer ação.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de governança de fornecedor"
+            },
+            {
               "name": "Ferramentas de planejamento operacional",
               "href": "https://ziontechgroup.com/pt/apps/operational-planning-tools.html",
               "description": "Escolha entre as três ferramentas, confira os métodos e siga para recursos relacionados no mesmo idioma.",
@@ -363,6 +391,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/pt/",
               "language": "pt",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Planeje quem pode cobrir cada turno",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-pt-br.html#people-planning",
+              "description": "Confira a disponibilidade confirmada e as competências necessárias. O guia mostra por que a capacidade semanal, por si só, não garante cobertura no pico.",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de equipe e escalas"
             }
           ]
         },
@@ -425,6 +460,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-pt-br.html",
               "description": "Compare os identificadores da obra, datas, arquivos e fotos. Use três registros fictícios e um modelo de e-mail para pedir complementos antes da revisão de engenharia.",
               "language": "pt"
+            },
+            {
+              "name": "Confira a devolução de um kit de locação",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-pt-br.html#rental-kit",
+              "description": "Compare a ficha de retirada assinada com os acessórios devolvidos. Mantenha pendente o item entregue que não voltou; não trate como faltante um opcional que nunca saiu.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de devolução"
             },
             {
               "name": "Checklist de passagem de visita técnica",
@@ -627,6 +669,13 @@
               "language": "es"
             },
             {
+              "name": "Revise un ejemplo de uso compartido con un proveedor",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-es.html#governance",
+              "description": "Use este ejemplo ficticio para distinguir la recepción de un documento de la autorización para compartir una carpeta. Pida a la persona responsable que revise la finalidad, el alcance y la duración antes de actuar.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de gobernanza de proveedores"
+            },
+            {
               "name": "Herramientas de planificación operativa",
               "href": "https://ziontechgroup.com/es/apps/operational-planning-tools.html",
               "description": "Elija entre las tres herramientas, revise sus métodos y continúe con recursos relacionados en el mismo idioma.",
@@ -638,6 +687,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/es/",
               "language": "es",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Planifique quién puede cubrir cada turno",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-es.html#people-planning",
+              "description": "Compruebe la disponibilidad confirmada y las competencias necesarias. La guía explica por qué la capacidad semanal no garantiza la cobertura en horas punta.",
+              "language": "es",
+              "linkLabel": "Abrir la guía de personal y turnos"
             }
           ]
         },
@@ -700,6 +756,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-es.html",
               "description": "Compare identificadores de la obra, fechas, archivos y fotos. Use tres registros ficticios y un modelo de correo para pedir lo que falta antes de la revisión técnica.",
               "language": "es"
+            },
+            {
+              "name": "Compruebe la devolución de un equipo de alquiler",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-es.html#rental-kit",
+              "description": "Compare la ficha de entrega firmada con los accesorios devueltos. Mantenga pendiente el elemento entregado que no volvió; no marque como faltante un accesorio opcional que nunca se entregó.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de devolución"
             },
             {
               "name": "Lista de traspaso de visita técnica",
@@ -902,6 +965,13 @@
               "language": "fr"
             },
             {
+              "name": "Examinez un exemple de partage avec un fournisseur",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-fr.html#governance",
+              "description": "Utilisez cet exemple fictif pour distinguer la réception d’un document de l’autorisation de partager un dossier. Faites vérifier la finalité, le périmètre et la durée avant toute action.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de gouvernance des fournisseurs"
+            },
+            {
               "name": "Outils de planification opérationnelle",
               "href": "https://ziontechgroup.com/fr/apps/operational-planning-tools.html",
               "description": "Choisissez parmi les trois outils, examinez leurs méthodes et poursuivez avec des ressources associées dans la même langue.",
@@ -913,6 +983,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/fr/",
               "language": "fr",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Identifier qui peut assurer chaque créneau",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-fr.html#people-planning",
+              "description": "Vérifiez les disponibilités confirmées et les compétences requises. Le guide explique pourquoi la capacité hebdomadaire ne garantit pas la couverture en période de pointe.",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide de planification des équipes"
             }
           ]
         },
@@ -975,6 +1052,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-fr.html",
               "description": "Comparez les identifiants du site, les dates, les fichiers et les photos. Trois dossiers fictifs et un modèle de courriel aident à demander les pièces manquantes avant la revue technique.",
               "language": "fr"
+            },
+            {
+              "name": "Vérifiez le retour d’un kit de location",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-fr.html#rental-kit",
+              "description": "Comparez la fiche de remise signée aux accessoires rendus. Laissez en suspens un accessoire remis mais non rendu ; ne signalez pas comme manquant un accessoire facultatif qui n’a jamais été remis.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif de retour"
             },
             {
               "name": "Liste de préparation d’une visite technique",
@@ -1177,6 +1261,13 @@
               "language": "de"
             },
             {
+              "name": "Ein Beispiel zur Freigabe für einen Lieferanten prüfen",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-de.html#governance",
+              "description": "Trennen Sie in diesem fiktiven Beispiel den Eingang eines Dokuments von der Berechtigung zur Ordnerfreigabe. Lassen Sie Zweck, Umfang und Dauer vor jeder Änderung prüfen.",
+              "language": "de",
+              "linkLabel": "Governance-Beispiel zur Lieferantenfreigabe öffnen"
+            },
+            {
               "name": "Werkzeuge für die operative Planung",
               "href": "https://ziontechgroup.com/de/apps/operational-planning-tools.html",
               "description": "Wählen Sie eines der drei Werkzeuge, prüfen Sie die Methoden und folgen Sie passenden Ressourcen in derselben Sprache.",
@@ -1188,6 +1279,13 @@
               "href": "https://ziontechgroup.com/quote-builder-ai/de/",
               "language": "de",
               "source": "https://github.com/Zion-support/quote-builder-ai"
+            },
+            {
+              "name": "Planen, wer eine Schicht abdecken kann",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-de.html#people-planning",
+              "description": "Prüfen Sie bestätigte Verfügbarkeit und die nötigen Fähigkeiten. Der Leitfaden zeigt, warum Wochenkapazität keine Abdeckung zur Spitzenzeit garantiert.",
+              "language": "de",
+              "linkLabel": "Leitfaden zur Personal- und Schichtplanung öffnen"
             }
           ]
         },
@@ -1250,6 +1348,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-de.html",
               "description": "Vergleichen Sie Standortkennungen, Zeitangaben, Dateien und Fotos. Drei fiktive Datensätze und eine E-Mail-Vorlage helfen, fehlende Nachweise vor der technischen Prüfung anzufordern.",
               "language": "de"
+            },
+            {
+              "name": "Rückgabe eines Mietsets abgleichen",
+              "href": "https://ziontechgroup.com/zion-app-network/asset-return-verification-guide-de.html#rental-kit",
+              "description": "Vergleichen Sie den unterschriebenen Ausgabebeleg mit dem zurückgegebenen Zubehör. Lassen Sie ein ausgegebenes, nicht zurückgegebenes Teil offen. Ein nie ausgegebenes optionales Teil ist kein Fehlbestand.",
+              "language": "de",
+              "linkLabel": "Fiktives Rückgabebeispiel öffnen"
             },
             {
               "name": "Checkliste zur Einsatzübergabe",
