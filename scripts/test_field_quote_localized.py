@@ -115,11 +115,15 @@ class FieldQuoteReleaseTests(unittest.TestCase):
     def test_catalog_links_keep_worksheet_language(self):
         for filename, lang, directory_lang, _, _, tags in self.each_page():
             with self.subTest(worksheet=filename):
-                english = "https://ziontechgroup.com/apps/"
-                destination = english if lang == "en" else f"https://ziontechgroup.com/{directory_lang}/apps/"
+                origin = "https://ziontechgroup.com"
+                english = f"{origin}/apps-network/"
+                prefix = "" if lang == "en" else f"/{directory_lang}"
+                destination = f"{origin}{prefix}/apps-network/"
                 self.assertEqual(tags.links.count(destination), 2)
+                self.assertNotIn(f"{origin}{prefix}/apps/", tags.links)
                 if lang != "en":
                     self.assertNotIn(english, tags.links)
+                    self.assertNotIn(f"{origin}/apps/", tags.links)
 
     def test_zion_homepage_link_keeps_worksheet_language(self):
         for filename, lang, directory_lang, _, source, _ in self.each_page():
