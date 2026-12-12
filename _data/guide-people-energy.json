@@ -95,6 +95,13 @@
               "description": "Weekly capacity can match demand while hours remain uncovered at peak times. Use the fictional staffing example before committing to a time slot.",
               "language": "en",
               "linkLabel": "Open the peak coverage example"
+            },
+            {
+              "name": "Compare other industry planning paths",
+              "href": "/zion-app-network/app/network-industry-planning.html#planning-paths",
+              "description": "Return to the industry guide to compare workplace planning with property and IT operations.",
+              "language": "en",
+              "linkLabel": "Return to the industry planning paths"
             }
           ]
         },
@@ -271,6 +278,13 @@
               "description": "Mesmo quando as horas semanais cobrem a demanda, pode faltar gente no horário de pico. Use o exemplo de dimensionamento antes de confirmar uma janela.",
               "language": "pt",
               "linkLabel": "Abrir o exemplo de cobertura no pico"
+            },
+            {
+              "name": "Compare outros caminhos de planejamento por setor",
+              "href": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
+              "description": "Volte ao guia para comparar o planejamento de equipes com os caminhos para imóveis e operações de TI.",
+              "language": "pt",
+              "linkLabel": "Voltar aos caminhos de planejamento por setor"
             }
           ]
         },
@@ -447,6 +461,13 @@
               "description": "Aunque las horas semanales cubran la demanda, puede faltar personal en horas punta. Consulte el ejemplo antes de confirmar una franja.",
               "language": "es",
               "linkLabel": "Abrir el ejemplo de cobertura en horas punta"
+            },
+            {
+              "name": "Compare otras rutas de planificación por sector",
+              "href": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
+              "description": "Vuelva a la guía para comparar la planificación de equipos con las rutas para inmuebles y operaciones de TI.",
+              "language": "es",
+              "linkLabel": "Volver a las rutas de planificación por sector"
             }
           ]
         },
@@ -623,6 +644,13 @@
               "description": "Même si les heures hebdomadaires suffisent, il peut manquer du personnel sur les créneaux de pointe. Consultez l’exemple avant de confirmer un créneau.",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple de couverture en heure de pointe"
+            },
+            {
+              "name": "Comparer les autres parcours de planification par secteur",
+              "href": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
+              "description": "Revenez au guide pour comparer la planification des équipes aux parcours pour l’immobilier et l’exploitation informatique.",
+              "language": "fr",
+              "linkLabel": "Revenir aux parcours de planification par secteur"
             }
           ]
         },
@@ -799,6 +827,13 @@
               "description": "Auch wenn die Wochenstunden den Gesamtbedarf decken, kann zu Spitzenzeiten Personal fehlen. Sehen Sie sich das Beispiel an, bevor Sie ein Zeitfenster zusagen.",
               "language": "de",
               "linkLabel": "Beispiel zur Abdeckung bei Spitzenlast öffnen"
+            },
+            {
+              "name": "Weitere Planungswege nach Branche vergleichen",
+              "href": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
+              "description": "Kehren Sie zum Leitfaden zurück, um die Teamplanung mit den Wegen für Immobilien und IT-Betrieb zu vergleichen.",
+              "language": "de",
+              "linkLabel": "Zu den Planungswegen nach Branche zurückkehren"
             }
           ]
         },
