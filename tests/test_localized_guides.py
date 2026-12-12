@@ -996,6 +996,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(services['resources'][1]['language'], locale)
                 self.assertEqual(form['locales'][locale]['sections'][0]['id'], 'starting-point')
 
+    def test_q4_energy_links_to_matching_locale_meter_readings(self):
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        meter = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(q4, locale, self.models)
+                section = html.split('id="energy"', 1)[1].split('</section>', 1)[0]
+                links = Page(section).find('a')
+                href = guides.ORIGIN + guides.route(meter, locale) + '#energy-water'
+                self.assertEqual(len(links), 7)
+                self.assertEqual(links[-2]['href'], 'https://ziontechgroup.com/energy-audit-copilot/')
+                self.assertEqual(links[-1], {'href': href, 'hreflang': guides.UI[locale]['lang']})
+                dest = guides.render(meter, locale, self.models)
+                example = dest.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('420 kWh', example)
+                self.assertIn('330 kWh', example)
+
     def test_green_education_pilot_reports_rubric_and_review_coverage_separately(self):
         guide = next(g for g in self.models if g['id'] == 'green-education')
         captions = set()
