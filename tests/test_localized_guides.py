@@ -64,6 +64,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 rendered = guides.render(model, locale, self.models)
                 self.assertIn(guides.comparison_table(table), rendered.split('id="reliability"', 1)[1].split('</section>', 1)[0])
 
+    def test_restore_evidence_routes_to_the_local_controlled_change_review(self):
+        restore = next(g for g in self.models if g['id'] == 'infrastructure')
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(restore, locale, self.models)
+                source = html.split('id="reliability"', 1)[1].split('</section>', 1)[0]
+                href = guides.route(sre, locale) + '#controlled-change'
+                links = [a for a in Page(source).find('a') if a.get('href', '').endswith('#controlled-change')]
+                self.assertEqual(links, [{'href': href, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertIn('RT-04', source)
+                self.assertIn('id="controlled-change"', guides.render(sre, locale, self.models))
+
     def test_sre_change_review_opens_the_local_restore_evidence_example(self):
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
         infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
