@@ -2,6 +2,9 @@
   "id": "govtech",
   "fullCatalog": true,
   "basePath": "app-network-batch79-oct05",
+  "relatedGuideIds": [
+    "people-energy"
+  ],
   "locales": {
     "en": {
       "title": "GovTech and public-service planning",
@@ -548,11 +551,5 @@
         "body": "Ein fiktives Team vergleicht zwei veröffentlichte Fassungen eines Parkbudgets. Es erfasst Versionsdaten, Währung und übereinstimmende Kategorien und lässt Änderungen durch eine verantwortliche Person erläutern. Ein geplanter Ansatz bleibt von bewilligten Mitteln und tatsächlichen Ausgaben getrennt."
       }
     }
-  },
-  "legacyLinks": [
-    {
-      "number": 78,
-      "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html"
-    }
-  ]
+  }
 }

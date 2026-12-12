@@ -387,12 +387,10 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(report.html_lang, lang)
                 self.assertEqual(report.ids.count("report"), 1)
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
-                self.assertEqual(back_links, [
-                    checklist_name + '#acceptance-pending-example',
-                    checklist_name + '#before-closure',
-                ])
-                self.assertEqual(checklist.ids.count('acceptance-pending-example'), 1)
-                self.assertEqual(checklist.ids.count('before-closure'), 1)
+                targets = ('acceptance-pending-example', 'before-closure')
+                self.assertEqual(back_links, [f'{checklist_name}#{target}' for target in targets])
+                for target in targets:
+                    self.assertEqual(checklist.ids.count(target), 1)
 
     def test_completion_pack_links_to_localized_missing_evidence_guide(self):
         labels = {"en":"Open the written request for missing field evidence","pt-BR":"Abrir o modelo de pedido de evidências de campo","es":"Abrir el modelo para solicitar evidencias de campo","fr":"Ouvrir le modèle de demande de justificatifs de terrain","de":"Musteranfrage für fehlende Nachweise vor Ort öffnen"}

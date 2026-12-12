@@ -903,6 +903,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.count('id="scorecard-pilot-example"'), 1)
                 self.assertLess(target.index('id="scorecard-pilot-example"'), target.index('id="scorecard-form"'))
 
+    def test_scorecard_returns_to_directory_resource_choices_in_the_same_language(self):
+        layout = (ROOT / '_layouts/network_directory.html').read_text()
+        self.assertIn('id="resource-paths-title"', layout)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                name = 'app-selection-evidence-scorecard-2026' + suffix + '.html'
+                tag = guides.UI[locale]['lang']
+                scorecard = (ROOT / name).read_text()
+                href = '/zion-app-network/directory-' + locale + '.html#resource-paths-title'
+                main = scorecard.split('</form>', 1)
+                self.assertNotIn(href, main[0])
+                self.assertEqual([a for a in Page(main[1]).find('a') if a.get('href') == href],
+                                 [{'href': href, 'hreflang': tag}])
+                directory = (ROOT / ('directory-' + locale + '.html')).read_text()
+                self.assertIn('lang: ' + tag + '\n', directory)
+                self.assertIn('scorecard_route: "/zion-app-network/' + name + '"', directory)
+
     def test_scorecard_language_landmark_and_keyboard_skip_are_accessible(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         labels = {'en': 'Languages', 'pt': 'Idiomas', 'es': 'Idiomas',
@@ -955,6 +973,10 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
                 page = Page(html)
+                self.assertEqual([m['id'] for m in page.find('main')], ['main-content'])
+                self.assertEqual(page.find('main')[0].get('tabindex'), '-1')
+                self.assertEqual([a.get('href') for a in page.find('a') if a.get('class') == 'skip-link'],
+                                 ['#main-content'])
                 landmark = [n for n in page.find('nav') if n.get('id') == 'pilot-contents']
                 self.assertEqual([n['aria-label'] for n in landmark], [names[locale]])
                 index = html.split('id="pilot-contents"', 1)[1].split('</nav>', 1)[0]
@@ -1927,12 +1949,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 3)
+                self.assertEqual(len(links), 4)
                 self.assertIn('roi-calculator/', links[0]['href'])
                 self.assertTrue(links[1]['href'].endswith('/plans/'))
                 self.assertEqual(links[2], {'href': href, 'hreflang': guides.UI[locale]['lang']})
                 model = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'more-planning')
-                labels.add(model['resources'][-1]['linkLabel'])
+                labels.add(model['resources'][2]['linkLabel'])
+                finops = guides.ORIGIN + prefix + 'apps/finops-pilot-guide.html'
+                self.assertEqual(links[3], {'href': finops, 'hreflang': guides.UI[locale]['lang']})
+                resource = model['resources'][3]
+                self.assertEqual(resource['language'], locale)
+                self.assertIn(resource['linkLabel'], section)
                 self.assertIn(guides.comparison_table(model['table']), section)
         self.assertEqual(len(labels), len(guides.LOCALES))
 
@@ -2252,6 +2279,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(section['resources'][0]['href'], target)
                 self.assertEqual(section['resources'][0]['language'], locale)
 
+    def test_govtech_and_people_planning_link_back_in_the_same_locale(self):
+        govtech = next(g for g in self.models if g['id'] == 'govtech')
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        self.assertFalse(govtech.get('legacyLinks'))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for source, target in ((govtech, people), (people, govtech)):
+                    html = guides.render(source, locale, self.models)
+                    related = html.split('<nav class="related"', 1)[1].split('</nav>', 1)[0]
+                    target_href = guides.route(target, locale)
+                    self.assertEqual([a['href'] for a in Page(related).find('a')].count(target_href), 1)
+
     def test_govtech_services_link_to_localized_intake_planning(self):
         guide = next(g for g in self.models if g['id'] == 'govtech')
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
@@ -2423,6 +2462,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 for sibling in self.models:
                     if sibling['id']!=model['id'] and (sibling.get('showInRelatedGuides', True) or sibling['id'] in model.get('relatedGuideIds', [])):
                         self.assertIn(guides.route(sibling,locale),hrefs)
+
+    def test_meter_baseline_opens_the_local_missing_reading_example(self):
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        energy = next(g for g in self.models if g['id'] == 'green-education')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                html = guides.render(people, locale, self.models)
+                source = html.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
+                target_href = guides.route(energy, locale) + '#energy'
+                self.assertEqual([a for a in Page(source).find('a') if a['href'] == target_href],
+                                 [{'href': target_href, 'hreflang': lang}])
+                self.assertEqual(len(Page(source).find('article')), 6)
+                self.assertEqual(len(Page(source).find('table')), 1)
+                dest = guides.render(energy, locale, self.models)
+                self.assertEqual(Page(dest).find('html')[0]['lang'], lang)
+                target = dest.split('id="energy"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(len(Page(target).find('table')), 1)
+                back = guides.ORIGIN + guides.route(people, locale) + '#energy-water'
+                self.assertEqual([a['href'] for a in Page(target).find('a')].count(back), 1)
 
     def test_preserved_portuguese_paths_and_new_family_discovery(self):
         ids={'reliability-sre','people-energy','q4-showcase','real-estate'}
