@@ -2568,5 +2568,29 @@ class LocalizedGuideTests(unittest.TestCase):
                                      for section in target.find('section')), 1)
 
 
+    def test_destination_evidence_returns_to_the_local_visit_handoff_example(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source_name = f'equipment-lifecycle-decision-guide-2026{suffix}.html'
+                source = (ROOT / source_name).read_text()
+                handoff_name = f'field-visit-handoff-2026{suffix}.html'
+                href = handoff_name + '#sample-handoff'
+                self.assertEqual(source.count(f'href="{href}"'), 1)
+                section = source.split('id="equipment-destination-example"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(section).find('a'), [
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
+                    {'href': href, 'hreflang': lang},
+                ])
+                handoff = (ROOT / handoff_name).read_text()
+                self.assertEqual(Page(handoff).find('html')[0]['lang'], lang)
+                heading = [attrs for attrs in Page(handoff).find('h2') if attrs.get('id') == 'sample-handoff']
+                self.assertEqual(heading, [{'id': 'sample-handoff', 'tabindex': '-1'}])
+                sample = handoff.split('<aside class="card" aria-labelledby="sample-handoff">', 1)[1].split('</aside>', 1)[0]
+                self.assertIn({'href': source_name + '#equipment-destination-example', 'hreflang': lang},
+                              Page(sample).find('a'))
+
+
 if __name__=='__main__':
     unittest.main()
