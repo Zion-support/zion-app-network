@@ -148,7 +148,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(tags.links.count(f"https://ziontechgroup.com{discovery_path}#dq"), 1)
 
     def test_portuguese_field_guides_use_canonical_discovery(self):
-        for guide, count in (("field-service-completion-pack", 2), ("field-visit-handoff", 1)):
+        for guide, count in (("field-service-completion-pack", 2), ("field-visit-handoff", 2)):
             with self.subTest(guide=guide):
                 tags = Tags()
                 tags.feed((ROOT / f"{guide}-2026-pt-br.html").read_text(encoding="utf-8"))
@@ -372,7 +372,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(checklist.ids.count('before-closure'), 1)
 
     def test_completion_pack_links_to_localized_missing_evidence_guide(self):
-        labels = {"en":"Resolve missing or mismatched field records","pt-BR":"Esclareça lacunas ou divergências nos registros de campo","es":"Aclare registros de campo incompletos o discrepantes","fr":"Clarifier les pièces de terrain manquantes ou discordantes","de":"Fehlende oder widersprüchliche Feldunterlagen klären"}
+        labels = {"en":"Open the written request for missing field evidence","pt-BR":"Abrir o modelo de pedido de evidências de campo","es":"Abrir el modelo para solicitar evidencias de campo","fr":"Ouvrir le modèle de demande de justificatifs de terrain","de":"Musteranfrage für fehlende Nachweise vor Ort öffnen"}
         for worksheet, lang, _, _ in CASES:
             suffix = worksheet.removeprefix("field-quote-readiness-2026").removesuffix(".html")
             report_name = "field-service-completion-pack-2026" + suffix + ".html"
@@ -383,10 +383,11 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 report = Tags()
                 report.feed(source)
                 path = source.split('<section aria-labelledby="explore">', 1)[1].split("</section>", 1)[0]
-                expected = f'<a href="{guide_name}" hreflang="{lang}">{labels[lang]}</a>'
+                request_href = guide_name + "#pedido-titulo"
+                expected = f'<a href="{request_href}" hreflang="{lang}">{labels[lang]}</a>'
                 self.assertEqual(path.count(expected), 1)
-                self.assertEqual(report.links.count(guide_name), 1)
-                self.assertEqual(report.links[report.links.index(guide_name) - 1], evidence_name + '#before-closure')
+                self.assertEqual(report.links.count(request_href), 1)
+                self.assertEqual(report.links[report.links.index(request_href) - 1], evidence_name + '#before-closure')
                 self.assertEqual(report.ids.count("report"), 1)
                 target = Tags()
                 target.feed((ROOT / guide_name).read_text(encoding="utf-8"))
@@ -396,6 +397,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn({"href": report_name + "#report", "hreflang": lang}, target.link_attributes)
                 self.assertEqual(report.ids.count("report"), 1)
                 self.assertEqual(target.ids.count("report-handoff-example"), 1)
+                self.assertEqual(target.ids.count("pedido-titulo"), 1)
 
     def test_portuguese_field_documentation_footer_keeps_visitor_locale(self):
         name = "field-documentation-readiness-pt-br.html"
@@ -479,20 +481,24 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 handoff.feed(handoff_text)
                 self.assertEqual(handoff.html_lang, lang)
                 links = [link for link in handoff.links if "datacenter-service-request-guide-2026" in link]
-                self.assertEqual(links, [BASE + request_name])
+                request_section = BASE + request_name + "#define-request"
+                self.assertEqual(links, [request_section])
                 stop_rule = re.findall(r'<aside class="warning" aria-labelledby="stop-title">.*?</aside>', handoff_text, re.S)
                 self.assertEqual(len(stop_rule), 1)
-                self.assertIn(f'href="{BASE + request_name}"', stop_rule[0])
+                self.assertIn(f'href="{request_section}" hreflang="{lang}"', stop_rule[0])
                 request_source = (ROOT / request_name).read_text(encoding="utf-8")
                 request = Tags()
                 request.feed(request_source)
                 self.assertEqual(request.html_lang, lang)
                 expected = BASE + handoff_name
-                anchored = expected + "#checklist-title"
+                self.assertEqual(request.ids.count("define-request"), 1)
+                destinations = {"prepare-quote": "#rack-readiness-title", "review-handoff": "#checklist-title"}
                 reciprocal = [href for href in request.links
                               if href.split("#", 1)[0] == expected]
-                self.assertEqual(reciprocal, [anchored, anchored])
-                for section_id in ("prepare-quote", "review-handoff"):
+                self.assertEqual(reciprocal, [expected + fragment for fragment in destinations.values()])
+                for section_id, fragment in destinations.items():
+                    anchored = expected + fragment
+                    self.assertEqual(handoff.ids.count(fragment[1:]), 1)
                     section = request_source.split(f'id="{section_id}"', 1)[1].split("</section>", 1)[0]
                     scoped = Tags()
                     scoped.feed(section)
