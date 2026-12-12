@@ -40,6 +40,20 @@
               "language": "en"
             }
           ]
+        },
+        {
+          "id": "browse-collections",
+          "title": "Browse other translated guides",
+          "intro": "If none of these three paths fits, return to the translated collections and choose another guide.",
+          "resources": [
+            {
+              "name": "Browse other translated guides",
+              "description": "Return directly to the guide list in your language.",
+              "href": "/zion-app-network/catalog-navigation.html#translated-collections-en",
+              "language": "en",
+              "linkLabel": "Back to translated collections"
+            }
+          ]
         }
       ],
       "steps": [
@@ -89,6 +103,20 @@
               "description": "Escolha uma questão, como acompanhamento da manutenção ou evidências de recuperação, e leve-a à equipe responsável.",
               "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html",
               "language": "pt"
+            }
+          ]
+        },
+        {
+          "id": "browse-collections",
+          "title": "Explore outros guias traduzidos",
+          "intro": "Se nenhum dos três caminhos servir, volte às coleções traduzidas para escolher outro guia.",
+          "resources": [
+            {
+              "name": "Explore outros guias traduzidos",
+              "description": "Volte direto à lista de guias em português.",
+              "href": "/zion-app-network/catalog-navigation-pt-br.html#translated-collections-pt",
+              "language": "pt",
+              "linkLabel": "Voltar às coleções traduzidas"
             }
           ]
         }
@@ -142,6 +170,20 @@
               "language": "es"
             }
           ]
+        },
+        {
+          "id": "browse-collections",
+          "title": "Explore otras guías traducidas",
+          "intro": "Si ninguno de los tres caminos encaja, vuelva a las colecciones traducidas y elija otra guía.",
+          "resources": [
+            {
+              "name": "Explore otras guías traducidas",
+              "description": "Vuelva directamente a la lista de guías en español.",
+              "href": "/zion-app-network/catalog-navigation-es.html#translated-collections-es",
+              "language": "es",
+              "linkLabel": "Volver a las colecciones traducidas"
+            }
+          ]
         }
       ],
       "steps": [
@@ -193,6 +235,20 @@
               "language": "fr"
             }
           ]
+        },
+        {
+          "id": "browse-collections",
+          "title": "Explorer d’autres guides traduits",
+          "intro": "Si aucun des trois parcours ne convient, revenez aux collections traduites pour choisir un autre guide.",
+          "resources": [
+            {
+              "name": "Explorer d’autres guides traduits",
+              "description": "Revenez directement à la liste des guides en français.",
+              "href": "/zion-app-network/catalog-navigation-fr.html#translated-collections-fr",
+              "language": "fr",
+              "linkLabel": "Revenir aux collections traduites"
+            }
+          ]
         }
       ],
       "steps": [
@@ -242,6 +298,20 @@
               "description": "Wählen Sie eine Frage, etwa zur Nachverfolgung von Wartung oder zum Wiederherstellungsnachweis, und prüfen Sie sie mit dem zuständigen Team.",
               "href": "/zion-app-network/app-network-batch57-sept27-de.html",
               "language": "de"
+            }
+          ]
+        },
+        {
+          "id": "browse-collections",
+          "title": "Weitere übersetzte Leitfäden durchsuchen",
+          "intro": "Passt keiner der drei Wege, kehren Sie zu den übersetzten Sammlungen zurück und wählen Sie einen anderen Leitfaden.",
+          "resources": [
+            {
+              "name": "Weitere übersetzte Leitfäden durchsuchen",
+              "description": "Kehren Sie direkt zur Liste deutschsprachiger Leitfäden zurück.",
+              "href": "/zion-app-network/catalog-navigation-de.html#translated-collections-de",
+              "language": "de",
+              "linkLabel": "Zurück zu den übersetzten Sammlungen"
             }
           ]
         }
