@@ -88,6 +88,13 @@
               "source": "https://github.com/Zion-support/shift-scheduler-ai",
               "description": "Review staffing requirements using confirmed availability, skills required for the task and agreed working rules. People approve the roster; the reference page proves neither legal compliance nor an operational scheduler.",
               "language": "en"
+            },
+            {
+              "name": "Check that the team can cover the busiest window",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25.html#planning-tools",
+              "description": "Weekly capacity can match demand while hours remain uncovered at peak times. Use the fictional staffing example before committing to a time slot.",
+              "language": "en",
+              "linkLabel": "Open the peak coverage example"
             }
           ]
         },
@@ -257,6 +264,13 @@
               "source": "https://github.com/Zion-support/shift-scheduler-ai",
               "description": "Revise necessidades de escala com disponibilidade confirmada, habilidades exigidas pela tarefa e regras de trabalho acordadas. Pessoas aprovam a escala; a página não comprova conformidade legal nem um agendador operacional.",
               "language": "en"
+            },
+            {
+              "name": "Confira a cobertura no horário de pico",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-pt-br.html#planning-tools",
+              "description": "Mesmo quando as horas semanais cobrem a demanda, pode faltar gente no horário de pico. Use o exemplo de dimensionamento antes de confirmar uma janela.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de cobertura no pico"
             }
           ]
         },
@@ -426,6 +440,13 @@
               "source": "https://github.com/Zion-support/shift-scheduler-ai",
               "description": "Revise las necesidades de turnos con disponibilidad confirmada, competencias necesarias y reglas laborales acordadas. Las personas aprueban el cuadrante; la página no acredita cumplimiento legal ni un planificador operativo.",
               "language": "en"
+            },
+            {
+              "name": "Compruebe la cobertura en horas punta",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-es.html#planning-tools",
+              "description": "Aunque las horas semanales cubran la demanda, puede faltar personal en horas punta. Consulte el ejemplo antes de confirmar una franja.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de cobertura en horas punta"
             }
           ]
         },
@@ -595,6 +616,13 @@
               "source": "https://github.com/Zion-support/shift-scheduler-ai",
               "description": "Examinez les besoins de service avec disponibilités confirmées, compétences nécessaires et règles de travail convenues. Des personnes approuvent le planning ; la page ne démontre ni conformité juridique ni outil de planification opérationnel.",
               "language": "en"
+            },
+            {
+              "name": "Vérifier la couverture en heure de pointe",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-fr.html#planning-tools",
+              "description": "Même si les heures hebdomadaires suffisent, il peut manquer du personnel sur les créneaux de pointe. Consultez l’exemple avant de confirmer un créneau.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de couverture en heure de pointe"
             }
           ]
         },
@@ -764,6 +792,13 @@
               "source": "https://github.com/Zion-support/shift-scheduler-ai",
               "description": "Prüfen Sie den Personalbedarf anhand bestätigter Verfügbarkeit, erforderlicher Fähigkeiten und vereinbarter Arbeitsregeln. Menschen genehmigen den Dienstplan; die Referenzseite belegt weder Rechtskonformität noch ein betriebsfähiges Planungssystem.",
               "language": "en"
+            },
+            {
+              "name": "Personalabdeckung zur Spitzenzeit prüfen",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-de.html#planning-tools",
+              "description": "Auch wenn die Wochenstunden den Gesamtbedarf decken, kann zu Spitzenzeiten Personal fehlen. Sehen Sie sich das Beispiel an, bevor Sie ein Zeitfenster zusagen.",
+              "language": "de",
+              "linkLabel": "Beispiel zur Abdeckung bei Spitzenlast öffnen"
             }
           ]
         },
