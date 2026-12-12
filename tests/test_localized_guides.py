@@ -906,6 +906,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 for target in targets:
                     self.assertEqual([a.get('tabindex') for _, a in page.tags if a.get('id') == target], ['-1'])
 
+    def test_pilot_start_button_opens_the_local_free_discovery_questionnaire(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                prefix = '' if locale == 'pt' else f'/{locale}'
+                route = f'{guides.ORIGIN}{prefix}/discovery/#dq'
+                self.assertEqual([a for a in page.find('a') if '/discovery/' in a['href']],
+                                 [{'class': 'btn', 'href': route}])
+                self.assertEqual(page.find('form'), [])
+
     def test_discovery_scope_example_uses_each_local_first_result_guide(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
