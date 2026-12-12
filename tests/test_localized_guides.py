@@ -552,6 +552,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len([a for a in Page(content).find('a') if a['href'] == href]), 2)
                 self.assertEqual(Page((ROOT / filename).read_text()).find('html')[0]['lang'], 'de')
 
+    def test_start_here_actions_open_the_local_questionnaire_not_the_overview(self):
+        routes = {
+            'en': ('', '/en/discovery/', 'Start Free Discovery'),
+            'pt': ('-pt-br', '/discovery/', 'Iniciar Discovery gratuito'),
+            'es': ('-es', '/es/discovery/', 'Iniciar Discovery gratuito'),
+            'fr': ('-fr', '/fr/discovery/', 'Démarrer le Discovery gratuit'),
+            'de': ('-de', '/de/discovery/', 'Kostenloses Discovery starten'),
+        }
+        for locale, (suffix, overview, label) in routes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'app-network-start-here-2026{suffix}.html').read_text()
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertIn(f'<a href="{overview}">Discovery</a>', html)
+                self.assertEqual([a['href'] for a in page.find('a') if '/discovery/' in a['href']],
+                                 [overview] + [overview + '#dq'] * 3)
+                self.assertEqual(html.count(f'href="{overview}#dq">{label}</a>'), 2)
+                self.assertEqual(html.count(f'href="{overview}#dq">{label} →</a>'), 1)
+
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
             'en': ('', 'Skip to main content', 'Languages'),
