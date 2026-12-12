@@ -19,8 +19,11 @@ def html(family,i):
     links=''.join(f'<a href="{target}" lang="{lang}" hreflang="{lang}">{label}</a>'
                   if target!=route else f'<span lang="{lang}" aria-current="page">{label}</span>'
                   for lang,target,label in zip(mod.LANGS,routes,mod.LANGUAGE_NAMES))
-    if mod.LANGS[i]=='pt-BR':
-        labels=('Discovery nav','Discovery body','Discovery pilot') if family=='ops' else ('Discovery nav','Discovery body')
+    if family=='evidence':
+        overview='/discovery/' if mod.LANGS[i]=='pt-BR' else mod.localized_discovery(i)
+        links+=f'<a href="{overview}">Discovery nav</a><a href="{overview}#dq">Discovery body</a>'
+    elif mod.LANGS[i]=='pt-BR':
+        labels=('Discovery nav','Discovery body','Discovery pilot')
         links+=''.join(f'<a href="/discovery/">{label}</a>' for label in labels)
     else:
         links+=f'<a href="{mod.localized_discovery(i)}">Discovery</a>'
@@ -50,15 +53,29 @@ class SourceContractTests(TestCase):
         try: self.assertEqual(mod.verify(root),[])
         finally: td.cleanup()
     def test_portuguese_checklist_rejects_discovery_alias_in_either_link(self):
-        for label in ('Discovery nav', 'Discovery body'):
+        for label,fragment in (('Discovery nav',''),('Discovery body','#dq')):
             with self.subTest(label=label):
                 def mutate(family,i,filename,body):
                     if family=='evidence' and mod.LANGS[i]=='pt-BR':
-                        return body.replace(f'href="/discovery/">{label}', f'href="/pt/discovery/">{label}')
+                        return body.replace(f'href="/discovery/{fragment}">{label}', f'href="/pt/discovery/{fragment}">{label}')
                     return body
                 td,root=self.fixture(mutate)
-                try: self.assertTrue(any('must link directly to the canonical Discovery' in e for e in mod.verify(root)))
+                try: self.assertTrue(any('canonical Discovery overview and its #dq questionnaire' in e for e in mod.verify(root)))
                 finally: td.cleanup()
+
+    def test_evidence_rejects_wrong_questionnaire_or_overview_in_each_language(self):
+        for index,lang in enumerate(mod.LANGS):
+            overview='/discovery/' if lang=='pt-BR' else mod.localized_discovery(index)
+            for old,new in ((f'{overview}#dq',overview),
+                            (f'{overview}#dq',f'{overview}#elsewhere'),
+                            (f'{overview}#dq','/fr/discovery/#dq' if lang=='en' else '/en/discovery/#dq'),
+                            (f'{overview}">Discovery nav',f'{overview}#dq">Discovery nav')):
+                with self.subTest(lang=lang,new=new):
+                    def mutate(family,i,filename,body):
+                        return body.replace(old,new) if family=='evidence' and i==index else body
+                    td,root=self.fixture(mutate)
+                    try: self.assertTrue(any('canonical Discovery overview and its #dq questionnaire' in e for e in mod.verify(root)))
+                    finally: td.cleanup()
 
     def test_portuguese_operations_hub_rejects_alias_in_any_link(self):
         for label in ('Discovery nav', 'Discovery body', 'Discovery pilot'):
