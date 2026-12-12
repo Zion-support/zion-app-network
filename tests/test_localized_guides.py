@@ -394,6 +394,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(education, locale, self.models)
                 self.assertIn('id="pilot-decision"', target)
 
+    def test_field_workflow_opens_local_departure_and_acceptance_example(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'field-service-completion-pack-2026' + suffix + '.html'
+                href = 'https://ziontechgroup.com/zion-app-network/' + filename + '#departure-example-title'
+                html = guides.render(field, locale, self.models)
+                workflow = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                direct = [a for a in Page(workflow).find('a') if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                self.assertIn(href.split('#', 1)[0], [a['href'] for a in Page(workflow).find('a')])
+                target = Page((ROOT / filename).read_text())
+                self.assertEqual([h['id'] for h in target.find('h3') if h.get('id') == 'departure-example-title'], ['departure-example-title'])
+
     def test_govtech_inspection_opens_the_local_field_documentation_example(self):
         govtech = next(g for g in self.models if g['id'] == 'govtech')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
