@@ -121,7 +121,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = html.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(guides.comparison_table(table), section)
                 self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
-                self.assertEqual(len(Page(section).find('a')), 3)
+                links = Page(section).find('a')
+                self.assertEqual(len(links), 4)
+                suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
+                name = f'field-documentation-readiness{suffix}.html'
+                lang = guides.UI[locale]['lang']
+                self.assertEqual(links[3], {'href': f'/zion-app-network/{name}#pedido-titulo', 'hreflang': lang})
+                target = Page((ROOT / name).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('id') for h in target.find('h2')].count('pedido-titulo'), 1)
         self.assertEqual(len(labels), len(guides.LOCALES))
 
     def test_asset_return_links_directly_to_the_local_completion_template(self):
