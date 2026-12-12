@@ -549,6 +549,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['aria-label'] for a in page.find('nav') if a.get('class') == 'lang'],
                                  [languages])
 
+    def test_form_planning_tests_complete_incomplete_and_duplicate_requests(self):
+        model = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source = model['locales'][locale]['sections'][0]
+                self.assertEqual(source['id'], 'starting-point')
+                table = source['table']
+                self.assertEqual([r[0].split(' · ')[0] for r in table['rows']], ['R-01', 'R-02', 'R-01'])
+                self.assertEqual(len({r[2] for r in table['rows']}), 3)
+                html = guides.render(model, locale, self.models)
+                section = html.split('id="starting-point"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), section)
+                page = Page(section)
+                self.assertEqual(page.find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 3)
+                self.assertEqual(page.find('input') + page.find('form'), [])
+                self.assertEqual(len(page.find('a')), 3)
+
     def test_sre_incident_evidence_opens_the_matching_timing_example(self):
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
