@@ -494,6 +494,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
                 self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
 
+    def test_rack_readiness_example_keeps_four_local_evidence_and_owner_pairs(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = f'field-visit-handoff-2026{suffix}.html'
+                text = (ROOT / filename).read_text()
+                start = '<section class="card" id="rack-site-readiness" aria-labelledby="rack-readiness-title">'
+                self.assertEqual(text.count(start), 1)
+                section = Page(text.split(start, 1)[1].split('</section>', 1)[0])
+                self.assertEqual(section.find('h2'), [{'id': 'rack-readiness-title'}])
+                self.assertEqual(len(section.find('dt')), 4)
+                self.assertEqual(len(section.find('dd')), 4)
+                self.assertTrue(all(not tags for tags in [section.find('input'), section.find('form')]))
+                prefix = '' if locale == 'pt' else '/' + locale
+                report_path = f'field-service-completion-pack-2026{suffix}.html'
+                report = Page((ROOT / report_path).read_text())
+                self.assertEqual(report.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertIn('report', [a.get('id') for a in report.find('section') + report.find('h2')])
+                report_anchor = '' if locale == 'en' else '#report'
+                self.assertEqual([a['href'] for a in section.find('a')], [
+                    f'{guides.ORIGIN}/zion-app-network/{report_path}{report_anchor}',
+                    f'{guides.ORIGIN}{prefix}/discovery/#dq',
+                ])
+                if locale != 'en':
+                    self.assertEqual([a['hreflang'] for a in section.find('a')],
+                                     [guides.UI[locale]['lang']] * 2)
+
     def test_service_request_rack_preparation_reaches_the_local_checklist(self):
         model = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
