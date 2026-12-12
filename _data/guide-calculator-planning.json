@@ -124,6 +124,13 @@
               "description": "See how a fictional team checks its workload baseline, downtime assumptions and AI controls before assigning reviewers.",
               "href": "https://ziontechgroup.com/apps/operational-planning-tools.html#worked-example",
               "linkLabel": "Open the worked planning example"
+            },
+            {
+              "name": "Test a cloud-cost assumption",
+              "description": "Define a baseline, a small pilot and a review criterion before acting on a cloud-cost estimate. An estimated difference is not measured savings.",
+              "href": "https://ziontechgroup.com/apps/finops-pilot-guide.html",
+              "language": "en",
+              "linkLabel": "Open the FinOps pilot guide"
             }
           ],
           "table": {
@@ -289,6 +296,13 @@
               "description": "Veja como uma equipe fictícia verifica a linha de base de trabalho, as premissas de indisponibilidade e os controles de IA antes de definir responsáveis pela revisão.",
               "href": "https://ziontechgroup.com/pt/apps/operational-planning-tools.html#worked-example",
               "linkLabel": "Abrir o exemplo de planejamento"
+            },
+            {
+              "name": "Teste uma hipótese de custo de nuvem",
+              "description": "Defina uma linha de base, um piloto pequeno e um critério de revisão antes de agir sobre uma estimativa de custo de nuvem. Uma diferença estimada não é economia medida.",
+              "href": "https://ziontechgroup.com/pt/apps/finops-pilot-guide.html",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de piloto FinOps"
             }
           ],
           "table": {
@@ -454,6 +468,13 @@
               "description": "Vea cómo un equipo ficticio comprueba la carga de trabajo de referencia, los supuestos de inactividad y los controles de IA antes de asignar responsables de la revisión.",
               "href": "https://ziontechgroup.com/es/apps/operational-planning-tools.html#worked-example",
               "linkLabel": "Abrir el ejemplo de planificación"
+            },
+            {
+              "name": "Ponga a prueba un supuesto de coste en la nube",
+              "description": "Defina una línea base, un piloto acotado y un criterio de revisión antes de actuar a partir de una estimación de costes de nube. Una diferencia estimada no es un ahorro medido.",
+              "href": "https://ziontechgroup.com/es/apps/finops-pilot-guide.html",
+              "language": "es",
+              "linkLabel": "Abrir la guía del piloto FinOps"
             }
           ],
           "table": {
@@ -619,6 +640,13 @@
               "description": "Voyez comment une équipe fictive vérifie sa charge de travail de référence, ses hypothèses d’indisponibilité et ses contrôles de l’IA avant de désigner les responsables de la revue.",
               "href": "https://ziontechgroup.com/fr/apps/operational-planning-tools.html#worked-example",
               "linkLabel": "Ouvrir l’exemple de planification"
+            },
+            {
+              "name": "Mettre à l’épreuve une hypothèse de coût cloud",
+              "description": "Définissez une référence, un petit pilote et un critère de revue avant d’agir sur une estimation des coûts cloud. Un écart estimé n’est pas une économie mesurée.",
+              "href": "https://ziontechgroup.com/fr/apps/finops-pilot-guide.html",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide du pilote FinOps"
             }
           ],
           "table": {
@@ -784,6 +812,13 @@
               "description": "Ein fiktives Team prüft den Ausgangswert des Arbeitsaufwands, Annahmen zur Ausfallzeit und KI-Kontrollen, bevor es Verantwortliche für die Prüfung benennt.",
               "href": "https://ziontechgroup.com/de/apps/operational-planning-tools.html#worked-example",
               "linkLabel": "Planungsbeispiel öffnen"
+            },
+            {
+              "name": "Eine Annahme zu Cloud-Kosten prüfen",
+              "description": "Legen Sie einen Ausgangswert, einen kleinen Pilot und ein Prüfkriterium fest, bevor Sie aufgrund einer Cloud-Kostenschätzung handeln. Eine geschätzte Differenz ist keine gemessene Einsparung.",
+              "href": "https://ziontechgroup.com/de/apps/finops-pilot-guide.html",
+              "language": "de",
+              "linkLabel": "FinOps-Pilotleitfaden öffnen"
             }
           ],
           "table": {

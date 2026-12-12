@@ -1927,12 +1927,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 3)
+                self.assertEqual(len(links), 4)
                 self.assertIn('roi-calculator/', links[0]['href'])
                 self.assertTrue(links[1]['href'].endswith('/plans/'))
                 self.assertEqual(links[2], {'href': href, 'hreflang': guides.UI[locale]['lang']})
                 model = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'more-planning')
-                labels.add(model['resources'][-1]['linkLabel'])
+                labels.add(model['resources'][2]['linkLabel'])
+                finops = guides.ORIGIN + prefix + 'apps/finops-pilot-guide.html'
+                self.assertEqual(links[3], {'href': finops, 'hreflang': guides.UI[locale]['lang']})
+                resource = model['resources'][3]
+                self.assertEqual(resource['language'], locale)
+                self.assertIn(resource['linkLabel'], section)
                 self.assertIn(guides.comparison_table(model['table']), section)
         self.assertEqual(len(labels), len(guides.LOCALES))
 
