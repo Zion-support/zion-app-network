@@ -159,6 +159,21 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([s['id'] for s in page.find('section') if s.get('id') == anchor],
                                      [anchor])
 
+    def test_industry_planning_buttons_describe_each_destination(self):
+        guide = next(g for g in self.models if g['id'] == 'industry-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'planning-paths')
+                labels = [r['linkLabel'] for r in section['resources']]
+                self.assertEqual(len(set(labels)), 3)
+                self.assertNotIn(guides.UI[locale]['open'], labels)
+                rendered = guides.render(guide, locale, self.models).split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
+                for r in section['resources']:
+                    self.assertIn(
+                        f'<a href="{r["href"]}" hreflang="{guides.UI[locale]["lang"]}">{guides.esc(r["linkLabel"])}</a>',
+                        rendered,
+                    )
+
     def test_field_industry_showcase_discloses_english_in_the_link_name(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         href = guides.ORIGIN + '/zion-app-network/app/network-industry-suites-showcase.html'
