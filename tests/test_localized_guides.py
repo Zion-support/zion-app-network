@@ -637,7 +637,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(target).find('html')[0]['lang'], lang)
                 self.assertEqual(source.count('id="report"'), 1)
                 report = source.split('id="report"', 1)[1].split('</section>', 1)[0]
-                links = [a for a in Page(report).find('a') if target_name in a.get('href', '')]
+                links = [a for a in Page(report).find('a')
+                         if a.get('href') == f'/zion-app-network/{target_name}#verify-return']
                 self.assertEqual(links, [{'href': f'/zion-app-network/{target_name}#verify-return',
                                           'hreflang': lang}])
                 self.assertEqual(target.count('id="verify-return"'), 1)
@@ -1331,6 +1332,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(home, [a['href'] for a in Page(main).find('a')])
                 self.assertIn(guides.ORIGIN + '/pt/#instalacao-unidade-fita',
                               [a['href'] for a in Page(main).find('a')])
+
+    def test_completion_report_distinguishes_asset_and_rental_accessory_return_paths(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                filename = 'asset-return-verification-guide' + suffix + '.html'
+                report = (ROOT / ('field-service-completion-pack-2026' + suffix + '.html')).read_text()
+                section = report.split('id="report"', 1)[1].split('</section>', 1)[0]
+                tag = guides.UI[locale]['lang']
+                prefix = '/zion-app-network/' + filename + '#'
+                self.assertEqual([a for a in Page(section).find('a') if a['href'].startswith(prefix)],
+                                 [{'href': prefix + path, 'hreflang': tag}
+                                  for path in ('verify-return', 'rental-kit')])
+                guide = Page((ROOT / filename).read_text())
+                self.assertEqual(guide.find('html')[0]['lang'], tag)
+                self.assertTrue({'verify-return', 'rental-kit'} <= {a.get('id') for _, a in guide.tags})
 
     def test_completion_pack_has_incident_timing_example_in_every_locale(self):
         anchors = {'en': 'incident-timing', 'pt': 'tempos-do-incidente',
