@@ -556,18 +556,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in section.find('a')],
                                  [guides.UI[locale]['lang']] * 2)
 
-    def test_service_request_rack_preparation_reaches_the_local_checklist(self):
+    def test_service_request_rack_preparation_reaches_the_local_worked_example(self):
         model = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
                 filename = 'field-visit-handoff-2026' + suffix + '.html'
-                destination = 'https://ziontechgroup.com/zion-app-network/' + filename + '#checklist-title'
+                handoff = f'{guides.ORIGIN}/zion-app-network/{filename}'
+                expected_lang = guides.UI[locale]['lang']
                 html = guides.render(model, locale, self.models)
                 quote = html.split('id="prepare-quote"', 1)[1].split('</section>', 1)[0]
-                links = [a for a in Page(quote).find('a') if a['href'] == destination]
-                self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
-                self.assertIn('id="checklist-title"', (ROOT / filename).read_text())
+                general = html.split('id="review-handoff"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(quote).find('a') if a['href'].startswith(handoff)],
+                                 [{'href': handoff + '#rack-readiness-title', 'hreflang': expected_lang}])
+                self.assertEqual([a for a in Page(general).find('a') if a['href'].startswith(handoff)],
+                                 [{'href': handoff + '#checklist-title', 'hreflang': expected_lang}])
+                target = Page((ROOT / filename).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], expected_lang)
+                for anchor in ('rack-readiness-title', 'checklist-title'):
+                    self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == anchor], [anchor])
 
     def test_network_entrance_links_to_localized_industry_planning(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
