@@ -759,6 +759,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([section['id'] for section in page.find('section')
                                   if section.get('id') == 'report'], ['report'])
 
+    def test_handoff_keyboard_skip_moves_to_the_local_main_landmark(self):
+        editions = {
+            'en': ('', 'Skip to main content'),
+            'pt': ('-pt-br', 'Ir para o conteúdo principal'),
+            'es': ('-es', 'Ir al contenido principal'),
+            'fr': ('-fr', 'Aller au contenu principal'),
+            'de': ('-de', 'Zum Hauptinhalt springen'),
+        }
+        for locale, (suffix, label) in editions.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'field-visit-handoff-2026{suffix}.html').read_text()
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(page.find('a')[0], {'class': 'skip', 'href': '#main'})
+                self.assertIn(f'<a class="skip" href="#main">{label}</a>', html)
+                self.assertEqual(page.find('main'), [{'id': 'main', 'class': 'wrap', 'tabindex': '-1'}])
+                self.assertEqual(len([el for el in page.find('input') if el.get('type') == 'checkbox']), 12)
+
     def test_handoff_returns_to_the_local_directory_resource_choices(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
