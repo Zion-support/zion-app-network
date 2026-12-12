@@ -14,6 +14,15 @@
           "id": "energy",
           "title": "Energy and sustainability",
           "intro": "Record the measurement period, units, data source and responsible reviewer before comparing an energy or emissions scenario.",
+          "table": {
+            "caption": "Fictional example: a missing meter reading is not zero use",
+            "columns": ["Evidence", "How to record it"],
+            "rows": [
+              ["Before the change", "The same meter recorded 120, 118 and 122 kWh on three full operating days."],
+              ["After the change", "The same meter recorded 116 and 117 kWh on two days. No reading is available for the third day: record it as missing, not 0 kWh."],
+              ["Review decision", "Report coverage as 2 of 3 days. Ask the reviewer to verify or recover the missing reading and check operating conditions before comparing totals or claiming savings."]
+            ]
+          },
           "resources": [
             {"name": "Energy Audit Copilot", "href": "https://ziontechgroup.com/energy-audit-copilot/", "description": "Reference for an energy-audit pilot. Assemble utility records, operating hours and building context; ask for traceable calculations and a specialist's review of proposed measures.", "language": "en"},
             {"name": "Check that energy readings are comparable", "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html#energy-water", "description": "Planning an audit? Read the worked example to see why a whole-building reading and a single-floor reading do not establish energy savings.", "language": "en", "linkLabel": "Open the worked meter-reading example"},
@@ -71,6 +80,15 @@
           "id": "energy",
           "title": "Energia e sustentabilidade",
           "intro": "Registre o período de medição, as unidades, a fonte dos dados e o responsável pela revisão antes de comparar cenários de energia ou emissões.",
+          "table": {
+            "caption": "Exemplo fictício: leitura ausente não é consumo zero",
+            "columns": ["Evidência", "Como registrar"],
+            "rows": [
+              ["Antes da mudança", "O mesmo medidor registrou 120, 118 e 122 kWh em três dias completos de operação."],
+              ["Depois da mudança", "O mesmo medidor registrou 116 e 117 kWh em dois dias. Não há leitura do terceiro dia: registre-a como ausente, não como 0 kWh."],
+              ["Decisão de revisão", "Informe a cobertura: 2 de 3 dias. Peça à pessoa revisora que verifique ou recupere a leitura ausente e confira as condições de operação antes de comparar totais ou afirmar que houve economia."]
+            ]
+          },
           "resources": [
             {"name": "Energy Audit Copilot", "href": "https://ziontechgroup.com/energy-audit-copilot/", "description": "Referência para um piloto de auditoria energética. Reúna contas de consumo, horários de operação e informações do edifício; peça cálculos rastreáveis e revisão especializada das medidas propostas.", "language": "en"},
             {"name": "Confira se as medições de energia são comparáveis", "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-pt-br.html#energy-water", "description": "Antes da auditoria, veja no exemplo por que comparar o consumo do prédio inteiro com o de um só andar não comprova economia.", "language": "pt", "linkLabel": "Abrir o exemplo de comparação de medições"},
@@ -128,6 +146,15 @@
           "id": "energy",
           "title": "Energía y sostenibilidad",
           "intro": "Registre el período de medición, las unidades, la fuente de datos y la persona revisora antes de comparar escenarios energéticos o de emisiones.",
+          "table": {
+            "caption": "Ejemplo ficticio: una lectura ausente no significa consumo cero",
+            "columns": ["Evidencia", "Cómo registrarla"],
+            "rows": [
+              ["Antes del cambio", "El mismo contador registró 120, 118 y 122 kWh en tres días completos de funcionamiento."],
+              ["Después del cambio", "El mismo contador registró 116 y 117 kWh en dos días. No hay lectura del tercer día: regístrela como ausente, no como 0 kWh."],
+              ["Decisión de revisión", "Indique la cobertura: 2 de 3 días. Pida a la persona revisora que verifique o recupere la lectura ausente y compruebe las condiciones de funcionamiento antes de comparar totales o afirmar que hubo ahorro."]
+            ]
+          },
           "resources": [
             {"name": "Energy Audit Copilot", "href": "https://ziontechgroup.com/energy-audit-copilot/", "description": "Referencia para un piloto de auditoría energética. Reúna facturas, horarios de actividad y contexto del edificio; solicite cálculos trazables y una revisión especializada de las medidas propuestas.", "language": "en"},
             {"name": "Compruebe si los consumos medidos son comparables", "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-es.html#energy-water", "description": "Antes de la auditoría, consulte el ejemplo para ver por qué comparar todo el edificio con una sola planta no demuestra un ahorro.", "language": "es", "linkLabel": "Abrir el ejemplo de comparación de mediciones"},
@@ -185,6 +212,15 @@
           "id": "energy",
           "title": "Énergie et durabilité",
           "intro": "Consignez la période de mesure, les unités, la source des données et le responsable de la revue avant de comparer des scénarios énergétiques ou d’émissions.",
+          "table": {
+            "caption": "Exemple fictif : un relevé manquant ne signifie pas une consommation nulle",
+            "columns": ["Élément probant", "Comment le consigner"],
+            "rows": [
+              ["Avant le changement", "Le même compteur a enregistré 120, 118 et 122 kWh sur trois journées complètes de fonctionnement."],
+              ["Après le changement", "Le même compteur a enregistré 116 et 117 kWh sur deux journées. Le relevé du troisième jour est indisponible : indiquez qu’il manque au lieu de saisir 0 kWh."],
+              ["Décision après examen", "Indiquez la couverture : 2 jours sur 3. Demandez à la personne chargée de la revue de vérifier ou de récupérer le relevé manquant et de contrôler les conditions de fonctionnement avant de comparer les totaux ou d’affirmer que des économies ont été réalisées."]
+            ]
+          },
           "resources": [
             {"name": "Energy Audit Copilot", "href": "https://ziontechgroup.com/energy-audit-copilot/", "description": "Référence pour un pilote d’audit énergétique. Rassemblez factures, horaires d’activité et contexte du bâtiment ; demandez des calculs traçables et une revue spécialisée des mesures proposées.", "language": "en"},
             {"name": "Vérifier que les relevés de consommation sont comparables", "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-fr.html#energy-water", "description": "Avant l’audit, consultez l’exemple : comparer la consommation de l’ensemble du bâtiment à celle d’un seul étage ne démontre pas d’économies.", "language": "fr", "linkLabel": "Ouvrir l’exemple de comparaison des relevés"},
@@ -242,6 +278,15 @@
           "id": "energy",
           "title": "Energie und Nachhaltigkeit",
           "intro": "Halten Sie Messzeitraum, Einheiten, Datenquelle und Prüfverantwortung fest, bevor Sie Energie- oder Emissionsszenarien vergleichen.",
+          "table": {
+            "caption": "Fiktives Beispiel: Ein fehlender Messwert bedeutet nicht null Verbrauch",
+            "columns": ["Nachweis", "So wird er erfasst"],
+            "rows": [
+              ["Vor der Änderung", "Derselbe Zähler erfasste an drei vollen Betriebstagen 120, 118 und 122 kWh."],
+              ["Nach der Änderung", "Derselbe Zähler erfasste an zwei Tagen 116 und 117 kWh. Am dritten Tag fehlt der Messwert: als fehlend erfassen, nicht als 0 kWh."],
+              ["Entscheidung nach der Prüfung", "Geben Sie die Datenabdeckung an: 2 von 3 Tagen. Bitten Sie die prüfende Person, den fehlenden Messwert zu überprüfen oder nachzutragen und die Betriebsbedingungen zu prüfen, bevor Sie Summen vergleichen oder Einsparungen behaupten."]
+            ]
+          },
           "resources": [
             {"name": "Energy Audit Copilot", "href": "https://ziontechgroup.com/energy-audit-copilot/", "description": "Referenz für einen Energieaudit-Piloten. Stellen Sie Verbrauchsbelege, Betriebszeiten und Gebäudedaten zusammen; verlangen Sie nachvollziehbare Berechnungen und eine fachliche Prüfung vorgeschlagener Maßnahmen.", "language": "en"},
             {"name": "Prüfen, ob die Verbrauchsmesswerte vergleichbar sind", "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-de.html#energy-water", "description": "Sehen Sie vor dem Audit anhand des Beispiels, warum der Vergleich des gesamten Gebäudes mit nur einer Etage keine Einsparung belegt.", "language": "de", "linkLabel": "Beispiel zum Vergleich von Messwerten öffnen"},
