@@ -313,7 +313,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(guides.comparison_table(table), section)
                 self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 3)
-                self.assertEqual(len(Page(section).find('a')), 5)
+                links = Page(section).find('a')
+                self.assertEqual(len(links), 6)
+                suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
+                self.assertEqual([a['href'] for a in links[:5]], [
+                    guides.ORIGIN + '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html',
+                    guides.ORIGIN + '/zion-app-network/field-visit-handoff-2026' + suffix + '.html',
+                    guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html',
+                    guides.ORIGIN + '/zion-app-network/field-documentation-readiness' + suffix + '.html#report-handoff-example',
+                    guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#departure-example-title',
+                ])
 
     def test_field_intake_links_directly_to_localized_quote_preparation(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
