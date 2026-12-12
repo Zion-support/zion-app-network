@@ -514,6 +514,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
 
+    def test_pilot_high_score_example_still_requires_data_review(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                path = ROOT / f'app-to-pilot-paths-2026{suffix}.html'
+                html = path.read_text()
+                marker = 'id="pilot-readiness-gap" aria-labelledby="pilot-readiness-gap-title"'
+                self.assertEqual(html.count(marker), 1)
+                block = html.split(marker, 1)[1].split('</section>', 1)[0]
+                self.assertIn('16/20', block)
+                self.assertIn('4 ', block)
+                self.assertIn('0 ', block)
+                card = Page(block)
+                self.assertEqual(card.find('h2'), [{'id': 'pilot-readiness-gap-title'}])
+                self.assertEqual(card.find('a'), [{'href': '#pilot-privacy-title'}])
+                self.assertEqual(card.find('form') + card.find('input'), [])
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertTrue(any(h.get('id') == 'pilot-privacy-title' for h in page.find('h2')))
+                self.assertTrue(any(s.get('id') == 'pilot-acceptance-example' for s in page.find('section')))
+
     def test_tape_service_example_links_to_the_local_report(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
