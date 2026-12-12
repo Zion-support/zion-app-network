@@ -36,6 +36,12 @@
               "description": "Use the completion record to capture the checks performed, outstanding exceptions and the person responsible for the next action.",
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
               "linkLabel": "Open the completion report template"
+            },
+            {
+              "name": "Request the evidence needed to resolve the mismatch",
+              "description": "Ask the responsible person to confirm the observed serial number and reference the original return order. Keep the asset on hold until a reviewer confirms the match.",
+              "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+              "linkLabel": "Open the written evidence request template"
             }
           ],
           "table": {
@@ -161,6 +167,12 @@
               "description": "Use o registro de encerramento para anotar as verificações, as pendências e o responsável pela próxima ação.",
               "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "linkLabel": "Abrir o modelo de relatório de conclusão"
+            },
+            {
+              "name": "Peça a evidência necessária para esclarecer a divergência",
+              "description": "Peça à pessoa responsável que confirme a série observada e indique a ordem de devolução original. Mantenha o ativo bloqueado até a confirmação da correspondência pela revisão.",
+              "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+              "linkLabel": "Abrir o modelo de pedido escrito"
             }
           ],
           "table": {
@@ -286,6 +298,12 @@
               "description": "Usa el registro de cierre para documentar las verificaciones, las incidencias pendientes y quién se encarga de la siguiente acción.",
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "linkLabel": "Abrir el modelo de informe de finalización"
+            },
+            {
+              "name": "Solicita la evidencia necesaria para aclarar la discrepancia",
+              "description": "Pide a la persona responsable que confirme el número de serie observado e indique la orden de devolución original. Mantén el equipo bloqueado hasta que la persona revisora confirme la coincidencia.",
+              "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+              "linkLabel": "Abrir el modelo de solicitud escrita"
             }
           ],
           "table": {
@@ -411,6 +429,12 @@
               "description": "Utilisez le compte rendu de clôture pour consigner les contrôles, les points en suspens et la personne responsable de l’action suivante.",
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "linkLabel": "Ouvrir le modèle de compte rendu de réalisation"
+            },
+            {
+              "name": "Demandez les preuves nécessaires pour résoudre l’écart",
+              "description": "Demandez à la personne responsable de confirmer le numéro de série observé et de référencer l’ordre de retour d’origine. Gardez le matériel bloqué jusqu’à ce que la personne chargée de la revue confirme la correspondance.",
+              "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+              "linkLabel": "Ouvrir le modèle de demande écrite"
             }
           ],
           "table": {
@@ -536,6 +560,12 @@
               "description": "Halten Sie im Abschlussprotokoll die durchgeführten Prüfungen, offene Punkte und die Zuständigkeit für den nächsten Schritt fest.",
               "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "linkLabel": "Vorlage für den Abschlussbericht öffnen"
+            },
+            {
+              "name": "Nachweise zur Klärung der Abweichung anfordern",
+              "description": "Bitten Sie die zuständige Person, die beobachtete Seriennummer zu bestätigen und den ursprünglichen Rückgabeauftrag zu benennen. Lassen Sie das Gerät gesperrt, bis die prüfende Person die Übereinstimmung bestätigt.",
+              "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+              "linkLabel": "Vorlage für die schriftliche Nachforderung öffnen"
             }
           ],
           "table": {
