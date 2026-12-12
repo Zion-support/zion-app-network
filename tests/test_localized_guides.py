@@ -1982,6 +1982,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('420 kWh', example)
                 self.assertIn('330 kWh', example)
 
+    def test_green_energy_reports_missing_readings_without_claiming_savings(self):
+        guide = next(g for g in self.models if g['id'] == 'green-education')
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                energy = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'energy')
+                table = energy['table']
+                captions.add(table['caption'])
+                self.assertEqual(len(table['rows']), 3)
+                self.assertIn('120, 118', table['rows'][0][1])
+                for number in ('116', '117', '0 kWh'):
+                    self.assertIn(number, table['rows'][1][1])
+                self.assertRegex(table['rows'][2][1], r'\b2\D+3\b')
+                html = guides.render(guide, locale, self.models)
+                section = html.split('id="energy"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), section)
+                parser = Page(section)
+                self.assertEqual(parser.find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
+                self.assertEqual([a['href'] for a in parser.find('a')],
+                                 [resource['href'] for resource in energy['resources']])
+        self.assertEqual(len(captions), len(guides.LOCALES))
+
     def test_green_education_pilot_reports_rubric_and_review_coverage_separately(self):
         guide = next(g for g in self.models if g['id'] == 'green-education')
         captions = set()
