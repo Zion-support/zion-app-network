@@ -699,6 +699,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(html.count(f'href="{overview}#dq">{label}</a>'), 2)
                 self.assertEqual(html.count(f'href="{overview}#dq">{label} →</a>'), 1)
 
+    def test_start_here_header_and_footer_keep_the_homepage_language(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                html = (ROOT / f'app-network-start-here-2026{suffix}.html').read_text()
+                home = '/' + locale + '/'
+                for landmark in ('header', 'footer'):
+                    section = html.split('<' + landmark, 1)[1].split('</' + landmark + '>', 1)[0]
+                    self.assertIn(f'<a href="{home}">Zion Tech Group</a>', section)
+                    self.assertNotIn('<a href="/">Zion Tech Group</a>', section)
+
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
             'en': ('', 'Skip to main content', 'Languages'),
