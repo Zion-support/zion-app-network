@@ -973,6 +973,10 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
                 page = Page(html)
+                self.assertEqual([m['id'] for m in page.find('main')], ['main-content'])
+                self.assertEqual(page.find('main')[0].get('tabindex'), '-1')
+                self.assertEqual([a.get('href') for a in page.find('a') if a.get('class') == 'skip-link'],
+                                 ['#main-content'])
                 landmark = [n for n in page.find('nav') if n.get('id') == 'pilot-contents']
                 self.assertEqual([n['aria-label'] for n in landmark], [names[locale]])
                 index = html.split('id="pilot-contents"', 1)[1].split('</nav>', 1)[0]
