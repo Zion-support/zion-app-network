@@ -169,6 +169,13 @@
               "language": "en"
             },
             {
+              "name": "Industry planning paths",
+              "description": "Choose a localized planning path for property, teams or IT operations.",
+              "href": "/zion-app-network/app/network-industry-planning.html#planning-paths",
+              "language": "en",
+              "linkLabel": "Open the industry planning guide"
+            },
+            {
               "name": "Industry suites showcase",
               "description": "Explore the existing industry collections and choose a relevant planning reference.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
@@ -381,6 +388,13 @@
               "description": "Explore a coleção trimestral anterior e confira as capacidades descritas em cada recurso.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-pt.html",
               "language": "pt"
+            },
+            {
+              "name": "Guias de planejamento por setor",
+              "description": "Escolha um guia em português para imóveis, equipes ou operações de TI.",
+              "href": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de planejamento por setor"
             },
             {
               "name": "Mostra de soluções por setor",
@@ -597,6 +611,13 @@
               "language": "es"
             },
             {
+              "name": "Guías de planificación por sector",
+              "description": "Elija una guía en español para inmuebles, equipos u operaciones de TI.",
+              "href": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
+              "language": "es",
+              "linkLabel": "Abra la guía de planificación por sector"
+            },
+            {
               "name": "Muestra de soluciones por sector",
               "description": "Explore las colecciones sectoriales existentes y elija una referencia de planificación pertinente.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
@@ -811,6 +832,13 @@
               "language": "fr"
             },
             {
+              "name": "Guides de planification par secteur",
+              "description": "Choisissez un guide en français pour l’immobilier, les équipes ou l’exploitation informatique.",
+              "href": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide de planification par secteur"
+            },
+            {
               "name": "Présentation des solutions sectorielles",
               "description": "Explorez les collections sectorielles existantes et choisissez une référence de préparation pertinente.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
@@ -1023,6 +1051,13 @@
               "description": "Entdecken Sie die frühere Quartalssammlung und prüfen Sie die beschriebenen Fähigkeiten jeder Ressource.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-de.html",
               "language": "de"
+            },
+            {
+              "name": "Planungsleitfäden nach Branche",
+              "description": "Wählen Sie einen deutschen Leitfaden für Immobilien, Teams oder IT-Betrieb.",
+              "href": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
+              "language": "de",
+              "linkLabel": "Planungsleitfaden nach Branche öffnen"
             },
             {
               "name": "Übersicht der Branchenlösungen",

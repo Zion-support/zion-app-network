@@ -29,7 +29,7 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
     def test_all_maintained_families_have_complete_distinct_translations(self):
-        self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','calculator-planning','green-education','infrastructure','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification','form-builder-planning'})
+        self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','calculator-planning','green-education','infrastructure','industry-planning','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification','form-builder-planning'})
         for model in self.models:
             for locale in guides.LOCALES:
                 c=model['locales'][locale]
@@ -116,6 +116,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(field, locale, self.models)
                 links = [a['href'] for a in Page(html).find('a') if '/discovery/' in a.get('href', '')]
                 self.assertEqual(links, [href, href, href])
+
+    def test_industry_planning_stays_in_the_selected_language(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        industry = next(g for g in self.models if g['id'] == 'industry-planning')
+        destinations = [next(g for g in self.models if g['id'] == i)
+                        for i in ('real-estate', 'people-energy', 'reliability-sre')]
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = guides.render(field, locale, self.models)
+                references = source.split('id="network-references"', 1)[1].split('</section>', 1)[0]
+                target_path = guides.route(industry, locale)
+                links = [a for a in Page(references).find('a') if 'network-industry-planning' in a['href']]
+                self.assertEqual([(a['href'], a['hreflang']) for a in links],
+                                 [(target_path + '#planning-paths', lang)])
+                target = (ROOT / target_path.removeprefix('/zion-app-network/')).read_text()
+                content = Page(target)
+                self.assertEqual(content.find('html')[0]['lang'], lang)
+                self.assertEqual([s['id'] for s in content.find('section') if s.get('id') == 'planning-paths'],
+                                 ['planning-paths'])
+                planning = target.split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([(a['href'], a['hreflang']) for a in Page(planning).find('a')],
+                                 [(guides.route(g, locale), lang) for g in destinations])
 
     def test_field_industry_showcase_discloses_english_in_the_link_name(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
@@ -902,9 +925,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 p=Page(guides.render(model,locale,self.models))
                 hrefs={a['href'] for a in p.find('a')}
                 prefix='/' if locale=='en' else '/'+locale+'/'
-                expected_catalog = prefix + ('apps-network/' if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate', 'green-education', 'legal-ops', 'people-energy'} else 'apps/')
+                expected_catalog = prefix + ('apps-network/' if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate', 'green-education', 'legal-ops', 'people-energy', 'industry-planning'} else 'apps/')
                 self.assertEqual(sum(a['href'] == expected_catalog for a in p.find('a')), 3)
-                if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate', 'green-education', 'legal-ops', 'people-energy'}:
+                if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate', 'green-education', 'legal-ops', 'people-energy', 'industry-planning'}:
                     self.assertNotIn(prefix + 'apps/', hrefs)
                 self.assertEqual([a['href'] for a in p.find('a') if a.get('class') == 'brand'], [f'/{locale}/'])
                 english_discovery = locale == 'en' and model['id'] in {'service-request', 'catalog-navigation', 'asset-return-verification'}

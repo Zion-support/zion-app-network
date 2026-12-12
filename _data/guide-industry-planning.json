@@ -1,0 +1,269 @@
+{
+  "id": "industry-planning",
+  "basePath": "app/network-industry-planning",
+  "showInRelatedGuides": false,
+  "fullCatalog": true,
+  "relatedGuideIds": [
+    "field-service",
+    "real-estate",
+    "people-energy",
+    "reliability-sre"
+  ],
+  "locales": {
+    "en": {
+      "title": "Plan an industry app evaluation",
+      "description": "Choose a workflow and the evidence required to evaluate an app for your industry.",
+      "intro": "Start with a real workflow, not a list of products. Compare a small set of resources and decide what evidence would justify a pilot.",
+      "scope": "These are planning guides. Verify any capability, integration and access before using live data or changing an operational process.",
+      "sections": [
+        {
+          "id": "planning-paths",
+          "title": "Industry planning paths",
+          "intro": "Choose the closest guide. Record the existing workflow and who can review the proposed change.",
+          "resources": [
+            {
+              "name": "Property and facilities",
+              "description": "Explore valuation, leases, listings and facilities work as separate evaluation tasks.",
+              "href": "/zion-app-network/app/network-batch96-showcase.html",
+              "language": "en"
+            },
+            {
+              "name": "Workplace and teams",
+              "description": "Separate employee onboarding, scheduling and equipment handover before testing a workflow.",
+              "href": "/zion-app-network/app-network-batch78-oct04.html",
+              "language": "en"
+            },
+            {
+              "name": "IT operations and reliability",
+              "description": "Choose an operational question such as maintenance follow-up or recovery evidence, then check it with the responsible team.",
+              "href": "/zion-app-network/app-network-batch57-sept27.html",
+              "language": "en"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Choose one task",
+          "body": "Name its owner, the practical outcome and one reason not to proceed."
+        },
+        {
+          "title": "Review evidence from a sample",
+          "body": "Use permitted or fictional inputs and compare the output with a reliable source."
+        },
+        {
+          "title": "Decide on the next step",
+          "body": "Have the owner record limits and the next check before any rollout."
+        }
+      ],
+      "example": {
+        "title": "Decision before a pilot",
+        "body": "For a facilities workflow, start with a sample work-order list. Ask the responsible team to compare suggested priorities with existing rules before using real work orders."
+      }
+    },
+    "pt": {
+      "title": "Planeje uma avaliação de apps por setor",
+      "description": "Escolha um processo e defina quais evidências vão orientar a avaliação de um app para o seu setor.",
+      "intro": "Comece por um processo real, não por uma lista de produtos. Compare poucos recursos e decida quais evidências justificariam um piloto.",
+      "scope": "Estes são guias de planejamento. Verifique funcionalidades, integrações e acesso antes de usar dados reais ou mudar uma rotina operacional.",
+      "sections": [
+        {
+          "id": "planning-paths",
+          "title": "Guias de planejamento por setor",
+          "intro": "Escolha o guia mais próximo da sua necessidade. Registre o processo atual e quem pode revisar a mudança proposta.",
+          "resources": [
+            {
+              "name": "Imóveis e instalações",
+              "description": "Avalie separadamente recursos para imóveis, contratos de locação, anúncios e manutenção predial.",
+              "href": "/zion-app-network/app/network-batch96-showcase-pt.html",
+              "language": "pt"
+            },
+            {
+              "name": "Equipes e ambiente de trabalho",
+              "description": "Separe a integração de funcionários, as escalas e a entrega de equipamentos antes de testar um processo.",
+              "href": "/zion-app-network/app-network-batch78-oct04-pt-br.html",
+              "language": "pt"
+            },
+            {
+              "name": "Operações e confiabilidade de TI",
+              "description": "Escolha uma questão, como acompanhamento da manutenção ou evidências de recuperação, e leve-a à equipe responsável.",
+              "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html",
+              "language": "pt"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Escolha uma tarefa",
+          "body": "Identifique o responsável, o resultado esperado e um motivo para não avançar."
+        },
+        {
+          "title": "Revise as evidências da amostra",
+          "body": "Use dados autorizados ou fictícios e confira a saída com uma fonte confiável."
+        },
+        {
+          "title": "Defina o próximo passo",
+          "body": "Antes da implantação, peça ao responsável que registre as limitações e a próxima verificação."
+        }
+      ],
+      "example": {
+        "title": "Decisão antes do piloto",
+        "body": "Na manutenção predial, comece com uma lista de ordens de serviço de exemplo. Peça à equipe responsável que compare as prioridades sugeridas com as regras atuais antes de usar ordens reais."
+      }
+    },
+    "es": {
+      "title": "Planifique una evaluación de aplicaciones por sector",
+      "description": "Elija un proceso y defina qué evidencia necesita para evaluar una aplicación en su sector.",
+      "intro": "Empiece por un proceso real, no por una lista de productos. Compare pocos recursos y decida qué evidencia justificaría un piloto.",
+      "scope": "Son guías de planificación. Verifique las funciones, las integraciones y el acceso antes de utilizar datos reales o modificar un proceso operativo.",
+      "sections": [
+        {
+          "id": "planning-paths",
+          "title": "Guías de planificación por sector",
+          "intro": "Elija la guía más adecuada. Anote el proceso actual y quién puede revisar el cambio propuesto.",
+          "resources": [
+            {
+              "name": "Inmuebles e instalaciones",
+              "description": "Evalúe por separado la valoración, los arrendamientos, los anuncios y el mantenimiento de instalaciones.",
+              "href": "/zion-app-network/app/network-batch96-showcase-es.html",
+              "language": "es"
+            },
+            {
+              "name": "Equipos y entorno de trabajo",
+              "description": "Separe la incorporación del personal, los turnos y la entrega de equipos antes de probar un proceso.",
+              "href": "/zion-app-network/app-network-batch78-oct04-es.html",
+              "language": "es"
+            },
+            {
+              "name": "Operaciones y fiabilidad de TI",
+              "description": "Elija una cuestión, como el seguimiento del mantenimiento o la evidencia de recuperación, y revísela con el equipo responsable.",
+              "href": "/zion-app-network/app-network-batch57-sept27-es.html",
+              "language": "es"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Elija una tarea",
+          "body": "Identifique a su responsable, el resultado esperado y un motivo para no seguir."
+        },
+        {
+          "title": "Revise la evidencia de una muestra",
+          "body": "Use datos autorizados o ficticios y compruebe los resultados con una fuente fiable."
+        },
+        {
+          "title": "Decida el siguiente paso",
+          "body": "Antes del despliegue, pida al responsable que documente los límites y la próxima comprobación."
+        }
+      ],
+      "example": {
+        "title": "Decisión antes del piloto",
+        "body": "Para el mantenimiento de instalaciones, empiece con una lista de órdenes de trabajo de muestra. Pida al equipo responsable que compare las prioridades sugeridas con las reglas actuales antes de usar órdenes reales."
+      }
+    },
+    "fr": {
+      "title": "Préparer une évaluation d’applications par secteur",
+      "description": "Choisissez un processus et définissez les preuves nécessaires pour évaluer une application dans votre secteur.",
+      "intro": "Partez d’un processus réel, pas d’une liste de produits. Comparez quelques ressources et décidez quelles preuves justifieraient un pilote.",
+      "scope": "Ces guides servent à la planification. Vérifiez les fonctionnalités, les intégrations et les accès avant d’utiliser des données réelles ou de modifier un processus opérationnel.",
+      "sections": [
+        {
+          "id": "planning-paths",
+          "title": "Guides de planification par secteur",
+          "intro": "Choisissez le guide le plus adapté. Notez le processus actuel et la personne qui pourra examiner le changement proposé.",
+          "resources": [
+            {
+              "name": "Immobilier et installations",
+              "description": "Évaluez séparément l’estimation, les baux, les annonces et la maintenance des installations.",
+              "href": "/zion-app-network/app/network-batch96-showcase-fr.html",
+              "language": "fr"
+            },
+            {
+              "name": "Équipes et environnement de travail",
+              "description": "Distinguez l’intégration du personnel, les plannings et la remise du matériel avant de tester un processus.",
+              "href": "/zion-app-network/app-network-batch78-oct04-fr.html",
+              "language": "fr"
+            },
+            {
+              "name": "Exploitation et fiabilité informatiques",
+              "description": "Choisissez une question, comme le suivi de la maintenance ou les preuves de restauration, puis examinez-la avec l’équipe responsable.",
+              "href": "/zion-app-network/app-network-batch57-sept27-fr.html",
+              "language": "fr"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Choisir une tâche",
+          "body": "Nommez la personne responsable, le résultat attendu et un motif d’arrêt."
+        },
+        {
+          "title": "Vérifier les preuves d’un échantillon",
+          "body": "Utilisez des données autorisées ou fictives et comparez le résultat à une source fiable."
+        },
+        {
+          "title": "Décider de la prochaine étape",
+          "body": "Avant tout déploiement, demandez à la personne responsable de noter les limites et le prochain contrôle."
+        }
+      ],
+      "example": {
+        "title": "Décision avant un pilote",
+        "body": "Pour la maintenance d’installations, commencez par un exemple de liste de bons de travail. Demandez à l’équipe responsable de comparer les priorités proposées aux règles actuelles avant d’utiliser de vrais bons."
+      }
+    },
+    "de": {
+      "title": "App-Bewertung nach Branche planen",
+      "description": "Wählen Sie einen Prozess und legen Sie fest, welche Nachweise Sie für die Bewertung einer App in Ihrer Branche benötigen.",
+      "intro": "Beginnen Sie mit einem realen Prozess statt mit einer Produktliste. Vergleichen Sie wenige Ressourcen und entscheiden Sie, welche Nachweise einen Pilotversuch rechtfertigen würden.",
+      "scope": "Diese Leitfäden dienen der Planung. Prüfen Sie Funktionen, Integrationen und Zugänge, bevor Sie Echtdaten nutzen oder einen betrieblichen Prozess verändern.",
+      "sections": [
+        {
+          "id": "planning-paths",
+          "title": "Planungsleitfäden nach Branche",
+          "intro": "Wählen Sie den passenden Leitfaden. Halten Sie den aktuellen Prozess und die zuständige Person für die Prüfung fest.",
+          "resources": [
+            {
+              "name": "Immobilien und Einrichtungen",
+              "description": "Bewerten Sie Immobilienbewertung, Mietverträge, Inserate und Instandhaltung getrennt.",
+              "href": "/zion-app-network/app/network-batch96-showcase-de.html",
+              "language": "de"
+            },
+            {
+              "name": "Teams und Arbeitsumgebung",
+              "description": "Trennen Sie Einarbeitung, Einsatzplanung und Geräteübergabe, bevor Sie einen Prozess testen.",
+              "href": "/zion-app-network/app-network-batch78-oct04-de.html",
+              "language": "de"
+            },
+            {
+              "name": "IT-Betrieb und Zuverlässigkeit",
+              "description": "Wählen Sie eine Frage, etwa zur Nachverfolgung von Wartung oder zum Wiederherstellungsnachweis, und prüfen Sie sie mit dem zuständigen Team.",
+              "href": "/zion-app-network/app-network-batch57-sept27-de.html",
+              "language": "de"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Eine Aufgabe wählen",
+          "body": "Benennen Sie die verantwortliche Person, das erwartete Ergebnis und einen Grund für den Abbruch."
+        },
+        {
+          "title": "Nachweise anhand einer Stichprobe prüfen",
+          "body": "Verwenden Sie freigegebene oder fiktive Daten und vergleichen Sie das Ergebnis mit einer verlässlichen Quelle."
+        },
+        {
+          "title": "Den nächsten Schritt festlegen",
+          "body": "Lassen Sie vor der Einführung die Grenzen und die nächste Prüfung dokumentieren."
+        }
+      ],
+      "example": {
+        "title": "Entscheidung vor dem Pilotversuch",
+        "body": "Beginnen Sie bei der Instandhaltung mit einer beispielhaften Liste von Arbeitsaufträgen. Lassen Sie das zuständige Team die vorgeschlagenen Prioritäten mit den aktuellen Regeln vergleichen, bevor es echte Aufträge verwendet."
+      }
+    }
+  }
+}
