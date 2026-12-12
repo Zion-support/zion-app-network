@@ -45,10 +45,11 @@
               "language": "en"
             },
             {
-              "name": "AI agent risk checklist: prepare a pilot you can review",
-              "href": "https://ziontechgroup.com/blog/enterprise-ai-agent-risk-checklist/",
-              "description": "Define data access, permitted actions, cost assumptions and review evidence before running an AI agent pilot. Explore the related Zion tools and guides.",
-              "language": "en"
+              "name": "Privacy and limits before an AI pilot",
+              "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-privacy-title",
+              "description": "Before testing, choose fictional or approved non-sensitive data, assign a reviewer and agree on a stop or rollback rule.",
+              "language": "en",
+              "linkLabel": "Open the pilot privacy checklist"
             }
           ]
         },
@@ -364,10 +365,11 @@
               "language": "pt"
             },
             {
-              "name": "Checklist de riscos de agentes de IA: prepare um piloto para avaliação",
-              "href": "https://ziontechgroup.com/pt/blog/enterprise-ai-agent-risk-checklist/",
-              "description": "Defina acesso a dados, ações permitidas, premissas de custo e evidências de revisão antes de executar um piloto com agentes de IA. Explore os recursos relacionados da Zion.",
-              "language": "pt"
+              "name": "Privacidade e limites antes de um piloto de IA",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-privacy-title",
+              "description": "Antes do teste, escolha dados fictícios ou não sensíveis autorizados, indique quem fará a revisão e combine uma regra de parada ou reversão.",
+              "language": "pt",
+              "linkLabel": "Abrir o checklist de privacidade do piloto"
             }
           ]
         },
@@ -682,10 +684,11 @@
               "language": "es"
             },
             {
-              "name": "Lista de verificación de riesgos de agentes de IA: prepare un piloto para revisión",
-              "href": "https://ziontechgroup.com/es/blog/enterprise-ai-agent-risk-checklist/",
-              "description": "Defina el acceso a datos, las acciones permitidas, los supuestos de coste y las evidencias de revisión antes de ejecutar un piloto con agentes de IA. Explore los recursos relacionados de Zion.",
-              "language": "es"
+              "name": "Privacidad y límites antes de un piloto de IA",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-privacy-title",
+              "description": "Antes de la prueba, elija datos ficticios o no sensibles autorizados, designe a la persona que revisará el resultado y acuerde una regla de parada o reversión.",
+              "language": "es",
+              "linkLabel": "Abrir la lista de privacidad del piloto"
             }
           ]
         },
@@ -1000,10 +1003,11 @@
               "language": "fr"
             },
             {
-              "name": "Risques liés aux agents d’IA : préparer un pilote vérifiable",
-              "href": "https://ziontechgroup.com/fr/blog/enterprise-ai-agent-risk-checklist/",
-              "description": "Définissez les accès aux données, les actions permises, les hypothèses de coût et les éléments à vérifier avant un pilote d’agent d’IA. Découvrez les outils et guides Zion associés.",
-              "language": "fr"
+              "name": "Confidentialité et limites avant un pilote IA",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-privacy-title",
+              "description": "Avant le test, choisissez des données fictives ou non sensibles autorisées, désignez une personne chargée de la revue et convenez d’une règle d’arrêt ou de retour arrière.",
+              "language": "fr",
+              "linkLabel": "Ouvrir la liste de vérifications de confidentialité du pilote"
             }
           ]
         },
@@ -1318,10 +1322,11 @@
               "language": "de"
             },
             {
-              "name": "Risikocheckliste für KI-Agenten: einen überprüfbaren Pilotversuch vorbereiten",
-              "href": "https://ziontechgroup.com/de/blog/enterprise-ai-agent-risk-checklist/",
-              "description": "Legen Sie Datenzugriffe, erlaubte Aktionen, Kostenannahmen und Prüfnachweise fest, bevor Sie einen KI-Agenten im Pilotversuch einsetzen. Entdecken Sie passende Zion-Werkzeuge und Leitfäden.",
-              "language": "de"
+              "name": "Datenschutz und Grenzen vor einem KI-Pilotversuch",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-privacy-title",
+              "description": "Wählen Sie vor dem Test fiktive oder genehmigte nicht sensible Daten, benennen Sie eine prüfende Person und vereinbaren Sie eine Abbruch- oder Rücksetzregel.",
+              "language": "de",
+              "linkLabel": "Datenschutz-Checkliste für den Piloten öffnen"
             }
           ]
         },
