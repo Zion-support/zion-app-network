@@ -37,7 +37,28 @@
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
               "linkLabel": "Open the completion report template"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional serial mismatch: what to record while the asset is on hold",
+            "columns": [
+              "Record",
+              "Evidence in this example"
+            ],
+            "rows": [
+              [
+                "Return order",
+                "Expected serial: TESTE-042. Keep the original entry."
+              ],
+              [
+                "Returned device",
+                "Observed label: TESTE-024. Record it separately. Opening the locker does not verify the device."
+              ],
+              [
+                "Decision and owner",
+                "Keep the device out of available stock. Log the discrepancy, name the reviewer and set a time for the next update. Do not release it until the authorized reviewer records a decision."
+              ]
+            ]
+          }
         },
         {
           "id": "rental-kit",
@@ -141,7 +162,28 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "linkLabel": "Abrir o modelo de relatório de conclusão"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Série divergente: o que registrar enquanto o ativo está bloqueado (exemplo fictício)",
+            "columns": [
+              "Registro",
+              "Evidência no exemplo"
+            ],
+            "rows": [
+              [
+                "Ordem de devolução",
+                "Série esperada: TESTE-042. Preserve o registro original."
+              ],
+              [
+                "Equipamento devolvido",
+                "Etiqueta observada: TESTE-024. Registre-a separadamente. Abrir o compartimento não comprova qual equipamento foi devolvido."
+              ],
+              [
+                "Decisão e responsável",
+                "Mantenha o equipamento fora do estoque disponível. Registre a divergência, indique quem vai revisá-la e defina o horário da próxima atualização. Só libere o equipamento após o responsável autorizado registrar a decisão."
+              ]
+            ]
+          }
         },
         {
           "id": "rental-kit",
@@ -245,7 +287,28 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "linkLabel": "Abrir el modelo de informe de finalización"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Número de serie distinto: qué registrar mientras el equipo sigue bloqueado (ejemplo ficticio)",
+            "columns": [
+              "Registro",
+              "Evidencia del ejemplo"
+            ],
+            "rows": [
+              [
+                "Orden de devolución",
+                "Número de serie previsto: TESTE-042. Conserva el registro original."
+              ],
+              [
+                "Equipo devuelto",
+                "Etiqueta observada: TESTE-024. Regístrala por separado. Abrir el compartimento no demuestra qué equipo se devolvió."
+              ],
+              [
+                "Decisión y responsable",
+                "Mantén el equipo fuera del inventario disponible. Registra la discrepancia, indica quién la revisará y fija la hora de la próxima actualización. No liberes el equipo hasta que la persona autorizada registre su decisión."
+              ]
+            ]
+          }
         },
         {
           "id": "rental-kit",
@@ -349,7 +412,28 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "linkLabel": "Ouvrir le modèle de compte rendu de réalisation"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Numéro de série différent : que consigner pendant le blocage (exemple fictif)",
+            "columns": [
+              "Élément à consigner",
+              "Preuve dans cet exemple"
+            ],
+            "rows": [
+              [
+                "Ordre de retour",
+                "Numéro attendu : TESTE-042. Conservez l’enregistrement d’origine."
+              ],
+              [
+                "Appareil retourné",
+                "Étiquette observée : TESTE-024. Consignez-la séparément. L’ouverture du compartiment ne prouve pas quel appareil a été retourné."
+              ],
+              [
+                "Décision et responsable",
+                "Maintenez l’appareil hors du stock disponible. Consignez l’écart, désignez la personne qui l’examinera et fixez l’heure du prochain point. Ne débloquez pas l’appareil avant que la personne habilitée ait consigné sa décision."
+              ]
+            ]
+          }
         },
         {
           "id": "rental-kit",
@@ -453,7 +537,28 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "linkLabel": "Vorlage für den Abschlussbericht öffnen"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Abweichende Seriennummer: Was während der Sperre zu erfassen ist (fiktives Beispiel)",
+            "columns": [
+              "Eintrag",
+              "Nachweis im Beispiel"
+            ],
+            "rows": [
+              [
+                "Rückgabeauftrag",
+                "Erwartete Seriennummer: TESTE-042. Bewahren Sie den ursprünglichen Eintrag auf."
+              ],
+              [
+                "Zurückgegebenes Gerät",
+                "Abgelesenes Etikett: TESTE-024. Erfassen Sie es getrennt. Das Öffnen des Fachs belegt nicht, welches Gerät zurückgegeben wurde."
+              ],
+              [
+                "Entscheidung und Verantwortung",
+                "Halten Sie das Gerät vom verfügbaren Bestand getrennt. Erfassen Sie die Abweichung, benennen Sie die prüfende Person und legen Sie den nächsten Meldetermin fest. Geben Sie das Gerät erst frei, wenn die befugte Person ihre Entscheidung dokumentiert hat."
+              ]
+            ]
+          }
         },
         {
           "id": "rental-kit",
