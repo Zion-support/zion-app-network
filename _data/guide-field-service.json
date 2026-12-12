@@ -196,10 +196,11 @@
               "language": "en"
             },
             {
-              "name": "Earlier network directory",
-              "description": "Keep access to the previous directory and compare its destination descriptions with the maintained catalog.",
-              "href": "https://ziontechgroup.com/zion-app-network/",
-              "language": "en"
+              "name": "Field-service planning in the app directory",
+              "description": "Browse the current directory’s field-service resources for preparing a visit, reviewing evidence and documenting completion.",
+              "href": "/zion-app-network/directory-en.html#service-planning-title",
+              "language": "en",
+              "linkLabel": "Open field-service planning"
             },
             {
               "name": "Q4 resource showcase",
@@ -456,10 +457,11 @@
               "language": "en"
             },
             {
-              "name": "Diretório anterior da rede",
-              "description": "Preserve o acesso ao diretório anterior e compare as descrições dos destinos com o catálogo mantido.",
-              "href": "https://ziontechgroup.com/zion-app-network/",
-              "language": "en"
+              "name": "Planejamento de campo no diretório de apps",
+              "description": "Consulte no diretório atual os recursos para preparar a visita, conferir evidências e documentar a conclusão.",
+              "href": "/zion-app-network/directory-pt.html#service-planning-title",
+              "language": "pt",
+              "linkLabel": "Abrir planejamento de campo"
             },
             {
               "name": "Mostra de recursos do quarto trimestre",
@@ -716,10 +718,11 @@
               "language": "en"
             },
             {
-              "name": "Directorio anterior de la red",
-              "description": "Mantenga el acceso al directorio anterior y compare sus descripciones con el catálogo mantenido.",
-              "href": "https://ziontechgroup.com/zion-app-network/",
-              "language": "en"
+              "name": "Planificación de campo en el directorio de apps",
+              "description": "Consulte en el directorio actual los recursos para preparar una visita, revisar evidencias y documentar el cierre.",
+              "href": "/zion-app-network/directory-es.html#service-planning-title",
+              "language": "es",
+              "linkLabel": "Abrir la planificación de campo"
             },
             {
               "name": "Muestra de recursos del cuarto trimestre",
@@ -976,10 +979,11 @@
               "language": "en"
             },
             {
-              "name": "Ancien annuaire du réseau",
-              "description": "Conservez l’accès à l’ancien annuaire et comparez ses descriptions au catalogue maintenu.",
-              "href": "https://ziontechgroup.com/zion-app-network/",
-              "language": "en"
+              "name": "Préparation des interventions dans l’annuaire des apps",
+              "description": "Consultez les ressources de l’annuaire actuel pour préparer une intervention, vérifier les preuves et documenter la clôture.",
+              "href": "/zion-app-network/directory-fr.html#service-planning-title",
+              "language": "fr",
+              "linkLabel": "Ouvrir la préparation des interventions"
             },
             {
               "name": "Présentation des ressources du quatrième trimestre",
@@ -1236,10 +1240,11 @@
               "language": "en"
             },
             {
-              "name": "Früheres Netzwerkverzeichnis",
-              "description": "Behalten Sie den Zugang zum früheren Verzeichnis und vergleichen Sie dessen Beschreibungen mit dem gepflegten Katalog.",
-              "href": "https://ziontechgroup.com/zion-app-network/",
-              "language": "en"
+              "name": "Vor-Ort-Service planen im App-Verzeichnis",
+              "description": "Im aktuellen Verzeichnis finden Sie Ressourcen zur Einsatzvorbereitung, Prüfung von Nachweisen und Dokumentation des Abschlusses.",
+              "href": "/zion-app-network/directory-de.html#service-planning-title",
+              "language": "de",
+              "linkLabel": "Planung für Vor-Ort-Service öffnen"
             },
             {
               "name": "Ressourcenübersicht für das vierte Quartal",
