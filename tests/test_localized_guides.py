@@ -1434,6 +1434,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == 'pedido-titulo'], ['pedido-titulo'])
 
+    def test_datacenter_quote_example_separates_waiting_and_a_return_visit(self):
+        model = next(g for g in self.models if g['id'] == 'service-request')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        captions = set()
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                section = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'prepare-quote')
+                table = section['table']
+                self.assertEqual(len(table['columns']), 2)
+                self.assertEqual(len(table['rows']), 3)
+                self.assertIn('PO', table['rows'][2][1])
+                captions.add(table['caption'])
+                lang = guides.UI[locale]['lang']
+                name = f'field-quote-readiness-2026{suffix}.html'
+                href = guides.ORIGIN + '/zion-app-network/' + name + '#quote-cost-evidence-example'
+                block = guides.render(model, locale, self.models).split('id="prepare-quote"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), block)
+                links = Page(block).find('a')
+                self.assertEqual(links[0], {'href': href, 'hreflang': lang})
+                self.assertEqual(links[1]['href'], href.split('#')[0])
+                target = Page((ROOT / name).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('id') for s in target.find('section')].count('quote-cost-evidence-example'), 1)
+        self.assertEqual(len(captions), len(suffixes))
+
     def test_govtech_inspection_opens_the_local_field_documentation_example(self):
         govtech = next(g for g in self.models if g['id'] == 'govtech')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}

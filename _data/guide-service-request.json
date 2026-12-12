@@ -43,7 +43,34 @@
           "id": "prepare-quote",
           "title": "2. Make access, timing and quotation assumptions explicit",
           "intro": "Record the site and authorized contact, equipment model and quantity, access prerequisites, proposed date and time zone, allowed work, required skills and any known parts. Distinguish the service window from the desired response time. Identify who will confirm availability and who can approve the scope.",
+          "table": {
+            "caption": "Fictional example: separate the initial visit, waiting and a return visit",
+            "columns": [
+              "Item",
+              "What the request should record"
+            ],
+            "rows": [
+              [
+                "Initial visit",
+                "The planned scope is to inspect a server without changing its configuration."
+              ],
+              [
+                "Waiting for access",
+                "If site authorization is unavailable, record the waiting period and ask whether it is included or billed separately. Do not assume it is free."
+              ],
+              [
+                "Return visit",
+                "If the customer later asks for a replacement, treat a return as a separate scope. Keep its cost and timing pending written confirmation. Do not schedule without written approval, a PO and Zion’s operational release."
+              ]
+            ]
+          },
           "resources": [
+            {
+              "name": "Check how to record an unconfirmed cost",
+              "description": "Use the worksheet’s example before entering zero or treating an estimate as a quote.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026.html#quote-cost-evidence-example",
+              "linkLabel": "Open the unconfirmed-cost example"
+            },
             {
               "name": "Prepare the quotation review",
               "description": "Use the local planning worksheet to identify labor, travel, parts, taxes, freight and applicable import costs. Verify supplier inputs separately and mark unknown costs as pending; an illustrative estimate is not a client quotation.",
@@ -161,7 +188,34 @@
           "id": "prepare-quote",
           "title": "2. Explicite acesso, horários e premissas da cotação",
           "intro": "Registre o local e o contato autorizado, modelo e quantidade dos equipamentos, pré-requisitos de acesso, data e fuso propostos, trabalho permitido, competências necessárias e peças conhecidas. Diferencie a janela de serviço do prazo desejado de resposta. Identifique quem confirmará a disponibilidade e quem pode aprovar o escopo.",
+          "table": {
+            "caption": "Exemplo fictício: separe visita inicial, espera e retorno",
+            "columns": [
+              "Item",
+              "O que registrar na solicitação"
+            ],
+            "rows": [
+              [
+                "Visita inicial",
+                "O escopo previsto é inspecionar um servidor, sem alterar sua configuração."
+              ],
+              [
+                "Espera pela liberação de acesso",
+                "Se a autorização do local não estiver disponível, registre o tempo de espera e pergunte se ele está incluído ou será cobrado à parte. Não presuma gratuidade."
+              ],
+              [
+                "Retorno ao local",
+                "Se o cliente pedir uma substituição depois, trate o retorno como um escopo separado. Deixe custo e data pendentes de confirmação por escrito. Não agende sem aceite escrito, PO e liberação operacional da Zion."
+              ]
+            ]
+          },
           "resources": [
+            {
+              "name": "Confira como registrar um custo não confirmado",
+              "description": "Use o exemplo da planilha antes de informar zero ou tratar uma estimativa como cotação.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-cost-evidence-example",
+              "linkLabel": "Abrir o exemplo de custo não confirmado"
+            },
             {
               "name": "Prepare a revisão da cotação",
               "description": "Use a ferramenta local de planejamento para identificar mão de obra, deslocamento, peças, impostos, frete e custos de importação aplicáveis. Verifique os dados do fornecedor separadamente e marque custos desconhecidos como pendentes; uma estimativa ilustrativa não é uma proposta ao cliente.",
@@ -279,7 +333,34 @@
           "id": "prepare-quote",
           "title": "2. Explicite el acceso, los horarios y los supuestos del presupuesto",
           "intro": "Registre el centro y el contacto autorizado, modelo y cantidad de equipos, requisitos de acceso, fecha y zona horaria propuestas, trabajo permitido, competencias necesarias y piezas conocidas. Diferencie la ventana de servicio del plazo de respuesta deseado. Identifique quién confirmará la disponibilidad y quién puede aprobar el alcance.",
+          "table": {
+            "caption": "Ejemplo ficticio: separe la visita inicial, la espera y una nueva visita",
+            "columns": [
+              "Partida",
+              "Qué registrar en la solicitud"
+            ],
+            "rows": [
+              [
+                "Visita inicial",
+                "El alcance previsto es inspeccionar un servidor sin cambiar su configuración."
+              ],
+              [
+                "Espera por la autorización de acceso",
+                "Si no se dispone de autorización del sitio, registre la espera y pregunte si está incluida o se factura aparte. No presuponga que es gratuita."
+              ],
+              [
+                "Nueva visita",
+                "Si más adelante el cliente solicita una sustitución, trate la nueva visita como un alcance separado. Deje el coste y la fecha pendientes de confirmación por escrito. No programe nada sin aprobación escrita, orden de compra (PO) y autorización operativa de Zion."
+              ]
+            ]
+          },
           "resources": [
+            {
+              "name": "Compruebe cómo registrar un coste sin confirmar",
+              "description": "Consulte el ejemplo de la hoja de trabajo antes de poner cero o tratar una estimación como oferta.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-es.html#quote-cost-evidence-example",
+              "linkLabel": "Abrir el ejemplo de coste sin confirmar"
+            },
             {
               "name": "Prepare la revisión del presupuesto",
               "description": "Use la herramienta local de planificación para identificar mano de obra, desplazamiento, piezas, impuestos, transporte y costes de importación aplicables. Verifique por separado los datos del proveedor y marque como pendientes los costes desconocidos; una estimación ilustrativa no es una oferta al cliente.",
@@ -397,7 +478,34 @@
           "id": "prepare-quote",
           "title": "2. Précisez l’accès, les horaires et les hypothèses du devis",
           "intro": "Consignez le site et le contact autorisé, le modèle et la quantité d’équipements, les conditions d’accès, la date et le fuseau horaire proposés, les travaux autorisés, les compétences nécessaires et les pièces connues. Distinguez le créneau d’intervention du délai de réponse souhaité. Identifiez qui confirmera la disponibilité et qui peut approuver le périmètre.",
+          "table": {
+            "caption": "Exemple fictif : distinguez la première visite, l’attente et une seconde intervention",
+            "columns": [
+              "Poste",
+              "À consigner dans la demande"
+            ],
+            "rows": [
+              [
+                "Première visite",
+                "Le périmètre prévu consiste à inspecter un serveur sans modifier sa configuration."
+              ],
+              [
+                "Attente de l’autorisation d’accès",
+                "Si l’autorisation du site n’est pas disponible, notez la durée de l’attente et demandez si elle est incluse ou facturée séparément. Ne la supposez pas gratuite."
+              ],
+              [
+                "Seconde intervention",
+                "Si le client demande ensuite un remplacement, traitez le retour comme un périmètre distinct. Laissez le coût et la date en attente de confirmation écrite. Ne planifiez rien sans accord écrit, bon de commande (PO) et feu vert opérationnel de Zion."
+              ]
+            ]
+          },
           "resources": [
+            {
+              "name": "Vérifiez comment consigner un coût non confirmé",
+              "description": "Consultez l’exemple de la fiche avant de saisir zéro ou de traiter une estimation comme un devis.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-fr.html#quote-cost-evidence-example",
+              "linkLabel": "Ouvrir l’exemple de coût non confirmé"
+            },
             {
               "name": "Préparez l’examen du devis",
               "description": "Utilisez l’outil local de planification pour identifier main-d’œuvre, déplacement, pièces, taxes, transport et frais d’importation applicables. Vérifiez séparément les données fournisseur et signalez les coûts inconnus comme en attente ; une estimation illustrative ne constitue pas un devis client.",
@@ -515,7 +623,34 @@
           "id": "prepare-quote",
           "title": "2. Klären Sie Zugang, Zeitfenster und Angebotsannahmen",
           "intro": "Dokumentieren Sie Standort und autorisierte Kontaktperson, Gerätemodell und Anzahl, Zugangsvoraussetzungen, vorgeschlagenes Datum mit Zeitzone, erlaubte Arbeiten, erforderliche Qualifikationen und bekannte Ersatzteile. Unterscheiden Sie das Servicefenster von der gewünschten Reaktionszeit. Benennen Sie, wer die Verfügbarkeit bestätigt und wer den Umfang freigeben darf.",
+          "table": {
+            "caption": "Fiktives Beispiel: Erstbesuch, Wartezeit und Folgeeinsatz getrennt erfassen",
+            "columns": [
+              "Position",
+              "Was in der Anfrage steht"
+            ],
+            "rows": [
+              [
+                "Erstbesuch",
+                "Der geplante Umfang beschränkt sich auf die Prüfung eines Servers ohne Änderung der Konfiguration."
+              ],
+              [
+                "Warten auf die Zutrittsfreigabe",
+                "Wenn die Standortfreigabe fehlt, erfassen Sie die Wartezeit und fragen Sie, ob sie inbegriffen ist oder gesondert berechnet wird. Setzen Sie sie nicht mit null an."
+              ],
+              [
+                "Folgeeinsatz",
+                "Bittet der Kunde später um einen Austausch, behandeln Sie den Folgeeinsatz als eigenen Leistungsumfang. Kosten und Termin bleiben bis zur schriftlichen Bestätigung offen. Planen Sie nichts ohne schriftliche Zustimmung, Bestellung (PO) und operative Freigabe durch Zion."
+              ]
+            ]
+          },
           "resources": [
+            {
+              "name": "Prüfen Sie, wie unbestätigte Kosten erfasst werden",
+              "description": "Nutzen Sie das Beispiel im Arbeitsblatt, bevor Sie null eintragen oder eine Schätzung als Angebot behandeln.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-de.html#quote-cost-evidence-example",
+              "linkLabel": "Beispiel zu unbestätigten Kosten öffnen"
+            },
             {
               "name": "Bereiten Sie die Angebotsprüfung vor",
               "description": "Erfassen Sie mit dem lokalen Planungswerkzeug Arbeitszeit, Anreise, Teile, Steuern, Fracht und gegebenenfalls Importkosten. Prüfen Sie Lieferantenangaben gesondert und kennzeichnen Sie unbekannte Kosten als offen; eine beispielhafte Schätzung ist kein Kundenangebot.",
