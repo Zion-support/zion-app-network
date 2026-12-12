@@ -699,6 +699,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in handoff.find('h2') if h.get('id') == 'checklist-title'],
                                  ['checklist-title'])
 
+    def test_pilot_readiness_example_opens_the_local_scorecard_criteria(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
+                name = f'app-selection-evidence-scorecard-2026{suffix}.html'
+                target = (ROOT / name).read_text()
+                self.assertEqual(Page(source).find('html')[0]['lang'], lang)
+                self.assertEqual(Page(target).find('html')[0]['lang'], lang)
+                self.assertEqual(source.count('id="pilot-readiness-gap"'), 1)
+                gap = source.split('id="pilot-readiness-gap"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(gap).find('a'), [
+                    {'href': '#pilot-privacy-title'},
+                    {'href': name + '#scorecard-pilot-example', 'hreflang': lang},
+                ])
+                self.assertEqual(target.count('id="scorecard-pilot-example"'), 1)
+                self.assertLess(target.index('id="scorecard-pilot-example"'), target.index('id="scorecard-form"'))
+
     def test_scorecard_opens_the_local_pilot_readiness_example_before_scoring(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
@@ -735,7 +754,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('0 ', block)
                 card = Page(block)
                 self.assertEqual(card.find('h2'), [{'id': 'pilot-readiness-gap-title'}])
-                self.assertEqual(card.find('a'), [{'href': '#pilot-privacy-title'}])
+                self.assertEqual(card.find('a'), [
+                    {'href': '#pilot-privacy-title'},
+                    {'href': f'app-selection-evidence-scorecard-2026{suffix}.html#scorecard-pilot-example',
+                     'hreflang': guides.UI[locale]['lang']},
+                ])
                 self.assertEqual(card.find('form') + card.find('input'), [])
                 page = Page(html)
                 self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
