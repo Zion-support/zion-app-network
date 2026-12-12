@@ -27,6 +27,16 @@
           "id": "education",
           "title": "Teaching and learning",
           "intro": "Begin with synthetic or appropriately anonymized examples. Keep curriculum choices, learner feedback and interpretation with the responsible educator.",
+          "table": {
+            "caption": "Fictional example: report results and coverage separately",
+            "columns": ["Measure","How to record it"],
+            "rows": [
+              ["Expected activities","20 in the same review period."],
+              ["Reviewed activities","16: 12 met the rubric criterion and 4 did not."],
+              ["Missing activities","4: log as missing, not as below the criterion."],
+              ["Report both numbers","12/16 met the criterion (75%) and 16/20 were reviewed (80%). Do not infer improvement; the educator checks the missing activities before comparing groups or periods."]
+            ]
+          },
           "resources": [
             {"name": "Lesson Plan Generator", "href": "https://ziontechgroup.com/lesson-plan-generator/", "description": "Reference for lesson-planning requirements. Define objectives, available time, learner context and assessment criteria; review the proposed lesson before classroom use.", "language": "en"},
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Reference for progress-review design. Choose observable learning evidence, a consistent rubric and a review interval before interpreting trends or recommending support.", "language": "en"},
@@ -74,6 +84,16 @@
           "id": "education",
           "title": "Ensino e aprendizagem",
           "intro": "Comece com exemplos sintéticos ou devidamente anonimizados. Mantenha as decisões curriculares, o retorno aos alunos e a interpretação sob responsabilidade do educador.",
+          "table": {
+            "caption": "Exemplo fictício: registre resultado e cobertura separadamente",
+            "columns": ["Medida","Como registrar"],
+            "rows": [
+              ["Atividades esperadas","20 no mesmo período de revisão."],
+              ["Atividades avaliadas","16: 12 atenderam ao critério da rubrica e 4 não."],
+              ["Atividades ausentes","4: registre como ausentes, não como abaixo do critério."],
+              ["Divulgue os dois números","12/16 atenderam ao critério (75%) e 16/20 foram avaliadas (80%). Não conclua que houve melhora; o educador verifica as atividades ausentes antes de comparar grupos ou períodos."]
+            ]
+          },
           "resources": [
             {"name": "Lesson Plan Generator", "href": "https://ziontechgroup.com/lesson-plan-generator/", "description": "Referência para os requisitos de planejamento de aulas. Defina objetivos, tempo disponível, contexto dos alunos e critérios de avaliação; revise a proposta antes de usá-la em sala.", "language": "en"},
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Referência para estruturar o acompanhamento da aprendizagem. Escolha evidências observáveis, uma rubrica consistente e um intervalo de revisão antes de interpretar tendências ou recomendar apoio.", "language": "en"},
@@ -121,6 +141,16 @@
           "id": "education",
           "title": "Enseñanza y aprendizaje",
           "intro": "Empiece con ejemplos sintéticos o debidamente anonimizados. Mantenga las decisiones curriculares, la orientación al alumnado y la interpretación bajo responsabilidad docente.",
+          "table": {
+            "caption": "Ejemplo ficticio: informe por separado del resultado y la cobertura",
+            "columns": ["Medida","Cómo registrarla"],
+            "rows": [
+              ["Actividades previstas","20 en el mismo periodo de revisión."],
+              ["Actividades evaluadas","16: 12 cumplieron el criterio de la rúbrica y 4 no."],
+              ["Actividades faltantes","4: regístrelas como faltantes, no como inferiores al criterio."],
+              ["Informe de ambas cifras","12/16 cumplieron el criterio (75 %) y 16/20 se evaluaron (80 %). No deduzca que hubo una mejora; el docente verifica las actividades faltantes antes de comparar grupos o periodos."]
+            ]
+          },
           "resources": [
             {"name": "Lesson Plan Generator", "href": "https://ziontechgroup.com/lesson-plan-generator/", "description": "Referencia para definir la planificación de clases. Establezca objetivos, tiempo disponible, contexto del alumnado y criterios de evaluación; revise la propuesta antes de utilizarla en el aula.", "language": "en"},
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Referencia para diseñar el seguimiento del progreso. Elija pruebas observables, una rúbrica coherente y un intervalo de revisión antes de interpretar tendencias o recomendar apoyo.", "language": "en"},
@@ -168,6 +198,16 @@
           "id": "education",
           "title": "Enseignement et apprentissage",
           "intro": "Commencez avec des exemples synthétiques ou correctement anonymisés. Confiez les choix pédagogiques, le retour aux apprenants et l’interprétation à l’enseignant responsable.",
+          "table": {
+            "caption": "Exemple fictif : présentez séparément le résultat et la couverture",
+            "columns": ["Mesure","Comment la consigner"],
+            "rows": [
+              ["Activités attendues","20 sur la même période d’évaluation."],
+              ["Activités évaluées","16 : 12 répondent au critère de la grille, 4 non."],
+              ["Activités manquantes","4 : indiquez qu’elles manquent plutôt que de les compter comme ne répondant pas au critère."],
+              ["Présentez les deux chiffres","12/16 répondent au critère (75 %) et 16/20 ont été évaluées (80 %). Ne concluez pas à une amélioration ; l’enseignant vérifie les activités manquantes avant de comparer les groupes ou les périodes."]
+            ]
+          },
           "resources": [
             {"name": "Lesson Plan Generator", "href": "https://ziontechgroup.com/lesson-plan-generator/", "description": "Référence pour définir une préparation de cours. Précisez objectifs, durée disponible, contexte des apprenants et critères d’évaluation ; relisez la proposition avant de l’utiliser en classe.", "language": "en"},
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Référence pour concevoir le suivi des progrès. Choisissez des preuves observables, une grille cohérente et un intervalle de revue avant d’interpréter les tendances ou de proposer un accompagnement.", "language": "en"},
@@ -215,6 +255,16 @@
           "id": "education",
           "title": "Lehren und Lernen",
           "intro": "Beginnen Sie mit synthetischen oder angemessen anonymisierten Beispielen. Lehrplanentscheidungen, Rückmeldungen und die Interpretation bleiben bei der verantwortlichen Lehrkraft.",
+          "table": {
+            "caption": "Fiktives Beispiel: Ergebnis und Erfassungsquote getrennt ausweisen",
+            "columns": ["Kennzahl","So wird sie erfasst"],
+            "rows": [
+              ["Erwartete Aufgaben","20 im selben Prüfzeitraum."],
+              ["Bewertete Aufgaben","16: 12 erfüllten das Kriterium des Bewertungsrasters, 4 nicht."],
+              ["Fehlende Aufgaben","4: als fehlend erfassen, nicht als unter dem Kriterium liegend."],
+              ["Beide Zahlen angeben","12/16 erfüllten das Kriterium (75 %) und 16/20 wurden bewertet (80 %). Leiten Sie daraus keine Verbesserung ab. Die Lehrkraft prüft die fehlenden Aufgaben, bevor sie Gruppen oder Zeiträume vergleicht."]
+            ]
+          },
           "resources": [
             {"name": "Lesson Plan Generator", "href": "https://ziontechgroup.com/lesson-plan-generator/", "description": "Referenz für Anforderungen an die Unterrichtsplanung. Bestimmen Sie Lernziele, verfügbare Zeit, Lernkontext und Bewertungskriterien; prüfen Sie den Vorschlag vor dem Einsatz im Unterricht.", "language": "en"},
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Referenz für die Gestaltung der Lernfortschrittsprüfung. Wählen Sie beobachtbare Nachweise, ein einheitliches Bewertungsraster und einen Prüfzyklus, bevor Sie Trends deuten oder Unterstützung empfehlen.", "language": "en"},
