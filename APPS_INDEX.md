@@ -470,7 +470,7 @@ New themed cluster — wake-on-call voice agent for local services (FE's & techn
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-voice-field-automation](https://github.com/Zion-support/zion-voice-field-automation) | Wake-on-call voice agent + job booking + dispatch — published 5-language showcase | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-voice-field-2026.html) |
+| [zion-voice-field-automation](https://github.com/Zion-support/zion-voice-field-automation) | Wake-on-call voice agent + job booking + dispatch — published 5-language showcase | [Planning](https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026.html) |
 
 ## 🤖 Agent Marketplace for Local Services (2026-11-14)
 

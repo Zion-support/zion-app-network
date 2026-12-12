@@ -282,9 +282,9 @@ Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-g
 
 New themed cluster — wake-on-call voice agent for local services (FE's & technicians — top priority):
 
-- [zion-voice-field-automation](https://github.com/Zion-support/zion-voice-field-automation) ↔ [app-network-voice-field-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-voice-field-2026.html)
+- [zion-voice-field-automation](https://github.com/Zion-support/zion-voice-field-automation) ↔ [app-network-voice-field-2026.html](https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026.html)
 
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-voice-field-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-voice-field-2026.md](INTERLINKS-voice-field-2026.md).
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-voice-field-2026.md](INTERLINKS-voice-field-2026.md).
 
 ## 🔍 AI Operations Diagnostic Sprint (2026-11-14)
 
