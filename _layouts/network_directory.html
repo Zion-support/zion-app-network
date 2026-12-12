@@ -129,7 +129,7 @@
   <footer>
     <div class="wrap">
       <nav aria-label="{{ c.nav_labels[1] | escape }}">
-        <a href="/zion-app-network/#start-here-{{ c.locale | escape }}">{{ c.nav[7] | escape }}</a>
+        <a href="/zion-app-network/{% unless c.locale == 'en' %}home-{{ c.locale | escape }}.html{% endunless %}">{{ c.nav[7] | escape }}</a>
         <a href="/zion-app-network/CATALOG-NAVIGATION.html#start-here-{{ c.locale | escape }}">{{ c.nav[3] | escape }}</a>
         <a href="{{ c.entry.start_route | escape }}">{{ c.nav[2] | escape }}</a>
         <a href="{{ c.home | escape }}#app-paths-home">{{ c.nav[0] | escape }}</a>

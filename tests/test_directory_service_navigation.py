@@ -116,6 +116,18 @@ class DirectoryTests(unittest.TestCase):
         for index in (0, 1, 2):
             self.assertEqual(len({p['services']['cards'][-1][index] for p in self.pages.values()}), 5)
 
+    def test_footer_hub_returns_to_the_current_local_app_network(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                html = self.render(page)
+                footer = html.split('<footer>', 1)[1].split('</footer>', 1)[0]
+                links = Document(footer).attrs('a')
+                href = '/zion-app-network/' + ('' if loc == 'en' else f'home-{loc}.html')
+                self.assertEqual(links[0]['href'], href)
+                self.assertIn(page['nav'][7], footer.split('</a>', 1)[0])
+                self.assertNotIn('/zion-app-network/#start-here-', footer)
+                self.assertEqual(links[1]['href'], f'/zion-app-network/CATALOG-NAVIGATION.html#start-here-{loc}')
+
     def test_footer_network_guide_uses_the_existing_localized_start_page(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
