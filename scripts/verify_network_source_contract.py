@@ -11,6 +11,7 @@ from urllib.parse import urljoin, urlsplit
 SITE='https://ziontechgroup.com'
 LANGS=['en','pt-BR','es','fr','de']
 LANGUAGE_NAMES=['English','Português','Español','Français','Deutsch']
+OPERATIONS_CATALOG_COUNTS={'en':3,'pt-BR':3,'es':2,'fr':2,'de':2}
 OPERATIONS_NETWORK_LINKS={'pt-BR':('pt',2),'es':('es',1),'fr':('fr',1),'de':('de',1)}
 
 FAMILIES={
@@ -82,6 +83,9 @@ def localized_discovery(i):
     locale = 'pt' if LANGS[i] == 'pt-BR' else LANGS[i]
     return f'/{locale}/discovery/'
 
+def catalog_prefix(lang):
+    return '' if lang=='en' else '/'+('pt' if lang=='pt-BR' else lang)
+
 def verify(root:Path):
     errors=[]
     headings={name:[] for name in FAMILIES}
@@ -140,6 +144,19 @@ def verify(root:Path):
                     errors.append(f'{filename}: all {want} links must link directly to the canonical Discovery')
             elif SITE+localized_discovery(i) not in absolute:
                 errors.append(f'{filename}: missing localized Discovery link')
+            if family=='ops':
+                catalog_paths={
+                    f'{prefix}/{kind}/'
+                    for prefix in {catalog_prefix(lang) for lang in LANGS} | {'/en'}
+                    for kind in ('apps','apps-network')
+                }
+                catalog=SITE+catalog_prefix(LANGS[i])+'/apps-network/'
+                catalog_links=[url for url in (urljoin(expected,href) for href in page.links)
+                               if urlsplit(url).netloc==urlsplit(SITE).netloc
+                               and urlsplit(url).path.rstrip('/')+'/' in catalog_paths]
+                count=OPERATIONS_CATALOG_COUNTS[LANGS[i]]
+                if catalog_links != [catalog]*count:
+                    errors.append(f'{filename}: expected {count} full same-language catalog links to {catalog}')
             if family=='ops' and LANGS[i] in OPERATIONS_NETWORK_LINKS:
                 locale,want=OPERATIONS_NETWORK_LINKS[LANGS[i]]
                 network_root=SITE+'/zion-app-network/'
