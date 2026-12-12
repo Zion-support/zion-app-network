@@ -118,6 +118,12 @@
               "description": "Review the published implementation options.",
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
+            },
+            {
+              "name": "From cost estimate to review plan",
+              "description": "See how a fictional team checks its workload baseline, downtime assumptions and AI controls before assigning reviewers.",
+              "href": "https://ziontechgroup.com/apps/operational-planning-tools.html#worked-example",
+              "linkLabel": "Open the worked planning example"
             }
           ],
           "table": {
@@ -277,6 +283,12 @@
               "description": "Consulte as opções de implantação publicadas.",
               "href": "https://ziontechgroup.com/plans/",
               "language": "pt"
+            },
+            {
+              "name": "Da estimativa de custo ao plano de revisão",
+              "description": "Veja como uma equipe fictícia verifica a linha de base de trabalho, as premissas de indisponibilidade e os controles de IA antes de definir responsáveis pela revisão.",
+              "href": "https://ziontechgroup.com/pt/apps/operational-planning-tools.html#worked-example",
+              "linkLabel": "Abrir o exemplo de planejamento"
             }
           ],
           "table": {
@@ -436,6 +448,12 @@
               "description": "Consulta las opciones de implantación publicadas.",
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
+            },
+            {
+              "name": "De la estimación de costes al plan de revisión",
+              "description": "Vea cómo un equipo ficticio comprueba la carga de trabajo de referencia, los supuestos de inactividad y los controles de IA antes de asignar responsables de la revisión.",
+              "href": "https://ziontechgroup.com/es/apps/operational-planning-tools.html#worked-example",
+              "linkLabel": "Abrir el ejemplo de planificación"
             }
           ],
           "table": {
@@ -595,6 +613,12 @@
               "description": "Consultez les options de mise en œuvre publiées.",
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
+            },
+            {
+              "name": "De l’estimation des coûts au plan de revue",
+              "description": "Voyez comment une équipe fictive vérifie sa charge de travail de référence, ses hypothèses d’indisponibilité et ses contrôles de l’IA avant de désigner les responsables de la revue.",
+              "href": "https://ziontechgroup.com/fr/apps/operational-planning-tools.html#worked-example",
+              "linkLabel": "Ouvrir l’exemple de planification"
             }
           ],
           "table": {
@@ -754,6 +778,12 @@
               "description": "Sehen Sie sich die veröffentlichten Optionen zur Umsetzung an.",
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
+            },
+            {
+              "name": "Von der Kostenschätzung zum Prüfplan",
+              "description": "Ein fiktives Team prüft den Ausgangswert des Arbeitsaufwands, Annahmen zur Ausfallzeit und KI-Kontrollen, bevor es Verantwortliche für die Prüfung benennt.",
+              "href": "https://ziontechgroup.com/de/apps/operational-planning-tools.html#worked-example",
+              "linkLabel": "Planungsbeispiel öffnen"
             }
           ],
           "table": {
