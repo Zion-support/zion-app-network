@@ -1263,7 +1263,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 handoff = f'field-visit-handoff-2026{suffix}.html'
                 lang = guides.UI[locale]['lang']
                 expected_link = {'href': handoff + '#checklist-title', 'hreflang': lang}
-                self.assertEqual(Page(example).find('a'), [expected_link])
+                evidence = f'app-network-batch57-sept27{suffix}.html'
+                expected_return = {'href': evidence + '#incident-evidence', 'hreflang': lang}
+                self.assertEqual(Page(example).find('a'), [expected_link, expected_return])
+                evidence_page = Page((ROOT / evidence).read_text())
+                self.assertEqual(evidence_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s['id'] for s in evidence_page.find('section')
+                                  if s.get('id') == 'incident-evidence'], ['incident-evidence'])
                 related = source.split('id="explore"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual([a for a in Page(related).find('a') if handoff in a['href']],
                                  [expected_link])
