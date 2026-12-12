@@ -64,6 +64,13 @@
               "language": "en"
             },
             {
+              "name": "Compare manual work costs with a pilot",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25.html#more-planning",
+              "description": "The worked example uses the same month, accounts for human review and tool costs, and distinguishes estimated savings from verified return.",
+              "language": "en",
+              "linkLabel": "Open the monthly cost comparison"
+            },
+            {
               "name": "SLA downtime and credit calculator",
               "href": "https://ziontechgroup.com/sla-calculator/",
               "description": "Compare allowed and excess downtime with illustrative service credits under a linear rule. Check contract terms separately.",
@@ -366,6 +373,13 @@
               "href": "https://ziontechgroup.com/pt/roi-calc/",
               "description": "Estime o custo mensal e anual do trabalho manual com suas horas e seu custo por hora. Esta ferramenta não calcula retorno sobre investimento.",
               "language": "pt"
+            },
+            {
+              "name": "Compare o custo do trabalho manual com o de um piloto",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-pt-br.html#more-planning",
+              "description": "O exemplo usa o mesmo mês, considera a revisão humana e o custo da ferramenta e separa economia estimada de retorno comprovado.",
+              "language": "pt",
+              "linkLabel": "Abrir o comparativo mensal de custos"
             },
             {
               "name": "Calculadora de indisponibilidade e créditos de SLA",
@@ -671,6 +685,13 @@
               "language": "es"
             },
             {
+              "name": "Compare el coste del trabajo manual con el de un piloto",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-es.html#more-planning",
+              "description": "El ejemplo usa el mismo mes, incluye la revisión humana y el coste de la herramienta, y distingue el ahorro estimado del retorno verificado.",
+              "language": "es",
+              "linkLabel": "Abrir la comparación de costes mensuales"
+            },
+            {
               "name": "Calculadora de inactividad y créditos de SLA",
               "href": "https://ziontechgroup.com/es/sla-calculator/",
               "description": "Compare inactividad permitida y excedente con créditos de servicio ilustrativos según una regla lineal. Compruebe las condiciones del contrato por separado.",
@@ -974,6 +995,13 @@
               "language": "fr"
             },
             {
+              "name": "Comparer le coût du travail manuel à celui d’un pilote",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-fr.html#more-planning",
+              "description": "L’exemple porte sur le même mois, inclut le contrôle humain et le coût de l’outil, et distingue économies estimées et retour vérifié.",
+              "language": "fr",
+              "linkLabel": "Ouvrir la comparaison des coûts mensuels"
+            },
+            {
               "name": "Calculateur d’indisponibilité et de crédits SLA",
               "href": "https://ziontechgroup.com/fr/sla-calculator/",
               "description": "Comparez l’indisponibilité autorisée et le dépassement avec des crédits de service illustratifs selon une règle linéaire. Vérifiez séparément les conditions du contrat.",
@@ -1275,6 +1303,13 @@
               "href": "https://ziontechgroup.com/de/roi-calc/",
               "description": "Schätzen Sie monatliche und jährliche Kosten manueller Arbeit aus Ihren Stunden und Stundenkosten. Dieses Werkzeug berechnet keine Kapitalrendite.",
               "language": "de"
+            },
+            {
+              "name": "Kosten manueller Arbeit und eines Pilotprojekts vergleichen",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch40-sept25-de.html#more-planning",
+              "description": "Das Beispiel betrachtet denselben Monat, berücksichtigt menschliche Prüfung und Werkzeugkosten und trennt geschätzte Einsparung vom nachgewiesenen Ertrag.",
+              "language": "de",
+              "linkLabel": "Monatlichen Kostenvergleich öffnen"
             },
             {
               "name": "SLA-Ausfallzeit- und Gutschriftrechner",

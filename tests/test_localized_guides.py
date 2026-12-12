@@ -305,6 +305,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(q4, locale, self.models)
                 self.assertIn('DOC-05', target.split('id="governance"', 1)[1].split('</section>', 1)[0])
 
+    def test_operational_planning_opens_local_monthly_cost_comparison(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        planning = next(g for g in self.models if g['id'] == 'calculator-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                href = guides.ORIGIN + guides.route(planning, locale) + '#more-planning'
+                section = guides.render(catalog, locale, self.models).split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                links = Page(section).find('a')
+                direct = [a for a in links if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                manual = [a for a in links if a['href'].endswith('/roi-calc/')]
+                self.assertEqual(len(manual), 1)
+                self.assertLess(links.index(manual[0]), links.index(direct[0]))
+                costs = next(s for s in planning['locales'][locale]['sections'] if s['id'] == 'more-planning')
+                target = guides.render(planning, locale, self.models).split('id="more-planning"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(costs['table']), target)
+
     def test_operational_planning_opens_local_shift_guidance(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         people = next(g for g in self.models if g['id'] == 'people-energy')
