@@ -744,6 +744,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.count('id="scorecard-pilot-example"'), 1)
                 self.assertLess(target.index('id="scorecard-pilot-example"'), target.index('id="scorecard-form"'))
 
+    def test_scorecard_language_landmark_and_keyboard_skip_are_accessible(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        labels = {'en': 'Languages', 'pt': 'Idiomas', 'es': 'Idiomas',
+                  'fr': 'Langues', 'de': 'Sprachen'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'app-selection-evidence-scorecard-2026{suffix}.html').read_text()
+                page = Page(source)
+                landmarks = [n for n in page.find('nav') if n.get('class') == 'lang']
+                self.assertEqual(landmarks, [{'class': 'lang', 'aria-label': labels[locale]}])
+                skip = [a for a in page.find('a') if a.get('class') == 'skip']
+                self.assertEqual(skip, [{'class': 'skip', 'href': '#main'}])
+                self.assertEqual(page.find('main'), [{'class': 'wrap', 'id': 'main', 'tabindex': '-1'}])
+                nav = source.split('<nav class="lang"', 1)[1].split('</nav>', 1)[0]
+                links = Page(nav).find('a')
+                self.assertEqual(len(links), 5)
+                self.assertEqual([a['hreflang'] for a in links if a.get('aria-current') == 'page'], [lang])
+                self.assertTrue(all(a['lang'] == a['hreflang'] for a in links))
+
     def test_scorecard_opens_the_local_pilot_readiness_example_before_scoring(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
