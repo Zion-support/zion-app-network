@@ -299,6 +299,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 links = [a for a in Page(references).find('a') if a['href'] in homes or a['href'].rstrip('/') == guides.ORIGIN]
                 self.assertEqual([(a['href'], a['hreflang']) for a in links], [(guides.ORIGIN + '/' + locale + '/', guides.UI[locale]['lang'])])
 
+    def test_field_rollout_records_physical_work_remote_check_and_acceptance_separately(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                workflow = next(s for s in field['locales'][locale]['sections'] if s['id'] == 'service-workflow')
+                table = workflow['table']
+                self.assertIn('SW-07', table['caption'])
+                self.assertEqual(len(table['rows']), 3)
+                self.assertEqual(len({row[0] for row in table['rows']}), 3)
+                self.assertIn('SW-07', table['rows'][0][1])
+                html = guides.render(field, locale, self.models)
+                section = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), section)
+                self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 3)
+                self.assertEqual(len(Page(section).find('a')), 5)
+
     def test_field_intake_links_directly_to_localized_quote_preparation(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         request = next(g for g in self.models if g['id'] == 'service-request')
