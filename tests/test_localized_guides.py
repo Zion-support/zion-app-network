@@ -514,6 +514,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
 
+    def test_lifecycle_compares_temporary_availability_in_five_locales(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text()
+                marker = 'id="equipment-availability-example" aria-labelledby="equipment-availability-title"'
+                self.assertEqual(html.count(marker), 1)
+                block = html.split(marker, 1)[1].split('</section>', 1)[0]
+                for number in ('3 ', '7 ', '10 '):
+                    self.assertIn(number, block)
+                example = Page(block)
+                self.assertEqual(example.find('h2'), [{'id': 'equipment-availability-title'}])
+                self.assertEqual(len(example.find('li')), 3)
+                self.assertEqual(example.find('form') + example.find('input') + example.find('a'), [])
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertTrue(any(s.get('id') == 'equipment-destination-example' for s in page.find('section')))
+
     def test_directory_separates_visit_preparation_from_operational_evidence(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
