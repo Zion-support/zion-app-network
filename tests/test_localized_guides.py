@@ -509,6 +509,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s['id'] for s in target.find('section')
                                   if s.get('id') == 'planning-paths'], ['planning-paths'])
 
+    def test_completion_report_and_closeout_evidence_link_to_the_corresponding_sections(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                report_name = f'field-service-completion-pack-2026{suffix}.html'
+                checklist_name = f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                report = Page((ROOT / report_name).read_text())
+                checklist_html = (ROOT / checklist_name).read_text()
+                checklist = Page(checklist_html)
+                self.assertEqual(report.find('html')[0]['lang'], lang)
+                self.assertEqual(checklist.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('id') for h in checklist.find('h2')].count('before-closure'), 1)
+                links = [a for a in report.find('a') if checklist_name in a['href']]
+                self.assertEqual(links, [{'href': checklist_name + '#before-closure', 'hreflang': lang}])
+                closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
+                self.assertEqual(Page(closure).find('a'), [{'href': report_name + '#report', 'hreflang': lang}])
+                self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
+
     def test_completion_pack_has_incident_timing_example_in_every_locale(self):
         anchors = {'en': 'incident-timing', 'pt': 'tempos-do-incidente',
                    'es': 'incident-timing', 'fr': 'incident-timing', 'de': 'incident-timing'}
