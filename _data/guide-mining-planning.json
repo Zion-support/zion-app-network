@@ -1,0 +1,313 @@
+{
+  "id": "mining-planning",
+  "basePath": "mining-sample-planning-guide",
+  "fullCatalog": true,
+  "showInRelatedGuides": false,
+  "locales": {
+    "en": {
+      "title": "Mining and metals: sample review",
+      "description": "Plan a fictional ore sampling review and check coverage before comparing grades.",
+      "intro": "Start with one lot and verify that each laboratory result belongs to a planned sample.",
+      "scope": "This is a planning guide using fictional data. It does not validate a prediction or support a decision about the whole lot.",
+      "sections": [
+        {
+          "id": "sample-coverage",
+          "title": "Separate partial results from missing samples",
+          "intro": "Use the same material, units and sampling period. Do not treat missing values as measured zeros.",
+          "table": {
+            "caption": "Fictional lot L-08: compare expected samples and available results",
+            "columns": [
+              "Stage",
+              "What to record"
+            ],
+            "rows": [
+              [
+                "Sampling plan",
+                "Six samples were expected from lot L-08."
+              ],
+              [
+                "Laboratory results",
+                "Four results match samples from the lot; two results are pending."
+              ],
+              [
+                "Decision",
+                "Report coverage as 4/6. Do not present the four results as the grade of the whole lot."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Historical mining app catalogue",
+              "description": "Reference for app concepts, not evidence of operational monitoring or validated prediction.",
+              "href": "https://github.com/Zion-support/zion-app-network/blob/main/CATALOG-MINING.md",
+              "language": "en",
+              "linkLabel": "Open the mining catalogue (English)"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Record the comparison boundary",
+          "body": "Keep the lot, collection window and units together."
+        },
+        {
+          "title": "Match sample and result",
+          "body": "Ask a reviewer to reconcile the sample IDs with laboratory records."
+        },
+        {
+          "title": "Keep the decision open",
+          "body": "Name who will reconcile the two missing results before comparing lots."
+        }
+      ],
+      "example": {
+        "title": "Example: an incomplete comparison",
+        "body": "Two lots each expected six results. L-08 has four and the other has six. Review the missing results and coverage before comparing them."
+      }
+    },
+    "pt": {
+      "title": "Mineração e metais: revisão de amostras",
+      "description": "Planeje uma revisão fictícia de amostras de minério e confira a cobertura antes de comparar teores.",
+      "intro": "Comece com um lote e confira se cada resultado de laboratório pertence a uma amostra prevista.",
+      "scope": "Este guia de planejamento usa dados fictícios. Ele não valida uma previsão nem sustenta uma decisão sobre todo o lote.",
+      "sections": [
+        {
+          "id": "sample-coverage",
+          "title": "Separe resultados parciais de amostras sem resultado",
+          "intro": "Use o mesmo material, as mesmas unidades e o mesmo período de coleta. Não trate um valor ausente como zero medido.",
+          "table": {
+            "caption": "Lote fictício L-08: compare amostras esperadas e resultados disponíveis",
+            "columns": [
+              "Etapa",
+              "O que registrar"
+            ],
+            "rows": [
+              [
+                "Plano de amostragem",
+                "Eram esperadas seis amostras do lote L-08."
+              ],
+              [
+                "Resultados do laboratório",
+                "Quatro resultados correspondem a amostras do lote; dois estão pendentes."
+              ],
+              [
+                "Decisão",
+                "Informe cobertura de 4/6. Não apresente os quatro resultados como o teor de todo o lote."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Catálogo histórico de apps de mineração",
+              "description": "Referência de conceitos, não evidência de monitoramento ao vivo nem de previsão validada.",
+              "href": "https://github.com/Zion-support/zion-app-network/blob/main/CATALOG-MINING.md",
+              "language": "en",
+              "linkLabel": "Abrir o catálogo de mineração (em inglês)"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Registre o perímetro da comparação",
+          "body": "Mantenha juntos o lote, o período de coleta e as unidades."
+        },
+        {
+          "title": "Vincule amostra e resultado",
+          "body": "Peça a um responsável que concilie os identificadores das amostras com os registros de laboratório."
+        },
+        {
+          "title": "Mantenha a decisão pendente",
+          "body": "Indique quem deve conciliar os dois resultados faltantes antes de comparar os lotes."
+        }
+      ],
+      "example": {
+        "title": "Exemplo: uma comparação incompleta",
+        "body": "Eram esperados seis resultados para cada um de dois lotes. L-08 tem quatro e o outro tem seis. Confira pendências e cobertura antes de compará-los."
+      }
+    },
+    "es": {
+      "title": "Minería y metales: revisión de muestras",
+      "description": "Planifique una revisión ficticia de muestras de mineral y compruebe la cobertura antes de comparar leyes.",
+      "intro": "Empiece por un lote y compruebe que cada resultado de laboratorio corresponda a una muestra prevista.",
+      "scope": "Esta guía de planificación usa datos ficticios. No valida una predicción ni permite decidir sobre todo el lote.",
+      "sections": [
+        {
+          "id": "sample-coverage",
+          "title": "Separe los resultados parciales de las muestras sin resultado",
+          "intro": "Use el mismo material, las mismas unidades y el mismo periodo de muestreo. No trate un valor ausente como un cero medido.",
+          "table": {
+            "caption": "Lote ficticio L-08: compare las muestras previstas con los resultados disponibles",
+            "columns": [
+              "Etapa",
+              "Qué registrar"
+            ],
+            "rows": [
+              [
+                "Plan de muestreo",
+                "Se esperaban seis muestras del lote L-08."
+              ],
+              [
+                "Resultados del laboratorio",
+                "Cuatro resultados corresponden a muestras del lote; dos están pendientes."
+              ],
+              [
+                "Decisión",
+                "Indique una cobertura de 4/6. No presente los cuatro resultados como la ley de todo el lote."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Catálogo histórico de aplicaciones mineras",
+              "description": "Es una referencia de conceptos, no una prueba de monitorización en directo ni de predicción validada.",
+              "href": "https://github.com/Zion-support/zion-app-network/blob/main/CATALOG-MINING.md",
+              "language": "en",
+              "linkLabel": "Abrir el catálogo minero (en inglés)"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Registre el alcance de la comparación",
+          "body": "Mantenga juntos el lote, el periodo de muestreo y las unidades."
+        },
+        {
+          "title": "Vincule la muestra con el resultado",
+          "body": "Pida a una persona responsable que coteje los identificadores con los registros del laboratorio."
+        },
+        {
+          "title": "Mantenga abierta la decisión",
+          "body": "Indique quién cotejará los dos resultados pendientes antes de comparar los lotes."
+        }
+      ],
+      "example": {
+        "title": "Ejemplo: una comparación incompleta",
+        "body": "Se esperaban seis resultados por cada lote. L-08 tiene cuatro y el otro tiene seis. Revise los resultados pendientes y la cobertura antes de compararlos."
+      }
+    },
+    "fr": {
+      "title": "Mines et métaux : examen des échantillons",
+      "description": "Préparez un examen fictif d’échantillons de minerai et vérifiez la couverture avant de comparer les teneurs.",
+      "intro": "Commencez par un lot et vérifiez que chaque résultat de laboratoire correspond à un échantillon prévu.",
+      "scope": "Ce guide de préparation utilise des données fictives. Il ne valide aucune prévision et ne permet pas de statuer sur l’ensemble du lot.",
+      "sections": [
+        {
+          "id": "sample-coverage",
+          "title": "Distinguez les résultats partiels des échantillons sans résultat",
+          "intro": "Utilisez les mêmes matériaux, unités et périodes de prélèvement. Ne traitez pas une valeur manquante comme un zéro mesuré.",
+          "table": {
+            "caption": "Lot fictif L-08 : comparez les échantillons attendus aux résultats disponibles",
+            "columns": [
+              "Étape",
+              "Informations à consigner"
+            ],
+            "rows": [
+              [
+                "Plan de prélèvement",
+                "Six échantillons étaient attendus pour le lot L-08."
+              ],
+              [
+                "Résultats du laboratoire",
+                "Quatre résultats correspondent à des échantillons du lot ; deux sont en attente."
+              ],
+              [
+                "Décision",
+                "Indiquez une couverture de 4/6. Ne présentez pas les quatre résultats comme la teneur de tout le lot."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Catalogue historique des applications minières",
+              "description": "Référence de concepts, pas une preuve de surveillance en direct ni de prévision validée.",
+              "href": "https://github.com/Zion-support/zion-app-network/blob/main/CATALOG-MINING.md",
+              "language": "en",
+              "linkLabel": "Ouvrir le catalogue minier (en anglais)"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Consignez le périmètre de comparaison",
+          "body": "Conservez ensemble le lot, la période de prélèvement et les unités."
+        },
+        {
+          "title": "Reliez les échantillons aux résultats",
+          "body": "Demandez à un responsable de rapprocher les identifiants des relevés du laboratoire."
+        },
+        {
+          "title": "Laissez la décision en attente",
+          "body": "Indiquez qui rapprochera les deux résultats manquants avant de comparer les lots."
+        }
+      ],
+      "example": {
+        "title": "Exemple : une comparaison incomplète",
+        "body": "Six résultats étaient attendus par lot. L-08 en a quatre et l’autre en a six. Vérifiez les résultats manquants et la couverture avant de les comparer."
+      }
+    },
+    "de": {
+      "title": "Bergbau und Metalle: Prüfung von Proben",
+      "description": "Planen Sie eine fiktive Prüfung von Erzproben und kontrollieren Sie die Erfassungsquote vor dem Vergleich der Gehalte.",
+      "intro": "Beginnen Sie mit einer Charge und prüfen Sie, ob jedes Laborergebnis zu einer vorgesehenen Probe gehört.",
+      "scope": "Dieser Leitfaden zur Planung nutzt fiktive Daten. Er validiert keine Prognose und rechtfertigt keine Entscheidung über die gesamte Charge.",
+      "sections": [
+        {
+          "id": "sample-coverage",
+          "title": "Teilergebnisse von Proben ohne Ergebnis trennen",
+          "intro": "Verwenden Sie dasselbe Material, dieselben Einheiten und denselben Probenahmezeitraum. Behandeln Sie fehlende Werte nicht als gemessene Nullwerte.",
+          "table": {
+            "caption": "Fiktive Charge L-08: erwartete Proben und verfügbare Ergebnisse vergleichen",
+            "columns": [
+              "Schritt",
+              "Was zu erfassen ist"
+            ],
+            "rows": [
+              [
+                "Probenahmeplan",
+                "Für Charge L-08 wurden sechs Proben erwartet."
+              ],
+              [
+                "Laborergebnisse",
+                "Vier Ergebnisse gehören zu Proben dieser Charge; zwei stehen aus."
+              ],
+              [
+                "Entscheidung",
+                "Geben Sie eine Erfassungsquote von 4/6 an. Stellen Sie die vier Ergebnisse nicht als Gehalt der gesamten Charge dar."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Historischer Katalog für Bergbau-Apps",
+              "description": "Eine Referenz für Konzepte, kein Nachweis für Live-Überwachung oder eine validierte Prognose.",
+              "href": "https://github.com/Zion-support/zion-app-network/blob/main/CATALOG-MINING.md",
+              "language": "en",
+              "linkLabel": "Bergbaukatalog öffnen (auf Englisch)"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Grenzen des Vergleichs festhalten",
+          "body": "Halten Sie Charge, Zeitraum und Einheiten zusammen fest."
+        },
+        {
+          "title": "Proben mit Ergebnissen verknüpfen",
+          "body": "Lassen Sie die Probenkennungen mit den Laboraufzeichnungen abgleichen."
+        },
+        {
+          "title": "Entscheidung offenhalten",
+          "body": "Halten Sie fest, wer die zwei fehlenden Ergebnisse vor dem Vergleich der Chargen abgleicht."
+        }
+      ],
+      "example": {
+        "title": "Beispiel: ein unvollständiger Vergleich",
+        "body": "Pro Charge wurden sechs Ergebnisse erwartet. Für L-08 liegen vier vor, für die andere Charge sechs. Prüfen Sie fehlende Ergebnisse und Erfassungsquote vor dem Vergleich."
+      }
+    }
+  }
+}
