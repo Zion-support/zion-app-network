@@ -204,6 +204,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 links = [a for a in Page(references).find('a') if a['href'] in homes or a['href'].rstrip('/') == guides.ORIGIN]
                 self.assertEqual([(a['href'], a['hreflang']) for a in links], [(guides.ORIGIN + '/' + locale + '/', guides.UI[locale]['lang'])])
 
+    def test_field_intake_links_directly_to_localized_quote_preparation(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        request = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(field, locale, self.models)
+                section = html.split('id="service-intake"', 1)[1].split('</section>', 1)[0]
+                links = Page(section).find('a')
+                href = guides.ORIGIN + guides.route(request, locale)
+                self.assertEqual([(a['href'], a['hreflang']) for a in links], [
+                    (href, guides.UI[locale]['lang']),
+                    (href + '#prepare-quote', guides.UI[locale]['lang']),
+                ])
+                self.assertNotIn('aria-label', links[1])  # The link's visible label explains the destination.
+                target = guides.render(request, locale, self.models)
+                self.assertIn('id="prepare-quote"', target)
+
     def test_field_service_q4_card_keeps_the_selected_language(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
