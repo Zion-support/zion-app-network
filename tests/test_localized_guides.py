@@ -93,6 +93,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destinations[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="define-request"', guides.render(service_request, locale, self.models))
 
+    def test_asset_return_records_expected_and_observed_serials_separately(self):
+        guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        labels = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                verify = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'verify-return')
+                table = verify['table']
+                labels.add(table['caption'])
+                self.assertEqual(len(table['rows']), 3)
+                self.assertEqual([('TESTE-042' in row[1], 'TESTE-024' in row[1]) for row in table['rows']],
+                                 [(True, False), (False, True), (False, False)])
+                html = guides.render(guide, locale, self.models)
+                section = html.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), section)
+                self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
+                self.assertEqual(len(Page(section).find('a')), 3)
+        self.assertEqual(len(labels), len(guides.LOCALES))
+
     def test_asset_return_links_directly_to_the_local_completion_template(self):
         model = next(g for g in self.models if g['id'] == 'asset-return-verification')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
