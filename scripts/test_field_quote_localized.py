@@ -387,7 +387,11 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(report.html_lang, lang)
                 self.assertEqual(report.ids.count("report"), 1)
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
-                self.assertEqual(back_links, [checklist_name + '#before-closure'])
+                self.assertEqual(back_links, [
+                    checklist_name + '#acceptance-pending-example',
+                    checklist_name + '#before-closure',
+                ])
+                self.assertEqual(checklist.ids.count('acceptance-pending-example'), 1)
                 self.assertEqual(checklist.ids.count('before-closure'), 1)
 
     def test_completion_pack_links_to_localized_missing_evidence_guide(self):
