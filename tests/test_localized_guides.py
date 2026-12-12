@@ -394,6 +394,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(education, locale, self.models)
                 self.assertIn('id="pilot-decision"', target)
 
+    def test_field_catalog_opens_local_two_ticket_example_without_replacing_report(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                filename = 'field-service-completion-pack-2026' + suffix + '.html'
+                anchor = 'dois-chamados' if locale == 'pt' else 'two-tickets'
+                base = 'https://ziontechgroup.com/zion-app-network/' + filename
+                html = guides.render(catalog, locale, self.models)
+                workflow = html.split(f'id="field-ticket-{locale}"', 1)[1].split('</section>', 1)[0]
+                links = Page(workflow).find('a')
+                for href in (base + '#report', base + '#' + anchor):
+                    self.assertEqual([a['hreflang'] for a in links if a['href'] == href], [guides.UI[locale]['lang']])
+                target = Page((ROOT / filename).read_text())
+                self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == anchor], [anchor])
+
     def test_field_workflow_opens_local_departure_and_acceptance_example(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -551,14 +567,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 section_html = rendered[entry:rendered.index('</section>', entry)]
                 suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
                 lang = guides.UI[locale]['lang']
-                for resource, (stem, fragment), label in zip(
-                    step['resources'][-2:],
-                    [('field-visit-handoff-2026', 'checklist-title'), ('field-service-completion-pack-2026', 'report')],
-                    names,
-                ):
+                workflow = [('field-visit-handoff-2026', 'checklist-title'), ('field-service-completion-pack-2026', 'report')]
+                positions = []
+                for (stem, fragment), label in zip(workflow, names):
                     filename = stem + suffix + '.html'
                     href = guides.ORIGIN + '/zion-app-network/' + filename + '#' + fragment
-                    self.assertEqual(resource['href'], href)
+                    matching = [i for i, resource in enumerate(step['resources']) if resource['href'] == href]
+                    self.assertEqual(len(matching), 1)
+                    positions.append(matching[0])
+                    if len(positions) == 2:
+                        self.assertLess(*positions)
                     tag = f'<a href="{href}" hreflang="{lang}">{guides.esc(label)}</a>'
                     self.assertEqual(section_html.count(tag), 1)
                     target = Page((ROOT / filename).read_text())

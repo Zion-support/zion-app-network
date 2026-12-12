@@ -184,6 +184,13 @@
               "linkLabel": "Open the completion report",
               "description": "Record completed work, exceptions, test results and separate customer acceptance.",
               "language": "en"
+            },
+            {
+              "name": "Record two tickets from one site visit",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#two-tickets",
+              "description": "If one job is complete and another awaits a shutdown window, record each separately and give the open ticket a named owner.",
+              "language": "en",
+              "linkLabel": "Open the two-ticket example"
             }
           ]
         },
@@ -481,6 +488,13 @@
               "linkLabel": "Abrir o relatório de conclusão",
               "description": "Registre trabalho concluído, exceções, resultados dos testes e o aceite separado do cliente.",
               "language": "pt"
+            },
+            {
+              "name": "Registre dois chamados da mesma visita",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#dois-chamados",
+              "description": "Se uma tarefa terminou e a outra aguarda janela de desligamento, registre cada situação no chamado correspondente e indique o responsável pela pendência.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de dois chamados"
             }
           ]
         },
@@ -777,6 +791,13 @@
               "linkLabel": "Abrir el informe de finalización",
               "description": "Registre trabajo completado, excepciones, resultados de pruebas y aceptación separada del cliente.",
               "language": "es"
+            },
+            {
+              "name": "Registre dos incidencias de una misma visita",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#two-tickets",
+              "description": "Si un trabajo ha terminado y otro espera una ventana de apagado, registre los estados por separado e identifique a la persona responsable de lo pendiente.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de dos incidencias"
             }
           ]
         },
@@ -1073,6 +1094,13 @@
               "linkLabel": "Ouvrir le compte rendu de réalisation",
               "description": "Consignez travaux réalisés, exceptions, résultats des tests et acceptation distincte du client.",
               "language": "fr"
+            },
+            {
+              "name": "Consigner deux interventions réalisées lors d’une visite",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#two-tickets",
+              "description": "Si un travail est terminé et qu’un autre attend un créneau d’arrêt, consignez chaque état dans son dossier et nommez un responsable pour le point en attente.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de deux interventions"
             }
           ]
         },
@@ -1369,6 +1397,13 @@
               "linkLabel": "Abschlussbericht öffnen",
               "description": "Erfassen Sie erledigte Arbeiten, Ausnahmen, Testergebnisse und die getrennte Kundenabnahme.",
               "language": "de"
+            },
+            {
+              "name": "Zwei Aufträge aus einem Vor-Ort-Termin erfassen",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#two-tickets",
+              "description": "Ist ein Auftrag abgeschlossen und wartet der andere auf ein Abschaltfenster, dokumentieren Sie beide Zustände getrennt und benennen Sie eine zuständige Person für den offenen Auftrag.",
+              "language": "de",
+              "linkLabel": "Beispiel mit zwei Aufträgen öffnen"
             }
           ]
         },
