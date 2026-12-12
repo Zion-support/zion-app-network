@@ -725,6 +725,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertTrue(any(h.get('id') == 'pilot-privacy-title' for h in page.find('h2')))
                 self.assertTrue(any(s.get('id') == 'pilot-acceptance-example' for s in page.find('section')))
 
+    def test_pilot_privacy_checklist_links_to_the_local_governance_tool(self):
+        paths = {'en': ('', '/'), 'pt': ('-pt-br', '/pt/'), 'es': ('-es', '/es/'),
+                 'fr': ('-fr', '/fr/'), 'de': ('-de', '/de/')}
+        for locale, (suffix, prefix) in paths.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
+                marker = '<section class="card" aria-labelledby="pilot-privacy-title">'
+                self.assertEqual(html.count(marker), 1)
+                card = Page(html.split(marker, 1)[1].split('</section>', 1)[0])
+                self.assertEqual(card.find('a'), [
+                    {'href': f'{prefix}ai-governance-checklist/',
+                     'hreflang': guides.UI[locale]['lang']},
+                ])
+                self.assertEqual(len(card.find('li')), 3)
+                self.assertEqual(card.find('form') + card.find('input'), [])
+
     def test_tape_service_example_links_to_the_local_report(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
