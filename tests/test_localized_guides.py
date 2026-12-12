@@ -1285,6 +1285,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
+    def test_datacenter_request_defines_inspection_without_implying_approval(self):
+        guide = next(g for g in self.models if g['id'] == 'service-request')
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                definition = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'define-request')
+                table = definition['table']
+                captions.add(table['caption'])
+                self.assertEqual(len(table['rows']), 3)
+                for row in table['rows'][:2]:
+                    self.assertIn('DC-04', row[1])
+                html = guides.render(guide, locale, self.models)
+                section = html.split('id="define-request"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), section)
+                parsed = Page(section)
+                self.assertEqual(parsed.find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
+                self.assertEqual([a['href'] for a in parsed.find('a')],
+                                 [r['href'] for r in definition['resources']])
+        self.assertEqual(len(captions), len(guides.LOCALES))
+
     def test_field_completion_footer_uses_the_same_local_home_as_main_navigation(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
