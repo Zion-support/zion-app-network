@@ -24,19 +24,19 @@
             {
               "name": "Property and facilities",
               "description": "Explore valuation, leases, listings and facilities work as separate evaluation tasks.",
-              "href": "/zion-app-network/app/network-batch96-showcase.html",
+              "href": "/zion-app-network/app/network-batch96-showcase.html#property-resources",
               "language": "en"
             },
             {
               "name": "Workplace and teams",
               "description": "Separate employee onboarding, scheduling and equipment handover before testing a workflow.",
-              "href": "/zion-app-network/app-network-batch78-oct04.html",
+              "href": "/zion-app-network/app-network-batch78-oct04.html#people-planning",
               "language": "en"
             },
             {
               "name": "IT operations and reliability",
               "description": "Choose an operational question such as maintenance follow-up or recovery evidence, then check it with the responsible team.",
-              "href": "/zion-app-network/app-network-batch57-sept27.html",
+              "href": "/zion-app-network/app-network-batch57-sept27.html#incident-evidence",
               "language": "en"
             }
           ]
@@ -89,19 +89,19 @@
             {
               "name": "Imóveis e instalações",
               "description": "Avalie separadamente recursos para imóveis, contratos de locação, anúncios e manutenção predial.",
-              "href": "/zion-app-network/app/network-batch96-showcase-pt.html",
+              "href": "/zion-app-network/app/network-batch96-showcase-pt.html#property-resources",
               "language": "pt"
             },
             {
               "name": "Equipes e ambiente de trabalho",
               "description": "Separe a integração de funcionários, as escalas e a entrega de equipamentos antes de testar um processo.",
-              "href": "/zion-app-network/app-network-batch78-oct04-pt-br.html",
+              "href": "/zion-app-network/app-network-batch78-oct04-pt-br.html#people-planning",
               "language": "pt"
             },
             {
               "name": "Operações e confiabilidade de TI",
               "description": "Escolha uma questão, como acompanhamento da manutenção ou evidências de recuperação, e leve-a à equipe responsável.",
-              "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html",
+              "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#incident-evidence",
               "language": "pt"
             }
           ]
@@ -154,19 +154,19 @@
             {
               "name": "Inmuebles e instalaciones",
               "description": "Evalúe por separado la valoración, los arrendamientos, los anuncios y el mantenimiento de instalaciones.",
-              "href": "/zion-app-network/app/network-batch96-showcase-es.html",
+              "href": "/zion-app-network/app/network-batch96-showcase-es.html#property-resources",
               "language": "es"
             },
             {
               "name": "Equipos y entorno de trabajo",
               "description": "Separe la incorporación del personal, los turnos y la entrega de equipos antes de probar un proceso.",
-              "href": "/zion-app-network/app-network-batch78-oct04-es.html",
+              "href": "/zion-app-network/app-network-batch78-oct04-es.html#people-planning",
               "language": "es"
             },
             {
               "name": "Operaciones y fiabilidad de TI",
               "description": "Elija una cuestión, como el seguimiento del mantenimiento o la evidencia de recuperación, y revísela con el equipo responsable.",
-              "href": "/zion-app-network/app-network-batch57-sept27-es.html",
+              "href": "/zion-app-network/app-network-batch57-sept27-es.html#incident-evidence",
               "language": "es"
             }
           ]
@@ -219,19 +219,19 @@
             {
               "name": "Immobilier et installations",
               "description": "Évaluez séparément l’estimation, les baux, les annonces et la maintenance des installations.",
-              "href": "/zion-app-network/app/network-batch96-showcase-fr.html",
+              "href": "/zion-app-network/app/network-batch96-showcase-fr.html#property-resources",
               "language": "fr"
             },
             {
               "name": "Équipes et environnement de travail",
               "description": "Distinguez l’intégration du personnel, les plannings et la remise du matériel avant de tester un processus.",
-              "href": "/zion-app-network/app-network-batch78-oct04-fr.html",
+              "href": "/zion-app-network/app-network-batch78-oct04-fr.html#people-planning",
               "language": "fr"
             },
             {
               "name": "Exploitation et fiabilité informatiques",
               "description": "Choisissez une question, comme le suivi de la maintenance ou les preuves de restauration, puis examinez-la avec l’équipe responsable.",
-              "href": "/zion-app-network/app-network-batch57-sept27-fr.html",
+              "href": "/zion-app-network/app-network-batch57-sept27-fr.html#incident-evidence",
               "language": "fr"
             }
           ]
@@ -284,19 +284,19 @@
             {
               "name": "Immobilien und Einrichtungen",
               "description": "Bewerten Sie Immobilienbewertung, Mietverträge, Inserate und Instandhaltung getrennt.",
-              "href": "/zion-app-network/app/network-batch96-showcase-de.html",
+              "href": "/zion-app-network/app/network-batch96-showcase-de.html#property-resources",
               "language": "de"
             },
             {
               "name": "Teams und Arbeitsumgebung",
               "description": "Trennen Sie Einarbeitung, Einsatzplanung und Geräteübergabe, bevor Sie einen Prozess testen.",
-              "href": "/zion-app-network/app-network-batch78-oct04-de.html",
+              "href": "/zion-app-network/app-network-batch78-oct04-de.html#people-planning",
               "language": "de"
             },
             {
               "name": "IT-Betrieb und Zuverlässigkeit",
               "description": "Wählen Sie eine Frage, etwa zur Nachverfolgung von Wartung oder zum Wiederherstellungsnachweis, und prüfen Sie sie mit dem zuständigen Team.",
-              "href": "/zion-app-network/app-network-batch57-sept27-de.html",
+              "href": "/zion-app-network/app-network-batch57-sept27-de.html#incident-evidence",
               "language": "de"
             }
           ]
