@@ -60,6 +60,13 @@
               "description": "Use the existing guide to prepare the request, collect appropriate evidence and review the handoff. Free online Discovery is available when the service scope still needs clarification.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html",
               "language": "en"
+            },
+            {
+              "name": "Separate the reply deadline from the visit window",
+              "description": "Fictional example: the customer asks for a reply by Tuesday at noon and suggests Thursday from 9 to 11 a.m. local time at the site. Record the two times separately and mark technician availability as pending until confirmed in writing.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html#prepare-quote",
+              "language": "en",
+              "linkLabel": "Open the quote preparation section"
             }
           ]
         },
@@ -281,6 +288,13 @@
               "description": "Use o guia existente para preparar a solicitação, reunir evidências adequadas e revisar a passagem. O Discovery online gratuito está disponível quando o escopo do serviço ainda precisa ser esclarecido.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html",
               "language": "pt"
+            },
+            {
+              "name": "Separe o prazo de resposta da janela da visita",
+              "description": "Exemplo fictício: o cliente pede resposta até terça-feira ao meio-dia e sugere a visita na quinta-feira, das 9h às 11h no horário local do site. Registre os dois horários separadamente e mantenha a disponibilidade do técnico pendente até a confirmação por escrito.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#prepare-quote",
+              "language": "pt",
+              "linkLabel": "Abrir a seção de preparação da cotação"
             }
           ]
         },
@@ -502,6 +516,13 @@
               "description": "Utilice la guía existente para preparar la solicitud, reunir evidencias adecuadas y revisar el traspaso. El Discovery online gratuito está disponible cuando aún debe aclararse el alcance del servicio.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html",
               "language": "es"
+            },
+            {
+              "name": "Separe el plazo de respuesta de la ventana de visita",
+              "description": "Ejemplo ficticio: el cliente pide respuesta antes del mediodía del martes y propone la visita el jueves de 9 a 11 h, en horario local del sitio. Registre ambos horarios por separado y deje pendiente la disponibilidad del técnico hasta recibir confirmación por escrito.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html#prepare-quote",
+              "language": "es",
+              "linkLabel": "Abrir la sección de preparación de la cotización"
             }
           ]
         },
@@ -723,6 +744,13 @@
               "description": "Utilisez le guide existant pour préparer la demande, recueillir les preuves appropriées et vérifier la transmission. Le Discovery gratuit en ligne est disponible lorsque le périmètre du service reste à préciser.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html",
               "language": "fr"
+            },
+            {
+              "name": "Distinguez le délai de réponse du créneau d’intervention",
+              "description": "Exemple fictif : le client demande une réponse au plus tard mardi à midi et propose une intervention jeudi de 9 h à 11 h, heure locale du site. Consignez ces horaires séparément et laissez la disponibilité du technicien en attente de confirmation écrite.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html#prepare-quote",
+              "language": "fr",
+              "linkLabel": "Ouvrir la section de préparation du devis"
             }
           ]
         },
@@ -944,6 +972,13 @@
               "description": "Nutzen Sie den bestehenden Leitfaden, um die Anfrage vorzubereiten, geeignete Nachweise zu sammeln und die Übergabe zu prüfen. Kostenloses Online-Discovery steht zur Verfügung, wenn der Leistungsumfang noch geklärt werden muss.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html",
               "language": "de"
+            },
+            {
+              "name": "Antwortfrist und Einsatzzeitfenster getrennt erfassen",
+              "description": "Fiktives Beispiel: Der Kunde bittet bis Dienstagmittag um eine Antwort und schlägt für den Einsatz Donnerstag von 9 bis 11 Uhr Ortszeit am Standort vor. Erfassen Sie beide Zeiten getrennt. Die Verfügbarkeit des Technikers bleibt bis zur schriftlichen Bestätigung offen.",
+              "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html#prepare-quote",
+              "language": "de",
+              "linkLabel": "Abschnitt zur Angebotsvorbereitung öffnen"
             }
           ]
         },
