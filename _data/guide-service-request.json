@@ -22,6 +22,15 @@
           "id": "define-request",
           "title": "1. Describe the task and the affected equipment",
           "intro": "For remote hands, list the permitted observations and the remote technical owner. For break/fix, record the reported symptom, business impact and available diagnostic evidence without assuming the cause. For planned maintenance, state the approved procedure and expected outcome. For a lifecycle decision, identify whether you are comparing repair, rental, replacement or reuse.",
+          "table": {
+            "caption": "Fictional example: request an inspection without assuming a replacement",
+            "columns": ["Part of the request", "What to record"],
+            "rows": [
+              ["Reported symptom", "Device DC-04 unexpectedly restarted twice. A defective component has not been confirmed."],
+              ["Requested scope", "Inspect DC-04 and record its status. The request does not include installing parts or making a return visit."],
+              ["Review before expanding the work", "The designated reviewer checks the inspection record and decides whether to request a separate repair. Record who will reply and by when; a recommendation does not authorize the work."]
+            ]
+          },
           "resources": [
             {
               "name": "Organize the need with free Discovery",
@@ -167,6 +176,15 @@
           "id": "define-request",
           "title": "1. Descreva a tarefa e os equipamentos envolvidos",
           "intro": "Para apoio presencial orientado remotamente, liste as observações permitidas e o responsável técnico remoto. Para reparo corretivo, registre o sintoma informado, o impacto no negócio e as evidências disponíveis, sem presumir a causa. Para manutenção programada, indique o procedimento aprovado e o resultado esperado. Para uma decisão de ciclo de vida, identifique se está comparando reparo, locação, substituição ou reutilização.",
+          "table": {
+            "caption": "Exemplo fictício: peça uma inspeção sem presumir que haverá troca",
+            "columns": ["Parte da solicitação", "O que registrar"],
+            "rows": [
+              ["Sintoma informado", "O equipamento DC-04 reiniciou inesperadamente duas vezes. Não há confirmação de componente defeituoso."],
+              ["Escopo solicitado", "Inspecionar o DC-04 e registrar seu estado. A solicitação não inclui instalar peças nem voltar ao local."],
+              ["Revisão antes de ampliar o trabalho", "A pessoa responsável pela revisão confere o registro da inspeção e decide se vai solicitar um reparo separado. Registre quem dará o retorno e até quando; uma recomendação não autoriza o serviço."]
+            ]
+          },
           "resources": [
             {
               "name": "Organize a necessidade com o Discovery gratuito",
@@ -312,6 +330,15 @@
           "id": "define-request",
           "title": "1. Describa la tarea y los equipos afectados",
           "intro": "Para apoyo presencial guiado a distancia, enumere las observaciones permitidas y el responsable técnico remoto. Para reparación correctiva, registre el síntoma comunicado, el impacto empresarial y las evidencias disponibles sin presuponer la causa. Para mantenimiento programado, indique el procedimiento aprobado y el resultado esperado. Para una decisión de ciclo de vida, identifique si compara reparación, alquiler, sustitución o reutilización.",
+          "table": {
+            "caption": "Ejemplo ficticio: solicite una inspección sin dar por hecho un reemplazo",
+            "columns": ["Parte de la solicitud", "Qué registrar"],
+            "rows": [
+              ["Síntoma comunicado", "El equipo DC-04 se reinició inesperadamente dos veces. No se ha confirmado que algún componente esté averiado."],
+              ["Alcance solicitado", "Inspeccionar el DC-04 y registrar su estado. La solicitud no incluye instalar piezas ni volver al sitio."],
+              ["Revisión antes de ampliar el trabajo", "La persona responsable revisa el registro de la inspección y decide si solicita una reparación por separado. Indique quién responderá y antes de cuándo; una recomendación no autoriza el trabajo."]
+            ]
+          },
           "resources": [
             {
               "name": "Organice la necesidad con Discovery gratuito",
@@ -457,6 +484,15 @@
           "id": "define-request",
           "title": "1. Décrivez la tâche et les équipements concernés",
           "intro": "Pour une assistance sur site guidée à distance, indiquez les observations autorisées et le responsable technique distant. Pour une réparation corrective, consignez le symptôme signalé, l’impact métier et les éléments de diagnostic disponibles sans présumer la cause. Pour une maintenance planifiée, précisez la procédure approuvée et le résultat attendu. Pour une décision de cycle de vie, indiquez si vous comparez réparation, location, remplacement ou réutilisation.",
+          "table": {
+            "caption": "Exemple fictif : demander une inspection sans présumer d’un remplacement",
+            "columns": ["Partie de la demande", "Que consigner"],
+            "rows": [
+              ["Symptôme signalé", "L’équipement DC-04 a redémarré deux fois de façon inattendue. Aucun composant défectueux n’a été confirmé."],
+              ["Périmètre demandé", "Inspecter le DC-04 et consigner son état. La demande n’inclut ni pose de pièces ni retour sur site."],
+              ["Revue avant d’élargir le périmètre", "La personne désignée examine le compte rendu d’inspection et décide s’il faut demander une réparation distincte. Consignez qui répondra et dans quel délai ; une recommandation n’autorise pas les travaux."]
+            ]
+          },
           "resources": [
             {
               "name": "Structurez le besoin avec Discovery gratuit",
@@ -602,6 +638,15 @@
           "id": "define-request",
           "title": "1. Beschreiben Sie die Aufgabe und die betroffenen Geräte",
           "intro": "Bei Unterstützung vor Ort unter Fernanleitung nennen Sie die erlaubten Beobachtungen und die verantwortliche technische Kontaktperson. Bei Störungsbehebung dokumentieren Sie das gemeldete Symptom, die betrieblichen Auswirkungen und vorhandene Diagnosebelege, ohne eine Ursache vorauszusetzen. Bei geplanter Wartung nennen Sie das freigegebene Verfahren und das erwartete Ergebnis. Bei einer Lebenszyklusentscheidung geben Sie an, ob Reparatur, Miete, Ersatz oder Wiederverwendung verglichen werden.",
+          "table": {
+            "caption": "Fiktives Beispiel: Eine Prüfung anfragen, ohne einen Austausch vorauszusetzen",
+            "columns": ["Teil der Anfrage", "Was festzuhalten ist"],
+            "rows": [
+              ["Gemeldetes Symptom", "Das Gerät DC-04 startete zweimal unerwartet neu. Ein defektes Bauteil ist nicht bestätigt."],
+              ["Angefragter Umfang", "DC-04 prüfen und seinen Zustand dokumentieren. Teile einzubauen oder erneut vor Ort zu erscheinen, gehört nicht zum Auftrag."],
+              ["Prüfung vor einer Ausweitung", "Die zuständige Person prüft den Bericht und entscheidet, ob eine Reparatur separat angefragt wird. Halten Sie fest, wer bis wann antwortet; eine Empfehlung ist keine Freigabe für die Arbeiten."]
+            ]
+          },
           "resources": [
             {
               "name": "Ordnen Sie den Bedarf mit dem kostenlosen Discovery",
