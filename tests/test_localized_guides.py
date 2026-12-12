@@ -146,6 +146,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / target).read_text())
 
+    def test_operations_hub_incident_card_opens_the_local_restoration_example(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                tag = guides.UI[locale]['lang']
+                filename = 'field-service-completion-pack-2026' + suffix + '.html'
+                fragment = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
+                hub = (ROOT / ('app-network-operations-reliability-2026' + suffix + '.html')).read_text()
+                card = hub.split('<div class="grid">', 1)[1].split('</article>', 2)[1]
+                links = Page(card).find('a')
+                self.assertEqual(
+                    [a for a in links if a['href'].startswith('field-service-completion-pack-')],
+                    [{'href': filename + '#' + fragment, 'hreflang': tag}],
+                )
+                if locale in {'en', 'pt'}:
+                    guide_suffix = '-pt' if locale == 'pt' else ''
+                    original = guides.ORIGIN + '/apps/operations-reliability-ai-2026' + guide_suffix + '.html'
+                    self.assertIn(original, [a['href'] for a in links])
+                report = Page((ROOT / filename).read_text())
+                self.assertEqual(report.find('html')[0]['lang'], tag)
+                self.assertEqual([a['id'] for a in report.find('h2') if a.get('id') == fragment], [fragment])
+
     def test_operations_hub_field_card_opens_the_local_service_intake(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         for locale in guides.LOCALES:
