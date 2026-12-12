@@ -104,6 +104,13 @@
               "source": "https://github.com/Zion-support/ai-backup-integrity",
               "description": "Fixed sample dashboard of backup statuses and suggested checks. The displayed systems, dates and percentages are examples; obtain real job logs and restore-test evidence for your environment.",
               "language": "en"
+            },
+            {
+              "name": "Take the failed restore to the release review",
+              "description": "Bring the missing record from RT-04 to the change review. Agree who will repeat the test and what evidence is required before the reviewer clears the change.",
+              "href": "/zion-app-network/app-network-batch57-sept27.html#controlled-change",
+              "language": "en",
+              "linkLabel": "Open the controlled change guide"
             }
           ]
         }
@@ -227,6 +234,13 @@
               "source": "https://github.com/Zion-support/ai-backup-integrity",
               "description": "Painel estático de exemplo com estados de backup e verificações sugeridas. Os sistemas, datas e percentuais exibidos são exemplos; obtenha registros reais dos jobs e evidências de restauração do seu ambiente.",
               "language": "en"
+            },
+            {
+              "name": "Leve a pendência da restauração à revisão da implantação",
+              "description": "Leve à revisão da mudança o registro que faltou no teste RT-04. Combine quem repetirá o teste e qual evidência o responsável precisa conferir antes de liberar a mudança.",
+              "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#controlled-change",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de mudanças controladas"
             }
           ]
         }
@@ -350,6 +364,13 @@
               "source": "https://github.com/Zion-support/ai-backup-integrity",
               "description": "Panel estático de ejemplo con estados de copias de seguridad y comprobaciones sugeridas. Los sistemas, fechas y porcentajes son ejemplos; obtenga registros reales y pruebas de restauración de su entorno.",
               "language": "en"
+            },
+            {
+              "name": "Lleve el fallo de restauración a la revisión del cambio",
+              "description": "Lleve a la revisión el registro que faltó en la prueba RT-04. Acuerde quién repetirá la prueba y qué evidencia deberá comprobar el responsable antes de autorizar el cambio.",
+              "href": "/zion-app-network/app-network-batch57-sept27-es.html#controlled-change",
+              "language": "es",
+              "linkLabel": "Abrir la guía de cambios controlados"
             }
           ]
         }
@@ -473,6 +494,13 @@
               "source": "https://github.com/Zion-support/ai-backup-integrity",
               "description": "Tableau de bord statique présentant des états de sauvegarde et des contrôles suggérés. Systèmes, dates et pourcentages sont des exemples ; obtenez les journaux réels et les preuves de restauration de votre environnement.",
               "language": "en"
+            },
+            {
+              "name": "Signalez l’échec de la restauration lors de la revue du changement",
+              "description": "Présentez à la revue l’enregistrement manquant lors du test RT-04. Convenez de la personne qui refera le test et des preuves à vérifier avant d’autoriser le changement.",
+              "href": "/zion-app-network/app-network-batch57-sept27-fr.html#controlled-change",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide des changements contrôlés"
             }
           ]
         }
@@ -596,6 +624,13 @@
               "source": "https://github.com/Zion-support/ai-backup-integrity",
               "description": "Statisches Beispiel-Dashboard mit Sicherungsstatus und vorgeschlagenen Prüfungen. Systeme, Termine und Prozentwerte sind Beispiele; beschaffen Sie echte Auftragsprotokolle und Wiederherstellungsnachweise für Ihre Umgebung.",
               "language": "en"
+            },
+            {
+              "name": "Die fehlgeschlagene Wiederherstellung in die Änderungsprüfung aufnehmen",
+              "description": "Bringen Sie den fehlenden Datensatz aus Test RT-04 in die Änderungsprüfung ein. Klären Sie, wer den Test wiederholt und welche Nachweise vor der Freigabe geprüft werden müssen.",
+              "href": "/zion-app-network/app-network-batch57-sept27-de.html#controlled-change",
+              "language": "de",
+              "linkLabel": "Leitfaden für kontrollierte Änderungen öffnen"
             }
           ]
         }
