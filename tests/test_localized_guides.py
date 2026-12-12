@@ -1395,6 +1395,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], language['lang'])
                 self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == fragment], [fragment])
 
+    def test_datacenter_inspection_returns_to_local_field_intake(self):
+        request = next(g for g in self.models if g['id'] == 'service-request')
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                page = guides.render(request, locale, self.models)
+                definition = page.split('id="define-request"', 1)[1].split('</section>', 1)[0]
+                expected = guides.route(field, locale) + '#service-intake'
+                hrefs = Page(definition).find('a')
+                self.assertEqual([a for a in hrefs if a['href'] == expected],
+                                 [{'href': expected, 'hreflang': lang}])
+                dest = guides.render(field, locale, self.models)
+                self.assertEqual(Page(dest).find('html')[0]['lang'], lang)
+                self.assertEqual([s['id'] for s in Page(dest).find('section')
+                                  if s.get('id') == 'service-intake'], ['service-intake'])
+                intake = dest.split('id="service-intake"', 1)[1].split('</section>', 1)[0]
+                back = guides.ORIGIN + guides.route(request, locale) + '#define-request'
+                self.assertEqual([a['hreflang'] for a in Page(intake).find('a') if a['href'] == back],
+                                 [lang])
+
     def test_form_builder_routes_incomplete_requests_to_local_datacenter_intake(self):
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
         intake = next(g for g in self.models if g['id'] == 'service-request')
