@@ -276,7 +276,7 @@ New themed cluster — 8 live apps + 2 open-source tools, all interlinked:
 - [zion-governance-evidence-pack](https://github.com/Zion-support/zion-governance-evidence-pack) ↔ [live](https://ziontechgroup.com/zion-governance-evidence-pack/)
 - [zion-ai-risk-evaluator](https://github.com/Zion-support/zion-ai-risk-evaluator) ↔ [live](https://ziontechgroup.com/zion-ai-risk-evaluator/)
 
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/network-governance-trust-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-governance-trust-2026.md](INTERLINKS-governance-trust-2026.md).
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-governance-trust-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-governance-trust-2026.md](INTERLINKS-governance-trust-2026.md).
 
 ## 📞 AI Voice & Missed-Call Automation for Field Services (2026-11-14)
 

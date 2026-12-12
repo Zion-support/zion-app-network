@@ -28,6 +28,33 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_governance_showcases_bind_language_navigation_and_canonical_to_real_files(self):
+        import gen_html
+        expected = {lang: url for lang, url in gen_html.LANGS}
+        prefix = "https://ziontechgroup.com/zion-app-network/"
+        for code, (lang, _, nav_label) in gen_html.LOCALES.items():
+            with self.subTest(locale=lang):
+                url = expected[lang]
+                filename = url.removeprefix(prefix)
+                self.assertNotIn("/", filename)
+                body = (ROOT / filename).read_text()
+                self.assertEqual(body, gen_html.assemble(code) + "\n")
+                self.assertNotIn("__CSS__", body)
+                page = Page(body)
+                self.assertEqual(page.find("html"), [{"lang": lang}])
+                self.assertEqual(page.find("nav")[0]["aria-label"], nav_label)
+                links = page.find("link")
+                self.assertEqual([a["href"] for a in links if a["rel"] == "canonical"], [url])
+                self.assertEqual({a["hreflang"]: a["href"] for a in links
+                                  if a["rel"] == "alternate"}, expected)
+                self.assertEqual([a["content"] for a in page.find("meta")
+                                  if a.get("property") == "og:url"], [url])
+                switch = [a for a in page.find("a") if "hreflang" in a]
+                self.assertEqual(len(switch), len(expected))
+                self.assertEqual({a["lang"]: a["href"] for a in switch}, expected)
+                self.assertEqual([a["lang"] for a in switch if a.get("aria-current") == "page"], [lang])
+                self.assertTrue(all(a["lang"] == a["hreflang"] for a in switch))
+
     def test_logistics_stockout_card_links_to_local_return_hold_example(self):
         labels = {'en': 'See how to handle a serial-number mismatch', 'pt-BR': 'Veja como tratar uma divergência de número de série', 'es': 'Consulta cómo gestionar una discrepancia de número de serie', 'fr': 'Voir comment traiter un écart de numéro de série', 'de': 'So behandeln Sie abweichende Seriennummern'}
         for lang, showcase_suffix, guide_suffix in (
