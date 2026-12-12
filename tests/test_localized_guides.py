@@ -1493,6 +1493,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 general = guide['locales'][locale].get('discoveryPath', f'/{locale}/discovery/')
                 self.assertEqual(sum(a['href'] == general for a in Page(html).find('a')), 3)
 
+    def test_quote_worksheet_app_links_open_the_full_local_catalog(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'field-quote-readiness-2026{suffix}.html').read_text()
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                prefix = '' if locale == 'en' else f'/{locale}'
+                catalog = f'{guides.ORIGIN}{prefix}/apps-network/'
+                guides_page = f'{guides.ORIGIN}{prefix}/apps/'
+                directory = f'{guides.ORIGIN}/zion-app-network/directory-{locale}.html'
+                header = Page(html.split('</header>', 1)[0])
+                related = Page(html.split('</header>', 1)[1])
+                for region in (header, related):
+                    hrefs = [a['href'] for a in region.find('a')]
+                    self.assertEqual(hrefs.count(catalog), 1)
+                    self.assertEqual(hrefs.count(directory), 1)
+                    self.assertNotIn(guides_page, hrefs)
+
     def test_quote_cost_example_returns_to_matching_datacenter_preparation(self):
         request = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
