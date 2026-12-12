@@ -1050,6 +1050,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h.get('id') for h in handoff.find('h2')].count('checklist-title'), 1)
                 self.assertEqual(len([el for el in handoff.find('input') if el.get('type') == 'checkbox']), 12)
 
+    def test_before_closure_records_test_acceptance_and_next_update_separately(self):
+        labels = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                html = (ROOT / ('app-network-operations-evidence-checklist-2026' + suffix + '.html')).read_text()
+                block = html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
+                example = block.split('<h3 id="acceptance-pending-example">', 1)[1].split('</dl>', 1)[0]
+                labels.add(example.split('</h3>', 1)[0])
+                self.assertRegex(example, r'14(?:[:h ]+)10')
+                self.assertIn('16', example)
+                parsed = Page(example)
+                self.assertEqual(parsed.find('dl'), [{'aria-labelledby': 'acceptance-pending-example'}])
+                self.assertEqual(len(parsed.find('dt')), 3)
+                self.assertEqual(len(parsed.find('dd')), 3)
+        self.assertEqual(len(labels), len(guides.LOCALES))
+
     def test_before_closure_links_to_local_written_missing_evidence_request(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
