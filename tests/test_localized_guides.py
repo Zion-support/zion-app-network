@@ -1327,7 +1327,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(checklist.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('id') for h in checklist.find('h2')].count('before-closure'), 1)
                 links = [a for a in report.find('a') if checklist_name in a['href']]
-                self.assertEqual(links, [{'href': checklist_name + '#before-closure', 'hreflang': lang}])
+                self.assertEqual(links, [
+                    {'href': checklist_name + '#acceptance-pending-example', 'hreflang': lang},
+                    {'href': checklist_name + '#before-closure', 'hreflang': lang},
+                ])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
                 self.assertEqual(Page(closure).find('a'), [
                     {'href': report_name + '#report', 'hreflang': lang},
