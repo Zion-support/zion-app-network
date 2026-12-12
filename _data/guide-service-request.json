@@ -33,8 +33,9 @@
             {
               "name": "Compare equipment lifecycle options",
               "description": "Review repair, rental, purchase and reuse against the equipment model, compatibility, data handling and delivery requirements. Record which assumptions need technical or supplier confirmation before requesting a price.",
-              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026.html",
-              "language": "en"
+              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-availability-example",
+              "language": "en",
+              "linkLabel": "See the equipment availability example"
             }
           ]
         },
@@ -150,8 +151,9 @@
             {
               "name": "Compare opções para o ciclo de vida dos equipamentos",
               "description": "Avalie reparo, locação, compra e reutilização considerando modelo, compatibilidade, tratamento de dados e requisitos de entrega. Registre quais premissas exigem confirmação técnica ou do fornecedor antes de solicitar um preço.",
-              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html",
-              "language": "pt"
+              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
+              "language": "pt",
+              "linkLabel": "Ver o exemplo de disponibilidade de equipamentos"
             }
           ]
         },
@@ -267,8 +269,9 @@
             {
               "name": "Compare opciones del ciclo de vida de los equipos",
               "description": "Evalúe reparación, alquiler, compra y reutilización considerando modelo, compatibilidad, tratamiento de datos y requisitos de entrega. Registre qué supuestos requieren confirmación técnica o del proveedor antes de solicitar un precio.",
-              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html",
-              "language": "es"
+              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-availability-example",
+              "language": "es",
+              "linkLabel": "Ver el ejemplo de disponibilidad de equipos"
             }
           ]
         },
@@ -384,8 +387,9 @@
             {
               "name": "Comparez les options de cycle de vie des équipements",
               "description": "Examinez réparation, location, achat et réutilisation selon le modèle, la compatibilité, le traitement des données et les contraintes de livraison. Notez les hypothèses nécessitant une confirmation technique ou fournisseur avant de demander un prix.",
-              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html",
-              "language": "fr"
+              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-availability-example",
+              "language": "fr",
+              "linkLabel": "Voir l’exemple de disponibilité du matériel"
             }
           ]
         },
@@ -501,8 +505,9 @@
             {
               "name": "Vergleichen Sie Optionen für den Gerätelebenszyklus",
               "description": "Prüfen Sie Reparatur, Miete, Kauf und Wiederverwendung anhand von Modell, Kompatibilität, Datenverarbeitung und Lieferanforderungen. Halten Sie fest, welche Annahmen vor einer Preisanfrage technisch oder durch den Lieferanten bestätigt werden müssen.",
-              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html",
-              "language": "de"
+              "href": "https://ziontechgroup.com/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
+              "language": "de",
+              "linkLabel": "Beispiel zur Geräteverfügbarkeit ansehen"
             }
           ]
         },
