@@ -794,6 +794,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == anchor],
                                  [anchor])
 
+    def test_equipment_lifecycle_returns_to_local_directory_service_planning(self):
+        layout = (ROOT / '_layouts/network_directory.html').read_text()
+        self.assertIn('id="service-planning-title"', layout)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                filename = 'equipment-lifecycle-decision-guide-2026' + suffix + '.html'
+                tag = guides.UI[locale]['lang']
+                html = (ROOT / filename).read_text()
+                actions = html.split('<nav class="actions"', 1)[1].split('</nav>', 1)[0]
+                directory = 'directory-' + locale + '.html'
+                self.assertEqual([a for a in Page(actions).find('a') if 'directory-' in a['href']],
+                                 [{'href': directory + '#service-planning-title',
+                                   'hreflang': tag, 'class': 'button alt'}])
+                source = (ROOT / directory).read_text()
+                self.assertIn('lang: ' + tag + '\n', source)
+                self.assertIn('/zion-app-network/' + filename, source)
+
     def test_equipment_lifecycle_opens_the_full_local_app_catalog(self):
         routes = {
             'en': ('', 'Explore App Network'),
