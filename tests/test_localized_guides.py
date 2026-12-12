@@ -809,7 +809,7 @@ class LocalizedGuideTests(unittest.TestCase):
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
                 html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
-                marker = 'id="discovery-scope-example" aria-labelledby="discovery-scope-title"'
+                marker = 'id="discovery-scope-example" tabindex="-1" aria-labelledby="discovery-scope-title"'
                 self.assertEqual(html.count(marker), 1)
                 self.assertLess(html.index(marker), html.index('id="pilot-acceptance-example"'))
                 card = Page(html.split(marker, 1)[1].split('</section>', 1)[0])
@@ -828,7 +828,7 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 path = ROOT / f'app-to-pilot-paths-2026{suffix}.html'
                 html = path.read_text()
-                marker = 'id="pilot-readiness-gap" aria-labelledby="pilot-readiness-gap-title"'
+                marker = 'id="pilot-readiness-gap" tabindex="-1" aria-labelledby="pilot-readiness-gap-title"'
                 self.assertEqual(html.count(marker), 1)
                 block = html.split(marker, 1)[1].split('</section>', 1)[0]
                 self.assertIn('16/20', block)
