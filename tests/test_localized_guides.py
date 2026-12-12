@@ -832,6 +832,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_datacenter_intake_opens_the_local_equipment_availability_example(self):
+        guide = next(g for g in self.models if g['id'] == 'service-request')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                filename = f'equipment-lifecycle-decision-guide-2026{suffix}.html'
+                base = guides.ORIGIN + '/zion-app-network/' + filename
+                html = guides.render(guide, locale, self.models)
+                scope = html.split('id="define-request"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(scope).find('a') if a['href'].startswith(base)],
+                                 [{'href': base + '#equipment-availability-example', 'hreflang': lang}])
+                dest = Page((ROOT / filename).read_text())
+                self.assertEqual(dest.find('html')[0]['lang'], lang)
+                self.assertEqual([s['id'] for s in dest.find('section')
+                                  if s.get('id') == 'equipment-availability-example'],
+                                 ['equipment-availability-example'])
+
     def test_datacenter_intake_opens_the_local_free_discovery_questionnaire(self):
         guide = next(g for g in self.models if g['id'] == 'service-request')
         for locale in guides.LOCALES:
