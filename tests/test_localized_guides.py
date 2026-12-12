@@ -356,6 +356,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(request, locale, self.models)
                 self.assertIn('id="prepare-quote"', target)
 
+    def test_field_reference_opens_localized_directory_service_planning(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        labels = set()
+        layout = (ROOT / '_layouts/network_directory.html').read_text()
+        self.assertIn('id="service-planning-title"', layout)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                file = 'directory-' + locale + '.html'
+                href = '/zion-app-network/' + file + '#service-planning-title'
+                guide = field['locales'][locale]
+                reference = next(s for s in guide['sections'] if s['id'] == 'network-references')
+                card, = (r for r in reference['resources'] if r['href'] == href)
+                labels.add(card['linkLabel'])
+                html = guides.render(field, locale, self.models)
+                section = html.split('id="network-references"', 1)[1].split('</section>', 1)[0]
+                redirects = [a for a in Page(section).find('a') if a['href'] == href]
+                self.assertEqual(redirects, [{'href': href, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertNotIn('href="' + guides.ORIGIN + '/zion-app-network/"', section)
+                self.assertIn('lang: ' + guides.UI[locale]['lang'] + '\n', (ROOT / file).read_text())
+                footer = html.split('<footer>', 1)[1].split('</footer>', 1)[0]
+                self.assertIn('/zion-app-network/' + file, [a['href'] for a in Page(footer).find('a')])
+        self.assertEqual(len(labels), len(guides.LOCALES))
+
     def test_field_service_q4_card_keeps_the_selected_language(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
@@ -2070,6 +2093,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     # The homepage resource also survives in its canonical locale.
                     expected.remove(guides.ORIGIN)
                     expected.add(guides.ORIGIN + '/' + locale + '/')
+                    # The former directory resource opens the actual localized planning section.
+                    expected.remove(guides.ORIGIN + '/zion-app-network/')
+                    expected.add('/zion-app-network/directory-' + locale + '.html#service-planning-title')
                 self.assertTrue(expected <= hrefs, (model['id'], locale))
 
     def test_published_files_have_reciprocal_metadata_and_accessible_structure(self):
