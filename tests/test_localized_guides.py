@@ -93,6 +93,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destinations[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="define-request"', guides.render(service_request, locale, self.models))
 
+    def test_asset_return_records_expected_and_observed_serials_separately(self):
+        guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        labels = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                verify = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'verify-return')
+                table = verify['table']
+                labels.add(table['caption'])
+                self.assertEqual(len(table['rows']), 3)
+                self.assertEqual([('TESTE-042' in row[1], 'TESTE-024' in row[1]) for row in table['rows']],
+                                 [(True, False), (False, True), (False, False)])
+                html = guides.render(guide, locale, self.models)
+                section = html.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), section)
+                self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
+                self.assertEqual(len(Page(section).find('a')), 3)
+        self.assertEqual(len(labels), len(guides.LOCALES))
+
     def test_asset_return_links_directly_to_the_local_completion_template(self):
         model = next(g for g in self.models if g['id'] == 'asset-return-verification')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -871,10 +889,13 @@ class LocalizedGuideTests(unittest.TestCase):
             self.assertEqual([row[1:3] for row in rows], [[1, 1], [1, 1], [1, 0], [0, 0]])
             self.assertEqual([row[0].split()[-1] for row in rows[:3]], ['M-07', 'T-02', 'C-03'])
             self.assertEqual(section['resources'][0]['href'], guides.route(form, locale) + '#return-intake')
-            page = Page(guides.render(guide, locale, self.models))
+            html = guides.render(guide, locale, self.models)
+            section_html = html.split('id="rental-kit"', 1)[1].split('</section>', 1)[0]
+            page = Page(section_html)
             self.assertEqual(len(page.find('caption')), 1)
             self.assertCountEqual([th['scope'] for th in page.find('th')], ['col']*4 + ['row']*4)
-            self.assertIn('#rental-kit', [a['href'] for a in page.find('a')])
+            self.assertIn(guides.comparison_table(section['table']), section_html)
+            self.assertIn('#rental-kit', [a['href'] for a in Page(html).find('a')])
 
     def test_form_builder_and_asset_return_have_localized_round_trip(self):
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
