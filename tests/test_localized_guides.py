@@ -741,6 +741,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(card.find('li')), 3)
                 self.assertEqual(card.find('form') + card.find('input'), [])
 
+    def test_before_work_links_to_the_local_field_visit_checklist(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                checklist = f'field-visit-handoff-2026{suffix}.html'
+                page = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
+                before = Page(page.split('<div class="card"><h2>', 1)[1].split('</div>', 1)[0])
+                self.assertEqual(len(before.find('li')), 4)
+                self.assertEqual(before.find('a'), [{'href': f'{checklist}#checklist-title', 'hreflang': lang}])
+                handoff = Page((ROOT / checklist).read_text())
+                self.assertEqual(handoff.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('id') for h in handoff.find('h2')].count('checklist-title'), 1)
+                self.assertEqual(len([el for el in handoff.find('input') if el.get('type') == 'checkbox']), 12)
+
     def test_before_closure_links_to_local_written_missing_evidence_request(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
