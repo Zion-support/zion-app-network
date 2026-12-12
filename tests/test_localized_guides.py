@@ -400,6 +400,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(q4, locale, self.models)
                 self.assertIn('DOC-05', target.split('id="governance"', 1)[1].split('</section>', 1)[0])
 
+    def test_industry_planning_returns_to_local_translated_collections(self):
+        industry = next(g for g in self.models if g['id'] == 'industry-planning')
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(industry, locale, self.models)
+                fallback = html.split('id="browse-collections"', 1)[1].split('</section>', 1)[0]
+                anchor = f'translated-collections-{locale}'
+                href = guides.route(catalog, locale) + '#' + anchor
+                self.assertEqual([(a['href'], a['hreflang']) for a in Page(fallback).find('a')], [(href, guides.UI[locale]['lang'])])
+                target = guides.render(catalog, locale, self.models).split(f'id="{anchor}"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.route(industry, locale) + '#planning-paths', [a['href'] for a in Page(target).find('a')])
+
     def test_catalog_collections_open_the_local_industry_planning_paths(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         industry = next(g for g in self.models if g['id'] == 'industry-planning')
