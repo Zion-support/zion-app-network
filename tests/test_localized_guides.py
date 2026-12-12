@@ -494,6 +494,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
                 self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
 
+    def test_tape_service_example_links_to_the_local_report(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                path = ROOT / f'field-service-completion-pack-2026{suffix}.html'
+                html = path.read_text()
+                anchor = 'troca-e-testes' if locale == 'pt' else 'replacement-and-tests'
+                marker = f'<section aria-labelledby="{anchor}">'
+                self.assertEqual(html.count(marker), 1)
+                source = Page(html.split(marker, 1)[1].split('</section>', 1)[0])
+                self.assertEqual(source.find('h2'), [{'id': anchor}])
+                self.assertEqual(len(source.find('p')), 2)
+                self.assertEqual(source.find('a'), [{'href': '#report'}])
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([section['id'] for section in page.find('section')
+                                  if section.get('id') == 'report'], ['report'])
+
     def test_rack_readiness_example_keeps_four_local_evidence_and_owner_pairs(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
