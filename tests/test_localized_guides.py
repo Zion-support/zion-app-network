@@ -509,6 +509,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s['id'] for s in target.find('section')
                                   if s.get('id') == 'planning-paths'], ['planning-paths'])
 
+    def test_completion_pack_has_incident_timing_example_in_every_locale(self):
+        anchors = {'en': 'incident-timing', 'pt': 'tempos-do-incidente',
+                   'es': 'incident-timing', 'fr': 'incident-timing', 'de': 'incident-timing'}
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = suffixes[locale]
+                source = (ROOT / f'field-service-completion-pack-2026{suffix}.html').read_text()
+                example = source.split(f'id="{anchors[locale]}"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(len(Page(example).find('li')), 3)
+                for number in ('09', '11', '12', '35', '23'):
+                    self.assertIn(number, example)
+                handoff = f'field-visit-handoff-2026{suffix}.html'
+                self.assertEqual(Page(example).find('a'), [{'href': handoff}])
+                target = Page((ROOT / handoff).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], guides.UI[locale]['lang'])
+
     def test_network_entrance_opens_the_local_copyable_completion_report(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
         for language in data['languages']:
