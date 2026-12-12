@@ -514,6 +514,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
 
+    def test_directory_separates_visit_preparation_from_operational_evidence(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                directory = (ROOT / f'directory-{locale}.html').read_text()
+                line = next(line for line in directory.splitlines() if line.startswith('routes: ['))
+                routes = line.removeprefix('routes: [').removesuffix(']').split(', ')
+                self.assertEqual(len(routes), 4)
+                handoff_name = f'field-visit-handoff-2026{suffix}.html'
+                evidence_name = f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                self.assertEqual(routes[-1], f'/zion-app-network/{handoff_name}#checklist-title')
+                self.assertIn(f'    - /zion-app-network/{evidence_name}', directory)
+                self.assertNotIn(f'/zion-app-network/{evidence_name}', routes)
+                handoff = Page((ROOT / handoff_name).read_text())
+                self.assertEqual(handoff.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([h['id'] for h in handoff.find('h2') if h.get('id') == 'checklist-title'],
+                                 ['checklist-title'])
+
     def test_scorecard_opens_the_local_pilot_readiness_example_before_scoring(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
