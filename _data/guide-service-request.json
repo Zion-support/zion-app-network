@@ -26,8 +26,9 @@
             {
               "name": "Organize the need with free Discovery",
               "description": "Use the online questionnaire to structure the business need and read its report. Carry the relevant findings into your service brief, with an owner and an explicit list of questions still to resolve.",
-              "href": "https://ziontechgroup.com/en/discovery/",
-              "language": "en"
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Go straight to the free Discovery questionnaire"
             },
             {
               "name": "Compare equipment lifecycle options",
@@ -142,8 +143,9 @@
             {
               "name": "Organize a necessidade com o Discovery gratuito",
               "description": "Use o questionário online para estruturar a necessidade do negócio e visualizar o relatório. Leve os pontos relevantes ao resumo do serviço, com um responsável e uma lista explícita de dúvidas que ainda precisam ser resolvidas.",
-              "href": "https://ziontechgroup.com/pt/discovery/",
-              "language": "pt"
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt",
+              "linkLabel": "Ir direto ao questionário gratuito do Discovery"
             },
             {
               "name": "Compare opções para o ciclo de vida dos equipamentos",
@@ -258,8 +260,9 @@
             {
               "name": "Organice la necesidad con Discovery gratuito",
               "description": "Use el cuestionario online para estructurar la necesidad empresarial y leer el informe. Incorpore los hallazgos relevantes al resumen del servicio, con un responsable y una lista explícita de preguntas que aún deben resolverse.",
-              "href": "https://ziontechgroup.com/es/discovery/",
-              "language": "es"
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Ir directamente al cuestionario gratuito de Discovery"
             },
             {
               "name": "Compare opciones del ciclo de vida de los equipos",
@@ -374,8 +377,9 @@
             {
               "name": "Structurez le besoin avec Discovery gratuit",
               "description": "Utilisez le questionnaire en ligne pour structurer le besoin métier et consulter le rapport. Reprenez les résultats pertinents dans votre demande de service, avec un responsable et une liste explicite des questions restant à résoudre.",
-              "href": "https://ziontechgroup.com/fr/discovery/",
-              "language": "fr"
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Aller directement au questionnaire Discovery gratuit"
             },
             {
               "name": "Comparez les options de cycle de vie des équipements",
@@ -490,8 +494,9 @@
             {
               "name": "Ordnen Sie den Bedarf mit dem kostenlosen Discovery",
               "description": "Strukturieren Sie den betrieblichen Bedarf mit dem Online-Fragebogen und lesen Sie den Bericht. Übernehmen Sie relevante Ergebnisse in Ihre Serviceanfrage, mit einer verantwortlichen Person und einer ausdrücklichen Liste der noch offenen Fragen.",
-              "href": "https://ziontechgroup.com/de/discovery/",
-              "language": "de"
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Direkt zum kostenlosen Discovery-Fragebogen"
             },
             {
               "name": "Vergleichen Sie Optionen für den Gerätelebenszyklus",

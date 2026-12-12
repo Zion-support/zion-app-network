@@ -535,6 +535,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_datacenter_intake_opens_the_local_free_discovery_questionnaire(self):
+        guide = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(guide, locale, self.models)
+                intake = html.split('id="define-request"', 1)[1].split('</section>', 1)[0]
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                actions = [a for a in Page(intake).find('a') if '/discovery/' in a['href']]
+                self.assertEqual(actions, [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                general = guide['locales'][locale].get('discoveryPath', f'/{locale}/discovery/')
+                self.assertEqual(sum(a['href'] == general for a in Page(html).find('a')), 3)
+
     def test_quote_cost_example_returns_to_matching_datacenter_preparation(self):
         request = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -1258,7 +1271,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 if locale == 'en':
                     self.assertNotIn('/discovery/',hrefs)
                 if english_discovery:
-                    absolute_links = [a.get('hreflang') for a in anchors if a['href']==guides.ORIGIN+discovery_path]
+                    # The datacenter intake targets the questionnaire, not the landing page.
+                    exact_discovery = guides.ORIGIN + discovery_path
+                    if model['id'] == 'service-request':
+                        self.assertNotIn(exact_discovery, hrefs)
+                        exact_discovery += '#dq'
+                    absolute_links = [a.get('hreflang') for a in anchors if a['href'] == exact_discovery]
                     expected = [] if model['id'] == 'asset-return-verification' else ['en']
                     self.assertEqual(absolute_links, expected)
                     self.assertTrue({'/discovery/',guides.ORIGIN+'/discovery/'}.isdisjoint(hrefs))
