@@ -189,6 +189,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([(a['href'], a['hreflang']) for a in backlinks],
                                  [(guides.route(industry, locale) + '#planning-paths', lang)])
 
+    def test_industry_property_path_can_return_from_property_resources(self):
+        industry = next(g for g in self.models if g['id'] == 'industry-planning')
+        property_guide = next(g for g in self.models if g['id'] == 'real-estate')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                entry = (ROOT / guides.local_path(industry, locale)).read_text()
+                self.assertEqual(Page(entry).find('html')[0]['lang'], lang)
+                self.assertEqual(sum(a.get('id') == 'planning-paths' for a in Page(entry).find('section')), 1)
+                start = entry.split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
+                outbound = guides.route(property_guide, locale) + '#property-resources'
+                self.assertEqual([a['hreflang'] for a in Page(start).find('a')
+                                  if a['href'] == outbound], [lang])
+                destination = (ROOT / guides.local_path(property_guide, locale)).read_text()
+                self.assertEqual(Page(destination).find('html')[0]['lang'], lang)
+                self.assertEqual(sum(a.get('id') == 'property-resources'
+                                     for a in Page(destination).find('section')), 1)
+                section = destination.split('id="property-resources"', 1)[1].split('</section>', 1)[0]
+                backlinks = [a for a in Page(section).find('a') if 'network-industry-planning' in a['href']]
+                self.assertEqual([(a['href'], a['hreflang']) for a in backlinks],
+                                 [(guides.route(industry, locale) + '#planning-paths', lang)])
+
     def test_industry_planning_stays_in_the_selected_language(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         industry = next(g for g in self.models if g['id'] == 'industry-planning')
