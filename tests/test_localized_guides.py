@@ -1271,7 +1271,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 if locale == 'en':
                     self.assertNotIn('/discovery/',hrefs)
                 if english_discovery:
-                    absolute_links = [a.get('hreflang') for a in anchors if a['href']==guides.ORIGIN+discovery_path]
+                    # The datacenter intake targets the questionnaire, not the landing page.
+                    exact_discovery = guides.ORIGIN + discovery_path
+                    if model['id'] == 'service-request':
+                        self.assertNotIn(exact_discovery, hrefs)
+                        exact_discovery += '#dq'
+                    absolute_links = [a.get('hreflang') for a in anchors if a['href'] == exact_discovery]
                     expected = [] if model['id'] == 'asset-return-verification' else ['en']
                     self.assertEqual(absolute_links, expected)
                     self.assertTrue({'/discovery/',guides.ORIGIN+'/discovery/'}.isdisjoint(hrefs))
