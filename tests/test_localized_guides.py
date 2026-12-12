@@ -514,6 +514,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
 
+    def test_german_start_here_names_local_buyer_resources_in_german(self):
+        html = (ROOT / 'app-network-start-here-2026-de.html').read_text()
+        choices = {
+            'app-selection-evidence-scorecard-2026-de.html': 'Nachweise zur App-Auswahl prüfen',
+            'field-quote-readiness-2026-de.html': 'Angebotsprüfung für Vor-Ort-IT-Service',
+            'app-network-operations-evidence-checklist-2026-de.html': 'Checkliste für Betriebsnachweise',
+        }
+        content = html.split('<main ', 1)[1].split('</main>', 1)[0]
+        for filename, label in choices.items():
+            with self.subTest(resource=filename):
+                href = f'/zion-app-network/{filename}'
+                self.assertEqual(content.count(f'<a href="{href}">{label} →</a>'), 1)
+                self.assertEqual(content.count(f'<a href="{href}">{label}</a>'), 1)
+                self.assertEqual(len([a for a in Page(content).find('a') if a['href'] == href]), 2)
+                self.assertEqual(Page((ROOT / filename).read_text()).find('html')[0]['lang'], 'de')
+
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
             'en': ('', 'Skip to main content', 'Languages'),
