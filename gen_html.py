@@ -1,9 +1,6 @@
-import os
+from pathlib import Path
 
-WORK = '/Users/miami2/.hermes/profiles/agent-finops-ops/cache/apphub'
-os.makedirs(WORK, exist_ok=True)
-
-BASE = 'https://ziontechgroup.com/zion-app-network/app'
+BASE = 'https://ziontechgroup.com/zion-app-network'
 CANON = f'{BASE}/app-network-governance-trust-2026.html'
 L = {
  'pt': f'{BASE}/app-network-governance-trust-2026-pt.html',
@@ -15,7 +12,6 @@ LANGS = [('en', CANON), ('pt-BR', L['pt']), ('es', L['es']), ('fr', L['fr']), ('
 
 BODY = {
  'en': {
-   'langbar': '<nav class="langbar">🌐 <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-de.html">Deutsch</a></nav>',
    'title': 'Governance, Risk & Compliance Hub — Zion Tech Group',
    'description': 'Assess readiness, collect audit evidence, track policy change, and enforce safety — one platform for AI governance, risk & compliance.',
    'h1': '⚖️ AI Governance, Risk & Compliance Hub',
@@ -37,7 +33,6 @@ BODY = {
    'discovery_cta2': 'Browse the App Network',
  },
  'pt': {
-   'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-de.html">Deutsch</a></nav>',
    'title': 'Central de Governança, Risco e Conformidade — Zion Tech Group',
    'description': 'Avalie a maturidade, cole comprovantes de auditoria, tracke mudanças de política e boque segurança — uma plataforma para governança, risco e conformidade de IA.',
    'h1': '⚖️ Central de Governança, Risco e Conformidade',
@@ -59,7 +54,6 @@ BODY = {
    'discovery_cta2': 'Navegar pela Rede de Aplicativos',
  },
  'es': {
-   'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-de.html">Deutsch</a></nav>',
    'title': 'Fiabilidad, Riesgo y Conformidad — Zion Tech Group',
    'description': 'Evalúa la madurez, recoge pruebas de auditoría, rastrea cambios de política y bloquea seguridad — una plataforma para gobernanza, riesgo y conformidad de IA.',
    'h1': '⚖️ Fiabilidad, Riesgo y Conformidad',
@@ -81,7 +75,6 @@ BODY = {
    'discovery_cta2': 'Explorar la Red de Aplicaciones',
  },
  'fr': {
-   'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-de.html">Deutsch</a></nav>',
    'title': 'Gouvernance, Risque et Conformité — Zion Tech Group',
    'description': 'Évaluez la maturité, recueillez les preuves d\'audit, suivez les changements de politique et activez la sécurité — une plateforme de gouvernance, de risque et de conformité de l\'IA.',
    'h1': '⚖️ Gouvernance, Risque et Conformité de l\'IA',
@@ -103,7 +96,6 @@ BODY = {
    'discovery_cta2': 'Parcourir le Réseau d\'Applications',
  },
  'de': {
-   'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-de.html">Deutsch</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-governance-trust-2026-fr.html">Français</a></nav>',
    'title': 'Gewalt, Risiko & Compliance — Zion Tech Group',
    'description': 'Ermitteln Sie die Reife, sammeln Sie Audit-Belege, verfolgen Sie Policy-Änderungen und aktivieren Sie Sicherheit — eine Plattform für KI-Governance, Risiko und Compliance.',
    'h1': '⚖️ KI-Governance, Risiko & Compliance',
@@ -126,18 +118,34 @@ BODY = {
  },
 }
 
+LOCALES = {
+    'en': ('en', 'English', 'Language'),
+    'pt': ('pt-BR', 'Português', 'Idioma'),
+    'es': ('es', 'Español', 'Idioma'),
+    'fr': ('fr', 'Français', 'Langue'),
+    'de': ('de', 'Deutsch', 'Sprache'),
+}
+ROUTES = {'en': CANON, **L}
+
+def language_bar(current):
+    links = []
+    for code, (tag, name, _) in LOCALES.items():
+        selected = ' class="active" aria-current="page"' if code == current else ''
+        links.append(
+            f'<a{selected} href="{ROUTES[code]}" lang="{tag}" hreflang="{tag}">{name}</a>'
+        )
+    return f'<nav class="langbar" aria-label="{LOCALES[current][2]}">' + ' · '.join(links) + '</nav>'
+
 def alternate_links():
     out = []
     for l2, u in LANGS:
         out.append(f'<link rel="alternate" hreflang="{l2}" href="{u}" />')
     return ''.join(out)
 
-CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.card a{color:#2563eb;font-weight:600;text-decoration:none}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#059669;color:#fff}.disc .cta.alt{background:#0f172a;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#64748b}"
+CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.card a{color:#2563eb;font-weight:600;text-decoration:none}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#047857;color:#fff}.disc .cta.alt{background:#0f172a;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#cbd5e1}"
 
 def assemble(lang):
-    url_map = {'en': CANON, 'pt': L['pt'], 'es': L['es'], 'fr': L['fr'], 'de': L['de']}
     body = BODY[lang]
-    urls = dict(LANGS); urls['en'] = CANON
     al = alternate_links()
     cards_groups = [body['cards'][:3], body['cards'][3:6], body['cards'][6:9]]
     labels = ['🎯 Readiness & Evaluation', '📋 Audit Evidence & Compliance', '⚡ Safety Enforcement (New)', '🆕 Newly Published (Open Source)']
@@ -148,22 +156,22 @@ def assemble(lang):
     disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="https://ziontechgroup.com/discovery/">{body["discovery_cta1"]}</a><a class="cta alt" href="https://ziontechgroup.com/zion-app-network/">{body["discovery_cta2"]}</a></div>'
     closing = '<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-governance-trust-2026.md">Spotlight doc</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH114-GOVERNANCE.md">Batch rollup</a></p>'
     footer = '<footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>'
-    return f'''<!DOCTYPE html>
-<html>
+    page = f'''<!DOCTYPE html>
+<html lang="{LOCALES[lang][0]}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{body['title']}</title>
   <meta name="description" content="[{body['description']}] — Zion Tech Group · Part of the Zion AI App Network" />
-  <link rel="canonical" href="{url_map[lang]}" />
+  <link rel="canonical" href="{ROUTES[lang]}" />
   <meta property="og:title" content="[{body['title']}]" />
   <meta property="og:description" content="[{body['description']}]" />
-  <meta property="og:url" content="{url_map[lang]}" />
+  <meta property="og:url" content="{ROUTES[lang]}" />
   {al}
   <style>__CSS__</style>
 </head>
 <body>
-  {body['langbar']}
+  {language_bar(lang)}
   <header>
     <h1>{body['h1']}</h1>
     <p>{body['pitch']}</p>
@@ -176,11 +184,13 @@ def assemble(lang):
   {footer}
 </body>
 </html>'''
-    return t.replace('__CSS__', CSS)
+    return page.replace('__CSS__', CSS)
 
-for lang, ext in [('en',''), ('pt','pt'), ('es','es'), ('fr','fr'), ('de','de')]:
-    content = assemble(lang)
-    path = os.path.join(WORK, f'app-network-governance-trust-2026{"-"+ext if ext else ""}.html')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(content)
-    print("wrote", path, "len", len(content))
+def main():
+    output = Path(__file__).resolve().parent
+    for code, url in ROUTES.items():
+        filename = url.rsplit('/', 1)[-1]
+        (output / filename).write_text(assemble(code) + '\n', encoding='utf-8')
+
+if __name__ == '__main__':
+    main()
