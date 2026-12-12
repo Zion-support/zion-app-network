@@ -512,6 +512,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([section['id'] for section in page.find('section')
                                   if section.get('id') == 'report'], ['report'])
 
+    def test_handoff_stop_rule_returns_to_the_local_scope_section(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                handoff = (ROOT / f'field-visit-handoff-2026{suffix}.html').read_text()
+                marker = 'aria-labelledby="stop-title"'
+                self.assertEqual(handoff.count(marker), 1)
+                panel = Page(handoff.split(marker, 1)[1].split('</aside>', 1)[0])
+                target = f'datacenter-service-request-guide-2026{suffix}.html'
+                self.assertEqual(panel.find('a'), [{
+                    'href': f'{guides.ORIGIN}/zion-app-network/{target}#define-request',
+                    'hreflang': lang,
+                }])
+                destination = Page((ROOT / target).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([s['id'] for s in destination.find('section')
+                                  if s.get('id') == 'define-request'], ['define-request'])
+
     def test_rack_readiness_example_keeps_four_local_evidence_and_owner_pairs(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
