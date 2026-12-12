@@ -90,6 +90,19 @@ class DirectoryTests(unittest.TestCase):
                     self.assertNotIn('/automation-pilot-planner/' + loc + '/',
                                      [a.get('href') for a in links])
 
+    def test_reversible_experiment_link_names_the_resource_format(self):
+        labels = {
+            'pt': 'Abrir planejador interativo',
+            'en': 'Read the 30-day pilot guide',
+            'es': 'Leer la guía del piloto de 30 días',
+            'fr': 'Lire le guide du pilote de 30 jours',
+            'de': 'Leitfaden für den 30-Tage-Pilotversuch lesen',
+        }
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                self.assertEqual(page['cards'][1][2], labels[loc])
+                self.assertIn('">' + labels[loc] + '</a>', self.render(page))
+
     def test_visit_and_evidence_cards_render_distinct_local_checklists(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
