@@ -369,6 +369,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertTrue((ROOT / guides.local_path(q4, locale)).exists())
 
+    def test_legal_document_example_keeps_suggestions_traceable_to_draft_evidence(self):
+        guide = next(g for g in self.models if g['id'] == 'legal-ops')
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                documents = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'documents')
+                table = documents['table']
+                self.assertEqual(len(table['columns']), 3)
+                self.assertEqual(len(table['rows']), 2)
+                self.assertIn('D-02', table['rows'][0][1])
+                self.assertIn('D-02', table['rows'][1][1])
+                captions.add(table['caption'])
+                html = guides.render(guide, locale, self.models)
+                block = html.split('id="documents"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.comparison_table(table), block)
+                page = Page(block)
+                self.assertEqual(page.find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 2)
+                self.assertEqual(len(page.find('a')), 4)
+        self.assertEqual(len(captions), len(guides.LOCALES))
+
     def test_legal_ops_separates_signature_status_from_version_evidence(self):
         guide = next(g for g in self.models if g['id'] == 'legal-ops')
         for locale in guides.LOCALES:

@@ -14,6 +14,26 @@
           "id": "documents",
           "title": "Document and clause review",
           "intro": "Keep the document version and source location attached to every observation.",
+          "table": {
+            "caption": "Fictional example: check a suggested clause against its source",
+            "columns": [
+              "Observation",
+              "Source check",
+              "Record for review"
+            ],
+            "rows": [
+              [
+                "A notice period was extracted",
+                "Found it in draft D-02, clause 4, page 2. The approved copy has not been checked.",
+                "Record D-02, clause 4, page 2. Mark it verified only against the draft."
+              ],
+              [
+                "A renewal period was suggested",
+                "No supporting passage was found in D-02.",
+                "Mark it unverified and assign a reviewer to locate the source or remove the suggestion. Do not record it as an accepted term."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Contract Clause Extractor",
@@ -108,6 +128,26 @@
           "id": "documents",
           "title": "Revisão de documentos e cláusulas",
           "intro": "Vincule cada observação à versão do documento e ao trecho de origem.",
+          "table": {
+            "caption": "Exemplo fictício: confira uma cláusula sugerida no documento original",
+            "columns": [
+              "Observação",
+              "Conferência da fonte",
+              "Registro para revisão"
+            ],
+            "rows": [
+              [
+                "Foi extraído um prazo de aviso",
+                "O trecho foi localizado na minuta D-02, cláusula 4, página 2. A versão aprovada ainda não foi conferida.",
+                "Registre D-02, cláusula 4, página 2. Marque o trecho como conferido somente na minuta."
+              ],
+              [
+                "Foi sugerido um prazo de renovação",
+                "Nenhum trecho de D-02 sustenta a sugestão.",
+                "Marque como não verificado e designe uma pessoa para localizar a fonte ou retirar a sugestão. Não registre como condição aceita."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Contract Clause Extractor",
@@ -202,6 +242,26 @@
           "id": "documents",
           "title": "Revisión de documentos y cláusulas",
           "intro": "Adjunte a cada observación la versión del documento y la ubicación de la fuente.",
+          "table": {
+            "caption": "Ejemplo ficticio: compruebe una cláusula sugerida en su fuente",
+            "columns": [
+              "Observación",
+              "Comprobación de la fuente",
+              "Registro para revisión"
+            ],
+            "rows": [
+              [
+                "Se extrajo un plazo de preaviso",
+                "El fragmento figura en el borrador D-02, cláusula 4, página 2. La versión aprobada aún no se ha comprobado.",
+                "Anote D-02, cláusula 4, página 2. Marque el fragmento como verificado solo en el borrador."
+              ],
+              [
+                "Se sugirió un plazo de renovación",
+                "No se encontró ningún fragmento que respaldara la sugerencia en D-02.",
+                "Márquelo como no verificado y designe a una persona para localizar la fuente o retirar la sugerencia. No lo registre como condición aceptada."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Contract Clause Extractor",
@@ -296,6 +356,26 @@
           "id": "documents",
           "title": "Revue des documents et des clauses",
           "intro": "Associez chaque observation à la version du document et à l’emplacement de la source.",
+          "table": {
+            "caption": "Exemple fictif : vérifiez la source d’une clause suggérée",
+            "columns": [
+              "Observation",
+              "Vérification de la source",
+              "À consigner pour la revue"
+            ],
+            "rows": [
+              [
+                "Un délai de préavis a été extrait",
+                "Le passage figure dans le brouillon D-02, clause 4, page 2. La version approuvée n’a pas encore été vérifiée.",
+                "Notez D-02, clause 4, page 2. Indiquez que le passage a été vérifié uniquement dans le brouillon."
+              ],
+              [
+                "Un délai de renouvellement a été suggéré",
+                "Aucun passage de D-02 ne justifie la suggestion.",
+                "Indiquez que le délai n’a pas été vérifié et désignez une personne pour retrouver la source ou retirer la suggestion. Ne le consignez pas comme condition acceptée."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Contract Clause Extractor",
@@ -390,6 +470,26 @@
           "id": "documents",
           "title": "Dokumenten- und Klauselprüfung",
           "intro": "Ordnen Sie jeder Beobachtung die Dokumentenfassung und die Fundstelle zu.",
+          "table": {
+            "caption": "Fiktives Beispiel: einen Klauselvorschlag mit der Quelle abgleichen",
+            "columns": [
+              "Beobachtung",
+              "Quellenprüfung",
+              "Vermerk zur Prüfung"
+            ],
+            "rows": [
+              [
+                "Eine Ankündigungsfrist wurde extrahiert",
+                "Die Stelle steht in Entwurf D-02, Klausel 4, Seite 2. Die freigegebene Fassung ist noch nicht geprüft.",
+                "D-02, Klausel 4, Seite 2 vermerken. Die Stelle ist nur für den Entwurf bestätigt."
+              ],
+              [
+                "Eine Verlängerungsfrist wurde vorgeschlagen",
+                "In D-02 wurde keine passende Fundstelle gefunden.",
+                "Als ungeprüft markieren und eine Person mit der Quellensuche oder dem Entfernen des Vorschlags beauftragen. Nicht als vereinbarte Bedingung erfassen."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Contract Clause Extractor",
