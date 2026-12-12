@@ -831,6 +831,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 for anchor in ('rack-readiness-title', 'checklist-title'):
                     self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == anchor], [anchor])
 
+    def test_network_entrance_names_the_general_app_verification_guide(self):
+        data = json.loads((ROOT / '_data/network-home.json').read_text())
+        expected = {
+            'en': ('index.html', 'Verify what an app actually does', ''),
+            'pt': ('home-pt.html', 'Verifique o que um app realmente faz', '/pt'),
+            'es': ('home-es.html', 'Compruebe qué hace realmente una aplicación', '/es'),
+            'fr': ('home-fr.html', 'Vérifiez ce qu’une application fait vraiment', '/fr'),
+            'de': ('home-de.html', 'Prüfen Sie, was eine App tatsächlich kann', '/de'),
+        }
+        for locale, (filename, title, prefix) in expected.items():
+            with self.subTest(locale=locale):
+                card = next(c for c in data['locales'][locale]['collections']
+                            if c['id'] == 'insurance-evidence-hub')
+                target = prefix + '/apps/app-verification-guide.html'
+                self.assertEqual(card['title'], title)
+                self.assertEqual(data['routes'][locale][card['route']], target)
+                page = (ROOT / filename).read_text()
+                block = page.split('id="insurance-evidence-hub"', 1)[1].split('</article>', 1)[0]
+                self.assertIn(f'>{title}</h3>', block)
+                self.assertEqual(Page(block).find('a'), [{'href': target}])
+
     def test_network_entrance_links_to_localized_industry_planning(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
         industry = next(g for g in self.models if g['id'] == 'industry-planning')
