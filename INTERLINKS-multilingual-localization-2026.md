@@ -4,7 +4,7 @@ Master interlink map for the multilingual-localization cluster.
 
 ## Live hub & showcase
 
-- Hub: `app-network-multilingual-localization-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-multilingual-localization-2026.html`
+- Hub: `app-network-multilingual-localization-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-multilingual-localization-2026.html`
 - Repo: `zion-multilingual-localization` → `https://github.com/Zion-support/zion-multilingual-localization`
 
 ## App-cluster interlinks (internal)

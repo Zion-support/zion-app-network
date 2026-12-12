@@ -28,6 +28,27 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_localization_hub_routes_to_matching_published_directory_languages(self):
+        base = "https://ziontechgroup.com/zion-app-network/"
+        stem = "app-network-multilingual-localization-2026"
+        locales = {"en": ("", "en"), "pt-BR": ("-pt", "pt"), "es": ("-es", "es"),
+                   "fr": ("-fr", "fr"), "de": ("-de", "de")}
+        routes = {tag: f"{base}{stem}{pair[0]}.html" for tag, pair in locales.items()}
+        for tag, (suffix, directory) in locales.items():
+            with self.subTest(locale=tag):
+                page = Page((ROOT / f"{stem}{suffix}.html").read_text())
+                self.assertEqual(page.find("html"), [{"lang": tag}])
+                self.assertEqual([a["href"] for a in page.find("link") if a["rel"] == "canonical"], [routes[tag]])
+                self.assertEqual({a["hreflang"]: a["href"] for a in page.find("link") if a["rel"] == "alternate"}, routes)
+                switch = [a for a in page.find("a") if "lang" in a]
+                self.assertEqual({a["lang"]: a["href"] for a in switch}, routes)
+                self.assertEqual([a["lang"] for a in switch if a.get("aria-current") == "page"], [tag])
+                self.assertEqual([a for a in page.find("a") if "data-localization-directory" in a],
+                                 [{"href": f"/zion-app-network/directory-{directory}.html", "hreflang": tag,
+                                   "data-localization-directory": None}])
+                self.assertIn(f"lang: {tag}", (ROOT / f"directory-{directory}.html").read_text().splitlines())
+                self.assertTrue(any(a["href"] == "https://ziontechgroup.com/discovery/" for a in page.find("a")))
+
     def test_operations_diagnostics_link_locales_and_measurable_pilot_stop_rule(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-operations-diagnostic-2026"
