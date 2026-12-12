@@ -382,6 +382,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(q4, locale, self.models)
                 self.assertIn('DOC-05', target.split('id="governance"', 1)[1].split('</section>', 1)[0])
 
+    def test_catalog_collections_open_the_local_industry_planning_paths(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        industry = next(g for g in self.models if g['id'] == 'industry-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section = guides.render(catalog, locale, self.models).split(f'id="translated-collections-{locale}"', 1)[1].split('</section>', 1)[0]
+                destination = guides.route(industry, locale) + '#planning-paths'
+                direct = [a for a in Page(section).find('a') if a['href'] == destination]
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                paths = guides.render(industry, locale, self.models).split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a['hreflang'] for a in Page(paths).find('a')], [guides.UI[locale]['lang']] * 3)
+
     def test_operational_planning_opens_local_monthly_cost_comparison(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         planning = next(g for g in self.models if g['id'] == 'calculator-planning')
