@@ -725,6 +725,18 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn(f'<a href="{home}">Zion Tech Group</a>', section)
                     self.assertNotIn('<a href="/">Zion Tech Group</a>', section)
 
+    def test_equipment_lifecycle_skip_targets_focusable_main(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                filename = 'equipment-lifecycle-decision-guide-2026' + suffix + '.html'
+                page = Page((ROOT / filename).read_text())
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(len([a for a in page.find('a') if a.get('href') == '#content']), 1)
+                main, = page.find('main')
+                self.assertEqual(main.get('id'), 'content')
+                self.assertEqual(main.get('tabindex'), '-1')
+
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
             'en': ('', 'Skip to main content', 'Languages'),
