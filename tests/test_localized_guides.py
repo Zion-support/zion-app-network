@@ -1210,6 +1210,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 paths = guides.render(industry, locale, self.models).split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual([a['hreflang'] for a in Page(paths).find('a')], [guides.UI[locale]['lang']] * 3)
 
+    def test_operational_planning_pairs_sla_calculation_with_local_incident_evidence(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        guide = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                href = guides.ORIGIN + guides.route(guide, locale) + '#incident-evidence'
+                html = guides.render(catalog, locale, self.models)
+                section = html.split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                links = Page(section).find('a')
+                calculator = [a for a in links if a['href'].endswith('/sla-calculator/')]
+                evidence = [a for a in links if a['href'] == href]
+                self.assertEqual(len(calculator), 1)
+                self.assertEqual(evidence, [{'href': href, 'hreflang': lang}])
+                self.assertEqual(links.index(evidence[0]), links.index(calculator[0]) + 1)
+                target = Page(guides.render(guide, locale, self.models))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([x.get('id') for x in target.find('section')].count('incident-evidence'), 1)
+
     def test_operational_planning_opens_local_monthly_cost_comparison(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         planning = next(g for g in self.models if g['id'] == 'calculator-planning')
