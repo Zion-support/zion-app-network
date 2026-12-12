@@ -385,7 +385,8 @@
               "name": "Mostra de soluções por setor",
               "description": "Explore as coleções existentes por setor e escolha uma referência de planejamento pertinente.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Abrir a mostra de soluções por setor (em inglês)"
             },
             {
               "name": "Zion Agents",
@@ -598,7 +599,8 @@
               "name": "Muestra de soluciones por sector",
               "description": "Explore las colecciones sectoriales existentes y elija una referencia de planificación pertinente.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Abrir la muestra de soluciones por sector (en inglés)"
             },
             {
               "name": "Zion Agents",
@@ -811,7 +813,8 @@
               "name": "Présentation des solutions sectorielles",
               "description": "Explorez les collections sectorielles existantes et choisissez une référence de préparation pertinente.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Ouvrir la présentation des solutions sectorielles (en anglais)"
             },
             {
               "name": "Zion Agents",
@@ -1024,7 +1027,8 @@
               "name": "Übersicht der Branchenlösungen",
               "description": "Entdecken Sie bestehende Branchensammlungen und wählen Sie eine passende Planungsreferenz.",
               "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Übersicht der Branchenlösungen öffnen (auf Englisch)"
             },
             {
               "name": "Zion Agents",
