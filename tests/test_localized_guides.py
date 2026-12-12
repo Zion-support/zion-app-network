@@ -535,6 +535,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_quote_cost_example_returns_to_matching_datacenter_preparation(self):
+        request = next(g for g in self.models if g['id'] == 'service-request')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                worksheet = (ROOT / f'field-quote-readiness-2026{suffix}.html').read_text()
+                example = worksheet.split('id="quote-cost-evidence-example"', 1)[1].split('</section>', 1)[0]
+                target = guides.route(request, locale) + '#prepare-quote'
+                self.assertEqual(Page(example).find('a'), [
+                    {'href': target, 'hreflang': guides.UI[locale]['lang']},
+                ])
+                destination = (ROOT / guides.local_path(request, locale)).read_text()
+                self.assertIn('id="prepare-quote"', destination)
+                self.assertEqual(Page(destination).find('html')[0]['lang'], guides.UI[locale]['lang'])
+
     def test_catalog_replaces_retired_agent_article_with_local_pilot_privacy_checklist(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
