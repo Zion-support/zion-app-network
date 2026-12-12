@@ -923,6 +923,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s['id'] for s in target.find('section')
                                   if s.get('id') == 'planning-paths'], ['planning-paths'])
 
+    def test_operations_evidence_apps_link_opens_the_full_local_catalog(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                prefix = '' if locale == 'en' else f'/{locale}'
+                catalog = f'https://ziontechgroup.com{prefix}/apps-network/'
+                planning = f'https://ziontechgroup.com{prefix}/apps/'
+                self.assertEqual(html.count(f'<a href="{catalog}">Apps</a>'), 1)
+                self.assertNotIn(planning, [a['href'] for a in page.find('a')])
+
     def test_completion_report_and_closeout_evidence_link_to_the_corresponding_sections(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
