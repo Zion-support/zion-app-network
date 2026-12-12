@@ -740,6 +740,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s['id'] for s in target.find('section')
                                   if s.get('id') == 'pilot-readiness-gap'], ['pilot-readiness-gap'])
 
+    def test_discovery_scope_example_uses_each_local_first_result_guide(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
+                marker = 'id="discovery-scope-example" aria-labelledby="discovery-scope-title"'
+                self.assertEqual(html.count(marker), 1)
+                self.assertLess(html.index(marker), html.index('id="pilot-acceptance-example"'))
+                card = Page(html.split(marker, 1)[1].split('</section>', 1)[0])
+                self.assertEqual(card.find('h2'), [{'id': 'discovery-scope-title'}])
+                self.assertEqual(len(card.find('strong')), 2)
+                prefix = '/' if locale == 'en' else f'/{locale}/'
+                self.assertEqual(card.find('a'), [
+                    {'href': prefix + 'apps/discovery-first-win-guide.html#main',
+                     'hreflang': guides.UI[locale]['lang']},
+                ])
+                self.assertEqual(card.find('form') + card.find('input'), [])
+
     def test_pilot_high_score_example_still_requires_data_review(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
