@@ -85,6 +85,13 @@
               "description": "Compare price trends, available inventory and demand by area and period. Check data freshness, coverage and assumptions before interpreting a market signal.",
               "language": "en",
               "source": "https://github.com/Zion-support/real-estate-market-radar"
+            },
+            {
+              "name": "Compare other industry planning paths",
+              "href": "/zion-app-network/app/network-industry-planning.html#planning-paths",
+              "description": "If the property resources are not a fit, compare the workplace and IT operations paths before choosing a pilot.",
+              "language": "en",
+              "linkLabel": "Back to industry planning paths"
             }
           ]
         },
@@ -230,6 +237,13 @@
               "description": "Compare tendências de preço, oferta disponível e demanda por região e período. Confira a atualização, a cobertura e as premissas dos dados antes de interpretar um sinal de mercado.",
               "language": "en",
               "source": "https://github.com/Zion-support/real-estate-market-radar"
+            },
+            {
+              "name": "Compare outros guias de planejamento por setor",
+              "href": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
+              "description": "Se os recursos de imóveis não atenderem à sua necessidade, compare os caminhos de equipes e operações de TI antes de escolher um piloto.",
+              "language": "pt",
+              "linkLabel": "Voltar aos guias de planejamento por setor"
             }
           ]
         },
@@ -375,6 +389,13 @@
               "description": "Compare tendencias de precios, oferta disponible y demanda por zona y período. Compruebe la actualidad, cobertura y supuestos de los datos antes de interpretar una señal del mercado.",
               "language": "en",
               "source": "https://github.com/Zion-support/real-estate-market-radar"
+            },
+            {
+              "name": "Compare otras rutas de planificación por sector",
+              "href": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
+              "description": "Si los recursos inmobiliarios no encajan, compare las opciones de equipos y operaciones de TI antes de elegir un piloto.",
+              "language": "es",
+              "linkLabel": "Volver a las rutas de planificación por sector"
             }
           ]
         },
@@ -520,6 +541,13 @@
               "description": "Comparez les tendances de prix, l’offre disponible et la demande par zone et période. Vérifiez l’actualité, la couverture et les hypothèses des données avant d’interpréter un signal de marché.",
               "language": "en",
               "source": "https://github.com/Zion-support/real-estate-market-radar"
+            },
+            {
+              "name": "Comparez les autres parcours par secteur",
+              "href": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
+              "description": "Si les ressources immobilières ne répondent pas à votre besoin, comparez les parcours sur les équipes et les opérations informatiques avant de choisir un pilote.",
+              "language": "fr",
+              "linkLabel": "Revenir aux parcours de planification par secteur"
             }
           ]
         },
@@ -665,6 +693,13 @@
               "description": "Vergleichen Sie Preisentwicklung, verfügbares Angebot und Nachfrage nach Gebiet und Zeitraum. Prüfen Sie Aktualität, Abdeckung und Annahmen der Daten, bevor Sie ein Marktsignal deuten.",
               "language": "en",
               "source": "https://github.com/Zion-support/real-estate-market-radar"
+            },
+            {
+              "name": "Weitere branchenspezifische Planungspfade vergleichen",
+              "href": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
+              "description": "Wenn die Immobilienressourcen nicht passen, vergleichen Sie die Pfade für Teams und IT-Betrieb, bevor Sie einen Pilotversuch auswählen.",
+              "language": "de",
+              "linkLabel": "Zurück zu den branchenspezifischen Planungspfaden"
             }
           ]
         },
