@@ -117,6 +117,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 links = [a['href'] for a in Page(html).find('a') if '/discovery/' in a.get('href', '')]
                 self.assertEqual(links, [href, href, href])
 
+    def test_industry_language_switch_links_have_fragment_free_no_script_fallback(self):
+        industry = next(g for g in self.models if g['id'] == 'industry-planning')
+        self.assertTrue((ROOT / 'assets/preserve-planning-paths.js').is_file())
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                rendered = guides.render(industry, locale, self.models)
+                nav = rendered.split(' data-preserve-planning-paths', 1)[1].split('</nav>', 1)[0]
+                links = Page(nav).find('a')
+                self.assertEqual([(a['href'], a['hreflang'], a.get('aria-current')) for a in links],
+                                 [(guides.route(industry, lang), guides.UI[lang]['lang'],
+                                   'page' if lang == locale else None) for lang in guides.LOCALES])
+
     def test_industry_planning_stays_in_the_selected_language(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         industry = next(g for g in self.models if g['id'] == 'industry-planning')
@@ -981,7 +993,11 @@ class LocalizedGuideTests(unittest.TestCase):
                     if anchor['href'].startswith('#'):
                         self.assertIn(anchor['href'][1:],ids)
                 self.assertFalse(p.find('form') or p.find('iframe'))
-                self.assertTrue(all(s.get('type')=='application/ld+json' for s in p.find('script')))
+                scripts = [s for s in p.find('script') if s.get('type') != 'application/ld+json']
+                if model['id'] == 'industry-planning':
+                    self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-planning-paths.js'}])
+                else:
+                    self.assertEqual(scripts, [])
 
     def test_shared_navigation_and_crosslinks_keep_the_selected_language(self):
         for model in self.models:

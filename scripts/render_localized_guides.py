@@ -65,6 +65,10 @@ def render(guide, locale, guides):
     discovery_path = c.get('discoveryPath', '/' + locale + '/discovery/')
     home = '/' + locale + '/'
     canonical = ORIGIN + route(guide, locale)
+    # Keep crawlable page URLs unchanged; only the browser opts into this section.
+    preserve_planning_paths = guide['id'] == 'industry-planning'
+    language_nav_attrs = ' data-preserve-planning-paths' if preserve_planning_paths else ''
+    language_script = '<script defer src="/zion-app-network/assets/preserve-planning-paths.js"></script>' if preserve_planning_paths else ''
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
     languages = ''.join(link(route(guide,l), UI[l]['name'], f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"' + (' aria-current="page"' if l == locale else '')) for l in LOCALES)
     navigation = link(home,u['home']) + link(catalog_path,u['catalog']) + link('/zion-app-network/directory-'+locale+'.html',u['directory']) + link(discovery_path,u['discovery'])
@@ -105,10 +109,10 @@ def render(guide, locale, guides):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{ORIGIN+route(guide,'en')}">
 <meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['description'])}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css"><script type="application/ld+json">{structured}</script></head>
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css"><script type="application/ld+json">{structured}</script>{language_script}</head>
 <body data-guide-release="{RELEASE}" data-guide="{esc(guide['id'])}">
 <a class="skip" href="#main">{esc(u['skip'])}</a>
-<header><div class="wrap top"><a class="brand" href="{home}">Zion Tech Group<span>Apps Network</span></a><nav aria-label="{esc(u['catalog'])}">{navigation}</nav></div><nav class="wrap languages" aria-label="{esc(u['languages'])}">{languages}</nav></header>
+<header><div class="wrap top"><a class="brand" href="{home}">Zion Tech Group<span>Apps Network</span></a><nav aria-label="{esc(u['catalog'])}">{navigation}</nav></div><nav class="wrap languages"{language_nav_attrs} aria-label="{esc(u['languages'])}">{languages}</nav></header>
 <main class="wrap" id="main" tabindex="-1"><section class="hero" aria-labelledby="page-title"><p class="eyebrow">{esc(u['guide'])}</p><h1 id="page-title">{esc(c['title'])}</h1><p class="lead">{esc(c['intro'])}</p></section>
 <div class="guide-contents"><p>{esc(u['contents'])}</p><nav aria-label="{esc(u['contents'])}">{toc}<a href="#practice">{esc(u['steps'])}</a></nav></div>
 {''.join(sections)}
