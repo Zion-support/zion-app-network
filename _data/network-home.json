@@ -88,6 +88,7 @@
       "sla_calculator": "/sla-calculator/",
       "ai_governance": "/ai-governance-checklist/",
       "operational_planning": "/apps/operational-planning-tools.html",
+      "industry_planning": "/zion-app-network/app/network-industry-planning.html#planning-paths",
       "showcase": "/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html",
@@ -119,6 +120,7 @@
       "sla_calculator": "/pt/sla-calculator/",
       "ai_governance": "/pt/ai-governance-checklist/",
       "operational_planning": "/pt/apps/operational-planning-tools.html",
+      "industry_planning": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
       "showcase": "/pt/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html",
@@ -150,6 +152,7 @@
       "sla_calculator": "/es/sla-calculator/",
       "ai_governance": "/es/ai-governance-checklist/",
       "operational_planning": "/es/apps/operational-planning-tools.html",
+      "industry_planning": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
       "showcase": "/es/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html",
@@ -181,6 +184,7 @@
       "sla_calculator": "/fr/sla-calculator/",
       "ai_governance": "/fr/ai-governance-checklist/",
       "operational_planning": "/fr/apps/operational-planning-tools.html",
+      "industry_planning": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
       "showcase": "/fr/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html",
@@ -212,6 +216,7 @@
       "sla_calculator": "/de/sla-calculator/",
       "ai_governance": "/de/ai-governance-checklist/",
       "operational_planning": "/de/apps/operational-planning-tools.html",
+      "industry_planning": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
       "showcase": "/de/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html",
@@ -437,6 +442,13 @@
           "title": "Operational planning tools",
           "description": "Bring manual workload costs, SLA scenarios and AI governance checks into one planning path. The three tools work in your browser without uploading your inputs; their outputs support estimates and self-assessment.",
           "label": "Open the collection"
+        },
+        {
+          "id": "industry-planning-collection",
+          "route": "industry_planning",
+          "title": "Plan an app evaluation by industry",
+          "description": "Compare planning guides for property, teams and IT operations. Decide what evidence you need before starting a pilot.",
+          "label": "Open the industry planning guide"
         }
       ],
       "all_guides": "Explore all guide collections",
@@ -668,6 +680,13 @@
           "title": "Ferramentas de planejamento operacional",
           "description": "Reúna custos do trabalho manual, cenários de SLA e controles de governança de IA em um percurso de planejamento. As três ferramentas funcionam no navegador sem enviar suas entradas; os resultados apoiam estimativas e autoavaliação.",
           "label": "Abrir a coleção"
+        },
+        {
+          "id": "industry-planning-collection",
+          "route": "industry_planning",
+          "title": "Avalie apps por setor",
+          "description": "Compare guias de planejamento para imóveis, equipes e operações de TI. Decida quais evidências reunir antes de iniciar um piloto.",
+          "label": "Abrir o guia de planejamento por setor"
         }
       ],
       "all_guides": "Explorar todas as coleções de guias",
@@ -899,6 +918,13 @@
           "title": "Herramientas de planificación operativa",
           "description": "Reúna costes del trabajo manual, escenarios de SLA y controles de gobernanza de IA en una ruta de planificación. Las tres herramientas funcionan en el navegador sin enviar sus datos; los resultados apoyan estimaciones y autoevaluación.",
           "label": "Abrir la colección"
+        },
+        {
+          "id": "industry-planning-collection",
+          "route": "industry_planning",
+          "title": "Evalúe aplicaciones por sector",
+          "description": "Compare guías de planificación para inmuebles, equipos y operaciones de TI. Decida qué evidencia necesita antes de iniciar un piloto.",
+          "label": "Abra la guía de planificación por sector"
         }
       ],
       "all_guides": "Explorar todas las colecciones de guías",
@@ -1130,6 +1156,13 @@
           "title": "Outils de planification opérationnelle",
           "description": "Réunissez coûts du travail manuel, scénarios SLA et contrôles de gouvernance IA dans un même parcours. Les trois outils fonctionnent dans le navigateur sans transmettre vos saisies ; les résultats servent à l’estimation et à l’autoévaluation.",
           "label": "Ouvrir la collection"
+        },
+        {
+          "id": "industry-planning-collection",
+          "route": "industry_planning",
+          "title": "Évaluer les applications par secteur",
+          "description": "Comparez des guides pour l’immobilier, les équipes et l’exploitation informatique. Définissez les preuves à recueillir avant un pilote.",
+          "label": "Ouvrir le guide de planification par secteur"
         }
       ],
       "all_guides": "Explorer toutes les collections de guides",
@@ -1361,6 +1394,13 @@
           "title": "Werkzeuge für die operative Planung",
           "description": "Verbinden Sie manuelle Arbeitskosten, SLA-Szenarien und KI-Governance-Kontrollen in einem Planungsablauf. Die drei Werkzeuge laufen im Browser, ohne Ihre Eingaben zu übertragen; die Ergebnisse dienen Schätzungen und der Selbsteinschätzung.",
           "label": "Sammlung öffnen"
+        },
+        {
+          "id": "industry-planning-collection",
+          "route": "industry_planning",
+          "title": "Apps nach Branche bewerten",
+          "description": "Vergleichen Sie Leitfäden für Immobilien, Teams und IT-Betrieb. Legen Sie fest, welche Nachweise Sie vor einem Pilotversuch benötigen.",
+          "label": "Planungsleitfaden nach Branche öffnen"
         }
       ],
       "all_guides": "Alle Leitfadensammlungen entdecken",
