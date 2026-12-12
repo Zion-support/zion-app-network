@@ -398,7 +398,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(handoff.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual(links[1]['hreflang'], guides.UI[locale]['lang'])
 
-    def test_field_intake_links_directly_to_localized_quote_preparation(self):
+    def test_field_intake_links_directly_to_localized_scope_and_quote_preparation(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         request = next(g for g in self.models if g['id'] == 'service-request')
         for locale in guides.LOCALES:
@@ -408,12 +408,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 links = Page(section).find('a')
                 href = guides.ORIGIN + guides.route(request, locale)
                 self.assertEqual([(a['href'], a['hreflang']) for a in links], [
-                    (href, guides.UI[locale]['lang']),
+                    (href + '#define-request', guides.UI[locale]['lang']),
                     (href + '#prepare-quote', guides.UI[locale]['lang']),
                 ])
                 self.assertNotIn('aria-label', links[1])  # The link's visible label explains the destination.
                 target = guides.render(request, locale, self.models)
-                self.assertIn('id="prepare-quote"', target)
+                for section_id in ('define-request', 'prepare-quote'):
+                    self.assertEqual([s.get('id') for s in Page(target).find('section')
+                                      if s.get('id') == section_id], [section_id])
 
     def test_field_reference_opens_localized_directory_service_planning(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
