@@ -507,6 +507,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], language['lang'])
                 self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == fragment], [fragment])
 
+    def test_form_builder_routes_incomplete_requests_to_local_datacenter_intake(self):
+        form = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        intake = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                form_html = guides.render(form, locale, self.models)
+                handoff = form_html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
+                links = Page(handoff).find('a')
+                self.assertEqual(len(links), 3)
+                self.assertTrue(links[0]['href'].endswith('/ai-form-builder/'))
+                target = guides.route(intake, locale) + '#define-request'
+                self.assertEqual(links[1], {'href': target, 'hreflang': guides.UI[locale]['lang']})
+                self.assertTrue(links[2]['href'].endswith('#report'))
+                self.assertIn('id="define-request"', guides.render(intake, locale, self.models))
+
     def test_form_builder_handoff_opens_the_local_completion_report_template(self):
         guide = next(g for g in self.models if g['id'] == 'form-builder-planning')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
