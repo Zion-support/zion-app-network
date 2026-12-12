@@ -4,13 +4,14 @@
   const navigation = document.querySelector('nav[data-preserve-planning-paths]');
   if (!navigation || !document.getElementById('planning-paths')) return;
 
-  const fragment = '#planning-paths';
+  const allowedFragments = new Set(['#planning-paths', '#browse-collections']);
   const languageLinks = Array.from(navigation.querySelectorAll('a[hreflang]'), (link) => [
     link, link.getAttribute('href'),
   ]);
 
   function syncLanguageLinks() {
-    const section = window.location.hash === fragment ? fragment : '';
+    const hash = window.location.hash;
+    const section = allowedFragments.has(hash) && document.getElementById(hash.slice(1)) ? hash : '';
     for (const [link, baseHref] of languageLinks) {
       link.setAttribute('href', baseHref + section);
     }
