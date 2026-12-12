@@ -754,7 +754,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('0 ', block)
                 card = Page(block)
                 self.assertEqual(card.find('h2'), [{'id': 'pilot-readiness-gap-title'}])
-                self.assertEqual(card.find('a'), [{'href': '#pilot-privacy-title'}])
+                self.assertEqual(card.find('a'), [
+                    {'href': '#pilot-privacy-title'},
+                    {'href': f'app-selection-evidence-scorecard-2026{suffix}.html#scorecard-pilot-example',
+                     'hreflang': guides.UI[locale]['lang']},
+                ])
                 self.assertEqual(card.find('form') + card.find('input'), [])
                 page = Page(html)
                 self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
