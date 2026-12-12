@@ -129,6 +129,27 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [(guides.route(industry, lang), guides.UI[lang]['lang'],
                                    'page' if lang == locale else None) for lang in guides.LOCALES])
 
+    def test_industry_it_operations_path_can_return_from_incident_evidence(self):
+        industry = next(g for g in self.models if g['id'] == 'industry-planning')
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                paths = guides.render(industry, locale, self.models)
+                start = paths.split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
+                outbound = guides.route(sre, locale) + '#incident-evidence'
+                self.assertEqual([a['hreflang'] for a in Page(start).find('a')
+                                  if a['href'] == outbound], [lang])
+                destination = (ROOT / guides.local_path(sre, locale)).read_text()
+                parsed = Page(destination)
+                self.assertEqual(parsed.find('html')[0]['lang'], lang)
+                self.assertEqual([a['id'] for a in parsed.find('section')
+                                  if a.get('id') == 'incident-evidence'], ['incident-evidence'])
+                section = destination.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
+                backlinks = [a for a in Page(section).find('a') if 'network-industry-planning' in a['href']]
+                self.assertEqual([(a['href'], a['hreflang']) for a in backlinks],
+                                 [(guides.route(industry, locale) + '#planning-paths', lang)])
+
     def test_industry_planning_stays_in_the_selected_language(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         industry = next(g for g in self.models if g['id'] == 'industry-planning')
