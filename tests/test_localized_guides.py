@@ -626,9 +626,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 for number in ('09', '11', '12', '35', '23'):
                     self.assertIn(number, example)
                 handoff = f'field-visit-handoff-2026{suffix}.html'
-                self.assertEqual(Page(example).find('a'), [{'href': handoff}])
+                lang = guides.UI[locale]['lang']
+                expected_link = {'href': handoff + '#checklist-title', 'hreflang': lang}
+                self.assertEqual(Page(example).find('a'), [expected_link])
+                related = source.split('id="explore"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(related).find('a') if handoff in a['href']],
+                                 [expected_link])
                 target = Page((ROOT / handoff).read_text())
-                self.assertEqual(target.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([a['id'] for _, a in target.tags if a.get('id') == 'checklist-title'],
+                                 ['checklist-title'])
+                self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == 'checklist-title'],
+                                 ['checklist-title'])
 
     def test_network_entrance_opens_the_local_copyable_completion_report(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
