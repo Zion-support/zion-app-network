@@ -28,6 +28,25 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_logistics_stockout_card_links_to_local_return_hold_example(self):
+        labels = {'en': 'See how to handle a serial-number mismatch', 'pt-BR': 'Veja como tratar uma divergência de número de série', 'es': 'Consulta cómo gestionar una discrepancia de número de serie', 'fr': 'Voir comment traiter un écart de numéro de série', 'de': 'So behandeln Sie abweichende Seriennummern'}
+        for lang, showcase_suffix, guide_suffix in (
+            ('en', '', ''), ('pt-BR', '-pt', '-pt-br'), ('es', '-es', '-es'),
+            ('fr', '-fr', '-fr'), ('de', '-de', '-de'),
+        ):
+            with self.subTest(locale=lang):
+                source = (ROOT / f'app-network-batch99-oct08{showcase_suffix}.html').read_text()
+                guide_file = f'asset-return-verification-guide{guide_suffix}.html'
+                expected = f'/zion-app-network/{guide_file}#verify-return'
+                cards = [part for part in source.splitlines() if 'https://ziontechgroup.com/stockout-predictor/' in part]
+                self.assertEqual(len(cards), 1)
+                self.assertIn('https://github.com/Zion-support/stockout-predictor', cards[0])
+                self.assertIn(f'<a href="{expected}" hreflang="{lang}">{labels[lang]}</a>', cards[0])
+                self.assertEqual(source.count(expected), 1)
+                destination = Page((ROOT / guide_file).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual(sum(s.get('id') == 'verify-return' for s in destination.find('section')), 1)
+
     def test_all_maintained_families_have_complete_distinct_translations(self):
         self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','calculator-planning','green-education','infrastructure','industry-planning','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification','form-builder-planning','mining-planning'})
         for model in self.models:
