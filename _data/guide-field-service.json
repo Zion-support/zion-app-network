@@ -221,6 +221,7 @@
       }
     },
     "pt": {
+      "discoveryPath": "/discovery/",
       "title": "Serviços de campo: do escopo à conclusão documentada",
       "description": "Prepare uma visita técnica com evidências, checklist local de passagem e modelo de conclusão. Conecte recursos existentes a um fluxo de serviço revisado.",
       "intro": "Comece pelo trabalho a executar. Use o guia de Evidências Operacionais, revise o checklist local de Passagem de Visita Técnica e prepare o Registro de Conclusão de Serviço. Mantenha as seis referências de apps disponíveis para avaliar uma futura ferramenta ou integração.",

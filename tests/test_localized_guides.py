@@ -107,6 +107,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / target).read_text())
 
+    def test_field_showcase_portuguese_discovery_uses_the_canonical_path(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        expected = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
+                    'fr': '/fr/discovery/', 'de': '/de/discovery/'}
+        for locale, href in expected.items():
+            with self.subTest(locale=locale):
+                html = guides.render(field, locale, self.models)
+                links = [a['href'] for a in Page(html).find('a') if '/discovery/' in a.get('href', '')]
+                self.assertEqual(links, [href, href, href])
+
     def test_field_industry_showcase_discloses_english_in_the_link_name(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         href = guides.ORIGIN + '/zion-app-network/app/network-industry-suites-showcase.html'
