@@ -512,6 +512,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([section['id'] for section in page.find('section')
                                   if section.get('id') == 'report'], ['report'])
 
+    def test_assisted_visit_quote_links_directly_to_local_cost_evidence(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'field-visit-handoff-2026{suffix}.html').read_text()
+                start = 'aria-labelledby="assisted-installation"'
+                section = Page(source.split(start, 1)[1].split('</section>', 1)[0])
+                target = f'field-quote-readiness-2026{suffix}.html'
+                quote = f'{guides.ORIGIN}/zion-app-network/{target}'
+                self.assertEqual(section.find('a'), [{
+                    'href': quote + '#quote-cost-evidence-example', 'hreflang': lang,
+                }])
+                destination = Page((ROOT / target).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([s['id'] for s in destination.find('section')
+                                  if s.get('id') == 'quote-cost-evidence-example'],
+                                 ['quote-cost-evidence-example'])
+                self.assertIn(quote, [a['href'] for a in Page(source).find('a')])
+
     def test_handoff_stop_rule_returns_to_the_local_scope_section(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
