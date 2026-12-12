@@ -93,6 +93,13 @@
               "language": "en"
             },
             {
+              "name": "Separate response from verified restoration",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#incident-timing",
+              "description": "The example shows why a response, a part delivery and a test confirming restoration belong at different points in the incident record. Use the measurement rule in the contract.",
+              "language": "en",
+              "linkLabel": "Open the incident timing example"
+            },
+            {
               "name": "Compare other industry planning paths",
               "href": "/zion-app-network/app/network-industry-planning.html#planning-paths",
               "description": "Return to the planning guide to compare routes for property, teams and IT operations before choosing what to evaluate.",
@@ -232,6 +239,13 @@
               "source": "https://github.com/Zion-support/zion-ai-incident-runbook",
               "description": "Revise os requisitos do procedimento: pré-condições, comandos aprovados, observações esperadas, escalonamento e recuperação. Um operador autorizado deve conferir cada etapa; a página de referência não é um procedimento executável.",
               "language": "en"
+            },
+            {
+              "name": "Separe a resposta do restabelecimento verificado",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#tempos-do-incidente",
+              "description": "O exemplo mostra por que a resposta, a chegada da peça e o teste que confirma o restabelecimento têm registros de horário diferentes. Use a regra de contagem do contrato.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de tempos do incidente"
             },
             {
               "name": "Compare outros caminhos de planejamento por setor",
@@ -375,6 +389,13 @@
               "language": "en"
             },
             {
+              "name": "Distinga la respuesta del restablecimiento verificado",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#incident-timing",
+              "description": "El ejemplo muestra por qué la respuesta, la llegada del repuesto y la prueba que confirma el restablecimiento tienen horas distintas en el registro. Use la regla de medición del contrato.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de tiempos del incidente"
+            },
+            {
               "name": "Compare otras rutas de planificación por sector",
               "href": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
               "description": "Vuelva a la guía para comparar rutas para inmuebles, equipos y operaciones de TI antes de decidir qué evaluar.",
@@ -516,6 +537,13 @@
               "language": "en"
             },
             {
+              "name": "Distinguez la réponse du rétablissement vérifié",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#incident-timing",
+              "description": "L’exemple montre pourquoi la réponse, la réception de la pièce et le test qui confirme le rétablissement sont horodatés séparément. Appliquez la règle de mesure du contrat.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de chronologie de l’incident"
+            },
+            {
               "name": "Comparer les autres parcours de planification par secteur",
               "href": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
               "description": "Revenez au guide pour comparer les parcours pour l’immobilier, les équipes et l’exploitation informatique avant de choisir quoi évaluer.",
@@ -655,6 +683,13 @@
               "source": "https://github.com/Zion-support/zion-ai-incident-runbook",
               "description": "Prüfen Sie Voraussetzungen, freigegebene Befehle, erwartete Beobachtungen, Eskalation und Wiederherstellung. Eine autorisierte Fachkraft muss jeden Schritt prüfen; die Referenzseite ist keine ausführbare Betriebsanweisung.",
               "language": "en"
+            },
+            {
+              "name": "Reaktion und bestätigte Wiederherstellung getrennt erfassen",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#incident-timing",
+              "description": "Das Beispiel zeigt, warum Reaktion, Teilelieferung und die bestätigende Prüfung getrennte Zeitpunkte im Vorfallsprotokoll brauchen. Maßgeblich ist die Messregel des Vertrags.",
+              "language": "de",
+              "linkLabel": "Beispiel für den Zeitablauf eines Vorfalls öffnen"
             },
             {
               "name": "Weitere Planungswege nach Branche vergleichen",
