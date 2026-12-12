@@ -1285,6 +1285,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
+    def test_field_completion_footer_uses_the_same_local_home_as_main_navigation(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                html = (ROOT / ('field-service-completion-pack-2026' + suffix + '.html')).read_text()
+                main, footer = html.split('<footer>', 1)
+                home = guides.ORIGIN + '/' + locale + '/'
+                homes = {guides.ORIGIN + '/' + lang + '/' for lang in guides.LOCALES} | {guides.ORIGIN + '/'}
+                self.assertEqual([a['href'] for a in Page(footer).find('a') if a['href'] in homes], [home])
+                self.assertIn(home, [a['href'] for a in Page(main).find('a')])
+                self.assertIn(guides.ORIGIN + '/pt/#instalacao-unidade-fita',
+                              [a['href'] for a in Page(main).find('a')])
+
     def test_completion_pack_has_incident_timing_example_in_every_locale(self):
         anchors = {'en': 'incident-timing', 'pt': 'tempos-do-incidente',
                    'es': 'incident-timing', 'fr': 'incident-timing', 'de': 'incident-timing'}
