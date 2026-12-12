@@ -125,10 +125,11 @@
               "language": "und"
             },
             {
-              "name": "Q4 2026 showcase: choose a practical app evaluation",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase.html",
-              "description": "Explore Zion resources for property, education, energy, space, DevOps and governance, with clear next steps for a focused evaluation.",
-              "language": "en"
+              "name": "Return to the Q4 property collection",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase.html#property",
+              "description": "Compare the six property resources grouped in the quarterly showcase, then open the guide relevant to your evaluation.",
+              "language": "en",
+              "linkLabel": "Return to Q4 property resources"
             }
           ]
         },
@@ -277,10 +278,11 @@
               "language": "und"
             },
             {
-              "name": "Coleção do 4º trimestre de 2026: escolha uma avaliação prática",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-pt.html",
-              "description": "Explore recursos Zion para imóveis, educação, energia, espaço, DevOps e governança, com próximos passos claros para uma avaliação focada.",
-              "language": "pt"
+              "name": "Volte à coleção de imóveis do quarto trimestre",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-pt.html#property",
+              "description": "Compare os seis recursos imobiliários reunidos na vitrine trimestral e escolha o guia mais relevante para sua avaliação.",
+              "language": "pt",
+              "linkLabel": "Voltar aos recursos de imóveis do quarto trimestre"
             }
           ]
         },
@@ -429,10 +431,11 @@
               "language": "und"
             },
             {
-              "name": "Colección del cuarto trimestre de 2026: elija una evaluación práctica",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-es.html",
-              "description": "Explore recursos Zion de inmuebles, educación, energía, espacio, DevOps y gobernanza, con próximos pasos claros para una evaluación concreta.",
-              "language": "es"
+              "name": "Vuelva a la colección inmobiliaria del cuarto trimestre",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-es.html#property",
+              "description": "Compare los seis recursos inmobiliarios de la colección trimestral y elija la guía más pertinente para su evaluación.",
+              "language": "es",
+              "linkLabel": "Volver a los recursos inmobiliarios del cuarto trimestre"
             }
           ]
         },
@@ -581,10 +584,11 @@
               "language": "und"
             },
             {
-              "name": "Collection du quatrième trimestre 2026 : choisir une évaluation pratique",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-fr.html",
-              "description": "Explorez les ressources Zion pour l’immobilier, l’éducation, l’énergie, l’espace, DevOps et la gouvernance, avec des étapes d’évaluation précises.",
-              "language": "fr"
+              "name": "Revenir à la collection immobilière du quatrième trimestre",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-fr.html#property",
+              "description": "Comparez les six ressources immobilières réunies dans la collection trimestrielle et choisissez le guide le plus pertinent pour votre évaluation.",
+              "language": "fr",
+              "linkLabel": "Revenir aux ressources immobilières du quatrième trimestre"
             }
           ]
         },
@@ -733,10 +737,11 @@
               "language": "und"
             },
             {
-              "name": "Sammlung zum vierten Quartal 2026: eine praktische App-Prüfung planen",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-de.html",
-              "description": "Entdecken Sie Zion-Ressourcen für Immobilien, Bildung, Energie, Raumfahrt, DevOps und Unternehmensführung mit klaren Schritten für eine gezielte Prüfung.",
-              "language": "de"
+              "name": "Zur Immobiliensammlung des vierten Quartals zurück",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-de.html#property",
+              "description": "Vergleichen Sie die sechs Immobilienressourcen der Quartalsübersicht und wählen Sie den passenden Leitfaden für Ihre Prüfung.",
+              "language": "de",
+              "linkLabel": "Zu den Immobilienressourcen des vierten Quartals zurück"
             }
           ]
         },
