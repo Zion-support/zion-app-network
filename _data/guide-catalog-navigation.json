@@ -130,9 +130,10 @@
             },
             {
               "name": "Mining and metals guide",
-              "href": "https://ziontechgroup.com/apps/mining-discovery-guide.html",
-              "description": "Explore documented mining concepts and the evidence needed to evaluate them.",
-              "language": "en"
+              "href": "/zion-app-network/mining-sample-planning-guide.html#sample-coverage",
+              "description": "Use the fictional example to check sample coverage before comparing ore grades. The historical app catalogue remains available separately.",
+              "language": "en",
+              "linkLabel": "Open the mining sample planning guide"
             },
             {
               "name": "Communications guide",
@@ -448,9 +449,10 @@
             },
             {
               "name": "Guia de mineração e metais",
-              "href": "https://ziontechgroup.com/pt/apps/mining-discovery-guide.html",
-              "description": "Explore conceitos documentados de mineração e as evidências necessárias para avaliá-los.",
-              "language": "pt"
+              "href": "/zion-app-network/mining-sample-planning-guide-pt-br.html#sample-coverage",
+              "description": "Use o exemplo fictício para conferir a cobertura das amostras antes de comparar teores de minério. O catálogo histórico de apps continua disponível em separado.",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de revisão de amostras"
             },
             {
               "name": "Guia de comunicações",
@@ -765,9 +767,10 @@
             },
             {
               "name": "Guía de minería y metales",
-              "href": "https://ziontechgroup.com/es/apps/mining-discovery-guide.html",
-              "description": "Explore conceptos documentados de minería y las evidencias necesarias para evaluarlos.",
-              "language": "es"
+              "href": "/zion-app-network/mining-sample-planning-guide-es.html#sample-coverage",
+              "description": "Use el ejemplo ficticio para comprobar la cobertura de las muestras antes de comparar las leyes del mineral. El catálogo histórico de aplicaciones sigue disponible por separado.",
+              "language": "es",
+              "linkLabel": "Abrir la guía de revisión de muestras"
             },
             {
               "name": "Guía de comunicaciones",
@@ -1082,9 +1085,10 @@
             },
             {
               "name": "Guide mines et métaux",
-              "href": "https://ziontechgroup.com/fr/apps/mining-discovery-guide.html",
-              "description": "Explorez des concepts miniers documentés et les preuves nécessaires à leur évaluation.",
-              "language": "fr"
+              "href": "/zion-app-network/mining-sample-planning-guide-fr.html#sample-coverage",
+              "description": "Utilisez l’exemple fictif pour vérifier la couverture des échantillons avant de comparer les teneurs du minerai. Le catalogue historique des applications reste disponible séparément.",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide de revue des échantillons"
             },
             {
               "name": "Guide des communications",
@@ -1399,9 +1403,10 @@
             },
             {
               "name": "Leitfaden für Bergbau und Metalle",
-              "href": "https://ziontechgroup.com/de/apps/mining-discovery-guide.html",
-              "description": "Entdecken Sie dokumentierte Bergbaukonzepte und die für ihre Bewertung benötigten Nachweise.",
-              "language": "de"
+              "href": "/zion-app-network/mining-sample-planning-guide-de.html#sample-coverage",
+              "description": "Prüfen Sie anhand des fiktiven Beispiels die Erfassungsquote, bevor Sie Erzgehalte vergleichen. Der historische App-Katalog bleibt separat verfügbar.",
+              "language": "de",
+              "linkLabel": "Leitfaden zur Probenprüfung öffnen"
             },
             {
               "name": "Kommunikationsleitfaden",
