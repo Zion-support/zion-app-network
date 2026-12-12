@@ -68,9 +68,10 @@
             },
             {
               "name": "Batch 96: evaluate resources across the property lifecycle",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase.html",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase.html#property-resources",
               "description": "Review six Zion property resources covering valuation, leases, screening, listings, maintenance and market research, with original app and repository links.",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Open the six property resources"
             }
           ]
         },
@@ -405,9 +406,10 @@
             },
             {
               "name": "Batch 96: avalie recursos ao longo do ciclo imobiliário",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase-pt.html",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase-pt.html#property-resources",
               "description": "Revise seis recursos Zion para avaliação, contratos, triagem, anúncios, manutenção e pesquisa de mercado, com links originais de apps e repositórios.",
-              "language": "pt"
+              "language": "pt",
+              "linkLabel": "Abrir os seis recursos de imóveis"
             }
           ]
         },
@@ -742,9 +744,10 @@
             },
             {
               "name": "Batch 96: evalúe recursos durante el ciclo inmobiliario",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase-es.html",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase-es.html#property-resources",
               "description": "Revise seis recursos Zion de valoración, contratos, selección, anuncios, mantenimiento e investigación de mercado, con enlaces originales a apps y repositorios.",
-              "language": "es"
+              "language": "es",
+              "linkLabel": "Abrir los seis recursos inmobiliarios"
             }
           ]
         },
@@ -1079,9 +1082,10 @@
             },
             {
               "name": "Batch 96 : évaluer les ressources du cycle immobilier",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase-fr.html",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase-fr.html#property-resources",
               "description": "Examinez six ressources Zion pour l’évaluation, les baux, les candidatures, les annonces, la maintenance et le marché, avec les liens originaux vers les applications et dépôts.",
-              "language": "fr"
+              "language": "fr",
+              "linkLabel": "Ouvrir les six ressources immobilières"
             }
           ]
         },
@@ -1416,9 +1420,10 @@
             },
             {
               "name": "Batch 96: Ressourcen im Immobilienlebenszyklus bewerten",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase-de.html",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-batch96-showcase-de.html#property-resources",
               "description": "Prüfen Sie sechs Zion-Ressourcen für Bewertung, Mietverträge, Bewerbungen, Inserate, Wartung und Marktforschung mit den ursprünglichen App- und Repository-Links.",
-              "language": "de"
+              "language": "de",
+              "linkLabel": "Sechs Immobilienressourcen öffnen"
             }
           ]
         },
