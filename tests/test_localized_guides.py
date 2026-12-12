@@ -1662,6 +1662,13 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([a['hreflang'] for a in links if a['href'] == href], [guides.UI[locale]['lang']])
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == anchor], [anchor])
+                source = (ROOT / filename).read_text()
+                example = source.split(f'<section aria-labelledby="{anchor}">', 1)[1].split('</section>', 1)[0]
+                href = f'catalog-navigation{suffix}.html#field-ticket-{locale}'
+                self.assertEqual([a for a in Page(example).find('a') if a['href'] == href],
+                                 [{'href': href, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertIn('https://ziontechgroup.com/pt/#instalacao-unidade-fita',
+                              [a['href'] for a in Page(example).find('a')])
 
     def test_field_workflow_opens_local_departure_and_acceptance_example(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
