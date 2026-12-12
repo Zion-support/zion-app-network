@@ -786,12 +786,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s['id'] for s in target.find('section')
                                   if s.get('id') == 'pilot-readiness-gap'], ['pilot-readiness-gap'])
 
+    def test_app_to_pilot_has_a_localized_keyboard_section_index(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        names = {'en': 'On this page', 'pt': 'Nesta página', 'es': 'En esta página',
+                 'fr': 'Sur cette page', 'de': 'Auf dieser Seite'}
+        targets = ('discovery-scope-example', 'pilot-acceptance-example',
+                   'pilot-readiness-gap', 'pilot-privacy-title')
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
+                page = Page(html)
+                landmark = [n for n in page.find('nav') if n.get('id') == 'pilot-contents']
+                self.assertEqual([n['aria-label'] for n in landmark], [names[locale]])
+                index = html.split('id="pilot-contents"', 1)[1].split('</nav>', 1)[0]
+                self.assertEqual(Page(index).find('a'), [{'href': '#' + target} for target in targets])
+                self.assertLess(html.index('id="pilot-contents"'), html.index('id="' + targets[0] + '"'))
+                for target in targets:
+                    self.assertEqual([a.get('tabindex') for _, a in page.tags if a.get('id') == target], ['-1'])
+
     def test_discovery_scope_example_uses_each_local_first_result_guide(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
                 html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
-                marker = 'id="discovery-scope-example" aria-labelledby="discovery-scope-title"'
+                marker = 'id="discovery-scope-example" tabindex="-1" aria-labelledby="discovery-scope-title"'
                 self.assertEqual(html.count(marker), 1)
                 self.assertLess(html.index(marker), html.index('id="pilot-acceptance-example"'))
                 card = Page(html.split(marker, 1)[1].split('</section>', 1)[0])
@@ -810,7 +828,7 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 path = ROOT / f'app-to-pilot-paths-2026{suffix}.html'
                 html = path.read_text()
-                marker = 'id="pilot-readiness-gap" aria-labelledby="pilot-readiness-gap-title"'
+                marker = 'id="pilot-readiness-gap" tabindex="-1" aria-labelledby="pilot-readiness-gap-title"'
                 self.assertEqual(html.count(marker), 1)
                 block = html.split(marker, 1)[1].split('</section>', 1)[0]
                 self.assertIn('16/20', block)
