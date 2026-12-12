@@ -1062,6 +1062,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('field-documentation-readiness', links[4]['href'])
                 workflow = guides.render(field, locale, self.models).split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
                 self.assertIn('SW-07', workflow)
+                field_catalog_target = guides.route(catalog, locale) + f'#field-ticket-{locale}'
+                return_links = [a for a in Page(workflow).find('a')
+                                if a.get('href') == field_catalog_target]
+                self.assertEqual(return_links, [{'href': field_catalog_target,
+                                                  'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual(Page(workflow).find('a')[-1], return_links[0])
 
     def test_catalog_field_workflow_opens_the_locale_checklist_and_report(self):
         guide = next(g for g in self.models if g['id'] == 'catalog-navigation')
