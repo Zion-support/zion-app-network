@@ -119,7 +119,32 @@
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional example: compare costs before estimating a gain",
+            "columns": [
+              "Same one-month period",
+              "Assumptions",
+              "Calculated cost"
+            ],
+            "rows": [
+              [
+                "Current process",
+                "10 hours of manual work at 40 currency units per hour.",
+                "400 currency units."
+              ],
+              [
+                "Pilot process",
+                "4 hours of human review at the same rate, plus 140 currency units for the tool.",
+                "300 currency units: 160 review + 140 tool."
+              ],
+              [
+                "Difference",
+                "400 − 300. This excludes setup and taxes; comparable output quality still needs review.",
+                "100 currency units of estimated savings, not a verified return."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -253,7 +278,32 @@
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemplo fictício: compare os custos antes de estimar um ganho",
+            "columns": [
+              "Mesmo período de um mês",
+              "Premissas",
+              "Custo calculado"
+            ],
+            "rows": [
+              [
+                "Processo atual",
+                "10 horas de trabalho manual a 40 unidades monetárias por hora.",
+                "400 unidades monetárias."
+              ],
+              [
+                "Processo no piloto",
+                "4 horas de revisão humana à mesma taxa, mais 140 unidades monetárias da ferramenta.",
+                "300 unidades monetárias: 160 de revisão + 140 da ferramenta."
+              ],
+              [
+                "Diferença",
+                "400 − 300. O cálculo não inclui implantação nem impostos; ainda falta conferir se a qualidade é equivalente.",
+                "100 unidades monetárias de economia estimada, não de retorno comprovado."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -387,7 +437,32 @@
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Ejemplo ficticio: compare los costes antes de estimar una ganancia",
+            "columns": [
+              "Mismo periodo de un mes",
+              "Supuestos",
+              "Coste calculado"
+            ],
+            "rows": [
+              [
+                "Proceso actual",
+                "10 horas de trabajo manual a 40 unidades monetarias por hora.",
+                "400 unidades monetarias."
+              ],
+              [
+                "Proceso del piloto",
+                "4 horas de revisión humana a la misma tarifa, más 140 unidades monetarias por la herramienta.",
+                "300 unidades monetarias: 160 de revisión + 140 de la herramienta."
+              ],
+              [
+                "Diferencia",
+                "400 − 300. No incluye implantación ni impuestos; aún debe comprobarse que la calidad sea equivalente.",
+                "100 unidades monetarias de ahorro estimado, no de retorno verificado."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -521,7 +596,32 @@
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemple fictif : comparer les coûts avant d’estimer un gain",
+            "columns": [
+              "Même période d’un mois",
+              "Hypothèses",
+              "Coût calculé"
+            ],
+            "rows": [
+              [
+                "Processus actuel",
+                "10 heures de travail manuel à 40 unités monétaires par heure.",
+                "400 unités monétaires."
+              ],
+              [
+                "Processus du pilote",
+                "4 heures de contrôle humain au même taux, plus 140 unités monétaires pour l’outil.",
+                "300 unités monétaires : 160 pour le contrôle + 140 pour l’outil."
+              ],
+              [
+                "Écart",
+                "400 − 300. Le calcul exclut la mise en place et les taxes ; il reste à vérifier que la qualité est comparable.",
+                "100 unités monétaires d’économies estimées, pas un retour vérifié."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -655,7 +755,32 @@
               "href": "https://ziontechgroup.com/en/plans/",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktives Beispiel: Kosten vergleichen, bevor eine Einsparung geschätzt wird",
+            "columns": [
+              "Derselbe Monat",
+              "Annahmen",
+              "Berechnete Kosten"
+            ],
+            "rows": [
+              [
+                "Aktueller Ablauf",
+                "10 Stunden manuelle Arbeit zu 40 Geldeinheiten pro Stunde.",
+                "400 Geldeinheiten."
+              ],
+              [
+                "Ablauf im Pilotprojekt",
+                "4 Stunden menschliche Prüfung zum gleichen Satz, plus 140 Geldeinheiten für das Werkzeug.",
+                "300 Geldeinheiten: 160 für die Prüfung + 140 für das Werkzeug."
+              ],
+              [
+                "Differenz",
+                "400 − 300. Einrichtung und Steuern sind nicht enthalten; vergleichbare Qualität muss noch geprüft werden.",
+                "100 Geldeinheiten geschätzte Einsparung, kein nachgewiesener Ertrag."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
