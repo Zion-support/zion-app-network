@@ -437,6 +437,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('M-07', example)
                 self.assertIn('M-12', example)
 
+    def test_q4_property_link_opens_the_local_batch96_resources(self):
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        property_guide = next(g for g in self.models if g['id'] == 'real-estate')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                route = guides.ORIGIN + guides.route(property_guide, locale)
+                html = guides.render(q4, locale, self.models)
+                section = html.split('id="property"', 1)[1].split('</section>', 1)[0]
+                direct = [a for a in Page(section).find('a') if a['href'] == route + '#property-resources']
+                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                self.assertNotIn(route, [a['href'] for a in Page(section).find('a')])
+                target = guides.render(property_guide, locale, self.models)
+                self.assertIn('id="property-resources"', target)
+
     def test_q4_platform_opens_the_local_controlled_change_guide(self):
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
         reliability = next(g for g in self.models if g['id'] == 'reliability-sre')
