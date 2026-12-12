@@ -107,6 +107,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / target).read_text())
 
+    def test_field_industry_showcase_discloses_english_in_the_link_name(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        href = guides.ORIGIN + '/zion-app-network/app/network-industry-suites-showcase.html'
+        suffixes = {'pt': 'em inglês', 'es': 'en inglés', 'fr': 'en anglais', 'de': 'auf Englisch'}
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(field, locale, self.models)
+                section = html.split('id="network-references"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(section).find('a') if a['href'] == href]
+                self.assertEqual([a['hreflang'] for a in links], ['en'])
+                if locale == 'en':
+                    self.assertIn(f'<a href="{href}" hreflang="en" aria-label="Open resource: Industry suites showcase">Open resource</a>', section)
+                else:
+                    self.assertNotIn('aria-label', links[0])
+                    label = next(r['linkLabel'] for s in field['locales'][locale]['sections'] for r in s['resources'] if r['href'] == href)
+                    self.assertTrue(label.endswith('(' + suffixes[locale] + ')'))
+                    self.assertIn(f'<a href="{href}" hreflang="en">{guides.esc(label)}</a>', section)
+        target = Page((ROOT / 'app/network-industry-suites-showcase.html').read_text())
+        self.assertEqual(target.find('html')[0]['lang'], 'en')
+
     def test_field_showcase_homepage_keeps_the_visitor_language(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         homes = {guides.ORIGIN + '/' + language + '/' for language in guides.LOCALES}
