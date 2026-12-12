@@ -2551,5 +2551,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 for claim in ('$99','710+','830+','850+','890+','160+','instant dual','same-day follow-up'):
                     self.assertNotIn(claim,text)
 
+    def test_handoff_sample_connects_to_local_destination_evidence(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'field-visit-handoff-2026{suffix}.html').read_text()
+                target_name = f'equipment-lifecycle-decision-guide-2026{suffix}.html'
+                href = target_name + '#equipment-destination-example'
+                sample = source.split('<aside class="card" aria-labelledby="sample-handoff">', 1)[1].split('</aside>', 1)[0]
+                self.assertEqual(source.count(f'href="{href}"'), 1)
+                self.assertEqual(Page(sample).find('a'), [{'href': href, 'hreflang': lang}])
+                target = Page((ROOT / target_name).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual(sum(section.get('id') == 'equipment-destination-example'
+                                     for section in target.find('section')), 1)
+
+
 if __name__=='__main__':
     unittest.main()
