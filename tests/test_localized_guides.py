@@ -530,7 +530,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(example.find('form') + example.find('input'), [])
                 lang = guides.UI[locale]['lang']
                 target_name = f'asset-return-verification-guide{suffix}.html'
-                self.assertEqual(example.find('a'), [{'href': target_name + '#rental-kit', 'hreflang': lang}])
+                request_name = f'datacenter-service-request-guide-2026{suffix}.html'
+                self.assertEqual(example.find('a'), [
+                    {'href': target_name + '#rental-kit', 'hreflang': lang},
+                    {'href': request_name + '#define-request', 'hreflang': lang},
+                ])
+                request = Page((ROOT / request_name).read_text())
+                self.assertEqual(request.find('html')[0]['lang'], lang)
+                self.assertEqual([section['id'] for section in request.find('section')
+                                  if section.get('id') == 'define-request'], ['define-request'])
+                lifecycle_href = f'{guides.ORIGIN}/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example'
+                self.assertIn({'href': lifecycle_href, 'hreflang': lang}, request.find('a'))
                 target = Page((ROOT / target_name).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([attrs['id'] for _, attrs in target.tags if attrs.get('id') == 'rental-kit'],
