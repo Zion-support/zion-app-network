@@ -494,7 +494,7 @@ New themed cluster — license waster audit + cloud spend modeler + payback esti
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-saas-optimization](https://github.com/Zion-support/zion-saas-optimization) | License waster audit, cloud spend modeler, payback estimator, LLM cost optimizer | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html) |
+| [zion-saas-optimization](https://github.com/Zion-support/zion-saas-optimization) | License waster audit, cloud spend modeler, payback estimator, LLM cost optimizer | [Planning](https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html) |
 
 ## 🌐 GEO Topic Clusters & AI Search Visibility (2026-11-14)
 

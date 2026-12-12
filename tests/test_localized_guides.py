@@ -28,6 +28,28 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_saas_optimization_links_to_five_local_finops_guides(self):
+        base = "https://ziontechgroup.com/zion-app-network/"
+        stem = "app-network-saas-optimization-2026"
+        locales = {"en": ("", ""), "pt-BR": ("-pt", ".pt-br"), "es": ("-es", ".es"),
+                   "fr": ("-fr", ".fr"), "de": ("-de", ".de")}
+        routes = {tag: f"{base}{stem}{pair[0]}.html" for tag, pair in locales.items()}
+        for tag, (suffix, guide) in locales.items():
+            with self.subTest(locale=tag):
+                page = Page((ROOT / f"{stem}{suffix}.html").read_text())
+                self.assertEqual(page.find("html")[0]["lang"], tag)
+                links = page.find("link")
+                self.assertEqual([a["href"] for a in links if a["rel"] == "canonical"], [routes[tag]])
+                self.assertEqual({a["hreflang"]: a["href"] for a in links if a["rel"] == "alternate"}, routes)
+                switch = [x for x in page.find("a") if "lang" in x]
+                self.assertEqual({x["lang"]: x["href"] for x in switch}, routes)
+                self.assertEqual([x["lang"] for x in switch if x.get("aria-current") == "page"], [tag])
+                guide_path = f"finops-pilot-path{guide}.html"
+                self.assertEqual([x for x in page.find("a") if "data-finops-pilot-guide" in x],
+                                 [{"href": f"/zion-app-network/{guide_path}", "hreflang": tag,
+                                   "data-finops-pilot-guide": None}])
+                self.assertEqual(Page((ROOT / guide_path).read_text()).find("html")[0]["lang"], tag)
+
     def test_customer_success_links_to_local_pending_acceptance_evidence(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-customer-success-suite-2026"

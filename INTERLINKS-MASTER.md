@@ -301,8 +301,8 @@ Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-netwo
 
 ## 💰 SaaS Optimization & ROI Calculator (2026-11-14)
 New themed cluster — license waster audit + cloud spend modeler + payback estimator (FinOps):
-- [zion-saas-optimization](https://github.com/Zion-support/zion-saas-optimization) ↔ [app-network-saas-optimization-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-saas-optimization-2026.md](INTERLINKS-saas-optimization-2026.md).
+- [zion-saas-optimization](https://github.com/Zion-support/zion-saas-optimization) ↔ [app-network-saas-optimization-2026.html](https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-saas-optimization-2026.md](INTERLINKS-saas-optimization-2026.md).
 
 ## 🌐 GEO Topic Clusters & AI Search Visibility (2026-11-14)
 New themed cluster — pillar content engine + FAQ + comparison scorecards + GEO audit (SEO/AI visibility):
