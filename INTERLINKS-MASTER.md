@@ -290,9 +290,9 @@ Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-v
 
 New themed cluster — free 48-hour diagnostic sprint + pain-to-payback + scoped 2-week build, for FE's & technicians:
 
-- [zion-ops-diagnostic-sprint](https://github.com/Zion-support/zion-ops-diagnostic-sprint) ↔ [app-network-operations-diagnostic-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-operations-diagnostic-2026.html)
+- [zion-ops-diagnostic-sprint](https://github.com/Zion-support/zion-ops-diagnostic-sprint) ↔ [app-network-operations-diagnostic-2026.html](https://ziontechgroup.com/zion-app-network/app-network-operations-diagnostic-2026.html)
 
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-operations-diagnostic-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-operations-diagnostic-2026.md](INTERLINKS-operations-diagnostic-2026.md).
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-operations-diagnostic-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-operations-diagnostic-2026.md](INTERLINKS-operations-diagnostic-2026.md).
 
 ## 🤖 AI Stack Matcher (2026-11-14)
 New themed cluster — build/blend/buy verdict + 3-year TCO + orchestration comparison:

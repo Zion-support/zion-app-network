@@ -28,6 +28,31 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_operations_diagnostics_link_locales_and_measurable_pilot_stop_rule(self):
+        base = "https://ziontechgroup.com/zion-app-network/"
+        stem = "app-network-operations-diagnostic-2026"
+        suffixes = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
+        routes = {tag: f"{base}{stem}{suffix}.html" for tag, suffix in suffixes.items()}
+        for lang, suffix in suffixes.items():
+            with self.subTest(locale=lang):
+                html = (ROOT / f"{stem}{suffix}.html").read_text()
+                page = Page(html)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                self.assertEqual([a["href"] for a in page.find("link") if a["rel"] == "canonical"], [routes[lang]])
+                self.assertEqual({a["hreflang"]: a["href"] for a in page.find("link") if a["rel"] == "alternate"}, routes)
+                switch = [a for a in page.find("a") if "lang" in a]
+                self.assertEqual({(a["lang"], a["hreflang"]): a["href"] for a in switch}, {(l, l): u for l, u in routes.items()})
+                self.assertEqual([a["lang"] for a in switch if a.get("aria-current") == "page"], [lang])
+                target = f"app-to-pilot-paths-2026{'-pt-br' if lang == 'pt-BR' else suffix}.html"
+                guide = [a for a in page.find("a") if "data-diagnostic-pilot-guide" in a]
+                self.assertEqual(guide, [{"href": f"/zion-app-network/{target}#pilot-acceptance-example", "hreflang": lang, "data-diagnostic-pilot-guide": None}])
+                target_page = Page((ROOT / target).read_text())
+                self.assertEqual(target_page.find("html")[0]["lang"], lang)
+                self.assertEqual([s["tabindex"] for s in target_page.find("section") if s.get("id") == "pilot-acceptance-example"], ["-1"])
+                for original in ("https://ziontechgroup.com/ops-diagnostic-sprint/", "https://ziontechgroup.com/discovery/"):
+                    self.assertIn(original, [a["href"] for a in page.find("a")])
+                self.assertNotIn("40%", html)
+
     def test_field_voice_locales_switch_and_link_to_the_handoff_example(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-voice-field-2026"

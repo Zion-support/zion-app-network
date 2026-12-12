@@ -461,7 +461,7 @@ New themed cluster — free 48-hour diagnostic sprint + pain-to-payback + scoped
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-ops-diagnostic-sprint](https://github.com/Zion-support/zion-ops-diagnostic-sprint) | 48-hour free diagnostic sprint + pain-to-payback + scoped 2-week build | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-operations-diagnostic-2026.html) |
+| [zion-ops-diagnostic-sprint](https://github.com/Zion-support/zion-ops-diagnostic-sprint) | 48-hour free diagnostic sprint + pain-to-payback + scoped 2-week build | [Planning](https://ziontechgroup.com/zion-app-network/app-network-operations-diagnostic-2026.html) |
 
 ---
 ## 📞 AI Voice & Missed-Call Automation for Field Services (2026-11-14)
