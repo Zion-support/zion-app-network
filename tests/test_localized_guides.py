@@ -1298,6 +1298,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
                 self.assertIn('id="equipment-destination-example"', (ROOT / filename).read_text())
 
+    def test_project_planning_opens_the_portuguese_plans_without_english_fallback(self):
+        guide = next(g for g in self.models if g['id'] == 'calculator-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                expected_path = '/plans/' if locale == 'pt' else '/en/plans/'
+                lang = 'pt-BR' if locale == 'pt' else 'en'
+                html = guides.render(guide, locale, self.models)
+                section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(section).find('a') if a['href'].endswith('/plans/')]
+                self.assertEqual([(a['href'], a['hreflang']) for a in links],
+                                 [(guides.ORIGIN + expected_path, lang)])
+                cards = section.split('<article class="card">')
+                plan = next(card for card in cards if 'href="' + guides.ORIGIN + expected_path + '"' in card)
+                self.assertEqual('class="language-note"' in plan, locale in {'es', 'fr', 'de'})
+
     def test_planning_cost_example_compares_the_same_period_in_each_locale(self):
         guide = next(g for g in self.models if g['id'] == 'calculator-planning')
         captions = set()
