@@ -318,11 +318,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
                 self.assertEqual([a['href'] for a in links[:5]], [
                     guides.ORIGIN + '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html',
-                    guides.ORIGIN + '/zion-app-network/field-visit-handoff-2026' + suffix + '.html',
+                    guides.ORIGIN + '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#checklist-title',
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html',
                     guides.ORIGIN + '/zion-app-network/field-documentation-readiness' + suffix + '.html#report-handoff-example',
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#departure-example-title',
                 ])
+
+                handoff_path = 'field-visit-handoff-2026' + suffix + '.html'
+                handoff = Page((ROOT / handoff_path).read_text())
+                self.assertEqual([h['id'] for h in handoff.find('h2') if h.get('id') == 'checklist-title'],
+                                 ['checklist-title'])
+                self.assertEqual(handoff.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(links[1]['hreflang'], guides.UI[locale]['lang'])
 
     def test_field_intake_links_directly_to_localized_quote_preparation(self):
         field = next(g for g in self.models if g['id'] == 'field-service')

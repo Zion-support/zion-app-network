@@ -84,7 +84,7 @@
             {
               "name": "2. Field Visit Handoff Checklist",
               "description": "Browser-only checklist with 12 review items, progress, reset and print controls. Marking every box prepares human review; it does not issue an operational release.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#checklist-title",
               "language": "en"
             },
             {
@@ -344,7 +344,7 @@
             {
               "name": "2. Checklist de Passagem de Visita Técnica",
               "description": "Checklist local no navegador com 12 itens de revisão, progresso, reinício e impressão. Marcar todos os itens prepara a revisão humana; não emite liberação operacional.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html#checklist-title",
               "language": "pt"
             },
             {
@@ -604,7 +604,7 @@
             {
               "name": "2. Lista de Traspaso de Visita Técnica",
               "description": "Lista local del navegador con 12 puntos de revisión, progreso, reinicio e impresión. Marcar todos los puntos prepara la revisión humana; no emite una autorización operativa.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#checklist-title",
               "language": "es"
             },
             {
@@ -864,7 +864,7 @@
             {
               "name": "2. Liste de Préparation de Visite Technique",
               "description": "Liste locale dans le navigateur avec 12 points de revue, progression, réinitialisation et impression. Cocher tous les points prépare la revue humaine ; cela ne délivre aucune autorisation opérationnelle.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#checklist-title",
               "language": "fr"
             },
             {
@@ -1124,7 +1124,7 @@
             {
               "name": "2. Checkliste zur Einsatzübergabe",
               "description": "Lokale Browsercheckliste mit 12 Prüfpunkten, Fortschritt, Zurücksetzen und Druckfunktion. Vollständiges Abhaken bereitet die menschliche Prüfung vor und erteilt keine betriebliche Freigabe.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html",
+              "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html#checklist-title",
               "language": "de"
             },
             {
