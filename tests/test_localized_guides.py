@@ -916,6 +916,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  [{'id': 'pedido-titulo'}])
 
+    def test_written_evidence_request_returns_to_the_local_closeout_checks(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = ROOT / f'field-documentation-readiness{suffix}.html'
+                checklist = f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                html = source.read_text()
+                page = Page(html)
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                block = html.split('id="pedido"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(block).find('a'), [
+                    {'href': checklist + '#before-closure', 'hreflang': lang},
+                ])
+                self.assertEqual([a for a in page.find('a') if a['href'] == checklist], [{'href': checklist}])
+                destination = Page((ROOT / checklist).read_text())
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in destination.find('h2') if h.get('id') == 'before-closure'],
+                                 [{'id': 'before-closure'}])
+
     def test_tape_service_example_links_to_the_local_report(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
