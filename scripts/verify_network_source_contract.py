@@ -6,12 +6,11 @@ Reads repository HTML only. No network, browser, forms, secrets or external acti
 import argparse
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 SITE='https://ziontechgroup.com'
 LANGS=['en','pt-BR','es','fr','de']
 LANGUAGE_NAMES=['English','Português','Español','Français','Deutsch']
-PT_DISCOVERY_LINK_COUNTS={'ops':3,'evidence':2}
 OPERATIONS_NETWORK_LINKS={'pt-BR':('pt',2),'es':('es',1),'fr':('fr',1),'de':('de',1)}
 
 FAMILIES={
@@ -125,12 +124,18 @@ def verify(root:Path):
                 errors.append(f'{filename}: language links must name each destination in its own language')
             if page.current_languages != [(LANGS[i],LANGUAGE_NAMES[i])]:
                 errors.append(f'{filename}: language switch must mark the current edition')
-            if LANGS[i]=='pt-BR':
+            if family=='evidence':
+                canonical=SITE+('/discovery/' if LANGS[i]=='pt-BR' else localized_discovery(i))
+                discovery_links=[url for url in (urljoin(expected,href) for href in page.links)
+                                 if urlsplit(url).path.rstrip('/').endswith('/discovery')]
+                if discovery_links != [canonical, canonical+'#dq']:
+                    errors.append(f'{filename}: use the canonical Discovery overview and its #dq questionnaire')
+            elif LANGS[i]=='pt-BR':
                 canonical=SITE+'/discovery/'
                 alias=SITE+localized_discovery(i)
                 discovery_links=[url for url in (urljoin(expected,href) for href in page.links)
                                  if url in {canonical, alias}]
-                want=PT_DISCOVERY_LINK_COUNTS[family]
+                want=3
                 if discovery_links != [canonical]*want:
                     errors.append(f'{filename}: all {want} links must link directly to the canonical Discovery')
             elif SITE+localized_discovery(i) not in absolute:

@@ -69,6 +69,12 @@
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Track the provider's envelope ID, version and recorded status. Distinguish sent, viewed and signed; confirm completion using the provider's evidence.",
               "language": "en"
+            },
+            {
+              "name": "Continue the lease review in the property collection",
+              "description": "Once the reviewer confirms the version, go back to the property collection to decide which lease terms to check against the source document.",
+              "href": "/zion-app-network/app/network-batch96-showcase.html#property-resources",
+              "linkLabel": "Return to property resources"
             }
           ]
         }
@@ -157,6 +163,12 @@
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Acompanhe o identificador do envelope, a versão e o status registrado pelo provedor. Distinga enviado, visualizado e assinado; confirme a conclusão com evidências do provedor.",
               "language": "en"
+            },
+            {
+              "name": "Continue a revisão do contrato na coleção de imóveis",
+              "description": "Depois que a pessoa revisora confirmar a versão, volte à coleção de imóveis para decidir quais cláusulas da locação conferir no documento original.",
+              "href": "/zion-app-network/app/network-batch96-showcase-pt.html#property-resources",
+              "linkLabel": "Voltar aos recursos de imóveis"
             }
           ]
         }
@@ -245,6 +257,12 @@
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Registre el identificador del sobre, la versión y el estado indicado por el proveedor. Distinga enviado, visto y firmado; confirme la finalización con las pruebas del proveedor.",
               "language": "en"
+            },
+            {
+              "name": "Continúe la revisión del arrendamiento en la colección inmobiliaria",
+              "description": "Cuando la persona revisora confirme la versión, vuelva a la colección inmobiliaria para decidir qué cláusulas del arrendamiento comprobar en el documento original.",
+              "href": "/zion-app-network/app/network-batch96-showcase-es.html#property-resources",
+              "linkLabel": "Volver a los recursos inmobiliarios"
             }
           ]
         }
@@ -333,6 +351,12 @@
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Suivez l’identifiant de l’enveloppe, la version et le statut fourni par le prestataire. Distinguez envoi, consultation et signature ; confirmez l’achèvement à partir des preuves du prestataire.",
               "language": "en"
+            },
+            {
+              "name": "Poursuivez la revue du bail dans la collection immobilière",
+              "description": "Une fois la version confirmée par la personne chargée de la revue, revenez à la collection immobilière pour choisir les clauses du bail à vérifier dans le document d’origine.",
+              "href": "/zion-app-network/app/network-batch96-showcase-fr.html#property-resources",
+              "linkLabel": "Revenir aux ressources immobilières"
             }
           ]
         }
@@ -421,6 +445,12 @@
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Verfolgen Sie Vorgangskennung, Version und den beim Anbieter erfassten Status. Unterscheiden Sie versandt, angesehen und unterzeichnet; bestätigen Sie den Abschluss anhand der Anbieterbelege.",
               "language": "en"
+            },
+            {
+              "name": "Mietvertragsprüfung in der Immobilien-Sammlung fortsetzen",
+              "description": "Kehren Sie nach Bestätigung der Fassung durch die prüfende Person zur Immobilien-Sammlung zurück und wählen Sie, welche Mietvertragsklauseln Sie mit dem Original abgleichen.",
+              "href": "/zion-app-network/app/network-batch96-showcase-de.html#property-resources",
+              "linkLabel": "Zurück zu den Immobilien-Ressourcen"
             }
           ]
         }

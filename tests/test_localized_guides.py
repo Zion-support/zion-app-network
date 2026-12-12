@@ -398,6 +398,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(legal, locale, self.models)
                 self.assertIn('ENV-07', target.split('id="review-status"', 1)[1].split('</section>', 1)[0])
 
+    def test_signature_version_example_returns_to_the_local_lease_resources(self):
+        legal = next(g for g in self.models if g['id'] == 'legal-ops')
+        property_guide = next(g for g in self.models if g['id'] == 'real-estate')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                page = guides.render(legal, locale, self.models)
+                review = page.split('id="review-status"', 1)[1].split('</section>', 1)[0]
+                links = Page(review).find('a')
+                lang = guides.UI[locale]['lang']
+                self.assertEqual(links[-1],
+                                 {'href': guides.route(property_guide, locale) + '#property-resources',
+                                  'hreflang': lang})
+                self.assertEqual(len([a for a in links if 'esignature-flow-tracker/' in a['href']]), 1)
+                self.assertIn('ENV-07', review)
+                local_properties = guides.render(property_guide, locale, self.models)
+                self.assertIn('id="property-resources"', local_properties)
+                self.assertEqual(Page(local_properties).find('html')[0]['lang'], lang)
+
     def test_people_planning_opens_the_local_peak_staffing_example(self):
         people = next(g for g in self.models if g['id'] == 'people-energy')
         planning = next(g for g in self.models if g['id'] == 'calculator-planning')
