@@ -32,7 +32,9 @@ class LocalizedGuideTests(unittest.TestCase):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
         for family in ("agent-marketplace", "ai-stack-matcher", "implementation-vault",
-                       "geotopics", "vertical-trust", "sales-leadgen", "ai-sdr-multi-agent"):
+                       "geotopics", "vertical-trust", "sales-leadgen", "ai-sdr-multi-agent",
+                       "content-intelligence-geo-agent", "ai-recruiting-pipeline",
+                       "ai-customer-support", "ai-marketing-campaign"):
             stem = f"app-network-{family}-2026"
             routes = {lang: base + stem + suffix + ".html" for lang, suffix in locales.items()}
             for doc in ("README.md", "APPS_INDEX.md", "INTERLINKS-MASTER.md"):

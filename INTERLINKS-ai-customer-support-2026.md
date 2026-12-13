@@ -4,7 +4,7 @@ Master interlink map for the ai-customer-support cluster.
 
 ## Live hub & showcase
 
-- Hub: `app-network-ai-customer-support-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-ai-customer-support-2026.html`
+- Hub: `app-network-ai-customer-support-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-ai-customer-support-2026.html`
 - Repo: `zion-ai-customer-support` → `https://github.com/Zion-support/zion-ai-customer-support`
 
 ## App-cluster interlinks (internal)

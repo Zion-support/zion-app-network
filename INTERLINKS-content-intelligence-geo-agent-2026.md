@@ -4,7 +4,7 @@ Master interlink map for the content-intelligence-geo-agent cluster.
 
 ## Live hub & showcase
 
-- Hub: `app-network-content-intelligence-geo-agent-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html`
+- Hub: `app-network-content-intelligence-geo-agent-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026.html`
 - Repo: `zion-content-intelligence-geo-agent` → `https://github.com/Zion-support/zion-content-intelligence-geo-agent`
 
 ## App-cluster interlinks (internal)

@@ -4,7 +4,7 @@ Master interlink map for the ai-marketing-campaign cluster.
 
 ## Live hub & showcase
 
-- Hub: `app-network-ai-marketing-campaign-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-ai-marketing-campaign-2026.html`
+- Hub: `app-network-ai-marketing-campaign-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-ai-marketing-campaign-2026.html`
 - Repo: `zion-ai-marketing-campaign` → `https://github.com/Zion-support/zion-ai-marketing-campaign`
 
 ## App-cluster interlinks (internal)
