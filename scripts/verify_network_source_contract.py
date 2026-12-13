@@ -14,6 +14,8 @@ LANGUAGE_NAMES=['English','Português','Español','Français','Deutsch']
 OPERATIONS_CATALOG_COUNTS={'en':3,'pt-BR':3,'es':2,'fr':2,'de':2}
 OPERATIONS_NETWORK_LINKS={'pt-BR':('pt',2),'es':('es',1),'fr':('fr',1),'de':('de',1)}
 
+OPERATIONS_EVIDENCE_ANCHOR='sla-and-service-evidence'
+
 FAMILIES={
     'ops':[
         ('app-network-operations-reliability-2026.html','/zion-app-network/app-network-operations-reliability-2026.html'),
@@ -180,6 +182,15 @@ def verify(root:Path):
                     destination=Page(doc.read_text(encoding='utf-8'))
                     if destination.lang!=LANGS[i] or destination.ids.count(fragment)!=1:
                         errors.append(f'{filename}: wrong diagnostic baseline language or fragment in {path}')
+                    if page.ids.count(OPERATIONS_EVIDENCE_ANCHOR)!=1:
+                        errors.append(f'{filename}: missing unique SLA and service evidence anchor')
+                    returns=[(urljoin(SITE+diagnostic_baseline(LANGS[i]),href),lang)
+                             for href,_,lang,_ in destination.localized_links
+                             if 'app-network-operations-reliability-2026' in urlsplit(href).path]
+                    all_returns=[href for href in destination.links
+                                 if 'app-network-operations-reliability-2026' in urlsplit(href).path]
+                    if returns != [(expected+'#'+OPERATIONS_EVIDENCE_ANCHOR,LANGS[i])] or len(all_returns)!=1:
+                        errors.append(f'{path}: expected one same-language return to SLA and service evidence')
             if family=='ops' and LANGS[i] in OPERATIONS_NETWORK_LINKS:
                 locale,want=OPERATIONS_NETWORK_LINKS[LANGS[i]]
                 network_root=SITE+'/zion-app-network/'
