@@ -4,7 +4,7 @@ Master interlink map for the ai-recruiting-pipeline cluster, linking all apps an
 
 ## Live hub & showcase
 
-- Hub: `app-network-ai-recruiting-pipeline-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html`
+- Hub: `app-network-ai-recruiting-pipeline-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026.html`
 - Repo: `zion-ai-recruiting-pipeline` → `https://github.com/Zion-support/zion-ai-recruiting-pipeline`
 
 ## App-cluster interlinks (internal)

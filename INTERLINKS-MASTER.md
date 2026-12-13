@@ -342,8 +342,8 @@ New concept app — the intelligence layer for content strategy and AI search vi
 scanner vs competitors, GEO monitor across ChatGPT/Google AI Overviews/Claude/Gemini/Copilot/Perplexity, competitor
 benchmarking, content-gap brief generator, 5-language localization:
 
-- [zion-content-intelligence-geo-agent](https://github.com/Zion-support/zion-content-intelligence-geo-agent) ↔ [app-network-content-intelligence-geo-agent-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-content-intelligence-geo-agent-2026.md](INTERLINKS-content-intelligence-geo-agent-2026.md).
+- [zion-content-intelligence-geo-agent](https://github.com/Zion-support/zion-content-intelligence-geo-agent) ↔ [app-network-content-intelligence-geo-agent-2026.html](https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-content-intelligence-geo-agent-2026.md](INTERLINKS-content-intelligence-geo-agent-2026.md).
 
 ## 🤖 Batch 125 — AI SDR & Multi-Agent Lead Agent (2026-11-14)
 
@@ -359,8 +359,8 @@ Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-a
 New concept app — helpdesk automation: knowledge-grounded answers, ticket triage & routing, resolution, multilingual
 support (EN/PT-BR/ES/FR/DE), and human handoff with full conversation context preserved:
 
-- [zion-ai-customer-support](https://github.com/Zion-support/zion-ai-customer-support) ↔ [app-network-ai-customer-support-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-ai-customer-support-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-ai-customer-support-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-customer-support-2026.md](INTERLINKS-ai-customer-support-2026.md).
+- [zion-ai-customer-support](https://github.com/Zion-support/zion-ai-customer-support) ↔ [app-network-ai-customer-support-2026.html](https://ziontechgroup.com/zion-app-network/app-network-ai-customer-support-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-ai-customer-support-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-customer-support-2026.md](INTERLINKS-ai-customer-support-2026.md).
 
 ## 🌐 Batch 129 — AI Marketing Campaign Agent (2026-11-14)
 
@@ -368,16 +368,16 @@ New concept app — multi-agent marketing system: campaign lead agent plans, spe
 ad copy, repurposing) execute across channels, human approves brand-critical pieces. Cuts content time 60-80%,
 software costs 50-70%:
 
-- [zion-ai-marketing-campaign](https://github.com/Zion-support/zion-ai-marketing-campaign) ↔ [app-network-ai-marketing-campaign-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-ai-marketing-campaign-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-ai-marketing-campaign-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-marketing-campaign-2026.md](INTERLINKS-ai-marketing-campaign-2026.md).
+- [zion-ai-marketing-campaign](https://github.com/Zion-support/zion-ai-marketing-campaign) ↔ [app-network-ai-marketing-campaign-2026.html](https://ziontechgroup.com/zion-app-network/app-network-ai-marketing-campaign-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-ai-marketing-campaign-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-marketing-campaign-2026.md](INTERLINKS-ai-marketing-campaign-2026.md).
 
 ## 🤖 Batch 127 — AI Recruiting Pipeline Agent (2026-11-14)
 
 New concept app — end-to-end hiring automation: sourcing → conversational screening → interview scheduling → candidate
 engagement → ATS/CRM write-back, with recruiter-in-the-loop approvals — built for Zion's FE/technician hiring:
 
-- [zion-ai-recruiting-pipeline](https://github.com/Zion-support/zion-ai-recruiting-pipeline) ↔ [app-network-ai-recruiting-pipeline-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-recruiting-pipeline-2026.md](INTERLINKS-ai-recruiting-pipeline-2026.md).
+- [zion-ai-recruiting-pipeline](https://github.com/Zion-support/zion-ai-recruiting-pipeline) ↔ [app-network-ai-recruiting-pipeline-2026.html](https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-recruiting-pipeline-2026.md](INTERLINKS-ai-recruiting-pipeline-2026.md).
 
 ## 🌐 Batch 130 — AI Sales Outreach & Multi-Channel Engagement (2026-11-14)
 

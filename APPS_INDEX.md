@@ -557,7 +557,7 @@ content-gap brief generator, 5-language localization:
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-content-intelligence-geo-agent](https://github.com/Zion-support/zion-content-intelligence-geo-agent) | Content-intelligence scanner, GEO visibility monitor, competitor benchmarking, content-gap brief generator, 5-language localization | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html) |
+| [zion-content-intelligence-geo-agent](https://github.com/Zion-support/zion-content-intelligence-geo-agent) | Content-intelligence scanner, GEO visibility monitor, competitor benchmarking, content-gap brief generator, 5-language localization | [Planning](https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026.html) |
 
 ## 🤖 Batch 11b — Data, AI & Reliability Cluster (2026-11-15)
 
@@ -579,7 +579,7 @@ engagement → ATS/CRM write-back, with recruiter-in-the-loop approvals — buil
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-ai-recruiting-pipeline](https://github.com/Zion-support/zion-ai-recruiting-pipeline) | Sourcing, conversational screening, interview scheduling, candidate engagement, ATS/CRM write-back, pipeline analytics | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html) |
+| [zion-ai-recruiting-pipeline](https://github.com/Zion-support/zion-ai-recruiting-pipeline) | Sourcing, conversational screening, interview scheduling, candidate engagement, ATS/CRM write-back, pipeline analytics | [Planning](https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026.html) |
 
 ## 🌐 Batch 128 — AI Customer Support Agent (2026-11-14)
 
@@ -588,7 +588,7 @@ support (EN/PT-BR/ES/FR/DE), and human handoff with full conversation context pr
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-ai-customer-support](https://github.com/Zion-support/zion-ai-customer-support) | Knowledge-grounded agent, ticket triage & routing, resolution, 5-language support, human handoff, support analytics | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-customer-support-2026.html) |
+| [zion-ai-customer-support](https://github.com/Zion-support/zion-ai-customer-support) | Knowledge-grounded agent, ticket triage & routing, resolution, 5-language support, human handoff, support analytics | [Planning](https://ziontechgroup.com/zion-app-network/app-network-ai-customer-support-2026.html) |
 
 ## 🌐 Batch 129 — AI Marketing Campaign Agent (2026-11-14)
 
@@ -598,7 +598,7 @@ software costs 50-70%:
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-ai-marketing-campaign](https://github.com/Zion-support/zion-ai-marketing-campaign) | Campaign lead, content generation, repurposing, SEO & metadata, social media, competitive monitoring | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-marketing-campaign-2026.html) |
+| [zion-ai-marketing-campaign](https://github.com/Zion-support/zion-ai-marketing-campaign) | Campaign lead, content generation, repurposing, SEO & metadata, social media, competitive monitoring | [Planning](https://ziontechgroup.com/zion-app-network/app-network-ai-marketing-campaign-2026.html) |
 
 ## 🤖 Batch 130 — AI Sales Outreach & Multi-Channel Engagement (2026-11-14)
 
