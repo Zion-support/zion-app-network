@@ -75,6 +75,7 @@ const fieldGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-
 const fieldGuideCases = [
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
+  ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-example'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
@@ -82,7 +83,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
     test(`Preserve ${section} across every language from ${sourceSuffix || 'English'}`, () => {
       const file = `${family}${sourceSuffix}.html`;
       const page = fs.readFileSync(path.join(root, file), 'utf8');
-      const nav = page.match(new RegExp(`<nav data-field-guide-fragment="${section}"[^>]*>(.*?)</nav>`, 's'))[1];
+      const nav = page.match(new RegExp(`<nav\\s[^>]*\\bdata-field-guide-fragment="${section}"[^>]*>(.*?)</nav>`, 's'))[1];
       const original = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
       assert.equal(original.length, 5);
       assert.deepEqual(original.map((href) => href.split('/').pop()), suffixes.map((s) => `${family}${s}.html`));

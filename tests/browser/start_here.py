@@ -56,7 +56,7 @@ class StartHereBrowserTests(unittest.TestCase):
             ):
                 name = f"{filename}{suffix}.html"
                 tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
-        for name in ("app-selection-evidence-scorecard-2026.js",):
+        for name in ("app-selection-evidence-scorecard-2026.js", "assets/preserve-field-guide-fragments.js"):
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
 
         def serve(route):
@@ -152,6 +152,29 @@ class StartHereBrowserTests(unittest.TestCase):
                         "href", url
                     )
 
+
+    def test_language_switch_keeps_the_local_discovery_example_in_focus(self):
+        page = self.page
+        fragment = "#discovery-scope-example"
+        names = list(LOCALES)
+        for origin, destination in zip(names, names[1:] + names[:1]):
+            with self.subTest(origin=origin, destination=destination):
+                source_suffix = LOCALES[origin][0]
+                target_suffix = LOCALES[destination][0]
+                source = f"{ORIGIN}{GUIDE_ROOT}app-to-pilot-paths-2026{source_suffix}.html"
+                filename = f"app-to-pilot-paths-2026{target_suffix}.html"
+                target = ORIGIN + GUIDE_ROOT + filename
+                response = page.goto(source + fragment)
+                self.assertEqual(response.status, 200)
+                select_language = page.locator(f'nav.lang a[hreflang="{destination}"]')
+                expect(select_language).to_have_attribute("href", filename + fragment)
+                select_language.press("Enter")
+                expect(page).to_have_url(target + fragment)
+                expect(page.locator("html")).to_have_attribute("lang", destination)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", target)
+                expect(page.locator("section#discovery-scope-example")).to_be_focused()
+                page.goto(source + "#pilot-acceptance-example")
+                expect(select_language).to_have_attribute("href", filename)
 
     def test_discovery_links_focus_the_same_language_worked_example(self):
         page = self.page
