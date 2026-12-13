@@ -40,6 +40,9 @@ def html(family,i):
         catalog=mod.catalog_prefix(lang)+'/apps-network/'
         links+=''.join(f'<a href="{catalog}">App catalog {j}</a>'
                        for j in range(mod.OPERATIONS_CATALOG_COUNTS[lang]))
+    if family=='ops':
+        lang=mod.LANGS[i]
+        links+=f'<a href="{mod.diagnostic_baseline(lang)}" hreflang="{lang}">Diagnostic baseline</a>'
     links+=f'<a href="{other_route}">Sibling</a>'
     return f'<html lang="{mod.LANGS[i]}"><head><link rel="canonical" href="{mod.SITE}{route}">{alts}</head><body><h1>{family} {mod.LANGS[i]}</h1>{links}</body></html>'
 
@@ -52,7 +55,35 @@ class SourceContractTests(TestCase):
                 if mutate:
                     body=mutate(family,i,filename,body)
                 (root/filename).write_text(body,encoding='utf-8')
+        for lang in mod.LANGS:
+            path=mod.diagnostic_baseline(lang).split('/')[-1].split('#',1)[0]
+            (root/path).write_text(f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2></html>',
+                                   encoding='utf-8')
         return td,root
+    def test_operations_rejects_wrong_diagnostic_locale_and_missing_fragment(self):
+        for lang in mod.LANGS:
+            with self.subTest(locale=lang):
+                target=mod.diagnostic_baseline(lang)
+                other=mod.diagnostic_baseline('en' if lang!='en' else 'es')
+                def mutate(family,i,filename,body):
+                    if family=='ops' and mod.LANGS[i]==lang:
+                        return body.replace(target,other)
+                    return body
+                td,root=self.fixture(mutate)
+                try:
+                    self.assertTrue(any('expected one same-language diagnostic baseline link' in e
+                                        for e in mod.verify(root)))
+                finally:
+                    td.cleanup()
+                td,root=self.fixture()
+                try:
+                    dest=root/target.split('/')[-1].split('#',1)[0]
+                    dest.write_text(f'<html lang="{lang}"><h2>Baseline</h2></html>',encoding='utf-8')
+                    self.assertTrue(any('wrong diagnostic baseline language or fragment' in e
+                                        for e in mod.verify(root)))
+                finally:
+                    td.cleanup()
+
     def test_valid_family_passes(self):
         td,root=self.fixture()
         try: self.assertEqual(mod.verify(root),[])

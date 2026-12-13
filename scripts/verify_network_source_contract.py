@@ -41,11 +41,14 @@ class Page(HTMLParser):
         self.localized_links=[]
         self.current_languages=[]
         self.language_fragment=None
+        self.ids=[]
         self.h1=[]
         self.in_h1=False
         self.feed(text)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if a.get('id'):
+            self.ids.append(a['id'])
         if tag=='html':
             self.lang=a.get('lang','')
         elif tag=='a' and a.get('href'):
@@ -85,6 +88,10 @@ def localized_discovery(i):
 
 def catalog_prefix(lang):
     return '' if lang=='en' else '/'+('pt' if lang=='pt-BR' else lang)
+
+def diagnostic_baseline(lang):
+    suffix = catalog_prefix(lang).replace('/', '-')
+    return f'/zion-app-network/app-network-operations-diagnostic-2026{suffix}.html#diagnostic-baseline-title'
 
 def verify(root:Path):
     errors=[]
@@ -157,6 +164,22 @@ def verify(root:Path):
                 count=OPERATIONS_CATALOG_COUNTS[LANGS[i]]
                 if catalog_links != [catalog]*count:
                     errors.append(f'{filename}: expected {count} full same-language catalog links to {catalog}')
+            if family=='ops':
+                target=SITE+diagnostic_baseline(LANGS[i])
+                basename='app-network-operations-diagnostic-2026'
+                actual=[(urljoin(expected,href),lang) for href,_,lang,_ in page.localized_links
+                        if basename in urlsplit(href).path]
+                all_diagnostic_links=[href for href in page.links if basename in urlsplit(href).path]
+                if actual != [(target,LANGS[i])] or len(all_diagnostic_links)!=1:
+                    errors.append(f'{filename}: expected one same-language diagnostic baseline link to {target}')
+                path, fragment=diagnostic_baseline(LANGS[i]).removeprefix('/zion-app-network/').split('#',1)
+                doc=root/path
+                if not doc.is_file():
+                    errors.append(f'{filename}: missing diagnostic baseline destination {path}')
+                else:
+                    destination=Page(doc.read_text(encoding='utf-8'))
+                    if destination.lang!=LANGS[i] or destination.ids.count(fragment)!=1:
+                        errors.append(f'{filename}: wrong diagnostic baseline language or fragment in {path}')
             if family=='ops' and LANGS[i] in OPERATIONS_NETWORK_LINKS:
                 locale,want=OPERATIONS_NETWORK_LINKS[LANGS[i]]
                 network_root=SITE+'/zion-app-network/'
