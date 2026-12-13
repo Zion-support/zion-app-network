@@ -99,6 +99,25 @@ class ScorecardContract(unittest.TestCase):
                 self.assertEqual(page.anchors["/"], 0)
                 self.assertTrue((ROOT / ("app-to-pilot-paths-2026" + suffix + ".html")).is_file())
 
+    def test_first_criterion_links_to_the_localized_discovery_scope_example(self):
+        for lang, suffix in LOCALES:
+            with self.subTest(locale=lang):
+                source = (ROOT / (NAME + suffix + ".html")).read_text(encoding="utf-8")
+                filename = "app-to-pilot-paths-2026" + suffix + ".html"
+                anchor = "discovery-scope-example"
+                href = BASE + filename + "#" + anchor
+                page = Page(source)
+                self.assertEqual(page.anchors[href], 1)
+                self.assertEqual(source.count('id="criterion-0-example"'), 1)
+                criterion_end = source.index("</select>", source.index('id="criterion-0"'))
+                prompt = source[criterion_end:source.index('for="criterion-1"')]
+                self.assertIn('id="criterion-0-example"', prompt)
+                self.assertIn(f'<a href="{href}" hreflang="{lang}">', prompt)
+                target = (ROOT / filename).read_text(encoding="utf-8")
+                self.assertEqual(Page(target).lang, lang)
+                self.assertEqual(target.count(f'id="{anchor}"'), 1)
+                self.assertIn(f'id="{anchor}" tabindex="-1"', target)
+
     def test_client_script_is_local_only(self):
         code = (ROOT / (NAME + ".js")).read_text(encoding="utf-8")
         for forbidden in ("fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage", "eval("):
