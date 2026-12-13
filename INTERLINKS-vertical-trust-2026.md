@@ -4,7 +4,7 @@ Master interlink map for the vertical trust cluster, linking all apps and the li
 
 ## Live hub & showcase
 
-- Hub: `app-network-vertical-trust-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html`
+- Hub: `app-network-vertical-trust-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026.html`
 - Repo: `zion-vertical-trust` → `https://github.com/Zion-support/zion-vertical-trust`
 
 ## App-cluster interlinks (internal)

@@ -306,13 +306,13 @@ Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-s
 
 ## 🌐 GEO Topic Clusters & AI Search Visibility (2026-11-14)
 New themed cluster — pillar content engine + FAQ + comparison scorecards + GEO audit (SEO/AI visibility):
-- [zion-geo-topics](https://github.com/Zion-support/zion-geo-topics) ↔ [app-network-geotopics-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-geotopics-2026.md](INTERLINKS-geotopics-2026.md).
+- [zion-geo-topics](https://github.com/Zion-support/zion-geo-topics) ↔ [app-network-geotopics-2026.html](https://ziontechgroup.com/zion-app-network/app-network-geotopics-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-geotopics-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-geotopics-2026.md](INTERLINKS-geotopics-2026.md).
 
 ## 🏛️ Vertical Trust & Regulated-Industry AI Agents (2026-11-14)
 New themed cluster — compliance rule index + audit-trail runbook + human-approval workflow + data-residency controls for regulated verticals (financial services, healthcare, legal, government):
-- [zion-vertical-trust](https://github.com/Zion-support/zion-vertical-trust) ↔ [app-network-vertical-trust-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-vertical-trust-2026.md](INTERLINKS-vertical-trust-2026.md).
+- [zion-vertical-trust](https://github.com/Zion-support/zion-vertical-trust) ↔ [app-network-vertical-trust-2026.html](https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-vertical-trust-2026.md](INTERLINKS-vertical-trust-2026.md).
 
 ## 📣 Batch 123 — AI Sales & Lead-Gen Specialist (2026-11-14)
 
@@ -322,8 +322,8 @@ drafts CRM + personalised outreach, and hands off to the agent marketplace and i
 & technicians.
 
 - [zion-sales-leadgen](https://github.com/Zion-support/zion-sales-leadgen) ↔
-  [app-network-sales-leadgen-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-sales-leadgen-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-sales-leadgen-2026.html
+  [app-network-sales-leadgen-2026.html](https://ziontechgroup.com/zion-app-network/app-network-sales-leadgen-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-sales-leadgen-2026.html
 (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-sales-leadgen-2026.md](INTERLINKS-sales-leadgen-2026.md).
 
 ## 🌐 Batch 124 — Multilingual Localization Hub (2026-11-14)
@@ -351,8 +351,8 @@ New concept app — free, always-online multi-agent orchestrator for account-bas
 writer (personalised, signal-calibrated) → sequencer → inbox/qualification → meeting booking + CRM sync (HubSpot) — for
 FE's & technicians:
 
-- [zion-ai-sdr-multi-agent](https://github.com/Zion-support/zion-ai-sdr-multi-agent) ↔ [app-network-ai-sdr-multi-agent-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-ai-sdr-multi-agent-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-ai-sdr-multi-agent-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-sdr-multi-agent-2026.md](INTERLINKS-ai-sdr-multi-agent-2026.md).
+- [zion-ai-sdr-multi-agent](https://github.com/Zion-support/zion-ai-sdr-multi-agent) ↔ [app-network-ai-sdr-multi-agent-2026.html](https://ziontechgroup.com/zion-app-network/app-network-ai-sdr-multi-agent-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-ai-sdr-multi-agent-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-sdr-multi-agent-2026.md](INTERLINKS-ai-sdr-multi-agent-2026.md).
 
 ## 🌐 Batch 128 — AI Customer Support Agent (2026-11-14)
 

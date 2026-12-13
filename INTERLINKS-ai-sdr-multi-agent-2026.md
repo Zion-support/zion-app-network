@@ -4,7 +4,7 @@ Master interlink map for the ai-sdr-multi-agent cluster, linking all apps and th
 
 ## Live hub & showcase
 
-- Hub: `app-network-ai-sdr-multi-agent-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-ai-sdr-multi-agent-2026.html`
+- Hub: `app-network-ai-sdr-multi-agent-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-ai-sdr-multi-agent-2026.html`
 - Repo: `zion-ai-sdr-multi-agent` → `https://github.com/Zion-support/zion-ai-sdr-multi-agent`
 
 ## App-cluster interlinks (internal)
