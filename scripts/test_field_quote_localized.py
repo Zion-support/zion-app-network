@@ -267,7 +267,9 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     link for link in tags.links if "field-visit-handoff-2026" in link
                 ]
                 target = expected + "#checklist-title"
-                self.assertEqual(handoff_links, [target])
+                assisted = expected + "#assisted-installation"
+                self.assertEqual(handoff_links, [assisted, target])
+                self.assertIn({"href": assisted, "hreflang": lang}, tags.link_attributes)
                 self.assertIn({"href": target, "hreflang": lang}, tags.link_attributes)
                 handoff = Tags()
                 handoff.feed((ROOT / expected).read_text(encoding="utf-8"))

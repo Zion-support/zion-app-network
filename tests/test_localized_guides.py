@@ -1831,10 +1831,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.route(request, locale) + '#prepare-quote'
                 self.assertEqual(Page(example).find('a'), [
                     {'href': target, 'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'field-visit-handoff-2026{suffix}.html#assisted-installation',
+                     'hreflang': guides.UI[locale]['lang']},
                 ])
                 destination = (ROOT / guides.local_path(request, locale)).read_text()
                 self.assertIn('id="prepare-quote"', destination)
                 self.assertEqual(Page(destination).find('html')[0]['lang'], guides.UI[locale]['lang'])
+
+    def test_quote_cost_example_links_to_the_local_second_technician_handoff(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                worksheet = f'field-quote-readiness-2026{suffix}.html'
+                source = (ROOT / worksheet).read_text(encoding='utf-8')
+                block = source.split('id="quote-cost-evidence-example"', 1)[1].split('</section>', 1)[0]
+                handoff = f'field-visit-handoff-2026{suffix}.html'
+                href = handoff + '#assisted-installation'
+                self.assertEqual([a for a in Page(block).find('a') if a['href'] == href],
+                                 [{'href': href, 'hreflang': lang}])
+                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                target = (ROOT / handoff).read_text(encoding='utf-8')
+                self.assertEqual(Page(target).find('html')[0]['lang'], lang)
+                self.assertEqual([tag for tag, attrs in Page(target).tags
+                                  if attrs.get('id') == 'assisted-installation'], ['h2'])
+                example = target.split('aria-labelledby="assisted-installation"', 1)[1].split('</section>', 1)[0]
+                return_href = f'{guides.ORIGIN}/zion-app-network/{worksheet}#quote-cost-evidence-example'
+                self.assertEqual(Page(example).find('a'), [{'href': return_href, 'hreflang': lang}])
 
     def test_catalog_replaces_retired_agent_article_with_local_pilot_privacy_checklist(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
