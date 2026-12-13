@@ -144,7 +144,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find("html")[0]["lang"], lang)
                 self.assertEqual(sum(x.get("id") == "sample-handoff" for x in target.find("h2")), 1)
                 self.assertIn("https://ziontechgroup.com/voice-field-automation/", [a["href"] for a in page.find("a")])
-                self.assertIn("https://ziontechgroup.com/discovery/", [a["href"] for a in page.find("a")])
+                discovery_path = "/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
+                discovery_links = [a["href"] for a in page.find("a") if "/discovery/" in a.get("href", "")]
+                self.assertEqual(discovery_links, ["https://ziontechgroup.com" + discovery_path])
                 self.assertNotIn("40%", report.read_text())
 
     def test_governance_showcases_bind_language_navigation_and_canonical_to_real_files(self):
