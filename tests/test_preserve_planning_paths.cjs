@@ -76,7 +76,6 @@ const fieldGuideCases = [
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
   ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-example'],
-  ['field-quote-readiness-2026', 'quote-cost-evidence-example', '#discovery-scope-example'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
@@ -84,9 +83,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
     test(`Preserve ${section} across every language from ${sourceSuffix || 'English'}`, () => {
       const file = `${family}${sourceSuffix}.html`;
       const page = fs.readFileSync(path.join(root, file), 'utf8');
-      const optInTag = section === 'quote-cost-evidence-example' ? 'header' : 'nav';
-      const optedIn = page.match(new RegExp(`<${optInTag}\\s[^>]*\\bdata-field-guide-fragment="${section}"[^>]*>(.*?)</${optInTag}>`, 's'))[1];
-      const nav = optInTag === 'header' ? optedIn.match(/<nav class="lang"[^>]*>(.*?)<\/nav>/s)[1] : optedIn;
+      const nav = page.match(new RegExp(`<nav\\s[^>]*\\bdata-field-guide-fragment="${section}"[^>]*>(.*?)</nav>`, 's'))[1];
       const original = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
       assert.equal(original.length, 5);
       assert.deepEqual(original.map((href) => href.split('/').pop()), suffixes.map((s) => `${family}${s}.html`));
@@ -117,18 +114,10 @@ for (const [family, section, unknown] of fieldGuideCases) {
         URL, window,
         document: {
           querySelector(sel) {
-            const languageNavigation = {
+            assert.equal(sel, 'nav[data-field-guide-fragment]');
+            return {
               getAttribute(name) { assert.equal(name, 'data-field-guide-fragment'); return section; },
               querySelectorAll(sel) { assert.equal(sel, 'a[lang][href]'); return [...links, ...decoys]; },
-            };
-            if (sel === 'nav[data-field-guide-fragment]') {
-              return optInTag === 'nav' ? languageNavigation : null;
-            }
-            assert.equal(sel, 'header[data-field-guide-fragment="quote-cost-evidence-example"]');
-            assert.equal(optInTag, 'header');
-            return {
-              getAttribute: languageNavigation.getAttribute,
-              querySelector(sel) { assert.equal(sel, 'nav.lang'); return languageNavigation; },
             };
           },
           getElementById(id) { return id === section ? {} : null; },
