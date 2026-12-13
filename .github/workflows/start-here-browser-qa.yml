@@ -4,12 +4,20 @@ name: Start Here browser QA
   pull_request:
     paths:
       - 'app-network-start-here-2026*.html'
+      - 'app-selection-evidence-scorecard-2026*.html'
+      - 'app-selection-evidence-scorecard-2026.js'
+      - 'app-network-consolidated-2026-10-23*.html'
+      - 'app-to-pilot-paths-2026*.html'
       - 'tests/browser/start_here.py'
       - '.github/workflows/start-here-browser-qa.yml'
   push:
     branches: [main]
     paths:
       - 'app-network-start-here-2026*.html'
+      - 'app-selection-evidence-scorecard-2026*.html'
+      - 'app-selection-evidence-scorecard-2026.js'
+      - 'app-network-consolidated-2026-10-23*.html'
+      - 'app-to-pilot-paths-2026*.html'
       - 'tests/browser/start_here.py'
       - '.github/workflows/start-here-browser-qa.yml'
 
@@ -30,5 +38,5 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/start-here-qa"
           "$RUNNER_TEMP/start-here-qa/bin/python" -m pip install playwright==1.62.0
           "$RUNNER_TEMP/start-here-qa/bin/python" -m playwright install --with-deps chromium
-      - name: Exercise five localized guides in Chromium
+      - name: Exercise localized guides and Discovery focus in Chromium
         run: '"$RUNNER_TEMP/start-here-qa/bin/python" tests/browser/start_here.py'
