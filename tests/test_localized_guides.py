@@ -1312,6 +1312,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 related = f'field-documentation-readiness{suffix}.html'
                 block = page.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
                 self.assertEqual(Page(block).find('a'), [
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#departure-example-title', 'hreflang': lang},
                     {'href': f'app-network-start-here-2026{suffix}.html#operational-evidence-step', 'hreflang': lang},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
                     {'href': f'{related}#pedido-titulo', 'hreflang': lang},
@@ -1321,6 +1322,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
                 self.assertEqual([h for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
                                  [{'id': 'pedido-titulo'}])
+
+    def test_pending_acceptance_opens_the_local_field_departure_example(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                html = source.read_text(encoding='utf-8')
+                example = html.split('id="acceptance-pending-example"', 1)[1].split(
+                    f'app-network-start-here-2026{suffix}.html#operational-evidence-step', 1
+                )[0].split('</dl>', 1)[1]
+                destination = f'field-service-completion-pack-2026{suffix}.html'
+                href = destination + '#departure-example-title'
+                self.assertEqual(Page(example).find('a'), [{'href': href, 'hreflang': lang}])
+                self.assertEqual([a['href'] for a in Page(html).find('a')].count(href), 1)
+                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                anchors = [(tag, attrs) for tag, attrs in target.tags
+                           if attrs.get('id') == 'departure-example-title']
+                self.assertEqual([tag for tag, _ in anchors], ['h3'])
+                backlink = source.name + '#acceptance-pending-example'
+                self.assertIn(backlink, [a['href'] for a in target.find('a')])
 
     def test_written_evidence_request_returns_to_the_local_closeout_checks(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -1570,6 +1593,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
                 self.assertEqual(Page(closure).find('a'), [
+                    {'href': report_name + '#departure-example-title', 'hreflang': lang},
                     {'href': f'app-network-start-here-2026{suffix}.html#operational-evidence-step', 'hreflang': lang},
                     {'href': report_name + '#report', 'hreflang': lang},
                     {'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': lang},

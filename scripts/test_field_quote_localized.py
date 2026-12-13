@@ -386,7 +386,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 checklist.feed((ROOT / checklist_name).read_text(encoding="utf-8"))
                 self.assertEqual(checklist.html_lang, lang)
                 report_links = [link for link in checklist.links if "field-service-completion-pack-2026" in link]
-                self.assertEqual(report_links, [expected])
+                self.assertEqual(report_links, [report_name + "#departure-example-title", expected])
                 report = Tags()
                 report.feed((ROOT / report_name).read_text(encoding="utf-8"))
                 self.assertEqual(report.html_lang, lang)
