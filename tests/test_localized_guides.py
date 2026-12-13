@@ -1977,6 +1977,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_field_completion_step_opens_local_datacenter_review(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        request = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(field, locale, self.models)
+                practice = html.split('id="practice"', 1)[1].split('</section>', 1)[0]
+                steps = practice.split('<ol class="steps">', 1)[1].split('<li>')[1:]
+                self.assertEqual(len(steps), 3)
+                href = guides.route(request, locale) + '#review-handoff'
+                expected = [{'href': href, 'hreflang': guides.UI[locale]['lang']}]
+                self.assertEqual(Page(steps[-1]).find('a'), expected)
+                self.assertEqual([a for a in Page(html).find('a') if a.get('href') == href], expected)
+                target = Page((ROOT / guides.local_path(request, locale)).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == 'review-handoff'],
+                                 ['review-handoff'])
+
     def test_datacenter_request_first_pt_step_links_to_the_copyable_email_template(self):
         guide = next(g for g in self.models if g['id'] == 'service-request')
         target = '/pt/guias/preparar-chamado-de-campo/#modelo'

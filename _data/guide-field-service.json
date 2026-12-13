@@ -259,7 +259,11 @@
         },
         {
           "title": "Close with reviewed results",
-          "body": "Record actual timestamps, expected and observed test results, exceptions and open items. Keep technician completion separate from written client acceptance, and assign an owner to anything still pending."
+          "body": "Record actual timestamps, expected and observed test results, exceptions and open items. Keep technician completion separate from written client acceptance, and assign an owner to anything still pending.",
+          "link": {
+            "label": "Review the datacenter handoff and acceptance",
+            "href": "/zion-app-network/datacenter-service-request-guide-2026.html#review-handoff"
+          }
         }
       ],
       "example": {
@@ -521,7 +525,11 @@
         },
         {
           "title": "Conclua com resultados revisados",
-          "body": "Registre horários reais, resultados esperados e observados dos testes, exceções e pendências. Separe a conclusão relatada pelo técnico do aceite escrito do cliente e atribua um responsável a cada item aberto."
+          "body": "Registre horários reais, resultados esperados e observados dos testes, exceções e pendências. Separe a conclusão relatada pelo técnico do aceite escrito do cliente e atribua um responsável a cada item aberto.",
+          "link": {
+            "label": "Revise a passagem e o aceite no datacenter",
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#review-handoff"
+          }
         }
       ],
       "example": {
@@ -782,7 +790,11 @@
         },
         {
           "title": "Cierre con resultados revisados",
-          "body": "Registre horarios reales, resultados esperados y observados, excepciones y cuestiones abiertas. Distinga la finalización informada por el técnico de la aceptación escrita del cliente y asigne un responsable a cada pendiente."
+          "body": "Registre horarios reales, resultados esperados y observados, excepciones y cuestiones abiertas. Distinga la finalización informada por el técnico de la aceptación escrita del cliente y asigne un responsable a cada pendiente.",
+          "link": {
+            "label": "Revise el traspaso y la aceptación en el centro de datos",
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#review-handoff"
+          }
         }
       ],
       "example": {
@@ -1043,7 +1055,11 @@
         },
         {
           "title": "Clôturer avec des résultats vérifiés",
-          "body": "Consignez horaires réels, résultats attendus et observés, exceptions et questions ouvertes. Séparez l’achèvement signalé par le technicien de l’acceptation écrite du client et attribuez un responsable à chaque point en attente."
+          "body": "Consignez horaires réels, résultats attendus et observés, exceptions et questions ouvertes. Séparez l’achèvement signalé par le technicien de l’acceptation écrite du client et attribuez un responsable à chaque point en attente.",
+          "link": {
+            "label": "Vérifier le transfert et l’acceptation en centre de données",
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#review-handoff"
+          }
         }
       ],
       "example": {
@@ -1304,7 +1320,11 @@
         },
         {
           "title": "Mit geprüften Ergebnissen abschließen",
-          "body": "Erfassen Sie tatsächliche Zeiten, erwartete und beobachtete Testergebnisse, Ausnahmen und offene Punkte. Trennen Sie den Technikerabschluss von der schriftlichen Kundenabnahme und benennen Sie Verantwortliche für verbleibende Aufgaben."
+          "body": "Erfassen Sie tatsächliche Zeiten, erwartete und beobachtete Testergebnisse, Ausnahmen und offene Punkte. Trennen Sie den Technikerabschluss von der schriftlichen Kundenabnahme und benennen Sie Verantwortliche für verbleibende Aufgaben.",
+          "link": {
+            "label": "Übergabe und Abnahme im Rechenzentrum prüfen",
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#review-handoff"
+          }
         }
       ],
       "example": {
