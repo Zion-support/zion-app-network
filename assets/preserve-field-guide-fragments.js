@@ -4,6 +4,7 @@
   const fragmentByGuide = new Map([
     ['equipment-destination-example', /^equipment-lifecycle-decision-guide-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['sample-handoff', /^field-visit-handoff-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
+    ['discovery-scope-example', /^app-to-pilot-paths-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
   ]);
   const navigation = document.querySelector('nav[data-field-guide-fragment]');
   const sectionId = navigation?.getAttribute('data-field-guide-fragment');
