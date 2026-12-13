@@ -1166,8 +1166,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 filename = f'app-to-pilot-paths-2026{suffix}.html'
                 guide = f'{guides.ORIGIN}/zion-app-network/{filename}'
                 call_to_action = {'href': guide + '#pilot-readiness-gap', 'hreflang': lang}
+                privacy = {'href': guide + '#pilot-privacy-title', 'hreflang': lang}
                 self.assertEqual([a for a in Page(before_score).find('a')
-                                  if a['href'].startswith(guide)], [call_to_action])
+                                  if a['href'].startswith(guide)], [call_to_action, privacy])
                 page = Page(html)
                 self.assertEqual(page.find('a').count(call_to_action), 1)
                 self.assertIn({'href': guide, 'hreflang': lang}, page.find('a'))
@@ -1176,6 +1177,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([s['id'] for s in target.find('section')
                                   if s.get('id') == 'pilot-readiness-gap'], ['pilot-readiness-gap'])
+
+    def test_scorecard_privacy_opens_the_local_checklist_before_scoring(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'app-selection-evidence-scorecard-2026{suffix}.html').read_text(encoding='utf-8')
+                marker = 'id="scorecard-pilot-example"'
+                self.assertEqual(source.count(marker), 1)
+                self.assertLess(source.index(marker), source.index('id="scorecard-form"'))
+                prompt = source.split(marker, 1)[1].split('</p>', 1)[0]
+                filename = f'app-to-pilot-paths-2026{suffix}.html'
+                href = f'{guides.ORIGIN}/zion-app-network/{filename}#pilot-privacy-title'
+                self.assertEqual([a for a in Page(prompt).find('a') if a['href'] == href],
+                                 [{'href': href, 'hreflang': lang}])
+                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([tag for tag, attrs in target.tags if attrs.get('id') == 'pilot-privacy-title'],
+                                 ['h2'])
 
     def test_app_to_pilot_has_a_localized_keyboard_section_index(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
