@@ -1977,6 +1977,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_datacenter_request_first_pt_step_links_to_the_copyable_email_template(self):
+        guide = next(g for g in self.models if g['id'] == 'service-request')
+        target = '/pt/guias/preparar-chamado-de-campo/#modelo'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(guide, locale, self.models)
+                practice = html.split('id="practice"', 1)[1].split('</section>', 1)[0]
+                first_step = practice.split('<ol class="steps"><li>', 1)[1].split('</li>', 1)[0]
+                matches = [a for a in Page(html).find('a') if a.get('href') == target]
+                if locale == 'pt':
+                    self.assertEqual(matches, [{'href': target, 'hreflang': 'pt-BR'}])
+                    self.assertEqual(Page(first_step).find('a'), matches)
+                    self.assertIn('>Copie o modelo de e-mail</a>', first_step)
+                else:
+                    self.assertEqual(matches, [])
+
     def test_datacenter_intake_opens_the_local_equipment_availability_example(self):
         guide = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}

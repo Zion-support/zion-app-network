@@ -93,7 +93,14 @@ def render(guide, locale, guides):
             cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
         sections.append(f'<section class="section" id="{esc(section["id"])}" aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}<div class="grid">{"".join(cards)}</div></section>')
-    steps = ''.join(f'<li><h3>{esc(s["title"])}</h3><p>{esc(s["body"])}</p></li>' for s in c['steps'])
+    def render_step(step):
+        resource = step.get('link')
+        action = ''
+        if resource:
+            action = '<p>' + link(resource['href'], resource['label'], f' hreflang="{esc(u["lang"])}"') + '</p>'
+        return f'<li><h3>{esc(step["title"])}</h3><p>{esc(step["body"])}</p>{action}</li>'
+
+    steps = ''.join(render_step(step) for step in c['steps'])
     # A staged family can link outward without rewriting every existing guide.
     related_ids = set(guide.get('relatedGuideIds', []))
     related = ''.join(link(route(g,locale),g['locales'][locale]['title']) for g in guides if g['id'] != guide['id'] and (g.get('showInRelatedGuides', True) or g['id'] in related_ids))
