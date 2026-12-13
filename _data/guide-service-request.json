@@ -314,7 +314,11 @@
       "steps": [
         {
           "title": "Escreva um resumo que outra pessoa consiga revisar",
-          "body": "Registre: resultado solicitado; tipo de serviço; local e modelo/quantidade dos equipamentos; impacto e evidências; trabalho permitido e exclusões; janela proposta com fuso horário; responsáveis técnico e de aprovação. Marque cada informação ausente como pendente e atribua a próxima ação."
+          "body": "Registre: resultado solicitado; tipo de serviço; local e modelo/quantidade dos equipamentos; impacto e evidências; trabalho permitido e exclusões; janela proposta com fuso horário; responsáveis técnico e de aprovação. Marque cada informação ausente como pendente e atribua a próxima ação.",
+          "link": {
+            "label": "Copie o modelo de e-mail",
+            "href": "/pt/guias/preparar-chamado-de-campo/#modelo"
+          }
         },
         {
           "title": "Confirme os pré-requisitos práticos",
