@@ -146,6 +146,7 @@ CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#
 
 def assemble(lang):
     body = BODY[lang]
+    discovery_path = '/discovery/' if lang == 'pt' else f'/{lang}/discovery/'
     al = alternate_links()
     cards_groups = [body['cards'][:3], body['cards'][3:6], body['cards'][6:9]]
     labels = ['🎯 Readiness & Evaluation', '📋 Audit Evidence & Compliance', '⚡ Safety Enforcement (New)', '🆕 Newly Published (Open Source)']
@@ -153,7 +154,7 @@ def assemble(lang):
     for grp, label in zip(cards_groups, labels):
         gh = ''.join(f'<div class="card"><h3>{h}</h3><p>{d}</p><a href="{live}">Live app →</a> · <a href="{repo}">Repo</a></div>' for h, d, live, repo in grp)
         section_html += f'<section><h2>{label}</h2><div class="cards">{gh}</div></section>'
-    disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="https://ziontechgroup.com/discovery/">{body["discovery_cta1"]}</a><a class="cta alt" href="https://ziontechgroup.com/zion-app-network/">{body["discovery_cta2"]}</a></div>'
+    disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="https://ziontechgroup.com{discovery_path}">{body["discovery_cta1"]}</a><a class="cta alt" href="https://ziontechgroup.com/zion-app-network/">{body["discovery_cta2"]}</a></div>'
     closing = '<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-governance-trust-2026.md">Spotlight doc</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH114-GOVERNANCE.md">Batch rollup</a></p>'
     footer = '<footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>'
     page = f'''<!DOCTYPE html>

@@ -28,6 +28,19 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_featured_showcases_open_the_same_language_free_discovery(self):
+        families = ("governance-trust", "saas-optimization", "operations-diagnostic")
+        suffixes = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
+        for family in families:
+            for lang, suffix in suffixes.items():
+                with self.subTest(family=family, locale=lang):
+                    file = ROOT / f"app-network-{family}-2026{suffix}.html"
+                    page = Page(file.read_text(encoding="utf-8"))
+                    self.assertEqual(page.find("html")[0]["lang"], lang)
+                    links = [a["href"] for a in page.find("a") if "/discovery/" in a.get("href", "")]
+                    path = "/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
+                    self.assertEqual(links, ["https://ziontechgroup.com" + path])
+
     def test_saas_optimization_links_to_five_local_finops_guides(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-saas-optimization-2026"
@@ -117,8 +130,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 target_page = Page((ROOT / target).read_text())
                 self.assertEqual(target_page.find("html")[0]["lang"], lang)
                 self.assertEqual([s["tabindex"] for s in target_page.find("section") if s.get("id") == "pilot-acceptance-example"], ["-1"])
-                for original in ("https://ziontechgroup.com/ops-diagnostic-sprint/", "https://ziontechgroup.com/discovery/"):
-                    self.assertIn(original, [a["href"] for a in page.find("a")])
+                self.assertIn("https://ziontechgroup.com/ops-diagnostic-sprint/", [a["href"] for a in page.find("a")])
                 self.assertNotIn("40%", html)
 
     def test_field_voice_locales_switch_and_link_to_the_handoff_example(self):
