@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -1268,6 +1269,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertLess(html.index('id="pilot-contents"'), html.index('id="' + targets[0] + '"'))
                 for target in targets:
                     self.assertEqual([a.get('tabindex') for _, a in page.tags if a.get('id') == target], ['-1'])
+
+    def test_pilot_planner_directory_opens_the_questionnaire_in_each_section_language(self):
+        html = (ROOT / "pilot-planner-languages.html").read_text(encoding="utf-8")
+        expected = {
+            "en": "/en/discovery/#dq",
+            "pt-BR": "/discovery/#dq",
+            "es": "/es/discovery/#dq",
+            "fr": "/fr/discovery/#dq",
+            "de": "/de/discovery/#dq",
+        }
+        page = Page(html)
+        self.assertCountEqual([section.get("lang") for section in page.find("section")], expected)
+        self.assertEqual(sum("/discovery/" in link.get("href", "") for link in page.find("a")), len(expected))
+        for lang, href in expected.items():
+            with self.subTest(locale=lang):
+                section = re.search(rf'<section\b[^>]*\blang="{lang}"[^>]*>(.*?)</section>', html, re.S)
+                self.assertIsNotNone(section)
+                links = [link for link in Page(section[1]).find("a") if "/discovery/" in link.get("href", "")]
+                self.assertEqual(links, [{"href": href, "hreflang": lang}])
+        self.assertEqual(page.find("form"), [])
 
     def test_pilot_start_button_opens_the_local_free_discovery_questionnaire(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
