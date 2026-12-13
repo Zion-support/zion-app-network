@@ -747,6 +747,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = next(s for s in planning['locales'][locale]['sections'] if s['id'] == 'planning-tools')
                 rendered = guides.render(planning, locale, self.models).split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(guides.comparison_table(target['table']), rendered)
+                return_href = guides.route(people, locale) + '#people-planning'
+                returns = [a for a in Page(rendered).find('a') if a['href'] == return_href]
+                self.assertEqual(returns, [{'href': return_href, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertLess(rendered.index('https://ziontechgroup.com/it-staffing-calculator/'),
+                                rendered.index(return_href))
+                self.assertLess(rendered.index(return_href),
+                                rendered.index('https://ziontechgroup.com/ai-model-cost-calculator/'))
+                self.assertEqual(guides.render(people, locale, self.models).count('id="people-planning"'), 1)
 
     def test_people_onboarding_keeps_equipment_and_access_evidence_separate(self):
         guide = next(g for g in self.models if g['id'] == 'people-energy')

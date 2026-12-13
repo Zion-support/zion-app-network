@@ -40,6 +40,13 @@
               "language": "en"
             },
             {
+              "name": "Turn peak staffing into a coverage plan",
+              "description": "Once you find a gap, record who has confirmed availability and which access approvals are still pending before committing to a time slot.",
+              "href": "/zion-app-network/app-network-batch78-oct04.html#people-planning",
+              "language": "en",
+              "linkLabel": "Open the workforce planning checklist"
+            },
+            {
               "name": "AI model costs",
               "description": "Compare model usage and unit prices for the same workload.",
               "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
@@ -210,6 +217,13 @@
               "href": "https://ziontechgroup.com/it-staffing-calculator/",
               "source": "https://github.com/Zion-support/it-staffing-calculator",
               "language": "en"
+            },
+            {
+              "name": "Transforme a análise de pico em um plano de cobertura",
+              "description": "Se houver um horário descoberto, registre quem confirmou disponibilidade e quais acessos ainda precisam de aprovação antes de confirmar a janela.",
+              "href": "/zion-app-network/app-network-batch78-oct04-pt-br.html#people-planning",
+              "language": "pt",
+              "linkLabel": "Abrir o checklist de planejamento da equipe"
             },
             {
               "name": "Custos de modelos de IA",
@@ -384,6 +398,13 @@
               "language": "en"
             },
             {
+              "name": "Convierta el cálculo de horas punta en un plan de cobertura",
+              "description": "Si detecta una franja sin cobertura, anote quién ha confirmado su disponibilidad y qué accesos siguen pendientes de aprobación antes de comprometerse con ese horario.",
+              "href": "/zion-app-network/app-network-batch78-oct04-es.html#people-planning",
+              "language": "es",
+              "linkLabel": "Abrir la lista de planificación del equipo"
+            },
+            {
               "name": "Costes de modelos de IA",
               "description": "Compara el consumo y los precios unitarios de distintos modelos con la misma carga de trabajo.",
               "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
@@ -556,6 +577,13 @@
               "language": "en"
             },
             {
+              "name": "Transformez le calcul de pointe en plan de couverture",
+              "description": "Si un créneau reste sans couverture, notez qui a confirmé sa disponibilité et quels accès restent à autoriser avant de vous engager sur ce créneau.",
+              "href": "/zion-app-network/app-network-batch78-oct04-fr.html#people-planning",
+              "language": "fr",
+              "linkLabel": "Ouvrir la liste de contrôle de planification des équipes"
+            },
+            {
               "name": "Coûts des modèles d’IA",
               "description": "Comparez la consommation et le prix unitaire de plusieurs modèles pour une même charge.",
               "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
@@ -726,6 +754,13 @@
               "href": "https://ziontechgroup.com/it-staffing-calculator/",
               "source": "https://github.com/Zion-support/it-staffing-calculator",
               "language": "en"
+            },
+            {
+              "name": "Aus dem Spitzenbedarf einen Personalplan ableiten",
+              "description": "Wenn eine Schicht unterbesetzt ist, halten Sie vor der Zusage fest, wer verfügbar ist und welche Zugänge noch freigegeben werden müssen.",
+              "href": "/zion-app-network/app-network-batch78-oct04-de.html#people-planning",
+              "language": "de",
+              "linkLabel": "Checkliste zur Personalplanung öffnen"
             },
             {
               "name": "Kosten von KI-Modellen",
