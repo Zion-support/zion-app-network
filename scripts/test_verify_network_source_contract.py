@@ -44,7 +44,8 @@ def html(family,i):
         lang=mod.LANGS[i]
         links+=f'<a href="{mod.diagnostic_baseline(lang)}" hreflang="{lang}">Diagnostic baseline</a>'
     links+=f'<a href="{other_route}">Sibling</a>'
-    return f'<html lang="{mod.LANGS[i]}"><head><link rel="canonical" href="{mod.SITE}{route}">{alts}</head><body><h1>{family} {mod.LANGS[i]}</h1>{links}</body></html>'
+    subsection = f'<h2 id="{mod.OPERATIONS_EVIDENCE_ANCHOR}">Evidence</h2>' if family=='ops' else ''
+    return f'<html lang="{mod.LANGS[i]}"><head><link rel="canonical" href="{mod.SITE}{route}">{alts}</head><body><h1>{family} {mod.LANGS[i]}</h1>{subsection}{links}</body></html>'
 
 class SourceContractTests(TestCase):
     def fixture(self,mutate=None):
@@ -55,9 +56,11 @@ class SourceContractTests(TestCase):
                 if mutate:
                     body=mutate(family,i,filename,body)
                 (root/filename).write_text(body,encoding='utf-8')
-        for lang in mod.LANGS:
+        for index,lang in enumerate(mod.LANGS):
             path=mod.diagnostic_baseline(lang).split('/')[-1].split('#',1)[0]
-            (root/path).write_text(f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2></html>',
+            route=mod.FAMILIES['ops'][index][1]
+            return_link=f'<a href="{route}#{mod.OPERATIONS_EVIDENCE_ANCHOR}" hreflang="{lang}">Return to evidence</a>'
+            (root/path).write_text(f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2>{return_link}</html>',
                                    encoding='utf-8')
         return td,root
     def test_operations_rejects_wrong_diagnostic_locale_and_missing_fragment(self):
@@ -83,6 +86,23 @@ class SourceContractTests(TestCase):
                                         for e in mod.verify(root)))
                 finally:
                     td.cleanup()
+
+    def test_diagnostic_return_rejects_wrong_locale_or_section(self):
+        for index,lang in enumerate(mod.LANGS):
+            route=mod.FAMILIES['ops'][index][1]
+            other=mod.FAMILIES['ops'][(index+1)%len(mod.LANGS)][1]
+            target=route+'#'+mod.OPERATIONS_EVIDENCE_ANCHOR
+            for broken in (other+'#'+mod.OPERATIONS_EVIDENCE_ANCHOR,route):
+                with self.subTest(lang=lang,broken=broken):
+                    td,root=self.fixture()
+                    try:
+                        name=mod.diagnostic_baseline(lang).split('/')[-1].split('#',1)[0]
+                        page=root/name
+                        page.write_text(page.read_text(encoding='utf-8').replace(target,broken),encoding='utf-8')
+                        self.assertTrue(any('expected one same-language return to SLA and service evidence' in e
+                                            for e in mod.verify(root)))
+                    finally:
+                        td.cleanup()
 
     def test_valid_family_passes(self):
         td,root=self.fixture()
