@@ -130,6 +130,13 @@
               "language": "en"
             },
             {
+              "name": "Turn meeting notes into a reviewed draft",
+              "href": "https://ziontechgroup.com/zion-app-network/CATALOG-PRODUCTIVITY-REVIEW.html#workflow-en",
+              "description": "Use a fictional support meeting to take verified notes into a brief and an email draft. A person checks the facts, recipient and approval before any send.",
+              "language": "en",
+              "linkLabel": "Open the worked productivity example"
+            },
+            {
               "name": "SQL, planning and observability collection",
               "href": "https://ziontechgroup.com/zion-app-network/CATALOG-DEVOPS-REVIEW.html#en",
               "description": "Compare local technical tools and planning resources using their stated capabilities.",
@@ -461,6 +468,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/CATALOG-PRODUCTIVITY-REVIEW.html#pt",
               "description": "Encontre o compositor de briefing, modelos de e-mail, ferramenta de atas e três guias de revisão manual ou planejamento.",
               "language": "pt"
+            },
+            {
+              "name": "Transforme notas de reunião em um rascunho revisado",
+              "href": "https://ziontechgroup.com/zion-app-network/CATALOG-PRODUCTIVITY-REVIEW.html#workflow-pt",
+              "description": "Use uma reunião fictícia de suporte para transformar notas verificadas em um briefing e um rascunho de e-mail. Antes de qualquer envio, uma pessoa confere os fatos, o destinatário e a autorização.",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo prático de produtividade"
             },
             {
               "name": "Coleção de SQL, planejamento e observabilidade",
@@ -795,6 +809,13 @@
               "language": "es"
             },
             {
+              "name": "Convierta las notas de reunión en un borrador revisado",
+              "href": "https://ziontechgroup.com/zion-app-network/CATALOG-PRODUCTIVITY-REVIEW.html#workflow-es",
+              "description": "Use una reunión de soporte ficticia para convertir notas verificadas en un brief y un borrador de correo. Antes de cualquier envío, una persona comprueba los hechos, el destinatario y la autorización.",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo práctico de productividad"
+            },
+            {
               "name": "Colección de SQL, planificación y observabilidad",
               "href": "https://ziontechgroup.com/zion-app-network/CATALOG-DEVOPS-REVIEW.html#es",
               "description": "Compare herramientas técnicas locales y recursos de planificación según sus capacidades descritas.",
@@ -1127,6 +1148,13 @@
               "language": "fr"
             },
             {
+              "name": "Passez des notes de réunion à un brouillon relu",
+              "href": "https://ziontechgroup.com/zion-app-network/CATALOG-PRODUCTIVITY-REVIEW.html#workflow-fr",
+              "description": "À partir d’une réunion d’assistance fictive, transformez les notes vérifiées en brief puis en brouillon de courriel. Avant tout envoi, une personne vérifie les faits, le destinataire et l’autorisation.",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple pratique de productivité"
+            },
+            {
               "name": "Collection SQL, préparation et observabilité",
               "href": "https://ziontechgroup.com/zion-app-network/CATALOG-DEVOPS-REVIEW.html#fr",
               "description": "Comparez les outils techniques locaux et les ressources de préparation selon leurs capacités décrites.",
@@ -1457,6 +1485,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/CATALOG-PRODUCTIVITY-REVIEW.html#de",
               "description": "Finden Sie Briefing-Generator, E-Mail-Vorlagen, Notizwerkzeug und drei Leitfäden zur manuellen Prüfung oder Planung.",
               "language": "de"
+            },
+            {
+              "name": "Aus Besprechungsnotizen einen geprüften Entwurf erstellen",
+              "href": "https://ziontechgroup.com/zion-app-network/CATALOG-PRODUCTIVITY-REVIEW.html#workflow-de",
+              "description": "Überführen Sie geprüfte Notizen aus einer fiktiven Supportbesprechung in ein Briefing und einen E-Mail-Entwurf. Vor jedem Versand prüft eine Person die Angaben, den Empfänger und die Freigabe.",
+              "language": "de",
+              "linkLabel": "Praxisbeispiel zur Produktivität öffnen"
             },
             {
               "name": "Sammlung für SQL, Planung und Beobachtbarkeit",
