@@ -1,0 +1,119 @@
+"""Browser contracts for the five localized Start Here buyer guides.
+
+Run from the repository root with Playwright Chromium installed:
+    python -m playwright install chromium
+    python tests/browser/start_here.py
+"""
+import os
+from pathlib import Path
+import unittest
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[2]
+ORIGIN = "https://ziontechgroup.com"
+GUIDE_ROOT = "/zion-app-network/"
+LOCALES = {
+    "en": ("", "Skip to main content"),
+    "pt-BR": ("-pt-br", "Ir para o conteúdo principal"),
+    "es": ("-es", "Saltar al contenido principal"),
+    "fr": ("-fr", "Aller au contenu principal"),
+    "de": ("-de", "Zum Hauptinhalt springen"),
+}
+GUIDES = {
+    locale: f"{GUIDE_ROOT}app-network-start-here-2026{suffix}.html"
+    for locale, (suffix, _) in LOCALES.items()
+}
+
+
+class StartHereBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        playwright = cls.enterClassContext(sync_playwright())
+        cls.browser = playwright.chromium.launch(
+            executable_path=os.environ.get("CHROMIUM_EXECUTABLE")
+        )
+        cls.addClassCleanup(cls.browser.close)
+
+    def setUp(self):
+        # Serve the exact tracked pages without hitting the deployed site;
+        # keep their production URLs so root-relative navigation is exercised.
+        context = self.browser.new_context()
+        self.addCleanup(context.close)
+        tracked = {ORIGIN + path: ROOT / Path(path).name for path in GUIDES.values()}
+
+        def serve(route):
+            path = tracked.get(route.request.url)
+            if path is not None:
+                route.fulfill(path=path, content_type="text/html; charset=utf-8")
+            else:
+                route.abort()
+
+        context.route("**/*", serve)
+        self.page = context.new_page()
+        self.page.set_default_timeout(3000)
+
+    def open_guide(self, locale):
+        url = ORIGIN + GUIDES[locale]
+        response = self.page.goto(url)
+        self.assertEqual(response.status, 200)
+        self.assertEqual(self.page.url, url)
+        expect(self.page.locator("html")).to_have_attribute("lang", locale)
+
+    def test_first_tab_reveals_skip_link_and_enter_focuses_main(self):
+        page = self.page
+        for locale, (_, label) in LOCALES.items():
+            with self.subTest(locale=locale):
+                self.open_guide(locale)
+                skip = page.get_by_role("link", name=label, exact=True)
+                page.keyboard.press("Tab")
+                expect(skip).to_be_focused()
+                rectangle = skip.bounding_box()
+                self.assertIsNotNone(rectangle, "The focused skip link is not rendered")
+                viewport = page.viewport_size
+                self.assertGreaterEqual(rectangle["x"], 0)
+                self.assertGreaterEqual(rectangle["y"], 0)
+                self.assertLessEqual(rectangle["x"] + rectangle["width"], viewport["width"])
+                self.assertLessEqual(rectangle["y"] + rectangle["height"], viewport["height"])
+                page.keyboard.press("Enter")
+                expect(page.get_by_role("main")).to_be_focused()
+                expect(page).to_have_url(ORIGIN + GUIDES[locale] + "#main")
+
+    def test_language_selector_keeps_reader_on_the_guide(self):
+        page = self.page
+        for source in GUIDES:
+            for destination, path in GUIDES.items():
+                if source == destination:
+                    continue
+                with self.subTest(source=source, destination=destination):
+                    self.open_guide(source)
+                    link = page.locator(f'nav.lang a[hreflang="{destination}"]')
+                    expect(link).to_have_attribute("href", path)
+                    link.click()
+                    expect(page).to_have_url(ORIGIN + path)
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator("nav.lang a[aria-current=page]")).to_have_attribute(
+                        "hreflang", destination
+                    )
+
+    def test_head_declares_exact_reciprocal_alternates(self):
+        page = self.page
+        alternates = {locale: ORIGIN + path for locale, path in GUIDES.items()}
+        alternates["x-default"] = alternates["en"]
+        for locale, path in GUIDES.items():
+            with self.subTest(locale=locale):
+                self.open_guide(locale)
+                expect(page.locator('head link[rel="canonical"]')).to_have_attribute(
+                    "href", ORIGIN + path
+                )
+                links = page.locator('head link[rel="alternate"][hreflang]')
+                expect(links).to_have_count(len(alternates))
+                for language, url in alternates.items():
+                    expect(links.and_(page.locator(f'link[hreflang="{language}"]'))).to_have_attribute(
+                        "href", url
+                    )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
