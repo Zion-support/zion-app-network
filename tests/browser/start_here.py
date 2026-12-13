@@ -51,6 +51,7 @@ class StartHereBrowserTests(unittest.TestCase):
         for suffix, _ in LOCALES.values():
             for filename in (
                 "app-to-pilot-paths-2026",
+                "field-quote-readiness-2026",
                 "app-network-operations-evidence-checklist-2026",
                 *(name for name, _ in DISCOVERY_SOURCES.values()),
             ):
@@ -153,16 +154,16 @@ class StartHereBrowserTests(unittest.TestCase):
                     )
 
 
-    def test_language_switch_keeps_the_local_discovery_example_in_focus(self):
+    def check_language_switch_with_example(self, filename_stem, section, other):
         page = self.page
-        fragment = "#discovery-scope-example"
+        fragment = "#" + section
         names = list(LOCALES)
         for origin, destination in zip(names, names[1:] + names[:1]):
             with self.subTest(origin=origin, destination=destination):
                 source_suffix = LOCALES[origin][0]
                 target_suffix = LOCALES[destination][0]
-                source = f"{ORIGIN}{GUIDE_ROOT}app-to-pilot-paths-2026{source_suffix}.html"
-                filename = f"app-to-pilot-paths-2026{target_suffix}.html"
+                source = f"{ORIGIN}{GUIDE_ROOT}{filename_stem}{source_suffix}.html"
+                filename = f"{filename_stem}{target_suffix}.html"
                 target = ORIGIN + GUIDE_ROOT + filename
                 response = page.goto(source + fragment)
                 self.assertEqual(response.status, 200)
@@ -172,9 +173,19 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(target + fragment)
                 expect(page.locator("html")).to_have_attribute("lang", destination)
                 expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", target)
-                expect(page.locator("section#discovery-scope-example")).to_be_focused()
-                page.goto(source + "#pilot-acceptance-example")
+                expect(page.locator(f"section#{section}")).to_be_focused()
+                page.goto(source + "#" + other)
                 expect(select_language).to_have_attribute("href", filename)
+
+    def test_language_switch_keeps_the_local_discovery_example_in_focus(self):
+        self.check_language_switch_with_example(
+            "app-to-pilot-paths-2026", "discovery-scope-example", "pilot-acceptance-example"
+        )
+
+    def test_language_switch_keeps_the_local_quote_cost_example_in_focus(self):
+        self.check_language_switch_with_example(
+            "field-quote-readiness-2026", "quote-cost-evidence-example", "main"
+        )
 
     def test_discovery_links_focus_the_same_language_worked_example(self):
         page = self.page
