@@ -4,7 +4,7 @@ Master interlink map for the sales-leadgen cluster, linking all apps and the liv
 
 ## Live hub & showcase
 
-- Hub: `app-network-sales-leadgen-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-sales-leadgen-2026.html`
+- Hub: `app-network-sales-leadgen-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-sales-leadgen-2026.html`
 - Repo: `zion-sales-leadgen` → `https://github.com/Zion-support/zion-sales-leadgen`
 
 ## App-cluster interlinks (internal)

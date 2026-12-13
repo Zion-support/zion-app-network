@@ -502,7 +502,7 @@ New themed cluster — pillar content engine + FAQ + comparison scorecards + GEO
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-geo-topics](https://github.com/Zion-support/zion-geo-topics) | Pillar content engine, FAQ + direct-answer blocks, comparison scorecards, GEO audit tool | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html) |
+| [zion-geo-topics](https://github.com/Zion-support/zion-geo-topics) | Pillar content engine, FAQ + direct-answer blocks, comparison scorecards, GEO audit tool | [Planning](https://ziontechgroup.com/zion-app-network/app-network-geotopics-2026.html) |
 
 ## 📦 Implementation Vault (2026-11-14)
 
@@ -518,7 +518,7 @@ New themed cluster — compliance rule index + audit-trail runbook + human-appro
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-vertical-trust](https://github.com/Zion-support/zion-vertical-trust) | Per-vertical compliance rules, audit-trail runbook, human-approval workflow, data-residency controls | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html) |
+| [zion-vertical-trust](https://github.com/Zion-support/zion-vertical-trust) | Per-vertical compliance rules, audit-trail runbook, human-approval workflow, data-residency controls | [Planning](https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026.html) |
 
 ## 🤖 AI Sales & Lead-Gen Specialist (2026-11-14)
 
@@ -528,7 +528,7 @@ implementation vault — for FE's & technicians:
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-sales-leadgen](https://github.com/Zion-support/zion-sales-leadgen) | Email-thread lead scanner, lead enrichment, CRM write-back draft, personalised outreach draft, lead scoring | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-sales-leadgen-2026.html) |
+| [zion-sales-leadgen](https://github.com/Zion-support/zion-sales-leadgen) | Email-thread lead scanner, lead enrichment, CRM write-back draft, personalised outreach draft, lead scoring | [Planning](https://ziontechgroup.com/zion-app-network/app-network-sales-leadgen-2026.html) |
 
 ## 🌐 Multilingual Localization Hub (2026-11-14)
 
@@ -547,7 +547,7 @@ writer (personalised, signal-calibrated) → sequencer → inbox/qualification �
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-ai-sdr-multi-agent](https://github.com/Zion-support/zion-ai-sdr-multi-agent) | Multi-agent orchestrator (prospector, enrichment, writer, sequencer, inbox, qualification) + human-in-the-loop review | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-sdr-multi-agent-2026.html) |
+| [zion-ai-sdr-multi-agent](https://github.com/Zion-support/zion-ai-sdr-multi-agent) | Multi-agent orchestrator (prospector, enrichment, writer, sequencer, inbox, qualification) + human-in-the-loop review | [Planning](https://ziontechgroup.com/zion-app-network/app-network-ai-sdr-multi-agent-2026.html) |
 
 ## 🌐 Batch 126 — Content Intelligence & GEO Agent (2026-11-14)
 

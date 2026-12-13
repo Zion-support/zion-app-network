@@ -4,7 +4,7 @@ Master interlink map for the GEO topic clusters cluster, linking all apps and th
 
 ## Live hub & showcase
 
-- Hub: `app-network-geotopics-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html`
+- Hub: `app-network-geotopics-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-geotopics-2026.html`
 - Repo: `zion-geo-topics` → `https://github.com/Zion-support/zion-geo-topics`
 
 ## App-cluster interlinks (internal)
