@@ -64,6 +64,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 nav = [x for x in page.find("a") if "lang" in x]
                 self.assertEqual({(x["lang"], x["hreflang"]): x["href"] for x in nav}, {(t, t): u for t, u in urls.items()})
                 self.assertEqual([x["lang"] for x in nav if x.get("aria-current") == "page"], [tag])
+                discovery_path = "/discovery/" if tag == "pt-BR" else f"/{tag}/discovery/"
+                discovery_links = [a["href"] for a in page.find("a") if "/discovery/" in a.get("href", "")]
+                self.assertEqual(discovery_links, ["https://ziontechgroup.com" + discovery_path])
                 target = f"app-network-operations-evidence-checklist-2026{'-pt-br' if tag == 'pt-BR' else suffix}.html"
                 links = [x for x in page.find("a") if "data-customer-acceptance-guide" in x]
                 self.assertEqual(links, [{"href": f"/zion-app-network/{target}#acceptance-pending-example",
