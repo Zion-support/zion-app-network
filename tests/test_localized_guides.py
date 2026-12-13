@@ -1230,6 +1230,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 self.assertEqual(card.find('form') + card.find('input'), [])
 
+    def test_stopped_pilot_opens_local_cost_comparison(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source_name = f'app-to-pilot-paths-2026{suffix}.html'
+                source = (ROOT / source_name).read_text(encoding='utf-8')
+                example = source.split('id="pilot-acceptance-example"', 1)[1].split('</section>', 1)[0]
+                destination = f'app-network-batch40-sept25{suffix}.html'
+                href = destination + '#more-planning'
+                self.assertEqual(Page(example).find('a'), [{'href': href, 'hreflang': lang}])
+                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([tag for tag, attrs in target.tags
+                                  if attrs.get('id') == 'more-planning'], ['section'])
+                back = f'{guides.ORIGIN}/zion-app-network/{source_name}#pilot-acceptance-example'
+                self.assertIn(back, [a['href'] for a in target.find('a')])
+
     def test_pilot_high_score_example_still_requires_data_review(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
