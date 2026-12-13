@@ -1270,8 +1270,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 prefix = '' if locale == 'pt' else f'/{locale}'
                 route = f'{guides.ORIGIN}{prefix}/discovery/#dq'
-                self.assertEqual([a for a in page.find('a') if '/discovery/' in a['href']],
-                                 [{'class': 'btn', 'href': route}])
+                self.assertEqual([a for a in page.find('a') if '/discovery/' in a['href']], [
+                    {'href': route, 'hreflang': guides.UI[locale]['lang']},
+                    {'class': 'btn', 'href': route},
+                ])
                 self.assertEqual(page.find('form'), [])
 
     def test_discovery_scope_example_uses_each_local_first_result_guide(self):
@@ -1286,11 +1288,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(card.find('h2'), [{'id': 'discovery-scope-title'}])
                 self.assertEqual(len(card.find('strong')), 2)
                 prefix = '/' if locale == 'en' else f'/{locale}/'
+                questionnaire_prefix = '' if locale == 'pt' else f'/{locale}'
                 self.assertEqual(card.find('a'), [
                     {'href': prefix + 'apps/discovery-first-win-guide.html#main',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'{guides.ORIGIN}{questionnaire_prefix}/discovery/#dq',
+                     'hreflang': guides.UI[locale]['lang']},
                 ])
                 self.assertEqual(card.find('form') + card.find('input'), [])
+
+    def test_discovery_scope_example_can_continue_to_the_existing_locale_questionnaire(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text(encoding='utf-8')
+                outline = source.split('id="discovery-scope-example"', 1)[1].split('</section>', 1)[0]
+                route_prefix = '' if locale == 'pt' else f'/{locale}'
+                href = f'{guides.ORIGIN}{route_prefix}/discovery/#dq'
+                self.assertEqual([a for a in Page(outline).find('a') if a['href'] == href],
+                                 [{'href': href, 'hreflang': lang}])
+                self.assertEqual([a for a in Page(source).find('a') if a['href'] == href], [
+                    {'href': href, 'hreflang': lang}, {'class': 'btn', 'href': href},
+                ])
+                self.assertEqual(Page(outline).find('form') + Page(outline).find('input'), [])
 
     def test_stopped_pilot_opens_local_cost_comparison(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
