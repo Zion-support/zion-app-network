@@ -2862,12 +2862,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = target_name + '#equipment-destination-example'
                 sample = source.split('<aside class="card" aria-labelledby="sample-handoff">', 1)[1].split('</aside>', 1)[0]
                 self.assertEqual(source.count(f'href="{href}"'), 1)
-                self.assertEqual(Page(sample).find('a'), [{'href': href, 'hreflang': lang}])
+                request = f'field-documentation-readiness{suffix}.html#pedido-titulo'
+                self.assertEqual(Page(sample).find('a'), [
+                    {'href': request, 'hreflang': lang}, {'href': href, 'hreflang': lang},
+                ])
                 target = Page((ROOT / target_name).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual(sum(section.get('id') == 'equipment-destination-example'
                                      for section in target.find('section')), 1)
 
+
+    def test_part_delivery_handoff_opens_local_written_evidence_request(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'field-visit-handoff-2026{suffix}.html').read_text(encoding='utf-8')
+                sample = source.split('<aside class="card" aria-labelledby="sample-handoff">', 1)[1]
+                sample = sample.split('</aside>', 1)[0]
+                filename = f'field-documentation-readiness{suffix}.html'
+                href = filename + '#pedido-titulo'
+                self.assertEqual([a for a in Page(sample).find('a') if a['href'] == href],
+                                 [{'href': href, 'hreflang': lang}])
+                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([tag for tag, attrs in target.tags if attrs.get('id') == 'pedido-titulo'], ['h2'])
 
     def test_destination_evidence_returns_to_the_local_visit_handoff_example(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
