@@ -78,6 +78,12 @@
               "language": "en"
             },
             {
+              "name": "Check the incident evidence before applying an SLA",
+              "description": "Use a fictional example to separate response from verified restoration and check what the agreement counts.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27.html#incident-evidence",
+              "linkLabel": "Review incident evidence"
+            },
+            {
               "name": "AI governance self-assessment",
               "href": "https://ziontechgroup.com/ai-governance-checklist/",
               "description": "Review ten self-reported controls and identify questions to discuss before a pilot. The count does not certify compliance.",
@@ -403,6 +409,12 @@
               "href": "https://ziontechgroup.com/pt/sla-calculator/",
               "description": "Compare indisponibilidade permitida e excedente com créditos de serviço ilustrativos sob uma regra linear. Confira os termos do contrato separadamente.",
               "language": "pt"
+            },
+            {
+              "name": "Confira as evidências do incidente antes de aplicar o SLA",
+              "description": "Use um exemplo fictício para separar a resposta do restabelecimento verificado e conferir o que o contrato manda contabilizar.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-pt-br.html#incident-evidence",
+              "linkLabel": "Conferir evidências do incidente"
             },
             {
               "name": "Autoavaliação de governança de IA",
@@ -731,6 +743,12 @@
               "language": "es"
             },
             {
+              "name": "Verifique las evidencias del incidente antes de aplicar el SLA",
+              "description": "Use un ejemplo ficticio para distinguir la respuesta del restablecimiento verificado y comprobar qué contabiliza el contrato.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-es.html#incident-evidence",
+              "linkLabel": "Revisar las evidencias del incidente"
+            },
+            {
               "name": "Autoevaluación de gobernanza de IA",
               "href": "https://ziontechgroup.com/es/ai-governance-checklist/",
               "description": "Revise diez controles declarados e identifique preguntas para discutir antes de un piloto. El recuento no certifica el cumplimiento normativo.",
@@ -1057,6 +1075,12 @@
               "language": "fr"
             },
             {
+              "name": "Vérifiez les preuves de l’incident avant d’appliquer le SLA",
+              "description": "À partir d’un exemple fictif, distinguez la réponse du rétablissement vérifié et vérifiez ce que le contrat comptabilise.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-fr.html#incident-evidence",
+              "linkLabel": "Examiner les preuves de l’incident"
+            },
+            {
               "name": "Autoévaluation de gouvernance IA",
               "href": "https://ziontechgroup.com/fr/ai-governance-checklist/",
               "description": "Examinez dix contrôles déclarés et repérez les questions à discuter avant un pilote. Le décompte ne certifie pas la conformité.",
@@ -1381,6 +1405,12 @@
               "href": "https://ziontechgroup.com/de/sla-calculator/",
               "description": "Vergleichen Sie erlaubte und überschrittene Ausfallzeiten mit beispielhaften Servicegutschriften nach einer linearen Regel. Prüfen Sie die Vertragsbedingungen gesondert.",
               "language": "de"
+            },
+            {
+              "name": "Prüfen Sie Vorfallnachweise vor der SLA-Bewertung",
+              "description": "Unterscheiden Sie in einem fiktiven Beispiel zwischen Reaktion und nachgewiesener Wiederherstellung und prüfen Sie, welche Zeiten der Vertrag berücksichtigt.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-de.html#incident-evidence",
+              "linkLabel": "Vorfallnachweise prüfen"
             },
             {
               "name": "KI-Governance-Selbsteinschätzung",
