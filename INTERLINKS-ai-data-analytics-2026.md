@@ -3,7 +3,7 @@
 ## Batch 132 — AI Data Analytics & BI Automation
 
 - **Full spec:** [app-network-ai-data-analytics-2026.md](app-network-ai-data-analytics-2026.md)
-- **Hub page:** [https://ziontechgroup.com/zion-app-network/app/app-network-ai-data-analytics-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-ai-data-analytics-2026.html) (+ -pt/-es/-fr/-de)
+- **Hub page:** [https://ziontechgroup.com/zion-app-network/app-network-ai-data-analytics-2026.html](https://ziontechgroup.com/zion-app-network/app-network-ai-data-analytics-2026.html) (+ -pt/-es/-fr/-de)
 - **Repo:** [https://github.com/Zion-support/zion-ai-data-analytics](https://github.com/Zion-support/zion-ai-data-analytics)
 - **Interlinks:** [INTERLINKS-ai-data-analytics-2026.md](INTERLINKS-ai-data-analytics-2026.md)
 

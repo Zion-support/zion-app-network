@@ -4,7 +4,7 @@ Master interlink map for the ai-sales-outreach cluster.
 
 ## Live hub & showcase
 
-- Hub: `app-network-ai-sales-outreach-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-ai-sales-outreach-2026.html`
+- Hub: `app-network-ai-sales-outreach-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-ai-sales-outreach-2026.html`
 - Repo: `zion-ai-sales-outreach` → `https://github.com/Zion-support/zion-ai-sales-outreach`
 
 ## App-cluster interlinks (internal)

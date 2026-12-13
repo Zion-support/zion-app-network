@@ -31,10 +31,14 @@ class LocalizedGuideTests(unittest.TestCase):
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        featured = readme.split("## ⭐ Featured — Q4 2026", 1)[1].split("\n## ", 1)[0]
+        self.assertNotIn(base + "app/app-network-", featured)
         for family in ("agent-marketplace", "ai-stack-matcher", "implementation-vault",
                        "geotopics", "vertical-trust", "sales-leadgen", "ai-sdr-multi-agent",
                        "content-intelligence-geo-agent", "ai-recruiting-pipeline",
-                       "ai-customer-support", "ai-marketing-campaign"):
+                       "ai-customer-support", "ai-marketing-campaign", "ai-sales-outreach",
+                       "ai-voice-omnichannel", "ai-data-analytics"):
             stem = f"app-network-{family}-2026"
             routes = {lang: base + stem + suffix + ".html" for lang, suffix in locales.items()}
             for doc in ("README.md", "APPS_INDEX.md", "INTERLINKS-MASTER.md"):
