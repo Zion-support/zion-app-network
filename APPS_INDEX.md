@@ -478,7 +478,7 @@ New themed cluster — curated catalog of narrow pre-configured AI agents (servi
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-agent-marketplace](https://github.com/Zion-support/zion-agent-marketplace) | Curated catalog of narrow pre-configured AI agents with human-in-the-loop approval — published 5-language showcase | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-agent-marketplace-2026.html) |
+| [zion-agent-marketplace](https://github.com/Zion-support/zion-agent-marketplace) | Curated catalog of narrow pre-configured AI agents with human-in-the-loop approval — published 5-language showcase | [Planning](https://ziontechgroup.com/zion-app-network/app-network-agent-marketplace-2026.html) |
 
 ## 🤖 AI Stack Matcher (2026-11-14)
 
@@ -486,7 +486,7 @@ New themed cluster — build/blend/buy verdict + 3-year TCO + orchestration comp
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-ai-stack-matcher](https://github.com/Zion-support/zion-ai-stack-matcher) | Build/blend/buy verdict, 3-year TCO, orchestration comparison (LangChain vs LangGraph vs crewAI vs custom) | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-stack-matcher-2026.html) |
+| [zion-ai-stack-matcher](https://github.com/Zion-support/zion-ai-stack-matcher) | Build/blend/buy verdict, 3-year TCO, orchestration comparison (LangChain vs LangGraph vs crewAI vs custom) | [Planning](https://ziontechgroup.com/zion-app-network/app-network-ai-stack-matcher-2026.html) |
 
 ## 💰 SaaS Optimization & ROI Calculator (2026-11-14)
 
@@ -510,7 +510,7 @@ New themed cluster — 5-phase implementation with client sign-off at each gate,
 
 | Repository | Current implementation | Planning page |
 |---|---|---|
-| [zion-implementation-vault](https://github.com/Zion-support/zion-implementation-vault) | 5-phase implementation (planning → design → UAT → deployment → close-out) with client sign-off at each gate | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-implementation-vault-2026.html) |
+| [zion-implementation-vault](https://github.com/Zion-support/zion-implementation-vault) | 5-phase implementation (planning → design → UAT → deployment → close-out) with client sign-off at each gate | [Planning](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026.html) |
 
 ## 🏛️ Vertical Trust & Regulated-Industry AI Agents (2026-11-14)
 

@@ -296,8 +296,8 @@ Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-o
 
 ## 🤖 AI Stack Matcher (2026-11-14)
 New themed cluster — build/blend/buy verdict + 3-year TCO + orchestration comparison:
-- [zion-ai-stack-matcher](https://github.com/Zion-support/zion-ai-stack-matcher) ↔ [app-network-ai-stack-matcher-2026.html](https://ziontechgroup.com/zion-app-network/app/app-network-ai-stack-matcher-2026.html)
-Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app/app-network-ai-stack-matcher-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-stack-matcher-2026.md](INTERLINKS-ai-stack-matcher-2026.md).
+- [zion-ai-stack-matcher](https://github.com/Zion-support/zion-ai-stack-matcher) ↔ [app-network-ai-stack-matcher-2026.html](https://ziontechgroup.com/zion-app-network/app-network-ai-stack-matcher-2026.html)
+Showcase (5 languages): https://ziontechgroup.com/zion-app-network/app-network-ai-stack-matcher-2026.html (+ -pt/-es/-fr/-de). Interlinks: [INTERLINKS-ai-stack-matcher-2026.md](INTERLINKS-ai-stack-matcher-2026.md).
 
 ## 💰 SaaS Optimization & ROI Calculator (2026-11-14)
 New themed cluster — license waster audit + cloud spend modeler + payback estimator (FinOps):

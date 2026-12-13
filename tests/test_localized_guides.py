@@ -28,6 +28,31 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
+        base = "https://ziontechgroup.com/zion-app-network/"
+        locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
+        for family in ("agent-marketplace", "ai-stack-matcher", "implementation-vault"):
+            stem = f"app-network-{family}-2026"
+            routes = {lang: base + stem + suffix + ".html" for lang, suffix in locales.items()}
+            for doc in ("README.md", "APPS_INDEX.md", "INTERLINKS-MASTER.md"):
+                source = (ROOT / doc).read_text(encoding="utf-8")
+                self.assertNotIn(f"{base}app/{stem}", source)
+                if doc != "INTERLINKS-MASTER.md":
+                    self.assertIn(routes["en"], source)
+            for lang, suffix in locales.items():
+                with self.subTest(family=family, locale=lang):
+                    page = Page((ROOT / f"{stem}{suffix}.html").read_text(encoding="utf-8"))
+                    self.assertEqual(page.find("html")[0]["lang"], lang)
+                    self.assertTrue(page.find("nav")[0].get("aria-label"))
+                    self.assertEqual([a["href"] for a in page.find("link") if a["rel"] == "canonical"], [routes[lang]])
+                    self.assertEqual([a["content"] for a in page.find("meta") if a.get("property") == "og:url"], [routes[lang]])
+                    self.assertEqual({a["hreflang"]: a["href"] for a in page.find("link") if a["rel"] == "alternate"}, routes)
+                    switch = [a for a in page.find("a") if "lang" in a]
+                    self.assertEqual(len(switch), len(routes))
+                    self.assertEqual({(a["lang"], a["hreflang"]): a["href"] for a in switch},
+                                     {(tag, tag): url for tag, url in routes.items()})
+                    self.assertEqual([a["lang"] for a in switch if a.get("aria-current") == "page"], [lang])
+
     def test_featured_showcases_open_the_same_language_free_discovery(self):
         families = ("governance-trust", "saas-optimization", "operations-diagnostic")
         suffixes = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
