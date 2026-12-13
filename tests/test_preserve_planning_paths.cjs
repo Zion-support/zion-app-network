@@ -76,6 +76,7 @@ const fieldGuideCases = [
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
   ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-example'],
+  ['field-quote-readiness-2026', 'quote-cost-evidence-example', '#discovery-scope-example'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
