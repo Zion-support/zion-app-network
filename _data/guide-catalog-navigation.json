@@ -16,9 +16,10 @@
           "resources": [
             {
               "name": "Free online Discovery",
-              "href": "https://ziontechgroup.com/en/discovery/",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
               "description": "Map a process and read the report in the browser. Requested email delivery is separate from confirmed inbox receipt.",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Open the free Discovery questionnaire"
             },
             {
               "name": "Choose your next step after Discovery",
@@ -356,9 +357,10 @@
           "resources": [
             {
               "name": "Discovery gratuito e online",
-              "href": "https://ziontechgroup.com/discovery/",
+              "href": "https://ziontechgroup.com/discovery/#dq",
               "description": "Mapeie um processo e leia o relatório no navegador. Solicitar o envio por e-mail não confirma recebimento na caixa de entrada.",
-              "language": "pt"
+              "language": "pt",
+              "linkLabel": "Abrir o questionário gratuito do Discovery"
             },
             {
               "name": "Escolha o próximo passo após o Discovery",
@@ -695,9 +697,10 @@
           "resources": [
             {
               "name": "Discovery gratuito y online",
-              "href": "https://ziontechgroup.com/es/discovery/",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
               "description": "Describa un proceso y lea el informe en el navegador. Solicitar el envío por correo no confirma su recepción.",
-              "language": "es"
+              "language": "es",
+              "linkLabel": "Abrir el cuestionario gratuito de Discovery"
             },
             {
               "name": "Elija el siguiente paso después de Discovery",
@@ -1034,9 +1037,10 @@
           "resources": [
             {
               "name": "Discovery gratuit en ligne",
-              "href": "https://ziontechgroup.com/fr/discovery/",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
               "description": "Décrivez un processus et lisez le rapport dans le navigateur. Une demande d’envoi par courriel ne confirme pas sa réception.",
-              "language": "fr"
+              "language": "fr",
+              "linkLabel": "Ouvrir le questionnaire Discovery gratuit"
             },
             {
               "name": "Choisir la prochaine étape après Discovery",
@@ -1373,9 +1377,10 @@
           "resources": [
             {
               "name": "Kostenloser Online-Discovery-Check",
-              "href": "https://ziontechgroup.com/de/discovery/",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
               "description": "Beschreiben Sie einen Prozess und lesen Sie den Bericht im Browser. Eine Versandanforderung bestätigt keinen Eingang im E-Mail-Postfach.",
-              "language": "de"
+              "language": "de",
+              "linkLabel": "Kostenlosen Discovery-Fragebogen öffnen"
             },
             {
               "name": "Den nächsten Schritt nach Discovery wählen",
