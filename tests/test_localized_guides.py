@@ -2865,5 +2865,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(s.get('id') == 'controlled-change' for s in target.find('section')), 1)
 
 
+    def test_data_analytics_showcase_navigation_labels_match_locale(self):
+        expected = {
+            'en': ('❓ Natural-Language Q&A Agent', '📤 Push Insights & Alerts',
+                   'Live app →', 'Repo', 'Part of the Zion AI App Network'),
+            'pt': ('❓ Perguntas em linguagem natural', '📤 Insights e alertas automáticos',
+                   'Abrir aplicativo →', 'Repositório', 'Parte da rede de aplicativos de IA da Zion'),
+            'es': ('❓ Preguntas en lenguaje natural', '📤 Análisis y alertas automáticos',
+                   'Abrir aplicación →', 'Repositorio', 'Parte de la red de aplicaciones de IA de Zion'),
+            'fr': ('❓ Questions en langage naturel', '📤 Analyses et alertes automatiques',
+                   'Ouvrir l’application →', 'Dépôt GitHub', 'Fait partie du réseau d’applications d’IA de Zion'),
+            'de': ('❓ Fragen in natürlicher Sprache', '📤 Automatische Analysen und Warnmeldungen',
+                   'App öffnen →', 'Repository', 'Teil des KI-App-Netzwerks von Zion'),
+        }
+        app = 'https://ziontechgroup.com/ai-data-analytics/'
+        repo = 'https://github.com/Zion-support/zion-ai-data-analytics'
+        for locale, (first, second, app_label, repo_label, footer) in expected.items():
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-' + locale
+                source = (ROOT / f'app-network-ai-data-analytics-2026{suffix}.html').read_text()
+                self.assertEqual(Page(source).find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(source.count(f'<h2>{first}</h2>'), 1)
+                self.assertEqual(source.count(f'<h2>{second}</h2>'), 1)
+                self.assertEqual(source.count(f'<a href="{app}">{app_label}</a>'), 6)
+                self.assertEqual(source.count(f'<a href="{repo}">{repo_label}</a>'), 6)
+                self.assertIn(f' · {footer}</footer>', source)
+
+
 if __name__=='__main__':
     unittest.main()
