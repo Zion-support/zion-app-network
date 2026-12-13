@@ -7,10 +7,12 @@
     ['discovery-scope-example', /^app-to-pilot-paths-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['quote-cost-evidence-example', /^field-quote-readiness-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
   ]);
-  const navigation = document.querySelector('nav[data-field-guide-fragment]');
-  const sectionId = navigation?.getAttribute('data-field-guide-fragment');
+  const languageNav = document.querySelector('nav[data-field-guide-fragment]');
+  const quoteHeader = languageNav ? null : document.querySelector('header[data-field-guide-fragment="quote-cost-evidence-example"]');
+  const navigation = languageNav ?? quoteHeader?.querySelector('nav.lang');
+  const sectionId = (languageNav ?? quoteHeader)?.getAttribute('data-field-guide-fragment');
   const guide = fragmentByGuide.get(sectionId);
-  if (!guide || !document.getElementById(sectionId)) return;
+  if (!navigation || !guide || !document.getElementById(sectionId)) return;
 
   const guideDirectory = new URL('.', window.location.href).pathname;
   const languageLinks = [];
