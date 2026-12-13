@@ -74,6 +74,7 @@
       "finops_estimator": "/apps/finops-scenario-estimator.html",
       "finops_guide": "/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026.html",
+      "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026.html",
@@ -106,6 +107,7 @@
       "finops_estimator": "/pt/apps/finops-scenario-estimator.html",
       "finops_guide": "/pt/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-pt-br.html",
+      "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-pt-br.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-pt-br.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html",
@@ -138,6 +140,7 @@
       "finops_estimator": "/es/apps/finops-scenario-estimator.html",
       "finops_guide": "/es/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-es.html",
+      "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-es.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-es.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html",
@@ -170,6 +173,7 @@
       "finops_estimator": "/fr/apps/finops-scenario-estimator.html",
       "finops_guide": "/fr/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-fr.html",
+      "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-fr.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-fr.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html",
@@ -202,6 +206,7 @@
       "finops_estimator": "/de/apps/finops-scenario-estimator.html",
       "finops_guide": "/de/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-de.html",
+      "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-de.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-de.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html",
@@ -305,6 +310,10 @@
             {
               "route": "scorecard",
               "label": "Compare the available evidence"
+            },
+            {
+              "route": "pilot_stop_example",
+              "label": "See when to stop a pilot"
             }
           ]
         },
@@ -543,6 +552,10 @@
             {
               "route": "scorecard",
               "label": "Comparar as evidências disponíveis"
+            },
+            {
+              "route": "pilot_stop_example",
+              "label": "Veja quando interromper um piloto"
             }
           ]
         },
@@ -781,6 +794,10 @@
             {
               "route": "scorecard",
               "label": "Comparar las evidencias disponibles"
+            },
+            {
+              "route": "pilot_stop_example",
+              "label": "Vea cuándo detener un piloto"
             }
           ]
         },
@@ -1019,6 +1036,10 @@
             {
               "route": "scorecard",
               "label": "Comparer les preuves disponibles"
+            },
+            {
+              "route": "pilot_stop_example",
+              "label": "Voir quand arrêter un pilote"
             }
           ]
         },
@@ -1257,6 +1278,10 @@
             {
               "route": "scorecard",
               "label": "Vorhandene Nachweise vergleichen"
+            },
+            {
+              "route": "pilot_stop_example",
+              "label": "Beispiel: Wann den Pilotversuch stoppen?"
             }
           ]
         },

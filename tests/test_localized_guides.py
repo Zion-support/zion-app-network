@@ -1639,6 +1639,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(f'>{title}</h3>', block)
                 self.assertEqual(Page(block).find('a'), [{'href': target}])
 
+    def test_network_entrance_opens_the_local_pilot_stop_example(self):
+        data = json.loads((ROOT / '_data/network-home.json').read_text())
+        for language in data['languages']:
+            locale = language['code']
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                filename = f'app-to-pilot-paths-2026{suffix}.html'
+                route = f'/zion-app-network/{filename}#pilot-acceptance-example'
+                home = (ROOT / language['file']).read_text()
+                first_win = ('' if locale == 'en' else f'/{locale}') + '/apps/discovery-first-win-guide.html'
+                scorecard = f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html'
+                block = home.split('id="app-network-start-here-2026"', 1)[1].split('</section>', 1)[0]
+                cards = [card.split('</article>', 1)[0]
+                         for card in block.split('<article class="card path-card">')[1:]
+                         if first_win in card.split('</article>', 1)[0]]
+                self.assertEqual(len(cards), 1)
+                self.assertEqual([link['href'] for link in Page(cards[0]).find('a')],
+                                 [first_win, scorecard, route])
+                self.assertEqual([link['href'] for link in Page(home).find('a')].count(route), 1)
+                target = Page((ROOT / filename).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], language['lang'])
+                sections = [section for section in target.find('section')
+                            if section.get('id') == 'pilot-acceptance-example']
+                self.assertEqual(len(sections), 1)
+                self.assertEqual(sections[0].get('tabindex'), '-1')
+
     def test_network_entrance_links_to_localized_industry_planning(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
         industry = next(g for g in self.models if g['id'] == 'industry-planning')

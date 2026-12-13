@@ -168,8 +168,13 @@ class StartHereI18nTest(unittest.TestCase):
                 checklist = (ROOT / checklist_name).read_text(encoding="utf-8")
                 self.assertEqual(checklist.count(f'href="{return_href}"'), 1)
                 example = checklist.split('id="acceptance-pending-example"', 1)[1]
-                next_paragraph = example.split('</dl>', 1)[1].split('</p>', 1)[0]
-                self.assertIn(f'<p><a href="{return_href}" hreflang="{locale}">', next_paragraph)
+                links = re.match(r'(?:\s*<p><a\b[^>]*>[^<]+</a></p>)+',
+                                 example.split('</dl>', 1)[1])
+                self.assertIsNotNone(links)
+                self.assertEqual(re.findall(r'<p><a href="([^"]+)" hreflang="([^"]+)">', links.group()), [
+                    (f'field-service-completion-pack-2026{suffix}.html#departure-example-title', locale),
+                    (return_href, locale),
+                ])
 
 
 if __name__ == "__main__":
