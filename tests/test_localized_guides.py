@@ -2083,9 +2083,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(calculator), 1)
                 self.assertEqual(evidence, [{'href': href, 'hreflang': lang}])
                 self.assertEqual(links.index(evidence[0]), links.index(calculator[0]) + 1)
-                target = Page(guides.render(guide, locale, self.models))
+                target_html = guides.render(guide, locale, self.models)
+                target = Page(target_html)
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([x.get('id') for x in target.find('section')].count('incident-evidence'), 1)
+                return_href = guides.route(catalog, locale) + f'#operational-planning-{locale}'
+                evidence_html = target_html.split(
+                    'id="incident-evidence"', 1)[1].split('</section>', 1)[0]
+                evidence_links = Page(evidence_html).find('a')
+                return_link = {'href': return_href, 'hreflang': lang}
+                self.assertEqual([a for a in evidence_links if a['href'] == return_href], [return_link])
+                timing_fragment = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
+                timing_links = [a for a in evidence_links if a['href'].endswith('#' + timing_fragment)]
+                self.assertEqual(len(timing_links), 1)
+                self.assertEqual(evidence_links.index(return_link), evidence_links.index(timing_links[0]) + 1)
+                self.assertEqual([x.get('id') for x in Page(html).find('section')].count(
+                    f'operational-planning-{locale}'), 1)
 
     def test_operational_planning_opens_local_monthly_cost_comparison(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
