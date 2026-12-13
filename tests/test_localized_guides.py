@@ -1593,6 +1593,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
                 self.assertEqual(Page(closure).find('a'), [
+                    {'href': report_name + '#departure-example-title', 'hreflang': lang},
                     {'href': f'app-network-start-here-2026{suffix}.html#operational-evidence-step', 'hreflang': lang},
                     {'href': report_name + '#report', 'hreflang': lang},
                     {'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': lang},
