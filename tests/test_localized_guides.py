@@ -1061,6 +1061,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 target_name = f'asset-return-verification-guide{suffix}.html'
                 request_name = f'datacenter-service-request-guide-2026{suffix}.html'
                 self.assertEqual(example.find('a'), [
+                    {'href': f'field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example',
+                     'hreflang': lang},
                     {'href': target_name + '#rental-kit', 'hreflang': lang},
                     {'href': request_name + '#define-request', 'hreflang': lang},
                 ])
@@ -1079,6 +1081,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 page = Page(html)
                 self.assertEqual(page.find('html')[0]['lang'], lang)
                 self.assertTrue(any(s.get('id') == 'equipment-destination-example' for s in page.find('section')))
+
+    def test_equipment_availability_opens_the_same_language_unconfirmed_cost_example(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8')
+                section = source.split('id="equipment-availability-example"', 1)[1].split('</section>', 1)[0]
+                filename = f'field-quote-readiness-2026{suffix}.html'
+                href = filename + '#quote-cost-evidence-example'
+                self.assertEqual([a for a in Page(section).find('a') if a['href'] == href],
+                                 [{'href': href, 'hreflang': lang}])
+                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([tag for tag, attrs in target.tags
+                                  if attrs.get('id') == 'quote-cost-evidence-example'], ['section'])
 
     def test_directory_separates_visit_preparation_from_operational_evidence(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
