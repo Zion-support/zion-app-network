@@ -1290,6 +1290,34 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links, [{"href": href, "hreflang": lang}])
         self.assertEqual(page.find("form"), [])
 
+    def test_pilot_planner_directory_links_to_a_localized_worked_stop_decision(self):
+        html = (ROOT / "pilot-planner-languages.html").read_text(encoding="utf-8")
+        suffixes = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
+        for lang, suffix in suffixes.items():
+            with self.subTest(locale=lang):
+                block = re.search(rf'<section\b[^>]*\blang="{lang}"[^>]*>(.*?)</section>', html, re.S)
+                self.assertIsNotNone(block)
+                planner_suffix = "" if lang == "pt-BR" else f"{lang}/"
+                evidence_suffix = "." + lang.lower() if lang != "en" else ""
+                discovery_prefix = "" if lang == "pt-BR" else f"/{lang}"
+                target = f"app-to-pilot-paths-2026{suffix}.html"
+                href = f"/zion-app-network/{target}#pilot-acceptance-example"
+                links = Page(block[1]).find("a")
+                self.assertEqual([link.get("href") for link in links], [
+                    f"/automation-pilot-planner/{planner_suffix}",
+                    f"{discovery_prefix}/discovery/#dq",
+                    f"/apps/field-service-evidence-guide{evidence_suffix}.html",
+                    href,
+                ])
+                self.assertEqual(links[-1].get("hreflang"), lang)
+                destination = Page((ROOT / target).read_text(encoding="utf-8"))
+                self.assertEqual(destination.find("html")[0].get("lang"), lang)
+                self.assertEqual(
+                    [(tag, attrs.get("tabindex")) for tag, attrs in destination.tags
+                     if attrs.get("id") == "pilot-acceptance-example"],
+                    [("section", "-1")],
+                )
+
     def test_pilot_start_button_opens_the_local_free_discovery_questionnaire(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
