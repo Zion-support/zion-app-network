@@ -2007,6 +2007,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.route(mining, locale) + '#sample-coverage',
                               [a['href'] for a in Page(section).find('a')])
 
+    def test_catalog_opens_the_local_worked_productivity_example(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        example = (ROOT / 'CATALOG-PRODUCTIVITY-REVIEW.md').read_text(encoding='utf-8')
+        origin = 'https://ziontechgroup.com/zion-app-network/CATALOG-PRODUCTIVITY-REVIEW.html'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                section_id = f'resource-path-{locale}'
+                section = guides.render(catalog, locale, self.models).split(f'id="{section_id}"', 1)[1].split('</section>', 1)[0]
+                collection_links = [a for a in Page(section).find('a') if a['href'].startswith(origin + '#')]
+                self.assertEqual([a['href'] for a in collection_links],
+                                 [f'{origin}#{locale}', f'{origin}#workflow-{locale}'])
+                self.assertEqual([a['hreflang'] for a in collection_links], [guides.UI[locale]['lang']] * 2)
+                anchor = f'<a id="workflow-{locale}"></a>'
+                self.assertEqual(example.count(anchor), 1)
+
     def test_catalog_replaces_retired_mining_guide_with_local_sample_review(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         mining = next(g for g in self.models if g['id'] == 'mining-planning')
