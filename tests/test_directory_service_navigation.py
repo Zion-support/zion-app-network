@@ -139,7 +139,23 @@ class DirectoryTests(unittest.TestCase):
                 self.assertEqual(links[0]['href'], href)
                 self.assertIn(page['nav'][7], footer.split('</a>', 1)[0])
                 self.assertNotIn('/zion-app-network/#start-here-', footer)
-                self.assertEqual(links[1]['href'], f'/zion-app-network/CATALOG-NAVIGATION.html#start-here-{loc}')
+
+    def test_footer_catalog_opens_the_current_localized_starting_section(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'catalog-navigation{suffix}.html'
+                anchor = f'start-here-{loc}'
+                footer = self.render(page).split('<footer>', 1)[1].split('</footer>', 1)[0]
+                links = Document(footer).attrs('a')
+                self.assertEqual(links[1]['href'], f'/zion-app-network/{name}#{anchor}')
+                self.assertNotIn('CATALOG-NAVIGATION.html', footer)
+                target = (ROOT / name).read_text(encoding='utf-8')
+                self.assertEqual(Document(target).attrs('html')[0]['lang'], page['lang'])
+                self.assertEqual([s.get('id') for s in Document(target).attrs('section')].count(anchor), 1)
+                starting = target.split(f'id="{anchor}"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('#pilot-privacy-title', starting)
+                self.assertIn('discovery-app-paths.html', starting)
 
     def test_footer_network_guide_uses_the_existing_localized_start_page(self):
         for loc, page in self.pages.items():
