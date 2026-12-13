@@ -83,7 +83,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
     test(`Preserve ${section} across every language from ${sourceSuffix || 'English'}`, () => {
       const file = `${family}${sourceSuffix}.html`;
       const page = fs.readFileSync(path.join(root, file), 'utf8');
-      const nav = page.match(new RegExp(`<nav data-field-guide-fragment="${section}"[^>]*>(.*?)</nav>`, 's'))[1];
+      const nav = page.match(new RegExp(`<nav\\s[^>]*\\bdata-field-guide-fragment="${section}"[^>]*>(.*?)</nav>`, 's'))[1];
       const original = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
       assert.equal(original.length, 5);
       assert.deepEqual(original.map((href) => href.split('/').pop()), suffixes.map((s) => `${family}${s}.html`));
