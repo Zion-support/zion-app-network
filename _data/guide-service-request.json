@@ -58,7 +58,7 @@
         {
           "id": "prepare-quote",
           "title": "2. Make access, timing and quotation assumptions explicit",
-          "intro": "Record the site and authorized contact, equipment model and quantity, access prerequisites, proposed date and time zone, allowed work, required skills and any known parts. Distinguish the service window from the desired response time. Identify who will confirm availability and who can approve the scope.",
+          "intro": "Record the site and authorized contact, equipment model and quantity, access prerequisites, proposed date and time zone, allowed work, required skills and any known parts. Distinguish the service window from the desired response time. Identify who will confirm availability and who can approve the scope. Record separately how much notice the partner needs before the visit and how soon the report is due afterward. If the reply only says “24 hours,” confirm which deadline it covers and when the clock starts.",
           "table": {
             "caption": "Fictional example: separate the initial visit, waiting and a return visit",
             "columns": [
@@ -219,7 +219,7 @@
         {
           "id": "prepare-quote",
           "title": "2. Explicite acesso, horários e premissas da cotação",
-          "intro": "Registre o local e o contato autorizado, modelo e quantidade dos equipamentos, pré-requisitos de acesso, data e fuso propostos, trabalho permitido, competências necessárias e peças conhecidas. Diferencie a janela de serviço do prazo desejado de resposta. Identifique quem confirmará a disponibilidade e quem pode aprovar o escopo.",
+          "intro": "Registre o local e o contato autorizado, modelo e quantidade dos equipamentos, pré-requisitos de acesso, data e fuso propostos, trabalho permitido, competências necessárias e peças conhecidas. Diferencie a janela de serviço do prazo desejado de resposta. Identifique quem confirmará a disponibilidade e quem pode aprovar o escopo. Registre separadamente a antecedência necessária para agendar a visita e o prazo para entregar o relatório depois do atendimento. Se a resposta indicar apenas “24 horas”, confirme a qual dos prazos se refere e quando a contagem começa.",
           "table": {
             "caption": "Exemplo fictício: separe visita inicial, espera e retorno",
             "columns": [
@@ -384,7 +384,7 @@
         {
           "id": "prepare-quote",
           "title": "2. Explicite el acceso, los horarios y los supuestos del presupuesto",
-          "intro": "Registre el centro y el contacto autorizado, modelo y cantidad de equipos, requisitos de acceso, fecha y zona horaria propuestas, trabajo permitido, competencias necesarias y piezas conocidas. Diferencie la ventana de servicio del plazo de respuesta deseado. Identifique quién confirmará la disponibilidad y quién puede aprobar el alcance.",
+          "intro": "Registre el centro y el contacto autorizado, modelo y cantidad de equipos, requisitos de acceso, fecha y zona horaria propuestas, trabajo permitido, competencias necesarias y piezas conocidas. Diferencie la ventana de servicio del plazo de respuesta deseado. Identifique quién confirmará la disponibilidad y quién puede aprobar el alcance. Registre por separado la antelación necesaria para programar la visita y el plazo para entregar el informe después de la intervención. Si la respuesta solo dice «24 horas», confirme a qué plazo se refiere y cuándo empieza a contar.",
           "table": {
             "caption": "Ejemplo ficticio: separe la visita inicial, la espera y una nueva visita",
             "columns": [
@@ -545,7 +545,7 @@
         {
           "id": "prepare-quote",
           "title": "2. Précisez l’accès, les horaires et les hypothèses du devis",
-          "intro": "Consignez le site et le contact autorisé, le modèle et la quantité d’équipements, les conditions d’accès, la date et le fuseau horaire proposés, les travaux autorisés, les compétences nécessaires et les pièces connues. Distinguez le créneau d’intervention du délai de réponse souhaité. Identifiez qui confirmera la disponibilité et qui peut approuver le périmètre.",
+          "intro": "Consignez le site et le contact autorisé, le modèle et la quantité d’équipements, les conditions d’accès, la date et le fuseau horaire proposés, les travaux autorisés, les compétences nécessaires et les pièces connues. Distinguez le créneau d’intervention du délai de réponse souhaité. Identifiez qui confirmera la disponibilité et qui peut approuver le périmètre. Notez séparément le délai de prévenance pour fixer la visite et le délai de remise du rapport après l’intervention. Si la réponse indique seulement « 24 heures », confirmez de quel délai il s’agit et à partir de quand il court.",
           "table": {
             "caption": "Exemple fictif : distinguez la première visite, l’attente et une seconde intervention",
             "columns": [
@@ -706,7 +706,7 @@
         {
           "id": "prepare-quote",
           "title": "2. Klären Sie Zugang, Zeitfenster und Angebotsannahmen",
-          "intro": "Dokumentieren Sie Standort und autorisierte Kontaktperson, Gerätemodell und Anzahl, Zugangsvoraussetzungen, vorgeschlagenes Datum mit Zeitzone, erlaubte Arbeiten, erforderliche Qualifikationen und bekannte Ersatzteile. Unterscheiden Sie das Servicefenster von der gewünschten Reaktionszeit. Benennen Sie, wer die Verfügbarkeit bestätigt und wer den Umfang freigeben darf.",
+          "intro": "Dokumentieren Sie Standort und autorisierte Kontaktperson, Gerätemodell und Anzahl, Zugangsvoraussetzungen, vorgeschlagenes Datum mit Zeitzone, erlaubte Arbeiten, erforderliche Qualifikationen und bekannte Ersatzteile. Unterscheiden Sie das Servicefenster von der gewünschten Reaktionszeit. Benennen Sie, wer die Verfügbarkeit bestätigt und wer den Umfang freigeben darf. Halten Sie getrennt fest, wie viel Vorlauf der Partner für den Besuch benötigt und bis wann der Bericht nach dem Einsatz vorliegen muss. Lautet die Antwort nur „24 Stunden“, klären Sie, welche Frist gemeint ist und ab wann sie läuft.",
           "table": {
             "caption": "Fiktives Beispiel: Erstbesuch, Wartezeit und Folgeeinsatz getrennt erfassen",
             "columns": [
