@@ -2495,17 +2495,20 @@ class LocalizedGuideTests(unittest.TestCase):
                     ids = [attrs.get('id') for _, attrs in target.tags]
                     self.assertEqual(ids.count(fragment), 1)
 
-    def test_catalog_discovery_links_use_canonical_destination_in_each_language(self):
+    def test_catalog_opens_the_local_free_discovery_questionnaire(self):
         guide = next(g for g in self.models if g['id'] == 'catalog-navigation')
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 expected = '/discovery/' if locale == 'pt' else f'/{locale}/discovery/'
-                page = Page(guides.render(guide, locale, self.models))
-                product_links = [a for a in page.find('a')
+                rendered = guides.render(guide, locale, self.models)
+                questionnaire = guides.ORIGIN + expected + '#dq'
+                all_discovery = [a['href'] for a in Page(rendered).find('a')
                                  if urlsplit(a['href']).path.endswith('/discovery/')]
-                self.assertEqual([a['href'] for a in product_links],
-                                 [expected, guides.ORIGIN + expected, expected, expected])
-                self.assertEqual(product_links[1].get('hreflang'), guides.UI[locale]['lang'])
+                self.assertEqual(all_discovery, [expected, questionnaire, expected, expected])
+                start = rendered.split(f'id="start-here-{locale}"', 1)[1].split('</section>', 1)[0]
+                actions = [a for a in Page(start).find('a')
+                           if urlsplit(a['href']).path.endswith('/discovery/')]
+                self.assertEqual(actions, [{'href': questionnaire, 'hreflang': guides.UI[locale]['lang']}])
 
     def test_catalog_starting_point_links_to_localized_pilot_planning(self):
         guide = next(g for g in self.models if g['id'] == 'catalog-navigation')
@@ -2892,7 +2895,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 if english_discovery:
                     # The datacenter intake targets the questionnaire, not the landing page.
                     exact_discovery = guides.ORIGIN + discovery_path
-                    if model['id'] == 'service-request':
+                    if model['id'] in {'service-request', 'catalog-navigation'}:
                         self.assertNotIn(exact_discovery, hrefs)
                         exact_discovery += '#dq'
                     absolute_links = [a.get('hreflang') for a in anchors if a['href'] == exact_discovery]
