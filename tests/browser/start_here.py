@@ -49,7 +49,11 @@ class StartHereBrowserTests(unittest.TestCase):
         tracked = {ORIGIN + path: ROOT / Path(path).name for path in GUIDES.values()}
 
         for suffix, _ in LOCALES.values():
-            for filename in ("app-to-pilot-paths-2026", *(name for name, _ in DISCOVERY_SOURCES.values())):
+            for filename in (
+                "app-to-pilot-paths-2026",
+                "app-network-operations-evidence-checklist-2026",
+                *(name for name, _ in DISCOVERY_SOURCES.values()),
+            ):
                 name = f"{filename}{suffix}.html"
                 tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
         for name in ("app-selection-evidence-scorecard-2026.js",):
@@ -92,6 +96,27 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.keyboard.press("Enter")
                 expect(page.get_by_role("main")).to_be_focused()
                 expect(page).to_have_url(ORIGIN + GUIDES[locale] + "#main")
+
+    def test_evidence_checklist_skip_bypasses_navigation(self):
+        page = self.page
+        for locale, (suffix, label) in LOCALES.items():
+            with self.subTest(locale=locale):
+                url = ORIGIN + GUIDE_ROOT + f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                response = page.goto(url)
+                self.assertEqual(response.status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                page.keyboard.press("Tab")
+                skip = page.get_by_role("link", name=label, exact=True)
+                expect(skip).to_be_focused()
+                expect(skip).to_have_attribute("href", "#main")
+                expect(skip).to_be_in_viewport(ratio=1)
+                page.keyboard.press("Enter")
+                expect(page).to_have_url(url + "#main")
+                main = page.get_by_role("main")
+                expect(main).to_be_focused()
+                # The next Tab reaches the checklist, not the repeated navigation.
+                page.keyboard.press("Tab")
+                expect(main.locator(f'a[href="field-visit-handoff-2026{suffix}.html#checklist-title"]')).to_be_focused()
 
     def test_language_selector_keeps_reader_on_the_guide(self):
         page = self.page
