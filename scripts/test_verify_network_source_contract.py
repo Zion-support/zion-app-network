@@ -35,6 +35,11 @@ def html(family,i):
         links+='<a href="/pt/">Zion Tech Group</a><a href="/pt/">Back to Zion</a>'
     if family=='ops' and mod.LANGS[i] in ('es','fr','de'):
         links+=f'<a href="/{mod.LANGS[i]}/">Zion Tech Group</a>'
+    if family=='ops':
+        lang=mod.LANGS[i]
+        catalog=mod.catalog_prefix(lang)+'/apps-network/'
+        links+=''.join(f'<a href="{catalog}">App catalog {j}</a>'
+                       for j in range(mod.OPERATIONS_CATALOG_COUNTS[lang]))
     links+=f'<a href="{other_route}">Sibling</a>'
     return f'<html lang="{mod.LANGS[i]}"><head><link rel="canonical" href="{mod.SITE}{route}">{alts}</head><body><h1>{family} {mod.LANGS[i]}</h1>{links}</body></html>'
 
@@ -111,6 +116,24 @@ class SourceContractTests(TestCase):
                     td,root=self.fixture(mutate)
                     try: self.assertTrue(any('expected 1 same-language app network link(s)' in e for e in mod.verify(root)))
                     finally: td.cleanup()
+
+    def test_operations_hubs_reject_old_or_wrong_language_catalog(self):
+        for index,lang in enumerate(mod.LANGS):
+            prefix=mod.catalog_prefix(lang)
+            foreign='/pt/apps-network/' if lang=='en' else '/apps-network/'
+            for wrong in (prefix+'/apps/',foreign):
+                for j in range(mod.OPERATIONS_CATALOG_COUNTS[lang]):
+                    with self.subTest(lang=lang,wrong=wrong,link=j):
+                        def mutate(family,i,filename,body):
+                            if family=='ops' and i==index:
+                                return body.replace(f'href="{prefix}/apps-network/">App catalog {j}',
+                                                    f'href="{wrong}">App catalog {j}')
+                            return body
+                        td,root=self.fixture(mutate)
+                        try:
+                            self.assertTrue(any('full same-language catalog links' in e for e in mod.verify(root)))
+                        finally:
+                            td.cleanup()
 
     def test_localized_operations_hubs_reject_wrong_zion_homepage(self):
         labels={'pt-BR':('Zion Tech Group','Back to Zion'),
