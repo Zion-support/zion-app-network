@@ -1,4 +1,4 @@
-"""Browser contracts for the five localized Start Here buyer guides.
+"""Browser contracts for localized Start Here guides and Discovery interlinks.
 
 Run from the repository root with Playwright Chromium installed:
     python -m playwright install chromium
@@ -26,6 +26,11 @@ GUIDES = {
     for locale, (suffix, _) in LOCALES.items()
 }
 
+DISCOVERY_SOURCES = {
+    "scorecard": ("app-selection-evidence-scorecard-2026", "#criterion-0-example a"),
+    "showcase": ("app-network-consolidated-2026-10-23", 'a[href$="#discovery-scope-example"]'),
+}
+
 
 class StartHereBrowserTests(unittest.TestCase):
     @classmethod
@@ -43,10 +48,18 @@ class StartHereBrowserTests(unittest.TestCase):
         self.addCleanup(context.close)
         tracked = {ORIGIN + path: ROOT / Path(path).name for path in GUIDES.values()}
 
+        for suffix, _ in LOCALES.values():
+            for filename in ("app-to-pilot-paths-2026", *(name for name, _ in DISCOVERY_SOURCES.values())):
+                name = f"{filename}{suffix}.html"
+                tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
+        for name in ("app-selection-evidence-scorecard-2026.js",):
+            tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
+
         def serve(route):
             path = tracked.get(route.request.url)
             if path is not None:
-                route.fulfill(path=path, content_type="text/html; charset=utf-8")
+                content_type = "text/javascript" if path.suffix == ".js" else "text/html"
+                route.fulfill(path=path, content_type=content_type + "; charset=utf-8")
             else:
                 route.abort()
 
@@ -112,6 +125,39 @@ class StartHereBrowserTests(unittest.TestCase):
                 for language, url in alternates.items():
                     expect(links.and_(page.locator(f'link[hreflang="{language}"]'))).to_have_attribute(
                         "href", url
+                    )
+
+
+    def test_discovery_links_focus_the_same_language_worked_example(self):
+        page = self.page
+        for locale, (suffix, _) in LOCALES.items():
+            for source, (filename, selector) in DISCOVERY_SOURCES.items():
+                with self.subTest(locale=locale, source=source):
+                    url = ORIGIN + GUIDE_ROOT + f"{filename}{suffix}.html"
+                    response = page.goto(url)
+                    self.assertEqual(response.status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    link = page.locator(selector)
+                    expect(link).to_have_count(1)
+                    expect(link).to_be_visible()
+                    expect(link).to_have_attribute("hreflang", locale)
+                    target = ORIGIN + GUIDE_ROOT + f"app-to-pilot-paths-2026{suffix}.html#discovery-scope-example"
+                    if source == "scorecard":
+                        # The help link must be the next focus stop after the first criterion.
+                        page.locator("#criterion-0").press("Tab")
+                        expect(link).to_be_focused()
+                        page.keyboard.press("Enter")
+                    else:
+                        link.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("section#discovery-scope-example")
+                    expect(example).to_have_count(1)
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading", level=2)).to_be_visible()
+                    questionnaire = "/discovery/#dq" if locale == "pt-BR" else f"/{locale}/discovery/#dq"
+                    expect(example.locator('a[href$="/discovery/#dq"]')).to_have_attribute(
+                        "href", ORIGIN + questionnaire
                     )
 
 
