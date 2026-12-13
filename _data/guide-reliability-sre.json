@@ -100,6 +100,12 @@
               "linkLabel": "Open the incident timing example"
             },
             {
+              "name": "Return to SLA planning",
+              "description": "With the incident timeline in hand, reopen the SLA calculator and confirm which minutes the agreement counts.",
+              "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
+              "linkLabel": "Return to SLA planning"
+            },
+            {
               "name": "Compare other industry planning paths",
               "href": "/zion-app-network/app/network-industry-planning.html#planning-paths",
               "description": "Return to the planning guide to compare routes for property, teams and IT operations before choosing what to evaluate.",
@@ -246,6 +252,12 @@
               "description": "O exemplo mostra por que a resposta, a chegada da peça e o teste que confirma o restabelecimento têm registros de horário diferentes. Use a regra de contagem do contrato.",
               "language": "pt",
               "linkLabel": "Abrir o exemplo de tempos do incidente"
+            },
+            {
+              "name": "Volte ao planejamento de SLA",
+              "description": "Com a linha do tempo em mãos, abra a calculadora de SLA e confirme quais minutos o contrato manda contabilizar.",
+              "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
+              "linkLabel": "Voltar ao planejamento de SLA"
             },
             {
               "name": "Compare outros caminhos de planejamento por setor",
@@ -396,6 +408,12 @@
               "linkLabel": "Abrir el ejemplo de tiempos del incidente"
             },
             {
+              "name": "Vuelva a la planificación del SLA",
+              "description": "Con la cronología del incidente, abra la calculadora de SLA y confirme qué minutos contabiliza el contrato.",
+              "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
+              "linkLabel": "Volver a la planificación del SLA"
+            },
+            {
               "name": "Compare otras rutas de planificación por sector",
               "href": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
               "description": "Vuelva a la guía para comparar rutas para inmuebles, equipos y operaciones de TI antes de decidir qué evaluar.",
@@ -544,6 +562,12 @@
               "linkLabel": "Ouvrir l’exemple de chronologie de l’incident"
             },
             {
+              "name": "Revenez à la planification du SLA",
+              "description": "Reprenez la chronologie de l’incident, ouvrez le calculateur de SLA et vérifiez quelles minutes le contrat prend en compte.",
+              "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
+              "linkLabel": "Revenir à la planification du SLA"
+            },
+            {
               "name": "Comparer les autres parcours de planification par secteur",
               "href": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
               "description": "Revenez au guide pour comparer les parcours pour l’immobilier, les équipes et l’exploitation informatique avant de choisir quoi évaluer.",
@@ -690,6 +714,12 @@
               "description": "Das Beispiel zeigt, warum Reaktion, Teilelieferung und die bestätigende Prüfung getrennte Zeitpunkte im Vorfallsprotokoll brauchen. Maßgeblich ist die Messregel des Vertrags.",
               "language": "de",
               "linkLabel": "Beispiel für den Zeitablauf eines Vorfalls öffnen"
+            },
+            {
+              "name": "Zurück zur SLA-Planung",
+              "description": "Öffnen Sie mit dem Vorfallzeitplan erneut den SLA-Rechner und prüfen Sie, welche Minuten der Vertrag berücksichtigt.",
+              "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
+              "linkLabel": "Zurück zur SLA-Planung"
             },
             {
               "name": "Weitere Planungswege nach Branche vergleichen",
