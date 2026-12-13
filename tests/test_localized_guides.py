@@ -929,6 +929,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 actual = [a['href'] for a in parsed.find('a') if a.get('href') in homes]
                 self.assertEqual(actual, [guides.ORIGIN + '/' + locale + '/'] * 2)
 
+    def test_consolidated_showcase_opens_the_local_discovery_use_case_example(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'app-network-consolidated-2026-10-23{suffix}.html').read_text(encoding='utf-8')
+                page = Page(source)
+                links = page.find('a')
+                filename = f'app-to-pilot-paths-2026{suffix}.html'
+                href = filename + '#discovery-scope-example'
+                actions = [a for a in links if a['href'] == href]
+                self.assertEqual(actions, [{'href': href, 'hreflang': lang}])
+                route = f'{guides.ORIGIN}/' + ('' if locale == 'en' else locale + '/') + 'discovery/'
+                first_cta = next(i for i, a in enumerate(links)
+                                 if a['href'] == route and a.get('class') in ('btn green', 'button'))
+                self.assertEqual(links[first_cta + 1], actions[0])
+                self.assertIn(filename, [a['href'] for a in links])
+                target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([(tag, attrs.get('tabindex')) for tag, attrs in target.tags
+                                  if attrs.get('id') == 'discovery-scope-example'], [('section', '-1')])
+
     def test_start_here_header_and_footer_keep_the_homepage_language(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
