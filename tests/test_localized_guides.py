@@ -1625,6 +1625,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(guide.find('html')[0]['lang'], tag)
                 self.assertTrue({'verify-return', 'rental-kit'} <= {a.get('id') for _, a in guide.tags})
 
+    def test_completion_report_links_to_local_unverified_equipment_destination(self):
+        suffixes = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
+        for lang, suffix in suffixes.items():
+            with self.subTest(locale=lang):
+                completion = f"field-service-completion-pack-2026{suffix}.html"
+                lifecycle = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                html = (ROOT / completion).read_text(encoding="utf-8")
+                report = html.split('id="report"', 1)[1].split("</section>", 1)[0]
+                links = Page(report).find("a")
+                destination = [a for a in links if "equipment-destination-example" in a.get("href", "")]
+                self.assertEqual(destination, [{"href": f"/zion-app-network/{lifecycle}#equipment-destination-example",
+                                                "hreflang": lang}])
+                rental = next(a for a in links if a["href"].endswith("#rental-kit"))
+                self.assertEqual(links.index(destination[0]), links.index(rental) + 1)
+                other = (ROOT / lifecycle).read_text(encoding="utf-8")
+                self.assertEqual(Page(other).find("html")[0]["lang"], lang)
+                section = other.split('id="equipment-destination-example"', 1)[1].split("</section>", 1)[0]
+                self.assertTrue(section.startswith(' tabindex="-1"'))
+                self.assertIn({"href": f"{completion}#report", "hreflang": lang}, Page(section).find("a"))
+
     def test_completion_pack_has_incident_timing_example_in_every_locale(self):
         anchors = {'en': 'incident-timing', 'pt': 'tempos-do-incidente',
                    'es': 'incident-timing', 'fr': 'incident-timing', 'de': 'incident-timing'}
