@@ -94,7 +94,9 @@
       "asset_return": "/zion-app-network/asset-return-verification-guide.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html",
       "all_apps": "/apps-network/",
-      "field_quote_preview": "#field-quote-readiness-2026"
+      "field_quote_preview": "#field-quote-readiness-2026",
+      "visit_planner": "#visit-window",
+      "field_apps": "/apps-network/#field"
     },
     "pt": {
       "home": "/pt/",
@@ -127,7 +129,9 @@
       "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html",
       "all_apps": "/pt/apps-network/",
-      "field_quote_preview": "#field-quote-readiness-2026"
+      "field_quote_preview": "#field-quote-readiness-2026",
+      "visit_planner": "#visit-window",
+      "field_apps": "/pt/apps-network/#field"
     },
     "es": {
       "home": "/es/",
@@ -160,7 +164,9 @@
       "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html",
       "all_apps": "/es/apps-network/",
-      "field_quote_preview": "#field-quote-readiness-2026"
+      "field_quote_preview": "#field-quote-readiness-2026",
+      "visit_planner": "#visit-window",
+      "field_apps": "/es/apps-network/#field"
     },
     "fr": {
       "home": "/fr/",
@@ -193,7 +199,9 @@
       "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html",
       "all_apps": "/fr/apps-network/",
-      "field_quote_preview": "#field-quote-readiness-2026"
+      "field_quote_preview": "#field-quote-readiness-2026",
+      "visit_planner": "#visit-window",
+      "field_apps": "/fr/apps-network/#field"
     },
     "de": {
       "home": "/de/",
@@ -226,7 +234,9 @@
       "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
       "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html",
       "all_apps": "/de/apps-network/",
-      "field_quote_preview": "#field-quote-readiness-2026"
+      "field_quote_preview": "#field-quote-readiness-2026",
+      "visit_planner": "#visit-window",
+      "field_apps": "/de/apps-network/#field"
     }
   },
   "locales": {
@@ -280,6 +290,10 @@
             {
               "route": "service_request",
               "label": "Prepare the service request"
+            },
+            {
+              "route": "visit_planner",
+              "label": "Check the visit window"
             },
             {
               "route": "field_quote_preview",
@@ -470,7 +484,30 @@
       "footer_summary": "Choose a resource, review its scope and agree on the next step with your team.",
       "footer_nav_label": "Footer navigation",
       "history_label": "Historical index · mixed languages",
-      "start_languages_label": "Start Here guide language"
+      "start_languages_label": "Start Here guide language",
+      "visit": {
+        "nav": "Visit planner",
+        "title": "Will the work fit the maintenance window?",
+        "intro": "Allow for site access, the work itself, testing and time to undo the change. Count consecutive steps in whole minutes.",
+        "example": "For example, 15 minutes for access, 60 for work, 15 for tests and 20 for rollback leave 10 minutes in a two-hour window.",
+        "fields": [
+          "Window",
+          "Access",
+          "Work",
+          "Testing",
+          "Rollback reserve"
+        ],
+        "reset": "Reset example",
+        "total": "{total} min planned out of {window} min",
+        "spare": "{n} min to spare",
+        "over": "{n} min over the limit",
+        "exact": "No time to spare",
+        "invalid": "Enter whole minutes from 0 to 1,440. The window and work must each be at least one minute.",
+        "advice": "If the plan runs over, review the scope or request more time before confirming the visit.",
+        "handoff": "Prepare the handoff",
+        "report": "Open the report template",
+        "catalog": "Browse field support tools"
+      }
     },
     "pt": {
       "meta_title": "Rede de Apps Zion — ferramentas e guias para sua próxima tarefa de TI",
@@ -524,6 +561,10 @@
               "label": "Preparar a solicitação de serviço"
             },
             {
+              "route": "visit_planner",
+              "label": "Simular a janela da visita"
+            },
+            {
               "route": "field_quote_preview",
               "label": "Ver como preparar a cotação"
             },
@@ -537,7 +578,7 @@
             },
             {
               "route": "completion",
-              "label": "Prepare o registro de conclusão"
+              "label": "Preparar o registro de conclusão"
             }
           ]
         },
@@ -712,7 +753,30 @@
       "footer_summary": "Escolha um recurso, confira o escopo e combine o próximo passo com sua equipe.",
       "footer_nav_label": "Navegação do rodapé",
       "history_label": "Índice histórico · idiomas mistos",
-      "start_languages_label": "Idioma do guia Comece aqui"
+      "start_languages_label": "Idioma do guia Comece aqui",
+      "visit": {
+        "nav": "Planejador de visita",
+        "title": "O serviço cabe na janela de manutenção?",
+        "intro": "Inclua o tempo de acesso ao local, execução, testes e uma reserva para desfazer a alteração. Use minutos inteiros e conte as etapas em sequência.",
+        "example": "Por exemplo, em uma janela de duas horas, 15 minutos para acesso, 60 para execução, 15 para testes e 20 para reversão deixam 10 minutos de folga.",
+        "fields": [
+          "Janela",
+          "Acesso",
+          "Execução",
+          "Testes",
+          "Reserva para reversão"
+        ],
+        "reset": "Restaurar exemplo",
+        "total": "{total} min previstos de {window} min disponíveis",
+        "spare": "Folga de {n} min",
+        "over": "Excesso de {n} min",
+        "exact": "Sem tempo de folga",
+        "invalid": "Use minutos inteiros de 0 a 1.440. A janela e a execução precisam ter pelo menos um minuto cada.",
+        "advice": "Se o tempo previsto ultrapassar a janela, revise o escopo ou peça mais tempo antes de confirmar a visita.",
+        "handoff": "Preparar a visita",
+        "report": "Abrir o modelo de relatório",
+        "catalog": "Ver ferramentas de campo"
+      }
     },
     "es": {
       "meta_title": "Red de Apps Zion — herramientas y guías para su próxima tarea de TI",
@@ -764,6 +828,10 @@
             {
               "route": "service_request",
               "label": "Preparar la solicitud de servicio"
+            },
+            {
+              "route": "visit_planner",
+              "label": "Calcular el tiempo de la visita"
             },
             {
               "route": "field_quote_preview",
@@ -954,7 +1022,30 @@
       "footer_summary": "Elija un recurso, revise su alcance y acuerde el siguiente paso con su equipo.",
       "footer_nav_label": "Navegación del pie de página",
       "history_label": "Índice histórico · idiomas mixtos",
-      "start_languages_label": "Idioma de la guía Empiece aquí"
+      "start_languages_label": "Idioma de la guía Empiece aquí",
+      "visit": {
+        "nav": "Planificador de visitas",
+        "title": "¿Cabe el trabajo en la ventana de mantenimiento?",
+        "intro": "Incluya el acceso al sitio, el trabajo, las pruebas y una reserva para deshacer el cambio. Cuente las etapas consecutivas en minutos enteros.",
+        "example": "Por ejemplo, en una ventana de dos horas, 15 minutos de acceso, 60 de trabajo, 15 de pruebas y 20 de reversión dejan 10 minutos de margen.",
+        "fields": [
+          "Ventana",
+          "Acceso",
+          "Trabajo",
+          "Pruebas",
+          "Reserva para reversión"
+        ],
+        "reset": "Restablecer el ejemplo",
+        "total": "{total} min previstos de {window} min disponibles",
+        "spare": "Margen de {n} min",
+        "over": "Exceso de {n} min",
+        "exact": "Sin margen de tiempo",
+        "invalid": "Use minutos enteros de 0 a 1440. La ventana y el trabajo deben durar al menos un minuto cada uno.",
+        "advice": "Si se supera la ventana, revise el alcance o solicite más tiempo antes de confirmar la visita.",
+        "handoff": "Preparar la visita",
+        "report": "Abrir la plantilla del informe",
+        "catalog": "Ver herramientas de campo"
+      }
     },
     "fr": {
       "meta_title": "Réseau d’apps Zion — outils et guides pour votre prochaine tâche IT",
@@ -1006,6 +1097,10 @@
             {
               "route": "service_request",
               "label": "Préparer la demande d’intervention"
+            },
+            {
+              "route": "visit_planner",
+              "label": "Vérifier le créneau de visite"
             },
             {
               "route": "field_quote_preview",
@@ -1196,7 +1291,30 @@
       "footer_summary": "Choisissez une ressource, vérifiez son périmètre et convenez de la prochaine étape avec votre équipe.",
       "footer_nav_label": "Navigation de pied de page",
       "history_label": "Index historique · langues mixtes",
-      "start_languages_label": "Langue du guide Commencez ici"
+      "start_languages_label": "Langue du guide Commencez ici",
+      "visit": {
+        "nav": "Planification de visite",
+        "title": "Le créneau de maintenance suffit-il pour cette intervention ?",
+        "intro": "Prévoyez l’accès au site, les travaux, les tests et une réserve pour revenir à la configuration initiale. Comptez les étapes successives en minutes entières.",
+        "example": "Par exemple, sur deux heures, 15 minutes d’accès, 60 de travaux, 15 de tests et 20 de retour arrière laissent 10 minutes de marge.",
+        "fields": [
+          "Créneau",
+          "Accès",
+          "Travaux",
+          "Tests",
+          "Réserve pour le retour arrière"
+        ],
+        "reset": "Rétablir l’exemple",
+        "total": "{total} min prévues sur {window} min disponibles",
+        "spare": "Marge de {n} min",
+        "over": "Dépassement de {n} min",
+        "exact": "Aucune marge",
+        "invalid": "Saisissez des minutes entières de 0 à 1 440. Prévoyez au moins une minute pour le créneau et une pour les travaux.",
+        "advice": "En cas de dépassement, revoyez le périmètre ou demandez un créneau plus long avant de confirmer la visite.",
+        "handoff": "Préparer la visite",
+        "report": "Ouvrir le modèle de rapport",
+        "catalog": "Voir les outils d’intervention"
+      }
     },
     "de": {
       "meta_title": "Zion App-Netzwerk — Werkzeuge und Leitfäden für Ihre nächste IT-Aufgabe",
@@ -1248,6 +1366,10 @@
             {
               "route": "service_request",
               "label": "Serviceanfrage vorbereiten"
+            },
+            {
+              "route": "visit_planner",
+              "label": "Zeitbedarf für den Einsatz prüfen"
             },
             {
               "route": "field_quote_preview",
@@ -1438,7 +1560,30 @@
       "footer_summary": "Wählen Sie eine Ressource, prüfen Sie deren Umfang und vereinbaren Sie im Team den nächsten Schritt.",
       "footer_nav_label": "Fußzeilennavigation",
       "history_label": "Historisches Verzeichnis · gemischte Sprachen",
-      "start_languages_label": "Sprache des Einstiegsleitfadens"
+      "start_languages_label": "Sprache des Einstiegsleitfadens",
+      "visit": {
+        "nav": "Einsatzplanung",
+        "title": "Passt der Einsatz ins Wartungsfenster?",
+        "intro": "Planen Sie Zutritt, Arbeiten, Tests und eine Reserve für die Rücknahme der Änderung ein. Geben Sie die aufeinanderfolgenden Schritte in ganzen Minuten an.",
+        "example": "Beispiel für zwei Stunden mit 15 Minuten für den Zutritt, 60 für die Arbeiten, 15 für Tests und 20 für die Rücknahme. Es bleiben 10 Minuten Puffer.",
+        "fields": [
+          "Zeitfenster",
+          "Zutritt",
+          "Arbeiten",
+          "Tests",
+          "Reserve für die Rücknahme"
+        ],
+        "reset": "Beispiel zurücksetzen",
+        "total": "{total} von {window} Min. eingeplant",
+        "spare": "{n} Min. Puffer",
+        "over": "{n} Min. zu viel",
+        "exact": "Kein Zeitpuffer",
+        "invalid": "Geben Sie ganze Minuten von 0 bis 1.440 ein. Zeitfenster und Arbeiten müssen jeweils mindestens eine Minute dauern.",
+        "advice": "Bei einer Überschreitung prüfen Sie den Umfang oder bitten Sie vor der Zusage um mehr Zeit.",
+        "handoff": "Einsatz vorbereiten",
+        "report": "Berichtsvorlage öffnen",
+        "catalog": "Werkzeuge für den Außendienst"
+      }
     }
   }
 }

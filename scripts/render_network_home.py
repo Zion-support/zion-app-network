@@ -93,6 +93,21 @@ def render(data: dict, language: dict) -> str:
     )
     resources = "\n".join(resource_card(item) for item in copy["resources"])
     collections = "\n".join(resource_card(item) for item in copy["collections"])
+    visit = copy["visit"]
+    fields = [
+        ("duration", 120, 1), ("access", 15, 0), ("work", 60, 1),
+        ("tests", 15, 0), ("rollback", 20, 0),
+    ]
+    controls = "".join(
+        f'<label>{esc(label)} (min)<input id="visit-{key}" type="number" '
+        f'inputmode="numeric" required min="{minimum}" max="1440" step="1" value="{value}"></label>'
+        for (key, value, minimum), label in zip(fields, visit["fields"], strict=True)
+    )
+    inputs = " ".join(f"visit-{key}" for key, _, _ in fields)
+    messages = " ".join(
+        f'data-{key}="{esc(visit[key])}"'
+        for key in ("total", "spare", "over", "exact", "invalid")
+    )
     structured_data = json.dumps(
         {
             "@context": "https://schema.org",
@@ -118,6 +133,7 @@ def render(data: dict, language: dict) -> str:
 <link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
 <link rel="stylesheet" href="/zion-app-network/assets/network-home.css">
 <script type="application/ld+json">{structured_data}</script>
+<script defer src="/zion-app-network/assets/visit-window.js"></script>
 </head>
 <body class="network-home" data-network-home="{esc(data['release'])}">
 <a class="skip" href="#main">{esc(copy['skip'])}</a>
@@ -132,10 +148,22 @@ def render(data: dict, language: dict) -> str:
 <p class="lead">{esc(copy['intro'])}</p><div class="actions">{link('catalog', copy['primary'], 'button')}{link('discovery', copy['secondary'], 'secondary-button')}</div></div>
 <aside class="hero-panel" aria-labelledby="hero-panel-title"><h2 id="hero-panel-title">{esc(copy['hero_panel_title'])}</h2><ol class="hero-steps">{steps}</ol></aside>
 </section>
-<nav class="section-nav" aria-label="{esc(copy['page_nav_label'])}"><a href="#app-network-start-here-2026">{esc(copy['paths_nav'])}</a><a href="#resources">{esc(copy['resources_nav'])}</a><a href="#showcases-2026">{esc(copy['collections_nav'])}</a><a href="#network-languages">{esc(copy['start_guide_nav'])}</a></nav>
+<nav class="section-nav" aria-label="{esc(copy['page_nav_label'])}"><a href="#app-network-start-here-2026">{esc(copy['paths_nav'])}</a>{link('visit_planner', visit['nav'])}<a href="#resources">{esc(copy['resources_nav'])}</a><a href="#showcases-2026">{esc(copy['collections_nav'])}</a><a href="#network-languages">{esc(copy['start_guide_nav'])}</a></nav>
 <section class="section" id="app-network-start-here-2026" aria-labelledby="app-network-start-here-heading">
 <div class="section-heading"><p class="eyebrow">{esc(copy['paths_eyebrow'])}</p><h2 id="app-network-start-here-heading">{esc(copy['paths_title'])}</h2><p class="section-intro">{esc(copy['paths_intro'])}</p></div>
 <div class="path-grid">{paths}</div></section>
+<section class="section visit-planner" id="visit-window" aria-labelledby="visit-title">
+<div class="section-heading"><p class="eyebrow">{esc(visit['nav'])}</p>
+<h2 id="visit-title">{esc(visit['title'])}</h2><p>{esc(visit['intro'])}</p></div>
+<p class="visit-example">{esc(visit['example'])}</p>
+<div class="visit-controls" hidden>
+<div class="visit-fields">{controls}</div>
+<div class="visit-result"><div><output for="{inputs}" {messages} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
+<progress aria-hidden="true"></progress></div>
+<button type="button">{esc(visit['reset'])}</button></div></div>
+<p>{esc(visit['advice'])}</p>
+<nav aria-label="{esc(visit['nav'])}">{link('handoff', visit['handoff'])}{link('completion', visit['report'])}{link('field_apps', visit['catalog'])}</nav>
+</section>
 <section class="section" id="resources" aria-labelledby="resources-title"><div class="section-heading"><p class="eyebrow">{esc(copy['resources_eyebrow'])}</p><h2 id="resources-title">{esc(copy['resources_title'])}</h2><p class="section-intro">{esc(copy['resources_intro'])}</p></div>
 <div class="resource-grid">{resources}</div></section>
 <section class="section" id="showcases-2026" aria-labelledby="collections-title"><div class="section-heading"><p class="eyebrow">{esc(copy['collections_eyebrow'])}</p><h2 id="collections-title">{esc(copy['collections_title'])}</h2><p class="section-intro">{esc(copy['collections_intro'])}</p></div>
