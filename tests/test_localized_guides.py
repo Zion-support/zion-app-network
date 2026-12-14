@@ -244,7 +244,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(s.get('id') == 'verify-return' for s in destination.find('section')), 1)
 
     def test_all_maintained_families_have_complete_distinct_translations(self):
-        self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','calculator-planning','green-education','infrastructure','industry-planning','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification','form-builder-planning','mining-planning'})
+        self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','calculator-planning','green-education','infrastructure','industry-planning','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification','form-builder-planning','mining-planning', 'storage-maintenance'})
         for model in self.models:
             for locale in guides.LOCALES:
                 c=model['locales'][locale]
@@ -3041,9 +3041,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 p=Page(guides.render(model,locale,self.models))
                 hrefs={a['href'] for a in p.find('a')}
                 prefix='/' if locale=='en' else '/'+locale+'/'
-                expected_catalog = prefix + ('apps-network/' if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate', 'green-education', 'legal-ops', 'people-energy', 'industry-planning', 'mining-planning'} else 'apps/')
+                expected_catalog = prefix + ('apps-network/' if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate', 'green-education', 'legal-ops', 'people-energy', 'industry-planning', 'mining-planning', 'storage-maintenance'} else 'apps/')
                 self.assertEqual(sum(a['href'] == expected_catalog for a in p.find('a')), 3)
-                if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate', 'green-education', 'legal-ops', 'people-energy', 'industry-planning', 'mining-planning'}:
+                if model['id'] in {'catalog-navigation', 'asset-return-verification', 'form-builder-planning', 'service-request', 'field-service', 'calculator-planning', 'reliability-sre', 'govtech', 'infrastructure', 'q4-showcase', 'real-estate', 'green-education', 'legal-ops', 'people-energy', 'industry-planning', 'mining-planning', 'storage-maintenance'}:
                     self.assertNotIn(prefix + 'apps/', hrefs)
                 self.assertEqual([a['href'] for a in p.find('a') if a.get('class') == 'brand'], [f'/{locale}/'])
                 english_discovery = locale == 'en' and model['id'] in {'service-request', 'catalog-navigation', 'asset-return-verification'}

@@ -1,0 +1,716 @@
+{
+  "id": "storage-maintenance",
+  "fullCatalog": true,
+  "basePath": "storage-maintenance-briefing-2026",
+  "showInRelatedGuides": false,
+  "relatedGuideIds": [
+    "catalog-navigation",
+    "service-request",
+    "field-service",
+    "infrastructure",
+    "reliability-sre",
+    "form-builder-planning"
+  ],
+  "locales": {
+    "en": {
+      "title": "Prepare a storage maintenance brief and its evidence",
+      "description": "Define the scope, approvals, checks and completion evidence for storage maintenance with an explicitly illustrative example and free Discovery.",
+      "intro": "Make the maintenance request reviewable before discussing a visit. Describe the reported symptom, the work you want assessed and the evidence the client will need afterward. Keep observations, proposed actions and approvals separate so another person can see what is known and what remains pending.",
+      "scope": "This is a static planning guide with a fictional, illustrative example, not a customer case or a technical repair procedure. It does not diagnose equipment, submit a request or reserve a technician. Use the manufacturer’s applicable procedure and qualified personnel for authorized work. Before any supplier commitment, purchase or dispatch, obtain formal written client confirmation of the exact scope and price, the client’s purchase order (PO) and a separate Zion operational release. Handle sensitive records only in approved systems.",
+      "sections": [
+        {
+          "id": "maintenance-brief",
+          "title": "1. Write the brief before the intervention",
+          "intro": "Record the operational impact without treating an alarm as a confirmed cause. Keep the initial inspection, any proposed repair and any additional visit as separate scopes. The technical owner should verify compatibility, data protection prerequisites and the approved procedure before work is released.",
+          "table": {
+            "caption": "A brief that separates facts from decisions",
+            "columns": [
+              "Part of the brief",
+              "What to record"
+            ],
+            "rows": [
+              [
+                "Need and evidence",
+                "Reported symptom, impact and references to relevant, access-controlled records; label unverified assumptions as pending."
+              ],
+              [
+                "Permitted work",
+                "Exact tasks, exclusions and the person authorized to approve a change of scope. A recommendation is not an approval."
+              ],
+              [
+                "Window and access",
+                "Proposed start and end with time zone, access prerequisites, technical contact and written availability confirmation."
+              ],
+              [
+                "Stop and recovery conditions",
+                "Who can pause the work, when to escalate and who must approve any recovery or rollback action. Record unresolved prerequisites before dispatch."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Prepare the service request",
+              "description": "Carry the scope, open questions and approval owners into a request that the service team can review.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
+              "language": "en",
+              "linkLabel": "Open the service request checklist"
+            },
+            {
+              "name": "Start with free online Discovery",
+              "description": "Use the questionnaire to organize the business need. Keep its recommendations separate from a diagnosis, quotation or authorization to work.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Open the free Discovery questionnaire"
+            }
+          ]
+        },
+        {
+          "id": "execution-evidence",
+          "title": "2. Agree what will prove the work performed",
+          "intro": "Define the expected checks before the visit. After authorized work, record what was actually done, what was not attempted and why. Reference permitted logs or photographs without placing credentials, customer data or unrestricted production information in a public example.",
+          "table": {
+            "caption": "Completion evidence to agree in advance",
+            "columns": [
+              "Record",
+              "Evidence to retain"
+            ],
+            "rows": [
+              [
+                "Actions and timing",
+                "Performed steps, actual timestamps with time zone, responsible role and any approved deviation from scope."
+              ],
+              [
+                "Checks and observations",
+                "Agreed check, expected result, observed result, evidence reference and who reviewed it. Mark a check not performed as pending."
+              ],
+              [
+                "Service state",
+                "What the authorized checks establish and what they do not. Do not infer a successful backup, rebuild, restore or service recovery without the relevant evidence."
+              ],
+              [
+                "Open items",
+                "Remaining question, impact, responsible owner and next review point. Keep the next action separate from approval to execute it."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Use the completion report template",
+              "description": "Record actual work, checks, exceptions and outstanding actions in the existing copyable report.",
+              "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
+              "language": "en",
+              "linkLabel": "Open the completion report template"
+            },
+            {
+              "name": "Prepare the change and stop conditions",
+              "description": "Review how to record an approved change, its verification and a recovery decision before execution.",
+              "href": "/zion-app-network/app-network-batch57-sept27.html#controlled-change",
+              "language": "en",
+              "linkLabel": "Open the controlled change example"
+            }
+          ]
+        },
+        {
+          "id": "client-review",
+          "title": "3. Separate the report from client acceptance",
+          "intro": "A signed technician report records the work described in it. It does not, by itself, establish service restoration, completion of every agreed test or acceptance by the client’s authorized representative. Send the evidence for review, identify any disagreement and retain the separate acceptance record.",
+          "resources": [
+            {
+              "name": "Review the evidence for recovery",
+              "description": "Distinguish a recorded maintenance action from evidence that the agreed service or recovery check succeeded.",
+              "href": "/zion-app-network/app-network-batch77-oct04.html#reliability",
+              "language": "en",
+              "linkLabel": "Open the recovery evidence guide"
+            },
+            {
+              "name": "Keep the request connected to the report",
+              "description": "Use the planning guide to carry the approved scope and unresolved questions into the eventual handoff.",
+              "href": "/zion-app-network/form-builder-planning-guide.html#request-to-completion",
+              "language": "en",
+              "linkLabel": "Open request-to-completion planning"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Prepare a brief for written review",
+          "body": "List the symptom, impact, permitted work, exclusions, proposed window and technical owner. Give every missing prerequisite an owner and a next action."
+        },
+        {
+          "title": "Complete the release record",
+          "body": "Verify availability and technical prerequisites. Keep execution pending until written client approval of scope and price, the PO and Zion’s separate operational release are recorded."
+        },
+        {
+          "title": "Reconcile evidence and acceptance",
+          "body": "Compare the completed report with the agreed checks. Keep unperformed checks and client acceptance pending where appropriate; obtain a separate authorization for additional work."
+        }
+      ],
+      "example": {
+        "title": "Illustrative example: the report is signed, a check remains open",
+        "body": "A fictional team receives a signed maintenance report describing an authorized component replacement. The agreed application check is absent from the evidence. The team records the replacement as reported, asks the technical owner for the missing result and leaves service validation and client acceptance pending. If another intervention is needed, its scope and approvals are handled separately before a commitment. This example demonstrates how to review a record; it does not describe a Zion customer, an actual repair or a verified outcome."
+      },
+      "discoveryPath": "/en/discovery/"
+    },
+    "pt": {
+      "title": "Prepare o briefing de manutenção de storage e suas evidências",
+      "description": "Defina escopo, aprovações, verificações e evidências de manutenção de storage com um exemplo expressamente ilustrativo e Discovery gratuito.",
+      "intro": "Prepare uma solicitação que possa ser revisada antes de discutir uma visita. Descreva o sintoma relatado, o trabalho a ser avaliado e as evidências que o cliente precisará receber. Separe observações, ações propostas e aprovações para deixar claro o que está confirmado e o que continua pendente.",
+      "scope": "Este guia estático de planejamento contém um exemplo fictício e ilustrativo; não é um caso de cliente nem um procedimento técnico de reparo. Ele não diagnostica equipamentos, envia solicitações ou reserva técnicos. Para executar trabalho autorizado, utilize o procedimento aplicável do fabricante e profissionais qualificados. Antes de assumir compromisso com fornecedor, comprar ou despachar, obtenha a confirmação formal do cliente por escrito sobre escopo e preço exatos, o pedido de compra (PO) do cliente e uma liberação operacional separada da Zion. Trate registros sensíveis somente nos sistemas aprovados.",
+      "sections": [
+        {
+          "id": "maintenance-brief",
+          "title": "1. Escreva o briefing antes da intervenção",
+          "intro": "Registre o impacto operacional sem tratar um alarme como causa confirmada. Separe a inspeção inicial, o eventual reparo proposto e qualquer visita adicional. O responsável técnico deve verificar compatibilidade, requisitos de proteção dos dados e procedimento aprovado antes da liberação do trabalho.",
+          "table": {
+            "caption": "Um briefing que separa fatos de decisões",
+            "columns": [
+              "Parte do briefing",
+              "O que registrar"
+            ],
+            "rows": [
+              [
+                "Necessidade e evidências",
+                "Sintoma relatado, impacto e referências aos registros pertinentes com acesso controlado; marque hipóteses não verificadas como pendentes."
+              ],
+              [
+                "Trabalho permitido",
+                "Tarefas exatas, exclusões e responsável autorizado a aprovar mudanças de escopo. Uma recomendação não equivale a uma aprovação."
+              ],
+              [
+                "Janela e acesso",
+                "Início e término propostos com fuso horário, requisitos de acesso, contato técnico e confirmação escrita de disponibilidade."
+              ],
+              [
+                "Condições de parada e recuperação",
+                "Quem pode interromper o trabalho, quando escalar e quem deve aprovar ações de recuperação ou reversão. Registre os requisitos ainda pendentes antes do despacho."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Prepare a solicitação de serviço",
+              "description": "Leve o escopo, as perguntas em aberto e os responsáveis pelas aprovações para uma solicitação que a equipe possa revisar.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
+              "language": "pt",
+              "linkLabel": "Abrir o checklist da solicitação de serviço"
+            },
+            {
+              "name": "Comece pelo Discovery online gratuito",
+              "description": "Use o questionário para organizar a necessidade do negócio. Separe suas recomendações de diagnóstico, cotação ou autorização para executar serviços.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt",
+              "linkLabel": "Abrir o questionário Discovery gratuito"
+            }
+          ]
+        },
+        {
+          "id": "execution-evidence",
+          "title": "2. Combine as evidências do trabalho executado",
+          "intro": "Defina as verificações esperadas antes da visita. Depois do trabalho autorizado, registre o que foi realizado, o que não foi tentado e os motivos. Faça referência aos logs ou fotografias permitidos sem inserir credenciais, dados de clientes ou informações irrestritas de produção em um exemplo público.",
+          "table": {
+            "caption": "Evidências de execução a combinar previamente",
+            "columns": [
+              "Registro",
+              "Evidências a preservar"
+            ],
+            "rows": [
+              [
+                "Ações e horários",
+                "Etapas realizadas, horários reais com fuso, função responsável e eventuais desvios de escopo aprovados."
+              ],
+              [
+                "Verificações e observações",
+                "Verificação combinada, resultado esperado, resultado observado, referência da evidência e responsável pela revisão. Marque como pendente uma verificação não realizada."
+              ],
+              [
+                "Estado do serviço",
+                "O que as verificações autorizadas comprovam e o que não comprovam. Não presuma sucesso de backup, reconstrução, restauração ou recuperação do serviço sem as evidências pertinentes."
+              ],
+              [
+                "Pendências",
+                "Questão restante, impacto, responsável e próximo ponto de revisão. Separe a próxima ação da autorização para executá-la."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Use o modelo de relatório de conclusão",
+              "description": "Registre trabalho realizado, verificações, exceções e ações pendentes no relatório existente que pode ser copiado.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "language": "pt",
+              "linkLabel": "Abrir o modelo de relatório de conclusão"
+            },
+            {
+              "name": "Prepare a mudança e as condições de parada",
+              "description": "Revise como registrar a mudança aprovada, sua verificação e a decisão de recuperação antes da execução.",
+              "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#controlled-change",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de mudança controlada"
+            }
+          ]
+        },
+        {
+          "id": "client-review",
+          "title": "3. Separe o relatório do aceite do cliente",
+          "intro": "Um relatório assinado pelo técnico registra o trabalho nele descrito. Isso, por si só, não comprova recuperação do serviço, realização de todas as verificações combinadas ou aceite do representante autorizado do cliente. Envie as evidências para revisão, identifique divergências e preserve o registro separado do aceite.",
+          "resources": [
+            {
+              "name": "Revise as evidências de recuperação",
+              "description": "Distinga uma ação de manutenção registrada da evidência de que a verificação combinada do serviço ou da recuperação foi bem-sucedida.",
+              "href": "/zion-app-network/app-network-batch77-oct04-pt-br.html#reliability",
+              "language": "pt",
+              "linkLabel": "Abrir o guia de evidências de recuperação"
+            },
+            {
+              "name": "Conecte a solicitação ao relatório",
+              "description": "Use o guia de planejamento para levar o escopo aprovado e as questões não resolvidas até a passagem de serviço.",
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#request-to-completion",
+              "language": "pt",
+              "linkLabel": "Abrir o planejamento da solicitação à conclusão"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Prepare o briefing para revisão por escrito",
+          "body": "Liste sintoma, impacto, trabalho permitido, exclusões, janela proposta e responsável técnico. Atribua um responsável e uma próxima ação a cada requisito pendente."
+        },
+        {
+          "title": "Complete o registro de liberação",
+          "body": "Verifique disponibilidade e requisitos técnicos. Mantenha a execução pendente até registrar aprovação escrita do cliente sobre escopo e preço, PO e liberação operacional separada da Zion."
+        },
+        {
+          "title": "Concilie evidências e aceite",
+          "body": "Compare o relatório concluído com as verificações combinadas. Mantenha pendentes as verificações não realizadas e o aceite do cliente, quando aplicável; obtenha autorização separada para trabalho adicional."
+        }
+      ],
+      "example": {
+        "title": "Exemplo ilustrativo: relatório assinado, verificação ainda pendente",
+        "body": "Uma equipe fictícia recebe um relatório de manutenção assinado que descreve a substituição autorizada de um componente. A evidência não inclui a verificação da aplicação combinada previamente. A equipe registra a substituição como relatada, solicita o resultado ausente ao responsável técnico e mantém pendentes a validação do serviço e o aceite do cliente. Se for necessária outra intervenção, seu escopo e suas aprovações serão tratados separadamente antes de qualquer compromisso. O exemplo demonstra como revisar um registro; não descreve cliente da Zion, reparo real ou resultado comprovado."
+      },
+      "discoveryPath": "/discovery/"
+    },
+    "es": {
+      "title": "Prepare la solicitud de mantenimiento de almacenamiento y sus evidencias",
+      "description": "Defina alcance, aprobaciones, comprobaciones y evidencias del mantenimiento de almacenamiento con un ejemplo expresamente ilustrativo y Discovery gratuito.",
+      "intro": "Prepare una solicitud que pueda revisarse antes de hablar de una visita. Describa el síntoma comunicado, el trabajo que desea evaluar y las evidencias que necesitará el cliente. Separe observaciones, acciones propuestas y aprobaciones para mostrar qué se conoce y qué sigue pendiente.",
+      "scope": "Esta guía estática de planificación contiene un ejemplo ficticio e ilustrativo; no es un caso de cliente ni un procedimiento técnico de reparación. No diagnostica equipos, envía solicitudes ni reserva técnicos. Para el trabajo autorizado, utilice el procedimiento aplicable del fabricante y personal cualificado. Antes de asumir compromisos con proveedores, comprar o enviar personal, obtenga la confirmación formal del cliente por escrito sobre el alcance y el precio exactos, su orden de compra (PO) y una autorización operativa separada de Zion. Gestione los registros sensibles únicamente en sistemas aprobados.",
+      "sections": [
+        {
+          "id": "maintenance-brief",
+          "title": "1. Prepare la solicitud antes de la intervención",
+          "intro": "Registre el impacto operativo sin tratar una alarma como causa confirmada. Separe la inspección inicial, una posible reparación propuesta y cualquier visita adicional. El responsable técnico debe verificar compatibilidad, requisitos de protección de datos y procedimiento aprobado antes de autorizar la ejecución.",
+          "table": {
+            "caption": "Una solicitud que separa hechos y decisiones",
+            "columns": [
+              "Parte de la solicitud",
+              "Qué registrar"
+            ],
+            "rows": [
+              [
+                "Necesidad y evidencias",
+                "Síntoma comunicado, impacto y referencias a los registros pertinentes con acceso controlado; marque como pendientes las suposiciones no verificadas."
+              ],
+              [
+                "Trabajo permitido",
+                "Tareas exactas, exclusiones y persona autorizada para aprobar cambios de alcance. Una recomendación no equivale a una aprobación."
+              ],
+              [
+                "Ventana y acceso",
+                "Inicio y fin propuestos con zona horaria, requisitos de acceso, contacto técnico y confirmación escrita de disponibilidad."
+              ],
+              [
+                "Condiciones de parada y recuperación",
+                "Quién puede detener el trabajo, cuándo escalar y quién debe aprobar cualquier recuperación o reversión. Registre los requisitos pendientes antes de enviar personal."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Prepare la solicitud de servicio",
+              "description": "Incorpore el alcance, las preguntas abiertas y los responsables de aprobación a una solicitud que el equipo pueda revisar.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
+              "language": "es",
+              "linkLabel": "Abrir la lista de la solicitud de servicio"
+            },
+            {
+              "name": "Empiece con Discovery online gratuito",
+              "description": "Use el cuestionario para organizar la necesidad del negocio. Separe sus recomendaciones de un diagnóstico, una oferta o una autorización de trabajo.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Abrir el cuestionario Discovery gratuito"
+            }
+          ]
+        },
+        {
+          "id": "execution-evidence",
+          "title": "2. Acuerde las evidencias del trabajo realizado",
+          "intro": "Defina las comprobaciones esperadas antes de la visita. Tras el trabajo autorizado, registre qué se hizo, qué no se intentó y por qué. Referencie registros o fotografías permitidos sin incluir credenciales, datos de clientes ni información de producción sin restricciones en un ejemplo público.",
+          "table": {
+            "caption": "Evidencias de ejecución que deben acordarse previamente",
+            "columns": [
+              "Registro",
+              "Evidencias que conservar"
+            ],
+            "rows": [
+              [
+                "Acciones y horarios",
+                "Pasos realizados, marcas de tiempo reales con zona horaria, función responsable y desviaciones del alcance aprobadas."
+              ],
+              [
+                "Comprobaciones y observaciones",
+                "Comprobación acordada, resultado esperado, resultado observado, referencia de la evidencia y responsable de revisión. Marque como pendiente una comprobación no realizada."
+              ],
+              [
+                "Estado del servicio",
+                "Qué demuestran las comprobaciones autorizadas y qué no. No deduzca el éxito de una copia de seguridad, reconstrucción, restauración o recuperación del servicio sin las evidencias correspondientes."
+              ],
+              [
+                "Pendientes",
+                "Cuestión restante, impacto, responsable y próximo punto de revisión. Separe la siguiente acción de la autorización para ejecutarla."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Use la plantilla del informe de finalización",
+              "description": "Registre trabajo realizado, comprobaciones, excepciones y acciones pendientes en el informe existente que se puede copiar.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "language": "es",
+              "linkLabel": "Abrir la plantilla del informe de finalización"
+            },
+            {
+              "name": "Prepare el cambio y las condiciones de parada",
+              "description": "Revise cómo registrar el cambio aprobado, su comprobación y una decisión de recuperación antes de ejecutarlo.",
+              "href": "/zion-app-network/app-network-batch57-sept27-es.html#controlled-change",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de cambio controlado"
+            }
+          ]
+        },
+        {
+          "id": "client-review",
+          "title": "3. Separe el informe de la aceptación del cliente",
+          "intro": "Un informe firmado por el técnico registra el trabajo descrito en él. Por sí solo, no demuestra la recuperación del servicio, la realización de todas las comprobaciones acordadas ni la aceptación del representante autorizado del cliente. Envíe las evidencias para revisión, identifique discrepancias y conserve la aceptación por separado.",
+          "resources": [
+            {
+              "name": "Revise las evidencias de recuperación",
+              "description": "Distinga una acción de mantenimiento registrada de la evidencia de que la comprobación acordada del servicio o de recuperación fue satisfactoria.",
+              "href": "/zion-app-network/app-network-batch77-oct04-es.html#reliability",
+              "language": "es",
+              "linkLabel": "Abrir la guía de evidencias de recuperación"
+            },
+            {
+              "name": "Conecte la solicitud con el informe",
+              "description": "Use la guía de planificación para trasladar el alcance aprobado y las preguntas pendientes al traspaso del servicio.",
+              "href": "/zion-app-network/form-builder-planning-guide-es.html#request-to-completion",
+              "language": "es",
+              "linkLabel": "Abrir la planificación de la solicitud a la finalización"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Prepare la solicitud para revisión por escrito",
+          "body": "Enumere síntoma, impacto, trabajo permitido, exclusiones, ventana propuesta y responsable técnico. Asigne un responsable y una siguiente acción a cada requisito pendiente."
+        },
+        {
+          "title": "Complete el registro de autorización",
+          "body": "Verifique disponibilidad y requisitos técnicos. Mantenga la ejecución pendiente hasta registrar la aprobación escrita del cliente del alcance y precio, la PO y la autorización operativa separada de Zion."
+        },
+        {
+          "title": "Concilie evidencias y aceptación",
+          "body": "Compare el informe terminado con las comprobaciones acordadas. Mantenga pendientes las comprobaciones no realizadas y la aceptación del cliente cuando corresponda; obtenga autorización separada para trabajo adicional."
+        }
+      ],
+      "example": {
+        "title": "Ejemplo ilustrativo: informe firmado, comprobación aún pendiente",
+        "body": "Un equipo ficticio recibe un informe de mantenimiento firmado que describe la sustitución autorizada de un componente. La evidencia no incluye la comprobación de la aplicación acordada previamente. El equipo registra la sustitución como comunicada, solicita el resultado ausente al responsable técnico y mantiene pendientes la validación del servicio y la aceptación del cliente. Si hace falta otra intervención, se tratarán su alcance y sus aprobaciones por separado antes de asumir un compromiso. El ejemplo muestra cómo revisar un registro; no describe a un cliente de Zion, una reparación real ni un resultado verificado."
+      },
+      "discoveryPath": "/es/discovery/"
+    },
+    "fr": {
+      "title": "Préparer la demande de maintenance du stockage et ses preuves",
+      "description": "Définissez périmètre, autorisations, contrôles et preuves de maintenance du stockage avec un exemple explicitement illustratif et Discovery gratuit.",
+      "intro": "Préparez une demande qui puisse être examinée avant de discuter d’une intervention sur site. Décrivez le symptôme signalé, le travail à évaluer et les preuves dont le client aura besoin. Séparez observations, actions proposées et autorisations pour distinguer ce qui est établi de ce qui reste en attente.",
+      "scope": "Ce guide statique de préparation contient un exemple fictif et illustratif ; ce n’est ni un cas client ni une procédure technique de réparation. Il ne diagnostique aucun équipement, n’envoie aucune demande et ne réserve aucun technicien. Pour les travaux autorisés, utilisez la procédure applicable du fabricant et du personnel qualifié. Avant tout engagement auprès d’un fournisseur, achat ou envoi d’un intervenant, obtenez la confirmation formelle écrite du client sur le périmètre et le prix exacts, son bon de commande (PO) et une autorisation opérationnelle distincte de Zion. Traitez les données sensibles uniquement dans les systèmes approuvés.",
+      "sections": [
+        {
+          "id": "maintenance-brief",
+          "title": "1. Rédiger la demande avant l’intervention",
+          "intro": "Consignez l’impact opérationnel sans considérer une alarme comme une cause confirmée. Séparez l’inspection initiale, la réparation éventuellement proposée et toute visite supplémentaire. Le responsable technique doit vérifier la compatibilité, les prérequis de protection des données et la procédure approuvée avant l’autorisation des travaux.",
+          "table": {
+            "caption": "Une demande qui distingue faits et décisions",
+            "columns": [
+              "Élément de la demande",
+              "Informations à consigner"
+            ],
+            "rows": [
+              [
+                "Besoin et preuves",
+                "Symptôme signalé, impact et références aux documents pertinents à accès contrôlé ; indiquez les hypothèses non vérifiées comme étant en attente."
+              ],
+              [
+                "Travaux permis",
+                "Tâches précises, exclusions et personne habilitée à approuver un changement de périmètre. Une recommandation ne vaut pas autorisation."
+              ],
+              [
+                "Créneau et accès",
+                "Début et fin proposés avec fuseau horaire, conditions d’accès, contact technique et confirmation écrite de disponibilité."
+              ],
+              [
+                "Conditions d’arrêt et de récupération",
+                "Qui peut interrompre les travaux, quand faire remonter un problème et qui doit autoriser une récupération ou un retour à l’état antérieur. Consignez les prérequis non résolus avant l’envoi d’un intervenant."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Préparer la demande de service",
+              "description": "Reportez le périmètre, les questions ouvertes et les responsables des autorisations dans une demande que l’équipe peut examiner.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
+              "language": "fr",
+              "linkLabel": "Ouvrir la liste de préparation de la demande"
+            },
+            {
+              "name": "Commencer avec Discovery gratuit en ligne",
+              "description": "Utilisez le questionnaire pour structurer le besoin métier. Distinguez ses recommandations d’un diagnostic, d’un devis ou d’une autorisation de travaux.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Ouvrir le questionnaire Discovery gratuit"
+            }
+          ]
+        },
+        {
+          "id": "execution-evidence",
+          "title": "2. Convenir des preuves des travaux réalisés",
+          "intro": "Définissez les contrôles attendus avant la visite. Après les travaux autorisés, consignez ce qui a été réalisé, ce qui n’a pas été tenté et pourquoi. Référencez les journaux ou photos autorisés sans placer d’identifiants de connexion, de données client ni d’informations de production sans restriction dans un exemple public.",
+          "table": {
+            "caption": "Preuves d’exécution à convenir au préalable",
+            "columns": [
+              "Élément du compte rendu",
+              "Preuves à conserver"
+            ],
+            "rows": [
+              [
+                "Actions et horaires",
+                "Étapes réalisées, horaires réels avec fuseau, rôle responsable et écarts au périmètre approuvés."
+              ],
+              [
+                "Contrôles et observations",
+                "Contrôle convenu, résultat attendu, résultat observé, référence de la preuve et responsable de l’examen. Indiquez comme en attente tout contrôle non réalisé."
+              ],
+              [
+                "État du service",
+                "Ce que les contrôles autorisés établissent et ce qu’ils n’établissent pas. Ne déduisez pas la réussite d’une sauvegarde, reconstruction, restauration ou remise en service sans les preuves correspondantes."
+              ],
+              [
+                "Points ouverts",
+                "Question restante, impact, responsable et prochaine étape de revue. Distinguez l’action suivante de l’autorisation de l’exécuter."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Utiliser le modèle de rapport de fin d’intervention",
+              "description": "Consignez travaux réalisés, contrôles, exceptions et actions en attente dans le rapport existant qui peut être copié.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "language": "fr",
+              "linkLabel": "Ouvrir le modèle de rapport de fin d’intervention"
+            },
+            {
+              "name": "Préparer le changement et les conditions d’arrêt",
+              "description": "Examinez comment consigner le changement approuvé, sa vérification et une décision de récupération avant l’exécution.",
+              "href": "/zion-app-network/app-network-batch57-sept27-fr.html#controlled-change",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de changement contrôlé"
+            }
+          ]
+        },
+        {
+          "id": "client-review",
+          "title": "3. Distinguer le rapport de l’acceptation du client",
+          "intro": "Un rapport signé par le technicien consigne les travaux qui y sont décrits. Il ne prouve pas, à lui seul, la remise en service, l’exécution de tous les contrôles convenus ni l’acceptation par le représentant habilité du client. Transmettez les preuves pour examen, relevez les désaccords et conservez l’acceptation séparément.",
+          "resources": [
+            {
+              "name": "Examiner les preuves de récupération",
+              "description": "Distinguez une action de maintenance consignée de la preuve que le contrôle convenu du service ou de la récupération a réussi.",
+              "href": "/zion-app-network/app-network-batch77-oct04-fr.html#reliability",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide des preuves de récupération"
+            },
+            {
+              "name": "Relier la demande au rapport",
+              "description": "Utilisez le guide de préparation pour transmettre le périmètre approuvé et les questions non résolues lors de la passation.",
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html#request-to-completion",
+              "language": "fr",
+              "linkLabel": "Ouvrir le parcours de la demande à la clôture"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Préparer la demande pour un examen écrit",
+          "body": "Énumérez symptôme, impact, travaux permis, exclusions, créneau proposé et responsable technique. Attribuez un responsable et une prochaine action à chaque prérequis manquant."
+        },
+        {
+          "title": "Compléter le dossier d’autorisation",
+          "body": "Vérifiez disponibilité et prérequis techniques. Gardez l’exécution en attente jusqu’à l’enregistrement de l’accord écrit du client sur le périmètre et le prix, du PO et de l’autorisation opérationnelle distincte de Zion."
+        },
+        {
+          "title": "Rapprocher preuves et acceptation",
+          "body": "Comparez le rapport terminé aux contrôles convenus. Maintenez en attente les contrôles non réalisés et l’acceptation du client, le cas échéant ; obtenez une autorisation distincte pour des travaux supplémentaires."
+        }
+      ],
+      "example": {
+        "title": "Exemple illustratif : rapport signé, contrôle encore en attente",
+        "body": "Une équipe fictive reçoit un rapport de maintenance signé décrivant le remplacement autorisé d’un composant. Le contrôle applicatif convenu ne figure pas parmi les preuves. L’équipe consigne le remplacement comme étant rapporté, demande le résultat manquant au responsable technique et laisse en attente la validation du service et l’acceptation du client. Si une autre intervention s’avère nécessaire, son périmètre et ses autorisations sont traités séparément avant tout engagement. Cet exemple montre comment examiner un dossier ; il ne décrit ni un client de Zion, ni une réparation réelle, ni un résultat vérifié."
+      },
+      "discoveryPath": "/fr/discovery/"
+    },
+    "de": {
+      "title": "Speicherwartung und ihre Nachweise vorbereiten",
+      "description": "Definieren Sie Umfang, Freigaben, Prüfungen und Nachweise für die Speicherwartung mit einem ausdrücklich fiktiven Beispiel und kostenlosem Discovery.",
+      "intro": "Bereiten Sie eine prüfbare Anfrage vor, bevor Sie einen Vor-Ort-Einsatz besprechen. Beschreiben Sie das gemeldete Symptom, die zu bewertenden Arbeiten und die später benötigten Nachweise. Halten Sie Beobachtungen, vorgeschlagene Maßnahmen und Freigaben getrennt, damit geklärte und offene Punkte erkennbar bleiben.",
+      "scope": "Dieser statische Planungsleitfaden enthält ein fiktives Beispiel zur Veranschaulichung; er ist weder ein Kundenfall noch eine technische Reparaturanleitung. Er stellt keine Diagnose, sendet keine Anfrage und reserviert keine Techniker. Für freigegebene Arbeiten sind das zutreffende Verfahren des Herstellers und qualifiziertes Personal erforderlich. Vor einer Lieferantenzusage, einem Kauf oder einer Entsendung sind die formelle schriftliche Kundenbestätigung des genauen Umfangs und Preises, die Kundenbestellung (PO) und eine separate operative Freigabe von Zion einzuholen. Verarbeiten Sie sensible Unterlagen nur in genehmigten Systemen.",
+      "sections": [
+        {
+          "id": "maintenance-brief",
+          "title": "1. Die Anfrage vor dem Eingriff verfassen",
+          "intro": "Dokumentieren Sie die betrieblichen Auswirkungen, ohne eine Alarmmeldung als bestätigte Ursache zu behandeln. Trennen Sie die erste Prüfung, eine mögliche vorgeschlagene Reparatur und weitere Einsätze. Die technisch verantwortliche Person muss Kompatibilität, Voraussetzungen zum Schutz der Daten und das genehmigte Verfahren vor der Arbeitsfreigabe prüfen.",
+          "table": {
+            "caption": "Eine Anfrage, die Fakten und Entscheidungen trennt",
+            "columns": [
+              "Teil der Anfrage",
+              "Was zu dokumentieren ist"
+            ],
+            "rows": [
+              [
+                "Bedarf und Nachweise",
+                "Gemeldetes Symptom, Auswirkungen und Verweise auf relevante, zugriffsgeschützte Unterlagen; ungeprüfte Annahmen als offen kennzeichnen."
+              ],
+              [
+                "Erlaubte Arbeiten",
+                "Genaue Aufgaben, Ausschlüsse und die zur Genehmigung einer Umfangsänderung berechtigte Person. Eine Empfehlung ist keine Freigabe."
+              ],
+              [
+                "Zeitfenster und Zugang",
+                "Vorgeschlagener Beginn und Abschluss mit Zeitzone, Zugangsvoraussetzungen, technischer Kontakt und schriftliche Verfügbarkeitsbestätigung."
+              ],
+              [
+                "Stopp- und Wiederherstellungsbedingungen",
+                "Wer die Arbeiten anhalten darf, wann zu eskalieren ist und wer eine Wiederherstellung oder Rückkehr zum vorherigen Zustand freigeben muss. Offene Voraussetzungen vor der Entsendung dokumentieren."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Die Serviceanfrage vorbereiten",
+              "description": "Übernehmen Sie Umfang, offene Fragen und Freigabeverantwortliche in eine Anfrage, die das Serviceteam prüfen kann.",
+              "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
+              "language": "de",
+              "linkLabel": "Checkliste für die Serviceanfrage öffnen"
+            },
+            {
+              "name": "Mit kostenlosem Online-Discovery beginnen",
+              "description": "Strukturieren Sie den geschäftlichen Bedarf mit dem Fragebogen. Trennen Sie dessen Empfehlungen von Diagnose, Angebot und Arbeitsfreigabe.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlosen Discovery-Fragebogen öffnen"
+            }
+          ]
+        },
+        {
+          "id": "execution-evidence",
+          "title": "2. Die Nachweise der ausgeführten Arbeiten vereinbaren",
+          "intro": "Legen Sie die erwarteten Prüfungen vor dem Einsatz fest. Dokumentieren Sie nach freigegebenen Arbeiten, was tatsächlich durchgeführt und was aus welchem Grund nicht versucht wurde. Verweisen Sie auf zulässige Protokolle oder Fotos, ohne Zugangsdaten, Kundendaten oder uneingeschränkte Produktionsinformationen in ein öffentliches Beispiel aufzunehmen.",
+          "table": {
+            "caption": "Vorab zu vereinbarende Ausführungsnachweise",
+            "columns": [
+              "Eintrag",
+              "Aufzubewahrende Nachweise"
+            ],
+            "rows": [
+              [
+                "Maßnahmen und Zeiten",
+                "Ausgeführte Schritte, tatsächliche Zeitstempel mit Zeitzone, verantwortliche Rolle und genehmigte Abweichungen vom Umfang."
+              ],
+              [
+                "Prüfungen und Beobachtungen",
+                "Vereinbarte Prüfung, Soll-Ergebnis, beobachtetes Ergebnis, Nachweisreferenz und prüfende Person. Nicht durchgeführte Prüfungen als offen kennzeichnen."
+              ],
+              [
+                "Servicestatus",
+                "Was die freigegebenen Prüfungen belegen und was nicht. Ohne entsprechende Nachweise keinen erfolgreichen Backup-, Rebuild-, Restore- oder Wiederanlaufvorgang unterstellen."
+              ],
+              [
+                "Offene Punkte",
+                "Verbleibende Frage, Auswirkungen, verantwortliche Person und nächster Prüfpunkt. Die nächste Maßnahme von ihrer Ausführungsfreigabe trennen."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Die Vorlage für den Abschlussbericht verwenden",
+              "description": "Erfassen Sie ausgeführte Arbeiten, Prüfungen, Ausnahmen und offene Maßnahmen im vorhandenen kopierbaren Bericht.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "language": "de",
+              "linkLabel": "Vorlage für den Abschlussbericht öffnen"
+            },
+            {
+              "name": "Änderung und Stoppbedingungen vorbereiten",
+              "description": "Prüfen Sie, wie die freigegebene Änderung, ihre Verifikation und eine Wiederherstellungsentscheidung vor der Ausführung dokumentiert werden.",
+              "href": "/zion-app-network/app-network-batch57-sept27-de.html#controlled-change",
+              "language": "de",
+              "linkLabel": "Beispiel zur kontrollierten Änderung öffnen"
+            }
+          ]
+        },
+        {
+          "id": "client-review",
+          "title": "3. Bericht und Kundenabnahme getrennt behandeln",
+          "intro": "Ein vom Techniker unterschriebener Bericht dokumentiert die darin beschriebenen Arbeiten. Allein belegt er weder die Wiederherstellung des Dienstes noch alle vereinbarten Prüfungen oder die Abnahme durch die berechtigte Vertretung des Kunden. Senden Sie die Nachweise zur Prüfung, erfassen Sie Abweichungen und bewahren Sie die Abnahme separat auf.",
+          "resources": [
+            {
+              "name": "Wiederherstellungsnachweise prüfen",
+              "description": "Unterscheiden Sie eine dokumentierte Wartungsmaßnahme vom Nachweis, dass die vereinbarte Service- oder Wiederherstellungsprüfung erfolgreich war.",
+              "href": "/zion-app-network/app-network-batch77-oct04-de.html#reliability",
+              "language": "de",
+              "linkLabel": "Leitfaden zu Wiederherstellungsnachweisen öffnen"
+            },
+            {
+              "name": "Anfrage und Bericht verbinden",
+              "description": "Übernehmen Sie mit dem Planungsleitfaden den freigegebenen Umfang und offene Fragen in die spätere Übergabe.",
+              "href": "/zion-app-network/form-builder-planning-guide-de.html#request-to-completion",
+              "language": "de",
+              "linkLabel": "Planung von der Anfrage zum Abschluss öffnen"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": "Eine Anfrage zur schriftlichen Prüfung vorbereiten",
+          "body": "Listen Sie Symptom, Auswirkungen, erlaubte Arbeiten, Ausschlüsse, vorgeschlagenes Zeitfenster und technische Verantwortung auf. Ordnen Sie jeder fehlenden Voraussetzung eine verantwortliche Person und eine nächste Maßnahme zu."
+        },
+        {
+          "title": "Die Freigabeunterlagen vervollständigen",
+          "body": "Prüfen Sie Verfügbarkeit und technische Voraussetzungen. Lassen Sie die Ausführung offen, bis schriftliche Kundenfreigabe für Umfang und Preis, PO und separate operative Freigabe von Zion dokumentiert sind."
+        },
+        {
+          "title": "Nachweise und Abnahme abgleichen",
+          "body": "Vergleichen Sie den fertigen Bericht mit den vereinbarten Prüfungen. Lassen Sie fehlende Prüfungen und gegebenenfalls die Kundenabnahme offen; holen Sie für zusätzliche Arbeiten eine gesonderte Freigabe ein."
+        }
+      ],
+      "example": {
+        "title": "Fiktives Beispiel: Bericht unterschrieben, Prüfung noch offen",
+        "body": "Ein fiktives Team erhält einen unterschriebenen Wartungsbericht über einen freigegebenen Komponentenaustausch. Der Nachweis für die vereinbarte Anwendungsprüfung fehlt. Das Team erfasst den Austausch als berichtet, fordert das fehlende Ergebnis bei der technisch verantwortlichen Person an und lässt Servicevalidierung und Kundenabnahme offen. Wird ein weiterer Eingriff benötigt, werden Umfang und Freigaben vor einer Zusage separat behandelt. Das Beispiel zeigt die Prüfung einer Dokumentation; es beschreibt weder einen Zion-Kunden noch eine tatsächliche Reparatur oder ein verifiziertes Ergebnis."
+      },
+      "discoveryPath": "/de/discovery/"
+    }
+  }
+}
