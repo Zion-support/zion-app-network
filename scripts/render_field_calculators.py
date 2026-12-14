@@ -21,6 +21,7 @@ def load(name):
     return json.loads((ROOT / '_data' / (name + '.json')).read_text())
 
 
+RETURNS = load('return_check')
 GUIDE = load('guide-ui')
 COPY = load('field_calculators')
 INDEX = load('collection_index')
@@ -34,6 +35,25 @@ def path(model, code):
 
 def anchor(url, name, attrs=''):
     return f'<a href="{escape(url)}"{attrs}>{escape(name)}</a>'
+
+
+def return_check(code):
+    case = RETURNS[code]
+    labels = case['fields'].split(' / ')
+    inputs = ''.join(f'<label>{escape(label)}<input type="number" id="r{i}" inputmode="numeric" '
+                     f'required min="0" max="99999" step="1" value="{value}"></label>'
+                     for i, (label, value) in enumerate(zip(labels, (10, 8, 2), strict=True)))
+    attrs = ' '.join(f'data-{k}="{escape(case[k])}"' for k in ('metric','zero','positive','negative','error'))
+    ui = COPY[code]['ui']
+    suffix = {'en': '', 'pt': '-pt-br'}.get(code, '-' + code)
+    guide = BASE + 'asset-return-verification-guide' + suffix + '.html'
+    return f"""<section class="workbench" id="returns" aria-labelledby="returns-title">
+<div class="sample"><h2 id="returns-title">{escape(case['title'])}</h2><p>{escape(case['example'])}</p>
+<p>{anchor(guide,case['verify'])}</p></div>
+<div class="controls" hidden data-calculator="returns">
+<h2>{escape(ui['try'])}</h2><div class="values">{inputs}</div>
+<div class="reading"><output for="r0 r1 r2" aria-label="{escape(ui['result'])}" {attrs} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
+<button type="button">{escape(ui['reset'])}</button></div></div></section>"""
 
 
 def render(model, code):
@@ -75,6 +95,8 @@ def render(model, code):
     more = 'batch50-sept26' if model == 'line' else 'batch91-oct05'
     other = next(r for r in INDEX if r['id'] == more)
     related = BASE + other['guide'] + ('' if code == 'en' else '-' + code) + '.html'
+    returns = return_check(code) + '\n' if model == 'stock' else ''
+    shortcut = anchor(path('stock',code)+'#returns', RETURNS[code]['title'])
     return f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -106,9 +128,9 @@ def render(model, code):
 <button type="button">{escape(ui['reset'])}</button></div></div></section>
 <p class="scope">{escape(ui['scope'])}</p>
 <details class="answer"><summary>{escape(exercise['question'])}</summary><p>{escape(exercise['answer'])}</p></details>
-<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>
+{returns}<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>
 <ul class="grid resources">{chr(10).join(tools)}</ul></section>
-<section class="section"><h2>{escape(guide['related'])}</h2><nav class="related">{anchor(related,other['titles'][code])}{anchor(home+'#field-calculators',ui['title'])}{anchor(index,ui['back'])}</nav></section>
+<section class="section"><h2>{escape(guide['related'])}</h2><nav class="related">{shortcut}{anchor(related,other['titles'][code])}{anchor(home+'#field-calculators',ui['title'])}{anchor(index,ui['back'])}</nav></section>
 </main><footer><div class="wrap"><p>{escape(ui['back'])}</p>
 <nav data-collection-index aria-label="{escape(ui['back'])}">{''.join(indices)}</nav>
 <nav>{anchor(BASE+'directory-'+code+'.html',guide['directory'])}{anchor(GITHUB+'zion-app-network',guide['source'])}</nav></div></footer>
