@@ -45,6 +45,52 @@
           ]
         },
         {
+          "id": "logistics-shift-handoff",
+          "title": "Logistics shift handoff: delivery evidence pending",
+          "intro": "Fictional planning example. At the 18:00 shift change, shipment L-204 is reported as delivered at 17:40, but the signed proof of delivery has not arrived. Pass the missing evidence to a named owner without marking the shipment as verified.",
+          "table": {
+            "caption": "Example handoff record — all references and times are fictional",
+            "columns": [
+              "Record",
+              "Current evidence",
+              "Next action"
+            ],
+            "rows": [
+              [
+                "Delivery status",
+                "Delivery reported at 17:40; signed proof of delivery pending.",
+                "Keep the evidence task open. Record the source and time of the status update."
+              ],
+              [
+                "Owner and next check",
+                "The incoming operations shift accepts the pending task at 18:00.",
+                "Request the proof by email with reference L-204. Review the reply at 18:30 and record the next owner and check time if it is still missing."
+              ],
+              [
+                "Closure check",
+                "A document has arrived, but it still needs review.",
+                "Match its shipment reference, delivery date and signature with the expected record. Record who reviewed it; flag any mismatch before closing the evidence task."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Logistics workflow planning",
+              "description": "Use the logistics guide to choose one workflow and define a small, reviewable sample.",
+              "href": "/logistics-ai-suite/",
+              "language": "en",
+              "linkLabel": "Open the logistics guide"
+            },
+            {
+              "name": "Prepare the request record",
+              "description": "Plan the fields for a reference, evidence status, owner and next review time before connecting any systems.",
+              "href": "/zion-app-network/form-builder-planning-guide.html",
+              "language": "en",
+              "linkLabel": "Open the form planning guide"
+            }
+          ]
+        },
+        {
           "id": "browse-collections",
           "title": "Browse other translated guides",
           "intro": "If none of these three paths fits, return to the translated collections and choose another guide.",
@@ -109,6 +155,52 @@
               "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#incident-evidence",
               "language": "pt",
               "linkLabel": "Abrir o guia de evidências de incidentes"
+            }
+          ]
+        },
+        {
+          "id": "logistics-shift-handoff",
+          "title": "Passagem de turno na logística: comprovante de entrega pendente",
+          "intro": "Exemplo fictício de planejamento. Na troca de turno das 18h, a remessa L-204 consta como entregue às 17h40, mas o comprovante assinado ainda não chegou. Transfira a pendência a um responsável definido, sem marcar a entrega como verificada.",
+          "table": {
+            "caption": "Exemplo de registro de passagem de turno — todas as referências e horas são fictícias",
+            "columns": [
+              "Registro",
+              "Evidência disponível",
+              "Próxima ação"
+            ],
+            "rows": [
+              [
+                "Estado da entrega",
+                "Entrega informada às 17h40; comprovante assinado pendente.",
+                "Mantenha a tarefa de evidência aberta. Registre a origem e o horário da atualização de status."
+              ],
+              [
+                "Responsável e próxima checagem",
+                "O turno de operações que assume aceita a pendência às 18h.",
+                "Solicite o comprovante por e-mail com a referência L-204. Confira a resposta às 18h30 e registre o próximo responsável e horário de checagem se ainda faltar."
+              ],
+              [
+                "Conferência para encerramento",
+                "Um documento chegou, mas ainda precisa ser conferido.",
+                "Compare a referência da remessa, a data de entrega e a assinatura com o registro esperado. Anote quem conferiu; sinalize divergências antes de encerrar a tarefa de evidência."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Planejamento do fluxo logístico",
+              "description": "Use o guia de logística para escolher um fluxo e definir uma amostra pequena que possa ser revisada.",
+              "href": "/pt/logistics-ai-suite/",
+              "language": "pt",
+              "linkLabel": "Abra o guia de logística"
+            },
+            {
+              "name": "Prepare o registro da solicitação",
+              "description": "Planeje os campos de referência, situação da evidência, responsável e próxima checagem antes de conectar sistemas.",
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html",
+              "language": "pt",
+              "linkLabel": "Abra o guia de planejamento do formulário"
             }
           ]
         },
@@ -181,6 +273,52 @@
           ]
         },
         {
+          "id": "logistics-shift-handoff",
+          "title": "Relevo de turno en logística: comprobante de entrega pendiente",
+          "intro": "Ejemplo ficticio de planificación. En el cambio de turno de las 18:00, el envío L-204 figura como entregado a las 17:40, pero aún no ha llegado el comprobante firmado. Asigne la evidencia pendiente a un responsable sin marcar la entrega como verificada.",
+          "table": {
+            "caption": "Ejemplo de registro de relevo — todas las referencias y horas son ficticias",
+            "columns": [
+              "Registro",
+              "Evidencia disponible",
+              "Próxima acción"
+            ],
+            "rows": [
+              [
+                "Estado de la entrega",
+                "Entrega comunicada a las 17:40; comprobante firmado pendiente.",
+                "Mantenga abierta la tarea de evidencia. Registre la fuente y la hora de la actualización del estado."
+              ],
+              [
+                "Responsable y próxima revisión",
+                "El turno entrante de operaciones acepta la tarea pendiente a las 18:00.",
+                "Solicite el comprobante por correo con la referencia L-204. Revise la respuesta a las 18:30 y registre el siguiente responsable y la hora de revisión si aún falta."
+              ],
+              [
+                "Revisión para el cierre",
+                "Ha llegado un documento, pero aún debe revisarse.",
+                "Compare la referencia del envío, la fecha de entrega y la firma con el registro esperado. Anote quién lo revisó; señale las discrepancias antes de cerrar la tarea de evidencia."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Planificación del flujo logístico",
+              "description": "Use la guía de logística para elegir un flujo y definir una muestra pequeña que pueda revisarse.",
+              "href": "/es/logistics-ai-suite/",
+              "language": "es",
+              "linkLabel": "Abra la guía de logística"
+            },
+            {
+              "name": "Prepare el registro de la solicitud",
+              "description": "Planifique los campos de referencia, estado de la evidencia, responsable y próxima revisión antes de conectar sistemas.",
+              "href": "/zion-app-network/form-builder-planning-guide-es.html",
+              "language": "es",
+              "linkLabel": "Abra la guía de planificación del formulario"
+            }
+          ]
+        },
+        {
           "id": "browse-collections",
           "title": "Explore otras guías traducidas",
           "intro": "Si ninguno de los tres caminos encaja, vuelva a las colecciones traducidas y elija otra guía.",
@@ -249,6 +387,52 @@
           ]
         },
         {
+          "id": "logistics-shift-handoff",
+          "title": "Relève en logistique : preuve de livraison en attente",
+          "intro": "Exemple fictif de planification. À la relève de 18 h, l’envoi L-204 est signalé comme livré à 17 h 40, mais la preuve de livraison signée n’est pas encore arrivée. Confiez ce suivi à un responsable désigné sans marquer la livraison comme vérifiée.",
+          "table": {
+            "caption": "Exemple de fiche de relève — toutes les références et heures sont fictives",
+            "columns": [
+              "Élément",
+              "Preuve disponible",
+              "Prochaine action"
+            ],
+            "rows": [
+              [
+                "Statut de livraison",
+                "Livraison signalée à 17 h 40 ; preuve signée en attente.",
+                "Gardez la tâche de suivi des preuves ouverte. Notez la source et l’heure de la mise à jour du statut."
+              ],
+              [
+                "Responsable et prochain contrôle",
+                "L’équipe d’exploitation entrante accepte le suivi à 18 h.",
+                "Demandez la preuve par courriel avec la référence L-204. Vérifiez la réponse à 18 h 30 et notez le prochain responsable et l’heure de contrôle si elle manque encore."
+              ],
+              [
+                "Contrôle avant clôture",
+                "Un document est arrivé, mais il reste à vérifier.",
+                "Comparez la référence de l’envoi, la date de livraison et la signature avec le dossier attendu. Notez qui a vérifié le document ; signalez tout écart avant de clore la tâche de suivi des preuves."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Planifier le flux logistique",
+              "description": "Utilisez le guide logistique pour choisir un flux et définir un petit échantillon à examiner.",
+              "href": "/fr/logistics-ai-suite/",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide logistique"
+            },
+            {
+              "name": "Préparer la fiche de demande",
+              "description": "Prévoyez les champs de référence, de statut des preuves, de responsable et de prochain contrôle avant de connecter des systèmes.",
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide de préparation du formulaire"
+            }
+          ]
+        },
+        {
           "id": "browse-collections",
           "title": "Explorer d’autres guides traduits",
           "intro": "Si aucun des trois parcours ne convient, revenez aux collections traduites pour choisir un autre guide.",
@@ -313,6 +497,52 @@
               "href": "/zion-app-network/app-network-batch57-sept27-de.html#incident-evidence",
               "language": "de",
               "linkLabel": "Leitfaden für Vorfallnachweise öffnen"
+            }
+          ]
+        },
+        {
+          "id": "logistics-shift-handoff",
+          "title": "Schichtübergabe in der Logistik: Zustellnachweis ausstehend",
+          "intro": "Fiktives Planungsbeispiel. Beim Schichtwechsel um 18:00 Uhr gilt Sendung L-204 laut Meldung als um 17:40 Uhr zugestellt. Der unterschriebene Zustellnachweis fehlt jedoch noch. Übergeben Sie die offene Prüfung an eine benannte Person, ohne die Zustellung als geprüft zu kennzeichnen.",
+          "table": {
+            "caption": "Beispiel einer Übergabe — alle Referenzen und Uhrzeiten sind fiktiv",
+            "columns": [
+              "Eintrag",
+              "Vorliegender Nachweis",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "Zustellstatus",
+                "Zustellung um 17:40 Uhr gemeldet; unterschriebener Zustellnachweis ausstehend.",
+                "Lassen Sie die Nachweisaufgabe offen. Halten Sie Quelle und Zeitpunkt der Statusmeldung fest."
+              ],
+              [
+                "Zuständigkeit und nächste Prüfung",
+                "Die übernehmende Betriebsschicht bestätigt die offene Aufgabe um 18:00 Uhr.",
+                "Fordern Sie den Nachweis per E-Mail mit der Referenz L-204 an. Prüfen Sie die Antwort um 18:30 Uhr und dokumentieren Sie bei weiterem Fehlen die nächste zuständige Person und den nächsten Prüftermin."
+              ],
+              [
+                "Prüfung vor Abschluss",
+                "Ein Dokument ist eingegangen, muss aber noch geprüft werden.",
+                "Gleichen Sie Sendungsreferenz, Zustelldatum und Unterschrift mit dem erwarteten Datensatz ab. Dokumentieren Sie die prüfende Person und klären Sie Abweichungen vor dem Abschluss der Nachweisaufgabe."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Logistikablauf planen",
+              "description": "Wählen Sie mit dem Logistikleitfaden einen Ablauf und eine kleine, prüfbare Stichprobe.",
+              "href": "/de/logistics-ai-suite/",
+              "language": "de",
+              "linkLabel": "Logistikleitfaden öffnen"
+            },
+            {
+              "name": "Anfrage erfassen",
+              "description": "Planen Sie Felder für Referenz, Nachweisstatus, Zuständigkeit und nächsten Prüftermin, bevor Sie Systeme verbinden.",
+              "href": "/zion-app-network/form-builder-planning-guide-de.html",
+              "language": "de",
+              "linkLabel": "Leitfaden zur Formularplanung öffnen"
             }
           ]
         },
