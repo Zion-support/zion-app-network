@@ -59,12 +59,6 @@
     "fr": "Intégrité des sauvegardes",
     "de": "Sicherungsintegrität"
   },
-  "/ai-compliance-guardian/": {
-    "pt": "Controle de conformidade",
-    "es": "Control de cumplimiento",
-    "fr": "Suivi de conformité",
-    "de": "Konformitätsprüfung"
-  },
   "/ai-construction-suite/": {
     "pt": "Construção civil",
     "es": "Construcción",
@@ -1252,12 +1246,6 @@
     "es": "Riesgo de pérdida de talento",
     "fr": "Risque de départ des talents",
     "de": "Bindung von Fachkräften"
-  },
-  "/returns-optimization-ai/": {
-    "pt": "Gestão de devoluções",
-    "es": "Gestión de devoluciones",
-    "fr": "Gestion des retours",
-    "de": "Retourenmanagement"
   },
   "/revenue-recognition-copilot/": {
     "pt": "Reconhecimento de receita",

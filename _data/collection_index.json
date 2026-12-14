@@ -2097,10 +2097,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/returns-optimization-ai/",
-     "name": "Returns Optimization AI",
+     "name": "Cost of returns",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/returns-optimization-ai/pt/",
+     "name": "Custo das devoluções",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/returns-optimization-ai/es/",
+     "name": "Coste de las devoluciones",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/returns-optimization-ai/fr/",
+     "name": "Coût des retours",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/returns-optimization-ai/de/",
+     "name": "Kosten von Retouren",
+     "lang": "de"
     }
    },
    {
@@ -7364,10 +7384,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/ai-compliance-guardian/",
-     "name": "AI Compliance Guardian",
+     "name": "Time spent on internal controls",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/ai-compliance-guardian/pt/",
+     "name": "Tempo dedicado aos controles internos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/ai-compliance-guardian/es/",
+     "name": "Tiempo dedicado a controles internos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/ai-compliance-guardian/fr/",
+     "name": "Temps consacré aux contrôles internes",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/ai-compliance-guardian/de/",
+     "name": "Zeitaufwand für interne Kontrollen",
+     "lang": "de"
     }
    },
    {
@@ -10142,10 +10182,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/returns-optimization-ai/",
-     "name": "Returns Optimization AI",
+     "name": "Cost of returns",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/returns-optimization-ai/pt/",
+     "name": "Custo das devoluções",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/returns-optimization-ai/es/",
+     "name": "Coste de las devoluciones",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/returns-optimization-ai/fr/",
+     "name": "Coût des retours",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/returns-optimization-ai/de/",
+     "name": "Kosten von Retouren",
+     "lang": "de"
     }
    },
    {
