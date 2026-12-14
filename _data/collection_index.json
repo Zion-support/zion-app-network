@@ -68,7 +68,8 @@
     "answer": "Teilen Sie jede Rechnung durch die Zahl der im Monat erledigten Aufträge."
    }
   },
-  "next": "guide-october-2026-master-showcase"
+  "next": "guide-october-2026-master-showcase",
+  "topic": "data"
  },
  {
   "id": "guide-ai-trust-safety-showcase",
@@ -251,7 +252,8 @@
     "answer": "Halten Sie beide Gründe fest und wenden Sie die vereinbarte Prüfregel an."
    }
   },
-  "next": "batch42-sept26"
+  "next": "batch42-sept26",
+  "topic": "trust"
  },
  {
   "id": "guide-batch91-showcase",
@@ -328,7 +330,8 @@
     "answer": "Gruppieren Sie die Einsätze nach Ticket und prüfen Sie, ob ein zweiter Besuch nötig war."
    }
   },
-  "next": "guide-batch92-showcase"
+  "next": "guide-batch92-showcase",
+  "topic": "ai"
  },
  {
   "id": "guide-batch92-showcase",
@@ -392,7 +395,8 @@
     "answer": "Lassen Sie das Datum offen und bitten Sie um Bestätigung."
    }
   },
-  "next": "batch52-sept26"
+  "next": "batch52-sept26",
+  "topic": "ai"
  },
  {
   "id": "guide-batch93-showcase",
@@ -456,7 +460,8 @@
     "answer": "600 geteilt durch 30 ergibt 20 Liter."
    }
   },
-  "next": "batch68-sept30"
+  "next": "batch68-sept30",
+  "topic": "sectors"
  },
  {
   "id": "guide-data-quantum-devops-showcase",
@@ -562,7 +567,8 @@
     "answer": "Prüfen Sie zuerst den letzten erfolgreichen Datenimport."
    }
   },
-  "next": "batch43-sept26"
+  "next": "batch43-sept26",
+  "topic": "data"
  },
  {
   "id": "guide-govtech-sustainability-showcase",
@@ -626,7 +632,8 @@
     "answer": "Vergleichen Sie zuerst die Zeiten und Versorgungsgebiete."
    }
   },
-  "next": "batch62-sept27"
+  "next": "batch62-sept27",
+  "topic": "sectors"
  },
  {
   "id": "guide-healthcare-platform-showcase",
@@ -773,7 +780,8 @@
     "answer": "Verwenden Sie erfundene Einträge und suchen Sie nach leeren Pflichtfeldern."
    }
   },
-  "next": "batch69-oct01"
+  "next": "batch69-oct01",
+  "topic": "sectors"
  },
  {
   "id": "guide-hospitality-travel-showcase",
@@ -851,7 +859,8 @@
     "answer": "Nur bei gleicher Aufteilung und ohne Wegezeiten."
    }
   },
-  "next": "batch61-sept27"
+  "next": "batch61-sept27",
+  "topic": "sectors"
  },
  {
   "id": "guide-industry-suites-showcase",
@@ -1256,7 +1265,8 @@
     "answer": "Wählen Sie eine wiederholbare Aufgabe mit Ausgangswert und zuständiger Prüfperson."
    }
   },
-  "next": "sept26-verticals"
+  "next": "sept26-verticals",
+  "topic": "sectors"
  },
  {
   "id": "guide-october-2026-master-showcase",
@@ -1346,7 +1356,8 @@
     "answer": "Prüfen Sie vor der Anfahrt Umfang, schriftliche Zusage, Bestellung und Freigabe durch Zion."
    }
   },
-  "next": "guide-industry-suites-showcase"
+  "next": "guide-industry-suites-showcase",
+  "topic": "sectors"
  },
  {
   "id": "batch101-oct06",
@@ -1417,7 +1428,8 @@
     "answer": "Vergleichen Sie vor dem Zusammenführen Datum und Anlagen."
    }
   },
-  "next": "sept25-batch37"
+  "next": "sept25-batch37",
+  "topic": "trust"
  },
  {
   "id": "batch34-sept25",
@@ -1508,7 +1520,8 @@
     "answer": "Stellen Sie dieselben zehn Fragen und zählen Sie die Antworten, die alle Kriterien erfüllen."
    }
   },
-  "next": "guide-ai-trust-safety-showcase"
+  "next": "guide-ai-trust-safety-showcase",
+  "topic": "ai"
  },
  {
   "id": "batch35-sept25",
@@ -1614,7 +1627,8 @@
     "answer": "5 %, wenn alle fünf zu diesen Lieferungen gehören."
    }
   },
-  "next": "batch56-sept27"
+  "next": "batch56-sept27",
+  "topic": "sales"
  },
  {
   "id": "batch36-sept25",
@@ -1727,7 +1741,8 @@
     "answer": "Gleichen Sie die Liste mit bestätigten Zugängen ab und erfassen Sie offene Anträge."
    }
   },
-  "next": "batch55-sept27"
+  "next": "batch55-sept27",
+  "topic": "staff"
  },
  {
   "id": "batch37-sept25",
@@ -1826,7 +1841,8 @@
     "answer": "Vergleichen Sie zehn aktuelle Anfragen mit der Anleitung im Hilfecenter."
    }
   },
-  "next": "wave2-sept23"
+  "next": "wave2-sept23",
+  "topic": "sales"
  },
  {
   "id": "batch41-sept25",
@@ -1904,7 +1920,8 @@
     "answer": "Prüfen Sie Datum, Zielgruppe und Link anhand des ursprünglichen Auftrags."
    }
   },
-  "next": "batch37-sept25"
+  "next": "batch37-sept25",
+  "topic": "ai"
  },
  {
   "id": "batch42-sept25",
@@ -1967,7 +1984,8 @@
     "answer": "Vergleichen Sie Eingaben und erwartete Ergebnisse mit derselben fiktiven Anfrage."
    }
   },
-  "next": "batch54-sept27"
+  "next": "batch54-sept27",
+  "topic": "ai"
  },
  {
   "id": "batch42-sept26",
@@ -2099,7 +2117,8 @@
     "answer": "Gleichen Sie aktive Rechte mit aktuellen Rollen ab und melden Sie Abweichungen der zuständigen Person."
    }
   },
-  "next": "sept25-batch39"
+  "next": "sept25-batch39",
+  "topic": "trust"
  },
  {
   "id": "batch43-sept26",
@@ -2177,7 +2196,8 @@
     "answer": "Halten Sie fest, ob Steuern und Retouren enthalten sind."
    }
   },
-  "next": "batch48-sept26"
+  "next": "batch48-sept26",
+  "topic": "data"
  },
  {
   "id": "batch44-sept26",
@@ -2297,7 +2317,8 @@
     "answer": "Zwölf sind frei, eines fehlt."
    }
   },
-  "next": "batch35-sept25"
+  "next": "batch35-sept25",
+  "topic": "service"
  },
  {
   "id": "batch48-sept26",
@@ -2375,7 +2396,8 @@
     "answer": "Prüfen Sie eindeutige IDs und Summen auf Lücken und Duplikate."
    }
   },
-  "next": "batch51-sept26"
+  "next": "batch51-sept26",
+  "topic": "data"
  },
  {
   "id": "batch50-sept26",
@@ -2475,7 +2497,8 @@
    }
   },
   "next": "batch91-oct05",
-  "guide": "app-network-batch50-sept26"
+  "guide": "app-network-batch50-sept26",
+  "topic": "service"
  },
  {
   "id": "batch51-sept26",
@@ -2567,7 +2590,8 @@
     "answer": "Zwei Aktualisierungen fehlen. Prüfen Sie den letzten erfolgreichen Import."
    }
   },
-  "next": "sept26-data-observability"
+  "next": "sept26-data-observability",
+  "topic": "data"
  },
  {
   "id": "batch52-sept26",
@@ -2659,7 +2683,8 @@
     "answer": "Fragen Sie nach Zeitraum, Prüfperson und Verweis auf den Originalbeleg."
    }
   },
-  "next": "sept25-compliance"
+  "next": "sept25-compliance",
+  "topic": "trust"
  },
  {
   "id": "batch53-sept26",
@@ -2751,7 +2776,8 @@
     "answer": "Prüfen Sie zunächst, ob es Probeabos oder Kündigungen gab."
    }
   },
-  "next": "sept25-revops"
+  "next": "sept25-revops",
+  "topic": "sales"
  },
  {
   "id": "batch54-sept27",
@@ -2836,7 +2862,8 @@
     "answer": "Bewerten Sie beide Fehler anhand der Freigabekriterien."
    }
   },
-  "next": "batch34-sept25"
+  "next": "batch34-sept25",
+  "topic": "ai"
  },
  {
   "id": "batch55-sept27",
@@ -2852,56 +2879,56 @@
    {
     "base": {
      "url": "/skills-matrix-ai/",
-     "name": "skills-matrix-ai",
+     "name": "Skills Matrix AI",
      "lang": "en"
     }
    },
    {
     "base": {
      "url": "/retention-risk-radar/",
-     "name": "retention-risk-radar",
+     "name": "Retention Risk Radar",
      "lang": "en"
     }
    },
    {
     "base": {
      "url": "/interview-intelligence-ai/",
-     "name": "interview-intelligence-ai",
+     "name": "Interview Intelligence AI",
      "lang": "en"
     }
    },
    {
     "base": {
      "url": "/comp-benchmark-scout/",
-     "name": "comp-benchmark-scout",
+     "name": "Comp Benchmark Scout",
      "lang": "en"
     }
    },
    {
     "base": {
      "url": "/engagement-pulse-ai/",
-     "name": "engagement-pulse-ai",
+     "name": "Engagement Pulse AI",
      "lang": "en"
     }
    },
    {
     "base": {
      "url": "/workforce-capacity-planner/",
-     "name": "workforce-capacity-planner",
+     "name": "Workforce Capacity Planner",
      "lang": "en"
     }
    },
    {
     "base": {
      "url": "/learning-path-ai/",
-     "name": "learning-path-ai",
+     "name": "Learning Path AI",
      "lang": "en"
     }
    },
    {
     "base": {
      "url": "/hiring-funnel-optimizer/",
-     "name": "hiring-funnel-optimizer",
+     "name": "Hiring Funnel Optimizer",
      "lang": "en"
     }
    }
@@ -2928,7 +2955,9 @@
     "answer": "Prüfen Sie Qualifikation und Verfügbarkeit für diese Schicht."
    }
   },
-  "next": "batch75-oct04"
+  "next": "batch75-oct04",
+  "topic": "staff",
+  "calculator": "team"
  },
  {
   "id": "batch56-sept27",
@@ -3020,7 +3049,8 @@
     "answer": "20 von 80, also 25 %."
    }
   },
-  "next": "batch66-sept27"
+  "next": "batch66-sept27",
+  "topic": "sales"
  },
  {
   "id": "batch58-sept27",
@@ -3112,7 +3142,8 @@
     "answer": "Kennzeichnen Sie beide Fassungen und lassen Sie die Auswahl bestätigen."
    }
   },
-  "next": "batch74-oct04"
+  "next": "batch74-oct04",
+  "topic": "trust"
  },
  {
   "id": "batch59-sept27",
@@ -3190,7 +3221,9 @@
     "answer": "450 geteilt durch 500 ergibt 90 %."
    }
   },
-  "next": "batch44-sept26"
+  "next": "batch44-sept26",
+  "topic": "service",
+  "calculator": "line"
  },
  {
   "id": "batch60-sept27",
@@ -3282,7 +3315,8 @@
     "answer": "Bei zwei getrennten Sperren bleiben acht Termine."
    }
   },
-  "next": "guide-healthcare-platform-showcase"
+  "next": "guide-healthcare-platform-showcase",
+  "topic": "sectors"
  },
  {
   "id": "batch61-sept27",
@@ -3360,7 +3394,8 @@
     "answer": "36 geteilt durch 45 ergibt 80 %."
    }
   },
-  "next": "batch60-sept27"
+  "next": "batch60-sept27",
+  "topic": "sectors"
  },
  {
   "id": "batch62-sept27",
@@ -3438,7 +3473,8 @@
     "answer": "Der Verbrauch pro Stück stieg um 80 %, denn 0,9 geteilt durch 0,5 ergibt 1,8."
    }
   },
-  "next": "guide-batch68-sept28"
+  "next": "guide-batch68-sept28",
+  "topic": "sectors"
  },
  {
   "id": "batch63-sept27",
@@ -3516,7 +3552,8 @@
     "answer": "Die erste erreicht 4 %, die zweite 3 %."
    }
   },
-  "next": "batch41-sept25"
+  "next": "batch41-sept25",
+  "topic": "sales"
  },
  {
   "id": "batch64-sept27",
@@ -3594,7 +3631,8 @@
     "answer": "Vergleichen Sie die Protokolle und Eingaben beider Läufe vor dem Abschluss."
    }
   },
-  "next": "spotlight"
+  "next": "spotlight",
+  "topic": "data"
  },
  {
   "id": "batch65-sept27",
@@ -3686,7 +3724,8 @@
     "answer": "Prüfen Sie Startdatum, Einheiten und ausgelassene Zeilen in beiden Quellen."
    }
   },
-  "next": "batch64-sept27"
+  "next": "batch64-sept27",
+  "topic": "ai"
  },
  {
   "id": "batch66-sept27",
@@ -3771,7 +3810,8 @@
     "answer": "Vergleichen Sie Maße, Einheiten und Artikelnummern vor der Veröffentlichung mit dem Original."
    }
   },
-  "next": "batch63-sept27"
+  "next": "batch63-sept27",
+  "topic": "sales"
  },
  {
   "id": "batch67-sept27",
@@ -3863,7 +3903,9 @@
     "answer": "Klären Sie, welche freigegebenen Arbeiten ohne das Teil möglich sind."
    }
   },
-  "next": "batch73-oct03"
+  "next": "batch73-oct03",
+  "topic": "service",
+  "calculator": "delay"
  },
  {
   "id": "batch68-sept30",
@@ -3969,7 +4011,8 @@
     "answer": "30 kWh. Prüfen Sie vor dem Vergleich die Kursdauer."
    }
   },
-  "next": "guide-govtech-sustainability-showcase"
+  "next": "guide-govtech-sustainability-showcase",
+  "topic": "sectors"
  },
  {
   "id": "batch69-oct01",
@@ -4054,7 +4097,8 @@
     "answer": "Verfolgen Sie einen fiktiven Datensatz und vergleichen Sie die Feldnamen an jeder Station."
    }
   },
-  "next": "guide-batch93-showcase"
+  "next": "guide-batch93-showcase",
+  "topic": "sectors"
  },
  {
   "id": "batch73-oct03",
@@ -4147,7 +4191,9 @@
     "answer": "15 Stück ohne Sicherheitsreserve."
    }
   },
-  "next": "batch59-sept27"
+  "next": "batch59-sept27",
+  "topic": "service",
+  "calculator": "stock"
  },
  {
   "id": "batch74-oct04",
@@ -4282,7 +4328,8 @@
     "answer": "Prüfen Sie die letzte bestätigte Übergabe und halten Sie den nächsten Schritt fest."
    }
   },
-  "next": "batch101-oct06"
+  "next": "batch101-oct06",
+  "topic": "trust"
  },
  {
   "id": "batch75-oct04",
@@ -4361,7 +4408,8 @@
     "answer": "Erfassen Sie beide Daten und gleichen Sie die Schichtnummer in beiden Berichten ab."
    }
   },
-  "next": "guide-hospitality-travel-showcase"
+  "next": "guide-hospitality-travel-showcase",
+  "topic": "staff"
  },
  {
   "id": "batch85-oct05",
@@ -4453,7 +4501,8 @@
     "answer": "Vergleichen Sie die Ereignisdefinitionen vor und nach der Umstellung."
    }
   },
-  "next": "batch36-sept25"
+  "next": "batch36-sept25",
+  "topic": "data"
  },
  {
   "id": "batch90-oct05",
@@ -4517,7 +4566,8 @@
     "answer": "Weisen Sie diese getrennt aus und zählen Sie die zugeordneten Antworten."
    }
   },
-  "next": "batch85-oct05"
+  "next": "batch85-oct05",
+  "topic": "data"
  },
  {
   "id": "batch91-oct05",
@@ -4595,7 +4645,8 @@
    }
   },
   "next": "guide-batch91-showcase",
-  "guide": "app-network-batch91-oct05"
+  "guide": "app-network-batch91-oct05",
+  "topic": "service"
  },
  {
   "id": "sept25-batch31",
@@ -4755,7 +4806,8 @@
     "answer": "Drei Punkte, sofern nur diese Fälle abgerechnet wurden."
    }
   },
-  "next": "sept25-batch38"
+  "next": "sept25-batch38",
+  "topic": "data"
  },
  {
   "id": "sept25-batch37",
@@ -4861,7 +4913,8 @@
     "answer": "Prüfen Sie den jüngsten unterzeichneten Beleg und das Gültigkeitsdatum."
    }
   },
-  "next": "sept26-batch53"
+  "next": "sept26-batch53",
+  "topic": "sales"
  },
  {
   "id": "sept25-batch38",
@@ -5000,7 +5053,8 @@
     "answer": "Teilen Sie die gesamten Testkosten einschließlich Wiederholungen durch die Zahl akzeptierter Antworten."
    }
   },
-  "next": "guide-data-quantum-devops-showcase"
+  "next": "guide-data-quantum-devops-showcase",
+  "topic": "ai"
  },
  {
   "id": "sept25-batch39",
@@ -5146,7 +5200,8 @@
     "answer": "Ermitteln Sie vor der Zuordnung Projekt und Zuständigkeit."
    }
   },
-  "next": "sept25-batch31"
+  "next": "sept25-batch31",
+  "topic": "trust"
  },
  {
   "id": "sept25-compliance",
@@ -5266,7 +5321,8 @@
     "answer": "Ordnen Sie jedem geänderten Abschnitt Zuständigkeit und aktuellen Nachweis zu."
    }
   },
-  "next": "batch58-sept27"
+  "next": "batch58-sept27",
+  "topic": "trust"
  },
  {
   "id": "sept25-revops",
@@ -5400,7 +5456,8 @@
     "answer": "Bestätigen Sie die Menge schriftlich und gleichen Sie die Belege vor der Lieferung ab."
    }
   },
-  "next": "batch67-sept27"
+  "next": "batch67-sept27",
+  "topic": "sales"
  },
  {
   "id": "sept26-batch53",
@@ -5478,7 +5535,8 @@
     "answer": "Weisen Sie die sechs bestätigten und die sechs offenen Fälle getrennt aus."
    }
   },
-  "next": "batch53-sept26"
+  "next": "batch53-sept26",
+  "topic": "sales"
  },
  {
   "id": "sept26-data-observability",
@@ -5598,7 +5656,8 @@
     "answer": "Gleichen Sie Zeitzonen und Tagesgrenzen vor der Neuberechnung ab."
    }
   },
-  "next": "batch65-sept27"
+  "next": "batch65-sept27",
+  "topic": "data"
  },
  {
   "id": "sept26-microapps",
@@ -6012,7 +6071,8 @@
     "answer": "Multiplizieren Sie die gesparten Minuten pro Aufgabe mit der Wochenmenge und ziehen Sie die Prüfzeit ab."
    }
   },
-  "next": "batch42-sept25"
+  "next": "batch42-sept25",
+  "topic": "ai"
  },
  {
   "id": "sept26-verticals",
@@ -6146,7 +6206,8 @@
     "answer": "Testen Sie je eine fiktive Anfrage und markieren Sie Felder mit abweichender Bedeutung."
    }
   },
-  "next": "sept26-microapps"
+  "next": "sept26-microapps",
+  "topic": "sectors"
  },
  {
   "id": "spotlight",
@@ -6350,7 +6411,8 @@
     "answer": "Vergleichen Sie die betroffenen Versionen zuerst mit einer Kontrollgruppe."
    }
   },
-  "next": "batch50-sept26"
+  "next": "batch50-sept26",
+  "topic": "service"
  },
  {
   "id": "wave2-sept23",
@@ -6645,7 +6707,8 @@
     "answer": "Bestimmen Sie eine Ansprechperson und fassen Sie die drei Meldungen zusammen."
    }
   },
-  "next": "batch90-oct05"
+  "next": "batch90-oct05",
+  "topic": "sales"
  },
  {
   "id": "guide-batch68-sept28",
@@ -6702,6 +6765,7 @@
     "answer": "75 kWh oder 15 % des Ausgangswerts."
    }
   },
-  "next": "guide-blog-october-2026-app-network"
+  "next": "guide-blog-october-2026-app-network",
+  "topic": "sectors"
  }
 ]

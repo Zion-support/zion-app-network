@@ -1,6 +1,7 @@
 {% assign codes = 'en,pt,es,fr,de' | split: ',' %}
 {% assign data = site.data.collection_index %}
 {% assign ui = site.data.guide-ui[page.locale] %}
+{% assign fields = site.data.field_calculators[page.locale] %}
 {% assign base = '/zion-app-network/collections-' %}
 <!doctype html>
 <html lang="{{ page.lang }}"><head>
@@ -17,6 +18,9 @@
 .hero{padding:2rem 0 .5rem}
 .filter{margin:1rem 0 1.5rem;padding:1.2rem;background:#111d31;border:1px solid #465979;border-radius:1rem}
 .filter label{display:block;font-weight:700;margin-bottom:.5rem}
+.filter .topics{margin-top:.7rem;align-items:center}
+.filter .topics label{margin:0}
+.filter select{font:inherit;min-height:44px;padding:.45rem;min-width:0;max-width:100%;color:white;background:var(--panel);border:1px solid #779abb;border-radius:.5rem}
 .filter div{display:flex;gap:.65rem;flex-wrap:wrap}
 .filter input,.filter button{font:inherit;border-radius:.55rem;padding:.65rem .9rem;border:1px solid #779abb;min-height:44px}
 .filter input{background:#0b1426;color:white;flex:1 1 16rem;min-width:0;max-width:100%}
@@ -24,7 +28,7 @@
 .filter output{display:block;color:#c4d6ec;margin-top:.7rem}
 .filter :focus-visible{outline:3px solid #fde68a;outline-offset:3px}
 #collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,29rem),1fr));gap:1rem;margin-top:1rem;align-items:start}
-#collections article:target{outline:3px solid var(--accent);outline-offset:2px}
+#collections article:focus-visible,#collections article:target{outline:3px solid var(--accent);outline-offset:2px}
 #collections h2{font-size:1.35rem;margin-bottom:.4rem}
 #collections h2 a{color:var(--text);text-decoration-color:#526885}
 #collections ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.4rem}
@@ -41,7 +45,7 @@
 #collections summary span{display:block;font-size:.9rem;color:var(--accent);font-weight:500}
 #collections details[open] summary span{display:none}
 #collections details p{margin:0;padding:0 1rem 1rem;color:#f4f7ff}
-#collections .follow{display:block;padding:.7rem 0;border-top:1px solid var(--line)}
+#collections .follow{display:block;min-height:44px;padding:.7rem 0;border-top:1px solid var(--line)}
 #collections .follow span{display:block;font-size:.83rem;color:var(--violet)}
 #collections article:not(:target) .follow{border-color:#34445e}
 #collections .full-guide{min-height:44px;display:flex;align-items:center;font-weight:bold}
@@ -58,26 +62,33 @@
 <div class="filter" role="search" hidden>
 <label for="term">{{ page.find | escape }}</label>
 <div><input id="term" type="search" autocomplete="off" aria-controls="collections"><button type="button">{{ page.clear | escape }}</button></div>
-<output for="term" aria-live="polite" data-count="{{ page.results | escape }}" data-none="{{ page.none | escape }}"></output>
+<div class="topics"><label for="topic">{{ fields.ui.groups | escape }}</label>
+<select id="topic" aria-controls="collections"><option value="">{{ fields.ui.all | escape }}</option>
+{% for pair in fields.topics %}<option value="{{ pair[0] }}">{{ pair[1] | escape }}</option>{% endfor %}</select></div>
+<output for="term topic" aria-live="polite" data-count="{{ page.results | escape }}" data-none="{{ page.none | escape }}"></output>
 </div>
 <nav class="actions" aria-label="{{ ui.resources | escape }}"><a class="button" href="/zion-app-network/app-network-batch49-sept26{{ page.suffix }}.html">{{ page.visit | escape }}</a><a href="{{ page.catalog }}#catalog-find">{{ ui.catalog | escape }}</a></nav>
 <div id="collections">
 {% for entry in data %}
-<article class="card" id="{{ entry.id }}">
+<article class="card" id="{{ entry.id }}" data-topic="{{ entry.topic }}" tabindex="-1">
+<span class="ref">{{ fields.topics[entry.topic] | escape }}</span>
 <h2><a href="#{{ entry.id }}">{{ entry.titles[page.locale] | escape }}</a></h2>
 {% assign exercise = entry.practice[page.locale] %}
 <details><summary>{{ exercise.question | escape }}<span>{{ page.reveal | escape }}</span></summary>
 <p>{{ exercise.answer | escape }}</p></details>
+{% if entry.calculator %}<a class="full-guide" href="/zion-app-network/{{ entry.file | remove: '.html' }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ fields.ui.button | escape }} · {{ fields[entry.calculator].label | escape }} →</a>{% endif %}
 {% if entry.guide %}<a class="full-guide" href="/zion-app-network/{{ entry.guide }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ page.full_guide | escape }} →</a>{% endif %}
 {% if entry.projects.size > 0 %}<ul>
 {% for item in entry.projects %}{% assign dest = item[page.locale] | default: item.base %}
 {% assign topic = site.data.project_topics[dest.url][page.locale] %}
 <li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>{% if topic %}{{ topic | escape }} <span class="project-name" lang="{{ dest.lang }}">{{ dest.name | escape }}</span>{% else %}{{ dest.name | escape }}{% endif %}</span><small>{{ dest.lang | split: '-' | first | upcase }}</small></a></li>
 {% endfor %}</ul>{% endif %}
+{% assign previous = data | where: "next", entry.id | first %}
+<a class="follow previous" href="#{{ previous.id }}"><span>← {{ fields.ui.previous | escape }}</span>{{ previous.titles[page.locale] | escape }}</a>
 {% assign following = data | where: "id", entry.next | first %}
 <a class="follow" href="#{{ following.id }}"><span>{{ page.following | escape }}</span>{{ following.titles[page.locale] | escape }} →</a>
-<div class="card-links">{% unless entry.guide and page.locale == 'en' %}<a class="ref" href="/zion-app-network/{{ entry.file | escape }}" hreflang="en">{{ page.original | escape }} · EN</a>{% endunless %}
-{% if entry.portuguese %}<a class="ref" href="/zion-app-network/{{ entry.portuguese | escape }}" hreflang="pt-BR">{{ page.original | escape }} · PT</a>{% endif %}
+<div class="card-links">{% assign localized = entry.guide | default: entry.calculator %}{% unless localized and page.locale == 'en' %}<a class="ref" href="/zion-app-network/{{ entry.file | escape }}" hreflang="en">{{ page.original | escape }} · EN</a>{% endunless %}
+{% if entry.portuguese and entry.calculator == nil %}<a class="ref" href="/zion-app-network/{{ entry.portuguese | escape }}" hreflang="pt-BR">{{ page.original | escape }} · PT</a>{% endif %}
 <a class="ref" href="#main">{{ page.top | escape }}</a></div></article>
 {% endfor %}
 </div></main>
