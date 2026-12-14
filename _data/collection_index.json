@@ -1213,10 +1213,30 @@
     }
    },
    {
-    "base": {
+    "en": {
+     "url": "/finops-spend-analyzer/en/",
+     "name": "Review IT spending",
+     "lang": "en"
+    },
+    "pt": {
      "url": "/finops-spend-analyzer/",
-     "name": "FinOps Spend Analyzer",
+     "name": "Revise os gastos de TI",
      "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/finops-spend-analyzer/es/",
+     "name": "Revisa el gasto de TI",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/finops-spend-analyzer/fr/",
+     "name": "Examiner les dépenses informatiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/finops-spend-analyzer/de/",
+     "name": "IT-Ausgaben prüfen",
+     "lang": "de"
     }
    },
    {
@@ -6054,10 +6074,30 @@
     }
    },
    {
-    "base": {
+    "en": {
+     "url": "/finops-spend-analyzer/en/",
+     "name": "Review IT spending",
+     "lang": "en"
+    },
+    "pt": {
      "url": "/finops-spend-analyzer/",
-     "name": "FinOps Spend Analyzer",
+     "name": "Revise os gastos de TI",
      "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/finops-spend-analyzer/es/",
+     "name": "Revisa el gasto de TI",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/finops-spend-analyzer/fr/",
+     "name": "Examiner les dépenses informatiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/finops-spend-analyzer/de/",
+     "name": "IT-Ausgaben prüfen",
+     "lang": "de"
     }
    },
    {
@@ -6724,10 +6764,30 @@
     }
    },
    {
-    "base": {
+    "en": {
+     "url": "/finops-spend-analyzer/en/",
+     "name": "Review IT spending",
+     "lang": "en"
+    },
+    "pt": {
      "url": "/finops-spend-analyzer/",
-     "name": "FinOps Spend Analyzer",
+     "name": "Revise os gastos de TI",
      "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/finops-spend-analyzer/es/",
+     "name": "Revisa el gasto de TI",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/finops-spend-analyzer/fr/",
+     "name": "Examiner les dépenses informatiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/finops-spend-analyzer/de/",
+     "name": "IT-Ausgaben prüfen",
+     "lang": "de"
     }
    },
    {

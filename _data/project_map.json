@@ -144,7 +144,7 @@
 "expense-audit-ai":{"ref":[9,14],"groups":[9,58],"next":"payroll-anomaly-detector"},
 "payroll-anomaly-detector":{"ref":[9,15],"groups":[9,43],"next":"revenue-recognition-copilot"},
 "revenue-recognition-copilot":{"ref":[9,16],"groups":[9],"next":"finops-spend-analyzer"},
-"finops-spend-analyzer":{"ref":[9,17],"groups":[9,47,50],"next":"ai-cloud-optimizer"},
+"finops-spend-analyzer":{"ref":[9,17],"groups":[9,47,50],"example":true,"next":"ai-cloud-optimizer"},
 "ai-cloud-optimizer":{"ref":[9,18],"groups":[9,55],"next":"zion-ai-threat-brief"},
 "zion-ai-threat-brief":{"ref":[9,26],"groups":[9,26],"next":"ai-phishing-simulator"},
 "ai-phishing-simulator":{"ref":[9,27],"groups":[9,18],"next":"prompt-injection-playground"},
