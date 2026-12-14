@@ -30,6 +30,7 @@
 #collections ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.4rem}
 #collections li a{min-height:44px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:.35rem;padding:.45rem .6rem;background:#081427;border-radius:.5rem}
 #collections li small{flex:none;white-space:nowrap;font:600 .75rem system-ui;color:#c4b5fd}
+#collections .project-name{display:block;color:#c6d1e8;font-size:.85rem;margin-top:.2rem;line-height:1.4}
 #collections .card-links{margin-top:.35rem}
 #collections .ref{font-size:.9rem;color:#b3cbe8}
 #collections article{scroll-margin-top:1rem}
@@ -70,7 +71,8 @@
 {% if entry.guide %}<a class="full-guide" href="/zion-app-network/{{ entry.guide }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ page.full_guide | escape }} →</a>{% endif %}
 {% if entry.projects.size > 0 %}<ul>
 {% for item in entry.projects %}{% assign dest = item[page.locale] | default: item.base %}
-<li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>{{ dest.name | escape }}</span><small>{{ dest.lang | split: '-' | first | upcase }}</small></a></li>
+{% assign topic = site.data.project_topics[dest.url][page.locale] %}
+<li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>{% if topic %}{{ topic | escape }} <span class="project-name" lang="{{ dest.lang }}">{{ dest.name | escape }}</span>{% else %}{{ dest.name | escape }}{% endif %}</span><small>{{ dest.lang | split: '-' | first | upcase }}</small></a></li>
 {% endfor %}</ul>{% endif %}
 {% assign following = data | where: "id", entry.next | first %}
 <a class="follow" href="#{{ following.id }}"><span>{{ page.following | escape }}</span>{{ following.titles[page.locale] | escape }} →</a>

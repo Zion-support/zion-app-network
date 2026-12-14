@@ -1,0 +1,2432 @@
+{
+  "/abm-play-builder/": {
+    "pt": "Marketing por conta-alvo",
+    "es": "Marketing por cuenta",
+    "fr": "Marketing par compte",
+    "de": "Kundenbezogenes Marketing"
+  },
+  "/access-review-ai/": {
+    "pt": "Revisão de acessos",
+    "es": "Revisión de accesos",
+    "fr": "Revue des accès",
+    "de": "Zugriffsprüfung"
+  },
+  "/accessibility-statement-gen/": {
+    "pt": "Declaração de acessibilidade",
+    "es": "Declaración de accesibilidad",
+    "fr": "Déclaration d’accessibilité",
+    "de": "Barrierefreiheitserklärung"
+  },
+  "/ad-creative-generator/": {
+    "pt": "Criação de anúncios",
+    "es": "Creación de anuncios",
+    "fr": "Création publicitaire",
+    "de": "Anzeigengestaltung"
+  },
+  "/affiliate-program-hub/": {
+    "pt": "Programa de afiliados",
+    "es": "Programa de afiliados",
+    "fr": "Programme d’affiliation",
+    "de": "Partnerprogramm"
+  },
+  "/ai-advertising-optimizer/": {
+    "pt": "Desempenho de anúncios",
+    "es": "Rendimiento de anuncios",
+    "fr": "Performance publicitaire",
+    "de": "Anzeigenleistung"
+  },
+  "/ai-agent-fleet/": {
+    "pt": "Gestão de agentes",
+    "es": "Gestión de agentes",
+    "fr": "Gestion des agents",
+    "de": "Agentenverwaltung"
+  },
+  "/ai-agent-swarm-v2/": {
+    "pt": "Grupos de agentes V2",
+    "es": "Grupos de agentes V2",
+    "fr": "Groupes d’agents V2",
+    "de": "Agentengruppen V2"
+  },
+  "/ai-agent-swarm/": {
+    "pt": "Grupos de agentes",
+    "es": "Grupos de agentes",
+    "fr": "Groupes d’agents",
+    "de": "Agentengruppen"
+  },
+  "/ai-agent-workflow/": {
+    "pt": "Fluxo de agentes",
+    "es": "Flujo de agentes",
+    "fr": "Processus des agents",
+    "de": "Agentenabläufe"
+  },
+  "/ai-agriculture-platform/": {
+    "pt": "Agricultura",
+    "es": "Agricultura",
+    "fr": "Agriculture",
+    "de": "Landwirtschaft"
+  },
+  "/ai-ai-safety/": {
+    "pt": "Limites de uso da IA",
+    "es": "Límites de uso de IA",
+    "fr": "Garde-fous de l’IA",
+    "de": "KI-Leitplanken"
+  },
+  "/ai-api-health-monitor/": {
+    "pt": "Estado das APIs",
+    "es": "Estado de las API",
+    "fr": "État des API",
+    "de": "API-Status"
+  },
+  "/ai-arbitrage-finder/": {
+    "pt": "Oportunidades de arbitragem",
+    "es": "Oportunidades de arbitraje",
+    "fr": "Possibilités d’arbitrage",
+    "de": "Arbitragemöglichkeiten"
+  },
+  "/ai-architecture-design/": {
+    "pt": "Desenho de arquitetura",
+    "es": "Diseño de arquitectura",
+    "fr": "Conception d’architecture",
+    "de": "Architekturentwurf"
+  },
+  "/ai-assessment-engine/": {
+    "pt": "Avaliação de IA",
+    "es": "Evaluación de IA",
+    "fr": "Évaluation de l’IA",
+    "de": "KI-Bewertung"
+  },
+  "/ai-audio-engine/": {
+    "pt": "Processamento de áudio",
+    "es": "Procesamiento de audio",
+    "fr": "Traitement audio",
+    "de": "Audioverarbeitung"
+  },
+  "/ai-audio-transcriber/": {
+    "pt": "Transcrição de áudio",
+    "es": "Transcripción de audio",
+    "fr": "Transcription audio",
+    "de": "Audiotranskription"
+  },
+  "/ai-audit-logger/": {
+    "pt": "Registros de auditoria",
+    "es": "Registros de auditoría",
+    "fr": "Journaux d’audit",
+    "de": "Prüfprotokolle"
+  },
+  "/ai-automated-booking/": {
+    "pt": "Reservas automáticas",
+    "es": "Reservas automáticas",
+    "fr": "Réservations automatiques",
+    "de": "Automatische Buchungen"
+  },
+  "/ai-automation-builder/": {
+    "pt": "Criação de automações",
+    "es": "Creación de automatizaciones",
+    "fr": "Création d’automatisations",
+    "de": "Automatisierung erstellen"
+  },
+  "/ai-avatar-generator/": {
+    "pt": "Criação de avatares",
+    "es": "Creación de avatares",
+    "fr": "Création d’avatars",
+    "de": "Avatare erstellen"
+  },
+  "/ai-backup-integrity/": {
+    "pt": "Integridade de backups",
+    "es": "Integridad de las copias",
+    "fr": "Intégrité des sauvegardes",
+    "de": "Sicherungsintegrität"
+  },
+  "/ai-backup-recovery/": {
+    "pt": "Backup e recuperação",
+    "es": "Copias y recuperación",
+    "fr": "Sauvegarde et reprise",
+    "de": "Sicherung und Wiederherstellung"
+  },
+  "/ai-benchmark-lab/": {
+    "pt": "Testes comparativos",
+    "es": "Pruebas comparativas",
+    "fr": "Essais comparatifs",
+    "de": "Vergleichstests"
+  },
+  "/ai-benchmark-tracker/": {
+    "pt": "Histórico de desempenho",
+    "es": "Historial de rendimiento",
+    "fr": "Suivi des performances",
+    "de": "Leistungsverlauf"
+  },
+  "/ai-blockchain-ai/": {
+    "pt": "Blockchain e IA",
+    "es": "Cadena de bloques e IA",
+    "fr": "Blockchain et IA",
+    "de": "Blockchain und KI"
+  },
+  "/ai-book-keeper/": {
+    "pt": "Escrituração",
+    "es": "Contabilidad",
+    "fr": "Tenue des comptes",
+    "de": "Buchhaltung"
+  },
+  "/ai-capacity-planner/": {
+    "pt": "Planejamento de capacidade",
+    "es": "Planificación de capacidad",
+    "fr": "Planification de capacité",
+    "de": "Kapazitätsplanung"
+  },
+  "/ai-caption-generator/": {
+    "pt": "Criação de legendas",
+    "es": "Creación de subtítulos",
+    "fr": "Création de légendes",
+    "de": "Untertitel erstellen"
+  },
+  "/ai-caption-optimizer/": {
+    "pt": "Revisão de legendas",
+    "es": "Revisión de subtítulos",
+    "fr": "Révision de légendes",
+    "de": "Untertitel prüfen"
+  },
+  "/ai-carbon-tracker/": {
+    "pt": "Emissões de carbono",
+    "es": "Emisiones de carbono",
+    "fr": "Émissions de carbone",
+    "de": "CO₂-Emissionen"
+  },
+  "/ai-cart-recovery/": {
+    "pt": "Recuperação de carrinhos",
+    "es": "Recuperación de carritos",
+    "fr": "Relance des paniers",
+    "de": "Warenkorbrückgewinnung"
+  },
+  "/ai-chart-builder/": {
+    "pt": "Criação de gráficos",
+    "es": "Creación de gráficos",
+    "fr": "Création de graphiques",
+    "de": "Diagramme erstellen"
+  },
+  "/ai-cloud-optimizer/": {
+    "pt": "Eficiência na nuvem",
+    "es": "Eficiencia en la nube",
+    "fr": "Efficacité du cloud",
+    "de": "Cloud-Optimierung"
+  },
+  "/ai-cluster-manager/": {
+    "pt": "Gestão de clusters",
+    "es": "Gestión de clústeres",
+    "fr": "Gestion des clusters",
+    "de": "Clusterverwaltung"
+  },
+  "/ai-coach/": {
+    "pt": "Orientação com IA",
+    "es": "Orientación con IA",
+    "fr": "Accompagnement par IA",
+    "de": "KI-Coaching"
+  },
+  "/ai-code-formatter/": {
+    "pt": "Formatação de código",
+    "es": "Formato de código",
+    "fr": "Mise en forme du code",
+    "de": "Codeformatierung"
+  },
+  "/ai-code-migration/": {
+    "pt": "Migração de código",
+    "es": "Migración de código",
+    "fr": "Migration du code",
+    "de": "Codemigration"
+  },
+  "/ai-compliance-auditor/": {
+    "pt": "Revisão de piloto de IA",
+    "es": "Revisión del piloto de IA",
+    "fr": "Revue d’un pilote IA",
+    "de": "KI-Pilotprojekt prüfen"
+  },
+  "/ai-compliance-guardian/": {
+    "pt": "Controle de conformidade",
+    "es": "Control de cumplimiento",
+    "fr": "Suivi de conformité",
+    "de": "Konformitätsprüfung"
+  },
+  "/ai-compute-optimizer/": {
+    "pt": "Recursos computacionais",
+    "es": "Recursos de cómputo",
+    "fr": "Ressources de calcul",
+    "de": "Rechenressourcen"
+  },
+  "/ai-construction-suite/": {
+    "pt": "Construção civil",
+    "es": "Construcción",
+    "fr": "Construction",
+    "de": "Bauwesen"
+  },
+  "/ai-content-translator/": {
+    "pt": "Tradução de conteúdo",
+    "es": "Traducción de contenidos",
+    "fr": "Traduction de contenu",
+    "de": "Inhalte übersetzen"
+  },
+  "/ai-crypto-arbitrage/": {
+    "pt": "Arbitragem de criptoativos",
+    "es": "Arbitraje de criptoactivos",
+    "fr": "Arbitrage de cryptoactifs",
+    "de": "Krypto-Arbitrage"
+  },
+  "/ai-crypto-tracker/": {
+    "pt": "Acompanhamento de criptoativos",
+    "es": "Seguimiento de criptoactivos",
+    "fr": "Suivi de cryptoactifs",
+    "de": "Kryptowerte verfolgen"
+  },
+  "/ai-data-labeling/": {
+    "pt": "Rotulagem de dados",
+    "es": "Etiquetado de datos",
+    "fr": "Étiquetage des données",
+    "de": "Datenkennzeichnung"
+  },
+  "/ai-data-pipeline/": {
+    "pt": "Fluxo de dados",
+    "es": "Flujo de datos",
+    "fr": "Flux de données",
+    "de": "Datenfluss"
+  },
+  "/ai-data-validator/": {
+    "pt": "Validação de dados",
+    "es": "Validación de datos",
+    "fr": "Validation des données",
+    "de": "Datenprüfung"
+  },
+  "/ai-data-viz/": {
+    "pt": "Visualização de dados",
+    "es": "Visualización de datos",
+    "fr": "Visualisation de données",
+    "de": "Datenvisualisierung"
+  },
+  "/ai-deep-research/": {
+    "pt": "Pesquisa aprofundada",
+    "es": "Investigación en profundidad",
+    "fr": "Recherche approfondie",
+    "de": "Vertiefte Recherche"
+  },
+  "/ai-deepfake-detector/": {
+    "pt": "Identificação de mídia manipulada",
+    "es": "Detección de contenido manipulado",
+    "fr": "Détection de médias truqués",
+    "de": "Manipulierte Medien erkennen"
+  },
+  "/ai-document-classifier/": {
+    "pt": "Classificação de documentos",
+    "es": "Clasificación de documentos",
+    "fr": "Classement de documents",
+    "de": "Dokumentenklassifizierung"
+  },
+  "/ai-document-search/": {
+    "pt": "Busca em documentos",
+    "es": "Búsqueda en documentos",
+    "fr": "Recherche documentaire",
+    "de": "Dokumentensuche"
+  },
+  "/ai-document-summarizer/": {
+    "pt": "Resumo de documentos",
+    "es": "Resumen de documentos",
+    "fr": "Résumé de documents",
+    "de": "Dokumente zusammenfassen"
+  },
+  "/ai-e-commerce/": {
+    "pt": "Loja virtual",
+    "es": "Tienda en línea",
+    "fr": "Boutique en ligne",
+    "de": "Onlineshop"
+  },
+  "/ai-ecommerce-optimizer/": {
+    "pt": "Otimização de vendas online",
+    "es": "Optimización de ventas en línea",
+    "fr": "Optimisation des ventes en ligne",
+    "de": "Onlineverkauf optimieren"
+  },
+  "/ai-edge-deployer/": {
+    "pt": "Implantação na borda",
+    "es": "Despliegue en el perímetro",
+    "fr": "Déploiement en périphérie",
+    "de": "Edge-Bereitstellung"
+  },
+  "/ai-education-platform/": {
+    "pt": "Plataforma de ensino",
+    "es": "Plataforma educativa",
+    "fr": "Plateforme pédagogique",
+    "de": "Lernplattform"
+  },
+  "/ai-education-suite/": {
+    "pt": "Recursos de ensino",
+    "es": "Recursos educativos",
+    "fr": "Outils pédagogiques",
+    "de": "Lernwerkzeuge"
+  },
+  "/ai-email-classifier/": {
+    "pt": "Classificação de e-mails",
+    "es": "Clasificación de correos",
+    "fr": "Tri des courriels",
+    "de": "E-Mails sortieren"
+  },
+  "/ai-energy-utilities-suite/": {
+    "pt": "Energia e serviços públicos",
+    "es": "Energía y servicios públicos",
+    "fr": "Énergie et services publics",
+    "de": "Energie und Versorgung"
+  },
+  "/ai-eval-harness/": {
+    "pt": "Testes de avaliação de IA",
+    "es": "Pruebas de evaluación de IA",
+    "fr": "Tests d’évaluation de l’IA",
+    "de": "KI-Tests"
+  },
+  "/ai-financial-services-suite/": {
+    "pt": "Serviços financeiros",
+    "es": "Servicios financieros",
+    "fr": "Services financiers",
+    "de": "Finanzdienstleistungen"
+  },
+  "/ai-finops-suite/": {
+    "pt": "Gestão de gastos em nuvem",
+    "es": "Gestión del gasto en la nube",
+    "fr": "Gestion des dépenses cloud",
+    "de": "Cloudkosten verwalten"
+  },
+  "/ai-fraud-prevention/": {
+    "pt": "Prevenção a fraudes",
+    "es": "Prevención de fraude",
+    "fr": "Prévention de la fraude",
+    "de": "Betrugsprävention"
+  },
+  "/ai-gov-services-platform/": {
+    "pt": "Serviços governamentais",
+    "es": "Servicios públicos",
+    "fr": "Services administratifs",
+    "de": "Behördendienste"
+  },
+  "/ai-governance-dashboard/": {
+    "pt": "Governança de IA",
+    "es": "Gobernanza de IA",
+    "fr": "Gouvernance de l’IA",
+    "de": "KI-Governance"
+  },
+  "/ai-health-tracker/": {
+    "pt": "Indicadores de saúde",
+    "es": "Indicadores de salud",
+    "fr": "Indicateurs de santé",
+    "de": "Gesundheitsindikatoren"
+  },
+  "/ai-healthcare-platform/": {
+    "pt": "Plataforma de saúde",
+    "es": "Plataforma sanitaria",
+    "fr": "Plateforme de santé",
+    "de": "Gesundheitsplattform"
+  },
+  "/ai-hospitality-suite/": {
+    "pt": "Hotelaria",
+    "es": "Hostelería",
+    "fr": "Hôtellerie",
+    "de": "Hotellerie"
+  },
+  "/ai-hr-talent-platform/": {
+    "pt": "Gestão de talentos",
+    "es": "Gestión de talento",
+    "fr": "Gestion des talents",
+    "de": "Talentmanagement"
+  },
+  "/ai-hyperparameter-tuner/": {
+    "pt": "Ajuste de hiperparâmetros",
+    "es": "Ajuste de hiperparámetros",
+    "fr": "Réglage des hyperparamètres",
+    "de": "Hyperparameter abstimmen"
+  },
+  "/ai-image-editor/": {
+    "pt": "Edição de imagens",
+    "es": "Edición de imágenes",
+    "fr": "Retouche d’images",
+    "de": "Bildbearbeitung"
+  },
+  "/ai-image-generator/": {
+    "pt": "Geração de imagens",
+    "es": "Generación de imágenes",
+    "fr": "Génération d’images",
+    "de": "Bilderzeugung"
+  },
+  "/ai-infrastructure-monitor/": {
+    "pt": "Monitoramento de infraestrutura",
+    "es": "Supervisión de infraestructura",
+    "fr": "Suivi de l’infrastructure",
+    "de": "Infrastrukturüberwachung"
+  },
+  "/ai-insurance-suite/": {
+    "pt": "Seguros",
+    "es": "Seguros",
+    "fr": "Assurances",
+    "de": "Versicherungen"
+  },
+  "/ai-inventory-forecaster/": {
+    "pt": "Previsão de estoque",
+    "es": "Previsión de existencias",
+    "fr": "Prévision des stocks",
+    "de": "Bestandsprognose"
+  },
+  "/ai-legal-advisor/": {
+    "pt": "Apoio jurídico",
+    "es": "Apoyo jurídico",
+    "fr": "Assistance juridique",
+    "de": "Rechtliche Unterstützung"
+  },
+  "/ai-logistics-suite/": {
+    "pt": "Logística e transporte",
+    "es": "Logística y transporte",
+    "fr": "Logistique et transport",
+    "de": "Logistik und Transport"
+  },
+  "/ai-media-entertainment-hub/": {
+    "pt": "Mídia e entretenimento",
+    "es": "Medios y entretenimiento",
+    "fr": "Médias et divertissement",
+    "de": "Medien und Unterhaltung"
+  },
+  "/ai-meeting-notes-copilot/": {
+    "pt": "Resumo local de reunião",
+    "es": "Resumen local de reunión",
+    "fr": "Compte rendu local de réunion",
+    "de": "Lokale Besprechungsnotizen"
+  },
+  "/ai-ml-pipeline/": {
+    "pt": "Fluxos de aprendizado de máquina",
+    "es": "Flujos de aprendizaje automático",
+    "fr": "Flux d’apprentissage automatique",
+    "de": "Abläufe für maschinelles Lernen"
+  },
+  "/ai-model-cost-calculator/": {
+    "pt": "Custo de modelos",
+    "es": "Coste de modelos",
+    "fr": "Coût des modèles",
+    "de": "Modellkosten"
+  },
+  "/ai-nonprofit-hub/": {
+    "pt": "Terceiro setor",
+    "es": "Organizaciones sin ánimo de lucro",
+    "fr": "Associations",
+    "de": "Gemeinnützige Organisationen"
+  },
+  "/ai-pharma-suite/": {
+    "pt": "Indústria farmacêutica",
+    "es": "Industria farmacéutica",
+    "fr": "Industrie pharmaceutique",
+    "de": "Pharmaindustrie"
+  },
+  "/ai-phishing-simulator/": {
+    "pt": "Treinamento contra phishing",
+    "es": "Formación contra el phishing",
+    "fr": "Sensibilisation au hameçonnage",
+    "de": "Phishing-Schulung"
+  },
+  "/ai-pricing-optimizer/": {
+    "pt": "Ajuste de preços",
+    "es": "Ajuste de precios",
+    "fr": "Ajustement des prix",
+    "de": "Preisanpassung"
+  },
+  "/ai-procurement-copilot/": {
+    "pt": "Apoio a compras",
+    "es": "Apoyo a compras",
+    "fr": "Aide aux achats",
+    "de": "Beschaffung"
+  },
+  "/ai-product-description-writer/": {
+    "pt": "Redação de descrições de produtos",
+    "es": "Redacción de fichas de producto",
+    "fr": "Rédaction de fiches produits",
+    "de": "Produkttexte erstellen"
+  },
+  "/ai-project-tracker/": {
+    "pt": "Acompanhamento de projetos",
+    "es": "Seguimiento de proyectos",
+    "fr": "Suivi de projets",
+    "de": "Projektverfolgung"
+  },
+  "/ai-prompt-engineer/": {
+    "pt": "Instruções para IA",
+    "es": "Instrucciones para IA",
+    "fr": "Consignes pour l’IA",
+    "de": "KI-Anweisungen"
+  },
+  "/ai-readiness-assessment/": {
+    "pt": "Preparo para adoção de IA",
+    "es": "Preparación para adoptar IA",
+    "fr": "Préparation à l’IA",
+    "de": "KI-Bereitschaft"
+  },
+  "/ai-real-estate-hub/": {
+    "pt": "Mercado imobiliário",
+    "es": "Mercado inmobiliario",
+    "fr": "Immobilier",
+    "de": "Immobilien"
+  },
+  "/ai-real-estate-valuer/": {
+    "pt": "Avaliação de imóveis",
+    "es": "Tasación de inmuebles",
+    "fr": "Estimation immobilière",
+    "de": "Immobilienbewertung"
+  },
+  "/ai-recipe-generator/": {
+    "pt": "Receitas culinárias",
+    "es": "Recetas de cocina",
+    "fr": "Recettes de cuisine",
+    "de": "Kochrezepte"
+  },
+  "/ai-resume-screener/": {
+    "pt": "Triagem de currículos",
+    "es": "Revisión de currículos",
+    "fr": "Tri des CV",
+    "de": "Lebensläufe sichten"
+  },
+  "/ai-retail-suite/": {
+    "pt": "Varejo e comércio eletrônico",
+    "es": "Comercio minorista y electrónico",
+    "fr": "Commerce de détail et en ligne",
+    "de": "Einzelhandel und E-Commerce"
+  },
+  "/ai-returns-reducer/": {
+    "pt": "Redução de devoluções",
+    "es": "Reducción de devoluciones",
+    "fr": "Réduction des retours",
+    "de": "Retouren reduzieren"
+  },
+  "/ai-review-insights/": {
+    "pt": "Análise de avaliações",
+    "es": "Análisis de reseñas",
+    "fr": "Analyse des avis",
+    "de": "Rezensionen auswerten"
+  },
+  "/ai-sales-email-copilot/": {
+    "pt": "E-mails de vendas",
+    "es": "Correos comerciales",
+    "fr": "Courriels commerciaux",
+    "de": "Vertriebs-E-Mails"
+  },
+  "/ai-social-manager/": {
+    "pt": "Gestão de redes sociais",
+    "es": "Gestión de redes sociales",
+    "fr": "Gestion des réseaux sociaux",
+    "de": "Soziale Medien verwalten"
+  },
+  "/ai-transportation-suite/": {
+    "pt": "Transporte",
+    "es": "Transporte",
+    "fr": "Transport",
+    "de": "Verkehr"
+  },
+  "/ai-vendor-comparator/": {
+    "pt": "Comparação de fornecedores",
+    "es": "Comparación de proveedores",
+    "fr": "Comparaison de fournisseurs",
+    "de": "Anbietervergleich"
+  },
+  "/ai-weather-forecast/": {
+    "pt": "Previsão do tempo",
+    "es": "Pronóstico del tiempo",
+    "fr": "Prévisions météo",
+    "de": "Wettervorhersage"
+  },
+  "/api-deprecation-tracker/": {
+    "pt": "Descontinuação de APIs",
+    "es": "Retirada de API",
+    "fr": "Retrait des API",
+    "de": "API-Abkündigungen"
+  },
+  "/api-health-probe/": {
+    "pt": "Disponibilidade de APIs",
+    "es": "Disponibilidad de API",
+    "fr": "Disponibilité des API",
+    "de": "API-Verfügbarkeit"
+  },
+  "/ar-collections-prioritizer/": {
+    "pt": "Prioridade de cobranças",
+    "es": "Prioridad de cobros",
+    "fr": "Priorité de recouvrement",
+    "de": "Forderungen priorisieren"
+  },
+  "/attrition-risk-radar/": {
+    "pt": "Risco de saída de funcionários",
+    "es": "Riesgo de rotación laboral",
+    "fr": "Risque de départ du personnel",
+    "de": "Fluktuationsrisiko"
+  },
+  "/audit-readiness-copilot/": {
+    "pt": "Preparo para auditoria",
+    "es": "Preparación de auditoría",
+    "fr": "Préparation de l’audit",
+    "de": "Auditvorbereitung"
+  },
+  "/audit-trail-analyzer/": {
+    "pt": "Trilha de auditoria",
+    "es": "Pista de auditoría",
+    "fr": "Piste d’audit",
+    "de": "Prüfpfad"
+  },
+  "/booking-channel-optimizer/": {
+    "pt": "Canais de reserva",
+    "es": "Canales de reserva",
+    "fr": "Canaux de réservation",
+    "de": "Buchungskanäle"
+  },
+  "/broker-renewal-copilot/": {
+    "pt": "Renovações de seguros",
+    "es": "Renovaciones de seguros",
+    "fr": "Renouvellement des assurances",
+    "de": "Versicherungen verlängern"
+  },
+  "/budget-variance-radar/": {
+    "pt": "Desvios de orçamento",
+    "es": "Desviaciones presupuestarias",
+    "fr": "Écarts budgétaires",
+    "de": "Budgetabweichungen"
+  },
+  "/carbon-accounting-hub/": {
+    "pt": "Contabilidade de carbono",
+    "es": "Contabilidad de carbono",
+    "fr": "Comptabilité carbone",
+    "de": "Kohlenstoffbilanz"
+  },
+  "/carbon-footprint-tracker/": {
+    "pt": "Pegada de carbono",
+    "es": "Huella de carbono",
+    "fr": "Empreinte carbone",
+    "de": "CO₂-Fußabdruck"
+  },
+  "/care-gap-radar/": {
+    "pt": "Lacunas no atendimento",
+    "es": "Brechas de atención",
+    "fr": "Lacunes de prise en charge",
+    "de": "Versorgungslücken"
+  },
+  "/care-plan-generator/": {
+    "pt": "Plano de cuidados",
+    "es": "Plan de cuidados",
+    "fr": "Plan de soins",
+    "de": "Pflegeplan"
+  },
+  "/cart-abandonment-ai/": {
+    "pt": "Abandono de carrinho",
+    "es": "Abandono de carrito",
+    "fr": "Abandon de panier",
+    "de": "Warenkorbabbruch"
+  },
+  "/cashflow-forecaster-ai/": {
+    "pt": "Previsão de caixa",
+    "es": "Previsión de tesorería",
+    "fr": "Prévision de trésorerie",
+    "de": "Liquiditätsprognose"
+  },
+  "/chaos-engineering-ai/": {
+    "pt": "Testes de resiliência",
+    "es": "Pruebas de resiliencia",
+    "fr": "Tests de résilience",
+    "de": "Resilienztests"
+  },
+  "/checkout-funnel-optimizer/": {
+    "pt": "Etapas do pagamento",
+    "es": "Etapas del pago",
+    "fr": "Parcours de paiement",
+    "de": "Bezahlvorgang"
+  },
+  "/churn-radar/": {
+    "pt": "Perda de clientes",
+    "es": "Pérdida de clientes",
+    "fr": "Départs de clients",
+    "de": "Kundenabwanderung"
+  },
+  "/churn-risk-radar/": {
+    "pt": "Risco de cancelamento",
+    "es": "Riesgo de cancelación",
+    "fr": "Risque de résiliation",
+    "de": "Kündigungsrisiko"
+  },
+  "/churn-signal-radar/": {
+    "pt": "Sinais de cancelamento",
+    "es": "Señales de cancelación",
+    "fr": "Signes de résiliation",
+    "de": "Kündigungssignale"
+  },
+  "/ci-failure-doctor/": {
+    "pt": "Falhas de integração contínua",
+    "es": "Fallos de integración continua",
+    "fr": "Échecs d’intégration continue",
+    "de": "CI-Fehler"
+  },
+  "/circular-economy-tracker/": {
+    "pt": "Economia circular",
+    "es": "Economía circular",
+    "fr": "Économie circulaire",
+    "de": "Kreislaufwirtschaft"
+  },
+  "/claims-triage-copilot/": {
+    "pt": "Triagem de sinistros",
+    "es": "Clasificación de siniestros",
+    "fr": "Tri des sinistres",
+    "de": "Schadenmeldungen einordnen"
+  },
+  "/climate-risk-assessor/": {
+    "pt": "Risco climático",
+    "es": "Riesgo climático",
+    "fr": "Risque climatique",
+    "de": "Klimarisiko"
+  },
+  "/clinical-doc-copilot/": {
+    "pt": "Apoio à documentação clínica",
+    "es": "Apoyo a la documentación clínica",
+    "fr": "Aide aux dossiers cliniques",
+    "de": "Klinische Dokumentationshilfe"
+  },
+  "/clinical-documentation-ai/": {
+    "pt": "Documentação clínica",
+    "es": "Documentación clínica",
+    "fr": "Documentation clinique",
+    "de": "Klinische Dokumentation"
+  },
+  "/clinical-trial-matcher/": {
+    "pt": "Busca de estudos clínicos",
+    "es": "Búsqueda de ensayos clínicos",
+    "fr": "Recherche d’essais cliniques",
+    "de": "Klinische Studien suchen"
+  },
+  "/cloud-architect-diagram-builder/": {
+    "pt": "Diagramas de nuvem",
+    "es": "Diagramas de nube",
+    "fr": "Schémas du cloud",
+    "de": "Cloud-Diagramme"
+  },
+  "/cloud-budget-guard/": {
+    "pt": "Orçamento de nuvem",
+    "es": "Presupuesto de nube",
+    "fr": "Budget cloud",
+    "de": "Cloud-Budget"
+  },
+  "/comp-benchmark-scout/": {
+    "pt": "Comparação salarial",
+    "es": "Comparación salarial",
+    "fr": "Comparaison salariale",
+    "de": "Gehaltsvergleich"
+  },
+  "/compliance-evidence-collector/": {
+    "pt": "Evidências de conformidade",
+    "es": "Evidencias de cumplimiento",
+    "fr": "Preuves de conformité",
+    "de": "Konformitätsnachweise"
+  },
+  "/compliance-gap-scanner/": {
+    "pt": "Lacunas de conformidade",
+    "es": "Brechas de cumplimiento",
+    "fr": "Écarts de conformité",
+    "de": "Compliance-Lücken"
+  },
+  "/compliance-policy-writer/": {
+    "pt": "Políticas de conformidade",
+    "es": "Políticas de cumplimiento",
+    "fr": "Politiques de conformité",
+    "de": "Compliance-Richtlinien"
+  },
+  "/content-roi-dashboard/": {
+    "pt": "Retorno do conteúdo",
+    "es": "Retorno del contenido",
+    "fr": "Rentabilité du contenu",
+    "de": "Rendite von Inhalten"
+  },
+  "/contract-clause-analyzer/": {
+    "pt": "Análise de cláusulas",
+    "es": "Análisis de cláusulas",
+    "fr": "Analyse des clauses",
+    "de": "Klauselanalyse"
+  },
+  "/contract-clause-extractor/": {
+    "pt": "Extração de cláusulas",
+    "es": "Extracción de cláusulas",
+    "fr": "Extraction de clauses",
+    "de": "Klauseln extrahieren"
+  },
+  "/contract-negotiation-ai/": {
+    "pt": "Negociação de contratos",
+    "es": "Negociación de contratos",
+    "fr": "Négociation de contrats",
+    "de": "Vertragsverhandlung"
+  },
+  "/contract-obligation-tracker/": {
+    "pt": "Obrigações contratuais",
+    "es": "Obligaciones contractuales",
+    "fr": "Obligations contractuelles",
+    "de": "Vertragspflichten"
+  },
+  "/contract-redline-copilot/": {
+    "pt": "Alterações contratuais",
+    "es": "Cambios contractuales",
+    "fr": "Modifications de contrat",
+    "de": "Vertragsänderungen"
+  },
+  "/cs-escalation-radar/": {
+    "pt": "Escalonamento de atendimento",
+    "es": "Escalado de casos",
+    "fr": "Escalade des dossiers",
+    "de": "Support-Eskalation"
+  },
+  "/curriculum-alignment-checker/": {
+    "pt": "Alinhamento curricular",
+    "es": "Alineación curricular",
+    "fr": "Cohérence des programmes",
+    "de": "Lehrplanabgleich"
+  },
+  "/customer-360-builder/": {
+    "pt": "Visão unificada do cliente",
+    "es": "Vista unificada del cliente",
+    "fr": "Vue unifiée du client",
+    "de": "Kundenübersicht"
+  },
+  "/customer-feedback-analyzer/": {
+    "pt": "Opiniões de clientes",
+    "es": "Opiniones de clientes",
+    "fr": "Avis clients",
+    "de": "Kundenfeedback"
+  },
+  "/customer-health-scoreboard/": {
+    "pt": "Painel de relacionamento",
+    "es": "Panel de relación con clientes",
+    "fr": "Tableau de suivi client",
+    "de": "Kundenstatus im Überblick"
+  },
+  "/customer-health-scorer/": {
+    "pt": "Pontuação do relacionamento",
+    "es": "Puntuación de relación con clientes",
+    "fr": "Score de relation client",
+    "de": "Kundenstatus bewerten"
+  },
+  "/cybersecurity-risk-assessment/": {
+    "pt": "Risco de segurança digital",
+    "es": "Riesgo de ciberseguridad",
+    "fr": "Risque de cybersécurité",
+    "de": "Cybersicherheitsrisiko"
+  },
+  "/dashboard-insight-narrator/": {
+    "pt": "Explicação de indicadores",
+    "es": "Explicación de indicadores",
+    "fr": "Explication des indicateurs",
+    "de": "Kennzahlen erklären"
+  },
+  "/data-catalog-ai/": {
+    "pt": "Catálogo de dados",
+    "es": "Catálogo de datos",
+    "fr": "Catalogue de données",
+    "de": "Datenkatalog"
+  },
+  "/data-catalog-copilot/": {
+    "pt": "Apoio à catalogação",
+    "es": "Apoyo a la catalogación",
+    "fr": "Aide au catalogage",
+    "de": "Katalogisierungshilfe"
+  },
+  "/data-contract-validator/": {
+    "pt": "Contratos de dados",
+    "es": "Contratos de datos",
+    "fr": "Contrats de données",
+    "de": "Datenverträge"
+  },
+  "/data-drift-detector/": {
+    "pt": "Mudanças na distribuição dos dados",
+    "es": "Cambios en la distribución de datos",
+    "fr": "Dérive des données",
+    "de": "Datendrift"
+  },
+  "/data-pipeline-monitor/": {
+    "pt": "Monitoramento de fluxos",
+    "es": "Supervisión de flujos",
+    "fr": "Suivi des flux",
+    "de": "Datenflüsse überwachen"
+  },
+  "/data-quality-guard/": {
+    "pt": "Controle de qualidade de dados",
+    "es": "Control de calidad de datos",
+    "fr": "Contrôle qualité des données",
+    "de": "Datenqualität prüfen"
+  },
+  "/data-quality-watchdog/": {
+    "pt": "Alertas de qualidade de dados",
+    "es": "Alertas de calidad de datos",
+    "fr": "Alertes qualité des données",
+    "de": "Datenqualitätswarnungen"
+  },
+  "/data-retention-manager/": {
+    "pt": "Retenção de dados",
+    "es": "Retención de datos",
+    "fr": "Conservation des données",
+    "de": "Datenaufbewahrung"
+  },
+  "/deal-coach-ai/": {
+    "pt": "Orientação de vendas",
+    "es": "Orientación comercial",
+    "fr": "Conseils de vente",
+    "de": "Vertriebsberatung"
+  },
+  "/deal-desk-ai/": {
+    "pt": "Gestão de negociações",
+    "es": "Gestión de negociaciones",
+    "fr": "Gestion des négociations",
+    "de": "Verhandlungen verwalten"
+  },
+  "/deal-desk-copilot/": {
+    "pt": "Apoio à negociação",
+    "es": "Apoyo a la negociación",
+    "fr": "Aide à la négociation",
+    "de": "Verhandlungshilfe"
+  },
+  "/demand-sensing-hub/": {
+    "pt": "Sinais de demanda",
+    "es": "Señales de demanda",
+    "fr": "Signaux de demande",
+    "de": "Nachfragesignale"
+  },
+  "/deployment-guardian-ai/": {
+    "pt": "Revisão de implantação",
+    "es": "Revisión del despliegue",
+    "fr": "Revue du déploiement",
+    "de": "Bereitstellung prüfen"
+  },
+  "/dpia-generator/": {
+    "pt": "Impacto na proteção de dados",
+    "es": "Impacto en la protección de datos",
+    "fr": "Impact sur la protection des données",
+    "de": "Datenschutzfolgen"
+  },
+  "/dpo-privacy-assistant/": {
+    "pt": "Apoio ao encarregado de dados",
+    "es": "Apoyo al delegado de datos",
+    "fr": "Aide au délégué à la protection des données",
+    "de": "Datenschutzbeauftragte unterstützen"
+  },
+  "/dynamic-pricing-pilot/": {
+    "pt": "Preços dinâmicos",
+    "es": "Precios dinámicos",
+    "fr": "Prix dynamiques",
+    "de": "Dynamische Preise"
+  },
+  "/e-discovery-copilot/": {
+    "pt": "Pesquisa documental jurídica",
+    "es": "Búsqueda documental jurídica",
+    "fr": "Recherche de pièces juridiques",
+    "de": "Juristische Dokumentensuche"
+  },
+  "/email-deliverability-fixer/": {
+    "pt": "Entrega de e-mails",
+    "es": "Entrega de correos",
+    "fr": "Délivrabilité des courriels",
+    "de": "E-Mail-Zustellung"
+  },
+  "/email-subject-optimizer/": {
+    "pt": "Assunto do e-mail",
+    "es": "Asunto del correo",
+    "fr": "Objet du courriel",
+    "de": "E-Mail-Betreff"
+  },
+  "/employee-engagement-pulse/": {
+    "pt": "Engajamento da equipe",
+    "es": "Compromiso del equipo",
+    "fr": "Engagement des équipes",
+    "de": "Teambeteiligung"
+  },
+  "/employee-sentiment-pulse/": {
+    "pt": "Clima da equipe",
+    "es": "Clima del equipo",
+    "fr": "Climat de travail",
+    "de": "Teamstimmung"
+  },
+  "/energy-audit-copilot/": {
+    "pt": "Auditoria energética",
+    "es": "Auditoría energética",
+    "fr": "Audit énergétique",
+    "de": "Energieaudit"
+  },
+  "/energy-demand-forecaster/": {
+    "pt": "Demanda de energia",
+    "es": "Demanda de energía",
+    "fr": "Demande d’énergie",
+    "de": "Energiebedarf"
+  },
+  "/energy-optimizer-ai/": {
+    "pt": "Eficiência energética",
+    "es": "Eficiencia energética",
+    "fr": "Efficacité énergétique",
+    "de": "Energieeffizienz"
+  },
+  "/engagement-pulse-ai/": {
+    "pt": "Pesquisa de engajamento",
+    "es": "Encuesta de compromiso",
+    "fr": "Enquête d’engagement",
+    "de": "Engagementumfrage"
+  },
+  "/escalation-sentinel/": {
+    "pt": "Alertas de escalonamento",
+    "es": "Alertas de escalado",
+    "fr": "Alertes d’escalade",
+    "de": "Eskalationsmeldungen"
+  },
+  "/esg-data-collector/": {
+    "pt": "Coleta de dados ESG",
+    "es": "Recopilación de datos ESG",
+    "fr": "Collecte de données ESG",
+    "de": "ESG-Datenerfassung"
+  },
+  "/esg-report-builder/": {
+    "pt": "Relatórios ESG",
+    "es": "Informes ESG",
+    "fr": "Rapports ESG",
+    "de": "ESG-Berichte"
+  },
+  "/etl-copilot-ai/": {
+    "pt": "Apoio a fluxos ETL",
+    "es": "Apoyo a flujos ETL",
+    "fr": "Aide aux flux ETL",
+    "de": "ETL-Unterstützung"
+  },
+  "/etl-observability/": {
+    "pt": "Observabilidade de ETL",
+    "es": "Observabilidad de ETL",
+    "fr": "Observabilité des flux ETL",
+    "de": "ETL-Beobachtbarkeit"
+  },
+  "/etl-pipeline-monitor/": {
+    "pt": "Monitoramento de ETL",
+    "es": "Supervisión de ETL",
+    "fr": "Suivi des flux ETL",
+    "de": "ETL-Überwachung"
+  },
+  "/event-demand-forecaster/": {
+    "pt": "Demanda por eventos",
+    "es": "Demanda de eventos",
+    "fr": "Demande événementielle",
+    "de": "Veranstaltungsnachfrage"
+  },
+  "/expense-audit-ai/": {
+    "pt": "Auditoria de despesas",
+    "es": "Auditoría de gastos",
+    "fr": "Audit des dépenses",
+    "de": "Ausgabenprüfung"
+  },
+  "/factory-energy-optimizer/": {
+    "pt": "Energia na fábrica",
+    "es": "Energía en fábrica",
+    "fr": "Énergie en usine",
+    "de": "Energieverbrauch im Werk"
+  },
+  "/feedback-loop-ai/": {
+    "pt": "Ciclo de feedback",
+    "es": "Ciclo de comentarios",
+    "fr": "Boucle de rétroaction",
+    "de": "Rückmeldungen auswerten"
+  },
+  "/finance-close-copilot/": {
+    "pt": "Fechamento financeiro",
+    "es": "Cierre financiero",
+    "fr": "Clôture financière",
+    "de": "Finanzabschluss"
+  },
+  "/finops-spend-analyzer/": {
+    "pt": "Análise de gastos em nuvem",
+    "es": "Análisis del gasto en la nube",
+    "fr": "Analyse des dépenses cloud",
+    "de": "Cloudkosten analysieren"
+  },
+  "/forecast-accuracy-ai/": {
+    "pt": "Precisão de previsões",
+    "es": "Precisión de pronósticos",
+    "fr": "Précision des prévisions",
+    "de": "Prognosegenauigkeit"
+  },
+  "/freight-rate-scout/": {
+    "pt": "Tarifas de frete",
+    "es": "Tarifas de transporte",
+    "fr": "Tarifs de fret",
+    "de": "Frachtraten"
+  },
+  "/gdpr-dsar-autopilot/": {
+    "pt": "Pedidos de acesso a dados",
+    "es": "Solicitudes de acceso a datos",
+    "fr": "Demandes d’accès aux données",
+    "de": "Datenauskunft"
+  },
+  "/green-procurement-copilot/": {
+    "pt": "Compras sustentáveis",
+    "es": "Compras sostenibles",
+    "fr": "Achats durables",
+    "de": "Nachhaltiger Einkauf"
+  },
+  "/growth-experiment-hub/": {
+    "pt": "Experimentos de crescimento",
+    "es": "Experimentos de crecimiento",
+    "fr": "Expériences de croissance",
+    "de": "Wachstumstests"
+  },
+  "/growth-experiment-tracker/": {
+    "pt": "Acompanhamento de experimentos",
+    "es": "Seguimiento de experimentos",
+    "fr": "Suivi des expériences",
+    "de": "Experimente verfolgen"
+  },
+  "/guest-experience-ai/": {
+    "pt": "Experiência do hóspede",
+    "es": "Experiencia del huésped",
+    "fr": "Expérience des clients",
+    "de": "Gästeerlebnis"
+  },
+  "/guest-experience-concierge/": {
+    "pt": "Atendimento ao hóspede",
+    "es": "Atención al huésped",
+    "fr": "Accueil des clients",
+    "de": "Gästebetreuung"
+  },
+  "/health-risk-screener/": {
+    "pt": "Triagem de risco em saúde",
+    "es": "Evaluación inicial de riesgos de salud",
+    "fr": "Dépistage des risques de santé",
+    "de": "Gesundheitsrisiken erfassen"
+  },
+  "/healthcare-it-hipaa/": {
+    "pt": "TI em saúde e HIPAA",
+    "es": "TI sanitaria e HIPAA",
+    "fr": "Informatique de santé et HIPAA",
+    "de": "Gesundheits-IT und HIPAA"
+  },
+  "/help-center-copilot/": {
+    "pt": "Apoio à central de ajuda",
+    "es": "Apoyo al centro de ayuda",
+    "fr": "Assistance au centre d’aide",
+    "de": "Hilfezentrum unterstützen"
+  },
+  "/help-center-optimizer/": {
+    "pt": "Melhoria da central de ajuda",
+    "es": "Mejora del centro de ayuda",
+    "fr": "Amélioration du centre d’aide",
+    "de": "Hilfezentrum verbessern"
+  },
+  "/hipaa-compliance-scanner/": {
+    "pt": "Conformidade com HIPAA",
+    "es": "Cumplimiento de HIPAA",
+    "fr": "Conformité HIPAA",
+    "de": "HIPAA-Konformität"
+  },
+  "/hiring-funnel-optimizer/": {
+    "pt": "Etapas da contratação",
+    "es": "Etapas de contratación",
+    "fr": "Étapes du recrutement",
+    "de": "Einstellungsprozess"
+  },
+  "/hotel-dynamic-pricing/": {
+    "pt": "Diárias dinâmicas",
+    "es": "Tarifas hoteleras dinámicas",
+    "fr": "Tarification hôtelière dynamique",
+    "de": "Dynamische Zimmerpreise"
+  },
+  "/hotel-revenue-pilot/": {
+    "pt": "Receita hoteleira",
+    "es": "Ingresos hoteleros",
+    "fr": "Revenus hôteliers",
+    "de": "Hotelerlöse"
+  },
+  "/housekeeping-scheduler-ai/": {
+    "pt": "Escala de limpeza",
+    "es": "Turnos de limpieza",
+    "fr": "Planning de nettoyage",
+    "de": "Reinigungsplan"
+  },
+  "/hr-onboarding-copilot/": {
+    "pt": "Integração de funcionários",
+    "es": "Incorporación de empleados",
+    "fr": "Accueil du personnel",
+    "de": "Einarbeitung"
+  },
+  "/incident-commander-ai/": {
+    "pt": "Coordenação de incidentes",
+    "es": "Coordinación de incidentes",
+    "fr": "Coordination des incidents",
+    "de": "Störungskoordination"
+  },
+  "/incident-comms-writer/": {
+    "pt": "Comunicado de incidente",
+    "es": "Comunicado de incidente",
+    "fr": "Message d’incident",
+    "de": "Störungsmeldung"
+  },
+  "/incident-timeline-builder/": {
+    "pt": "Cronologia do incidente",
+    "es": "Cronología del incidente",
+    "fr": "Chronologie de l’incident",
+    "de": "Störungsverlauf"
+  },
+  "/insurance-fraud-sentinel/": {
+    "pt": "Fraudes em seguros",
+    "es": "Fraude en seguros",
+    "fr": "Fraude à l’assurance",
+    "de": "Versicherungsbetrug"
+  },
+  "/interview-intelligence-ai/": {
+    "pt": "Análise de entrevistas",
+    "es": "Análisis de entrevistas",
+    "fr": "Analyse des entretiens",
+    "de": "Gesprächsanalyse"
+  },
+  "/interview-prep-copilot/": {
+    "pt": "Preparo para entrevista",
+    "es": "Preparación de entrevista",
+    "fr": "Préparation d’entretien",
+    "de": "Vorstellungsgespräch vorbereiten"
+  },
+  "/inventory-demand-planner/": {
+    "pt": "Estoque e demanda",
+    "es": "Inventario y demanda",
+    "fr": "Stock et demande",
+    "de": "Bestand und Bedarf"
+  },
+  "/inventory-forecast-ai/": {
+    "pt": "Projeção de estoque",
+    "es": "Proyección de inventario",
+    "fr": "Projection des stocks",
+    "de": "Bestandsplanung"
+  },
+  "/invoice-fraud-detector/": {
+    "pt": "Fraudes em faturas",
+    "es": "Fraude en facturas",
+    "fr": "Fraude à la facturation",
+    "de": "Rechnungsbetrug"
+  },
+  "/ip-portfolio-tracker/": {
+    "pt": "Propriedade intelectual",
+    "es": "Propiedad intelectual",
+    "fr": "Propriété intellectuelle",
+    "de": "Geistiges Eigentum"
+  },
+  "/it-asset-lifecycle-tracker/": {
+    "pt": "Ciclo de vida de ativos de TI",
+    "es": "Ciclo de vida de activos de TI",
+    "fr": "Cycle de vie du parc informatique",
+    "de": "IT-Lebenszyklus"
+  },
+  "/itinerary-builder-ai/": {
+    "pt": "Criação de itinerários",
+    "es": "Creación de itinerarios",
+    "fr": "Création d’itinéraires",
+    "de": "Reiseplan erstellen"
+  },
+  "/k8s-pod-security-scanner/": {
+    "pt": "Segurança de pods Kubernetes",
+    "es": "Seguridad de pods Kubernetes",
+    "fr": "Sécurité des pods Kubernetes",
+    "de": "Kubernetes-Pod-Sicherheit"
+  },
+  "/k8s-rightsizer-ai/": {
+    "pt": "Dimensionamento de Kubernetes",
+    "es": "Dimensionamiento de Kubernetes",
+    "fr": "Dimensionnement Kubernetes",
+    "de": "Kubernetes-Dimensionierung"
+  },
+  "/k8s-yaml-linter/": {
+    "pt": "Verificação de YAML",
+    "es": "Revisión de YAML",
+    "fr": "Vérification YAML",
+    "de": "YAML-Prüfung"
+  },
+  "/knowledge-base-copilot/": {
+    "pt": "Apoio à base de conhecimento",
+    "es": "Apoyo a la base de conocimiento",
+    "fr": "Aide à la base de connaissances",
+    "de": "Wissensdatenbank pflegen"
+  },
+  "/knowledge-base-gen/": {
+    "pt": "Criação de base de conhecimento",
+    "es": "Creación de base de conocimiento",
+    "fr": "Création d’une base de connaissances",
+    "de": "Wissensdatenbank erstellen"
+  },
+  "/knowledge-gap-finder/": {
+    "pt": "Lacunas de conhecimento",
+    "es": "Lagunas de conocimiento",
+    "fr": "Lacunes de connaissances",
+    "de": "Wissenslücken"
+  },
+  "/lead-scoring-ai/": {
+    "pt": "Qualificação de potenciais clientes",
+    "es": "Calificación de clientes potenciales",
+    "fr": "Qualification des prospects",
+    "de": "Interessenten bewerten"
+  },
+  "/learning-outcome-dashboard/": {
+    "pt": "Resultados de aprendizagem",
+    "es": "Resultados de aprendizaje",
+    "fr": "Résultats pédagogiques",
+    "de": "Lernergebnisse"
+  },
+  "/learning-path-ai/": {
+    "pt": "Trilha de aprendizagem",
+    "es": "Ruta de aprendizaje",
+    "fr": "Parcours d’apprentissage",
+    "de": "Lernpfad"
+  },
+  "/learning-path-copilot/": {
+    "pt": "Orientação de estudos",
+    "es": "Orientación de estudios",
+    "fr": "Conseils pédagogiques",
+    "de": "Lernbegleitung"
+  },
+  "/legal-brief-drafter/": {
+    "pt": "Minuta jurídica",
+    "es": "Borrador jurídico",
+    "fr": "Projet de mémoire juridique",
+    "de": "Schriftsatzentwurf"
+  },
+  "/legal-contract-analyzer/": {
+    "pt": "Análise de contratos",
+    "es": "Análisis de contratos",
+    "fr": "Analyse des contrats",
+    "de": "Vertragsanalyse"
+  },
+  "/legal-doc-drafter/": {
+    "pt": "Documentos jurídicos",
+    "es": "Documentos jurídicos",
+    "fr": "Documents juridiques",
+    "de": "Rechtsdokumente"
+  },
+  "/legal-spend-optimizer/": {
+    "pt": "Gastos jurídicos",
+    "es": "Gastos jurídicos",
+    "fr": "Frais juridiques",
+    "de": "Rechtskosten"
+  },
+  "/lesson-plan-generator/": {
+    "pt": "Plano de aula",
+    "es": "Plan de clase",
+    "fr": "Plan de cours",
+    "de": "Unterrichtsplan"
+  },
+  "/license-renewal-planner/": {
+    "pt": "Renovação de licenças",
+    "es": "Renovación de licencias",
+    "fr": "Renouvellement de licences",
+    "de": "Lizenzverlängerung"
+  },
+  "/litigation-doc-reviewer/": {
+    "pt": "Revisão de documentos processuais",
+    "es": "Revisión de documentos procesales",
+    "fr": "Revue de pièces judiciaires",
+    "de": "Prozessunterlagen prüfen"
+  },
+  "/litigation-hold-manager/": {
+    "pt": "Preservação de documentos",
+    "es": "Conservación de documentos",
+    "fr": "Conservation des pièces",
+    "de": "Dokumentenaufbewahrung"
+  },
+  "/litigation-risk-scorer/": {
+    "pt": "Risco de litígio",
+    "es": "Riesgo de litigio",
+    "fr": "Risque de litige",
+    "de": "Prozessrisiko"
+  },
+  "/llm-cost-optimizer/": {
+    "pt": "Custos de modelos de linguagem",
+    "es": "Costes de modelos de lenguaje",
+    "fr": "Coûts des modèles de langage",
+    "de": "Sprachmodellkosten"
+  },
+  "/loyalty-program-optimizer/": {
+    "pt": "Programa de fidelidade",
+    "es": "Programa de fidelización",
+    "fr": "Programme de fidélité",
+    "de": "Treueprogramm"
+  },
+  "/managed-it-health-check/": {
+    "pt": "Avaliação de TI gerenciada",
+    "es": "Evaluación de TI gestionada",
+    "fr": "Bilan informatique en infogérance",
+    "de": "IT-Betrieb bewerten"
+  },
+  "/marketing-budget-allocator/": {
+    "pt": "Orçamento de marketing",
+    "es": "Presupuesto de marketing",
+    "fr": "Budget marketing",
+    "de": "Marketingbudget"
+  },
+  "/marketing-mix-modeler/": {
+    "pt": "Combinação de canais de marketing",
+    "es": "Combinación de canales de marketing",
+    "fr": "Mix marketing",
+    "de": "Marketingmix"
+  },
+  "/medical-billing-auditor/": {
+    "pt": "Auditoria de faturamento médico",
+    "es": "Auditoría de facturación médica",
+    "fr": "Audit de facturation médicale",
+    "de": "Medizinische Abrechnung prüfen"
+  },
+  "/medical-billing-scrubber/": {
+    "pt": "Revisão de cobranças médicas",
+    "es": "Revisión de cobros médicos",
+    "fr": "Contrôle des factures médicales",
+    "de": "Arztrechnungen prüfen"
+  },
+  "/menu-margin-optimizer/": {
+    "pt": "Margem do cardápio",
+    "es": "Margen del menú",
+    "fr": "Marge des menus",
+    "de": "Speisekartenmargen"
+  },
+  "/metric-anomaly-alerter/": {
+    "pt": "Anomalias em métricas",
+    "es": "Anomalías en métricas",
+    "fr": "Anomalies des indicateurs",
+    "de": "Abweichende Messwerte"
+  },
+  "/mock-api-generator/": {
+    "pt": "Simulação de API",
+    "es": "Simulación de API",
+    "fr": "Simulation d’API",
+    "de": "API-Simulation"
+  },
+  "/newsletter-growth-copilot/": {
+    "pt": "Crescimento da newsletter",
+    "es": "Crecimiento del boletín",
+    "fr": "Croissance de la lettre d’information",
+    "de": "Newsletter-Wachstum"
+  },
+  "/nps-analyzer-ai/": {
+    "pt": "Análise de NPS",
+    "es": "Análisis de NPS",
+    "fr": "Analyse du NPS",
+    "de": "NPS-Analyse"
+  },
+  "/nps-insight-copilot/": {
+    "pt": "Interpretação do NPS",
+    "es": "Interpretación del NPS",
+    "fr": "Interprétation du NPS",
+    "de": "NPS auswerten"
+  },
+  "/nps-insight-engine/": {
+    "pt": "Indicadores de NPS",
+    "es": "Indicadores de NPS",
+    "fr": "Indicateurs NPS",
+    "de": "NPS-Kennzahlen"
+  },
+  "/oee-dashboard-ai/": {
+    "pt": "Eficiência de equipamentos",
+    "es": "Eficiencia de equipos",
+    "fr": "Efficacité des équipements",
+    "de": "Anlageneffektivität"
+  },
+  "/onboarding-buddy-ai/": {
+    "pt": "Apoio à integração",
+    "es": "Apoyo a la incorporación",
+    "fr": "Aide à l’intégration",
+    "de": "Einstiegshilfe"
+  },
+  "/onboarding-journey-ai/": {
+    "pt": "Jornada de integração",
+    "es": "Proceso de incorporación",
+    "fr": "Parcours d’intégration",
+    "de": "Einstiegsprozess"
+  },
+  "/onboarding-journey-optimizer/": {
+    "pt": "Melhoria da integração",
+    "es": "Mejora de la incorporación",
+    "fr": "Amélioration de l’intégration",
+    "de": "Einstieg verbessern"
+  },
+  "/onboarding-journey-tracker/": {
+    "pt": "Acompanhamento da integração",
+    "es": "Seguimiento de incorporación",
+    "fr": "Suivi de l’intégration",
+    "de": "Einstieg begleiten"
+  },
+  "/oncall-optimizer-ai/": {
+    "pt": "Escala de plantão",
+    "es": "Turnos de guardia",
+    "fr": "Planning d’astreinte",
+    "de": "Bereitschaftsplan"
+  },
+  "/outbound-sequencer-ai/": {
+    "pt": "Sequência de prospecção",
+    "es": "Secuencia de prospección",
+    "fr": "Séquence de prospection",
+    "de": "Kontaktfolge im Vertrieb"
+  },
+  "/patch-priority-radar/": {
+    "pt": "Prioridade de atualizações",
+    "es": "Prioridad de actualizaciones",
+    "fr": "Priorité des mises à jour",
+    "de": "Updates priorisieren"
+  },
+  "/patient-engagement-copilot/": {
+    "pt": "Participação do paciente",
+    "es": "Participación del paciente",
+    "fr": "Participation du patient",
+    "de": "Patientenbeteiligung"
+  },
+  "/patient-flow-optimizer/": {
+    "pt": "Fluxo de pacientes",
+    "es": "Flujo de pacientes",
+    "fr": "Flux de patients",
+    "de": "Patientenfluss"
+  },
+  "/payroll-anomaly-detector/": {
+    "pt": "Divergências na folha",
+    "es": "Anomalías de nómina",
+    "fr": "Anomalies de paie",
+    "de": "Abrechnungsabweichungen"
+  },
+  "/pharma-coldchain-monitor/": {
+    "pt": "Cadeia de frio farmacêutica",
+    "es": "Cadena de frío farmacéutica",
+    "fr": "Chaîne du froid pharmaceutique",
+    "de": "Pharmazeutische Kühlkette"
+  },
+  "/pipeline-forecast-ai/": {
+    "pt": "Projeção de oportunidades",
+    "es": "Previsión de oportunidades",
+    "fr": "Prévision des opportunités",
+    "de": "Vertriebsprognose"
+  },
+  "/pipeline-risk-radar/": {
+    "pt": "Risco nas oportunidades",
+    "es": "Riesgo de oportunidades",
+    "fr": "Risques commerciaux",
+    "de": "Vertriebsrisiko"
+  },
+  "/podcast-content-repurposer/": {
+    "pt": "Reutilização de podcasts",
+    "es": "Reutilización de pódcast",
+    "fr": "Réutilisation de podcasts",
+    "de": "Podcasts weiterverwerten"
+  },
+  "/policy-attestation-tracker/": {
+    "pt": "Aceite de políticas",
+    "es": "Aceptación de políticas",
+    "fr": "Acceptation des politiques",
+    "de": "Richtlinienbestätigung"
+  },
+  "/policy-change-tracker/": {
+    "pt": "Mudanças de políticas",
+    "es": "Cambios de políticas",
+    "fr": "Évolution des politiques",
+    "de": "Richtlinienänderungen"
+  },
+  "/policy-servicing-ai/": {
+    "pt": "Gestão de apólices",
+    "es": "Gestión de pólizas",
+    "fr": "Gestion des polices",
+    "de": "Policenverwaltung"
+  },
+  "/policy-writer-ai/": {
+    "pt": "Redação de políticas",
+    "es": "Redacción de políticas",
+    "fr": "Rédaction de politiques",
+    "de": "Richtlinien erstellen"
+  },
+  "/predictive-maintenance-ai/": {
+    "pt": "Manutenção preditiva",
+    "es": "Mantenimiento predictivo",
+    "fr": "Maintenance prédictive",
+    "de": "Vorausschauende Wartung"
+  },
+  "/pricing-optimizer-ai/": {
+    "pt": "Otimização de preços",
+    "es": "Optimización de precios",
+    "fr": "Optimisation des prix",
+    "de": "Preisoptimierung"
+  },
+  "/pricing-signal-radar/": {
+    "pt": "Sinais de preço",
+    "es": "Señales de precios",
+    "fr": "Signaux tarifaires",
+    "de": "Preissignale"
+  },
+  "/privacy-dsr-assistant/": {
+    "pt": "Solicitações dos titulares",
+    "es": "Solicitudes de titulares",
+    "fr": "Demandes des personnes concernées",
+    "de": "Betroffenenanfragen"
+  },
+  "/privacy-request-handler/": {
+    "pt": "Pedidos de privacidade",
+    "es": "Solicitudes de privacidad",
+    "fr": "Demandes de confidentialité",
+    "de": "Datenschutzanfragen"
+  },
+  "/product-description-gen/": {
+    "pt": "Descrição de produtos",
+    "es": "Descripción de productos",
+    "fr": "Description de produits",
+    "de": "Produktbeschreibung"
+  },
+  "/production-schedule-ai/": {
+    "pt": "Programação da produção",
+    "es": "Programación de producción",
+    "fr": "Planification de production",
+    "de": "Produktionsplanung"
+  },
+  "/prompt-forge/": {
+    "pt": "Criação de prompts",
+    "es": "Creación de instrucciones",
+    "fr": "Création de consignes",
+    "de": "Prompts erstellen"
+  },
+  "/prompt-injection-playground/": {
+    "pt": "Avaliação de segurança de prompts",
+    "es": "Evaluación de seguridad de instrucciones",
+    "fr": "Sécurité des consignes",
+    "de": "Prompt-Sicherheit"
+  },
+  "/proposal-builder-ai/": {
+    "pt": "Montagem de propostas",
+    "es": "Preparación de propuestas",
+    "fr": "Préparation des offres",
+    "de": "Angebote erstellen"
+  },
+  "/proposal-writer-ai/": {
+    "pt": "Redação de propostas",
+    "es": "Redacción de propuestas",
+    "fr": "Rédaction des offres",
+    "de": "Angebotstexte"
+  },
+  "/quality-vision-inspector/": {
+    "pt": "Inspeção visual de qualidade",
+    "es": "Inspección visual de calidad",
+    "fr": "Contrôle qualité visuel",
+    "de": "Visuelle Qualitätsprüfung"
+  },
+  "/quantum-safe-migrator/": {
+    "pt": "Migração pós-quântica",
+    "es": "Migración poscuántica",
+    "fr": "Migration post-quantique",
+    "de": "Postquantenmigration"
+  },
+  "/quote-builder-ai/": {
+    "pt": "Criação de cotações",
+    "es": "Elaboración de presupuestos",
+    "fr": "Création de devis",
+    "de": "Kostenvoranschläge"
+  },
+  "/quote-to-cash-accelerator/": {
+    "pt": "Da cotação ao pagamento",
+    "es": "Del presupuesto al cobro",
+    "fr": "Du devis à l’encaissement",
+    "de": "Vom Angebot zur Zahlung"
+  },
+  "/rag-forge/": {
+    "pt": "Pesquisa com recuperação de dados",
+    "es": "Búsqueda con recuperación de datos",
+    "fr": "Recherche documentaire avec IA",
+    "de": "Datengestützte KI-Suche"
+  },
+  "/recruiting-screening-ai/": {
+    "pt": "Triagem de candidaturas",
+    "es": "Selección de candidaturas",
+    "fr": "Tri des candidatures",
+    "de": "Bewerbungen sichten"
+  },
+  "/regulation-change-tracker/": {
+    "pt": "Mudanças regulatórias",
+    "es": "Cambios normativos",
+    "fr": "Évolutions réglementaires",
+    "de": "Regulatorische Änderungen"
+  },
+  "/regulatory-change-radar/": {
+    "pt": "Alertas regulatórios",
+    "es": "Alertas normativas",
+    "fr": "Alertes réglementaires",
+    "de": "Regulatorische Hinweise"
+  },
+  "/regulatory-filing-copilot/": {
+    "pt": "Envios regulatórios",
+    "es": "Presentaciones regulatorias",
+    "fr": "Dépôts réglementaires",
+    "de": "Behördenmeldungen"
+  },
+  "/release-risk-radar/": {
+    "pt": "Risco de nova versão",
+    "es": "Riesgo de nueva versión",
+    "fr": "Risque de mise en production",
+    "de": "Versionsrisiko"
+  },
+  "/remote-patient-monitoring-ai/": {
+    "pt": "Monitoramento remoto de pacientes",
+    "es": "Seguimiento remoto de pacientes",
+    "fr": "Télésuivi des patients",
+    "de": "Patientenfernüberwachung"
+  },
+  "/renewable-energy-forecaster/": {
+    "pt": "Previsão de energia renovável",
+    "es": "Previsión de energía renovable",
+    "fr": "Prévision des énergies renouvelables",
+    "de": "Erneuerbare Energien prognostizieren"
+  },
+  "/renewal-upsell-radar/": {
+    "pt": "Renovações e expansão",
+    "es": "Renovaciones y ampliación",
+    "fr": "Renouvellement et extension",
+    "de": "Verlängerung und Ausbau"
+  },
+  "/report-scheduler-ai/": {
+    "pt": "Agendamento de relatórios",
+    "es": "Programación de informes",
+    "fr": "Planification des rapports",
+    "de": "Berichtsplanung"
+  },
+  "/restaurant-waste-reducer/": {
+    "pt": "Desperdício em restaurantes",
+    "es": "Desperdicio en restaurantes",
+    "fr": "Gaspillage en restauration",
+    "de": "Abfälle in der Gastronomie"
+  },
+  "/retention-risk-radar/": {
+    "pt": "Risco de perda de talentos",
+    "es": "Riesgo de pérdida de talento",
+    "fr": "Risque de départ des talents",
+    "de": "Bindung von Fachkräften"
+  },
+  "/returns-optimization-ai/": {
+    "pt": "Gestão de devoluções",
+    "es": "Gestión de devoluciones",
+    "fr": "Gestion des retours",
+    "de": "Retourenmanagement"
+  },
+  "/revenue-leak-detector/": {
+    "pt": "Perdas de receita",
+    "es": "Pérdidas de ingresos",
+    "fr": "Pertes de revenus",
+    "de": "Umsatzverluste"
+  },
+  "/revenue-recognition-copilot/": {
+    "pt": "Reconhecimento de receita",
+    "es": "Reconocimiento de ingresos",
+    "fr": "Comptabilisation des revenus",
+    "de": "Umsatzrealisierung"
+  },
+  "/review-sentiment-hub/": {
+    "pt": "Sentimento nas avaliações",
+    "es": "Sentimiento de las reseñas",
+    "fr": "Tonalité des avis",
+    "de": "Stimmung in Rezensionen"
+  },
+  "/runbook-executor-ai/": {
+    "pt": "Execução de procedimentos",
+    "es": "Ejecución de procedimientos",
+    "fr": "Exécution de procédures",
+    "de": "Betriebsabläufe ausführen"
+  },
+  "/sales-call-analyzer/": {
+    "pt": "Análise de chamadas comerciais",
+    "es": "Análisis de llamadas de ventas",
+    "fr": "Analyse des appels commerciaux",
+    "de": "Vertriebsgespräche analysieren"
+  },
+  "/sales-forecast-ai/": {
+    "pt": "Previsão de vendas",
+    "es": "Previsión de ventas",
+    "fr": "Prévision des ventes",
+    "de": "Umsatzprognose"
+  },
+  "/security-awareness-coach/": {
+    "pt": "Relato de solicitação incomum",
+    "es": "Aviso de solicitud inusual",
+    "fr": "Signalement de demande inhabituelle",
+    "de": "Ungewöhnliche Anfrage melden"
+  },
+  "/security-training-tracker/": {
+    "pt": "Treinamento em segurança",
+    "es": "Formación en seguridad",
+    "fr": "Formation à la sécurité",
+    "de": "Sicherheitsschulung"
+  },
+  "/seo-content-optimizer/": {
+    "pt": "Conteúdo para buscadores",
+    "es": "Contenido para buscadores",
+    "fr": "Contenu pour moteurs de recherche",
+    "de": "Inhalte für Suchmaschinen"
+  },
+  "/seo-keyword-cluster-ai/": {
+    "pt": "Grupos de palavras-chave",
+    "es": "Grupos de palabras clave",
+    "fr": "Groupes de mots-clés",
+    "de": "Suchwortgruppen"
+  },
+  "/seo-product-pages-ai/": {
+    "pt": "SEO para páginas de produtos",
+    "es": "SEO de páginas de producto",
+    "fr": "SEO des fiches produits",
+    "de": "SEO für Produktseiten"
+  },
+  "/shift-scheduler-ai/": {
+    "pt": "Escala de turnos",
+    "es": "Planificación de turnos",
+    "fr": "Planning des équipes",
+    "de": "Schichtplanung"
+  },
+  "/shipping-delay-alerter/": {
+    "pt": "Atrasos em entregas",
+    "es": "Retrasos de entrega",
+    "fr": "Retards de livraison",
+    "de": "Lieferverzug"
+  },
+  "/skills-gap-analyzer/": {
+    "pt": "Lacunas de competências",
+    "es": "Brechas de competencias",
+    "fr": "Écarts de compétences",
+    "de": "Kompetenzlücken"
+  },
+  "/skills-matrix-ai/": {
+    "pt": "Matriz de competências",
+    "es": "Matriz de competencias",
+    "fr": "Matrice des compétences",
+    "de": "Kompetenzmatrix"
+  },
+  "/sla-breach-predictor/": {
+    "pt": "Previsão de violação de SLA",
+    "es": "Previsión de incumplimiento de SLA",
+    "fr": "Prévision de non-respect du SLA",
+    "de": "SLA-Verletzungen prognostizieren"
+  },
+  "/sla-forecast-guardian/": {
+    "pt": "Projeção de níveis de serviço",
+    "es": "Previsión de niveles de servicio",
+    "fr": "Prévision des niveaux de service",
+    "de": "Serviceziele prognostizieren"
+  },
+  "/sla-risk-forecaster/": {
+    "pt": "Risco de descumprir o SLA",
+    "es": "Riesgo de incumplir el SLA",
+    "fr": "Risque de non-respect du SLA",
+    "de": "SLA-Risiko"
+  },
+  "/sli-slo-tracker/": {
+    "pt": "Indicadores e metas de serviço",
+    "es": "Indicadores y objetivos de servicio",
+    "fr": "Indicateurs et objectifs de service",
+    "de": "Servicemesswerte und Ziele"
+  },
+  "/smart-dispatch-optimizer/": {
+    "pt": "Alocação de técnicos",
+    "es": "Asignación de técnicos",
+    "fr": "Affectation des techniciens",
+    "de": "Technikereinsatz planen"
+  },
+  "/smart-grid-load-balancer/": {
+    "pt": "Distribuição de carga elétrica",
+    "es": "Distribución de carga eléctrica",
+    "fr": "Répartition de la charge électrique",
+    "de": "Elektrische Lastverteilung"
+  },
+  "/social-listening-radar/": {
+    "pt": "Menções nas redes sociais",
+    "es": "Menciones en redes sociales",
+    "fr": "Mentions sur les réseaux sociaux",
+    "de": "Erwähnungen in sozialen Medien"
+  },
+  "/social-scheduler-ai/": {
+    "pt": "Agendamento de publicações",
+    "es": "Programación de publicaciones",
+    "fr": "Planification des publications",
+    "de": "Beiträge planen"
+  },
+  "/sql-query-explainer/": {
+    "pt": "Explicação de consultas SQL",
+    "es": "Explicación de consultas SQL",
+    "fr": "Explication de requêtes SQL",
+    "de": "SQL-Abfragen erklären"
+  },
+  "/ssl-config-auditor/": {
+    "pt": "Configuração SSL/TLS",
+    "es": "Configuración SSL/TLS",
+    "fr": "Configuration SSL/TLS",
+    "de": "SSL/TLS-Konfiguration"
+  },
+  "/stream-analytics-hub/": {
+    "pt": "Análise de dados em fluxo",
+    "es": "Análisis de datos en flujo",
+    "fr": "Analyse des flux de données",
+    "de": "Datenstromanalyse"
+  },
+  "/student-progress-radar/": {
+    "pt": "Evolução dos alunos",
+    "es": "Progreso del alumnado",
+    "fr": "Progression des élèves",
+    "de": "Lernfortschritt"
+  },
+  "/student-progress-tracker/": {
+    "pt": "Acompanhamento de alunos",
+    "es": "Seguimiento de alumnos",
+    "fr": "Suivi des élèves",
+    "de": "Lernfortschritt verfolgen"
+  },
+  "/subscription-dunning-hero/": {
+    "pt": "Cobrança de assinaturas",
+    "es": "Cobro de suscripciones",
+    "fr": "Relance des abonnements",
+    "de": "Abomahnungen"
+  },
+  "/supplier-risk-radar/": {
+    "pt": "Risco de fornecedores",
+    "es": "Riesgo de proveedores",
+    "fr": "Risque fournisseur",
+    "de": "Lieferantenrisiko"
+  },
+  "/support-copilot-ai/": {
+    "pt": "Apoio ao suporte",
+    "es": "Asistencia de soporte",
+    "fr": "Aide au support",
+    "de": "Kundendiensthilfe"
+  },
+  "/support-deflection-analyzer/": {
+    "pt": "Resolução por autoatendimento",
+    "es": "Resolución por autoservicio",
+    "fr": "Résolution en libre-service",
+    "de": "Selbstbedienung auswerten"
+  },
+  "/support-sentiment-monitor/": {
+    "pt": "Tom das conversas de suporte",
+    "es": "Tono de conversaciones de soporte",
+    "fr": "Ton des échanges avec le support",
+    "de": "Stimmung im Support"
+  },
+  "/support-sentiment-radar/": {
+    "pt": "Sentimento no atendimento",
+    "es": "Sentimiento en atención al cliente",
+    "fr": "Ressenti des clients",
+    "de": "Kundenstimmung"
+  },
+  "/synthetic-data-lab/": {
+    "pt": "Chamados fictícios de suporte",
+    "es": "Incidencias ficticias de soporte",
+    "fr": "Tickets d’assistance fictifs",
+    "de": "Beispieltickets"
+  },
+  "/telehealth-scheduler-ai/": {
+    "pt": "Agenda de teleatendimento",
+    "es": "Agenda de teleconsulta",
+    "fr": "Planning de téléconsultation",
+    "de": "Videosprechstunden planen"
+  },
+  "/terraform-cost-guard/": {
+    "pt": "Custo de infraestrutura Terraform",
+    "es": "Coste de infraestructura Terraform",
+    "fr": "Coût des infrastructures Terraform",
+    "de": "Terraform-Kosten"
+  },
+  "/ticket-triage-ai/": {
+    "pt": "Triagem de chamados",
+    "es": "Clasificación de incidencias",
+    "fr": "Tri des tickets",
+    "de": "Tickets einordnen"
+  },
+  "/traffic-flow-optimizer/": {
+    "pt": "Fluxo de trânsito",
+    "es": "Flujo de tráfico",
+    "fr": "Circulation routière",
+    "de": "Verkehrsfluss"
+  },
+  "/travel-itinerary-builder/": {
+    "pt": "Roteiro de viagem",
+    "es": "Itinerario de viaje",
+    "fr": "Itinéraire de voyage",
+    "de": "Reiseroute"
+  },
+  "/travel-risk-monitor/": {
+    "pt": "Riscos de viagem",
+    "es": "Riesgos de viaje",
+    "fr": "Risques liés aux voyages",
+    "de": "Reiserisiken"
+  },
+  "/tutoring-copilot-ai/": {
+    "pt": "Apoio à tutoria",
+    "es": "Apoyo a tutorías",
+    "fr": "Aide au tutorat",
+    "de": "Lernbetreuung"
+  },
+  "/tutoring-session-analyzer/": {
+    "pt": "Análise de sessões de tutoria",
+    "es": "Análisis de tutorías",
+    "fr": "Analyse des séances de tutorat",
+    "de": "Lerntermine auswerten"
+  },
+  "/underwriting-risk-radar/": {
+    "pt": "Risco de subscrição",
+    "es": "Riesgo de suscripción",
+    "fr": "Risque de souscription",
+    "de": "Zeichnungsrisiko"
+  },
+  "/upsell-signal-scout/": {
+    "pt": "Sinais de venda adicional",
+    "es": "Señales de venta adicional",
+    "fr": "Signaux de vente additionnelle",
+    "de": "Zusatzverkauf"
+  },
+  "/uptime-status-hub/": {
+    "pt": "Disponibilidade do serviço",
+    "es": "Disponibilidad del servicio",
+    "fr": "Disponibilité du service",
+    "de": "Dienstverfügbarkeit"
+  },
+  "/utility-outage-predictor/": {
+    "pt": "Previsão de interrupções",
+    "es": "Previsión de cortes",
+    "fr": "Prévision des coupures",
+    "de": "Versorgungsausfälle prognostizieren"
+  },
+  "/vendor-dpa-checker/": {
+    "pt": "Acordos de tratamento de dados",
+    "es": "Acuerdos de tratamiento de datos",
+    "fr": "Accords de traitement des données",
+    "de": "Auftragsverarbeitung"
+  },
+  "/vendor-onboarding-copilot/": {
+    "pt": "Cadastro de fornecedores",
+    "es": "Alta de proveedores",
+    "fr": "Référencement des fournisseurs",
+    "de": "Lieferanten aufnehmen"
+  },
+  "/vendor-questionnaire-autopilot/": {
+    "pt": "Questionários de fornecedores",
+    "es": "Cuestionarios de proveedores",
+    "fr": "Questionnaires fournisseurs",
+    "de": "Lieferantenfragebögen"
+  },
+  "/vendor-risk-assessor/": {
+    "pt": "Avaliação de risco de fornecedor",
+    "es": "Evaluación de riesgo de proveedor",
+    "fr": "Évaluation du risque fournisseur",
+    "de": "Anbieterrisiko bewerten"
+  },
+  "/vendor-risk-scorecard/": {
+    "pt": "Quadro de risco de fornecedores",
+    "es": "Cuadro de riesgos de proveedores",
+    "fr": "Tableau des risques fournisseurs",
+    "de": "Lieferantenrisiko im Überblick"
+  },
+  "/vendor-risk-screener/": {
+    "pt": "Triagem de risco de fornecedores",
+    "es": "Cribado de riesgo de proveedores",
+    "fr": "Examen des risques fournisseurs",
+    "de": "Lieferantenrisiko vorprüfen"
+  },
+  "/voice-agent-studio/": {
+    "pt": "Agentes de voz",
+    "es": "Agentes de voz",
+    "fr": "Agents vocaux",
+    "de": "Sprachagenten"
+  },
+  "/voice-of-customer-hub/": {
+    "pt": "Voz do cliente",
+    "es": "Voz del cliente",
+    "fr": "Voix du client",
+    "de": "Kundenstimmen"
+  },
+  "/warehouse-optimizer-ai/": {
+    "pt": "Operação de armazém",
+    "es": "Operación de almacén",
+    "fr": "Gestion d’entrepôt",
+    "de": "Lagerbetrieb"
+  },
+  "/water-usage-optimizer/": {
+    "pt": "Uso de água",
+    "es": "Uso de agua",
+    "fr": "Consommation d’eau",
+    "de": "Wasserverbrauch"
+  },
+  "/website-carbon-estimator/": {
+    "pt": "Emissões de sites",
+    "es": "Emisiones de sitios web",
+    "fr": "Émissions des sites web",
+    "de": "Website-Emissionen"
+  },
+  "/win-loss-analyzer-ai/": {
+    "pt": "Vendas ganhas e perdidas",
+    "es": "Ventas ganadas y perdidas",
+    "fr": "Ventes gagnées et perdues",
+    "de": "Gewonnene und verlorene Aufträge"
+  },
+  "/workforce-capacity-planner/": {
+    "pt": "Capacidade da equipe",
+    "es": "Capacidad del equipo",
+    "fr": "Capacité de l’équipe",
+    "de": "Teamkapazität"
+  },
+  "/zion-agent-observability/": {
+    "pt": "Monitoramento de agentes",
+    "es": "Supervisión de agentes",
+    "fr": "Suivi des agents",
+    "de": "Agentenüberwachung"
+  },
+  "/zion-ai-access-auditor/": {
+    "pt": "Auditoria de acessos",
+    "es": "Auditoría de accesos",
+    "fr": "Audit des accès",
+    "de": "Zugriffsaudit"
+  },
+  "/zion-ai-agent-builder/": {
+    "pt": "Criação de agentes",
+    "es": "Creación de agentes",
+    "fr": "Création d’agents",
+    "de": "Agenten erstellen"
+  },
+  "/zion-ai-compliance-copilot/": {
+    "pt": "Apoio à conformidade",
+    "es": "Apoyo al cumplimiento",
+    "fr": "Aide à la conformité",
+    "de": "Compliance-Unterstützung"
+  },
+  "/zion-ai-compliance-scanner/": {
+    "pt": "Verificação de conformidade",
+    "es": "Verificación de cumplimiento",
+    "fr": "Vérification de conformité",
+    "de": "Compliance-Prüfung"
+  },
+  "/zion-ai-data-analyst/": {
+    "pt": "Análise de dados",
+    "es": "Análisis de datos",
+    "fr": "Analyse de données",
+    "de": "Datenanalyse"
+  },
+  "/zion-ai-data-anonymizer/": {
+    "pt": "Anonimização de dados",
+    "es": "Anonimización de datos",
+    "fr": "Anonymisation des données",
+    "de": "Datenanonymisierung"
+  },
+  "/zion-ai-data-contract-enforcer/": {
+    "pt": "Regras de contratos de dados",
+    "es": "Reglas de contratos de datos",
+    "fr": "Règles des contrats de données",
+    "de": "Datenvertragsregeln"
+  },
+  "/zion-ai-data-migration/": {
+    "pt": "Migração de dados",
+    "es": "Migración de datos",
+    "fr": "Migration de données",
+    "de": "Datenmigration"
+  },
+  "/zion-ai-data-quality/": {
+    "pt": "Qualidade de dados",
+    "es": "Calidad de datos",
+    "fr": "Qualité des données",
+    "de": "Datenqualität"
+  },
+  "/zion-ai-dispatch-orchestrator/": {
+    "pt": "Coordenação de visitas técnicas",
+    "es": "Coordinación de visitas técnicas",
+    "fr": "Coordination des interventions",
+    "de": "Einsatzkoordination"
+  },
+  "/zion-ai-doc-processor/": {
+    "pt": "Processamento de documentos",
+    "es": "Procesamiento de documentos",
+    "fr": "Traitement de documents",
+    "de": "Dokumentenverarbeitung"
+  },
+  "/zion-ai-drift-detector/": {
+    "pt": "Desvios de modelos",
+    "es": "Desviaciones de modelos",
+    "fr": "Dérive des modèles",
+    "de": "Modelldrift"
+  },
+  "/zion-ai-finops/": {
+    "pt": "Finanças da nuvem",
+    "es": "Finanzas de la nube",
+    "fr": "Finances du cloud",
+    "de": "Cloud-Finanzen"
+  },
+  "/zion-ai-incident-forensics/": {
+    "pt": "Investigação de incidentes",
+    "es": "Investigación de incidentes",
+    "fr": "Analyse des incidents",
+    "de": "Vorfallsanalyse"
+  },
+  "/zion-ai-incident-runbook/": {
+    "pt": "Procedimentos de incidentes",
+    "es": "Procedimientos de incidentes",
+    "fr": "Procédures d’incident",
+    "de": "Störungsleitfaden"
+  },
+  "/zion-ai-interview-copilot/": {
+    "pt": "Apoio a entrevistas",
+    "es": "Apoyo a entrevistas",
+    "fr": "Aide aux entretiens",
+    "de": "Interviewhilfe"
+  },
+  "/zion-ai-pr-review-swarm/": {
+    "pt": "Revisão de alterações de código",
+    "es": "Revisión de cambios de código",
+    "fr": "Revue des modifications du code",
+    "de": "Codeänderungen prüfen"
+  },
+  "/zion-ai-pricing-optimizer/": {
+    "pt": "Estratégia de preços",
+    "es": "Estrategia de precios",
+    "fr": "Stratégie tarifaire",
+    "de": "Preisstrategie"
+  },
+  "/zion-ai-privacy-shield/": {
+    "pt": "Proteção da privacidade",
+    "es": "Protección de la privacidad",
+    "fr": "Protection de la vie privée",
+    "de": "Schutz der Privatsphäre"
+  },
+  "/zion-ai-prompt-forge/": {
+    "pt": "Elaboração de prompts",
+    "es": "Redacción de instrucciones",
+    "fr": "Rédaction de consignes",
+    "de": "Prompts formulieren"
+  },
+  "/zion-ai-recruiter/": {
+    "pt": "Recrutamento",
+    "es": "Selección de personal",
+    "fr": "Recrutement",
+    "de": "Personalgewinnung"
+  },
+  "/zion-ai-red-team/": {
+    "pt": "Avaliação de segurança de IA",
+    "es": "Evaluación de seguridad de IA",
+    "fr": "Évaluation de sécurité de l’IA",
+    "de": "KI-Sicherheit bewerten"
+  },
+  "/zion-ai-rfp-responder/": {
+    "pt": "Respostas a pedidos de proposta",
+    "es": "Respuestas a solicitudes de propuestas",
+    "fr": "Réponse aux appels d’offres",
+    "de": "Ausschreibungen beantworten"
+  },
+  "/zion-ai-secrets-sentinel/": {
+    "pt": "Proteção de credenciais",
+    "es": "Protección de credenciales",
+    "fr": "Protection des identifiants",
+    "de": "Zugangsdaten schützen"
+  },
+  "/zion-ai-security-posture/": {
+    "pt": "Postura de segurança",
+    "es": "Estado de seguridad",
+    "fr": "Posture de sécurité",
+    "de": "Sicherheitslage"
+  },
+  "/zion-ai-ssl-monitor/": {
+    "pt": "Monitoramento de certificados SSL",
+    "es": "Supervisión de certificados SSL",
+    "fr": "Suivi des certificats SSL",
+    "de": "SSL-Zertifikate überwachen"
+  },
+  "/zion-ai-threat-brief/": {
+    "pt": "Resumo de ameaças",
+    "es": "Resumen de amenazas",
+    "fr": "Synthèse des menaces",
+    "de": "Bedrohungsübersicht"
+  },
+  "/zion-ai-threat-modeler/": {
+    "pt": "Revisão de arquitetura de sistemas",
+    "es": "Revisión de arquitectura de sistemas",
+    "fr": "Revue d’architecture système",
+    "de": "Systemarchitektur prüfen"
+  },
+  "/zion-ai-ticket-sentinel/": {
+    "pt": "Classificação de chamados",
+    "es": "Clasificación de solicitudes",
+    "fr": "Classement des tickets",
+    "de": "Ticketklassifizierung"
+  },
+  "/zion-ai-ticket-triage/": {
+    "pt": "Triagem de suporte",
+    "es": "Clasificación de soporte",
+    "fr": "Tri des demandes de support",
+    "de": "Supportanfragen einordnen"
+  },
+  "/zion-ai-training-academy/": {
+    "pt": "Capacitação em IA",
+    "es": "Formación en IA",
+    "fr": "Formation à l’IA",
+    "de": "KI-Schulung"
+  },
+  "/zion-ai-vuln-prioritizer/": {
+    "pt": "Prioridade de correções de segurança",
+    "es": "Prioridad de correcciones de seguridad",
+    "fr": "Priorité des correctifs de sécurité",
+    "de": "Sicherheitskorrekturen priorisieren"
+  },
+  "/zion-ai-zero-trust-gateway/": {
+    "pt": "Controle de acesso Zero Trust",
+    "es": "Control de acceso Zero Trust",
+    "fr": "Contrôle d’accès Zero Trust",
+    "de": "Zero-Trust-Zugang"
+  },
+  "/zion-context-window-planner/": {
+    "pt": "Janela de contexto",
+    "es": "Ventana de contexto",
+    "fr": "Fenêtre de contexte",
+    "de": "Kontextfenster"
+  },
+  "/zion-data-guardian/": {
+    "pt": "Proteção de dados",
+    "es": "Protección de datos",
+    "fr": "Protection des données",
+    "de": "Datenschutz"
+  },
+  "/zion-data-pipeline-hub/": {
+    "pt": "Gestão de fluxos de dados",
+    "es": "Gestión de flujos de datos",
+    "fr": "Gestion des flux de données",
+    "de": "Datenflüsse verwalten"
+  },
+  "/zion-devops-automation/": {
+    "pt": "Automação de DevOps",
+    "es": "Automatización de DevOps",
+    "fr": "Automatisation DevOps",
+    "de": "DevOps-Automatisierung"
+  },
+  "/zion-embedding-picker/": {
+    "pt": "Seleção de modelos de vetorização",
+    "es": "Selección de modelos de vectorización",
+    "fr": "Choix de modèles de vectorisation",
+    "de": "Vektormodelle auswählen"
+  },
+  "/zion-eval-generator/": {
+    "pt": "Perguntas de avaliação",
+    "es": "Preguntas de evaluación",
+    "fr": "Questions d’évaluation",
+    "de": "Bewertungsfragen"
+  },
+  "/zion-incident-triage/": {
+    "pt": "Triagem de incidentes",
+    "es": "Clasificación de incidentes",
+    "fr": "Tri des incidents",
+    "de": "Störungen einordnen"
+  },
+  "/zion-insight-dashboard/": {
+    "pt": "Painel de indicadores",
+    "es": "Panel de indicadores",
+    "fr": "Tableau de bord",
+    "de": "Kennzahlenübersicht"
+  },
+  "/zion-model-integrity/": {
+    "pt": "Integridade de modelos",
+    "es": "Integridad de modelos",
+    "fr": "Intégrité des modèles",
+    "de": "Modellintegrität"
+  },
+  "/zion-model-router/": {
+    "pt": "Roteamento de modelos",
+    "es": "Enrutamiento de modelos",
+    "fr": "Routage des modèles",
+    "de": "Modellauswahl steuern"
+  },
+  "/zion-prompt-shield/": {
+    "pt": "Proteção de prompts",
+    "es": "Protección de instrucciones",
+    "fr": "Protection des consignes",
+    "de": "Prompt-Schutz"
+  },
+  "/zion-rag-eval-kit/": {
+    "pt": "Avaliação de RAG",
+    "es": "Evaluación de RAG",
+    "fr": "Évaluation RAG",
+    "de": "RAG-Bewertung"
+  }
+}
