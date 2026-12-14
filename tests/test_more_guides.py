@@ -55,7 +55,14 @@ class DirectoryCoverage(unittest.TestCase):
                 for alternate in sector['paths'].values():
                     self.assertIn(BASE + alternate, page.links)
                 for project in sector['links']:
-                    self.assertIn(project['url'], page.links)
+                    if 'profile' in project:
+                        self.assertIn(f'/{lang}/{project["profile"]}/#task-example', page.links)
+                        self.assertIn(f'id="{project["id"]}"', source)
+                        self.assertIn(project['question'][lang], unescape(source))
+                        link = BASE + sector['paths']['en'] + '#' + project['id']
+                        self.assertIn(link, (ROOT / 'APPS_INDEX.md').read_text())
+                    else:
+                        self.assertIn(project['url'], page.links)
                 reader = f'read/{lang}/{key}.html'
                 self.assertIn(BASE + reader, page.links)
                 self.assertIn(BASE + filename, Page(render(reader)).links)
