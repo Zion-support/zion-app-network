@@ -1,0 +1,57 @@
+{
+  "pt": {
+    "title": "Conferência de devoluções",
+    "example": "Saíram dez itens para um estande. Oito voltaram ao depósito e dois foram transferidos para outro estande com comprovante. A conta fecha, mas só oito voltaram ao estoque. Mude as transferências para uma e veja o que falta conferir.",
+    "fields": "Itens enviados / Devolvidos ao depósito / Transferências comprovadas",
+    "metric": "Itens com destino registrado · {n}",
+    "zero": "Todos os itens foram localizados. Confira o estado antes de reutilizá-los.",
+    "positive": "Há {d} a mais no registro. Procure lançamentos em duplicidade.",
+    "negative": "Falta localizar {d}. Confira os comprovantes antes de registrar uma perda.",
+    "error": "Use números inteiros de 0 a 99.999.",
+    "verify": "Conferir o número de série"
+  },
+  "en": {
+    "title": "Reconcile equipment returns",
+    "example": "A booth received ten items. Eight came back to the depot and two were transferred to another booth with a receipt. All ten are accounted for, but only eight came back into stock. Change the number of transfers to one to see what needs checking.",
+    "fields": "Items sent / Returned to depot / Verified transfers",
+    "metric": "Items accounted for · {n}",
+    "zero": "All items are accounted for. Inspect their condition before reuse.",
+    "positive": "The records show {d} extra. Check for duplicate entries.",
+    "negative": "Still unaccounted for · {d}. Check the receipts before recording a loss.",
+    "error": "Enter whole numbers from 0 to 99,999.",
+    "verify": "Verify a serial number"
+  },
+  "es": {
+    "title": "Control de devoluciones",
+    "example": "Un estand recibió diez artículos. Ocho volvieron al almacén y dos se trasladaron a otro estand con comprobante. Se conoce el destino de los diez, pero solo ocho volvieron al almacén. Cambia los traslados a uno para ver qué falta comprobar.",
+    "fields": "Artículos enviados / Devueltos al almacén / Traslados documentados",
+    "metric": "Artículos localizados · {n}",
+    "zero": "Todos los artículos están localizados. Comprueba su estado antes de reutilizarlos.",
+    "positive": "Sobran {d} en el registro. Busca entradas duplicadas.",
+    "negative": "Faltan por localizar · {d}. Revisa los comprobantes antes de registrar una pérdida.",
+    "error": "Usa números enteros de 0 a 99.999.",
+    "verify": "Verificar el número de serie"
+  },
+  "fr": {
+    "title": "Vérifier les retours de matériel",
+    "example": "Un stand a reçu dix articles. Huit sont revenus au dépôt et deux ont été transférés à un autre stand avec un justificatif. Les dix sont localisés, mais seuls huit sont revenus en stock. Remplacez deux par un dans les transferts pour voir ce qui reste à vérifier.",
+    "fields": "Articles expédiés / Retours au dépôt / Transferts justifiés",
+    "metric": "Articles localisés · {n}",
+    "zero": "Tous les articles sont localisés. Vérifiez leur état avant toute réutilisation.",
+    "positive": "Le registre indique un excédent de {d}. Recherchez les doublons.",
+    "negative": "Articles à localiser · {d}. Vérifiez les justificatifs avant de déclarer une perte.",
+    "error": "Saisissez des nombres entiers de 0 à 99 999.",
+    "verify": "Vérifier un numéro de série"
+  },
+  "de": {
+    "title": "Rückgaben abgleichen",
+    "example": "Ein Messestand erhielt zehn Artikel. Acht kamen ins Lager zurück, zwei gingen mit Beleg an einen anderen Stand. Alle zehn sind erfasst, aber nur acht sind wieder im Lager. Ändern Sie die Zahl der Weitergaben auf eins und prüfen Sie das Ergebnis.",
+    "fields": "Versandte Artikel / Zurück im Lager / Belegte Weitergaben",
+    "metric": "Erfasste Artikel · {n}",
+    "zero": "Alle Artikel sind erfasst. Prüfen Sie vor der Wiederverwendung den Zustand.",
+    "positive": "Im Register stehen {d} zu viel. Prüfen Sie die Einträge auf Duplikate.",
+    "negative": "Noch zu klären · {d}. Prüfen Sie die Belege, bevor Sie einen Verlust melden.",
+    "error": "Geben Sie ganze Zahlen von 0 bis 99.999 ein.",
+    "verify": "Seriennummer prüfen"
+  }
+}
