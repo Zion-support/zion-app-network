@@ -80,11 +80,11 @@ class StartHereBrowserTests(unittest.TestCase):
         }
         for url in homes.values():
             file = ROOT / (url.removeprefix(GUIDE_ROOT) or "index.html")
-            page.route(ORIGIN + url, lambda route, file=file: route.fulfill(path=file))
+            page.route(ORIGIN + url, lambda route, *, file=file: route.fulfill(path=file))
         for asset in ("network-home.css", "network-guides.css", "visit-window.js"):
             file = ROOT / "assets" / asset
             page.route(ORIGIN + GUIDE_ROOT + "assets/" + asset,
-                       lambda route, file=file: route.fulfill(path=file))
+                       lambda route, *, file=file: route.fulfill(path=file))
 
         for locale, url in homes.items():
             with self.subTest(locale=locale):
