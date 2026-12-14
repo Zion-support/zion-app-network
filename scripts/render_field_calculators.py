@@ -1,0 +1,132 @@
+"""Build the field calculators on the original collection URLs."""
+import argparse
+from html import escape
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = '/zion-app-network/'
+ORIGIN = 'https://ziontechgroup.com'
+GITHUB = 'https://github.com/Zion-support/'
+# Each field has a default, a minimum and a maximum.
+FIELDS = {
+    'delay': [(120, 1, 1440), (45, 0, 1440), (60, 1, 1440), (20, 0, 1440)],
+    'team': [(3, 1, 9999), (4, 0, 9999), (2, 0, 9999)],
+    'stock': [(3, 0, 99999), (5, 0, 365), (4, 0, 99999), (17, 0, 99999)],
+    'line': [(500, 1, 1440), (450, 0, 1440)],
+}
+
+
+def load(name):
+    return json.loads((ROOT / '_data' / (name + '.json')).read_text())
+
+
+GUIDE = load('guide-ui')
+COPY = load('field_calculators')
+INDEX = load('collection_index')
+ROWS = {r['calculator']: r for r in INDEX if 'calculator' in r}
+
+
+def path(model, code):
+    suffix = '' if code == 'en' else '-' + code
+    return BASE + ROWS[model]['file'].removesuffix('.html') + suffix + '.html'
+
+
+def anchor(url, name, attrs=''):
+    return f'<a href="{escape(url)}"{attrs}>{escape(name)}</a>'
+
+
+def render(model, code):
+    row, lang = ROWS[model], GUIDE[code]['lang']
+    text = COPY[code]
+    case, ui, guide = text[model], text['ui'], GUIDE[code]
+    title, intro = escape(case['title']), escape(case['intro'])
+    canonical = ORIGIN + path(model, code)
+    alternates, languages, indices, tools, inputs = [], [], [], [], []
+    for key, locale in GUIDE.items():
+        url, tag = path(model, key), locale['lang']
+        alternates.append(f'<link rel="alternate" hreflang="{tag}" href="{ORIGIN}{url}">')
+        attrs = f' lang="{tag}" hreflang="{tag}"'
+        current = ' aria-current="page"' if key == code else ''
+        languages.append(anchor(url, locale['name'], attrs + current))
+        indices.append(anchor(f'{BASE}collections-{key}.html#{row["id"]}', locale['name'], attrs))
+    for project in row['projects']:
+        dest = project.get(code, project.get('base'))
+        slug = project['base']['url'].strip('/')
+        prompt = escape(text['projects'][slug])
+        tool = anchor(dest['url'], dest['name'], f' hreflang="{dest["lang"]}"')
+        source = ''
+        if model != 'delay':
+            source = anchor(GITHUB + slug, guide['source'], ' hreflang="en"')
+        badge = dest['lang'].split('-')[0].upper()
+        tools.append(f'<li><p>{prompt}</p><div class="card-links">{tool}<small>{badge}</small>{source}</div></li>')
+    for i, (name, limits) in enumerate(zip(case['fields'].split(' / '), FIELDS[model], strict=True)):
+        value, low, high = limits
+        inputs.append(f'<label>{escape(name)}<input type="number" id="v{i}" inputmode="numeric" '
+                      f'required min="{low}" max="{high}" step="1" value="{value}"></label>')
+    controls = ' '.join('v' + str(i) for i in range(len(inputs)))
+    messages = ' '.join(f'data-{k}="{escape(case[k])}"' for k in ('metric','zero','positive','negative','error') if k in case)
+    links = ''.join(anchor(path(m, code), text[m]['label'], ' aria-current="page"' if m == model else '') for m in FIELDS)
+    catalog = ('' if code == 'en' else '/' + code) + '/apps-network/'
+    discovery = ('' if code == 'pt' else '/' + code) + '/discovery/#dq'
+    home = BASE + ('' if code == 'en' else 'home-' + code + '.html')
+    index = f'{BASE}collections-{code}.html#{row["id"]}'
+    exercise = row['practice'][code]
+    more = 'batch50-sept26' if model == 'line' else 'batch91-oct05'
+    other = next(r for r in INDEX if r['id'] == more)
+    related = BASE + other['guide'] + ('' if code == 'en' else '-' + code) + '.html'
+    return f"""<!doctype html>
+<html lang="{lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} | Zion Tech Group</title>
+<meta name="description" content="{intro}">
+<link rel="canonical" href="{canonical}">
+{chr(10).join(alternates)}
+<link rel="alternate" hreflang="x-default" href="{ORIGIN}{path(model, 'en')}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{intro}"><meta property="og:url" content="{canonical}">
+<link rel="stylesheet" href="{BASE}assets/network-guides.css">
+<link rel="stylesheet" href="{BASE}assets/operations-cases.css">
+<link rel="stylesheet" href="{BASE}assets/field-calculators.css">
+<script defer src="{BASE}assets/field-calculators.js"></script>
+</head><body>
+<a class="skip" href="#main">{escape(guide['skip'])}</a>
+<header><div class="wrap top"><a class="brand" href="/{code}/">Zion Tech Group</a>
+<nav aria-label="{escape(guide['directory'])}">{anchor(index,ui['back'])}{anchor(catalog,guide['catalog'])}{anchor(discovery,guide['discovery'])}</nav></div>
+<nav class="wrap languages" aria-label="{escape(guide['languages'])}">{''.join(languages)}</nav></header>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="modes" aria-label="{escape(ui['title'])}">{links}</nav>
+<section class="hero"><p class="eyebrow">{escape(row['titles'][code])}</p>
+<h1>{title}</h1><p class="lead">{intro}</p></section>
+<section class="workbench" id="calculator" aria-label="{escape(ui['title'])}">
+<div class="sample"><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p></div>
+<div class="controls" hidden data-calculator="{model}">
+<h2>{escape(ui['try'])}</h2>
+<div class="values">{''.join(inputs)}</div>
+<div class="reading"><output for="{controls}" aria-label="{escape(ui['result'])}" {messages} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
+<button type="button">{escape(ui['reset'])}</button></div></div></section>
+<p class="scope">{escape(ui['scope'])}</p>
+<details class="answer"><summary>{escape(exercise['question'])}</summary><p>{escape(exercise['answer'])}</p></details>
+<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>
+<ul class="grid resources">{chr(10).join(tools)}</ul></section>
+<section class="section"><h2>{escape(guide['related'])}</h2><nav class="related">{anchor(related,other['titles'][code])}{anchor(home+'#field-calculators',ui['title'])}{anchor(index,ui['back'])}</nav></section>
+</main><footer><div class="wrap"><p>{escape(ui['back'])}</p>
+<nav data-collection-index aria-label="{escape(ui['back'])}">{''.join(indices)}</nav>
+<nav>{anchor(BASE+'directory-'+code+'.html',guide['directory'])}{anchor(GITHUB+'zion-app-network',guide['source'])}</nav></div></footer>
+</body></html>
+"""
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    for model in FIELDS:
+        for code in GUIDE:
+            file = ROOT / path(model, code).removeprefix(BASE)
+            html = render(model, code)
+            if args.check:
+                if not file.exists() or html != file.read_text():
+                    raise SystemExit('Out of date: ' + file.name)
+            else:
+                file.write_text(html)
+    print(f'{len(FIELDS) * len(GUIDE)} field calculators', 'verified' if args.check else 'rendered')

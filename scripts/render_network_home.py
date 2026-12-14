@@ -96,6 +96,7 @@ def render(data: dict, language: dict) -> str:
     visit = copy["visit"]
     scanner = visit["scanner"]
     stock = visit["stock"]
+    sims = visit["simulations"]
     fields = [
         ("duration", 120, 1), ("access", 15, 0), ("work", 60, 1),
         ("tests", 15, 0), ("rollback", 20, 0),
@@ -169,6 +170,10 @@ def render(data: dict, language: dict) -> str:
 <h3 id="visit-case-title">{esc(scanner['title'])}</h3><p>{esc(scanner['description'])}</p>
 <nav aria-labelledby="visit-case-title">{link('visit_brief', scanner['brief'])}{link('spare_part', scanner['part'])}{link('return_record', scanner['return'])}</nav>
 </aside>
+<article class="visit-case" id="field-calculators" aria-labelledby="calculators-title">
+<h3 id="calculators-title">{esc(sims['title'])}</h3><p>{esc(sims['intro'])}</p>
+<nav aria-labelledby="calculators-title">{''.join(link(item['route'], item['label']) for item in sims['links'])}</nav>
+</article>
 <article class="visit-case" id="depot-exercise" aria-labelledby="depot-title">
 <h3 id="depot-title">{esc(stock['title'])}</h3><p>{esc(stock['description'])}</p>
 <nav aria-labelledby="depot-title">{link('stock_check', stock['action'])}{link('check_warranty', stock['warranty'])}{link('follow_replacement', stock['track'])}</nav>

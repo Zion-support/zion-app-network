@@ -14,7 +14,7 @@ CODES = ('en', 'pt', 'es', 'fr', 'de')
 
 def render(code):
     data = {name: json.loads((ROOT / f'_data/{name}.json').read_text())
-            for name in ('collection_index', 'guide-ui', 'project_topics')}
+            for name in ('collection_index', 'guide-ui', 'project_topics', 'field_calculators')}
     source = (ROOT / f'collections-{code}.html').read_text()
     page = yaml.safe_load(source.split('---', 2)[1])
     template = Environment().from_string((ROOT / '_layouts/collection_index.html').read_text())
@@ -49,6 +49,11 @@ class Collections(unittest.TestCase):
                 self.assertTrue(row['titles'][code])
                 self.assertTrue(row['projects'], row['file'])
                 self.assertIn('/zion-app-network/' + row['file'], page.links)
+                if row.get('calculator'):
+                    suffix = '' if code == 'en' else '-' + code
+                    local = row['file'][:-5] + suffix + '.html'
+                    self.assertIn('/zion-app-network/' + local, page.links)
+                    self.assertTrue((ROOT / local).is_file())
                 for target in row['projects']:
                     link = target.get(code, target.get('base'))
                     self.assertIn(link['url'], page.links)
@@ -74,6 +79,9 @@ class Collections(unittest.TestCase):
                 self.assertEqual(set(row['practice']), set(CODES))
                 question = row['practice'][code]
                 self.assertTrue(question['question'].endswith('?') and question['answer'])
+                self.assertIn('data-topic="' + row['topic'] + '"', source)
+                self.assertIn('value="' + row['topic'] + '"', source)
+                self.assertIn('class="follow previous" href="#' + row['id'] + '"', source)
                 self.assertIn('href="#' + row['next'] + '"><span>', source)
                 if row.get('guide'):
                     suffix = '' if code == 'en' else '-' + code

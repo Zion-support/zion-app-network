@@ -104,7 +104,11 @@
       "field_decisions": "/zion-app-network/app-network-batch49-sept26.html",
       "stock_check": "/en/depot-stock-balancer/#task-example",
       "check_warranty": "/en/warranty-lens/#task-example",
-      "follow_replacement": "/en/zion-ai-warranty-tracker/#task-example"
+      "follow_replacement": "/en/zion-ai-warranty-tracker/#task-example",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27.html",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27.html",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03.html",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27.html"
     },
     "pt": {
       "home": "/pt/",
@@ -147,7 +151,11 @@
       "field_decisions": "/zion-app-network/app-network-batch49-sept26-pt.html",
       "stock_check": "/pt/depot-stock-balancer/#task-example",
       "check_warranty": "/pt/warranty-lens/#task-example",
-      "follow_replacement": "/pt/zion-ai-warranty-tracker/#task-example"
+      "follow_replacement": "/pt/zion-ai-warranty-tracker/#task-example",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27-pt.html",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27-pt.html",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03-pt.html",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html"
     },
     "es": {
       "home": "/es/",
@@ -190,7 +198,11 @@
       "field_decisions": "/zion-app-network/app-network-batch49-sept26-es.html",
       "stock_check": "/es/depot-stock-balancer/#task-example",
       "check_warranty": "/es/warranty-lens/#task-example",
-      "follow_replacement": "/es/zion-ai-warranty-tracker/#task-example"
+      "follow_replacement": "/es/zion-ai-warranty-tracker/#task-example",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27-es.html",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27-es.html",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03-es.html",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html"
     },
     "fr": {
       "home": "/fr/",
@@ -233,7 +245,11 @@
       "field_decisions": "/zion-app-network/app-network-batch49-sept26-fr.html",
       "stock_check": "/fr/depot-stock-balancer/#task-example",
       "check_warranty": "/fr/warranty-lens/#task-example",
-      "follow_replacement": "/fr/zion-ai-warranty-tracker/#task-example"
+      "follow_replacement": "/fr/zion-ai-warranty-tracker/#task-example",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27-fr.html",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27-fr.html",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03-fr.html",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html"
     },
     "de": {
       "home": "/de/",
@@ -276,7 +292,11 @@
       "field_decisions": "/zion-app-network/app-network-batch49-sept26-de.html",
       "stock_check": "/de/depot-stock-balancer/#task-example",
       "check_warranty": "/de/warranty-lens/#task-example",
-      "follow_replacement": "/de/zion-ai-warranty-tracker/#task-example"
+      "follow_replacement": "/de/zion-ai-warranty-tracker/#task-example",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27-de.html",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27-de.html",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03-de.html",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html"
     }
   },
   "locales": {
@@ -578,6 +598,28 @@
           "action": "Check spare stock",
           "warranty": "Check the warranty first",
           "track": "Track the replacement"
+        },
+        "simulations": {
+          "title": "Field service calculators",
+          "intro": "Check a delivery delay, staffing, spare parts and line availability before reviewing the job with your team.",
+          "links": [
+            {
+              "route": "sim_delay",
+              "label": "Delivery delay"
+            },
+            {
+              "route": "sim_team",
+              "label": "Shift coverage"
+            },
+            {
+              "route": "sim_stock",
+              "label": "Stock until delivery"
+            },
+            {
+              "route": "sim_line",
+              "label": "Line availability"
+            }
+          ]
         }
       }
     },
@@ -879,6 +921,28 @@
           "action": "Simular estoque de peças",
           "warranty": "Conferir a garantia da peça",
           "track": "Registrar a substituição"
+        },
+        "simulations": {
+          "title": "Simuladores de atendimento em campo",
+          "intro": "Simule um atraso na entrega, confira a equipe e as peças e calcule a disponibilidade da linha antes de revisar o serviço.",
+          "links": [
+            {
+              "route": "sim_delay",
+              "label": "Atraso na entrega"
+            },
+            {
+              "route": "sim_team",
+              "label": "Cobertura do turno"
+            },
+            {
+              "route": "sim_stock",
+              "label": "Estoque até a entrega"
+            },
+            {
+              "route": "sim_line",
+              "label": "Disponibilidade da linha"
+            }
+          ]
         }
       }
     },
@@ -1180,6 +1244,28 @@
           "action": "Simular existencias",
           "warranty": "Comprobar la garantía de la pieza",
           "track": "Registrar la sustitución"
+        },
+        "simulations": {
+          "title": "Simuladores de servicio en campo",
+          "intro": "Simula un retraso en la entrega, comprueba el personal y las piezas y calcula la disponibilidad de la línea antes de revisar el trabajo.",
+          "links": [
+            {
+              "route": "sim_delay",
+              "label": "Retraso en la entrega"
+            },
+            {
+              "route": "sim_team",
+              "label": "Cobertura del turno"
+            },
+            {
+              "route": "sim_stock",
+              "label": "Existencias hasta la entrega"
+            },
+            {
+              "route": "sim_line",
+              "label": "Disponibilidad de la línea"
+            }
+          ]
         }
       }
     },
@@ -1481,6 +1567,28 @@
           "action": "Simuler le stock de pièces",
           "warranty": "Vérifier la garantie de la pièce",
           "track": "Enregistrer le remplacement"
+        },
+        "simulations": {
+          "title": "Simulateurs d’intervention sur site",
+          "intro": "Simulez un retard de livraison, vérifiez les effectifs et les pièces, puis calculez la disponibilité de la ligne avant de faire le point avec l’équipe.",
+          "links": [
+            {
+              "route": "sim_delay",
+              "label": "Retard de livraison"
+            },
+            {
+              "route": "sim_team",
+              "label": "Couverture du créneau"
+            },
+            {
+              "route": "sim_stock",
+              "label": "Stock avant livraison"
+            },
+            {
+              "route": "sim_line",
+              "label": "Disponibilité de la ligne"
+            }
+          ]
         }
       }
     },
@@ -1782,6 +1890,28 @@
           "action": "Ersatzteilbestand berechnen",
           "warranty": "Garantie des Ersatzteils prüfen",
           "track": "Austausch dokumentieren"
+        },
+        "simulations": {
+          "title": "Rechner für den Außendienst",
+          "intro": "Prüfen Sie vor der Einsatzbesprechung die Auswirkungen einer Lieferverzögerung, den Personalbedarf, die Ersatzteile und die Anlagenverfügbarkeit.",
+          "links": [
+            {
+              "route": "sim_delay",
+              "label": "Lieferverzug"
+            },
+            {
+              "route": "sim_team",
+              "label": "Schichtbesetzung"
+            },
+            {
+              "route": "sim_stock",
+              "label": "Bestand bis zur Lieferung"
+            },
+            {
+              "route": "sim_line",
+              "label": "Anlagenverfügbarkeit"
+            }
+          ]
         }
       }
     }
