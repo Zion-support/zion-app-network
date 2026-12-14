@@ -84,3 +84,8 @@ class Finder(unittest.TestCase):
                     current = parsed.edges[current]
                 self.assertEqual(first, current)
                 self.assertEqual(seen, set(parsed.projects))
+
+    def test_pages_compatible_lookups(self):
+        # Nested lookup expressions pass python-liquid but fail on GitHub Pages.
+        template = (ROOT / '_layouts/project_finder.html').read_text()
+        self.assertNotRegex(template, r'\[[^\]\n]*\[')
