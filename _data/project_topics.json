@@ -1259,12 +1259,6 @@
     "fr": "Préparation d’entretien",
     "de": "Vorstellungsgespräch vorbereiten"
   },
-  "/inventory-demand-planner/": {
-    "pt": "Estoque e demanda",
-    "es": "Inventario y demanda",
-    "fr": "Stock et demande",
-    "de": "Bestand und Bedarf"
-  },
   "/inventory-forecast-ai/": {
     "pt": "Projeção de estoque",
     "es": "Proyección de inventario",
@@ -1841,35 +1835,17 @@
     "fr": "Matrice des compétences",
     "de": "Kompetenzmatrix"
   },
-  "/sla-breach-predictor/": {
-    "pt": "Previsão de violação de SLA",
-    "es": "Previsión de incumplimiento de SLA",
-    "fr": "Prévision de non-respect du SLA",
-    "de": "SLA-Verletzungen prognostizieren"
-  },
   "/sla-forecast-guardian/": {
     "pt": "Projeção de níveis de serviço",
     "es": "Previsión de niveles de servicio",
     "fr": "Prévision des niveaux de service",
     "de": "Serviceziele prognostizieren"
   },
-  "/sla-risk-forecaster/": {
-    "pt": "Risco de descumprir o SLA",
-    "es": "Riesgo de incumplir el SLA",
-    "fr": "Risque de non-respect du SLA",
-    "de": "SLA-Risiko"
-  },
   "/sli-slo-tracker/": {
     "pt": "Indicadores e metas de serviço",
     "es": "Indicadores y objetivos de servicio",
     "fr": "Indicateurs et objectifs de service",
     "de": "Servicemesswerte und Ziele"
-  },
-  "/smart-dispatch-optimizer/": {
-    "pt": "Alocação de técnicos",
-    "es": "Asignación de técnicos",
-    "fr": "Affectation des techniciens",
-    "de": "Technikereinsatz planen"
   },
   "/smart-grid-load-balancer/": {
     "pt": "Distribuição de carga elétrica",
@@ -1925,12 +1901,6 @@
     "fr": "Risque fournisseur",
     "de": "Lieferantenrisiko"
   },
-  "/support-copilot-ai/": {
-    "pt": "Apoio ao suporte",
-    "es": "Asistencia de soporte",
-    "fr": "Aide au support",
-    "de": "Kundendiensthilfe"
-  },
   "/support-deflection-analyzer/": {
     "pt": "Resolução por autoatendimento",
     "es": "Resolución por autoservicio",
@@ -1960,12 +1930,6 @@
     "es": "Coste de infraestructura Terraform",
     "fr": "Coût des infrastructures Terraform",
     "de": "Terraform-Kosten"
-  },
-  "/ticket-triage-ai/": {
-    "pt": "Triagem de chamados",
-    "es": "Clasificación de incidencias",
-    "fr": "Tri des tickets",
-    "de": "Tickets einordnen"
   },
   "/traffic-flow-optimizer/": {
     "pt": "Fluxo de trânsito",
@@ -2153,12 +2117,6 @@
     "fr": "Qualité des données",
     "de": "Datenqualität"
   },
-  "/zion-ai-dispatch-orchestrator/": {
-    "pt": "Coordenação de visitas técnicas",
-    "es": "Coordinación de visitas técnicas",
-    "fr": "Coordination des interventions",
-    "de": "Einsatzkoordination"
-  },
   "/zion-ai-doc-processor/": {
     "pt": "Processamento de documentos",
     "es": "Procesamiento de documentos",
@@ -2260,12 +2218,6 @@
     "es": "Resumen de amenazas",
     "fr": "Synthèse des menaces",
     "de": "Bedrohungsübersicht"
-  },
-  "/zion-ai-ticket-triage/": {
-    "pt": "Triagem de suporte",
-    "es": "Clasificación de soporte",
-    "fr": "Tri des demandes de support",
-    "de": "Supportanfragen einordnen"
   },
   "/zion-ai-training-academy/": {
     "pt": "Capacitação em IA",

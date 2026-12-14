@@ -1,0 +1,11 @@
+#capacity { margin:0 0 1.5rem; }
+.interval { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+.interval label { display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; }
+.interval input, #capacity button { font:inherit; color:inherit; border-radius:.5rem; border:1px solid var(--muted); padding:.6rem .8rem; background:var(--bg); min-height:44px; }
+.interval input { min-width:0; width:100%; }
+#capacity button { cursor:pointer; }
+#capacity .button { font-weight:700; background:var(--accent); }
+#capacity :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+#capacity output span:not([hidden]) { display:block; overflow-wrap:anywhere; margin-top:.6rem; }
+#capacity #error { color:var(--focus); }
+#metrics b { font-size:1.25rem; color:var(--accent); font-variant-numeric:tabular-nums; }

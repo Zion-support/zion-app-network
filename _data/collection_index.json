@@ -399,10 +399,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-ai-ticket-triage/",
      "name": "Zion AI Ticket Triage",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/zion-ai-ticket-triage.html",
+     "name": "Triagem de e-mails de suporte",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/zion-ai-ticket-triage.html",
+     "name": "Clasificación de correos de soporte",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/zion-ai-ticket-triage.html",
+     "name": "Tri des e-mails d’assistance",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/zion-ai-ticket-triage.html",
+     "name": "Support-E-Mails zuordnen",
+     "lang": "de"
     }
    },
    {
@@ -1273,17 +1293,57 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/ticket-triage-ai/",
      "name": "Ticket Triage AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/ticket-triage-ai.html",
+     "name": "Prioridade e destino do chamado",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/ticket-triage-ai.html",
+     "name": "Prioridad y asignación de incidencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/ticket-triage-ai.html",
+     "name": "Priorité et attribution des tickets",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/ticket-triage-ai.html",
+     "name": "Tickets priorisieren und zuweisen",
+     "lang": "de"
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/support-copilot-ai/",
      "name": "Support Copilot AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/support-copilot-ai.html",
+     "name": "Apoio às respostas do suporte",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/support-copilot-ai.html",
+     "name": "Ayuda para responder al cliente",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/support-copilot-ai.html",
+     "name": "Aide à la réponse client",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/support-copilot-ai.html",
+     "name": "Antworten im Support vorbereiten",
+     "lang": "de"
     }
    },
    {
@@ -1925,10 +1985,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/sla-risk-forecaster/",
      "name": "SLA Risk Forecaster",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/sla-risk-forecaster.html",
+     "name": "Risco de atraso na fila de chamados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/sla-risk-forecaster.html",
+     "name": "Riesgo de retraso en la cola de incidencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/sla-risk-forecaster.html",
+     "name": "Risque de retard sur la file de tickets",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/sla-risk-forecaster.html",
+     "name": "Verzögerungsrisiko für offene Tickets",
+     "lang": "de"
     }
    },
    {
@@ -2386,10 +2466,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/smart-dispatch-optimizer/",
      "name": "Smart Dispatch Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/smart-dispatch-optimizer.html",
+     "name": "Escolha do técnico para a visita",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/smart-dispatch-optimizer.html",
+     "name": "Selección del técnico para la visita",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/smart-dispatch-optimizer.html",
+     "name": "Choix du technicien pour la visite",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/smart-dispatch-optimizer.html",
+     "name": "Fachkraft für den Vor-Ort-Termin auswählen",
+     "lang": "de"
     }
    },
    {
@@ -3166,10 +3266,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/inventory-demand-planner/",
      "name": "inventory-demand-planner",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/inventory-demand-planner.html",
+     "name": "Demanda e reposição de estoque",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/inventory-demand-planner.html",
+     "name": "Demanda y reposición de existencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/inventory-demand-planner.html",
+     "name": "Prévision de la demande et réapprovisionnement",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/inventory-demand-planner.html",
+     "name": "Bedarf und Nachschub planen",
+     "lang": "de"
     }
    },
    {
@@ -6790,10 +6910,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/sla-risk-forecaster/",
      "name": "SLA Risk Forecaster",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/sla-risk-forecaster.html",
+     "name": "Risco de atraso na fila de chamados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/sla-risk-forecaster.html",
+     "name": "Riesgo de retraso en la cola de incidencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/sla-risk-forecaster.html",
+     "name": "Risque de retard sur la file de tickets",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/sla-risk-forecaster.html",
+     "name": "Verzögerungsrisiko für offene Tickets",
+     "lang": "de"
     }
    },
    {
@@ -6804,10 +6944,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/sla-breach-predictor/",
      "name": "SLA Breach Predictor",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/sla-breach-predictor.html",
+     "name": "Alerta de prazo do SLA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/sla-breach-predictor.html",
+     "name": "Alerta de vencimiento del SLA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/sla-breach-predictor.html",
+     "name": "Alerte avant échéance du SLA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/sla-breach-predictor.html",
+     "name": "Frühwarnung vor einer SLA-Verletzung",
+     "lang": "de"
     }
    },
    {
@@ -7004,10 +7164,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-ai-dispatch-orchestrator/",
      "name": "Zion AI Dispatch Orchestrator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/field/pt/zion-ai-dispatch-orchestrator.html",
+     "name": "Coordenação da visita técnica",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/field/es/zion-ai-dispatch-orchestrator.html",
+     "name": "Coordinación de la visita técnica",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/field/fr/zion-ai-dispatch-orchestrator.html",
+     "name": "Coordination de l’intervention sur site",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/field/de/zion-ai-dispatch-orchestrator.html",
+     "name": "Vor-Ort-Einsatz koordinieren",
+     "lang": "de"
     }
    },
    {

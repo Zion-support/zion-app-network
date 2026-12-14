@@ -1,0 +1,250 @@
+{
+  "projects": {
+    "zion-ai-ticket-triage": {
+      "next": "ticket-triage-ai",
+      "related": "sla-breach-predictor",
+      "pt": {
+        "title": "Triagem de e-mails de suporte",
+        "lead": "A IA sugere a fila de atendimento a partir do pedido, da urgência e do produto citado. Antes de juntar mensagens parecidas, confira o local e o número de série. A triagem reconhece português, inglês e espanhol.",
+        "example": "Dois e-mails avisam que o mesmo switch parou. Uma terceira mensagem é sobre outro switch no mesmo prédio. Vincule as duas primeiras, mantenha o segundo equipamento em um chamado próprio e registre a hora do primeiro alerta."
+      },
+      "es": {
+        "title": "Clasificación de correos de soporte",
+        "lead": "La IA sugiere una cola según la solicitud, la urgencia y el producto. Antes de unir mensajes similares, comprueba la sede y el número de serie. La clasificación admite portugués, inglés y español.",
+        "example": "Dos correos informan de la caída del mismo conmutador. Un tercero se refiere a otro equipo del edificio. Vincula los dos primeros, abre un caso separado para el otro equipo y conserva la hora del primer aviso."
+      },
+      "fr": {
+        "title": "Tri des e-mails d’assistance",
+        "lead": "L’IA propose une file selon la demande, l’urgence et le produit cité. Vérifiez le site et le numéro de série avant de regrouper des messages similaires. Le tri prend en charge le portugais, l’anglais et l’espagnol.",
+        "example": "Deux courriels signalent la panne du même commutateur. Un troisième concerne un autre appareil du bâtiment. Reliez les deux premiers messages, ouvrez un ticket distinct pour le second appareil et conservez l’heure du premier signalement."
+      },
+      "de": {
+        "title": "Support-E-Mails zuordnen",
+        "lead": "Die KI schlägt anhand von Anliegen, Dringlichkeit und Produkt eine Warteschlange vor. Prüfen Sie vor dem Zusammenführen Standort und Seriennummer. Die Zuordnung unterstützt Portugiesisch, Englisch und Spanisch.",
+        "example": "Zwei E-Mails melden denselben ausgefallenen Switch. Eine dritte betrifft ein anderes Gerät im Haus. Verknüpfen Sie die ersten beiden Meldungen, führen Sie für das zweite Gerät ein eigenes Ticket und halten Sie die erste Meldezeit fest."
+      }
+    },
+    "ticket-triage-ai": {
+      "next": "support-copilot-ai",
+      "related": "sla-risk-forecaster",
+      "pt": {
+        "title": "Prioridade e destino do chamado",
+        "lead": "O Ticket Triage AI sugere a categoria, a prioridade e a equipe responsável. Valide quantas pessoas foram afetadas e se ainda existe uma forma de trabalhar.",
+        "example": "Um leitor parou, mas há um reserva. Outra unidade perdeu todos os caixas. Encaminhe a paralisação total primeiro, registre a alternativa da outra unidade e confira os prazos dos dois chamados."
+      },
+      "es": {
+        "title": "Prioridad y asignación de incidencias",
+        "lead": "Ticket Triage AI propone la categoría, la prioridad y el equipo responsable. Comprueba a cuántas personas afecta el fallo y si pueden seguir trabajando.",
+        "example": "Un lector ha fallado, pero hay uno de repuesto. En otra sucursal no funciona ninguna caja. Atiende primero la parada total, anota la alternativa de la primera sede y revisa ambos plazos."
+      },
+      "fr": {
+        "title": "Priorité et attribution des tickets",
+        "lead": "Ticket Triage AI propose une catégorie, un niveau de priorité et une équipe. Vérifiez combien de personnes sont touchées et si elles disposent d’une solution de secours.",
+        "example": "Un lecteur tombe en panne, mais un appareil de secours est disponible. Dans une autre agence, toutes les caisses sont à l’arrêt. Traitez d’abord l’arrêt total, notez la solution de secours et vérifiez les deux échéances."
+      },
+      "de": {
+        "title": "Tickets priorisieren und zuweisen",
+        "lead": "Ticket Triage AI schlägt Kategorie, Priorität und zuständiges Team vor. Prüfen Sie, wie viele Personen betroffen sind und ob sie weiterarbeiten können.",
+        "example": "Ein Lesegerät fällt aus, ein Ersatzgerät ist verfügbar. In einer anderen Filiale stehen alle Kassen still. Bearbeiten Sie den Totalausfall zuerst, vermerken Sie die Ersatzlösung und prüfen Sie beide Fristen."
+      }
+    },
+    "support-copilot-ai": {
+      "next": "sla-breach-predictor",
+      "related": "smart-dispatch-optimizer",
+      "pt": {
+        "title": "Apoio às respostas do suporte",
+        "lead": "O Support Copilot AI sugere respostas, ajustes de tom e a próxima ação durante a conversa. Confira os fatos e retire prazos sem confirmação antes de responder.",
+        "example": "O cliente pergunta se o técnico já saiu. Há um chamado aberto, mas o acesso segue pendente. Uma resposta possível é “Recebemos o chamado. Aguardamos a liberação da entrada e atualizaremos você às 14h.” Só indique um horário que a equipe possa cumprir."
+      },
+      "es": {
+        "title": "Ayuda para responder al cliente",
+        "lead": "Support Copilot AI sugiere respuestas, ajustes de tono y el siguiente paso durante la conversación. Verifica los hechos y elimina los plazos sin confirmar antes de responder.",
+        "example": "El cliente pregunta si el técnico ya está de camino. El acceso sigue pendiente. Podrías responder «Hemos recibido la solicitud. Esperamos la autorización de acceso y le informaremos a las 14 h». Indica solo una hora que puedas cumplir."
+      },
+      "fr": {
+        "title": "Aide à la réponse client",
+        "lead": "Support Copilot AI suggère des réponses, un ton adapté et la prochaine action pendant l’échange. Vérifiez les faits et retirez les délais non confirmés avant l’envoi.",
+        "example": "Le client demande si le technicien est en route. L’accès reste en attente. Vous pouvez répondre « Nous avons reçu votre demande. Nous attendons l’autorisation d’accès et ferons le point à 14 h. » Ne proposez qu’un horaire que vous pourrez tenir."
+      },
+      "de": {
+        "title": "Antworten im Support vorbereiten",
+        "lead": "Support Copilot AI schlägt im Gespräch Antworten, eine passende Tonlage und den nächsten Schritt vor. Überprüfen Sie die Fakten und streichen Sie unbestätigte Termine vor dem Versand.",
+        "example": "Der Kunde fragt, ob der Techniker unterwegs ist. Die Zutrittsfreigabe fehlt noch. Eine mögliche Antwort lautet „Ihre Anfrage ist eingegangen. Wir warten auf die Zutrittsfreigabe und melden uns um 14 Uhr.“ Nennen Sie nur Zeiten, die Sie einhalten können."
+      }
+    },
+    "sla-breach-predictor": {
+      "next": "sla-risk-forecaster",
+      "related": "inventory-demand-planner",
+      "pt": {
+        "title": "Alerta de prazo do SLA",
+        "lead": "O SLA Breach Predictor ajuda a identificar chamados que podem ultrapassar o prazo acordado. Compare o tempo restante com a espera por acesso, o deslocamento e o tempo de serviço.",
+        "example": "Faltam 90 minutos para o prazo. A viagem exige 35 minutos e o serviço, 45. Sobram 10 minutos para entrar no local. Se a portaria prevê 20 minutos, avise a coordenação agora."
+      },
+      "es": {
+        "title": "Alerta de vencimiento del SLA",
+        "lead": "SLA Breach Predictor ayuda a detectar incidencias que podrían superar el plazo acordado. Compara el tiempo restante con la espera para acceder, el viaje y el trabajo previsto.",
+        "example": "Quedan 90 minutos. El viaje requiere 35 minutos y la intervención, 45. Solo quedan 10 para entrar. Si el personal de acceso prevé 20 minutos de espera, avisa ahora a coordinación."
+      },
+      "fr": {
+        "title": "Alerte avant échéance du SLA",
+        "lead": "SLA Breach Predictor aide à repérer les tickets qui risquent de dépasser le délai convenu. Comparez le temps restant à l’attente à l’entrée, au trajet et à la durée de l’intervention.",
+        "example": "Il reste 90 minutes. Le trajet en prend 35 et l’intervention 45. Il reste donc 10 minutes pour accéder au site. Si l’accueil annonce 20 minutes d’attente, prévenez la coordination dès maintenant."
+      },
+      "de": {
+        "title": "Frühwarnung vor einer SLA-Verletzung",
+        "lead": "SLA Breach Predictor hilft, gefährdete Termine zu erkennen. Vergleichen Sie die verbleibende Zeit mit der Wartezeit am Eingang, der Anfahrt und der Dauer des Einsatzes.",
+        "example": "Bis zum Fristende bleiben 90 Minuten. Anfahrt und Einsatz dauern 35 und 45 Minuten. Für den Zutritt bleiben 10 Minuten. Meldet der Empfang 20 Minuten Wartezeit, informieren Sie die Einsatzleitung jetzt."
+      }
+    },
+    "sla-risk-forecaster": {
+      "next": "smart-dispatch-optimizer",
+      "related": "zion-ai-dispatch-orchestrator",
+      "pt": {
+        "title": "Risco de atraso na fila de chamados",
+        "lead": "Compare as horas necessárias para atender a fila com a capacidade de um turno de oito horas por técnico. O índice de sete dias é uma simulação simplificada. Ele não mede a probabilidade real de atraso.",
+        "example": "Com 45 chamados de 5 horas e 6 técnicos, a demanda é de 225 horas para 48 disponíveis. O cálculo usa 4,6875 vezes a capacidade. Multiplica esse valor por 45, arredonda e limita o índice a 98%."
+      },
+      "es": {
+        "title": "Riesgo de retraso en la cola de incidencias",
+        "lead": "Compara las horas de trabajo pendientes con la capacidad de un turno de ocho horas por técnico. El índice a siete días es una simulación sencilla. No mide la probabilidad real de retraso.",
+        "example": "Con 45 incidencias de 5 horas y 6 técnicos se necesitan 225 horas y hay 48 disponibles. La carga equivale a 4,6875 veces la capacidad. Se multiplica por 45, se redondea y se limita el índice al 98 %."
+      },
+      "fr": {
+        "title": "Risque de retard sur la file de tickets",
+        "lead": "Comparez la charge de travail à la capacité d’un poste de huit heures par technicien. L’indice sur sept jours est une simulation simplifiée. Il ne mesure pas la probabilité réelle de retard.",
+        "example": "Avec 45 tickets de 5 heures et 6 techniciens, il faut 225 heures pour 48 disponibles. La charge atteint 4,6875 fois la capacité. Le calcul multiplie ce rapport par 45 et arrondit le résultat dans la limite de 98 %."
+      },
+      "de": {
+        "title": "Verzögerungsrisiko für offene Tickets",
+        "lead": "Vergleichen Sie die benötigten Arbeitsstunden mit der Kapazität einer Achtstundenschicht je Fachkraft. Der Siebentageindex ist ein vereinfachtes Modell. Er gibt keine tatsächliche Ausfallwahrscheinlichkeit an.",
+        "example": "Bei 45 Tickets zu je 5 Stunden und 6 Fachkräften stehen 225 Arbeitsstunden einer Kapazität von 48 Stunden gegenüber. Die Last beträgt das 4,6875-Fache der Kapazität. Der Rechner multipliziert den Wert mit 45, rundet und begrenzt den Index auf 98 %."
+      }
+    },
+    "smart-dispatch-optimizer": {
+      "next": "inventory-demand-planner",
+      "related": "zion-ai-ticket-triage",
+      "pt": {
+        "title": "Escolha do técnico para a visita",
+        "lead": "O Smart Dispatch Optimizer compara habilidades, certificações, histórico no local e tempo de viagem com a janela de atendimento. Elimine primeiro as opções que não atendem aos requisitos do cliente.",
+        "example": "A entrada fecha às 10h. A pessoa mais próxima chega às 9h15, mas não tem a credencial exigida. A outra tem credencial e chega às 9h40. Confirme o acesso e a disponibilidade da segunda antes de propor a visita."
+      },
+      "es": {
+        "title": "Selección del técnico para la visita",
+        "lead": "Smart Dispatch Optimizer compara conocimientos, certificaciones, historial en la sede y tiempo de viaje con la franja de atención. Descarta primero las opciones que incumplen los requisitos del cliente.",
+        "example": "El acceso cierra a las 10 h. La persona más cercana llega a las 9.15, pero carece de la acreditación necesaria. Otra tiene acreditación y llega a las 9.40. Confirma su acceso y disponibilidad antes de proponer la visita."
+      },
+      "fr": {
+        "title": "Choix du technicien pour la visite",
+        "lead": "Smart Dispatch Optimizer compare les compétences, les habilitations, les interventions précédentes sur site et le trajet au créneau convenu. Écartez d’abord les options qui ne répondent pas aux exigences du client.",
+        "example": "L’entrée ferme à 10 h. La personne la plus proche arrive à 9 h 15 sans le badge requis. Une autre dispose du badge et arrive à 9 h 40. Confirmez son accès et sa disponibilité avant de proposer la visite."
+      },
+      "de": {
+        "title": "Fachkraft für den Vor-Ort-Termin auswählen",
+        "lead": "Smart Dispatch Optimizer gleicht Qualifikationen, Zertifikate, frühere Einsätze am Standort und Anfahrtszeit mit dem Zeitfenster ab. Schließen Sie zuerst Optionen aus, die die Kundenanforderungen nicht erfüllen.",
+        "example": "Der Einlass endet um 10 Uhr. Die nächstgelegene Fachkraft wäre um 9.15 Uhr da, hat aber keinen gültigen Ausweis. Eine zweite könnte mit Ausweis um 9.40 Uhr eintreffen. Bestätigen Sie vor dem Terminvorschlag Zutritt und Verfügbarkeit."
+      }
+    },
+    "inventory-demand-planner": {
+      "next": "zion-ai-dispatch-orchestrator",
+      "related": "ticket-triage-ai",
+      "pt": {
+        "title": "Demanda e reposição de estoque",
+        "lead": "O Inventory Demand Planner estima a demanda por código de produto. Compare a previsão de consumo até a próxima entrega com o estoque disponível, descontando as reservas.",
+        "example": "Há 12 leitores em estoque e 5 reservados. Se a previsão até a entrega for de 9 unidades, faltam 2. Confira pedidos em trânsito antes de solicitar a reposição."
+      },
+      "es": {
+        "title": "Demanda y reposición de existencias",
+        "lead": "Inventory Demand Planner estima la demanda por referencia. Compara el consumo previsto hasta la próxima entrega con las unidades disponibles tras descontar las reservas.",
+        "example": "Hay 12 lectores en almacén y 5 reservados. Si se esperan 9 salidas antes de la entrega, faltan 2 unidades. Revisa los pedidos en tránsito antes de solicitar la reposición."
+      },
+      "fr": {
+        "title": "Prévision de la demande et réapprovisionnement",
+        "lead": "Inventory Demand Planner estime la demande par référence. Comparez la consommation prévue avant la prochaine livraison au stock disponible après déduction des réservations.",
+        "example": "Sur 12 lecteurs en stock, 5 sont réservés. Si 9 sont nécessaires avant la prochaine livraison, il en manque 2. Vérifiez les commandes en transit avant de demander un réapprovisionnement."
+      },
+      "de": {
+        "title": "Bedarf und Nachschub planen",
+        "lead": "Inventory Demand Planner schätzt den Bedarf je Artikelnummer. Ziehen Sie Reservierungen vom Bestand ab und vergleichen Sie den verfügbaren Bestand mit dem erwarteten Verbrauch bis zur nächsten Lieferung.",
+        "example": "Von 12 Lesegeräten sind 5 reserviert. Werden vor der nächsten Lieferung 9 benötigt, fehlen 2. Prüfen Sie bereits versandte Bestellungen, bevor Sie Nachschub anfordern."
+      }
+    },
+    "zion-ai-dispatch-orchestrator": {
+      "next": "zion-ai-ticket-triage",
+      "related": "support-copilot-ai",
+      "pt": {
+        "title": "Coordenação da visita técnica",
+        "lead": "O Zion AI Dispatch Orchestrator reúne técnico, peça e horário em um plano de atendimento. Valide o local de entrega, o responsável pelo acesso e a janela de trabalho antes de liberar a saída.",
+        "example": "A visita estava prevista para as 9h, mas a peça chega às 10h30. Combine outro horário com o cliente, confirme o recebimento da peça e confira a aprovação formal e a ordem de compra antes de mobilizar a equipe."
+      },
+      "es": {
+        "title": "Coordinación de la visita técnica",
+        "lead": "Zion AI Dispatch Orchestrator reúne al técnico, la pieza y el horario en un plan de intervención. Verifica el punto de entrega, el responsable del acceso y el horario antes de autorizar la salida.",
+        "example": "La visita estaba prevista para las 9 h, pero la pieza llega a las 10.30. Acuerda otra hora con el cliente, confirma la recepción de la pieza y revisa la aprobación formal y la orden de compra antes del desplazamiento."
+      },
+      "fr": {
+        "title": "Coordination de l’intervention sur site",
+        "lead": "Zion AI Dispatch Orchestrator réunit le technicien, la pièce et le créneau dans un plan d’intervention. Vérifiez le point de livraison, le contact chargé de l’accès et les horaires avant d’autoriser le départ.",
+        "example": "La visite était prévue à 9 h, mais la pièce arrive à 10 h 30. Convenez d’un nouveau créneau avec le client. Confirmez la réception de la pièce, l’accord formel et le bon de commande avant le départ."
+      },
+      "de": {
+        "title": "Vor-Ort-Einsatz koordinieren",
+        "lead": "Zion AI Dispatch Orchestrator stimmt Fachkraft, Ersatzteil und Termin aufeinander ab. Prüfen Sie vor der Freigabe Lieferort, Ansprechpartner für den Zutritt und Zeitfenster.",
+        "example": "Der Termin war für 9 Uhr geplant, das Ersatzteil trifft aber um 10.30 Uhr ein. Vereinbaren Sie einen neuen Termin. Prüfen Sie vor der Abfahrt Wareneingang, formelle Freigabe und Bestellung des Kunden."
+      }
+    }
+  },
+  "calculator": {
+    "pt": {
+      "tickets": "Chamados abertos",
+      "staff": "Técnicos disponíveis",
+      "hours": "Média de horas por chamado",
+      "calculate": "Calcular",
+      "load": "Carga em relação à capacidade",
+      "risk": "Índice de risco em 7 dias",
+      "low": "Manter a operação normal.",
+      "medium": "Redistribuir as filas e acompanhar os chamados mais antigos.",
+      "high": "Avaliar dois reforços, escalar os chamados P1 e adiar mudanças sem urgência.",
+      "error": "Use um número inteiro de chamados a partir de zero, pelo menos um técnico e duração positiva.",
+      "reset": "Repor exemplo"
+    },
+    "es": {
+      "tickets": "Incidencias abiertas",
+      "staff": "Técnicos disponibles",
+      "hours": "Horas medias por incidencia",
+      "calculate": "Calcular",
+      "load": "Carga respecto a la capacidad",
+      "risk": "Índice de riesgo a 7 días",
+      "low": "Mantener la operación habitual.",
+      "medium": "Redistribuir las colas y vigilar las incidencias más antiguas.",
+      "high": "Evaluar dos refuerzos, escalar los casos P1 y aplazar los cambios no urgentes.",
+      "error": "Introduce un número entero de incidencias desde cero, al menos un técnico y una duración positiva.",
+      "reset": "Restaurar ejemplo"
+    },
+    "fr": {
+      "tickets": "Tickets ouverts",
+      "staff": "Techniciens disponibles",
+      "hours": "Durée moyenne par ticket en heures",
+      "calculate": "Calculer",
+      "load": "Charge par rapport à la capacité",
+      "risk": "Indice de risque sur 7 jours",
+      "low": "Maintenir le fonctionnement habituel.",
+      "medium": "Rééquilibrer les files et surveiller les tickets les plus anciens.",
+      "high": "Envisager deux renforts, signaler les tickets P1 au niveau supérieur et reporter les changements non urgents.",
+      "error": "Indiquez un nombre entier de tickets à partir de zéro, au moins un technicien et une durée positive.",
+      "reset": "Rétablir l’exemple"
+    },
+    "de": {
+      "tickets": "Offene Tickets",
+      "staff": "Verfügbare Fachkräfte",
+      "hours": "Stunden je Ticket im Mittel",
+      "calculate": "Berechnen",
+      "load": "Last im Verhältnis zur Kapazität",
+      "risk": "Risikoindex für 7 Tage",
+      "low": "Regelbetrieb fortführen.",
+      "medium": "Warteschlangen neu verteilen und ältere Tickets beobachten.",
+      "high": "Zwei zusätzliche Kräfte erwägen, P1-Tickets eskalieren und nicht dringende Änderungen verschieben.",
+      "error": "Geben Sie eine ganze Ticketzahl ab null, mindestens eine Fachkraft und eine positive Dauer ein.",
+      "reset": "Beispiel zurücksetzen"
+    }
+  }
+}
