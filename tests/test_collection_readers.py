@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CODES = ('en', 'pt', 'es', 'fr', 'de')
 BASE = '/zion-app-network/'
 DATA = {name: json.loads((ROOT / '_data' / (name + '.json')).read_text())
-        for name in ('guide-ui', 'collection_index', 'reading_notes', 'field_calculators', 'project_topics')}
+        for name in ('guide-ui', 'collection_index', 'reading_notes', 'field_calculators', 'project_topics',
+                     'practice_cases', 'practice_ui', 'sectors')}
 TEMPLATE = Environment().from_string((ROOT / '_layouts/collection_reader.html').read_text())
 
 
@@ -41,6 +42,8 @@ class ReaderTests(unittest.TestCase):
                 self.assertIn(f'<html lang="{lang}">', html)
                 self.assertIn(notes[key][code], unescape(html))
                 self.assertIn(row['practice'][code]['answer'], unescape(html))
+                quiz = DATA['practice_cases'][key]['topic']
+                self.assertIn(f'{BASE}practice/{quiz}-{code}.html#{key}', page.links)
                 self.assertEqual(html.count('rel="alternate"'), 6)
                 self.assertEqual(html.count('aria-current="page"'), 1)
                 for other in CODES:
