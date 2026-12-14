@@ -39,6 +39,20 @@ for (const { code, file } of data.languages) {
     assert.equal(links[0].hash, section.id);
     assert.equal(result.strong.textContent, copy.spare.replace('{n}', 10));
     assert.equal(elements.progress.value, 110);
+    // FS-24 keeps the same scope and adds 15 minutes for a second scan.
+    fields[3].value = '30';
+    events.input();
+    assert.equal(result.strong.textContent, copy.over.replace('{n}', 5));
+    assert.equal(result.span.textContent, copy.total.replace('{total}', 125).replace('{window}', 120));
+    events.click();
+    assert.equal(fields[3].value, '15');
+    const prefix = code === 'en' ? '' : '/' + code;
+    const scenario = page.split('<aside class="visit-case"')[1].split('</aside>')[0];
+    assert.match(scenario, /FS-24.*15.*30.*125.*120/);
+    assert.deepEqual([...scenario.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+      ['site-survey-brief', 'spare-parts-matcher', 'rma-tracker'].map(slug =>
+        prefix + '/zion-ai-' + slug + '/#task-example'));
+
     for (const [value, state] of [[110, 'exact'], [85, 'over'], [1440, 'spare'],
       [0, 'invalid'], [1441, 'invalid'], [-1, 'invalid'], ['', 'invalid'], [2.5, 'invalid']]) {
       fields[0].value = value;

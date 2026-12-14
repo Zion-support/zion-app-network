@@ -29,6 +29,10 @@
 .visit-result output[data-state=exact] strong{color:var(--focus)}
 .visit-result progress{width:100%;height:14px;accent-color:var(--accent)}
 .visit-result output[data-state=over]+progress{accent-color:#fda4af}
+.visit-case{margin-top:1.25rem;border-top:1px solid #3a4b69;padding-top:1.25rem;overflow-wrap:anywhere}
+.visit-case h3{margin:0;font-size:1.2rem}
+.visit-case p{max-width:70ch;margin:.5rem 0}
+.visit-case nav a{max-width:100%;text-decoration:underline;text-underline-offset:.2em}
 .visit-planner nav{gap:4px 24px}
 .visit-planner nav a{padding-inline:0;font-weight:650}
 @media(max-width:540px){.visit-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.visit-fields label:first-child{grid-column:1/-1}}
