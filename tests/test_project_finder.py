@@ -63,6 +63,16 @@ class Finder(unittest.TestCase):
                 self.assertEqual(item[code]['url'], url)
                 self.assertEqual(item[code]['lang'], DATA['guide-ui'][code]['lang'])
 
+    def test_spend_analyzer(self):
+        item = DATA['project_map']['finops-spend-analyzer']
+        self.assertTrue(item['example'])
+        i, j = item['ref']
+        record = DATA['collection_index'][i]['projects'][j]
+        for locale, metadata in DATA['guide-ui'].items():
+            suffix = '' if locale == 'pt' else locale + '/'
+            self.assertEqual(record[locale]['url'], '/finops-spend-analyzer/' + suffix)
+            self.assertEqual(record[locale]['lang'], metadata['lang'])
+
     def test_all_editions(self):
         template = Environment().from_string((ROOT / '_layouts/project_finder.html').read_text())
         rows = DATA['collection_index']
@@ -75,7 +85,7 @@ class Finder(unittest.TestCase):
                 self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
                 self.assertEqual(len(parsed.projects), 478)
                 self.assertEqual(len(set(parsed.projects.values())), 478)
-                self.assertEqual(sum('/lab/' not in link for link in parsed.examples), 73 + len(DATA['project_briefs']['items']))
+                self.assertEqual(sum("/lab/" not in link for link in parsed.examples), 74 + len(DATA["project_briefs"]["items"]))
                 self.assertEqual(sum('/lab/' in link for link in parsed.examples), 24)
                 self.assertIn(f'<html lang="{ui["lang"]}">', html)
                 self.assertIn(f'https://ziontechgroup.com/zion-app-network/{path}', html)

@@ -75,7 +75,7 @@ def build(out):
     # Preserve display order explicitly. Each project has a permanent fragment
     # and a next link, even with scripting disabled.
     from operations_tools.phrases import SLUGS
-    for slug in SLUGS.values():
+    for slug in (*SLUGS.values(), 'finops-spend-analyzer'):
         profiles[slug]['example'] = True
     order = list(profiles)
     for index, record in enumerate(profiles.values()):
