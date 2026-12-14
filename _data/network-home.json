@@ -100,7 +100,8 @@
       "visit_brief": "/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/zion-ai-rma-tracker/#task-example",
-      "pilot_planner": "/en/automation-pilot-planner/"
+      "pilot_planner": "/en/automation-pilot-planner/",
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26.html"
     },
     "pt": {
       "home": "/pt/",
@@ -139,7 +140,8 @@
       "visit_brief": "/pt/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/pt/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/pt/zion-ai-rma-tracker/#task-example",
-      "pilot_planner": "/automation-pilot-planner/"
+      "pilot_planner": "/automation-pilot-planner/",
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26-pt.html"
     },
     "es": {
       "home": "/es/",
@@ -178,7 +180,8 @@
       "visit_brief": "/es/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/es/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/es/zion-ai-rma-tracker/#task-example",
-      "pilot_planner": "/es/automation-pilot-planner/"
+      "pilot_planner": "/es/automation-pilot-planner/",
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26-es.html"
     },
     "fr": {
       "home": "/fr/",
@@ -217,7 +220,8 @@
       "visit_brief": "/fr/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/fr/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/fr/zion-ai-rma-tracker/#task-example",
-      "pilot_planner": "/fr/automation-pilot-planner/"
+      "pilot_planner": "/fr/automation-pilot-planner/",
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26-fr.html"
     },
     "de": {
       "home": "/de/",
@@ -256,7 +260,8 @@
       "visit_brief": "/de/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/de/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/de/zion-ai-rma-tracker/#task-example",
-      "pilot_planner": "/de/automation-pilot-planner/"
+      "pilot_planner": "/de/automation-pilot-planner/",
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26-de.html"
     }
   },
   "locales": {
@@ -374,6 +379,13 @@
       "resources_title": "Keep the next step connected.",
       "resources_intro": "Use these resources to carry scope, assumptions and evidence from planning to a clear handoff.",
       "resources": [
+        {
+          "id": "field-decisions",
+          "route": "field_decisions",
+          "title": "Six decisions on a field visit",
+          "description": "Follow a barcode scanner fault from the first ticket to the time review. Check what is missing at each step before moving on.",
+          "label": "What needs confirmation?"
+        },
         {
           "id": "practical-apps-showcase",
           "title": "Explore the Zion apps network by goal",
@@ -655,6 +667,13 @@
       "resources_intro": "Use estes recursos para levar escopo, premissas e evidências do planejamento a uma passagem clara de responsabilidades.",
       "resources": [
         {
+          "id": "field-decisions",
+          "route": "field_decisions",
+          "title": "Uma visita técnica em seis decisões",
+          "description": "Acompanhe a falha de um leitor de código de barras, do primeiro chamado à conferência das horas. Em cada etapa, identifique o que falta antes de avançar.",
+          "label": "O que precisa de confirmação?"
+        },
+        {
           "id": "practical-apps-showcase",
           "title": "Explore a rede de apps da Zion por objetivo",
           "description": "Prepare um atendimento de campo, simule custos de nuvem ou compare um app de IA com seis recursos práticos e cinco versões completas de idioma.",
@@ -934,6 +953,13 @@
       "resources_title": "Mantenga conectados los siguientes pasos.",
       "resources_intro": "Use estos recursos para trasladar alcance, supuestos y evidencias desde la planificación hasta un traspaso claro.",
       "resources": [
+        {
+          "id": "field-decisions",
+          "route": "field_decisions",
+          "title": "Una visita técnica en seis decisiones",
+          "description": "Sigue la avería de un lector de códigos de barras desde el primer aviso hasta la revisión de horas. Comprueba qué falta en cada etapa antes de avanzar.",
+          "label": "¿Qué falta por confirmar?"
+        },
         {
           "id": "practical-apps-showcase",
           "title": "Explore la red de apps de Zion según su objetivo",
@@ -1215,6 +1241,13 @@
       "resources_intro": "Utilisez ces ressources pour conserver périmètre, hypothèses et preuves, de la préparation à une transmission claire.",
       "resources": [
         {
+          "id": "field-decisions",
+          "route": "field_decisions",
+          "title": "Une intervention en six décisions",
+          "description": "Suivez la panne d’un lecteur de codes-barres du premier signalement au contrôle des heures. À chaque étape, repérez les informations manquantes avant de poursuivre.",
+          "label": "Que faut-il confirmer ?"
+        },
+        {
           "id": "practical-apps-showcase",
           "title": "Explorez le réseau d’apps Zion selon votre objectif",
           "description": "Préparez une intervention, estimez les coûts cloud ou comparez une app d’IA grâce à six ressources pratiques et cinq versions linguistiques complètes.",
@@ -1494,6 +1527,13 @@
       "resources_title": "Verbinden Sie die nächsten Schritte.",
       "resources_intro": "Führen Sie Umfang, Annahmen und Nachweise mit diesen Ressourcen von der Planung bis zu einer klaren Übergabe weiter.",
       "resources": [
+        {
+          "id": "field-decisions",
+          "route": "field_decisions",
+          "title": "Sechs Entscheidungen bei einem Vor-Ort-Einsatz",
+          "description": "Verfolgen Sie den Ausfall eines Barcodescanners von der ersten Meldung bis zur Zeitprüfung. Klären Sie bei jedem Schritt, welche Angaben fehlen.",
+          "label": "Was muss bestätigt werden?"
+        },
         {
           "id": "practical-apps-showcase",
           "title": "Das Zion-App-Netzwerk nach Ihrem Ziel erkunden",
