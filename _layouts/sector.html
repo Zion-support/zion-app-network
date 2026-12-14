@@ -1,0 +1,75 @@
+{% assign code = page.locale %}
+{% assign ui = site.data.guide-ui[code] %}
+{% assign copy = site.data.practice_ui[code] %}
+{% assign guide = site.data.sectors[page.sector] %}
+{% assign quiz = site.data.practice_cases[guide.key] %}
+{% assign base = '/zion-app-network/' %}
+{% assign origin = 'https://ziontechgroup.com/zion-app-network/' %}
+{% assign locales = 'en,pt,es,fr,de' | split: ',' %}
+<!doctype html>
+<html lang="{{ ui.lang }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ guide.title[code] | escape }} | Zion Tech Group</title>
+<meta name="description" content="{{ guide.intro[code] | escape }}">
+<link rel="canonical" href="{{ origin }}{{ guide.paths[code] }}">
+{% for c in locales %}<link rel="alternate" hreflang="{{ site.data.guide-ui[c].lang }}" href="{{ origin }}{{ guide.paths[c] }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ origin }}{{ guide.paths.en }}">
+<link rel="stylesheet" href="{{ base }}assets/network-guides.css">
+</head>
+<body>
+<a class="skip" href="#content">{{ ui.skip | escape }}</a>
+<header>
+<div class="wrap top"><a class="brand" href="/{{ code }}/">Zion Tech Group</a>
+<nav aria-label="{{ ui.directory | escape }}">
+<a href="{{ base }}{{ copy.entrance }}">{{ ui.directory | escape }}</a>
+<a href="{{ copy.catalog }}">{{ ui.catalog | escape }}</a>
+<a href="{{ copy.discovery }}">{{ ui.discovery | escape }}</a>
+</nav></div>
+<nav class="wrap languages" aria-label="{{ ui.languages | escape }}">
+{% for c in locales %}{% assign language = site.data.guide-ui[c] %}
+<a href="{{ base }}{{ guide.paths[c] }}" lang="{{ language.lang }}" hreflang="{{ language.lang }}"{% if code == c %} aria-current="page"{% endif %}>{{ language.name }}</a>
+{% endfor %}</nav></header>
+<main id="content" class="wrap" tabindex="-1">
+<div class="hero"><p class="eyebrow">{{ ui.guide | escape }}</p>
+<h1>{{ guide.title[code] | escape }}</h1>
+<p class="lead">{{ guide.intro[code] | escape }}</p></div>
+<section class="example" aria-labelledby="proof-title">
+<h2 id="proof-title">{{ ui.example | escape }}</h2>
+<p>{{ guide.example[code] | escape }}</p>
+<p>{{ guide.review[code] | escape }}</p>
+<div class="actions">
+<a class="button" href="{{ base }}practice/{{ quiz.topic }}-{{ code }}.html#{{ guide.key }}">{{ copy.open | escape }} →</a>
+<a href="{{ base }}read/{{ code }}/{{ guide.key }}.html">{{ site.data.field_calculators[code].ui.read | escape }}</a>
+</div></section>
+<section class="section" aria-labelledby="apps-title">
+<h2 id="apps-title">{{ ui.resources | escape }}</h2>
+<p class="section-intro">{{ site.data.field_calculators[code].ui.note | escape }}</p>
+<div class="grid">
+{% if page.sector == 'clinic' %}
+{% assign visit = site.data.field-visit %}
+{% for slug in visit.order %}{% assign i = forloop.index0 %}
+<article class="card"><h3>{{ visit.locales[code].cards[i].title | escape }}</h3>
+<div class="card-links"><a href="/{{ slug }}/{% unless code == 'en' %}{{ code }}/{% endunless %}" hreflang="{{ ui.lang }}">{{ ui.open | escape }} · {{ code | upcase }}</a>
+<a href="https://github.com/Zion-support/{{ slug }}" hreflang="en">GitHub · EN</a></div></article>
+{% endfor %}{% endif %}
+{% for link in guide.links %}
+<article class="card"><h3>{% if code == 'en' %}{{ link.name | escape }}{% else %}{{ link.localized[code] | escape }}{% endif %}</h3>
+<div class="card-links"><a href="{{ link.url }}" hreflang="en"><span lang="en">{{ link.name | escape }} · EN</span></a></div></article>
+{% endfor %}
+</div></section>
+<nav class="related" aria-label="{{ ui.related | escape }}">
+{% for pair in site.data.sectors %}{% assign other = pair[1] %}{% unless pair[0] == page.sector %}
+<a href="{{ base }}{{ other.paths[code] }}">{{ other.title[code] | escape }} →</a>
+{% endunless %}{% endfor %}
+</nav>
+<div class="actions">
+{% if page.sector == 'audit' %}<a href="{{ base }}app-network-governance-trust-2026{% unless code == 'en' %}-{{ code }}{% endunless %}.html">{{ site.data.collection_index[1].titles[code] | escape }}</a>{% endif %}
+<a href="{{ base }}app-to-pilot-paths-2026{% unless code == 'en' %}-{% if code == 'pt' %}pt-br{% else %}{{ code }}{% endif %}{% endunless %}.html">{{ ui.steps | escape }}</a>
+<a href="{{ base }}practice/{{ quiz.topic }}-{{ code }}.html#topics">{{ copy.choose | escape }}</a>
+</div></main>
+<footer><div class="wrap"><p>{{ copy.note | escape }}</p><nav aria-label="{{ ui.home | escape }}">
+<a href="/{{ code }}/">{{ ui.home | escape }}</a><a href="{{ copy.discovery }}">{{ ui.discovery | escape }}</a>
+<a href="https://github.com/Zion-support/zion-app-network" hreflang="en">{{ ui.source | escape }} · EN</a>
+</nav></div></footer>
+</body></html>

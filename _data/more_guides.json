@@ -1,0 +1,1187 @@
+{
+  "groups": [
+    {
+      "title": {
+        "en": "Field services and suppliers",
+        "pt": "Campo e fornecedores",
+        "es": "Campo y proveedores",
+        "fr": "Interventions et fournisseurs",
+        "de": "Außendienst und Lieferanten"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Voice support for field teams",
+            "pt": "Atendimento por voz em campo",
+            "es": "Asistencia por voz en campo",
+            "fr": "Assistance vocale sur site",
+            "de": "Sprachdienste im Außendienst"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-voice-field-2026.html",
+            "pt": "/zion-app-network/app-network-voice-field-2026-pt.html",
+            "es": "/zion-app-network/app-network-voice-field-2026-es.html",
+            "fr": "/zion-app-network/app-network-voice-field-2026-fr.html",
+            "de": "/zion-app-network/app-network-voice-field-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Field services and revenue",
+            "pt": "Serviços de campo e receita",
+            "es": "Servicios de campo e ingresos",
+            "fr": "Interventions et revenus",
+            "de": "Außendienst und Umsatz"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch33-sept25.html",
+            "pt": "/zion-app-network/app-network-batch33-sept25-pt.html",
+            "es": "/zion-app-network/app-network-batch33-sept25-es.html",
+            "fr": "/zion-app-network/app-network-batch33-sept25-fr.html",
+            "de": "/zion-app-network/app-network-batch33-sept25-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Product content and scheduling",
+            "pt": "Conteúdo de produto e agenda",
+            "es": "Contenido de producto y agenda",
+            "fr": "Fiches produit et planning",
+            "de": "Produkttexte und Termine"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch31-sept24.html",
+            "pt": "/zion-app-network/app-network-batch31-sept24-pt.html",
+            "es": "/zion-app-network/app-network-batch31-sept24-es.html",
+            "fr": "/zion-app-network/app-network-batch31-sept24-fr.html",
+            "de": "/zion-app-network/app-network-batch31-sept24-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Operations and site visits",
+            "pt": "Operações e visitas técnicas",
+            "es": "Operaciones y visitas técnicas",
+            "fr": "Opérations et interventions",
+            "de": "Betrieb und Vor-Ort-Termine"
+          },
+          "href": {
+            "en": "/zion-app-network/operations-field-guides.html#en",
+            "pt": "/zion-app-network/operations-field-guides.html#pt",
+            "es": "/zion-app-network/operations-field-guides.html#es",
+            "fr": "/zion-app-network/operations-field-guides.html#fr",
+            "de": "/zion-app-network/operations-field-guides.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "Visit records",
+            "pt": "Registros da visita",
+            "es": "Registros de la visita",
+            "fr": "Justificatifs de visite",
+            "de": "Einsatznachweise"
+          },
+          "href": {
+            "en": "/zion-app-network/field-evidence-languages.html#en",
+            "pt": "/zion-app-network/field-evidence-languages.html#pt",
+            "es": "/zion-app-network/field-evidence-languages.html#es",
+            "fr": "/zion-app-network/field-evidence-languages.html#fr",
+            "de": "/zion-app-network/field-evidence-languages.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "Supplier coverage",
+            "pt": "Cobertura de fornecedores",
+            "es": "Cobertura de proveedores",
+            "fr": "Couverture des fournisseurs",
+            "de": "Einsatzgebiete der Anbieter"
+          },
+          "href": {
+            "en": "/zion-app-network/supplier-coverage.html#en",
+            "pt": "/zion-app-network/supplier-coverage.html#pt",
+            "es": "/zion-app-network/supplier-coverage.html#es",
+            "fr": "/zion-app-network/supplier-coverage.html#fr",
+            "de": "/zion-app-network/supplier-coverage.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "Supplier records",
+            "pt": "Documentação do fornecedor",
+            "es": "Documentos del proveedor",
+            "fr": "Justificatifs du fournisseur",
+            "de": "Lieferantennachweise"
+          },
+          "href": {
+            "en": "/zion-app-network/supplier-evidence.html#en",
+            "pt": "/zion-app-network/supplier-evidence.html#pt",
+            "es": "/zion-app-network/supplier-evidence.html#es",
+            "fr": "/zion-app-network/supplier-evidence.html#fr",
+            "de": "/zion-app-network/supplier-evidence.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "Planning and approvals",
+            "pt": "Planejamento e aprovações",
+            "es": "Planificación y aprobaciones",
+            "fr": "Planification et validations",
+            "de": "Planung und Freigaben"
+          },
+          "href": {
+            "en": "/zion-app-network/task-paths.html#en",
+            "pt": "/zion-app-network/task-paths.html#pt",
+            "es": "/zion-app-network/task-paths.html#es",
+            "fr": "/zion-app-network/task-paths.html#fr",
+            "de": "/zion-app-network/task-paths.html#de"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Service and sales",
+        "pt": "Atendimento e vendas",
+        "es": "Atención y ventas",
+        "fr": "Service client et ventes",
+        "de": "Kundendienst und Vertrieb"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Review a support ticket",
+            "pt": "Revisar um chamado",
+            "es": "Revisar una incidencia",
+            "fr": "Examiner un ticket",
+            "de": "Supportticket prüfen"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-customer-support-2026.html",
+            "pt": "/zion-app-network/app-network-ai-customer-support-2026-pt.html",
+            "es": "/zion-app-network/app-network-ai-customer-support-2026-es.html",
+            "fr": "/zion-app-network/app-network-ai-customer-support-2026-fr.html",
+            "de": "/zion-app-network/app-network-ai-customer-support-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Ticket tools",
+            "pt": "Ferramentas de chamados",
+            "es": "Herramientas de soporte",
+            "fr": "Outils de gestion des tickets",
+            "de": "Werkzeuge für Tickets"
+          },
+          "href": {
+            "en": "/zion-app-network/ticket-support.html#en",
+            "pt": "/zion-app-network/ticket-support.html#pt",
+            "es": "/zion-app-network/ticket-support.html#es",
+            "fr": "/zion-app-network/ticket-support.html#fr",
+            "de": "/zion-app-network/ticket-support.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "Voice and messaging",
+            "pt": "Voz e mensagens",
+            "es": "Voz y mensajes",
+            "fr": "Voix et messagerie",
+            "de": "Sprache und Nachrichten"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-voice-omnichannel-2026.html",
+            "pt": "/zion-app-network/app-network-ai-voice-omnichannel-2026-pt.html",
+            "es": "/zion-app-network/app-network-ai-voice-omnichannel-2026-es.html",
+            "fr": "/zion-app-network/app-network-ai-voice-omnichannel-2026-fr.html",
+            "de": "/zion-app-network/app-network-ai-voice-omnichannel-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Customer retention",
+            "pt": "Retenção de clientes",
+            "es": "Retención de clientes",
+            "fr": "Fidélisation",
+            "de": "Kundenbindung"
+          },
+          "href": {
+            "de": "/zion-app-network/app-network-customer-success-suite-2026-de.html",
+            "en": "/zion-app-network/app-network-customer-success-suite-2026.html",
+            "pt": "/zion-app-network/app-network-customer-success-suite-2026-pt.html",
+            "es": "/zion-app-network/app-network-customer-success-suite-2026-es.html",
+            "fr": "/zion-app-network/app-network-customer-success-suite-2026-fr.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Sales outreach",
+            "pt": "Prospecção comercial",
+            "es": "Prospección comercial",
+            "fr": "Prospection commerciale",
+            "de": "Kundenansprache"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-sales-outreach-2026.html",
+            "pt": "/zion-app-network/app-network-ai-sales-outreach-2026-pt.html",
+            "es": "/zion-app-network/app-network-ai-sales-outreach-2026-es.html",
+            "fr": "/zion-app-network/app-network-ai-sales-outreach-2026-fr.html",
+            "de": "/zion-app-network/app-network-ai-sales-outreach-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Lead qualification",
+            "pt": "Qualificação de contatos",
+            "es": "Calificación de contactos",
+            "fr": "Qualification des prospects",
+            "de": "Interessenten qualifizieren"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-sdr-multi-agent-2026.html",
+            "pt": "/zion-app-network/app-network-ai-sdr-multi-agent-2026-pt.html",
+            "es": "/zion-app-network/app-network-ai-sdr-multi-agent-2026-es.html",
+            "fr": "/zion-app-network/app-network-ai-sdr-multi-agent-2026-fr.html",
+            "de": "/zion-app-network/app-network-ai-sdr-multi-agent-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Sales opportunities",
+            "pt": "Oportunidades de venda",
+            "es": "Oportunidades de venta",
+            "fr": "Opportunités commerciales",
+            "de": "Verkaufschancen"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-sales-leadgen-2026.html",
+            "pt": "/zion-app-network/app-network-sales-leadgen-2026-pt.html",
+            "es": "/zion-app-network/app-network-sales-leadgen-2026-es.html",
+            "fr": "/zion-app-network/app-network-sales-leadgen-2026-fr.html",
+            "de": "/zion-app-network/app-network-sales-leadgen-2026-de.html"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "AI and technology",
+        "pt": "IA e tecnologia",
+        "es": "IA y tecnología",
+        "fr": "IA et technologie",
+        "de": "KI und Technik"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Agent marketplace",
+            "pt": "Catálogo de agentes",
+            "es": "Catálogo de agentes",
+            "fr": "Catalogue d’agents",
+            "de": "Agentenkatalog"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-agent-marketplace-2026.html",
+            "pt": "/zion-app-network/app-network-agent-marketplace-2026-pt.html",
+            "es": "/zion-app-network/app-network-agent-marketplace-2026-es.html",
+            "fr": "/zion-app-network/app-network-agent-marketplace-2026-fr.html",
+            "de": "/zion-app-network/app-network-agent-marketplace-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Choose AI tools",
+            "pt": "Escolha de ferramentas de IA",
+            "es": "Selección de herramientas de IA",
+            "fr": "Choix d’outils d’IA",
+            "de": "KI-Werkzeuge auswählen"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-stack-matcher-2026.html",
+            "pt": "/zion-app-network/app-network-ai-stack-matcher-2026-pt.html",
+            "es": "/zion-app-network/app-network-ai-stack-matcher-2026-es.html",
+            "fr": "/zion-app-network/app-network-ai-stack-matcher-2026-fr.html",
+            "de": "/zion-app-network/app-network-ai-stack-matcher-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "AI reliability",
+            "pt": "Confiabilidade da IA",
+            "es": "Fiabilidad de la IA",
+            "fr": "Fiabilité de l’IA",
+            "de": "Zuverlässigkeit von KI"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-observability-reliability.html",
+            "pt": "/zion-app-network/app-network-ai-observability-reliability-pt-br.html",
+            "es": "/zion-app-network/app-network-ai-observability-reliability-es.html",
+            "fr": "/zion-app-network/app-network-ai-observability-reliability-fr.html",
+            "de": "/zion-app-network/app-network-ai-observability-reliability-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Data analysis",
+            "pt": "Análise de dados",
+            "es": "Análisis de datos",
+            "fr": "Analyse des données",
+            "de": "Datenanalyse"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-data-analytics-2026.html",
+            "pt": "/zion-app-network/app-network-ai-data-analytics-2026-pt.html",
+            "es": "/zion-app-network/app-network-ai-data-analytics-2026-es.html",
+            "fr": "/zion-app-network/app-network-ai-data-analytics-2026-fr.html",
+            "de": "/zion-app-network/app-network-ai-data-analytics-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Platform operations",
+            "pt": "Operação de plataformas",
+            "es": "Operaciones de plataforma",
+            "fr": "Exploitation des plateformes",
+            "de": "Plattformbetrieb"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-ops-platform-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-ops-platform-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-ops-platform-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-ops-platform-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-ops-platform-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Implementation resources",
+            "pt": "Recursos para implementação",
+            "es": "Recursos de implementación",
+            "fr": "Ressources de mise en œuvre",
+            "de": "Hilfen zur Einführung"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-implementation-vault-2026.html",
+            "pt": "/zion-app-network/app-network-implementation-vault-2026-pt.html",
+            "es": "/zion-app-network/app-network-implementation-vault-2026-es.html",
+            "fr": "/zion-app-network/app-network-implementation-vault-2026-fr.html",
+            "de": "/zion-app-network/app-network-implementation-vault-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Development tools",
+            "pt": "Ferramentas de desenvolvimento",
+            "es": "Herramientas de desarrollo",
+            "fr": "Outils de développement",
+            "de": "Entwicklungswerkzeuge"
+          },
+          "href": {
+            "en": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#en",
+            "pt": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#pt",
+            "es": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#es",
+            "fr": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#fr",
+            "de": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#de"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Pilots, costs and reporting",
+        "pt": "Pilotos, custos e relatórios",
+        "es": "Pilotos, costes e informes",
+        "fr": "Pilotes, coûts et rapports",
+        "de": "Pilotprojekte, Kosten und Berichte"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "First Discovery project",
+            "pt": "Primeiro projeto com Discovery",
+            "es": "Primer proyecto con Discovery",
+            "fr": "Premier projet avec Discovery",
+            "de": "Erstes Discovery-Projekt"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-oct06-discovery.html",
+            "pt": "/zion-app-network/app-network-oct06-discovery.pt.html",
+            "es": "/zion-app-network/app-network-oct06-discovery.es.html",
+            "fr": "/zion-app-network/app-network-oct06-discovery.fr.html",
+            "de": "/zion-app-network/app-network-oct06-discovery.de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "30-day plan",
+            "pt": "Plano de 30 dias",
+            "es": "Plan de 30 días",
+            "fr": "Plan sur 30 jours",
+            "de": "30-Tage-Plan"
+          },
+          "href": {
+            "en": "/zion-app-network/pilot-planner-languages.html#en",
+            "pt": "/zion-app-network/pilot-planner-languages.html#pt",
+            "es": "/zion-app-network/pilot-planner-languages.html#es",
+            "fr": "/zion-app-network/pilot-planner-languages.html#fr",
+            "de": "/zion-app-network/pilot-planner-languages.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "Return on investment",
+            "pt": "Retorno do investimento",
+            "es": "Retorno de la inversión",
+            "fr": "Retour sur investissement",
+            "de": "Kapitalrendite"
+          },
+          "href": {
+            "en": "/zion-app-network/roi-calculator-languages.html#en",
+            "pt": "/zion-app-network/roi-calculator-languages.html#pt",
+            "es": "/zion-app-network/roi-calculator-languages.html#es",
+            "fr": "/zion-app-network/roi-calculator-languages.html#fr",
+            "de": "/zion-app-network/roi-calculator-languages.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "Software subscriptions",
+            "pt": "Assinaturas de software",
+            "es": "Suscripciones de software",
+            "fr": "Abonnements logiciels",
+            "de": "Softwareabonnements"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-saas-optimization-2026.html",
+            "pt": "/zion-app-network/app-network-saas-optimization-2026-pt.html",
+            "es": "/zion-app-network/app-network-saas-optimization-2026-es.html",
+            "fr": "/zion-app-network/app-network-saas-optimization-2026-fr.html",
+            "de": "/zion-app-network/app-network-saas-optimization-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "FinOps pilot",
+            "pt": "Piloto de FinOps",
+            "es": "Piloto de FinOps",
+            "fr": "Pilote FinOps",
+            "de": "FinOps-Pilotprojekt"
+          },
+          "href": {
+            "en": "/zion-app-network/finops-pilot-path.html",
+            "pt": "/zion-app-network/finops-pilot-path.pt-br.html",
+            "es": "/zion-app-network/finops-pilot-path.es.html",
+            "fr": "/zion-app-network/finops-pilot-path.fr.html",
+            "de": "/zion-app-network/finops-pilot-path.de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Reporting resources",
+            "pt": "Recursos para relatórios",
+            "es": "Recursos para informes",
+            "fr": "Outils de reporting",
+            "de": "Berichtswesen"
+          },
+          "href": {
+            "en": "/zion-app-network/reporting-resources.html#en",
+            "pt": "/zion-app-network/reporting-resources.html#pt",
+            "es": "/zion-app-network/reporting-resources.html#es",
+            "fr": "/zion-app-network/reporting-resources.html#fr",
+            "de": "/zion-app-network/reporting-resources.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence before expansion",
+            "pt": "Evidências antes da expansão",
+            "es": "Evidencias antes de ampliar",
+            "fr": "Justificatifs avant extension",
+            "de": "Nachweise vor der Ausweitung"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-merged-release-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-merged-release-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-merged-release-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-merged-release-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-merged-release-2026-showcase-de.html"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Industries and people",
+        "pt": "Setores e equipes",
+        "es": "Sectores y equipos",
+        "fr": "Secteurs et équipes",
+        "de": "Branchen und Teams"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Construction and real estate",
+            "pt": "Construção e imóveis",
+            "es": "Construcción e inmuebles",
+            "fr": "Construction et immobilier",
+            "de": "Bau und Immobilien"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch106-oct06.html",
+            "pt": "/zion-app-network/app-network-batch106-oct06-pt.html",
+            "es": "/zion-app-network/app-network-batch106-oct06-es.html",
+            "fr": "/zion-app-network/app-network-batch106-oct06-fr.html",
+            "de": "/zion-app-network/app-network-batch106-oct06-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Agriculture and food",
+            "pt": "Agricultura e alimentos",
+            "es": "Agricultura y alimentación",
+            "fr": "Agriculture et alimentation",
+            "de": "Landwirtschaft und Lebensmittel"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch111-oct07.html",
+            "pt": "/zion-app-network/app-network-batch111-oct07-pt.html",
+            "es": "/zion-app-network/app-network-batch111-oct07-es.html",
+            "fr": "/zion-app-network/app-network-batch111-oct07-fr.html",
+            "de": "/zion-app-network/app-network-batch111-oct07-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Telecommunications",
+            "pt": "Telecomunicações",
+            "es": "Telecomunicaciones",
+            "fr": "Télécommunications",
+            "de": "Telekommunikation"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch112-oct07.html",
+            "pt": "/zion-app-network/app-network-batch112-oct07-pt.html",
+            "es": "/zion-app-network/app-network-batch112-oct07-es.html",
+            "fr": "/zion-app-network/app-network-batch112-oct07-fr.html",
+            "de": "/zion-app-network/app-network-batch112-oct07-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Insurance",
+            "pt": "Seguros",
+            "es": "Seguros",
+            "fr": "Assurance",
+            "de": "Versicherungen"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch113-oct07.html",
+            "pt": "/zion-app-network/app-network-batch113-oct07-pt.html",
+            "es": "/zion-app-network/app-network-batch113-oct07-es.html",
+            "fr": "/zion-app-network/app-network-batch113-oct07-fr.html",
+            "de": "/zion-app-network/app-network-batch113-oct07-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Sports and venues",
+            "pt": "Esportes e arenas",
+            "es": "Deportes y recintos",
+            "fr": "Sports et stades",
+            "de": "Sport und Arenen"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch98-oct06.html",
+            "pt": "/zion-app-network/app-network-batch98-oct06-pt.html",
+            "es": "/zion-app-network/app-network-batch98-oct06-es.html",
+            "fr": "/zion-app-network/app-network-batch98-oct06-fr.html",
+            "de": "/zion-app-network/app-network-batch98-oct06-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Logistics",
+            "pt": "Logística",
+            "es": "Logística",
+            "fr": "Logistique",
+            "de": "Logistik"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch99-oct08.html",
+            "pt": "/zion-app-network/app-network-batch99-oct08-pt.html",
+            "es": "/zion-app-network/app-network-batch99-oct08-es.html",
+            "fr": "/zion-app-network/app-network-batch99-oct08-fr.html",
+            "de": "/zion-app-network/app-network-batch99-oct08-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Industry suites",
+            "pt": "Soluções por setor",
+            "es": "Soluciones por sector",
+            "fr": "Solutions par secteur",
+            "de": "Branchenlösungen"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-vertical-suites-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-vertical-suites-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-vertical-suites-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-vertical-suites-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-vertical-suites-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Recruitment stages",
+            "pt": "Etapas do recrutamento",
+            "es": "Etapas de selección",
+            "fr": "Étapes du recrutement",
+            "de": "Bewerbungsprozess"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-recruiting-pipeline-2026.html",
+            "pt": "/zion-app-network/app-network-ai-recruiting-pipeline-2026-pt.html",
+            "es": "/zion-app-network/app-network-ai-recruiting-pipeline-2026-es.html",
+            "fr": "/zion-app-network/app-network-ai-recruiting-pipeline-2026-fr.html",
+            "de": "/zion-app-network/app-network-ai-recruiting-pipeline-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Human resources",
+            "pt": "Recursos humanos",
+            "es": "Recursos humanos",
+            "fr": "Ressources humaines",
+            "de": "Personalwesen"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch75-oct04.html",
+            "pt": "/zion-app-network/app-network-batch75-oct04-pt.html",
+            "es": "/zion-app-network/app-network-batch75-oct04-es.html",
+            "fr": "/zion-app-network/app-network-batch75-oct04-fr.html",
+            "de": "/zion-app-network/app-network-batch75-oct04-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Workforce planning",
+            "pt": "Planejamento de equipes",
+            "es": "Planificación de equipos",
+            "fr": "Gestion des effectifs",
+            "de": "Personalplanung"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-people-workforce-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-people-workforce-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-people-workforce-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-people-workforce-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-people-workforce-2026-showcase-de.html"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Governance and assurance",
+        "pt": "Governança e controles",
+        "es": "Gobernanza y controles",
+        "fr": "Gouvernance et contrôles",
+        "de": "Governance und Kontrollen"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Legal and customer experience",
+            "pt": "Jurídico e experiência do cliente",
+            "es": "Asuntos jurídicos y experiencia del cliente",
+            "fr": "Droit et expérience client",
+            "de": "Recht und Kundenerlebnis"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-batch74-oct04.html",
+            "pt": "/zion-app-network/app-network-batch74-oct04-pt.html",
+            "es": "/zion-app-network/app-network-batch74-oct04-es.html",
+            "fr": "/zion-app-network/app-network-batch74-oct04-fr.html",
+            "de": "/zion-app-network/app-network-batch74-oct04-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Regulated industries",
+            "pt": "Setores regulados",
+            "es": "Sectores regulados",
+            "fr": "Secteurs réglementés",
+            "de": "Regulierte Branchen"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-vertical-trust-2026.html",
+            "pt": "/zion-app-network/app-network-vertical-trust-2026-pt.html",
+            "es": "/zion-app-network/app-network-vertical-trust-2026-es.html",
+            "fr": "/zion-app-network/app-network-vertical-trust-2026-fr.html",
+            "de": "/zion-app-network/app-network-vertical-trust-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Legal and care operations",
+            "pt": "Operações jurídicas e de saúde",
+            "es": "Operaciones jurídicas y sanitarias",
+            "fr": "Droit et soins",
+            "de": "Recht und Versorgung"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-legal-care-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-legal-care-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-legal-care-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-legal-care-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-legal-care-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "People and processes",
+            "pt": "Pessoas e processos",
+            "es": "Personas y procesos",
+            "fr": "Personnes et processus",
+            "de": "Menschen und Prozesse"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-people-process-trust-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-people-process-trust-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-people-process-trust-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-people-process-trust-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-people-process-trust-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Hiring and claims",
+            "pt": "Contratações e sinistros",
+            "es": "Contratación y siniestros",
+            "fr": "Recrutement et sinistres",
+            "de": "Einstellung und Schadensfälle"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-trusted-hiring-claims-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-trusted-hiring-claims-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-trusted-hiring-claims-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-trusted-hiring-claims-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-trusted-hiring-claims-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Claim evidence",
+            "pt": "Evidências do sinistro",
+            "es": "Pruebas del siniestro",
+            "fr": "Justificatifs de sinistre",
+            "de": "Schadensnachweise"
+          },
+          "href": {
+            "en": "/zion-app-network/insurance-evidence-network.html#en",
+            "pt": "/zion-app-network/insurance-evidence-network.html#pt",
+            "es": "/zion-app-network/insurance-evidence-network.html#es",
+            "fr": "/zion-app-network/insurance-evidence-network.html#fr",
+            "de": "/zion-app-network/insurance-evidence-network.html#de"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Marketing and languages",
+        "pt": "Marketing e idiomas",
+        "es": "Marketing e idiomas",
+        "fr": "Marketing et langues",
+        "de": "Marketing und Sprachen"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Campaign planning",
+            "pt": "Planejamento de campanhas",
+            "es": "Planificación de campañas",
+            "fr": "Planification des campagnes",
+            "de": "Kampagnenplanung"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-ai-marketing-campaign-2026.html",
+            "pt": "/zion-app-network/app-network-ai-marketing-campaign-2026-pt.html",
+            "es": "/zion-app-network/app-network-ai-marketing-campaign-2026-es.html",
+            "fr": "/zion-app-network/app-network-ai-marketing-campaign-2026-fr.html",
+            "de": "/zion-app-network/app-network-ai-marketing-campaign-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Content strategy",
+            "pt": "Estratégia de conteúdo",
+            "es": "Estrategia de contenidos",
+            "fr": "Stratégie de contenu",
+            "de": "Inhaltsstrategie"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-content-intelligence-geo-agent-2026.html",
+            "pt": "/zion-app-network/app-network-content-intelligence-geo-agent-2026-pt.html",
+            "es": "/zion-app-network/app-network-content-intelligence-geo-agent-2026-es.html",
+            "fr": "/zion-app-network/app-network-content-intelligence-geo-agent-2026-fr.html",
+            "de": "/zion-app-network/app-network-content-intelligence-geo-agent-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "AI search visibility",
+            "pt": "Visibilidade nas buscas com IA",
+            "es": "Visibilidad en búsquedas con IA",
+            "fr": "Visibilité dans les recherches par IA",
+            "de": "Sichtbarkeit in der KI-Suche"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-geotopics-2026.html",
+            "pt": "/zion-app-network/app-network-geotopics-2026-pt.html",
+            "es": "/zion-app-network/app-network-geotopics-2026-es.html",
+            "fr": "/zion-app-network/app-network-geotopics-2026-fr.html",
+            "de": "/zion-app-network/app-network-geotopics-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Translation and localization",
+            "pt": "Tradução e localização",
+            "es": "Traducción y localización",
+            "fr": "Traduction et adaptation",
+            "de": "Übersetzung und Lokalisierung"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-multilingual-localization-2026.html",
+            "pt": "/zion-app-network/app-network-multilingual-localization-2026-pt.html",
+            "es": "/zion-app-network/app-network-multilingual-localization-2026-es.html",
+            "fr": "/zion-app-network/app-network-multilingual-localization-2026-fr.html",
+            "de": "/zion-app-network/app-network-multilingual-localization-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Media and customer experience",
+            "pt": "Mídia e experiência do cliente",
+            "es": "Medios y experiencia del cliente",
+            "fr": "Médias et expérience client",
+            "de": "Medien und Kundenerlebnis"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-growth-media-experience-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-growth-media-experience-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-growth-media-experience-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-growth-media-experience-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-growth-media-experience-2026-showcase-de.html"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Network archives",
+        "pt": "Arquivo da rede",
+        "es": "Archivo de la red",
+        "fr": "Archives du réseau",
+        "de": "Netzwerkarchiv"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Ways to explore",
+            "pt": "Como explorar a rede",
+            "es": "Cómo explorar la red",
+            "fr": "Parcours de découverte",
+            "de": "Einstieg in das Netzwerk"
+          },
+          "href": {
+            "en": "/zion-app-network/home-app-paths.html#en",
+            "pt": "/zion-app-network/home-app-paths.html#pt",
+            "es": "/zion-app-network/home-app-paths.html#es",
+            "fr": "/zion-app-network/home-app-paths.html#fr",
+            "de": "/zion-app-network/home-app-paths.html#de"
+          }
+        },
+        {
+          "label": {
+            "en": "October collections 95–99",
+            "pt": "Coleções de outubro 95–99",
+            "es": "Colecciones de octubre 95–99",
+            "fr": "Collections d’octobre 95–99",
+            "de": "Oktobersammlungen 95–99"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-oct08-latest-batches.html",
+            "pt": "/zion-app-network/app-network-oct08-latest-batches.pt.html",
+            "es": "/zion-app-network/app-network-oct08-latest-batches.es.html",
+            "fr": "/zion-app-network/app-network-oct08-latest-batches.fr.html",
+            "de": "/zion-app-network/app-network-oct08-latest-batches.de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Fourth quarter of 2026",
+            "pt": "Quarto trimestre de 2026",
+            "es": "Cuarto trimestre de 2026",
+            "fr": "Quatrième trimestre 2026",
+            "de": "Viertes Quartal 2026"
+          },
+          "href": {
+            "en": "/zion-app-network/app-network-q4-2026-recent-clusters.html",
+            "pt": "/zion-app-network/app-network-q4-2026-recent-clusters-pt-br.html",
+            "es": "/zion-app-network/app-network-q4-2026-recent-clusters-es.html",
+            "fr": "/zion-app-network/app-network-q4-2026-recent-clusters-fr.html",
+            "de": "/zion-app-network/app-network-q4-2026-recent-clusters-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Network overview",
+            "pt": "Visão geral da rede",
+            "es": "Resumen de la red",
+            "fr": "Vue d’ensemble du réseau",
+            "de": "Netzwerkübersicht"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-complete-network-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-complete-network-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-complete-network-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-complete-network-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-complete-network-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Combined collections",
+            "pt": "Coleções reunidas",
+            "es": "Colecciones reunidas",
+            "fr": "Collections regroupées",
+            "de": "Zusammengefasste Sammlungen"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-consolidation-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-consolidation-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-consolidation-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-consolidation-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-consolidation-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Main directory",
+            "pt": "Diretório principal",
+            "es": "Directorio principal",
+            "fr": "Répertoire principal",
+            "de": "Hauptverzeichnis"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-master-directory-2026.html",
+            "pt": "/zion-app-network/app/network-master-directory-2026-pt.html",
+            "es": "/zion-app-network/app/network-master-directory-2026-es.html",
+            "fr": "/zion-app-network/app/network-master-directory-2026-fr.html",
+            "de": "/zion-app-network/app/network-master-directory-2026-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "New projects in 2026",
+            "pt": "Novos projetos de 2026",
+            "es": "Nuevos proyectos de 2026",
+            "fr": "Nouveaux projets de 2026",
+            "de": "Neue Projekte 2026"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-next-wave-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-next-wave-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-next-wave-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-next-wave-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-next-wave-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "A–Z index",
+            "pt": "Índice de A a Z",
+            "es": "Índice de la A a la Z",
+            "fr": "Index de A à Z",
+            "de": "Verzeichnis A–Z"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-complete-a-z-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-complete-a-z-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-complete-a-z-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-complete-a-z-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-complete-a-z-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Restored pages",
+            "pt": "Páginas recuperadas",
+            "es": "Páginas recuperadas",
+            "fr": "Pages restaurées",
+            "de": "Wiederhergestellte Seiten"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-pages-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-pages-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-pages-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-pages-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-pages-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Additional entries",
+            "pt": "Entradas adicionais",
+            "es": "Entradas adicionales",
+            "fr": "Entrées supplémentaires",
+            "de": "Weitere Einträge"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-tail-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-tail-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-tail-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-tail-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-tail-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Archive A–E",
+            "pt": "Arquivo A–E",
+            "es": "Archivo A–E",
+            "fr": "Archives A–E",
+            "de": "Archiv A–E"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-a-e-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-a-e-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-a-e-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-a-e-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-a-e-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Archive C–E",
+            "pt": "Arquivo C–E",
+            "es": "Archivo C–E",
+            "fr": "Archives C–E",
+            "de": "Archiv C–E"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-c-e-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-c-e-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-c-e-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-c-e-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-c-e-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Archive D–E",
+            "pt": "Arquivo D–E",
+            "es": "Archivo D–E",
+            "fr": "Archives D–E",
+            "de": "Archiv D–E"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-d-e-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-d-e-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-d-e-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-d-e-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-d-e-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Archive F",
+            "pt": "Arquivo F",
+            "es": "Archivo F",
+            "fr": "Archives F",
+            "de": "Archiv F"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-f-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-f-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-f-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-f-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-f-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Archive G–L",
+            "pt": "Arquivo G–L",
+            "es": "Archivo G–L",
+            "fr": "Archives G–L",
+            "de": "Archiv G–L"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-g-l-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-g-l-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-g-l-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-g-l-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-g-l-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Archive M–P",
+            "pt": "Arquivo M–P",
+            "es": "Archivo M–P",
+            "fr": "Archives M–P",
+            "de": "Archiv M–P"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-m-p-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-m-p-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-m-p-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-m-p-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-m-p-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Archive Q–Z",
+            "pt": "Arquivo Q–Z",
+            "es": "Archivo Q–Z",
+            "fr": "Archives Q–Z",
+            "de": "Archiv Q–Z"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-q-z-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-q-z-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-q-z-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-q-z-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-q-z-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Archive Q–Z II",
+            "pt": "Arquivo Q–Z II",
+            "es": "Archivo Q–Z II",
+            "fr": "Archives Q–Z II",
+            "de": "Archiv Q–Z II"
+          },
+          "href": {
+            "en": "/zion-app-network/app/network-restored-q-z-ext-2026-showcase.html",
+            "pt": "/zion-app-network/app/network-restored-q-z-ext-2026-showcase-pt.html",
+            "es": "/zion-app-network/app/network-restored-q-z-ext-2026-showcase-es.html",
+            "fr": "/zion-app-network/app/network-restored-q-z-ext-2026-showcase-fr.html",
+            "de": "/zion-app-network/app/network-restored-q-z-ext-2026-showcase-de.html"
+          }
+        }
+      ]
+    }
+  ],
+  "heading": {
+    "en": "Explore more guides",
+    "pt": "Explorar outros guias",
+    "es": "Explorar más guías",
+    "fr": "Explorer les autres guides",
+    "de": "Weitere Leitfäden"
+  }
+}

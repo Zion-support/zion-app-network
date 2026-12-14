@@ -1,0 +1,253 @@
+{
+  "energy": {
+    "key": "guide-batch68-sept28",
+    "paths": {
+      "en": "app-network-energy-utilities.html",
+      "pt": "app-network-energy-utilities-pt-br.html",
+      "es": "app-network-energy-utilities-es.html",
+      "fr": "app-network-energy-utilities-fr.html",
+      "de": "app-network-energy-utilities-de.html"
+    },
+    "links": [
+      {
+        "url": "/smart-grid-load-balancer/",
+        "name": "Smart Grid Load Balancer",
+        "localized": {
+          "pt": "Distribuição de carga elétrica",
+          "es": "Distribución de carga eléctrica",
+          "fr": "Répartition de la charge électrique",
+          "de": "Elektrische Lastverteilung"
+        }
+      },
+      {
+        "url": "/renewable-energy-forecaster/",
+        "name": "Renewable Energy Forecaster",
+        "localized": {
+          "pt": "Previsão de energia renovável",
+          "es": "Previsión de energía renovable",
+          "fr": "Prévision des énergies renouvelables",
+          "de": "Erneuerbare Energien prognostizieren"
+        }
+      },
+      {
+        "url": "/carbon-footprint-tracker/",
+        "name": "Carbon Footprint Tracker",
+        "localized": {
+          "pt": "Pegada de carbono",
+          "es": "Huella de carbono",
+          "fr": "Empreinte carbone",
+          "de": "CO₂-Fußabdruck"
+        }
+      },
+      {
+        "url": "/energy-audit-copilot/",
+        "name": "Energy Audit Copilot",
+        "localized": {
+          "pt": "Auditoria energética",
+          "es": "Auditoría energética",
+          "fr": "Audit énergétique",
+          "de": "Energieaudit"
+        }
+      },
+      {
+        "url": "/energy-optimizer-ai/",
+        "name": "Energy Optimizer AI",
+        "localized": {
+          "pt": "Eficiência energética",
+          "es": "Eficiencia energética",
+          "fr": "Efficacité énergétique",
+          "de": "Energieeffizienz"
+        }
+      }
+    ],
+    "title": {
+      "en": "Energy use and demand",
+      "pt": "Consumo e demanda de energia",
+      "es": "Consumo y demanda de energía",
+      "fr": "Consommation et demande d’énergie",
+      "de": "Energieverbrauch und Leistungsbedarf"
+    },
+    "intro": {
+      "en": "A workshop used less electricity last week. Did the equipment become more efficient or did the shift run for fewer hours?",
+      "pt": "Uma oficina consumiu menos energia na semana passada. As máquinas ficaram mais eficientes ou o turno foi mais curto?",
+      "es": "Un taller consumió menos electricidad la semana pasada. ¿Mejoró la eficiencia de las máquinas o se redujo el turno?",
+      "fr": "Un atelier a consommé moins d’électricité la semaine dernière. Les machines sont-elles devenues plus efficaces ou ont-elles tourné moins longtemps ?",
+      "de": "Eine Werkstatt hat letzte Woche weniger Strom verbraucht. Arbeiten die Maschinen effizienter oder war die Schicht kürzer?"
+    },
+    "example": {
+      "en": "The meter first shows 500 kWh over 100 operating hours. The next week shows 425 kWh over 85 hours. Both averages are 5 kWh per operating hour. The total fell by 15%, but this measure of efficiency stayed the same.",
+      "pt": "Na primeira semana, o medidor registrou 500 kWh em 100 horas de operação. Na segunda, 425 kWh em 85 horas. A média foi de 5 kWh por hora nas duas semanas. O consumo total caiu 15% e o consumo por hora ficou igual.",
+      "es": "El contador registró 500 kWh en 100 horas de trabajo y luego 425 kWh en 85 horas. En ambas semanas la media fue de 5 kWh por hora. El consumo total bajó un 15 % y el consumo por hora se mantuvo.",
+      "fr": "Le compteur indique 500 kWh pour 100 heures de marche, puis 425 kWh pour 85 heures. La moyenne reste à 5 kWh par heure de marche. Le total baisse de 15 % et la consommation horaire reste stable.",
+      "de": "Zuerst zeigt der Zähler 500 kWh in 100 Betriebsstunden, danach 425 kWh in 85 Stunden. In beiden Wochen sind es 5 kWh pro Betriebsstunde. Der Gesamtverbrauch sank um 15 %, der Stundenwert blieb gleich."
+    },
+    "review": {
+      "en": "Compare the same meter, time interval and output before reporting a saving. Keep forecasts separate from readings.",
+      "pt": "Confira o medidor, o período e o volume produzido antes de atribuir a queda a um ganho de eficiência. Separe as previsões das medições.",
+      "es": "Comprueba el contador, el periodo y la producción antes de atribuir el descenso a una mejora de la eficiencia. Separa las previsiones de las lecturas.",
+      "fr": "Vérifiez le compteur, la période et le volume produit avant de conclure à un gain d’efficacité. Séparez prévisions et relevés.",
+      "de": "Prüfen Sie Zähler, Zeitraum und Produktionsmenge, bevor Sie einen Effizienzgewinn melden. Trennen Sie Prognosen von Messwerten."
+    }
+  },
+  "clinic": {
+    "key": "batch60-sept27",
+    "paths": {
+      "en": "app-network-healthcare-telemedicina.html",
+      "pt": "app-network-healthcare-telemedicina-pt-br.html",
+      "es": "app-network-healthcare-telemedicina-es.html",
+      "fr": "app-network-healthcare-telemedicina-fr.html",
+      "de": "app-network-healthcare-telemedicina-de.html"
+    },
+    "links": [
+      {
+        "url": "/telehealth-scheduler-ai/",
+        "name": "Telehealth Scheduler",
+        "localized": {
+          "pt": "Agenda de teleatendimento",
+          "es": "Agenda de teleconsulta",
+          "fr": "Planning de téléconsultation",
+          "de": "Videosprechstunden planen"
+        }
+      },
+      {
+        "url": "/patient-flow-optimizer/",
+        "name": "Patient Flow Optimizer",
+        "localized": {
+          "pt": "Fluxo de pacientes",
+          "es": "Flujo de pacientes",
+          "fr": "Flux de patients",
+          "de": "Patientenfluss"
+        }
+      },
+      {
+        "url": "/patient-engagement-copilot/",
+        "name": "Patient Engagement Copilot",
+        "localized": {
+          "pt": "Participação do paciente",
+          "es": "Participación del paciente",
+          "fr": "Participation du patient",
+          "de": "Patientenbeteiligung"
+        }
+      },
+      {
+        "url": "/medical-billing-scrubber/",
+        "name": "Medical Billing Scrubber",
+        "localized": {
+          "pt": "Revisão de cobranças médicas",
+          "es": "Revisión de cobros médicos",
+          "fr": "Contrôle des factures médicales",
+          "de": "Arztrechnungen prüfen"
+        }
+      }
+    ],
+    "title": {
+      "en": "Clinic scheduling and on-site support",
+      "pt": "Agenda da clínica e suporte presencial",
+      "es": "Agenda de la clínica y soporte presencial",
+      "fr": "Planning de la clinique et assistance sur site",
+      "de": "Terminplanung und IT-Service in der Praxis"
+    },
+    "intro": {
+      "en": "A clinic needs to test its video equipment before the next appointment. Which slots can the team offer while a room is out of service?",
+      "pt": "Uma clínica precisa testar a câmera antes da próxima consulta. Quais horários a equipe pode oferecer enquanto uma sala estiver indisponível?",
+      "es": "Una clínica necesita probar la cámara antes de la próxima consulta. ¿Qué horarios puede ofrecer el equipo mientras una sala esté fuera de servicio?",
+      "fr": "Une clinique doit tester sa caméra avant la prochaine consultation. Quels créneaux proposer pendant l’indisponibilité d’une salle ?",
+      "de": "Eine Praxis muss die Kamera vor dem nächsten Termin testen. Welche Zeiten kann das Team anbieten, solange ein Raum gesperrt ist?"
+    },
+    "example": {
+      "en": "Of ten slots, two different slots are blocked for equipment tests. Eight remain. If nine people request appointments, offer one alternative time after confirming room availability.",
+      "pt": "De dez horários, dois estão bloqueados para testes de equipamento. Restam oito. Se houver nove pedidos, confirme a disponibilidade da sala antes de oferecer um horário alternativo para a nona pessoa.",
+      "es": "De diez franjas, dos están reservadas para probar el equipo. Quedan ocho. Si llegan nueve solicitudes, confirma la disponibilidad de la sala antes de ofrecer una hora alternativa a la novena persona.",
+      "fr": "Deux des dix créneaux sont réservés aux essais du matériel. Il en reste huit. Pour neuf demandes, vérifiez la disponibilité de la salle avant de proposer un autre créneau à la neuvième personne.",
+      "de": "Von zehn Terminen sind zwei für Gerätetests gesperrt. Acht bleiben frei. Bei neun Anfragen prüfen Sie die Raumbelegung, bevor Sie für die neunte Person eine Alternative anbieten."
+    },
+    "review": {
+      "en": "Use fictional appointment codes only. Keep names and health records out of the test. Confirm the room, the technician, written acceptance and the purchase order before dispatch.",
+      "pt": "Use apenas códigos de agenda fictícios. Deixe nomes e prontuários fora do teste. Antes do deslocamento, confirme a sala, o técnico, o aceite por escrito e o pedido de compra.",
+      "es": "Usa solo códigos de cita ficticios. Excluye los nombres y las historias clínicas. Confirma la sala, el técnico, la aceptación por escrito y la orden de compra antes del desplazamiento.",
+      "fr": "Utilisez uniquement des codes fictifs, sans noms ni dossiers médicaux. Confirmez la salle, le technicien, l’accord écrit et le bon de commande avant le déplacement.",
+      "de": "Verwenden Sie nur fiktive Terminnummern ohne Namen oder Gesundheitsdaten. Bestätigen Sie vor dem Einsatz Raum, Fachkraft, schriftliche Freigabe und Bestellung."
+    }
+  },
+  "audit": {
+    "key": "batch52-sept26",
+    "paths": {
+      "en": "index_govpack.html",
+      "pt": "index_govpack-pt-br.html",
+      "es": "index_govpack-es.html",
+      "fr": "index_govpack-fr.html",
+      "de": "index_govpack-de.html"
+    },
+    "links": [
+      {
+        "url": "/zion-governance-evidence-pack/",
+        "name": "Governance Evidence Pack",
+        "localized": {
+          "en": "Governance evidence pack",
+          "pt": "Pasta de evidências de governança",
+          "es": "Carpeta de evidencias de gobernanza",
+          "fr": "Dossier de preuves de gouvernance",
+          "de": "Nachweise für die Governance"
+        }
+      },
+      {
+        "url": "/compliance-evidence-collector/",
+        "name": "Compliance Evidence Collector",
+        "localized": {
+          "pt": "Evidências de conformidade",
+          "es": "Evidencias de cumplimiento",
+          "fr": "Preuves de conformité",
+          "de": "Konformitätsnachweise"
+        }
+      },
+      {
+        "url": "/audit-readiness-copilot/",
+        "name": "Audit Readiness Copilot",
+        "localized": {
+          "pt": "Preparo para auditoria",
+          "es": "Preparación de auditoría",
+          "fr": "Préparation de l’audit",
+          "de": "Auditvorbereitung"
+        }
+      },
+      {
+        "url": "/policy-change-tracker/",
+        "name": "Policy Change Tracker",
+        "localized": {
+          "pt": "Mudanças de políticas",
+          "es": "Cambios de políticas",
+          "fr": "Évolution des politiques",
+          "de": "Richtlinienänderungen"
+        }
+      }
+    ],
+    "title": {
+      "en": "Governance evidence pack",
+      "pt": "Pasta de evidências de governança",
+      "es": "Carpeta de evidencias de gobernanza",
+      "fr": "Dossier de preuves de gouvernance",
+      "de": "Nachweise für die Governance"
+    },
+    "intro": {
+      "en": "A monthly review needs a traceable record. What can the next reviewer verify from an undated screenshot?",
+      "pt": "Uma revisão mensal precisa de um registro rastreável. O que a próxima pessoa consegue verificar em uma captura de tela sem data?",
+      "es": "Una revisión mensual necesita un registro rastreable. ¿Qué se puede comprobar en una captura sin fecha?",
+      "fr": "Une revue mensuelle nécessite une trace vérifiable. Que pourra vérifier la personne suivante sur une capture sans date ?",
+      "de": "Eine monatliche Prüfung braucht einen nachvollziehbaren Beleg. Was kann die nächste Person anhand eines Screenshots ohne Datum prüfen?"
+    },
+    "example": {
+      "en": "The sample register has twelve rows, one per month. September has a screenshot but no date. Record eleven dated checks and one pending item until the original record confirms the period.",
+      "pt": "O registro fictício tem doze linhas, uma por mês. A captura de setembro está sem data. Registre onze verificações datadas e uma pendência até que a fonte confirme o período.",
+      "es": "El registro ficticio tiene doce filas, una por mes. La captura de septiembre carece de fecha. Anota once verificaciones fechadas y una pendiente hasta confirmar el periodo con la fuente original.",
+      "fr": "Le registre fictif comprend douze lignes, une par mois. La capture de septembre est sans date. Notez onze contrôles datés et un contrôle en attente de confirmation par la source.",
+      "de": "Die Beispielliste enthält zwölf Monatszeilen. Beim Screenshot für September fehlt das Datum. Erfassen Sie elf datierte Prüfungen und einen offenen Punkt, bis die Quelle den Zeitraum bestätigt."
+    },
+    "review": {
+      "en": "Record the period, reviewer, version and source reference. Use fictional references for practice and leave sensitive documents in their approved system.",
+      "pt": "Registre período, responsável pela revisão, versão e referência da fonte. Use referências fictícias no exercício. Mantenha documentos confidenciais no sistema autorizado.",
+      "es": "Registra el periodo, la persona responsable, la versión y la fuente. Usa referencias ficticias en el ejercicio. Conserva los documentos confidenciales en el sistema autorizado.",
+      "fr": "Indiquez la période, le responsable, la version et la source. Utilisez des références fictives pour l’exercice et gardez les documents confidentiels dans le système autorisé.",
+      "de": "Halten Sie Zeitraum, Prüfer, Version und Quelle fest. Verwenden Sie fiktive Verweise für die Übung. Vertrauliche Unterlagen bleiben im dafür vorgesehenen System."
+    }
+  }
+}

@@ -40,7 +40,12 @@
 <h1>{{ title | escape }}</h1>
 <p class="lead">{{ note | escape }}</p></section>
 <section class="exercise"><div><p class="eyebrow">{{ ui.example | escape }}</p>
-<h2>{{ example.question | escape }}</h2></div><p>{{ example.answer | escape }}</p></section>
+<h2>{{ example.question | escape }}</h2></div><div><p>{{ example.answer | escape }}</p>
+{% assign problem = site.data.practice_cases[row.id] %}
+<a href="{{ base }}practice/{{ problem.topic }}-{{ code }}.html#{{ row.id }}">{{ site.data.practice_ui[code].open | escape }} →</a>
+{% for pair in site.data.sectors %}{% assign sector = pair[1] %}{% if sector.key == row.id %}
+<p><a href="{{ base }}{{ sector.paths[code] }}">{{ sector.title[code] | escape }}</a></p>
+{% endif %}{% endfor %}</div></section>
 <section class="section" id="projects"><h2>{{ ui.resources | escape }} <span>{{ row.projects.size }}</span></h2>
 <p class="section-intro">{{ labels.ui.note | escape }}</p>
 <ul class="projects">{% for item in row.projects %}
