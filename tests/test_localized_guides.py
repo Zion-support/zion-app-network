@@ -2951,6 +2951,35 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([r['href'] for r in sections[-1]['resources']], [href])
                 self.assertEqual(sections[-1]['resources'][0]['language'], locale)
 
+    def test_field_decisions_and_all_six_apps_preserve_language(self):
+        module = importlib.util.spec_from_file_location('visit', ROOT / 'scripts/render_field_visit.py')
+        visit = importlib.util.module_from_spec(module)
+        module.loader.exec_module(visit)
+        visit.build(check=True)
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        for locale in guides.LOCALES:
+            collection = visit.route(locale)
+            landing = ROOT / ('index.html' if locale == 'en' else f'home-{locale}.html')
+            self.assertIn(collection, [a['href'] for a in Page(landing.read_text()).find('a')])
+            guide = Page(guides.render(field, locale, self.models))
+            hub = Page(visit.render(locale))
+            self.assertEqual(hub.find('html')[0]['lang'], guides.UI[locale]['lang'])
+            self.assertIn(collection, [a['href'] for a in guide.find('a')])
+            routes = {visit.route(locale, app) for app in visit.ORDER}
+            self.assertEqual(len(routes), 6)
+            self.assertTrue(routes <= {a['href'] for a in hub.find('a')})
+            for app in visit.ORDER:
+                path = visit.route(locale, app)
+                entries = [a for a in guide.find('a') if a['href'] == guides.ORIGIN + path]
+                self.assertEqual([a['hreflang'] for a in entries], [guides.UI[locale]['lang']])
+                self.assertTrue(entries[0]['aria-label'].startswith(guides.UI[locale]['open']))
+                page = Page(visit.render(locale, app))
+                self.assertEqual(len(page.find('input')), 3)
+                hrefs = {a['href'] for a in page.find('a')}
+                self.assertTrue((routes - {path}) | {collection} <= hrefs)
+                self.assertEqual({a['href'] for a in page.find('a') if 'lang' in a},
+                                 {visit.route(lang, app) for lang in guides.LOCALES})
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
@@ -2960,6 +2989,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 expected = set(self.original[model['id']])
                 if model['id'] == 'field-service':
                     q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+                    # Keep the same six field applications in their published language.
+                    if locale != 'en':
+                        for slug in ('field-service-dispatch-ai', 'fe-ticket-triage', 'technician-scheduler-ai',
+                                     'field-workforce-analytics', 'onsite-support-copilot', 'service-sla-tracker'):
+                            path = guides.ORIGIN + '/' + slug + '/'
+                            expected.remove(path)
+                            expected.add(path + locale + '/')
                     # The Q4 resource survives as the exact equivalent in the visitor's language.
                     expected.remove('https://ziontechgroup.com' + guides.route(q4, 'en'))
                     expected.add('https://ziontechgroup.com' + guides.route(q4, locale))

@@ -1,0 +1,407 @@
+{
+  "order": [
+    "fe-ticket-triage",
+    "field-service-dispatch-ai",
+    "technician-scheduler-ai",
+    "onsite-support-copilot",
+    "service-sla-tracker",
+    "field-workforce-analytics"
+  ],
+  "locales": {
+    "pt": {
+      "title": "Uma visita técnica em seis decisões",
+      "summary": "Acompanhe a falha de um leitor de código de barras, do primeiro chamado à conferência das horas. Em cada etapa, identifique o que falta antes de avançar.",
+      "scenario": "Caso fictício · FS-90",
+      "review": "O que precisa de confirmação?",
+      "answer": "Conferir a decisão",
+      "checked": "Itens revisados",
+      "reset": "Recomeçar",
+      "scope": "As marcações ficam nesta página. Antes de reservar ou deslocar um técnico, confirme por escrito o escopo, os custos, o aceite do cliente, o pedido de compra e a liberação da Zion.",
+      "browse": "Outras etapas da visita",
+      "plans": "Planos em inglês",
+      "source": "Código-fonte",
+      "record": "Conferir os 90 minutos",
+      "step": "Etapa",
+      "intro": "Use este caso para revisar uma visita com sua equipe. Marque o que já conferiu e consulte a decisão sugerida.",
+      "verify": "Conferir as evidências da visita",
+      "cards": [
+        {
+          "title": "Triagem do chamado",
+          "case": "Um leitor parou de carregar às 08h40. Há outro leitor no balcão. A expedição precisa parar?",
+          "items": [
+            "Qual estação foi afetada?",
+            "O leitor reserva funciona?",
+            "Quem confirma o impacto no turno?"
+          ],
+          "answer": "Peça um teste com o reserva. Se a expedição continuar, registre a alternativa e o impacto restante antes de definir a prioridade."
+        },
+        {
+          "title": "Escolha do técnico",
+          "case": "Um profissional próximo pode chegar em dez minutos. A unidade exige credenciamento e experiência com o modelo do leitor.",
+          "items": [
+            "Experiência com o modelo",
+            "Credenciamento válido na unidade",
+            "Disponibilidade por escrito e custo total"
+          ],
+          "answer": "Compare apenas quem atende aos requisitos de acesso e experiência. Mantenha o atendimento em análise enquanto faltar a confirmação."
+        },
+        {
+          "title": "Agenda da visita",
+          "case": "A sala abre às 09h20 e fecha às 10h30. O serviço leva 55 minutos e o teste final, 15.",
+          "items": [
+            "Horário local e responsável pelo acesso",
+            "Tempo de deslocamento até a unidade",
+            "Tempo de serviço e de testes"
+          ],
+          "answer": "Os 70 minutos disponíveis estão todos ocupados. Se o acesso atrasar, combine uma nova janela antes de iniciar o serviço."
+        },
+        {
+          "title": "Teste no local",
+          "case": "O indicador acendeu, mas a primeira leitura falhou. Uma segunda tentativa funcionou.",
+          "items": [
+            "Identificação do leitor testado",
+            "Resultado esperado pelo cliente",
+            "Registro das duas tentativas"
+          ],
+          "answer": "Registre as duas tentativas. Repita o teste pelo procedimento aprovado e peça ao responsável que confirme o resultado antes do aceite."
+        },
+        {
+          "title": "Prazos de atendimento",
+          "case": "O chamado chegou às 08h40. A equipe respondeu às 08h52 e confirmou a retomada às 10h30.",
+          "items": [
+            "Início da contagem previsto no acordo",
+            "Horário e canal da resposta",
+            "Evidência da retomada"
+          ],
+          "answer": "Decorreram 12 minutos até a resposta e 110 até a retomada. Confira a cobertura e as pausas previstas no acordo antes de avaliar o SLA."
+        },
+        {
+          "title": "Horas da equipe",
+          "case": "Uma pessoa ficou no local das 09h às 10h30. Outra prestou apoio remoto das 09h30 às 09h50.",
+          "items": [
+            "Entrada e saída de cada pessoa",
+            "Intervalo de apoio remoto",
+            "Condições para cobrança do apoio"
+          ],
+          "answer": "A visita durou 90 minutos. Somando o trabalho das duas pessoas, a equipe registrou 110 minutos. Separe o apoio remoto na conferência da fatura."
+        }
+      ]
+    },
+    "en": {
+      "title": "Six decisions on a field visit",
+      "summary": "Follow a barcode scanner fault from the first ticket to the time review. Check what is missing at each step before moving on.",
+      "scenario": "Fictional ticket · FS-90",
+      "review": "What needs confirmation?",
+      "answer": "Review the decision",
+      "checked": "Items reviewed",
+      "reset": "Start over",
+      "scope": "Your selections stay on this page. Before booking or travel, obtain written scope and costs, client acceptance, a purchase order and separate Zion approval.",
+      "browse": "Other steps in the visit",
+      "plans": "Plans",
+      "source": "Source code",
+      "record": "Check the 90 minutes",
+      "step": "Step",
+      "intro": "Use this case to review a visit with your team. Check each item you have reviewed, then compare your decision with the example.",
+      "verify": "Review visit evidence",
+      "cards": [
+        {
+          "title": "Ticket triage",
+          "case": "A scanner stopped charging at 08:40. There is a spare at the counter. Does shipping have to stop?",
+          "items": [
+            "Which station is affected?",
+            "Does the spare work?",
+            "Who can confirm the impact on this shift?"
+          ],
+          "answer": "Ask for a test with the spare. If shipping continues, record the workaround and remaining impact before assigning priority."
+        },
+        {
+          "title": "Technician selection",
+          "case": "A nearby technician is ten minutes away. The site requires an access credential and experience with this scanner model.",
+          "items": [
+            "Experience with the model",
+            "Current site access credential",
+            "Written availability and total cost"
+          ],
+          "answer": "Compare only technicians who meet both requirements. Keep the request under review until the evidence arrives."
+        },
+        {
+          "title": "Visit scheduling",
+          "case": "The room opens at 09:20 and closes at 10:30. The work takes 55 minutes and the final test takes 15.",
+          "items": [
+            "Local time and access contact",
+            "Travel time to the site",
+            "Time for work and tests"
+          ],
+          "answer": "All 70 minutes are allocated. If entry is delayed, agree a new window before the work begins."
+        },
+        {
+          "title": "On-site testing",
+          "case": "The indicator lit up, but the first scan failed. The second attempt worked.",
+          "items": [
+            "Identity of the scanner tested",
+            "Result expected by the client",
+            "Record of both attempts"
+          ],
+          "answer": "Record both attempts. Repeat the test under the agreed procedure and ask the site contact to confirm the outcome before acceptance."
+        },
+        {
+          "title": "Service deadlines",
+          "case": "The ticket arrived at 08:40. The team responded at 08:52 and verified service restoration at 10:30.",
+          "items": [
+            "Agreed clock start",
+            "Time and channel of the response",
+            "Evidence of restoration"
+          ],
+          "answer": "The response took 12 minutes and restoration took 110 minutes from receipt. Check service hours and agreed pauses before assessing the SLA."
+        },
+        {
+          "title": "Team hours",
+          "case": "One person was on site from 09:00 to 10:30. A second person provided remote support from 09:30 to 09:50.",
+          "items": [
+            "Start and end times for each person",
+            "Remote support interval",
+            "Billing terms for remote support"
+          ],
+          "answer": "The visit lasted 90 minutes. Together, the two people logged 110 minutes. Check the remote support separately when reviewing the invoice."
+        }
+      ]
+    },
+    "es": {
+      "title": "Una visita técnica en seis decisiones",
+      "summary": "Sigue la avería de un lector de códigos de barras desde el primer aviso hasta la revisión de horas. Comprueba qué falta en cada etapa antes de avanzar.",
+      "scenario": "Caso ficticio · FS-90",
+      "review": "¿Qué falta por confirmar?",
+      "answer": "Revisar la decisión",
+      "checked": "Puntos revisados",
+      "reset": "Reiniciar",
+      "scope": "Las selecciones se quedan en esta página. Antes de reservar o desplazar a un técnico, obtén por escrito el alcance, los costes, la aceptación del cliente, la orden de compra y la autorización de Zion.",
+      "browse": "Otras etapas de la visita",
+      "plans": "Planes en inglés",
+      "source": "Código fuente",
+      "record": "Comprobar los 90 minutos",
+      "step": "Etapa",
+      "intro": "Revisa este caso con tu equipo. Marca los puntos que hayas comprobado y consulta la decisión sugerida.",
+      "verify": "Revisar las evidencias de la visita",
+      "cards": [
+        {
+          "title": "Clasificación del aviso",
+          "case": "Un lector dejó de cargar a las 08:40. Hay otro en el mostrador. ¿Hay que detener los envíos?",
+          "items": [
+            "¿Qué puesto está afectado?",
+            "¿Funciona el lector de reserva?",
+            "¿Quién confirma el impacto en el turno?"
+          ],
+          "answer": "Pide una prueba con el lector de reserva. Si los envíos continúan, registra la alternativa y el impacto pendiente antes de fijar la prioridad."
+        },
+        {
+          "title": "Selección del técnico",
+          "case": "Un técnico está a diez minutos. El centro exige acreditación y experiencia con este modelo de lector.",
+          "items": [
+            "Experiencia con el modelo",
+            "Acreditación vigente en el centro",
+            "Disponibilidad por escrito y coste total"
+          ],
+          "answer": "Compara solo a quienes cumplen ambos requisitos. Mantén la solicitud en revisión hasta recibir la confirmación."
+        },
+        {
+          "title": "Agenda de la visita",
+          "case": "La sala abre a las 09:20 y cierra a las 10:30. El trabajo dura 55 minutos y la prueba final, 15.",
+          "items": [
+            "Hora local y responsable de acceso",
+            "Tiempo de desplazamiento",
+            "Tiempo de trabajo y de pruebas"
+          ],
+          "answer": "Los 70 minutos disponibles están ocupados. Si se retrasa la entrada, acuerda otro horario antes de empezar."
+        },
+        {
+          "title": "Prueba en el sitio",
+          "case": "El indicador se encendió, pero la primera lectura falló. El segundo intento funcionó.",
+          "items": [
+            "Identificación del lector probado",
+            "Resultado esperado por el cliente",
+            "Registro de ambos intentos"
+          ],
+          "answer": "Registra los dos intentos. Repite la prueba según el procedimiento acordado y pide al responsable que confirme el resultado antes de la aceptación."
+        },
+        {
+          "title": "Plazos de servicio",
+          "case": "El aviso llegó a las 08:40. El equipo respondió a las 08:52 y confirmó el restablecimiento a las 10:30.",
+          "items": [
+            "Inicio del cómputo según el acuerdo",
+            "Hora y canal de respuesta",
+            "Evidencia del restablecimiento"
+          ],
+          "answer": "Desde el aviso transcurrieron 12 minutos hasta la respuesta y 110 hasta el restablecimiento. Comprueba el horario de cobertura y las pausas acordadas antes de evaluar el SLA."
+        },
+        {
+          "title": "Horas del equipo",
+          "case": "Una persona estuvo en el centro de 09:00 a 10:30. Otra prestó apoyo remoto de 09:30 a 09:50.",
+          "items": [
+            "Entrada y salida de cada persona",
+            "Intervalo de apoyo remoto",
+            "Condiciones de facturación del apoyo"
+          ],
+          "answer": "La visita duró 90 minutos. Entre las dos personas registraron 110 minutos. Revisa el apoyo remoto por separado al comprobar la factura."
+        }
+      ]
+    },
+    "fr": {
+      "title": "Une intervention en six décisions",
+      "summary": "Suivez la panne d’un lecteur de codes-barres du premier signalement au contrôle des heures. À chaque étape, repérez les informations manquantes avant de poursuivre.",
+      "scenario": "Cas fictif · FS-90",
+      "review": "Que faut-il confirmer ?",
+      "answer": "Examiner la décision",
+      "checked": "Points vérifiés",
+      "reset": "Recommencer",
+      "scope": "Vos cases cochées restent sur cette page. Avant toute réservation ou tout déplacement, obtenez par écrit le périmètre, les coûts, l’accord du client, le bon de commande et l’autorisation de Zion.",
+      "browse": "Autres étapes de la visite",
+      "plans": "Offres en anglais",
+      "source": "Code source",
+      "record": "Vérifier les 90 minutes",
+      "step": "Étape",
+      "intro": "Étudiez ce cas avec votre équipe. Cochez les points vérifiés puis consultez la décision proposée.",
+      "verify": "Vérifier les justificatifs de la visite",
+      "cards": [
+        {
+          "title": "Qualification du ticket",
+          "case": "Un lecteur ne se charge plus depuis 8 h 40. Un autre est disponible au comptoir. Faut-il suspendre les expéditions ?",
+          "items": [
+            "Quel poste est touché ?",
+            "Le lecteur de secours fonctionne-t-il ?",
+            "Qui peut confirmer les effets sur l’équipe en poste ?"
+          ],
+          "answer": "Demandez un essai avec le lecteur de secours. Si les expéditions continuent, notez la solution de secours et les difficultés restantes avant de fixer la priorité."
+        },
+        {
+          "title": "Choix du technicien",
+          "case": "Un technicien se trouve à dix minutes. Le site exige une habilitation et une expérience de ce modèle de lecteur.",
+          "items": [
+            "Expérience du modèle",
+            "Habilitation en cours de validité",
+            "Disponibilité écrite et coût total"
+          ],
+          "answer": "Comparez uniquement les personnes qui remplissent les deux critères. Gardez la demande en attente de vérification tant que les justificatifs manquent."
+        },
+        {
+          "title": "Planification de la visite",
+          "case": "La salle ouvre à 9 h 20 et ferme à 10 h 30. Le travail dure 55 minutes et l’essai final 15 minutes.",
+          "items": [
+            "Heure locale et responsable de l’accès",
+            "Temps de trajet",
+            "Durée du travail et des essais"
+          ],
+          "answer": "Les 70 minutes sont toutes prévues. En cas de retard à l’entrée, convenez d’un nouveau créneau avant de commencer."
+        },
+        {
+          "title": "Essai sur place",
+          "case": "Le voyant s’est allumé mais la première lecture a échoué. La deuxième tentative a réussi.",
+          "items": [
+            "Identifiant du lecteur testé",
+            "Résultat attendu par le client",
+            "Relevé des deux tentatives"
+          ],
+          "answer": "Consignez les deux tentatives. Refaites le test selon la procédure convenue et faites confirmer le résultat par le responsable avant la réception."
+        },
+        {
+          "title": "Délais de service",
+          "case": "Le ticket est arrivé à 8 h 40. L’équipe a répondu à 8 h 52 et confirmé le rétablissement à 10 h 30.",
+          "items": [
+            "Début du décompte prévu par l’accord",
+            "Heure et canal de réponse",
+            "Preuve du rétablissement"
+          ],
+          "answer": "Depuis le signalement, il s’est écoulé 12 minutes avant la réponse et 110 avant le rétablissement. Vérifiez les horaires couverts et les pauses prévues avant d’évaluer le SLA."
+        },
+        {
+          "title": "Temps de l’équipe",
+          "case": "Une personne est sur place de 9 h à 10 h 30. Une autre intervient à distance de 9 h 30 à 9 h 50.",
+          "items": [
+            "Début et fin pour chaque personne",
+            "Période d’assistance à distance",
+            "Conditions de facturation de l’assistance"
+          ],
+          "answer": "La visite dure 90 minutes. Les deux personnes totalisent 110 minutes. Vérifiez séparément l’assistance à distance lors du contrôle de la facture."
+        }
+      ]
+    },
+    "de": {
+      "title": "Sechs Entscheidungen bei einem Vor-Ort-Einsatz",
+      "summary": "Verfolgen Sie den Ausfall eines Barcodescanners von der ersten Meldung bis zur Zeitprüfung. Klären Sie bei jedem Schritt, welche Angaben fehlen.",
+      "scenario": "Fiktiver Fall · FS-90",
+      "review": "Was muss bestätigt werden?",
+      "answer": "Entscheidung prüfen",
+      "checked": "Geprüfte Punkte",
+      "reset": "Zurücksetzen",
+      "scope": "Ihre Auswahl bleibt auf dieser Seite. Vor einer Buchung oder Anfahrt müssen Umfang, Kosten, Kundenzusage, Bestellung und separate Freigabe durch Zion schriftlich vorliegen.",
+      "browse": "Weitere Schritte des Einsatzes",
+      "plans": "Angebote auf Englisch",
+      "source": "Quellcode",
+      "record": "90 Minuten prüfen",
+      "step": "Schritt",
+      "intro": "Besprechen Sie den Fall im Team. Markieren Sie die geprüften Punkte und vergleichen Sie Ihre Entscheidung mit dem Vorschlag.",
+      "verify": "Einsatznachweise prüfen",
+      "cards": [
+        {
+          "title": "Ticket einstufen",
+          "case": "Seit 08:40 Uhr lädt ein Scanner nicht mehr. Am Schalter liegt ein Ersatzgerät. Muss der Versand stoppen?",
+          "items": [
+            "Welcher Arbeitsplatz ist betroffen?",
+            "Funktioniert das Ersatzgerät?",
+            "Wer kann die Folgen für die Schicht bestätigen?"
+          ],
+          "answer": "Bitten Sie um einen Test mit dem Ersatzgerät. Läuft der Versand weiter, halten Sie die Ersatzlösung und die verbleibenden Folgen fest, bevor Sie die Priorität bestimmen."
+        },
+        {
+          "title": "Fachkraft auswählen",
+          "case": "Eine Fachkraft ist zehn Minuten entfernt. Der Standort verlangt eine Zutrittsberechtigung und Erfahrung mit diesem Modell.",
+          "items": [
+            "Erfahrung mit dem Modell",
+            "Gültige Zutrittsberechtigung",
+            "Schriftliche Verfügbarkeit und Gesamtkosten"
+          ],
+          "answer": "Vergleichen Sie nur Personen, die beide Anforderungen erfüllen. Lassen Sie die Anfrage offen, bis die Nachweise vorliegen."
+        },
+        {
+          "title": "Termin planen",
+          "case": "Der Raum öffnet um 09:20 Uhr und schließt um 10:30 Uhr. Die Arbeit dauert 55 Minuten, der Abschlusstest weitere 15.",
+          "items": [
+            "Ortszeit und Ansprechperson für den Zutritt",
+            "Anfahrtszeit",
+            "Dauer von Arbeit und Tests"
+          ],
+          "answer": "Alle 70 Minuten sind verplant. Verzögert sich der Zutritt, vereinbaren Sie vor Arbeitsbeginn ein neues Zeitfenster."
+        },
+        {
+          "title": "Vor Ort testen",
+          "case": "Die Anzeige leuchtete, aber der erste Scan schlug fehl. Der zweite Versuch gelang.",
+          "items": [
+            "Kennung des geprüften Scanners",
+            "Vom Kunden erwartetes Ergebnis",
+            "Protokoll beider Versuche"
+          ],
+          "answer": "Dokumentieren Sie beide Versuche. Wiederholen Sie den Test nach dem vereinbarten Verfahren und lassen Sie das Ergebnis vor der Abnahme bestätigen."
+        },
+        {
+          "title": "Servicefristen prüfen",
+          "case": "Das Ticket ging um 08:40 Uhr ein. Das Team antwortete um 08:52 Uhr und bestätigte um 10:30 Uhr die Wiederherstellung.",
+          "items": [
+            "Vereinbarter Beginn der Zeitmessung",
+            "Zeit und Kanal der Antwort",
+            "Nachweis der Wiederherstellung"
+          ],
+          "answer": "Seit Eingang vergingen 12 Minuten bis zur Antwort und 110 bis zur Wiederherstellung. Prüfen Sie die vereinbarten Servicezeiten und Pausen, bevor Sie die SLA bewerten."
+        },
+        {
+          "title": "Teamstunden prüfen",
+          "case": "Eine Person war von 09:00 bis 10:30 Uhr vor Ort. Eine zweite unterstützte von 09:30 bis 09:50 Uhr aus der Ferne.",
+          "items": [
+            "Beginn und Ende je Person",
+            "Zeitraum der Fernunterstützung",
+            "Abrechnung der Fernunterstützung"
+          ],
+          "answer": "Der Besuch dauerte 90 Minuten. Beide Personen erfassten zusammen 110 Minuten. Prüfen Sie bei der Rechnung die Fernunterstützung getrennt."
+        }
+      ]
+    }
+  }
+}
