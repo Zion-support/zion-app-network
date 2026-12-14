@@ -46,7 +46,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: scoped-multilingual-release-qa-${{ github.ref }}
+  group: scoped-multilingual-release-qa-${{ (github.event_name == 'push' || github.event_name == 'pull_request') && 'offline-' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && 'inactive-' || '' }}${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
