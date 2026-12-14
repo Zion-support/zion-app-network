@@ -504,10 +504,30 @@
     }
    },
    {
-    "base": {
-     "url": "/website-carbon-estimator/",
-     "name": "Website Carbon Estimator",
+    "en": {
+     "url": "/zion-app-network/lab/en/website-carbon-estimator.html",
+     "name": "Estimate page emissions",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/website-carbon-estimator.html",
+     "name": "Estime as emissões de uma página",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/website-carbon-estimator.html",
+     "name": "Estima las emisiones de una página",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/website-carbon-estimator.html",
+     "name": "Estimer les émissions d’une page",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/website-carbon-estimator.html",
+     "name": "Emissionen einer Webseite schätzen",
+     "lang": "de"
     }
    },
    {
@@ -703,10 +723,30 @@
     }
    },
    {
-    "base": {
-     "url": "/website-carbon-estimator/",
-     "name": "Website Carbon Estimator",
+    "en": {
+     "url": "/zion-app-network/lab/en/website-carbon-estimator.html",
+     "name": "Estimate page emissions",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/website-carbon-estimator.html",
+     "name": "Estime as emissões de uma página",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/website-carbon-estimator.html",
+     "name": "Estima las emisiones de una página",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/website-carbon-estimator.html",
+     "name": "Estimer les émissions d’une page",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/website-carbon-estimator.html",
+     "name": "Emissionen einer Webseite schätzen",
+     "lang": "de"
     }
    }
   ],
@@ -1077,10 +1117,30 @@
     }
    },
    {
-    "base": {
-     "url": "/revenue-leak-detector/",
+    "en": {
+     "url": "/zion-app-network/lab/en/revenue-leak-detector.html",
      "name": "Revenue Leak Detector",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/revenue-leak-detector.html",
+     "name": "Perdas de receita",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/revenue-leak-detector.html",
+     "name": "Pérdidas de ingresos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/revenue-leak-detector.html",
+     "name": "Pertes de revenus",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/revenue-leak-detector.html",
+     "name": "Umsatzverluste",
+     "lang": "de"
     }
    },
    {
@@ -1286,10 +1346,30 @@
     }
    },
    {
-    "base": {
-     "url": "/zion-insight-dashboard/",
+    "en": {
+     "url": "/zion-app-network/lab/en/zion-insight-dashboard.html",
      "name": "Zion Insight Dashboard",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/zion-insight-dashboard.html",
+     "name": "Painel de indicadores",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/zion-insight-dashboard.html",
+     "name": "Panel de indicadores",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/zion-insight-dashboard.html",
+     "name": "Tableau de bord",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/zion-insight-dashboard.html",
+     "name": "Kennzahlenübersicht",
+     "lang": "de"
     }
    },
    {
@@ -1416,10 +1496,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-governance-dashboard/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-governance-dashboard.html",
      "name": "AI Governance Dashboard",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-governance-dashboard.html",
+     "name": "Governança de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-governance-dashboard.html",
+     "name": "Gobernanza de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-governance-dashboard.html",
+     "name": "Gouvernance de l’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-governance-dashboard.html",
+     "name": "KI-Governance",
+     "lang": "de"
     }
    }
   ],
@@ -1729,31 +1829,111 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-pricing-optimizer/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-pricing-optimizer.html",
      "name": "AI Pricing Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-pricing-optimizer.html",
+     "name": "Ajuste de preços",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-pricing-optimizer.html",
+     "name": "Ajuste de precios",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-pricing-optimizer.html",
+     "name": "Ajustement des prix",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-pricing-optimizer.html",
+     "name": "Preisanpassung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-product-description-writer/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-product-description-writer.html",
      "name": "AI Product Description Writer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-product-description-writer.html",
+     "name": "Redação de descrições de produtos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-product-description-writer.html",
+     "name": "Redacción de fichas de producto",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-product-description-writer.html",
+     "name": "Rédaction de fiches produits",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-product-description-writer.html",
+     "name": "Produkttexte erstellen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-cart-recovery/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-cart-recovery.html",
      "name": "AI Cart Recovery",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-cart-recovery.html",
+     "name": "Recuperação de carrinhos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-cart-recovery.html",
+     "name": "Recuperación de carritos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-cart-recovery.html",
+     "name": "Relance des paniers",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-cart-recovery.html",
+     "name": "Warenkorbrückgewinnung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-returns-reducer/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-returns-reducer.html",
      "name": "AI Returns Reducer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-returns-reducer.html",
+     "name": "Redução de devoluções",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-returns-reducer.html",
+     "name": "Reducción de devoluciones",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-returns-reducer.html",
+     "name": "Réduction des retours",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-returns-reducer.html",
+     "name": "Retouren reduzieren",
+     "lang": "de"
     }
    },
    {
@@ -1764,24 +1944,84 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-inventory-forecaster/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-inventory-forecaster.html",
      "name": "AI Inventory Forecaster",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-inventory-forecaster.html",
+     "name": "Previsão de estoque",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-inventory-forecaster.html",
+     "name": "Previsión de existencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-inventory-forecaster.html",
+     "name": "Prévision des stocks",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-inventory-forecaster.html",
+     "name": "Bestandsprognose",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/inventory-forecast-ai/",
+    "en": {
+     "url": "/zion-app-network/lab/en/inventory-forecast-ai.html",
      "name": "Inventory Forecast AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/inventory-forecast-ai.html",
+     "name": "Projeção de estoque",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/inventory-forecast-ai.html",
+     "name": "Proyección de inventario",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/inventory-forecast-ai.html",
+     "name": "Projection des stocks",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/inventory-forecast-ai.html",
+     "name": "Bestandsplanung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-review-insights/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-review-insights.html",
      "name": "AI Review Insights",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-review-insights.html",
+     "name": "Análise de avaliações",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-review-insights.html",
+     "name": "Análisis de reseñas",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-review-insights.html",
+     "name": "Analyse des avis",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-review-insights.html",
+     "name": "Rezensionen auswerten",
+     "lang": "de"
     }
    }
   ],
@@ -2438,24 +2678,84 @@
     }
    },
    {
-    "base": {
-     "url": "/inventory-forecast-ai/",
+    "en": {
+     "url": "/zion-app-network/lab/en/inventory-forecast-ai.html",
      "name": "Inventory Forecast AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/inventory-forecast-ai.html",
+     "name": "Projeção de estoque",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/inventory-forecast-ai.html",
+     "name": "Proyección de inventario",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/inventory-forecast-ai.html",
+     "name": "Projection des stocks",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/inventory-forecast-ai.html",
+     "name": "Bestandsplanung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-cart-recovery/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-cart-recovery.html",
      "name": "AI Cart Recovery",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-cart-recovery.html",
+     "name": "Recuperação de carrinhos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-cart-recovery.html",
+     "name": "Recuperación de carritos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-cart-recovery.html",
+     "name": "Relance des paniers",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-cart-recovery.html",
+     "name": "Warenkorbrückgewinnung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/pricing-signal-radar/",
+    "en": {
+     "url": "/zion-app-network/lab/en/pricing-signal-radar.html",
      "name": "Pricing Signal Radar",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/pricing-signal-radar.html",
+     "name": "Sinais de preço",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/pricing-signal-radar.html",
+     "name": "Señales de precios",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/pricing-signal-radar.html",
+     "name": "Signaux tarifaires",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/pricing-signal-radar.html",
+     "name": "Preissignale",
+     "lang": "de"
     }
    },
    {
@@ -2693,10 +2993,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-infrastructure-monitor/",
-     "name": "AI Infrastructure Monitor",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-infrastructure-monitor.html",
+     "name": "Is that CPU reading unusual?",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-infrastructure-monitor.html",
+     "name": "O uso de CPU está fora do padrão?",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-infrastructure-monitor.html",
+     "name": "¿Es inusual el uso de CPU?",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-infrastructure-monitor.html",
+     "name": "Cette charge processeur est-elle inhabituelle ?",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-infrastructure-monitor.html",
+     "name": "Ist diese CPU-Auslastung ungewöhnlich?",
+     "lang": "de"
     }
    },
    {
@@ -2866,17 +3186,57 @@
     }
    },
    {
-    "base": {
-     "url": "/compliance-evidence-collector/",
+    "en": {
+     "url": "/zion-app-network/lab/en/compliance-evidence-collector.html",
      "name": "Compliance Evidence Collector",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/compliance-evidence-collector.html",
+     "name": "Evidências de conformidade",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/compliance-evidence-collector.html",
+     "name": "Evidencias de cumplimiento",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/compliance-evidence-collector.html",
+     "name": "Preuves de conformité",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/compliance-evidence-collector.html",
+     "name": "Konformitätsnachweise",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/audit-readiness-copilot/",
+    "en": {
+     "url": "/zion-app-network/lab/en/audit-readiness-copilot.html",
      "name": "Audit Readiness Copilot",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/audit-readiness-copilot.html",
+     "name": "Preparo para auditoria",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/audit-readiness-copilot.html",
+     "name": "Preparación de auditoría",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/audit-readiness-copilot.html",
+     "name": "Préparation de l’audit",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/audit-readiness-copilot.html",
+     "name": "Auditvorbereitung",
+     "lang": "de"
     }
    },
    {
@@ -2938,24 +3298,84 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/revenue-leak-detector/",
+    "en": {
+     "url": "/zion-app-network/lab/en/revenue-leak-detector.html",
      "name": "Revenue Leak Detector",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/revenue-leak-detector.html",
+     "name": "Perdas de receita",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/revenue-leak-detector.html",
+     "name": "Pérdidas de ingresos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/revenue-leak-detector.html",
+     "name": "Pertes de revenus",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/revenue-leak-detector.html",
+     "name": "Umsatzverluste",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/subscription-dunning-hero/",
+    "en": {
+     "url": "/zion-app-network/lab/en/subscription-dunning-hero.html",
      "name": "Subscription Dunning Hero",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/subscription-dunning-hero.html",
+     "name": "Cobrança de assinaturas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/subscription-dunning-hero.html",
+     "name": "Cobro de suscripciones",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/subscription-dunning-hero.html",
+     "name": "Relance des abonnements",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/subscription-dunning-hero.html",
+     "name": "Abomahnungen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/pricing-signal-radar/",
+    "en": {
+     "url": "/zion-app-network/lab/en/pricing-signal-radar.html",
      "name": "Pricing Signal Radar",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/pricing-signal-radar.html",
+     "name": "Sinais de preço",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/pricing-signal-radar.html",
+     "name": "Señales de precios",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/pricing-signal-radar.html",
+     "name": "Signaux tarifaires",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/pricing-signal-radar.html",
+     "name": "Preissignale",
+     "lang": "de"
     }
    },
    {
@@ -2973,10 +3393,30 @@
     }
    },
    {
-    "base": {
-     "url": "/shipping-delay-alerter/",
+    "en": {
+     "url": "/zion-app-network/lab/en/shipping-delay-alerter.html",
      "name": "Shipping Delay Alerter",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/shipping-delay-alerter.html",
+     "name": "Atrasos em entregas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/shipping-delay-alerter.html",
+     "name": "Retrasos de entrega",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/shipping-delay-alerter.html",
+     "name": "Retards de livraison",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/shipping-delay-alerter.html",
+     "name": "Lieferverzug",
+     "lang": "de"
     }
    },
    {
@@ -4133,10 +4573,30 @@
     }
    },
    {
-    "base": {
-     "url": "/shipping-delay-alerter/",
+    "en": {
+     "url": "/zion-app-network/lab/en/shipping-delay-alerter.html",
      "name": "Shipping Delay Alerter",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/shipping-delay-alerter.html",
+     "name": "Atrasos em entregas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/shipping-delay-alerter.html",
+     "name": "Retrasos de entrega",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/shipping-delay-alerter.html",
+     "name": "Retards de livraison",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/shipping-delay-alerter.html",
+     "name": "Lieferverzug",
+     "lang": "de"
     }
    },
    {
@@ -4406,10 +4866,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-inventory-forecaster/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-inventory-forecaster.html",
      "name": "AI Inventory Forecaster",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-inventory-forecaster.html",
+     "name": "Previsão de estoque",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-inventory-forecaster.html",
+     "name": "Previsión de existencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-inventory-forecaster.html",
+     "name": "Prévision des stocks",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-inventory-forecaster.html",
+     "name": "Bestandsprognose",
+     "lang": "de"
     }
    },
    {
@@ -4420,17 +4900,57 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-capacity-planner/",
-     "name": "AI Capacity Planner",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-capacity-planner.html",
+     "name": "Plan infrastructure growth",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-capacity-planner.html",
+     "name": "Planeje o crescimento da infraestrutura",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-capacity-planner.html",
+     "name": "Planifica el crecimiento de la infraestructura",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-capacity-planner.html",
+     "name": "Planifier la croissance de l’infrastructure",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-capacity-planner.html",
+     "name": "Wachstum der Infrastruktur planen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-infrastructure-monitor/",
-     "name": "AI Infrastructure Monitor",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-infrastructure-monitor.html",
+     "name": "Is that CPU reading unusual?",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-infrastructure-monitor.html",
+     "name": "O uso de CPU está fora do padrão?",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-infrastructure-monitor.html",
+     "name": "¿Es inusual el uso de CPU?",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-infrastructure-monitor.html",
+     "name": "Cette charge processeur est-elle inhabituelle ?",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-infrastructure-monitor.html",
+     "name": "Ist diese CPU-Auslastung ungewöhnlich?",
+     "lang": "de"
     }
    },
    {
@@ -5141,10 +5661,30 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/churn-signal-radar/",
+    "en": {
+     "url": "/zion-app-network/lab/en/churn-signal-radar.html",
      "name": "Churn Signal Radar",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/churn-signal-radar.html",
+     "name": "Sinais de cancelamento",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/churn-signal-radar.html",
+     "name": "Señales de cancelación",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/churn-signal-radar.html",
+     "name": "Signes de résiliation",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/churn-signal-radar.html",
+     "name": "Kündigungssignale",
+     "lang": "de"
     }
    },
    {
@@ -5169,17 +5709,57 @@
     }
    },
    {
-    "base": {
-     "url": "/compliance-evidence-collector/",
+    "en": {
+     "url": "/zion-app-network/lab/en/compliance-evidence-collector.html",
      "name": "Compliance Evidence Collector",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/compliance-evidence-collector.html",
+     "name": "Evidências de conformidade",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/compliance-evidence-collector.html",
+     "name": "Evidencias de cumplimiento",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/compliance-evidence-collector.html",
+     "name": "Preuves de conformité",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/compliance-evidence-collector.html",
+     "name": "Konformitätsnachweise",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/audit-readiness-copilot/",
+    "en": {
+     "url": "/zion-app-network/lab/en/audit-readiness-copilot.html",
      "name": "Audit Readiness Copilot",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/audit-readiness-copilot.html",
+     "name": "Preparo para auditoria",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/audit-readiness-copilot.html",
+     "name": "Preparación de auditoría",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/audit-readiness-copilot.html",
+     "name": "Préparation de l’audit",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/audit-readiness-copilot.html",
+     "name": "Auditvorbereitung",
+     "lang": "de"
     }
    },
    {
@@ -5316,10 +5896,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-finops-suite/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-finops-suite.html",
      "name": "AI FinOps Suite",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-finops-suite.html",
+     "name": "Gestão de gastos em nuvem",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-finops-suite.html",
+     "name": "Gestión del gasto en la nube",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-finops-suite.html",
+     "name": "Gestion des dépenses cloud",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-finops-suite.html",
+     "name": "Cloudkosten verwalten",
+     "lang": "de"
     }
    },
    {
@@ -5470,10 +6070,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-finops-suite/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-finops-suite.html",
      "name": "AI FinOps Suite",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-finops-suite.html",
+     "name": "Gestão de gastos em nuvem",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-finops-suite.html",
+     "name": "Gestión del gasto en la nube",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-finops-suite.html",
+     "name": "Gestion des dépenses cloud",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-finops-suite.html",
+     "name": "Cloudkosten verwalten",
+     "lang": "de"
     }
    },
    {
@@ -5583,10 +6203,30 @@
     }
    },
    {
-    "base": {
-     "url": "/audit-readiness-copilot/",
+    "en": {
+     "url": "/zion-app-network/lab/en/audit-readiness-copilot.html",
      "name": "Audit Readiness Copilot",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/audit-readiness-copilot.html",
+     "name": "Preparo para auditoria",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/audit-readiness-copilot.html",
+     "name": "Preparación de auditoría",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/audit-readiness-copilot.html",
+     "name": "Préparation de l’audit",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/audit-readiness-copilot.html",
+     "name": "Auditvorbereitung",
+     "lang": "de"
     }
    },
    {
@@ -5597,10 +6237,30 @@
     }
    },
    {
-    "base": {
-     "url": "/policy-attestation-tracker/",
+    "en": {
+     "url": "/zion-app-network/lab/en/policy-attestation-tracker.html",
      "name": "Policy Attestation Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/policy-attestation-tracker.html",
+     "name": "Aceite de políticas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/policy-attestation-tracker.html",
+     "name": "Aceptación de políticas",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/policy-attestation-tracker.html",
+     "name": "Acceptation des politiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/policy-attestation-tracker.html",
+     "name": "Richtlinienbestätigung",
+     "lang": "de"
     }
    },
    {
@@ -5625,10 +6285,30 @@
     }
    },
    {
-    "base": {
-     "url": "/vendor-risk-scorecard/",
-     "name": "Vendor Risk Scorecard",
+    "en": {
+     "url": "/zion-app-network/lab/en/vendor-risk-scorecard.html",
+     "name": "Review vendor risk",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/vendor-risk-scorecard.html",
+     "name": "Avalie o risco de um fornecedor",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/vendor-risk-scorecard.html",
+     "name": "Evalúa el riesgo de un proveedor",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/vendor-risk-scorecard.html",
+     "name": "Examiner le risque fournisseur",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/vendor-risk-scorecard.html",
+     "name": "Lieferantenrisiko einschätzen",
+     "lang": "de"
     }
    },
    {
@@ -5704,10 +6384,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ar-collections-prioritizer/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ar-collections-prioritizer.html",
      "name": "AR Collections Prioritizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ar-collections-prioritizer.html",
+     "name": "Prioridade de cobranças",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ar-collections-prioritizer.html",
+     "name": "Prioridad de cobros",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ar-collections-prioritizer.html",
+     "name": "Priorité de recouvrement",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ar-collections-prioritizer.html",
+     "name": "Forderungen priorisieren",
+     "lang": "de"
     }
    },
    {
@@ -5745,10 +6445,30 @@
     }
    },
    {
-    "base": {
-     "url": "/newsletter-growth-copilot/",
+    "en": {
+     "url": "/zion-app-network/lab/en/newsletter-growth-copilot.html",
      "name": "Newsletter Growth Copilot",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/newsletter-growth-copilot.html",
+     "name": "Crescimento da newsletter",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/newsletter-growth-copilot.html",
+     "name": "Crecimiento del boletín",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/newsletter-growth-copilot.html",
+     "name": "Croissance de la lettre d’information",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/newsletter-growth-copilot.html",
+     "name": "Newsletter-Wachstum",
+     "lang": "de"
     }
    },
    {
@@ -5759,10 +6479,30 @@
     }
    },
    {
-    "base": {
-     "url": "/inventory-forecast-ai/",
+    "en": {
+     "url": "/zion-app-network/lab/en/inventory-forecast-ai.html",
      "name": "Inventory Forecast AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/inventory-forecast-ai.html",
+     "name": "Projeção de estoque",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/inventory-forecast-ai.html",
+     "name": "Proyección de inventario",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/inventory-forecast-ai.html",
+     "name": "Projection des stocks",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/inventory-forecast-ai.html",
+     "name": "Bestandsplanung",
+     "lang": "de"
     }
    },
    {
@@ -5787,10 +6527,30 @@
     }
    },
    {
-    "base": {
-     "url": "/policy-attestation-tracker/",
+    "en": {
+     "url": "/zion-app-network/lab/en/policy-attestation-tracker.html",
      "name": "Policy Attestation Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/policy-attestation-tracker.html",
+     "name": "Aceite de políticas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/policy-attestation-tracker.html",
+     "name": "Aceptación de políticas",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/policy-attestation-tracker.html",
+     "name": "Acceptation des politiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/policy-attestation-tracker.html",
+     "name": "Richtlinienbestätigung",
+     "lang": "de"
     }
    }
   ],
@@ -6006,10 +6766,30 @@
     }
    },
    {
-    "base": {
-     "url": "/zion-insight-dashboard/",
+    "en": {
+     "url": "/zion-app-network/lab/en/zion-insight-dashboard.html",
      "name": "Zion Insight Dashboard",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/zion-insight-dashboard.html",
+     "name": "Painel de indicadores",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/zion-insight-dashboard.html",
+     "name": "Panel de indicadores",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/zion-insight-dashboard.html",
+     "name": "Tableau de bord",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/zion-insight-dashboard.html",
+     "name": "Kennzahlenübersicht",
+     "lang": "de"
     }
    },
    {
@@ -6176,10 +6956,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-capacity-planner/",
-     "name": "AI Capacity Planner",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-capacity-planner.html",
+     "name": "Plan infrastructure growth",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-capacity-planner.html",
+     "name": "Planeje o crescimento da infraestrutura",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-capacity-planner.html",
+     "name": "Planifica el crecimiento de la infraestructura",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-capacity-planner.html",
+     "name": "Planifier la croissance de l’infrastructure",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-capacity-planner.html",
+     "name": "Wachstum der Infrastruktur planen",
+     "lang": "de"
     }
    },
    {
@@ -6379,10 +7179,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-governance-dashboard/",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-governance-dashboard.html",
      "name": "AI Governance Dashboard",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-governance-dashboard.html",
+     "name": "Governança de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-governance-dashboard.html",
+     "name": "Gobernanza de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-governance-dashboard.html",
+     "name": "Gouvernance de l’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-governance-dashboard.html",
+     "name": "KI-Governance",
+     "lang": "de"
     }
    },
    {
@@ -6407,10 +7227,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-infrastructure-monitor/",
-     "name": "AI Infrastructure Monitor",
+    "en": {
+     "url": "/zion-app-network/lab/en/ai-infrastructure-monitor.html",
+     "name": "Is that CPU reading unusual?",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/ai-infrastructure-monitor.html",
+     "name": "O uso de CPU está fora do padrão?",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/ai-infrastructure-monitor.html",
+     "name": "¿Es inusual el uso de CPU?",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/ai-infrastructure-monitor.html",
+     "name": "Cette charge processeur est-elle inhabituelle ?",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/ai-infrastructure-monitor.html",
+     "name": "Ist diese CPU-Auslastung ungewöhnlich?",
+     "lang": "de"
     }
    },
    {
@@ -7039,10 +7879,30 @@
     }
    },
    {
-    "base": {
-     "url": "/vendor-risk-scorecard/",
-     "name": "Vendor Risk Scorecard",
+    "en": {
+     "url": "/zion-app-network/lab/en/vendor-risk-scorecard.html",
+     "name": "Review vendor risk",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/vendor-risk-scorecard.html",
+     "name": "Avalie o risco de um fornecedor",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/vendor-risk-scorecard.html",
+     "name": "Evalúa el riesgo de un proveedor",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/vendor-risk-scorecard.html",
+     "name": "Examiner le risque fournisseur",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/vendor-risk-scorecard.html",
+     "name": "Lieferantenrisiko einschätzen",
+     "lang": "de"
     }
    },
    {
@@ -7095,10 +7955,30 @@
     }
    },
    {
-    "base": {
-     "url": "/shipping-delay-alerter/",
+    "en": {
+     "url": "/zion-app-network/lab/en/shipping-delay-alerter.html",
      "name": "Shipping Delay Alerter",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/lab/pt/shipping-delay-alerter.html",
+     "name": "Atrasos em entregas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/lab/es/shipping-delay-alerter.html",
+     "name": "Retrasos de entrega",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/lab/fr/shipping-delay-alerter.html",
+     "name": "Retards de livraison",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/lab/de/shipping-delay-alerter.html",
+     "name": "Lieferverzug",
+     "lang": "de"
     }
    },
    {

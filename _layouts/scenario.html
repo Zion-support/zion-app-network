@@ -1,0 +1,63 @@
+{% assign c = page.locale %}{% assign slug = page.project %}
+{% assign ui = site.data.guide-ui[c] %}{% assign lab = site.data.scenarios %}
+{% assign t = lab.ui[c] %}{% assign row = lab.projects[slug] %}
+{% assign model = lab.models[row.model] %}{% assign copy = model[c] %}
+{% assign title = row.titles[c] %}{% assign finder = site.data.finder_copy[c] %}
+{% assign base = '/zion-app-network/' %}{% assign root = 'https://ziontechgroup.com/zion-app-network/lab/' %}
+{% assign actions = site.data.field_calculators[c].ui %}
+<!doctype html>
+<html lang="{{ ui.lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title | escape }} | Zion Tech Group</title>
+<meta name="description" content="{{ row.task[c] | default: copy.lead | escape }}">
+<link rel="canonical" href="{{ root }}{{ c }}/{{ slug }}.html">
+{% for pair in site.data.guide-ui %}<link rel="alternate" hreflang="{{ pair[1].lang }}" href="{{ root }}{{ pair[0] }}/{{ slug }}.html">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ root }}en/{{ slug }}.html">
+<link rel="stylesheet" href="{{ base }}assets/network-guides.css">
+<link rel="stylesheet" href="{{ base }}assets/scenario.css">
+<script src="{{ base }}assets/scenario.js" defer></script>
+</head><body>
+<a class="skip" href="#main">{{ ui.skip | escape }}</a>
+<header><div class="wrap top"><a class="brand" href="/{{ c }}/">Zion Tech Group</a>
+<nav aria-label="{{ ui.directory | escape }}">
+<a href="{{ base }}projects-{{ c }}.html#p-{{ slug }}">{{ finder.title | escape }}</a>
+<a href="{% unless c == 'en' %}/{{ c }}{% endunless %}/apps-network/">{{ ui.catalog | escape }}</a>
+<a href="{% unless c == 'pt' %}/{{ c }}{% endunless %}/discovery/#dq">{{ ui.discovery | escape }}</a>
+</nav></div>
+<nav class="wrap languages" aria-label="{{ ui.languages | escape }}">
+{% for pair in site.data.guide-ui %}<a href="{{ base }}lab/{{ pair[0] }}/{{ slug }}.html" lang="{{ pair[1].lang }}" hreflang="{{ pair[1].lang }}"{% if pair[0] == c %} aria-current="page"{% endif %}>{{ pair[1].name | escape }}</a>{% endfor %}
+</nav></header>
+<main class="wrap" id="main" tabindex="-1">
+<div class="lab-heading"><p class="eyebrow">{{ t.group | escape }}</p>
+<h1>{{ title | escape }}</h1>
+<p class="lead">{{ row.task[c] | default: copy.lead | escape }}</p></div>
+<div class="lab-grid">
+<form hidden data-model="{{ row.model }}" novalidate>
+<h2>{{ actions.try | escape }}</h2>
+<div class="inputs">{% for params in model.inputs %}{% assign i = forloop.index0 %}
+<label>{{ copy.labels[i] | escape }}<input type="number" id="v{{ i }}" required min="{{ params[1] }}" max="{{ params[2] }}" step="{{ params[3] }}" value="{{ params[0] }}" inputmode="{% if params[3] == 1 %}numeric{% else %}decimal{% endif %}" aria-describedby="range{{ i }}"><small id="range{{ i }}">{{ params[1] }} – {{ params[2] }}</small></label>
+{% endfor %}</div>
+<div class="buttons"><button type="submit">{{ t.go | escape }}</button><button type="reset">{{ actions.reset | escape }}</button></div>
+<div class="reading" role="status" aria-live="polite" aria-atomic="true" data-error="{{ t.error | escape }}">
+<div class="metrics">{% for label in copy.metrics %}<div><span>{{ label | escape }}</span><strong>—</strong></div>{% endfor %}</div>
+{% for note in copy.notes %}<p hidden>{{ note | escape }}</p>{% endfor %}
+</div>
+{% if row.model == 'plan' %}<table><caption>{{ actions.result | escape }}</caption>
+<thead><tr><th scope="col">{{ t.year | escape }}</th>{% for label in copy.metrics %}<th scope="col">{{ label | escape }}</th>{% endfor %}</tr></thead>
+<tbody></tbody></table>{% endif %}
+</form>
+<aside id="task-example"><h2>{{ ui.example | escape }}</h2><p>{{ copy.example | escape }}</p>
+<h2>{{ t.method | escape }}</h2><p>{{ copy.method | escape }}</p>
+<p class="local">{{ t.privacy | escape }}</p></aside>
+</div>
+<section class="lab-more"><h2>{{ t.more | escape }}</h2>
+<nav>{% for id in row.links %}{% assign other = lab.projects[id] %}
+<a href="{{ base }}lab/{{ c }}/{{ id }}.html">{{ other.titles[c] | escape }} →</a>{% endfor %}</nav>
+</section></main>
+<footer><div class="wrap"><nav>
+<a href="{{ base }}projects-{{ c }}.html#p-{{ slug }}">{{ finder.title | escape }}</a>
+{% for idx in site.data.project_map[slug].groups %}{% assign group = site.data.collection_index[idx] %}
+<a href="{{ base }}collections-{{ c }}.html#{{ group.id }}">{{ group.titles[c] | escape }}</a>{% endfor %}
+<a href="/{{ slug }}/" hreflang="en">{{ t.source | escape }} · EN</a>
+</nav></div></footer>
+</body></html>

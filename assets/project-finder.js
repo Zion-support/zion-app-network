@@ -3,6 +3,7 @@
   const term = form.querySelector('#find');
   const local = form.querySelector('#local');
   const samples = form.querySelector('#samples');
+  const labs = form.querySelector('#labs');
   const output = form.querySelector('output');
   const code = document.documentElement.lang.split('-')[0];
   const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -11,23 +12,44 @@
     card,
     lang: card.querySelector('h2 a').hreflang.split('-')[0],
     example: !!card.querySelector('.sample'),
+    scenario: !!card.querySelector('.scenario'),
+    prev: card.querySelector('.previous'),
+    next: card.querySelector('.next'),
     words: fold([card.id.slice(2), ...Array.from(card.querySelectorAll('h2, .original, .context a:not(.sample)'), el => el.textContent)].join(' '))
   }));
 
   function filter() {
     const tokens = fold(term.value).trim().split(/\s+/);
-    let count = 0;
+    const visible = [];
     for (const row of list) {
       row.card.hidden = (local.checked && row.lang !== code) || (samples.checked && !row.example)
+        || (labs.checked && !row.scenario)
         || !tokens.every(token => row.words.includes(token));
-      if (!row.card.hidden) count++;
+      if (!row.card.hidden) visible.push(row);
+    }
+    // A filtered next or previous link must never clear the search.
+    const count = visible.length;
+    visible.forEach((row, i) => {
+      row.prev.hidden = row.next.hidden = count < 2;
+      row.prev.hash = visible[(i + count - 1) % count].card.id;
+      row.next.hash = visible[(i + 1) % count].card.id;
+    });
+    const current = new URL(location.href);
+    if (labs.checked) current.searchParams.set('labs', '1');
+    else current.searchParams.delete('labs');
+    if (current.href !== location.href) history.replaceState(history.state, '', current);
+    for (const link of document.querySelectorAll('.languages a')) {
+      const url = new URL(link.href);
+      if (labs.checked) url.searchParams.set('labs', '1');
+      else url.searchParams.delete('labs');
+      link.href = url.href;
     }
     output.textContent = count ? output.dataset.label + ' · ' + count + ' / ' + list.length : output.dataset.none;
   }
 
   function reset() {
     term.value = '';
-    samples.checked = local.checked = false;
+    labs.checked = samples.checked = local.checked = false;
     filter();
   }
 
@@ -42,6 +64,7 @@
     }
   }
 
+  labs.checked = new URLSearchParams(location.search).get('labs') === '1';
   form.addEventListener('input', filter);
   form.querySelector('button').addEventListener('click', () => { reset(); term.focus(); });
   const back = document.querySelector('.back');

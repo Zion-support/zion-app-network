@@ -46,10 +46,12 @@
 <div class="choices">
 <label><input type="checkbox" id="local" aria-controls="projects"> {{ copy.local | escape }}</label>
 <label><input type="checkbox" id="samples" aria-controls="projects"> {{ copy.examples | escape }}</label>
-<output for="find local samples" aria-live="polite" data-none="{{ copy.none | escape }}" data-label="{{ copy.count | escape }}"></output></div>
+<label><input type="checkbox" id="labs" aria-controls="projects"> {{ copy.labs | escape }}</label>
+<output for="find local samples labs" aria-live="polite" data-none="{{ copy.none | escape }}" data-label="{{ copy.count | escape }}"></output></div>
 </div>
 <p class="note">{{ copy.notice | escape }}</p>
 <section id="projects" aria-label="{{ copy.count | escape }}">
+{% for pair in projects %}{% if forloop.last %}{% assign previous_slug = pair[0] %}{% endif %}{% endfor %}
 {% for pair in projects %}
 {%- assign slug = pair[0] -%}{%- assign item = pair[1] -%}
 {%- if item.names -%}
@@ -73,11 +75,13 @@
 <span class="tag" lang="{{ lang }}">{{ lang | split: '-' | first | upcase }}</span></div>
 {% if original != '' %}<span class="original" lang="{{ lang }}">{{ original | escape }}</span>{% endif %}
 <div class="context">
-{% if item.names %}<a class="sample" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>{% endif %}
+{% if url contains '/zion-app-network/lab/' %}<a class="sample scenario" href="{{ url }}#task-example">{{ copy.scenarios | escape }}</a>
+{% elsif item.names %}<a class="sample" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>{% endif %}
 {% for idx in item.groups %}{% assign group = groups[idx] %}<a href="{{ base }}collections-{{ code }}.html#{{ group.id }}">{{ group.titles[code] | escape }}</a>{% endfor %}
 </div>
-<div class="move"><a class="self" href="#p-{{ slug }}" aria-label="{{ copy.link | escape }} · {{ title | escape }}">#</a>
-<a href="#p-{{ item.next }}" class="next">{{ copy.next | escape }} →</a></div></article>
+<div class="move"><a class="previous" href="#p-{{ previous_slug }}">← {{ copy.previous | escape }}</a>
+<a class="self" href="#p-{{ slug }}" aria-label="{{ copy.link | escape }} · {{ title | escape }}">#</a>
+<a href="#p-{{ item.next }}" class="next">{{ copy.next | escape }} →</a></div></article>{% assign previous_slug = slug %}
 {% endfor %}
 </section></main>
 <footer><div class="wrap"><a href="https://github.com/Zion-support/zion-app-network" hreflang="en">{{ ui.source | escape }}</a></div></footer>

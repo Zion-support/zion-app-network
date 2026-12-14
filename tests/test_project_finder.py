@@ -17,6 +17,7 @@ class Links(HTMLParser):
     def __init__(self, source):
         super().__init__()
         self.projects, self.edges, self.examples = {}, {}, set()
+        self.back = {}
         self.groups, self.ids, self.links = [], [], set()
         self.feed(source)
 
@@ -36,9 +37,11 @@ class Links(HTMLParser):
         self.links.add(url)
         if 'hreflang' in a and hasattr(self, 'current'):
             self.projects[self.current] = (url, a['hreflang'])
+        if a.get('class') == 'previous':
+            self.back[self.current] = url[1:]
         if a.get('class') == 'next':
             self.edges[self.current] = url[1:]
-        if a.get('class') == 'sample':
+        if 'sample' in a.get('class', '').split():
             self.examples.add(url)
         if '/collections-' in url and '#' in url:
             self.groups.append((self.current, url))
@@ -72,7 +75,8 @@ class Finder(unittest.TestCase):
                 self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
                 self.assertEqual(len(parsed.projects), 478)
                 self.assertEqual(len(set(parsed.projects.values())), 478)
-                self.assertEqual(len(parsed.examples), 70)
+                self.assertEqual(sum('/lab/' not in link for link in parsed.examples), 70)
+                self.assertEqual(sum('/lab/' in link for link in parsed.examples), 24)
                 self.assertIn(f'<html lang="{ui["lang"]}">', html)
                 self.assertIn(f'https://ziontechgroup.com/zion-app-network/{path}', html)
                 self.assertNotIn('href=""', html)
@@ -96,6 +100,7 @@ class Finder(unittest.TestCase):
                 for _ in parsed.projects:
                     self.assertNotIn(current, seen)
                     seen.add(current)
+                    self.assertEqual(parsed.back[parsed.edges[current]], current)
                     current = parsed.edges[current]
                 self.assertEqual(first, current)
                 self.assertEqual(seen, set(parsed.projects))
