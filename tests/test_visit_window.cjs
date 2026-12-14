@@ -53,6 +53,12 @@ for (const { code, file } of data.languages) {
       ['site-survey-brief', 'spare-parts-matcher', 'rma-tracker'].map(slug =>
         prefix + '/zion-ai-' + slug + '/#task-example'));
 
+    const stock = page.split('id="depot-exercise"')[1].split('</article>')[0];
+    assert.ok(stock.includes(copy.stock.title));
+    assert.deepEqual([...stock.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+      ['depot-stock-balancer', 'warranty-lens', 'zion-ai-warranty-tracker']
+        .map(slug => prefix + '/' + slug + '/#task-example'));
+
     for (const [value, state] of [[110, 'exact'], [85, 'over'], [1440, 'spare'],
       [0, 'invalid'], [1441, 'invalid'], [-1, 'invalid'], ['', 'invalid'], [2.5, 'invalid']]) {
       fields[0].value = value;

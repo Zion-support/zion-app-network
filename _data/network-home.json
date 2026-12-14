@@ -101,7 +101,10 @@
       "spare_part": "/en/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/en/zion-ai-rma-tracker/#task-example",
       "pilot_planner": "/en/automation-pilot-planner/",
-      "field_decisions": "/zion-app-network/app-network-batch49-sept26.html"
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26.html",
+      "stock_check": "/en/depot-stock-balancer/#task-example",
+      "check_warranty": "/en/warranty-lens/#task-example",
+      "follow_replacement": "/en/zion-ai-warranty-tracker/#task-example"
     },
     "pt": {
       "home": "/pt/",
@@ -141,7 +144,10 @@
       "spare_part": "/pt/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/pt/zion-ai-rma-tracker/#task-example",
       "pilot_planner": "/automation-pilot-planner/",
-      "field_decisions": "/zion-app-network/app-network-batch49-sept26-pt.html"
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26-pt.html",
+      "stock_check": "/pt/depot-stock-balancer/#task-example",
+      "check_warranty": "/pt/warranty-lens/#task-example",
+      "follow_replacement": "/pt/zion-ai-warranty-tracker/#task-example"
     },
     "es": {
       "home": "/es/",
@@ -181,7 +187,10 @@
       "spare_part": "/es/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/es/zion-ai-rma-tracker/#task-example",
       "pilot_planner": "/es/automation-pilot-planner/",
-      "field_decisions": "/zion-app-network/app-network-batch49-sept26-es.html"
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26-es.html",
+      "stock_check": "/es/depot-stock-balancer/#task-example",
+      "check_warranty": "/es/warranty-lens/#task-example",
+      "follow_replacement": "/es/zion-ai-warranty-tracker/#task-example"
     },
     "fr": {
       "home": "/fr/",
@@ -221,7 +230,10 @@
       "spare_part": "/fr/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/fr/zion-ai-rma-tracker/#task-example",
       "pilot_planner": "/fr/automation-pilot-planner/",
-      "field_decisions": "/zion-app-network/app-network-batch49-sept26-fr.html"
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26-fr.html",
+      "stock_check": "/fr/depot-stock-balancer/#task-example",
+      "check_warranty": "/fr/warranty-lens/#task-example",
+      "follow_replacement": "/fr/zion-ai-warranty-tracker/#task-example"
     },
     "de": {
       "home": "/de/",
@@ -261,7 +273,10 @@
       "spare_part": "/de/zion-ai-spare-parts-matcher/#task-example",
       "return_record": "/de/zion-ai-rma-tracker/#task-example",
       "pilot_planner": "/de/automation-pilot-planner/",
-      "field_decisions": "/zion-app-network/app-network-batch49-sept26-de.html"
+      "field_decisions": "/zion-app-network/app-network-batch49-sept26-de.html",
+      "stock_check": "/de/depot-stock-balancer/#task-example",
+      "check_warranty": "/de/warranty-lens/#task-example",
+      "follow_replacement": "/de/zion-ai-warranty-tracker/#task-example"
     }
   },
   "locales": {
@@ -549,6 +564,13 @@
           "brief": "Plan access and tests",
           "part": "Check dock compatibility",
           "return": "Record the return"
+        },
+        "stock": {
+          "title": "One dock is still awaiting inspection",
+          "description": "A depot has 12 docks. Four are reserved, two await inspection and three must stay on hand. A request for five is two short. Release one dock after inspection in the simulation. How many are still missing?",
+          "action": "Check spare stock",
+          "warranty": "Check the warranty first",
+          "track": "Track the replacement"
         }
       }
     },
@@ -836,6 +858,13 @@
           "brief": "Planejar o acesso e os testes",
           "part": "Conferir a compatibilidade da base",
           "return": "Registrar a devolução"
+        },
+        "stock": {
+          "title": "Uma base ainda aguarda inspeção",
+          "description": "Das 12 bases do depósito, quatro estão reservadas, duas aguardam inspeção e três devem ficar em estoque. Faltam duas para um pedido de cinco. Na simulação, diminua de duas para uma as bases em inspeção. Quantas ainda faltam?",
+          "action": "Simular estoque de peças",
+          "warranty": "Conferir a garantia da peça",
+          "track": "Registrar a substituição"
         }
       }
     },
@@ -1123,6 +1152,13 @@
           "brief": "Planificar el acceso y las pruebas",
           "part": "Comprobar la compatibilidad de la base",
           "return": "Registrar la devolución"
+        },
+        "stock": {
+          "title": "Una base sigue pendiente de inspección",
+          "description": "De las 12 bases del depósito, cuatro están reservadas, dos esperan inspección y tres deben quedar en almacén. Faltan dos para un pedido de cinco. Reduce de dos a una las bases pendientes de inspección. ¿Cuántas faltan ahora?",
+          "action": "Simular existencias",
+          "warranty": "Comprobar la garantía de la pieza",
+          "track": "Registrar la sustitución"
         }
       }
     },
@@ -1410,6 +1446,13 @@
           "brief": "Préparer l’accès et les tests",
           "part": "Vérifier la compatibilité du socle",
           "return": "Consigner le retour"
+        },
+        "stock": {
+          "title": "Un socle reste à contrôler",
+          "description": "Sur 12 socles, quatre sont réservés, deux attendent un contrôle et trois doivent rester en stock. Il en manque deux pour une demande de cinq. Dans la simulation, réduisez de deux à un le nombre de socles à contrôler. Combien en manque-t-il encore ?",
+          "action": "Simuler le stock de pièces",
+          "warranty": "Vérifier la garantie de la pièce",
+          "track": "Enregistrer le remplacement"
         }
       }
     },
@@ -1697,6 +1740,13 @@
           "brief": "Zugang und Tests planen",
           "part": "Ladestation auf Kompatibilität prüfen",
           "return": "Rückgabe erfassen"
+        },
+        "stock": {
+          "title": "Eine Ladestation wartet noch auf Prüfung",
+          "description": "Von zwölf Stationen sind vier reserviert, zwei warten auf Prüfung und drei müssen im Lager bleiben. Für eine Anfrage über fünf fehlen zwei. Senken Sie die Zahl der ausstehenden Prüfungen von zwei auf eins. Wie viele Stationen fehlen jetzt?",
+          "action": "Ersatzteilbestand berechnen",
+          "warranty": "Garantie des Ersatzteils prüfen",
+          "track": "Austausch dokumentieren"
         }
       }
     }
