@@ -1,0 +1,991 @@
+{
+  "ui": {
+    "en": {
+      "guide": "Project guides",
+      "scope": "This is a planning guide. Use a fictional example to assess the idea before requesting a demonstration.",
+      "exercise": "Try this task",
+      "review": "What should I record?",
+      "evidence": "Save the sample, the result you expected and what you observed. If they differ, identify who will review the discrepancy before a pilot."
+    },
+    "pt": {
+      "guide": "Guias de projetos",
+      "scope": "Este guia ajuda a planejar um teste. Use dados fictícios para avaliar a ideia antes de pedir uma demonstração.",
+      "exercise": "Experimente esta tarefa",
+      "review": "O que devo registrar?",
+      "evidence": "Guarde a amostra, o resultado esperado e o que você observou. Se houver diferença, defina quem vai examiná-la antes de iniciar um piloto."
+    },
+    "es": {
+      "guide": "Guías de proyectos",
+      "scope": "Esta guía ayuda a planificar una prueba. Usa datos ficticios para evaluar la idea antes de pedir una demostración.",
+      "exercise": "Prueba esta tarea",
+      "review": "¿Qué debo registrar?",
+      "evidence": "Guarda la muestra, el resultado esperado y lo que observaste. Si difieren, indica quién revisará la diferencia antes de iniciar un piloto."
+    },
+    "fr": {
+      "guide": "Guides de projets",
+      "scope": "Ce guide aide à préparer un essai. Évaluez l’idée avec des données fictives avant de demander une démonstration.",
+      "exercise": "Exercice pratique",
+      "review": "Que faut-il consigner ?",
+      "evidence": "Conservez l’échantillon, le résultat attendu et le résultat observé. En cas d’écart, désignez la personne chargée de l’examiner avant le pilote."
+    },
+    "de": {
+      "guide": "Projektleitfäden",
+      "scope": "Dieser Leitfaden hilft bei der Testplanung. Prüfen Sie die Idee mit fiktiven Daten, bevor Sie eine Vorführung anfordern.",
+      "exercise": "Aufgabe ausprobieren",
+      "review": "Was sollte ich festhalten?",
+      "evidence": "Halten Sie das Beispiel, das erwartete und das beobachtete Ergebnis fest. Bestimmen Sie bei Abweichungen, wer diese vor dem Pilotversuch prüft."
+    }
+  },
+  "items": {
+    "ai-agent-fleet": {
+      "titles": {
+        "en": "AI Agent Fleet",
+        "pt": "Gestão de agentes",
+        "es": "Gestión de agentes",
+        "fr": "Gestion des agents",
+        "de": "Agentenverwaltung"
+      },
+      "tasks": {
+        "en": "Assign 12 jobs to three agents. Check that each job has exactly one owner.",
+        "pt": "Distribua 12 tarefas entre três agentes. Confira se cada tarefa tem um único responsável.",
+        "es": "Reparte 12 tareas entre tres agentes. Comprueba que cada tarea tenga un solo responsable.",
+        "fr": "Répartissez 12 tâches entre trois agents. Vérifiez que chaque tâche a un seul responsable.",
+        "de": "Verteilen Sie 12 Aufgaben auf drei Agenten. Prüfen Sie die eindeutige Zuständigkeit."
+      },
+      "number": 1,
+      "prev": "ai-code-migration",
+      "next": "ai-agent-swarm"
+    },
+    "ai-agent-swarm": {
+      "titles": {
+        "en": "AI Agent Swarm",
+        "pt": "Grupos de agentes",
+        "es": "Grupos de agentes",
+        "fr": "Groupes d’agents",
+        "de": "Agentengruppen"
+      },
+      "tasks": {
+        "en": "Split a request into research, writing and review. Check what each agent receives.",
+        "pt": "Separe pesquisa, redação e revisão de um pedido. Confira o que cada agente recebe.",
+        "es": "Separa investigación, redacción y revisión. Comprueba qué recibe cada agente.",
+        "fr": "Séparez recherche, rédaction et révision. Vérifiez ce que reçoit chaque agent.",
+        "de": "Trennen Sie Recherche, Text und Prüfung. Welche Angaben erhält jeder Agent?"
+      },
+      "number": 2,
+      "prev": "ai-agent-fleet",
+      "next": "ai-agent-swarm-v2"
+    },
+    "ai-agent-swarm-v2": {
+      "titles": {
+        "en": "Agent Swarm V2",
+        "pt": "Grupos de agentes V2",
+        "es": "Grupos de agentes V2",
+        "fr": "Groupes d’agents V2",
+        "de": "Agentengruppen V2"
+      },
+      "tasks": {
+        "en": "Compare three agent votes. What happens if all three disagree?",
+        "pt": "Compare os votos de três agentes. O que acontece se todos discordarem?",
+        "es": "Compara los votos de tres agentes. ¿Qué ocurre si todos discrepan?",
+        "fr": "Comparez les votes de trois agents. Que se passe-t-il si les trois divergent ?",
+        "de": "Vergleichen Sie drei Agentenstimmen. Was passiert bei drei verschiedenen Antworten?"
+      },
+      "number": 3,
+      "prev": "ai-agent-swarm",
+      "next": "ai-agent-workflow"
+    },
+    "ai-agent-workflow": {
+      "titles": {
+        "en": "AI Agent Workflow",
+        "pt": "Fluxo de agentes",
+        "es": "Flujo de agentes",
+        "fr": "Processus des agents",
+        "de": "Agentenabläufe"
+      },
+      "tasks": {
+        "en": "Route an incomplete task back to its author. Does the next agent see the correction?",
+        "pt": "Devolva uma tarefa incompleta ao autor. O próximo agente vê a correção?",
+        "es": "Devuelve una tarea incompleta a su autor. ¿Ve la corrección el siguiente agente?",
+        "fr": "Renvoyez une tâche incomplète à son auteur. L’agent suivant voit-il la correction ?",
+        "de": "Geben Sie eine unvollständige Aufgabe zurück. Sieht der nächste Agent die Korrektur?"
+      },
+      "number": 4,
+      "prev": "ai-agent-swarm-v2",
+      "next": "ai-automation-builder"
+    },
+    "ai-automation-builder": {
+      "titles": {
+        "en": "Automation Builder",
+        "pt": "Criação de automações",
+        "es": "Creación de automatizaciones",
+        "fr": "Création d’automatisations",
+        "de": "Automatisierung erstellen"
+      },
+      "tasks": {
+        "en": "Sketch a workflow for duplicate requests. Check that a retry creates no second ticket.",
+        "pt": "Desenhe um fluxo para pedidos repetidos. Confira se uma nova tentativa evita abrir outro chamado.",
+        "es": "Diseña un flujo para solicitudes repetidas. Verifica que un reintento no abra otro ticket.",
+        "fr": "Dessinez un circuit pour les doublons. Vérifiez qu’un nouvel essai ne crée pas un second ticket.",
+        "de": "Entwerfen Sie einen Ablauf für doppelte Anfragen. Prüfen Sie, ob ein erneuter Versuch ein zweites Ticket vermeidet."
+      },
+      "number": 5,
+      "prev": "ai-agent-workflow",
+      "next": "ai-audit-logger"
+    },
+    "ai-audit-logger": {
+      "titles": {
+        "en": "AI Audit Logger",
+        "pt": "Registros de auditoria",
+        "es": "Registros de auditoría",
+        "fr": "Journaux d’audit",
+        "de": "Prüfprotokolle"
+      },
+      "tasks": {
+        "en": "Reconstruct an edit from the log. Can you identify who changed what and when?",
+        "pt": "Reconstrua uma edição pelo registro. É possível identificar quem alterou o quê e quando?",
+        "es": "Reconstruye una edición con el registro. ¿Puedes identificar quién cambió qué y cuándo?",
+        "fr": "Reconstituez une modification à partir du journal. Qui a changé quoi et quand ?",
+        "de": "Rekonstruieren Sie eine Änderung aus dem Protokoll. Wer änderte wann was?"
+      },
+      "number": 6,
+      "prev": "ai-automation-builder",
+      "next": "ai-ai-safety"
+    },
+    "ai-ai-safety": {
+      "titles": {
+        "en": "AI Safety Guardrails",
+        "pt": "Limites de uso da IA",
+        "es": "Límites de uso de IA",
+        "fr": "Garde-fous de l’IA",
+        "de": "KI-Leitplanken"
+      },
+      "tasks": {
+        "en": "Compare an ordinary request with an ambiguous one. Decide when a person should review the answer.",
+        "pt": "Compare um pedido comum com outro ambíguo. Defina quando uma pessoa deve revisar a resposta.",
+        "es": "Compara una petición habitual con otra ambigua. Decide cuándo hace falta revisión humana.",
+        "fr": "Comparez une demande courante et une demande ambiguë. Quand faut-il une relecture humaine ?",
+        "de": "Vergleichen Sie eine klare und eine mehrdeutige Anfrage. Wann ist eine menschliche Prüfung nötig?"
+      },
+      "number": 7,
+      "prev": "ai-audit-logger",
+      "next": "ai-benchmark-lab"
+    },
+    "ai-benchmark-lab": {
+      "titles": {
+        "en": "AI Benchmark Lab",
+        "pt": "Testes comparativos",
+        "es": "Pruebas comparativas",
+        "fr": "Essais comparatifs",
+        "de": "Vergleichstests"
+      },
+      "tasks": {
+        "en": "Run the same ten examples on two models. Compare accuracy and response time separately.",
+        "pt": "Use os mesmos dez exemplos em dois modelos. Compare acertos e tempo de resposta separadamente.",
+        "es": "Prueba diez ejemplos idénticos en dos modelos. Compara por separado aciertos y latencia.",
+        "fr": "Testez les mêmes dix exemples sur deux modèles. Comparez séparément précision et délai.",
+        "de": "Testen Sie zwei Modelle mit denselben zehn Beispielen. Vergleichen Sie Trefferquote und Antwortzeit getrennt."
+      },
+      "number": 8,
+      "prev": "ai-ai-safety",
+      "next": "ai-benchmark-tracker"
+    },
+    "ai-benchmark-tracker": {
+      "titles": {
+        "en": "AI Benchmark Tracker",
+        "pt": "Histórico de desempenho",
+        "es": "Historial de rendimiento",
+        "fr": "Suivi des performances",
+        "de": "Leistungsverlauf"
+      },
+      "tasks": {
+        "en": "Compare two benchmark runs. Check the dataset version before attributing a change to the model.",
+        "pt": "Compare duas rodadas de testes. Confira a versão dos dados antes de atribuir a mudança ao modelo.",
+        "es": "Compara dos pruebas. Revisa la versión de los datos antes de atribuir un cambio al modelo.",
+        "fr": "Comparez deux essais. Vérifiez la version des données avant d’attribuer un changement au modèle.",
+        "de": "Vergleichen Sie zwei Testläufe. Prüfen Sie zuerst die Version des Datensatzes."
+      },
+      "number": 9,
+      "prev": "ai-benchmark-lab",
+      "next": "ai-hyperparameter-tuner"
+    },
+    "ai-hyperparameter-tuner": {
+      "titles": {
+        "en": "AI Hyperparameter Tuner",
+        "pt": "Ajuste de hiperparâmetros",
+        "es": "Ajuste de hiperparámetros",
+        "fr": "Réglage des hyperparamètres",
+        "de": "Hyperparameter abstimmen"
+      },
+      "tasks": {
+        "en": "Change one training parameter at a time. Keep the validation set fixed.",
+        "pt": "Altere um parâmetro de treino por vez. Mantenha o conjunto de validação fixo.",
+        "es": "Cambia un parámetro de entrenamiento cada vez. Mantén fijo el conjunto de validación.",
+        "fr": "Modifiez un paramètre à la fois en gardant les mêmes données de validation.",
+        "de": "Ändern Sie jeweils einen Trainingsparameter. Nutzen Sie dieselben Validierungsdaten."
+      },
+      "number": 10,
+      "prev": "ai-benchmark-tracker",
+      "next": "ai-compute-optimizer"
+    },
+    "ai-compute-optimizer": {
+      "titles": {
+        "en": "AI Compute Optimizer",
+        "pt": "Recursos computacionais",
+        "es": "Recursos de cómputo",
+        "fr": "Ressources de calcul",
+        "de": "Rechenressourcen"
+      },
+      "tasks": {
+        "en": "Compare accelerator costs per completed job at the same model quality.",
+        "pt": "Compare o custo dos aceleradores por tarefa concluída com a mesma qualidade do modelo.",
+        "es": "Compara el coste de aceleradores por tarea completada con la misma calidad del modelo.",
+        "fr": "Comparez le coût des accélérateurs par tâche terminée à qualité de modèle égale.",
+        "de": "Vergleichen Sie die Kosten der Beschleuniger je Aufgabe bei gleicher Modellqualität."
+      },
+      "number": 11,
+      "prev": "ai-hyperparameter-tuner",
+      "next": "ai-cluster-manager"
+    },
+    "ai-cluster-manager": {
+      "titles": {
+        "en": "AI Cluster Manager",
+        "pt": "Gestão de clusters",
+        "es": "Gestión de clústeres",
+        "fr": "Gestion des clusters",
+        "de": "Clusterverwaltung"
+      },
+      "tasks": {
+        "en": "Compare requested CPU and peak usage across three Kubernetes workloads.",
+        "pt": "Compare CPU solicitada e pico de uso em três cargas do Kubernetes.",
+        "es": "Compara CPU solicitada y consumo máximo en tres cargas de Kubernetes.",
+        "fr": "Comparez les ressources processeur demandées et le pic réel de trois charges Kubernetes.",
+        "de": "Vergleichen Sie angeforderte CPU und Spitzenlast für drei Kubernetes-Aufgaben."
+      },
+      "number": 12,
+      "prev": "ai-compute-optimizer",
+      "next": "ai-edge-deployer"
+    },
+    "ai-edge-deployer": {
+      "titles": {
+        "en": "AI Edge Deployer",
+        "pt": "Implantação na borda",
+        "es": "Despliegue en el perímetro",
+        "fr": "Déploiement en périphérie",
+        "de": "Edge-Bereitstellung"
+      },
+      "tasks": {
+        "en": "Compare model size and response time on two test devices. Record the version used.",
+        "pt": "Compare tamanho do modelo e tempo de resposta em dois dispositivos de teste. Registre a versão.",
+        "es": "Compara tamaño y latencia del modelo en dos dispositivos de prueba. Anota la versión.",
+        "fr": "Comparez taille et latence du modèle sur deux appareils de test. Notez la version.",
+        "de": "Vergleichen Sie Modellgröße und Antwortzeit auf zwei Testgeräten. Halten Sie die Version fest."
+      },
+      "number": 13,
+      "prev": "ai-cluster-manager",
+      "next": "ai-cloud-optimizer"
+    },
+    "ai-cloud-optimizer": {
+      "titles": {
+        "en": "AI Cloud Optimizer",
+        "pt": "Eficiência na nuvem",
+        "es": "Eficiencia en la nube",
+        "fr": "Efficacité du cloud",
+        "de": "Cloud-Optimierung"
+      },
+      "tasks": {
+        "en": "Compare two cloud configurations for the same traffic. Include storage and transfer charges.",
+        "pt": "Compare duas configurações de nuvem com tráfego igual. Inclua armazenamento e transferência.",
+        "es": "Compara dos configuraciones de nube con el mismo tráfico. Incluye almacenamiento y transferencia.",
+        "fr": "Comparez deux configurations à trafic égal. Incluez le stockage et les transferts.",
+        "de": "Vergleichen Sie zwei Cloud-Konfigurationen bei gleichem Verkehr einschließlich Speicher und Übertragung."
+      },
+      "number": 14,
+      "prev": "ai-edge-deployer",
+      "next": "ai-carbon-tracker"
+    },
+    "ai-carbon-tracker": {
+      "titles": {
+        "en": "AI Carbon Tracker",
+        "pt": "Emissões de carbono",
+        "es": "Emisiones de carbono",
+        "fr": "Émissions de carbone",
+        "de": "CO₂-Emissionen"
+      },
+      "tasks": {
+        "en": "Compare electricity use for two equal workloads. Apply the same emissions factor to both.",
+        "pt": "Compare o consumo de duas cargas iguais. Use o mesmo fator de emissão para ambas.",
+        "es": "Compara el consumo de dos cargas iguales. Usa el mismo factor de emisión.",
+        "fr": "Comparez la consommation de deux charges identiques avec le même facteur d’émission.",
+        "de": "Vergleichen Sie den Stromverbrauch gleicher Aufgaben mit demselben Emissionsfaktor."
+      },
+      "number": 15,
+      "prev": "ai-cloud-optimizer",
+      "next": "ai-weather-forecast"
+    },
+    "ai-weather-forecast": {
+      "titles": {
+        "en": "AI Weather Forecast",
+        "pt": "Previsão do tempo",
+        "es": "Pronóstico del tiempo",
+        "fr": "Prévisions météo",
+        "de": "Wettervorhersage"
+      },
+      "tasks": {
+        "en": "Compare a forecast with recorded temperatures at the same place and hour.",
+        "pt": "Compare a previsão com temperaturas registradas no mesmo local e horário.",
+        "es": "Compara el pronóstico con temperaturas registradas en el mismo lugar y hora.",
+        "fr": "Comparez la prévision aux températures relevées au même endroit et à la même heure.",
+        "de": "Vergleichen Sie Vorhersage und Messwert zur selben Zeit am selben Ort."
+      },
+      "number": 16,
+      "prev": "ai-carbon-tracker",
+      "next": "ai-health-tracker"
+    },
+    "ai-health-tracker": {
+      "titles": {
+        "en": "AI Health Tracker",
+        "pt": "Indicadores de saúde",
+        "es": "Indicadores de salud",
+        "fr": "Indicateurs de santé",
+        "de": "Gesundheitsindikatoren"
+      },
+      "tasks": {
+        "en": "Plot a fictional week of activity. Mark missing days separately from days of rest.",
+        "pt": "Registre uma semana fictícia de atividade. Diferencie dias sem dados de dias de descanso.",
+        "es": "Representa una semana ficticia de actividad. Distingue días sin datos de días de descanso.",
+        "fr": "Tracez une semaine fictive d’activité. Distinguez les jours sans données des jours de repos.",
+        "de": "Zeigen Sie eine fiktive Aktivitätswoche. Unterscheiden Sie fehlende Daten von Ruhetagen."
+      },
+      "number": 17,
+      "prev": "ai-weather-forecast",
+      "next": "ai-recipe-generator"
+    },
+    "ai-recipe-generator": {
+      "titles": {
+        "en": "AI Recipe Generator",
+        "pt": "Receitas culinárias",
+        "es": "Recetas de cocina",
+        "fr": "Recettes de cuisine",
+        "de": "Kochrezepte"
+      },
+      "tasks": {
+        "en": "Scale a recipe from two servings to six. Check quantities and units on the shopping list.",
+        "pt": "Adapte uma receita de duas para seis porções. Confira quantidades e unidades na lista de compras.",
+        "es": "Adapta una receta de dos a seis raciones. Revisa cantidades y unidades de la compra.",
+        "fr": "Passez de deux à six portions. Vérifiez les quantités et les unités de la liste de courses.",
+        "de": "Rechnen Sie ein Rezept von zwei auf sechs Portionen um. Prüfen Sie Mengen und Einheiten."
+      },
+      "number": 18,
+      "prev": "ai-health-tracker",
+      "next": "ai-coach"
+    },
+    "ai-coach": {
+      "titles": {
+        "en": "AI Coach",
+        "pt": "Orientação com IA",
+        "es": "Orientación con IA",
+        "fr": "Accompagnement par IA",
+        "de": "KI-Coaching"
+      },
+      "tasks": {
+        "en": "Pick one skill and define a weekly practice goal. What would count as progress?",
+        "pt": "Escolha uma habilidade e uma meta semanal de prática. O que indicaria progresso?",
+        "es": "Elige una habilidad y una meta semanal de práctica. ¿Cómo medirías el progreso?",
+        "fr": "Fixez un objectif hebdomadaire pour une compétence. Comment mesurer les progrès ?",
+        "de": "Legen Sie ein wöchentliches Übungsziel fest. Woran erkennen Sie Fortschritt?"
+      },
+      "number": 19,
+      "prev": "ai-recipe-generator",
+      "next": "ai-education-platform"
+    },
+    "ai-education-platform": {
+      "titles": {
+        "en": "AI Education Platform",
+        "pt": "Plataforma de ensino",
+        "es": "Plataforma educativa",
+        "fr": "Plateforme pédagogique",
+        "de": "Lernplattform"
+      },
+      "tasks": {
+        "en": "Use a short quiz to select the next lesson. Explain why each answer changes the path.",
+        "pt": "Use um teste curto para escolher a próxima aula. Explique como cada resposta muda o percurso.",
+        "es": "Usa una prueba breve para elegir la siguiente lección. Explica cómo cambia la ruta.",
+        "fr": "Utilisez un court questionnaire pour choisir la prochaine leçon. Expliquez chaque changement de parcours.",
+        "de": "Wählen Sie die nächste Lektion mit einem kurzen Quiz. Begründen Sie jede Änderung des Lernwegs."
+      },
+      "number": 20,
+      "prev": "ai-coach",
+      "next": "ai-project-tracker"
+    },
+    "ai-project-tracker": {
+      "titles": {
+        "en": "AI Project Tracker",
+        "pt": "Acompanhamento de projetos",
+        "es": "Seguimiento de proyectos",
+        "fr": "Suivi de projets",
+        "de": "Projektverfolgung"
+      },
+      "tasks": {
+        "en": "Move one milestone by two days. Which tasks and people are affected?",
+        "pt": "Adie um marco em dois dias. Quais tarefas e pessoas serão afetadas?",
+        "es": "Retrasa un hito dos días. ¿Qué tareas y personas se ven afectadas?",
+        "fr": "Décalez un jalon de deux jours. Quelles tâches et personnes sont concernées ?",
+        "de": "Verschieben Sie einen Meilenstein um zwei Tage. Welche Aufgaben und Personen sind betroffen?"
+      },
+      "number": 21,
+      "prev": "ai-education-platform",
+      "next": "ai-book-keeper"
+    },
+    "ai-book-keeper": {
+      "titles": {
+        "en": "AI Book Keeper",
+        "pt": "Escrituração",
+        "es": "Contabilidad",
+        "fr": "Tenue des comptes",
+        "de": "Buchhaltung"
+      },
+      "tasks": {
+        "en": "Match five receipts to a statement. Flag a duplicate without deleting the original.",
+        "pt": "Compare cinco recibos com um extrato. Marque a duplicata e mantenha o original.",
+        "es": "Coteja cinco recibos con un extracto. Marca el duplicado y conserva el original.",
+        "fr": "Comparez cinq reçus à un relevé. Signalez le doublon et conservez l’original.",
+        "de": "Gleichen Sie fünf Belege mit einem Auszug ab. Markieren Sie das Duplikat und behalten Sie das Original."
+      },
+      "number": 22,
+      "prev": "ai-project-tracker",
+      "next": "ai-blockchain-ai"
+    },
+    "ai-blockchain-ai": {
+      "titles": {
+        "en": "Blockchain AI",
+        "pt": "Blockchain e IA",
+        "es": "Cadena de bloques e IA",
+        "fr": "Blockchain et IA",
+        "de": "Blockchain und KI"
+      },
+      "tasks": {
+        "en": "Trace a fictional transfer across three records. Reconcile amounts and fees.",
+        "pt": "Acompanhe uma transferência fictícia em três registros. Concilie os valores e as taxas.",
+        "es": "Sigue una transferencia ficticia en tres registros. Concilia importes y comisiones.",
+        "fr": "Suivez un transfert fictif dans trois écritures. Rapprochez les montants et les frais.",
+        "de": "Verfolgen Sie eine fiktive Übertragung über drei Einträge. Gleichen Sie Beträge und Gebühren ab."
+      },
+      "number": 23,
+      "prev": "ai-book-keeper",
+      "next": "ai-arbitrage-finder"
+    },
+    "ai-arbitrage-finder": {
+      "titles": {
+        "en": "AI Arbitrage Finder",
+        "pt": "Oportunidades de arbitragem",
+        "es": "Oportunidades de arbitraje",
+        "fr": "Possibilités d’arbitrage",
+        "de": "Arbitragemöglichkeiten"
+      },
+      "tasks": {
+        "en": "Compare two fictional quotes at the same time. Include fees before measuring the gap.",
+        "pt": "Compare duas cotações fictícias do mesmo horário. Inclua as taxas antes de calcular a diferença.",
+        "es": "Compara dos cotizaciones ficticias de la misma hora. Incluye las comisiones en la diferencia.",
+        "fr": "Comparez deux cotations fictives à la même heure. Intégrez les frais avant de mesurer l’écart.",
+        "de": "Vergleichen Sie zwei fiktive Kurse zur selben Zeit. Berücksichtigen Sie die Gebühren."
+      },
+      "number": 24,
+      "prev": "ai-blockchain-ai",
+      "next": "ai-crypto-arbitrage"
+    },
+    "ai-crypto-arbitrage": {
+      "titles": {
+        "en": "AI Crypto Arbitrage",
+        "pt": "Arbitragem de criptoativos",
+        "es": "Arbitraje de criptoactivos",
+        "fr": "Arbitrage de cryptoactifs",
+        "de": "Krypto-Arbitrage"
+      },
+      "tasks": {
+        "en": "Compare two simulated exchange prices. How does a transfer delay affect the comparison?",
+        "pt": "Compare preços simulados em duas corretoras. Como o atraso na transferência afeta a comparação?",
+        "es": "Compara precios simulados en dos plataformas. ¿Cómo afecta un retraso en la transferencia?",
+        "fr": "Comparez deux cours simulés. Quel est l’effet d’un retard de transfert ?",
+        "de": "Vergleichen Sie zwei simulierte Börsenkurse. Was ändert eine verzögerte Übertragung?"
+      },
+      "number": 25,
+      "prev": "ai-arbitrage-finder",
+      "next": "ai-crypto-tracker"
+    },
+    "ai-crypto-tracker": {
+      "titles": {
+        "en": "AI Crypto Tracker",
+        "pt": "Acompanhamento de criptoativos",
+        "es": "Seguimiento de criptoactivos",
+        "fr": "Suivi de cryptoactifs",
+        "de": "Kryptowerte verfolgen"
+      },
+      "tasks": {
+        "en": "Chart historical prices in a single currency. Highlight missing timestamps.",
+        "pt": "Trace os preços históricos em uma moeda só. Destaque os horários sem registro.",
+        "es": "Grafica precios históricos en una sola moneda. Señala las horas sin registro.",
+        "fr": "Tracez les cours historiques dans une seule devise. Signalez les horaires manquants.",
+        "de": "Zeigen Sie historische Kurse in einer Währung und markieren Sie fehlende Zeitpunkte."
+      },
+      "number": 26,
+      "prev": "ai-crypto-arbitrage",
+      "next": "ai-real-estate-valuer"
+    },
+    "ai-real-estate-valuer": {
+      "titles": {
+        "en": "AI Real Estate Valuer",
+        "pt": "Avaliação de imóveis",
+        "es": "Tasación de inmuebles",
+        "fr": "Estimation immobilière",
+        "de": "Immobilienbewertung"
+      },
+      "tasks": {
+        "en": "Compare three fictional properties using the same floor area unit and date.",
+        "pt": "Compare três imóveis fictícios com a mesma unidade de área e data de referência.",
+        "es": "Compara tres inmuebles ficticios con la misma unidad de superficie y fecha.",
+        "fr": "Comparez trois biens fictifs à la même date avec une unité de surface commune.",
+        "de": "Vergleichen Sie drei fiktive Immobilien zum selben Stichtag mit gleicher Flächeneinheit."
+      },
+      "number": 27,
+      "prev": "ai-crypto-tracker",
+      "next": "ai-chart-builder"
+    },
+    "ai-chart-builder": {
+      "titles": {
+        "en": "AI Chart Builder",
+        "pt": "Criação de gráficos",
+        "es": "Creación de gráficos",
+        "fr": "Création de graphiques",
+        "de": "Diagramme erstellen"
+      },
+      "tasks": {
+        "en": "Plot a week of requests. Label the missing day so readers can distinguish it from zero.",
+        "pt": "Crie um gráfico semanal de pedidos. Identifique o dia sem dados para diferenciá-lo de zero.",
+        "es": "Grafica una semana de pedidos. Distingue el día sin datos de un valor cero.",
+        "fr": "Tracez les demandes de la semaine. Distinguez le jour sans données d’une valeur nulle.",
+        "de": "Stellen Sie die Anfragen einer Woche dar. Kennzeichnen Sie fehlende Daten getrennt von Nullwerten."
+      },
+      "number": 28,
+      "prev": "ai-real-estate-valuer",
+      "next": "ai-data-viz"
+    },
+    "ai-data-viz": {
+      "titles": {
+        "en": "AI Data Visualization",
+        "pt": "Visualização de dados",
+        "es": "Visualización de datos",
+        "fr": "Visualisation de données",
+        "de": "Datenvisualisierung"
+      },
+      "tasks": {
+        "en": "Filter a dashboard by branch. Match each subtotal to the source table.",
+        "pt": "Filtre um painel por filial. Compare cada subtotal com a tabela de origem.",
+        "es": "Filtra el panel por sucursal. Contrasta cada subtotal con la tabla de origen.",
+        "fr": "Filtrez le tableau de bord par agence. Comparez chaque sous-total à la source.",
+        "de": "Filtern Sie nach Niederlassung. Prüfen Sie die Teilsummen anhand der Quelldaten."
+      },
+      "number": 29,
+      "prev": "ai-chart-builder",
+      "next": "ai-data-validator"
+    },
+    "ai-data-validator": {
+      "titles": {
+        "en": "AI Data Validator",
+        "pt": "Validação de dados",
+        "es": "Validación de datos",
+        "fr": "Validation des données",
+        "de": "Datenprüfung"
+      },
+      "tasks": {
+        "en": "Include a duplicate and a blank field in a sample. Check both are flagged separately.",
+        "pt": "Inclua uma duplicata e um campo vazio. Verifique se são sinalizados separadamente.",
+        "es": "Incluye un duplicado y un campo vacío. Comprueba que se marquen por separado.",
+        "fr": "Ajoutez un doublon et un champ vide. Vérifiez que les deux sont signalés séparément.",
+        "de": "Fügen Sie ein Duplikat und ein leeres Feld ein. Prüfen Sie beide Hinweise einzeln."
+      },
+      "number": 30,
+      "prev": "ai-data-viz",
+      "next": "ai-data-pipeline"
+    },
+    "ai-data-pipeline": {
+      "titles": {
+        "en": "AI Data Pipeline",
+        "pt": "Fluxo de dados",
+        "es": "Flujo de datos",
+        "fr": "Flux de données",
+        "de": "Datenfluss"
+      },
+      "tasks": {
+        "en": "Count records before and after each transformation. Explain every missing row.",
+        "pt": "Conte os registros antes e depois de cada transformação. Explique cada linha ausente.",
+        "es": "Cuenta registros antes y después de cada transformación. Explica cada fila ausente.",
+        "fr": "Comptez les lignes avant et après chaque transformation. Expliquez chaque perte.",
+        "de": "Zählen Sie die Zeilen vor und nach jedem Schritt. Erklären Sie jede fehlende Zeile."
+      },
+      "number": 31,
+      "prev": "ai-data-validator",
+      "next": "ai-data-labeling"
+    },
+    "ai-data-labeling": {
+      "titles": {
+        "en": "AI Data Labeling",
+        "pt": "Rotulagem de dados",
+        "es": "Etiquetado de datos",
+        "fr": "Étiquetage des données",
+        "de": "Datenkennzeichnung"
+      },
+      "tasks": {
+        "en": "Have two reviewers label ten examples. Discuss the cases where they disagree.",
+        "pt": "Peça que duas pessoas rotulem dez exemplos. Discuta os casos de divergência.",
+        "es": "Pide a dos personas que etiqueten diez ejemplos. Revisa los desacuerdos.",
+        "fr": "Faites annoter dix exemples par deux personnes. Examinez les désaccords.",
+        "de": "Lassen Sie zwei Personen zehn Beispiele beschriften. Prüfen Sie Abweichungen."
+      },
+      "number": 32,
+      "prev": "ai-data-pipeline",
+      "next": "ai-document-classifier"
+    },
+    "ai-document-classifier": {
+      "titles": {
+        "en": "AI Document Classifier",
+        "pt": "Classificação de documentos",
+        "es": "Clasificación de documentos",
+        "fr": "Classement de documents",
+        "de": "Dokumentenklassifizierung"
+      },
+      "tasks": {
+        "en": "Sort sample invoices and orders. Send ambiguous documents to a reviewer.",
+        "pt": "Separe notas fiscais e pedidos fictícios. Encaminhe documentos ambíguos para revisão.",
+        "es": "Clasifica facturas y pedidos ficticios. Envía los casos ambiguos a revisión.",
+        "fr": "Classez des factures et commandes fictives. Faites relire les cas ambigus.",
+        "de": "Sortieren Sie fiktive Rechnungen und Aufträge. Lassen Sie unklare Fälle prüfen."
+      },
+      "number": 33,
+      "prev": "ai-data-labeling",
+      "next": "ai-document-search"
+    },
+    "ai-document-search": {
+      "titles": {
+        "en": "AI Document Search",
+        "pt": "Busca em documentos",
+        "es": "Búsqueda en documentos",
+        "fr": "Recherche documentaire",
+        "de": "Dokumentensuche"
+      },
+      "tasks": {
+        "en": "Search for a clause by meaning. Check the page and version of each result.",
+        "pt": "Busque uma cláusula pelo sentido. Confira a página e a versão de cada resultado.",
+        "es": "Busca una cláusula por su sentido. Verifica la página y la versión de cada resultado.",
+        "fr": "Recherchez une clause par son sens. Vérifiez la page et la version de chaque résultat.",
+        "de": "Suchen Sie sinngemäß nach einer Klausel. Prüfen Sie Seite und Version jedes Treffers."
+      },
+      "number": 34,
+      "prev": "ai-document-classifier",
+      "next": "ai-document-summarizer"
+    },
+    "ai-document-summarizer": {
+      "titles": {
+        "en": "AI Document Summarizer",
+        "pt": "Resumo de documentos",
+        "es": "Resumen de documentos",
+        "fr": "Résumé de documents",
+        "de": "Dokumente zusammenfassen"
+      },
+      "tasks": {
+        "en": "Summarize a long report. Trace each deadline back to a specific paragraph.",
+        "pt": "Resuma um relatório longo. Localize o parágrafo de origem de cada prazo.",
+        "es": "Resume un informe largo. Localiza el párrafo original de cada plazo.",
+        "fr": "Résumez un long rapport. Retrouvez le paragraphe qui justifie chaque échéance.",
+        "de": "Fassen Sie einen Bericht zusammen. Ordnen Sie jede Frist dem Originalabsatz zu."
+      },
+      "number": 35,
+      "prev": "ai-document-search",
+      "next": "ai-deep-research"
+    },
+    "ai-deep-research": {
+      "titles": {
+        "en": "AI Deep Research",
+        "pt": "Pesquisa aprofundada",
+        "es": "Investigación en profundidad",
+        "fr": "Recherche approfondie",
+        "de": "Vertiefte Recherche"
+      },
+      "tasks": {
+        "en": "Summarize two sources that disagree. Attribute each claim and retain the uncertainty.",
+        "pt": "Resuma duas fontes divergentes. Atribua cada afirmação e preserve as incertezas.",
+        "es": "Resume dos fuentes que discrepan. Atribuye cada afirmación y conserva la incertidumbre.",
+        "fr": "Résumez deux sources en désaccord. Attribuez chaque affirmation et gardez les incertitudes.",
+        "de": "Fassen Sie zwei widersprüchliche Quellen zusammen. Nennen Sie Herkunft und Unsicherheiten."
+      },
+      "number": 36,
+      "prev": "ai-document-summarizer",
+      "next": "ai-email-classifier"
+    },
+    "ai-email-classifier": {
+      "titles": {
+        "en": "AI Email Classifier",
+        "pt": "Classificação de e-mails",
+        "es": "Clasificación de correos",
+        "fr": "Tri des courriels",
+        "de": "E-Mails sortieren"
+      },
+      "tasks": {
+        "en": "Sort fictional emails into sales and support. Review a message that fits both.",
+        "pt": "Separe e-mails fictícios entre vendas e suporte. Revise uma mensagem que cabe nas duas filas.",
+        "es": "Clasifica correos ficticios en ventas y soporte. Revisa uno que encaje en ambas colas.",
+        "fr": "Répartissez des courriels fictifs entre vente et assistance. Examinez un cas mixte.",
+        "de": "Sortieren Sie fiktive E-Mails nach Vertrieb und Support. Prüfen Sie einen Mischfall."
+      },
+      "number": 37,
+      "prev": "ai-deep-research",
+      "next": "ai-content-translator"
+    },
+    "ai-content-translator": {
+      "titles": {
+        "en": "AI Content Translator",
+        "pt": "Tradução de conteúdo",
+        "es": "Traducción de contenidos",
+        "fr": "Traduction de contenu",
+        "de": "Inhalte übersetzen"
+      },
+      "tasks": {
+        "en": "Translate a service notice. Check the tone, dates and product names in both versions.",
+        "pt": "Traduza um aviso de serviço. Confira o tom, as datas e os produtos nas duas versões.",
+        "es": "Traduce un aviso de servicio. Comprueba tono, fechas y productos en ambas versiones.",
+        "fr": "Traduisez un avis de service. Vérifiez le ton, les dates et les noms des produits.",
+        "de": "Übersetzen Sie einen Servicehinweis. Prüfen Sie Ton, Datum und Produktnamen."
+      },
+      "number": 38,
+      "prev": "ai-email-classifier",
+      "next": "ai-audio-transcriber"
+    },
+    "ai-audio-transcriber": {
+      "titles": {
+        "en": "Audio Transcriber",
+        "pt": "Transcrição de áudio",
+        "es": "Transcripción de audio",
+        "fr": "Transcription audio",
+        "de": "Audiotranskription"
+      },
+      "tasks": {
+        "en": "Transcribe two speakers. Compare names, numbers and speaker changes with the recording.",
+        "pt": "Transcreva duas vozes. Confira nomes, números e trocas de falante na gravação.",
+        "es": "Transcribe dos voces. Comprueba nombres, cifras y cambios de hablante en la grabación.",
+        "fr": "Transcrivez deux voix. Vérifiez les noms, les chiffres et les changements de locuteur.",
+        "de": "Transkribieren Sie zwei Stimmen. Prüfen Sie Namen, Zahlen und Sprecherwechsel."
+      },
+      "number": 39,
+      "prev": "ai-content-translator",
+      "next": "ai-audio-engine"
+    },
+    "ai-audio-engine": {
+      "titles": {
+        "en": "AI Audio Engine",
+        "pt": "Processamento de áudio",
+        "es": "Procesamiento de audio",
+        "fr": "Traitement audio",
+        "de": "Audioverarbeitung"
+      },
+      "tasks": {
+        "en": "Compare a recording before and after noise reduction. Can you still hear the quietest words?",
+        "pt": "Compare uma gravação antes e depois da redução de ruído. As palavras mais baixas continuam audíveis?",
+        "es": "Compara una grabación antes y después de reducir el ruido. ¿Se oyen las palabras más suaves?",
+        "fr": "Comparez un extrait avant et après réduction du bruit. Entendez-vous encore les mots les plus faibles ?",
+        "de": "Vergleichen Sie eine Aufnahme vor und nach der Rauschminderung. Bleiben leise Wörter hörbar?"
+      },
+      "number": 40,
+      "prev": "ai-audio-transcriber",
+      "next": "ai-avatar-generator"
+    },
+    "ai-avatar-generator": {
+      "titles": {
+        "en": "AI Avatar Generator",
+        "pt": "Criação de avatares",
+        "es": "Creación de avatares",
+        "fr": "Création d’avatars",
+        "de": "Avatare erstellen"
+      },
+      "tasks": {
+        "en": "Design a fictional avatar. Check whether its features stay consistent from three angles.",
+        "pt": "Crie um avatar fictício. Verifique se os traços se mantêm em três ângulos.",
+        "es": "Diseña un avatar ficticio. Comprueba sus rasgos desde tres ángulos.",
+        "fr": "Créez un avatar fictif. Vérifiez la cohérence des traits sous trois angles.",
+        "de": "Entwerfen Sie einen fiktiven Avatar. Prüfen Sie seine Merkmale aus drei Blickwinkeln."
+      },
+      "number": 41,
+      "prev": "ai-audio-engine",
+      "next": "ai-image-generator"
+    },
+    "ai-image-generator": {
+      "titles": {
+        "en": "AI Image Generator",
+        "pt": "Geração de imagens",
+        "es": "Generación de imágenes",
+        "fr": "Génération d’images",
+        "de": "Bilderzeugung"
+      },
+      "tasks": {
+        "en": "Compare two product mockups against the same brief. Check shape, color and text.",
+        "pt": "Compare duas imagens de produto com o mesmo pedido. Confira forma, cor e texto.",
+        "es": "Compara dos imágenes del producto con el mismo encargo. Revisa forma, color y texto.",
+        "fr": "Comparez deux maquettes au même cahier des charges. Vérifiez forme, couleur et texte.",
+        "de": "Prüfen Sie zwei Produktentwürfe nach derselben Vorgabe auf Form, Farbe und Text."
+      },
+      "number": 42,
+      "prev": "ai-avatar-generator",
+      "next": "ai-deepfake-detector"
+    },
+    "ai-deepfake-detector": {
+      "titles": {
+        "en": "AI Deepfake Detector",
+        "pt": "Identificação de mídia manipulada",
+        "es": "Detección de contenido manipulado",
+        "fr": "Détection de médias truqués",
+        "de": "Manipulierte Medien erkennen"
+      },
+      "tasks": {
+        "en": "Compare an original clip and a known edit. Record false alarms before trusting a label.",
+        "pt": "Compare um vídeo original e uma edição conhecida. Registre falsos alertas antes de confiar no rótulo.",
+        "es": "Compara un vídeo original y una edición conocida. Anota las falsas alarmas antes de confiar en la etiqueta.",
+        "fr": "Comparez un extrait original et un montage connu. Relevez les fausses alertes avant de valider le classement.",
+        "de": "Vergleichen Sie Original und bekannte Bearbeitung. Erfassen Sie Fehlalarme vor der Bewertung."
+      },
+      "number": 43,
+      "prev": "ai-image-generator",
+      "next": "ai-caption-generator"
+    },
+    "ai-caption-generator": {
+      "titles": {
+        "en": "AI Caption Generator",
+        "pt": "Criação de legendas",
+        "es": "Creación de subtítulos",
+        "fr": "Création de légendes",
+        "de": "Untertitel erstellen"
+      },
+      "tasks": {
+        "en": "Write two captions for the same post. Check the date and the action requested.",
+        "pt": "Escreva duas legendas para a mesma publicação. Confira a data e a ação pedida.",
+        "es": "Escribe dos textos para la misma publicación. Revisa la fecha y la acción solicitada.",
+        "fr": "Rédigez deux légendes pour la même publication. Vérifiez la date et l’action demandée.",
+        "de": "Schreiben Sie zwei Texte für denselben Beitrag. Prüfen Sie Datum und Handlungsaufforderung."
+      },
+      "number": 44,
+      "prev": "ai-deepfake-detector",
+      "next": "ai-caption-optimizer"
+    },
+    "ai-caption-optimizer": {
+      "titles": {
+        "en": "Caption Optimizer",
+        "pt": "Revisão de legendas",
+        "es": "Revisión de subtítulos",
+        "fr": "Révision de légendes",
+        "de": "Untertitel prüfen"
+      },
+      "tasks": {
+        "en": "Compare clicks per 100 views for two captions. Keep the audience and image the same.",
+        "pt": "Compare os cliques por 100 visualizações de duas legendas. Mantenha o público e a imagem.",
+        "es": "Compara los clics por 100 vistas de dos textos. Mantén el público y la imagen.",
+        "fr": "Comparez les clics pour 100 vues de deux légendes. Gardez le même public et la même image.",
+        "de": "Vergleichen Sie Klicks je 100 Aufrufe für zwei Texte bei gleichem Bild und Publikum."
+      },
+      "number": 45,
+      "prev": "ai-caption-generator",
+      "next": "ai-social-manager"
+    },
+    "ai-social-manager": {
+      "titles": {
+        "en": "AI Social Media Manager",
+        "pt": "Gestão de redes sociais",
+        "es": "Gestión de redes sociales",
+        "fr": "Gestion des réseaux sociaux",
+        "de": "Soziale Medien verwalten"
+      },
+      "tasks": {
+        "en": "Schedule a sample post for two time zones. Check local dates before publication.",
+        "pt": "Planeje uma publicação de teste em dois fusos. Confira as datas locais antes de publicar.",
+        "es": "Programa una publicación de prueba en dos zonas horarias. Revisa las fechas locales.",
+        "fr": "Préparez une publication pour deux fuseaux horaires. Vérifiez les dates locales.",
+        "de": "Planen Sie einen Testbeitrag für zwei Zeitzonen. Prüfen Sie die Ortsdaten."
+      },
+      "number": 46,
+      "prev": "ai-caption-optimizer",
+      "next": "ai-e-commerce"
+    },
+    "ai-e-commerce": {
+      "titles": {
+        "en": "AI E-Commerce Platform",
+        "pt": "Loja virtual",
+        "es": "Tienda en línea",
+        "fr": "Boutique en ligne",
+        "de": "Onlineshop"
+      },
+      "tasks": {
+        "en": "Simulate a sale of the last item. Check that recommendations reflect the new stock level.",
+        "pt": "Simule a venda da última unidade. Confira se as recomendações refletem o novo estoque.",
+        "es": "Simula vender la última unidad. Comprueba si las recomendaciones reflejan las existencias.",
+        "fr": "Simulez la vente du dernier article. Vérifiez les recommandations après la rupture.",
+        "de": "Simulieren Sie den Verkauf des letzten Artikels. Prüfen Sie die Empfehlungen bei leerem Lager."
+      },
+      "number": 47,
+      "prev": "ai-social-manager",
+      "next": "ai-ecommerce-optimizer"
+    },
+    "ai-ecommerce-optimizer": {
+      "titles": {
+        "en": "AI E-commerce Optimizer",
+        "pt": "Otimização de vendas online",
+        "es": "Optimización de ventas en línea",
+        "fr": "Optimisation des ventes en ligne",
+        "de": "Onlineverkauf optimieren"
+      },
+      "tasks": {
+        "en": "Compare two product descriptions with equal traffic. Count completed orders per visit.",
+        "pt": "Compare duas descrições de produto com tráfego igual. Conte os pedidos concluídos por visita.",
+        "es": "Compara dos descripciones con el mismo tráfico. Cuenta pedidos completados por visita.",
+        "fr": "Comparez deux descriptions à trafic égal. Comptez les commandes terminées par visite.",
+        "de": "Vergleichen Sie zwei Produkttexte bei gleichem Verkehr. Zählen Sie Bestellungen je Besuch."
+      },
+      "number": 48,
+      "prev": "ai-e-commerce",
+      "next": "ai-code-formatter"
+    },
+    "ai-code-formatter": {
+      "titles": {
+        "en": "AI Code Formatter",
+        "pt": "Formatação de código",
+        "es": "Formato de código",
+        "fr": "Mise en forme du code",
+        "de": "Codeformatierung"
+      },
+      "tasks": {
+        "en": "Format a short function twice. The second pass should produce no changes.",
+        "pt": "Formate uma função curta duas vezes. A segunda passagem deve manter o resultado.",
+        "es": "Da formato a una función dos veces. La segunda pasada debe conservar el resultado.",
+        "fr": "Formatez deux fois une fonction courte. Le second passage doit laisser le résultat intact.",
+        "de": "Formatieren Sie eine kurze Funktion zweimal. Der zweite Durchlauf sollte nichts mehr ändern."
+      },
+      "number": 49,
+      "prev": "ai-ecommerce-optimizer",
+      "next": "ai-code-migration"
+    },
+    "ai-code-migration": {
+      "titles": {
+        "en": "AI Code Migration",
+        "pt": "Migração de código",
+        "es": "Migración de código",
+        "fr": "Migration du code",
+        "de": "Codemigration"
+      },
+      "tasks": {
+        "en": "Run the same input before and after a migration. Compare outputs and error messages.",
+        "pt": "Use a mesma entrada antes e depois da migração. Compare saídas e mensagens de erro.",
+        "es": "Usa la misma entrada antes y después de migrar. Compara resultados y mensajes de error.",
+        "fr": "Testez la même entrée avant et après migration. Comparez les résultats et les erreurs.",
+        "de": "Prüfen Sie dieselbe Eingabe vor und nach der Migration. Vergleichen Sie Ausgaben und Fehler."
+      },
+      "number": 50,
+      "prev": "ai-code-formatter",
+      "next": "ai-agent-fleet"
+    }
+  }
+}

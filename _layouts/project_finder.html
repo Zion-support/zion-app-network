@@ -47,7 +47,8 @@
 <label><input type="checkbox" id="local" aria-controls="projects"> {{ copy.local | escape }}</label>
 <label><input type="checkbox" id="samples" aria-controls="projects"> {{ copy.examples | escape }}</label>
 <label><input type="checkbox" id="labs" aria-controls="projects"> {{ copy.labs | escape }}</label>
-<output for="find local samples labs" aria-live="polite" data-none="{{ copy.none | escape }}" data-label="{{ copy.count | escape }}"></output></div>
+<label><input type="checkbox" id="briefs" aria-controls="projects"> {{ copy.briefs | escape }}</label>
+<output for="briefs find local samples labs" aria-live="polite" data-none="{{ copy.none | escape }}" data-label="{{ copy.count | escape }}"></output></div>
 </div>
 <p class="note">{{ copy.notice | escape }}</p>
 <section id="projects" aria-label="{{ copy.count | escape }}">

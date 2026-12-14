@@ -57,7 +57,7 @@
     ],
     "previous": "Previous",
     "labs": "Only scenario calculators",
-    "scenarios": "Try a scenario"
+    "scenarios": "Try a scenario", "briefs":"Project guides"
   },
   "pt": {
     "title": "Encontre um app pela tarefa",
@@ -100,7 +100,7 @@
     ],
     "previous": "Anterior",
     "labs": "Só simuladores de cenários",
-    "scenarios": "Simular um cenário"
+    "scenarios": "Simular um cenário", "briefs":"Guias de projetos"
   },
   "es": {
     "title": "Encuentra una aplicación por tarea",
@@ -143,7 +143,7 @@
     ],
     "previous": "Anterior",
     "labs": "Solo simuladores de escenarios",
-    "scenarios": "Simular un escenario"
+    "scenarios": "Simular un escenario", "briefs":"Guías de proyectos"
   },
   "fr": {
     "title": "Trouver une application par tâche",
@@ -186,7 +186,7 @@
     ],
     "previous": "Précédent",
     "labs": "Simulateurs de scénarios uniquement",
-    "scenarios": "Tester un scénario"
+    "scenarios": "Tester un scénario", "briefs":"Guides de projets"
   },
   "de": {
     "title": "Die passende App für Ihre Aufgabe",
@@ -229,6 +229,6 @@
     ],
     "previous": "Zurück",
     "labs": "Nur Szenariorechner",
-    "scenarios": "Szenario testen"
+    "scenarios": "Szenario testen", "briefs":"Projektleitfäden"
   }
 }

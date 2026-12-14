@@ -35,53 +35,17 @@
     "fr": "Performance publicitaire",
     "de": "Anzeigenleistung"
   },
-  "/ai-agent-fleet/": {
-    "pt": "Gestão de agentes",
-    "es": "Gestión de agentes",
-    "fr": "Gestion des agents",
-    "de": "Agentenverwaltung"
-  },
-  "/ai-agent-swarm-v2/": {
-    "pt": "Grupos de agentes V2",
-    "es": "Grupos de agentes V2",
-    "fr": "Groupes d’agents V2",
-    "de": "Agentengruppen V2"
-  },
-  "/ai-agent-swarm/": {
-    "pt": "Grupos de agentes",
-    "es": "Grupos de agentes",
-    "fr": "Groupes d’agents",
-    "de": "Agentengruppen"
-  },
-  "/ai-agent-workflow/": {
-    "pt": "Fluxo de agentes",
-    "es": "Flujo de agentes",
-    "fr": "Processus des agents",
-    "de": "Agentenabläufe"
-  },
   "/ai-agriculture-platform/": {
     "pt": "Agricultura",
     "es": "Agricultura",
     "fr": "Agriculture",
     "de": "Landwirtschaft"
   },
-  "/ai-ai-safety/": {
-    "pt": "Limites de uso da IA",
-    "es": "Límites de uso de IA",
-    "fr": "Garde-fous de l’IA",
-    "de": "KI-Leitplanken"
-  },
   "/ai-api-health-monitor/": {
     "pt": "Estado das APIs",
     "es": "Estado de las API",
     "fr": "État des API",
     "de": "API-Status"
-  },
-  "/ai-arbitrage-finder/": {
-    "pt": "Oportunidades de arbitragem",
-    "es": "Oportunidades de arbitraje",
-    "fr": "Possibilités d’arbitrage",
-    "de": "Arbitragemöglichkeiten"
   },
   "/ai-architecture-design/": {
     "pt": "Desenho de arquitetura",
@@ -95,41 +59,11 @@
     "fr": "Évaluation de l’IA",
     "de": "KI-Bewertung"
   },
-  "/ai-audio-engine/": {
-    "pt": "Processamento de áudio",
-    "es": "Procesamiento de audio",
-    "fr": "Traitement audio",
-    "de": "Audioverarbeitung"
-  },
-  "/ai-audio-transcriber/": {
-    "pt": "Transcrição de áudio",
-    "es": "Transcripción de audio",
-    "fr": "Transcription audio",
-    "de": "Audiotranskription"
-  },
-  "/ai-audit-logger/": {
-    "pt": "Registros de auditoria",
-    "es": "Registros de auditoría",
-    "fr": "Journaux d’audit",
-    "de": "Prüfprotokolle"
-  },
   "/ai-automated-booking/": {
     "pt": "Reservas automáticas",
     "es": "Reservas automáticas",
     "fr": "Réservations automatiques",
     "de": "Automatische Buchungen"
-  },
-  "/ai-automation-builder/": {
-    "pt": "Criação de automações",
-    "es": "Creación de automatizaciones",
-    "fr": "Création d’automatisations",
-    "de": "Automatisierung erstellen"
-  },
-  "/ai-avatar-generator/": {
-    "pt": "Criação de avatares",
-    "es": "Creación de avatares",
-    "fr": "Création d’avatars",
-    "de": "Avatare erstellen"
   },
   "/ai-backup-integrity/": {
     "pt": "Integridade de backups",
@@ -143,95 +77,11 @@
     "fr": "Sauvegarde et reprise",
     "de": "Sicherung und Wiederherstellung"
   },
-  "/ai-benchmark-lab/": {
-    "pt": "Testes comparativos",
-    "es": "Pruebas comparativas",
-    "fr": "Essais comparatifs",
-    "de": "Vergleichstests"
-  },
-  "/ai-benchmark-tracker/": {
-    "pt": "Histórico de desempenho",
-    "es": "Historial de rendimiento",
-    "fr": "Suivi des performances",
-    "de": "Leistungsverlauf"
-  },
-  "/ai-blockchain-ai/": {
-    "pt": "Blockchain e IA",
-    "es": "Cadena de bloques e IA",
-    "fr": "Blockchain et IA",
-    "de": "Blockchain und KI"
-  },
-  "/ai-book-keeper/": {
-    "pt": "Escrituração",
-    "es": "Contabilidad",
-    "fr": "Tenue des comptes",
-    "de": "Buchhaltung"
-  },
-  "/ai-caption-generator/": {
-    "pt": "Criação de legendas",
-    "es": "Creación de subtítulos",
-    "fr": "Création de légendes",
-    "de": "Untertitel erstellen"
-  },
-  "/ai-caption-optimizer/": {
-    "pt": "Revisão de legendas",
-    "es": "Revisión de subtítulos",
-    "fr": "Révision de légendes",
-    "de": "Untertitel prüfen"
-  },
-  "/ai-carbon-tracker/": {
-    "pt": "Emissões de carbono",
-    "es": "Emisiones de carbono",
-    "fr": "Émissions de carbone",
-    "de": "CO₂-Emissionen"
-  },
-  "/ai-chart-builder/": {
-    "pt": "Criação de gráficos",
-    "es": "Creación de gráficos",
-    "fr": "Création de graphiques",
-    "de": "Diagramme erstellen"
-  },
-  "/ai-cloud-optimizer/": {
-    "pt": "Eficiência na nuvem",
-    "es": "Eficiencia en la nube",
-    "fr": "Efficacité du cloud",
-    "de": "Cloud-Optimierung"
-  },
-  "/ai-cluster-manager/": {
-    "pt": "Gestão de clusters",
-    "es": "Gestión de clústeres",
-    "fr": "Gestion des clusters",
-    "de": "Clusterverwaltung"
-  },
-  "/ai-coach/": {
-    "pt": "Orientação com IA",
-    "es": "Orientación con IA",
-    "fr": "Accompagnement par IA",
-    "de": "KI-Coaching"
-  },
-  "/ai-code-formatter/": {
-    "pt": "Formatação de código",
-    "es": "Formato de código",
-    "fr": "Mise en forme du code",
-    "de": "Codeformatierung"
-  },
-  "/ai-code-migration/": {
-    "pt": "Migração de código",
-    "es": "Migración de código",
-    "fr": "Migration du code",
-    "de": "Codemigration"
-  },
   "/ai-compliance-guardian/": {
     "pt": "Controle de conformidade",
     "es": "Control de cumplimiento",
     "fr": "Suivi de conformité",
     "de": "Konformitätsprüfung"
-  },
-  "/ai-compute-optimizer/": {
-    "pt": "Recursos computacionais",
-    "es": "Recursos de cómputo",
-    "fr": "Ressources de calcul",
-    "de": "Rechenressourcen"
   },
   "/ai-construction-suite/": {
     "pt": "Construção civil",
@@ -239,113 +89,11 @@
     "fr": "Construction",
     "de": "Bauwesen"
   },
-  "/ai-content-translator/": {
-    "pt": "Tradução de conteúdo",
-    "es": "Traducción de contenidos",
-    "fr": "Traduction de contenu",
-    "de": "Inhalte übersetzen"
-  },
-  "/ai-crypto-arbitrage/": {
-    "pt": "Arbitragem de criptoativos",
-    "es": "Arbitraje de criptoactivos",
-    "fr": "Arbitrage de cryptoactifs",
-    "de": "Krypto-Arbitrage"
-  },
-  "/ai-crypto-tracker/": {
-    "pt": "Acompanhamento de criptoativos",
-    "es": "Seguimiento de criptoactivos",
-    "fr": "Suivi de cryptoactifs",
-    "de": "Kryptowerte verfolgen"
-  },
-  "/ai-data-labeling/": {
-    "pt": "Rotulagem de dados",
-    "es": "Etiquetado de datos",
-    "fr": "Étiquetage des données",
-    "de": "Datenkennzeichnung"
-  },
-  "/ai-data-pipeline/": {
-    "pt": "Fluxo de dados",
-    "es": "Flujo de datos",
-    "fr": "Flux de données",
-    "de": "Datenfluss"
-  },
-  "/ai-data-validator/": {
-    "pt": "Validação de dados",
-    "es": "Validación de datos",
-    "fr": "Validation des données",
-    "de": "Datenprüfung"
-  },
-  "/ai-data-viz/": {
-    "pt": "Visualização de dados",
-    "es": "Visualización de datos",
-    "fr": "Visualisation de données",
-    "de": "Datenvisualisierung"
-  },
-  "/ai-deep-research/": {
-    "pt": "Pesquisa aprofundada",
-    "es": "Investigación en profundidad",
-    "fr": "Recherche approfondie",
-    "de": "Vertiefte Recherche"
-  },
-  "/ai-deepfake-detector/": {
-    "pt": "Identificação de mídia manipulada",
-    "es": "Detección de contenido manipulado",
-    "fr": "Détection de médias truqués",
-    "de": "Manipulierte Medien erkennen"
-  },
-  "/ai-document-classifier/": {
-    "pt": "Classificação de documentos",
-    "es": "Clasificación de documentos",
-    "fr": "Classement de documents",
-    "de": "Dokumentenklassifizierung"
-  },
-  "/ai-document-search/": {
-    "pt": "Busca em documentos",
-    "es": "Búsqueda en documentos",
-    "fr": "Recherche documentaire",
-    "de": "Dokumentensuche"
-  },
-  "/ai-document-summarizer/": {
-    "pt": "Resumo de documentos",
-    "es": "Resumen de documentos",
-    "fr": "Résumé de documents",
-    "de": "Dokumente zusammenfassen"
-  },
-  "/ai-e-commerce/": {
-    "pt": "Loja virtual",
-    "es": "Tienda en línea",
-    "fr": "Boutique en ligne",
-    "de": "Onlineshop"
-  },
-  "/ai-ecommerce-optimizer/": {
-    "pt": "Otimização de vendas online",
-    "es": "Optimización de ventas en línea",
-    "fr": "Optimisation des ventes en ligne",
-    "de": "Onlineverkauf optimieren"
-  },
-  "/ai-edge-deployer/": {
-    "pt": "Implantação na borda",
-    "es": "Despliegue en el perímetro",
-    "fr": "Déploiement en périphérie",
-    "de": "Edge-Bereitstellung"
-  },
-  "/ai-education-platform/": {
-    "pt": "Plataforma de ensino",
-    "es": "Plataforma educativa",
-    "fr": "Plateforme pédagogique",
-    "de": "Lernplattform"
-  },
   "/ai-education-suite/": {
     "pt": "Recursos de ensino",
     "es": "Recursos educativos",
     "fr": "Outils pédagogiques",
     "de": "Lernwerkzeuge"
-  },
-  "/ai-email-classifier/": {
-    "pt": "Classificação de e-mails",
-    "es": "Clasificación de correos",
-    "fr": "Tri des courriels",
-    "de": "E-Mails sortieren"
   },
   "/ai-energy-utilities-suite/": {
     "pt": "Energia e serviços públicos",
@@ -377,12 +125,6 @@
     "fr": "Services administratifs",
     "de": "Behördendienste"
   },
-  "/ai-health-tracker/": {
-    "pt": "Indicadores de saúde",
-    "es": "Indicadores de salud",
-    "fr": "Indicateurs de santé",
-    "de": "Gesundheitsindikatoren"
-  },
   "/ai-healthcare-platform/": {
     "pt": "Plataforma de saúde",
     "es": "Plataforma sanitaria",
@@ -401,23 +143,11 @@
     "fr": "Gestion des talents",
     "de": "Talentmanagement"
   },
-  "/ai-hyperparameter-tuner/": {
-    "pt": "Ajuste de hiperparâmetros",
-    "es": "Ajuste de hiperparámetros",
-    "fr": "Réglage des hyperparamètres",
-    "de": "Hyperparameter abstimmen"
-  },
   "/ai-image-editor/": {
     "pt": "Edição de imagens",
     "es": "Edición de imágenes",
     "fr": "Retouche d’images",
     "de": "Bildbearbeitung"
-  },
-  "/ai-image-generator/": {
-    "pt": "Geração de imagens",
-    "es": "Generación de imágenes",
-    "fr": "Génération d’images",
-    "de": "Bilderzeugung"
   },
   "/ai-insurance-suite/": {
     "pt": "Seguros",
@@ -479,12 +209,6 @@
     "fr": "Aide aux achats",
     "de": "Beschaffung"
   },
-  "/ai-project-tracker/": {
-    "pt": "Acompanhamento de projetos",
-    "es": "Seguimiento de proyectos",
-    "fr": "Suivi de projets",
-    "de": "Projektverfolgung"
-  },
   "/ai-prompt-engineer/": {
     "pt": "Instruções para IA",
     "es": "Instrucciones para IA",
@@ -502,18 +226,6 @@
     "es": "Mercado inmobiliario",
     "fr": "Immobilier",
     "de": "Immobilien"
-  },
-  "/ai-real-estate-valuer/": {
-    "pt": "Avaliação de imóveis",
-    "es": "Tasación de inmuebles",
-    "fr": "Estimation immobilière",
-    "de": "Immobilienbewertung"
-  },
-  "/ai-recipe-generator/": {
-    "pt": "Receitas culinárias",
-    "es": "Recetas de cocina",
-    "fr": "Recettes de cuisine",
-    "de": "Kochrezepte"
   },
   "/ai-resume-screener/": {
     "pt": "Triagem de currículos",
@@ -533,12 +245,6 @@
     "fr": "Courriels commerciaux",
     "de": "Vertriebs-E-Mails"
   },
-  "/ai-social-manager/": {
-    "pt": "Gestão de redes sociais",
-    "es": "Gestión de redes sociales",
-    "fr": "Gestion des réseaux sociaux",
-    "de": "Soziale Medien verwalten"
-  },
   "/ai-transportation-suite/": {
     "pt": "Transporte",
     "es": "Transporte",
@@ -550,12 +256,6 @@
     "es": "Comparación de proveedores",
     "fr": "Comparaison de fournisseurs",
     "de": "Anbietervergleich"
-  },
-  "/ai-weather-forecast/": {
-    "pt": "Previsão do tempo",
-    "es": "Pronóstico del tiempo",
-    "fr": "Prévisions météo",
-    "de": "Wettervorhersage"
   },
   "/api-deprecation-tracker/": {
     "pt": "Descontinuação de APIs",

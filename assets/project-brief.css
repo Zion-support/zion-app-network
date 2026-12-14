@@ -1,0 +1,16 @@
+body{background-repeat:no-repeat;background-size:100% 62rem}
+main.wrap{max-width:960px}
+.hero{padding-block:2.5rem 1rem}
+h1{font-size:clamp(2rem,5vw,3.4rem)}
+.source-name{color:var(--violet);font-size:1.05rem}
+#practice{background:#102239;border:1px solid #405270;border-left:4px solid var(--accent);padding:clamp(1.1rem,3vw,2rem);border-radius:.9rem}
+#practice p{max-width:58ch;font-size:clamp(1.05rem,2.2vw,1.3rem)}
+#practice details{border-top:1px solid #495672;margin-top:1.2rem}
+#practice summary{padding:.8rem 0 .2rem;color:var(--accent);cursor:pointer;min-height:44px;font-weight:650;overflow-wrap:anywhere}
+#practice summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+#practice details p{font-size:1rem;color:var(--muted)}
+.more{padding-block:2rem}
+.related{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.groups{margin-top:1.25rem}
+footer nav{justify-content:space-between}
+@media(max-width:520px){.hero{padding-top:1.25rem}.languages a{padding:.3rem .45rem}}

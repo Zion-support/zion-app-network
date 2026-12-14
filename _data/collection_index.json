@@ -856,10 +856,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-edge-deployer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-edge-deployer.html",
      "name": "AI Edge Deployer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-edge-deployer.html",
+     "name": "Implantação na borda",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-edge-deployer.html",
+     "name": "Despliegue en el perímetro",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-edge-deployer.html",
+     "name": "Déploiement en périphérie",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-edge-deployer.html",
+     "name": "Edge-Bereitstellung",
+     "lang": "de"
     }
    },
    {
@@ -1200,10 +1220,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-cloud-optimizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-cloud-optimizer.html",
      "name": "AI Cloud Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-cloud-optimizer.html",
+     "name": "Eficiência na nuvem",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-cloud-optimizer.html",
+     "name": "Eficiencia en la nube",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-cloud-optimizer.html",
+     "name": "Efficacité du cloud",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-cloud-optimizer.html",
+     "name": "Cloud-Optimierung",
+     "lang": "de"
     }
    },
    {
@@ -1489,10 +1529,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-compute-optimizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-compute-optimizer.html",
      "name": "AI Compute Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-compute-optimizer.html",
+     "name": "Recursos computacionais",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-compute-optimizer.html",
+     "name": "Recursos de cómputo",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-compute-optimizer.html",
+     "name": "Ressources de calcul",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-compute-optimizer.html",
+     "name": "Rechenressourcen",
+     "lang": "de"
     }
    },
    {
@@ -1835,17 +1895,57 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/ai-e-commerce/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-e-commerce.html",
      "name": "AI E-Commerce Platform",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-e-commerce.html",
+     "name": "Loja virtual",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-e-commerce.html",
+     "name": "Tienda en línea",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-e-commerce.html",
+     "name": "Boutique en ligne",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-e-commerce.html",
+     "name": "Onlineshop",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-ecommerce-optimizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-ecommerce-optimizer.html",
      "name": "AI E-commerce Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-ecommerce-optimizer.html",
+     "name": "Otimização de vendas online",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-ecommerce-optimizer.html",
+     "name": "Optimización de ventas en línea",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-ecommerce-optimizer.html",
+     "name": "Optimisation des ventes en ligne",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-ecommerce-optimizer.html",
+     "name": "Onlineverkauf optimieren",
+     "lang": "de"
     }
    },
    {
@@ -2316,38 +2416,138 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/ai-recipe-generator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-recipe-generator.html",
      "name": "AI Recipe Generator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-recipe-generator.html",
+     "name": "Receitas culinárias",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-recipe-generator.html",
+     "name": "Recetas de cocina",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-recipe-generator.html",
+     "name": "Recettes de cuisine",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-recipe-generator.html",
+     "name": "Kochrezepte",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-weather-forecast/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-weather-forecast.html",
      "name": "AI Weather Forecast",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-weather-forecast.html",
+     "name": "Previsão do tempo",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-weather-forecast.html",
+     "name": "Pronóstico del tiempo",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-weather-forecast.html",
+     "name": "Prévisions météo",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-weather-forecast.html",
+     "name": "Wettervorhersage",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-caption-generator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-caption-generator.html",
      "name": "AI Caption Generator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-caption-generator.html",
+     "name": "Criação de legendas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-caption-generator.html",
+     "name": "Creación de subtítulos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-caption-generator.html",
+     "name": "Création de légendes",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-caption-generator.html",
+     "name": "Untertitel erstellen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-social-manager/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-social-manager.html",
      "name": "AI Social Media Manager",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-social-manager.html",
+     "name": "Gestão de redes sociais",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-social-manager.html",
+     "name": "Gestión de redes sociales",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-social-manager.html",
+     "name": "Gestion des réseaux sociaux",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-social-manager.html",
+     "name": "Soziale Medien verwalten",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-book-keeper/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-book-keeper.html",
      "name": "AI Book Keeper",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-book-keeper.html",
+     "name": "Escrituração",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-book-keeper.html",
+     "name": "Contabilidad",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-book-keeper.html",
+     "name": "Tenue des comptes",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-book-keeper.html",
+     "name": "Buchhaltung",
+     "lang": "de"
     }
    },
    {
@@ -3040,10 +3240,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-cluster-manager/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-cluster-manager.html",
      "name": "AI Cluster Manager",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-cluster-manager.html",
+     "name": "Gestão de clusters",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-cluster-manager.html",
+     "name": "Gestión de clústeres",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-cluster-manager.html",
+     "name": "Gestion des clusters",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-cluster-manager.html",
+     "name": "Clusterverwaltung",
+     "lang": "de"
     }
    },
    {
@@ -4406,10 +4626,30 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/ai-deep-research/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-deep-research.html",
      "name": "AI Deep Research",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-deep-research.html",
+     "name": "Pesquisa aprofundada",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-deep-research.html",
+     "name": "Investigación en profundidad",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-deep-research.html",
+     "name": "Recherche approfondie",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-deep-research.html",
+     "name": "Vertiefte Recherche",
+     "lang": "de"
     }
    },
    {
@@ -4427,38 +4667,138 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-code-migration/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-code-migration.html",
      "name": "AI Code Migration",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-code-migration.html",
+     "name": "Migração de código",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-code-migration.html",
+     "name": "Migración de código",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-code-migration.html",
+     "name": "Migration du code",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-code-migration.html",
+     "name": "Codemigration",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-code-formatter/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-code-formatter.html",
      "name": "AI Code Formatter",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-code-formatter.html",
+     "name": "Formatação de código",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-code-formatter.html",
+     "name": "Formato de código",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-code-formatter.html",
+     "name": "Mise en forme du code",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-code-formatter.html",
+     "name": "Codeformatierung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-chart-builder/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-chart-builder.html",
      "name": "AI Chart Builder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-chart-builder.html",
+     "name": "Criação de gráficos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-chart-builder.html",
+     "name": "Creación de gráficos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-chart-builder.html",
+     "name": "Création de graphiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-chart-builder.html",
+     "name": "Diagramme erstellen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-document-summarizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-document-summarizer.html",
      "name": "AI Document Summarizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-document-summarizer.html",
+     "name": "Resumo de documentos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-document-summarizer.html",
+     "name": "Resumen de documentos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-document-summarizer.html",
+     "name": "Résumé de documents",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-document-summarizer.html",
+     "name": "Dokumente zusammenfassen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-project-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-project-tracker.html",
      "name": "AI Project Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-project-tracker.html",
+     "name": "Acompanhamento de projetos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-project-tracker.html",
+     "name": "Seguimiento de proyectos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-project-tracker.html",
+     "name": "Suivi de projets",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-project-tracker.html",
+     "name": "Projektverfolgung",
+     "lang": "de"
     }
    }
   ],
@@ -4506,10 +4846,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-image-generator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-image-generator.html",
      "name": "AI Image Generator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-image-generator.html",
+     "name": "Geração de imagens",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-image-generator.html",
+     "name": "Generación de imágenes",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-image-generator.html",
+     "name": "Génération d’images",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-image-generator.html",
+     "name": "Bilderzeugung",
+     "lang": "de"
     }
    },
    {
@@ -4520,31 +4880,111 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-content-translator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-content-translator.html",
      "name": "AI Content Translator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-content-translator.html",
+     "name": "Tradução de conteúdo",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-content-translator.html",
+     "name": "Traducción de contenidos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-content-translator.html",
+     "name": "Traduction de contenu",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-content-translator.html",
+     "name": "Inhalte übersetzen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-e-commerce/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-e-commerce.html",
      "name": "AI E-Commerce Platform",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-e-commerce.html",
+     "name": "Loja virtual",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-e-commerce.html",
+     "name": "Tienda en línea",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-e-commerce.html",
+     "name": "Boutique en ligne",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-e-commerce.html",
+     "name": "Onlineshop",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-ecommerce-optimizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-ecommerce-optimizer.html",
      "name": "AI E-commerce Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-ecommerce-optimizer.html",
+     "name": "Otimização de vendas online",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-ecommerce-optimizer.html",
+     "name": "Optimización de ventas en línea",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-ecommerce-optimizer.html",
+     "name": "Optimisation des ventes en ligne",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-ecommerce-optimizer.html",
+     "name": "Onlineverkauf optimieren",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-edge-deployer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-edge-deployer.html",
      "name": "AI Edge Deployer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-edge-deployer.html",
+     "name": "Implantação na borda",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-edge-deployer.html",
+     "name": "Despliegue en el perímetro",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-edge-deployer.html",
+     "name": "Déploiement en périphérie",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-edge-deployer.html",
+     "name": "Edge-Bereitstellung",
+     "lang": "de"
     }
    }
   ],
@@ -4892,17 +5332,57 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/ai-carbon-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-carbon-tracker.html",
      "name": "AI Carbon Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-carbon-tracker.html",
+     "name": "Emissões de carbono",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-carbon-tracker.html",
+     "name": "Emisiones de carbono",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-carbon-tracker.html",
+     "name": "Émissions de carbone",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-carbon-tracker.html",
+     "name": "CO₂-Emissionen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-cluster-manager/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-cluster-manager.html",
      "name": "AI Cluster Manager",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-cluster-manager.html",
+     "name": "Gestão de clusters",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-cluster-manager.html",
+     "name": "Gestión de clústeres",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-cluster-manager.html",
+     "name": "Gestion des clusters",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-cluster-manager.html",
+     "name": "Clusterverwaltung",
+     "lang": "de"
     }
    },
    {
@@ -5581,10 +6061,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-deepfake-detector/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-deepfake-detector.html",
      "name": "AI Deepfake Detector",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-deepfake-detector.html",
+     "name": "Identificação de mídia manipulada",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-deepfake-detector.html",
+     "name": "Detección de contenido manipulado",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-deepfake-detector.html",
+     "name": "Détection de médias truqués",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-deepfake-detector.html",
+     "name": "Manipulierte Medien erkennen",
+     "lang": "de"
     }
    },
    {
@@ -5615,24 +6115,84 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-document-classifier/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-document-classifier.html",
      "name": "AI Document Classifier",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-document-classifier.html",
+     "name": "Classificação de documentos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-document-classifier.html",
+     "name": "Clasificación de documentos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-document-classifier.html",
+     "name": "Classement de documents",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-document-classifier.html",
+     "name": "Dokumentenklassifizierung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-document-search/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-document-search.html",
      "name": "AI Document Search",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-document-search.html",
+     "name": "Busca em documentos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-document-search.html",
+     "name": "Búsqueda en documentos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-document-search.html",
+     "name": "Recherche documentaire",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-document-search.html",
+     "name": "Dokumentensuche",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-education-platform/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-education-platform.html",
      "name": "AI Education Platform",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-education-platform.html",
+     "name": "Plataforma de ensino",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-education-platform.html",
+     "name": "Plataforma educativa",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-education-platform.html",
+     "name": "Plateforme pédagogique",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-education-platform.html",
+     "name": "Lernplattform",
+     "lang": "de"
     }
    },
    {
@@ -5650,10 +6210,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-health-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-health-tracker.html",
      "name": "AI Health Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-health-tracker.html",
+     "name": "Indicadores de saúde",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-health-tracker.html",
+     "name": "Indicadores de salud",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-health-tracker.html",
+     "name": "Indicateurs de santé",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-health-tracker.html",
+     "name": "Gesundheitsindikatoren",
+     "lang": "de"
     }
    },
    {
@@ -6891,108 +7471,408 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/ai-agent-fleet/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-agent-fleet.html",
      "name": "AI Agent Fleet",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-agent-fleet.html",
+     "name": "Gestão de agentes",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-agent-fleet.html",
+     "name": "Gestión de agentes",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-agent-fleet.html",
+     "name": "Gestion des agents",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-agent-fleet.html",
+     "name": "Agentenverwaltung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-agent-swarm/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-agent-swarm.html",
      "name": "AI Agent Swarm",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-agent-swarm.html",
+     "name": "Grupos de agentes",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-agent-swarm.html",
+     "name": "Grupos de agentes",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-agent-swarm.html",
+     "name": "Groupes d’agents",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-agent-swarm.html",
+     "name": "Agentengruppen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-agent-swarm-v2/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-agent-swarm-v2.html",
      "name": "Agent Swarm V2",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-agent-swarm-v2.html",
+     "name": "Grupos de agentes V2",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-agent-swarm-v2.html",
+     "name": "Grupos de agentes V2",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-agent-swarm-v2.html",
+     "name": "Groupes d’agents V2",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-agent-swarm-v2.html",
+     "name": "Agentengruppen V2",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-agent-workflow/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-agent-workflow.html",
      "name": "AI Agent Workflow",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-agent-workflow.html",
+     "name": "Fluxo de agentes",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-agent-workflow.html",
+     "name": "Flujo de agentes",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-agent-workflow.html",
+     "name": "Processus des agents",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-agent-workflow.html",
+     "name": "Agentenabläufe",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-ai-safety/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-ai-safety.html",
      "name": "AI Safety Guardrails",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-ai-safety.html",
+     "name": "Limites de uso da IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-ai-safety.html",
+     "name": "Límites de uso de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-ai-safety.html",
+     "name": "Garde-fous de l’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-ai-safety.html",
+     "name": "KI-Leitplanken",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-arbitrage-finder/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-arbitrage-finder.html",
      "name": "AI Arbitrage Finder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-arbitrage-finder.html",
+     "name": "Oportunidades de arbitragem",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-arbitrage-finder.html",
+     "name": "Oportunidades de arbitraje",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-arbitrage-finder.html",
+     "name": "Possibilités d’arbitrage",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-arbitrage-finder.html",
+     "name": "Arbitragemöglichkeiten",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-audio-engine/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-audio-engine.html",
      "name": "AI Audio Engine",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-audio-engine.html",
+     "name": "Processamento de áudio",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-audio-engine.html",
+     "name": "Procesamiento de audio",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-audio-engine.html",
+     "name": "Traitement audio",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-audio-engine.html",
+     "name": "Audioverarbeitung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-audio-transcriber/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-audio-transcriber.html",
      "name": "Audio Transcriber",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-audio-transcriber.html",
+     "name": "Transcrição de áudio",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-audio-transcriber.html",
+     "name": "Transcripción de audio",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-audio-transcriber.html",
+     "name": "Transcription audio",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-audio-transcriber.html",
+     "name": "Audiotranskription",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-audit-logger/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-audit-logger.html",
      "name": "AI Audit Logger",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-audit-logger.html",
+     "name": "Registros de auditoria",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-audit-logger.html",
+     "name": "Registros de auditoría",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-audit-logger.html",
+     "name": "Journaux d’audit",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-audit-logger.html",
+     "name": "Prüfprotokolle",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-automation-builder/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-automation-builder.html",
      "name": "Automation Builder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-automation-builder.html",
+     "name": "Criação de automações",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-automation-builder.html",
+     "name": "Creación de automatizaciones",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-automation-builder.html",
+     "name": "Création d’automatisations",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-automation-builder.html",
+     "name": "Automatisierung erstellen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-avatar-generator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-avatar-generator.html",
      "name": "AI Avatar Generator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-avatar-generator.html",
+     "name": "Criação de avatares",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-avatar-generator.html",
+     "name": "Creación de avatares",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-avatar-generator.html",
+     "name": "Création d’avatars",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-avatar-generator.html",
+     "name": "Avatare erstellen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-benchmark-lab/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-benchmark-lab.html",
      "name": "AI Benchmark Lab",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-benchmark-lab.html",
+     "name": "Testes comparativos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-benchmark-lab.html",
+     "name": "Pruebas comparativas",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-benchmark-lab.html",
+     "name": "Essais comparatifs",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-benchmark-lab.html",
+     "name": "Vergleichstests",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-benchmark-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-benchmark-tracker.html",
      "name": "AI Benchmark Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-benchmark-tracker.html",
+     "name": "Histórico de desempenho",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-benchmark-tracker.html",
+     "name": "Historial de rendimiento",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-benchmark-tracker.html",
+     "name": "Suivi des performances",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-benchmark-tracker.html",
+     "name": "Leistungsverlauf",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-blockchain-ai/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-blockchain-ai.html",
      "name": "Blockchain AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-blockchain-ai.html",
+     "name": "Blockchain e IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-blockchain-ai.html",
+     "name": "Cadena de bloques e IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-blockchain-ai.html",
+     "name": "Blockchain et IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-blockchain-ai.html",
+     "name": "Blockchain und KI",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-book-keeper/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-book-keeper.html",
      "name": "AI Book Keeper",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-book-keeper.html",
+     "name": "Escrituração",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-book-keeper.html",
+     "name": "Contabilidad",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-book-keeper.html",
+     "name": "Tenue des comptes",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-book-keeper.html",
+     "name": "Buchhaltung",
+     "lang": "de"
     }
    },
    {
@@ -7023,192 +7903,732 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-caption-generator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-caption-generator.html",
      "name": "AI Caption Generator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-caption-generator.html",
+     "name": "Criação de legendas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-caption-generator.html",
+     "name": "Creación de subtítulos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-caption-generator.html",
+     "name": "Création de légendes",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-caption-generator.html",
+     "name": "Untertitel erstellen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-caption-optimizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-caption-optimizer.html",
      "name": "Caption Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-caption-optimizer.html",
+     "name": "Revisão de legendas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-caption-optimizer.html",
+     "name": "Revisión de subtítulos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-caption-optimizer.html",
+     "name": "Révision de légendes",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-caption-optimizer.html",
+     "name": "Untertitel prüfen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-carbon-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-carbon-tracker.html",
      "name": "AI Carbon Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-carbon-tracker.html",
+     "name": "Emissões de carbono",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-carbon-tracker.html",
+     "name": "Emisiones de carbono",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-carbon-tracker.html",
+     "name": "Émissions de carbone",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-carbon-tracker.html",
+     "name": "CO₂-Emissionen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-chart-builder/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-chart-builder.html",
      "name": "AI Chart Builder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-chart-builder.html",
+     "name": "Criação de gráficos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-chart-builder.html",
+     "name": "Creación de gráficos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-chart-builder.html",
+     "name": "Création de graphiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-chart-builder.html",
+     "name": "Diagramme erstellen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-cloud-optimizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-cloud-optimizer.html",
      "name": "AI Cloud Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-cloud-optimizer.html",
+     "name": "Eficiência na nuvem",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-cloud-optimizer.html",
+     "name": "Eficiencia en la nube",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-cloud-optimizer.html",
+     "name": "Efficacité du cloud",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-cloud-optimizer.html",
+     "name": "Cloud-Optimierung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-cluster-manager/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-cluster-manager.html",
      "name": "AI Cluster Manager",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-cluster-manager.html",
+     "name": "Gestão de clusters",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-cluster-manager.html",
+     "name": "Gestión de clústeres",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-cluster-manager.html",
+     "name": "Gestion des clusters",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-cluster-manager.html",
+     "name": "Clusterverwaltung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-coach/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-coach.html",
      "name": "AI Coach",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-coach.html",
+     "name": "Orientação com IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-coach.html",
+     "name": "Orientación con IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-coach.html",
+     "name": "Accompagnement par IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-coach.html",
+     "name": "KI-Coaching",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-code-formatter/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-code-formatter.html",
      "name": "AI Code Formatter",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-code-formatter.html",
+     "name": "Formatação de código",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-code-formatter.html",
+     "name": "Formato de código",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-code-formatter.html",
+     "name": "Mise en forme du code",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-code-formatter.html",
+     "name": "Codeformatierung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-code-migration/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-code-migration.html",
      "name": "AI Code Migration",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-code-migration.html",
+     "name": "Migração de código",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-code-migration.html",
+     "name": "Migración de código",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-code-migration.html",
+     "name": "Migration du code",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-code-migration.html",
+     "name": "Codemigration",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-compute-optimizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-compute-optimizer.html",
      "name": "AI Compute Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-compute-optimizer.html",
+     "name": "Recursos computacionais",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-compute-optimizer.html",
+     "name": "Recursos de cómputo",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-compute-optimizer.html",
+     "name": "Ressources de calcul",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-compute-optimizer.html",
+     "name": "Rechenressourcen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-content-translator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-content-translator.html",
      "name": "AI Content Translator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-content-translator.html",
+     "name": "Tradução de conteúdo",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-content-translator.html",
+     "name": "Traducción de contenidos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-content-translator.html",
+     "name": "Traduction de contenu",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-content-translator.html",
+     "name": "Inhalte übersetzen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-crypto-arbitrage/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-crypto-arbitrage.html",
      "name": "AI Crypto Arbitrage",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-crypto-arbitrage.html",
+     "name": "Arbitragem de criptoativos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-crypto-arbitrage.html",
+     "name": "Arbitraje de criptoactivos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-crypto-arbitrage.html",
+     "name": "Arbitrage de cryptoactifs",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-crypto-arbitrage.html",
+     "name": "Krypto-Arbitrage",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-crypto-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-crypto-tracker.html",
      "name": "AI Crypto Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-crypto-tracker.html",
+     "name": "Acompanhamento de criptoativos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-crypto-tracker.html",
+     "name": "Seguimiento de criptoactivos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-crypto-tracker.html",
+     "name": "Suivi de cryptoactifs",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-crypto-tracker.html",
+     "name": "Kryptowerte verfolgen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-data-labeling/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-data-labeling.html",
      "name": "AI Data Labeling",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-data-labeling.html",
+     "name": "Rotulagem de dados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-data-labeling.html",
+     "name": "Etiquetado de datos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-data-labeling.html",
+     "name": "Étiquetage des données",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-data-labeling.html",
+     "name": "Datenkennzeichnung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-data-pipeline/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-data-pipeline.html",
      "name": "AI Data Pipeline",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-data-pipeline.html",
+     "name": "Fluxo de dados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-data-pipeline.html",
+     "name": "Flujo de datos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-data-pipeline.html",
+     "name": "Flux de données",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-data-pipeline.html",
+     "name": "Datenfluss",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-data-validator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-data-validator.html",
      "name": "AI Data Validator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-data-validator.html",
+     "name": "Validação de dados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-data-validator.html",
+     "name": "Validación de datos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-data-validator.html",
+     "name": "Validation des données",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-data-validator.html",
+     "name": "Datenprüfung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-data-viz/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-data-viz.html",
      "name": "AI Data Visualization",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-data-viz.html",
+     "name": "Visualização de dados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-data-viz.html",
+     "name": "Visualización de datos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-data-viz.html",
+     "name": "Visualisation de données",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-data-viz.html",
+     "name": "Datenvisualisierung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-deep-research/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-deep-research.html",
      "name": "AI Deep Research",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-deep-research.html",
+     "name": "Pesquisa aprofundada",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-deep-research.html",
+     "name": "Investigación en profundidad",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-deep-research.html",
+     "name": "Recherche approfondie",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-deep-research.html",
+     "name": "Vertiefte Recherche",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-deepfake-detector/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-deepfake-detector.html",
      "name": "AI Deepfake Detector",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-deepfake-detector.html",
+     "name": "Identificação de mídia manipulada",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-deepfake-detector.html",
+     "name": "Detección de contenido manipulado",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-deepfake-detector.html",
+     "name": "Détection de médias truqués",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-deepfake-detector.html",
+     "name": "Manipulierte Medien erkennen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-document-classifier/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-document-classifier.html",
      "name": "AI Document Classifier",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-document-classifier.html",
+     "name": "Classificação de documentos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-document-classifier.html",
+     "name": "Clasificación de documentos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-document-classifier.html",
+     "name": "Classement de documents",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-document-classifier.html",
+     "name": "Dokumentenklassifizierung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-document-search/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-document-search.html",
      "name": "AI Document Search",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-document-search.html",
+     "name": "Busca em documentos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-document-search.html",
+     "name": "Búsqueda en documentos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-document-search.html",
+     "name": "Recherche documentaire",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-document-search.html",
+     "name": "Dokumentensuche",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-document-summarizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-document-summarizer.html",
      "name": "AI Document Summarizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-document-summarizer.html",
+     "name": "Resumo de documentos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-document-summarizer.html",
+     "name": "Resumen de documentos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-document-summarizer.html",
+     "name": "Résumé de documents",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-document-summarizer.html",
+     "name": "Dokumente zusammenfassen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-e-commerce/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-e-commerce.html",
      "name": "AI E-Commerce Platform",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-e-commerce.html",
+     "name": "Loja virtual",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-e-commerce.html",
+     "name": "Tienda en línea",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-e-commerce.html",
+     "name": "Boutique en ligne",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-e-commerce.html",
+     "name": "Onlineshop",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-ecommerce-optimizer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-ecommerce-optimizer.html",
      "name": "AI E-commerce Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-ecommerce-optimizer.html",
+     "name": "Otimização de vendas online",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-ecommerce-optimizer.html",
+     "name": "Optimización de ventas en línea",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-ecommerce-optimizer.html",
+     "name": "Optimisation des ventes en ligne",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-ecommerce-optimizer.html",
+     "name": "Onlineverkauf optimieren",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-edge-deployer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-edge-deployer.html",
      "name": "AI Edge Deployer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-edge-deployer.html",
+     "name": "Implantação na borda",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-edge-deployer.html",
+     "name": "Despliegue en el perímetro",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-edge-deployer.html",
+     "name": "Déploiement en périphérie",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-edge-deployer.html",
+     "name": "Edge-Bereitstellung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-education-platform/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-education-platform.html",
      "name": "AI Education Platform",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-education-platform.html",
+     "name": "Plataforma de ensino",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-education-platform.html",
+     "name": "Plataforma educativa",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-education-platform.html",
+     "name": "Plateforme pédagogique",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-education-platform.html",
+     "name": "Lernplattform",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-email-classifier/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-email-classifier.html",
      "name": "AI Email Classifier",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-email-classifier.html",
+     "name": "Classificação de e-mails",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-email-classifier.html",
+     "name": "Clasificación de correos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-email-classifier.html",
+     "name": "Tri des courriels",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-email-classifier.html",
+     "name": "E-Mails sortieren",
+     "lang": "de"
     }
    },
    {
@@ -7246,10 +8666,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-hyperparameter-tuner/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-hyperparameter-tuner.html",
      "name": "AI Hyperparameter Tuner",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-hyperparameter-tuner.html",
+     "name": "Ajuste de hiperparâmetros",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-hyperparameter-tuner.html",
+     "name": "Ajuste de hiperparámetros",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-hyperparameter-tuner.html",
+     "name": "Réglage des hyperparamètres",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-hyperparameter-tuner.html",
+     "name": "Hyperparameter abstimmen",
+     "lang": "de"
     }
    },
    {
@@ -7260,10 +8700,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-image-generator/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-image-generator.html",
      "name": "AI Image Generator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-image-generator.html",
+     "name": "Geração de imagens",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-image-generator.html",
+     "name": "Generación de imágenes",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-image-generator.html",
+     "name": "Génération d’images",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-image-generator.html",
+     "name": "Bilderzeugung",
+     "lang": "de"
     }
    },
    {
@@ -7308,10 +8768,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-project-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-project-tracker.html",
      "name": "AI Project Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-project-tracker.html",
+     "name": "Acompanhamento de projetos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-project-tracker.html",
+     "name": "Seguimiento de proyectos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-project-tracker.html",
+     "name": "Suivi de projets",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-project-tracker.html",
+     "name": "Projektverfolgung",
+     "lang": "de"
     }
    },
    {
@@ -7322,10 +8802,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-real-estate-valuer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-real-estate-valuer.html",
      "name": "AI Real Estate Valuer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-real-estate-valuer.html",
+     "name": "Avaliação de imóveis",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-real-estate-valuer.html",
+     "name": "Tasación de inmuebles",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-real-estate-valuer.html",
+     "name": "Estimation immobilière",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-real-estate-valuer.html",
+     "name": "Immobilienbewertung",
+     "lang": "de"
     }
    }
   ],

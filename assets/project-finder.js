@@ -4,6 +4,7 @@
   const local = form.querySelector('#local');
   const samples = form.querySelector('#samples');
   const labs = form.querySelector('#labs');
+  const briefs = form.querySelector('#briefs') || {id: 'briefs', checked: false};
   const output = form.querySelector('output');
   const code = document.documentElement.lang.split('-')[0];
   const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -13,6 +14,7 @@
     lang: card.querySelector('h2 a').hreflang.split('-')[0],
     example: !!card.querySelector('.sample'),
     scenario: !!card.querySelector('.scenario'),
+    guide: card.querySelector('h2 a').pathname.startsWith('/zion-app-network/brief/'),
     prev: card.querySelector('.previous'),
     next: card.querySelector('.next'),
     words: fold([card.id.slice(2), ...Array.from(card.querySelectorAll('h2, .original, .context a:not(.sample)'), el => el.textContent)].join(' '))
@@ -23,7 +25,7 @@
     const visible = [];
     for (const row of list) {
       row.card.hidden = (local.checked && row.lang !== code) || (samples.checked && !row.example)
-        || (labs.checked && !row.scenario)
+        || (labs.checked && !row.scenario) || (briefs.checked && !row.guide)
         || !tokens.every(token => row.words.includes(token));
       if (!row.card.hidden) visible.push(row);
     }
@@ -38,7 +40,7 @@
     });
     const current = new URL(location.href);
     // Preserve only the language-independent switches, never a typed search.
-    const switches = [local, samples, labs];
+    const switches = [local, samples, labs, briefs];
     function copySwitches(url) {
       for (const box of switches) {
         if (box.checked) url.searchParams.set(box.id, '1');
@@ -57,7 +59,7 @@
 
   function reset() {
     term.value = '';
-    labs.checked = samples.checked = local.checked = false;
+    briefs.checked = labs.checked = samples.checked = local.checked = false;
     filter();
   }
 
@@ -73,8 +75,13 @@
   }
 
   const flags = new URLSearchParams(location.search);
-  for (const box of [local, samples, labs]) box.checked = flags.get(box.id) === '1';
-  form.addEventListener('input', filter);
+  for (const box of [local, samples, labs, briefs]) box.checked = flags.get(box.id) === '1';
+  if (briefs.checked) samples.checked = labs.checked = false;
+  form.addEventListener('input', event => {
+    if (event.target === briefs && briefs.checked) samples.checked = labs.checked = false;
+    if ((event.target === samples || event.target === labs) && event.target.checked) briefs.checked = false;
+    filter();
+  });
   form.querySelector('button').addEventListener('click', () => { reset(); term.focus(); });
   const back = document.querySelector('.back');
   if ('IntersectionObserver' in window) {
