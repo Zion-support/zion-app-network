@@ -14,7 +14,7 @@ CODES = ('en', 'pt', 'es', 'fr', 'de')
 
 def render(code):
     data = {name: json.loads((ROOT / f'_data/{name}.json').read_text())
-            for name in ('collection_index', 'guide-ui')}
+            for name in ('collection_index', 'guide-ui', 'project_topics')}
     source = (ROOT / f'collections-{code}.html').read_text()
     page = yaml.safe_load(source.split('---', 2)[1])
     template = Environment().from_string((ROOT / '_layouts/collection_index.html').read_text())
@@ -90,3 +90,23 @@ class Collections(unittest.TestCase):
                 current = row['next']
             self.assertEqual(current, rows[0]['id'])
             self.assertEqual(source.count('<details>'), len(rows))
+
+    def test_project_topics_preserve_source_names_and_languages(self):
+        from html import unescape
+        topics = json.loads((ROOT / '_data/project_topics.json').read_text())
+        rows = json.loads((ROOT / '_data/collection_index.json').read_text())
+        targets = [entry['base'] for row in rows for entry in row['projects'] if 'base' in entry]
+        self.assertEqual(set(topics), {dest['url'] for dest in targets})
+        for labels in topics.values():
+            self.assertEqual(set(labels), set(CODES) - {'en'})
+            self.assertTrue(all(label.strip() for label in labels.values()))
+        for code in CODES:
+            source = unescape(render(code))
+            count = len(targets) if code != 'en' else 0
+            self.assertEqual(source.count('class="project-name"'), count)
+            for dest in targets:
+                name = dest['name']
+                self.assertIn(name, source)
+                if code != 'en':
+                    label = topics[dest['url']][code]
+                    self.assertIn(f'{label} <span class="project-name" lang="{dest["lang"]}">{name}</span>', source)
