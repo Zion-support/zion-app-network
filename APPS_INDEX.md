@@ -6,11 +6,13 @@
 Insurance entries below are documentation concepts, not functioning AI engines. Use the verification guide to identify the resource type, test a fictional example and record the evidence before a pilot. Legacy category counts are snapshots; a repository link is not evidence of a working app.
 <!--insurance-catalog-note:end-->
 
-Complete A–Z index of every repository in the Zion Tech Group App Network, with GitHub source links and live app links.
+Find projects by task and destination language in the [English directory](https://ziontechgroup.com/zion-app-network/projects-en.html) · [Português](https://ziontechgroup.com/zion-app-network/projects-pt.html) · [Español](https://ziontechgroup.com/zion-app-network/projects-es.html) · [Français](https://ziontechgroup.com/zion-app-network/projects-fr.html) · [Deutsch](https://ziontechgroup.com/zion-app-network/projects-de.html).
+
+This archive lists project repositories and planning guides. Check each project’s current status before using it.
 
 **Hubs:** [Zion App Network](https://ziontechgroup.com/zion-app-network/) · [Zion Apps Hub](https://ziontechgroup.com/zion-apps-hub/) · [Zion Network](https://zion-support.github.io/zion-network/) · [Homepage](https://ziontechgroup.com)
 
-**Unique repository links in this index: 190**
+**Unique repository links in this index: 221**
 
 ## AI Form Builder — five languages
 
@@ -561,16 +563,17 @@ content-gap brief generator, 5-language localization:
 
 ## 🤖 Batch 11b — Data, AI & Reliability Cluster (2026-11-15)
 
-AI operations: observability, SLA tracking, incident response, ops runbooks and AI agent workflows. Complementary to field services and the healthcare & energy hubs:
+Compare response times across two versions and review the evidence before escalating an incident.
 
-| Repository | Current implementation | Planning page |
+[English](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability.html) · [Português](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability-pt-br.html) · [Español](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability-es.html) · [Français](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability-fr.html) · [Deutsch](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability-de.html)
+
+| Repository | Planning question | Related example |
 |---|---|---|
-| [agent-sla-monitor](https://github.com/Zion-support/agent-sla-monitor) | AI-agent latency, cost and uptime SLA tracking | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-observability-reliability.html) |
-| [ops-runbook-ai](https://github.com/Zion-support/ops-runbook-ai) | AI-assisted runbooks, diagnosis and escalation | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-observability-reliability.html) |
-| [incident-response](https://github.com/Zion-support/incident-response) | Automated triage, response and containment | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-observability-reliability.html) |
-| [agent-builder](https://github.com/Zion-support/agent-builder) | Build and deploy AI agents with guardrails | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-observability-reliability.html) |
-| [field-force-ai](https://github.com/Zion-support/field-force-ai) | Field deployment and coordination of AI infrastructure | [Planning](https://ziontechgroup.com/zion-app-network/app/app-network-ai-observability-reliability.html) |
-
+| [agent-sla-monitor](https://github.com/Zion-support/agent-sla-monitor) | Which response time did the team promise, and when does the clock start? | [Agent SLA Monitor](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability.html#agent-sla-monitor) |
+| [ops-runbook-ai](https://github.com/Zion-support/ops-runbook-ai) | What should the operator record before escalating a delay? | [Ops Runbook AI](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability.html#ops-runbook-ai) |
+| [incident-response](https://github.com/Zion-support/incident-response) | When did service recover, and who confirmed it? | [Incident Response AI](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability.html#incident-response) |
+| [agent-builder](https://github.com/Zion-support/agent-builder) | Which proposed action needs a reviewer’s approval? | [AI Agent Builder](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability.html#agent-builder) |
+| [field-force-ai](https://github.com/Zion-support/field-force-ai) | Does the team have written acceptance, a purchase order and clearance to travel? | [Field Force AI](https://ziontechgroup.com/zion-app-network/app-network-ai-observability-reliability.html#field-force-ai) |
 
 ## 🤖 Batch 127 — AI Recruiting Pipeline Agent (2026-11-14)
 

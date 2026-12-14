@@ -249,5 +249,105 @@
       "fr": "Indiquez la période, le responsable, la version et la source. Utilisez des références fictives pour l’exercice et gardez les documents confidentiels dans le système autorisé.",
       "de": "Halten Sie Zeitraum, Prüfer, Version und Quelle fest. Verwenden Sie fiktive Verweise für die Übung. Vertrauliche Unterlagen bleiben im dafür vorgesehenen System."
     }
+  },
+  "observability": {
+    "key": "spotlight",
+    "paths": {
+      "en": "app-network-ai-observability-reliability.html",
+      "pt": "app-network-ai-observability-reliability-pt-br.html",
+      "es": "app-network-ai-observability-reliability-es.html",
+      "fr": "app-network-ai-observability-reliability-fr.html",
+      "de": "app-network-ai-observability-reliability-de.html"
+    },
+    "links": [
+      {
+        "name": "Agent SLA Monitor",
+        "id": "agent-sla-monitor",
+        "profile": "zion-ai-sla-breach-sentinel",
+        "question": {
+          "en": "Which response time did the team promise, and when does the clock start?",
+          "pt": "Qual prazo de resposta a equipe prometeu e quando começa a contagem?",
+          "es": "¿Qué plazo de respuesta se acordó y cuándo empieza a contar?",
+          "fr": "Quel délai de réponse a été convenu et quand commence-t-il ?",
+          "de": "Welche Antwortzeit wurde vereinbart und wann beginnt die Frist?"
+        }
+      },
+      {
+        "name": "Ops Runbook AI",
+        "id": "ops-runbook-ai",
+        "profile": "ops-runbook-ai",
+        "question": {
+          "en": "What should the operator record before escalating a delay?",
+          "pt": "O que a equipe deve registrar antes de encaminhar o caso?",
+          "es": "¿Qué debe registrar el equipo antes de escalar el caso?",
+          "fr": "Que faut-il consigner avant de transmettre le dossier ?",
+          "de": "Was sollte vor der Weitergabe dokumentiert werden?"
+        }
+      },
+      {
+        "name": "Incident Response AI",
+        "id": "incident-response",
+        "profile": "zion-ai-incident-commander",
+        "question": {
+          "en": "When did service recover, and who confirmed it?",
+          "pt": "Quando o serviço voltou e quem confirmou a recuperação?",
+          "es": "¿Cuándo se recuperó el servicio y quién lo confirmó?",
+          "fr": "Quand le service a-t-il repris et qui l’a confirmé ?",
+          "de": "Wann lief der Dienst wieder und wer hat das bestätigt?"
+        }
+      },
+      {
+        "name": "AI Agent Builder",
+        "id": "agent-builder",
+        "profile": "zion-ai-agent-marketplace",
+        "question": {
+          "en": "Which proposed action needs a reviewer’s approval?",
+          "pt": "Qual ação sugerida precisa de aprovação humana?",
+          "es": "¿Qué acción propuesta necesita aprobación humana?",
+          "fr": "Quelle action proposée doit être validée par une personne ?",
+          "de": "Welcher Vorschlag erfordert eine menschliche Freigabe?"
+        }
+      },
+      {
+        "name": "Field Force AI",
+        "id": "field-force-ai",
+        "profile": "zion-ai-field-dispatch-optimizer",
+        "question": {
+          "en": "Does the team have written acceptance, a purchase order and clearance to travel?",
+          "pt": "A equipe tem aceite por escrito, pedido de compra e autorização de deslocamento?",
+          "es": "¿El equipo tiene aceptación por escrito, orden de compra y autorización para desplazarse?",
+          "fr": "L’équipe dispose-t-elle de l’accord écrit, du bon de commande et de l’autorisation de déplacement ?",
+          "de": "Liegen schriftliche Zustimmung, Bestellung und Einsatzfreigabe vor?"
+        }
+      }
+    ],
+    "title": {
+      "en": "AI monitoring and incident review",
+      "pt": "Monitoramento de IA e análise de incidentes",
+      "es": "Supervisión de IA y análisis de incidentes",
+      "fr": "Supervision de l’IA et analyse des incidents",
+      "de": "KI-Überwachung und Störungsanalyse"
+    },
+    "intro": {
+      "en": "Customer requests slowed down five minutes after an update. Which records would show whether the new version was responsible?",
+      "pt": "Os pedidos dos clientes ficaram mais lentos cinco minutos após uma atualização. Quais registros ajudam a descobrir se a nova versão causou a lentidão?",
+      "es": "Las solicitudes tardaron más cinco minutos después de una actualización. ¿Qué registros permiten saber si la nueva versión causó la demora?",
+      "fr": "Les demandes ont ralenti cinq minutes après une mise à jour. Quels éléments permettraient d’en déterminer la cause ?",
+      "de": "Fünf Minuten nach einem Update dauern Anfragen länger. Welche Aufzeichnungen helfen, die Ursache zu klären?"
+    },
+    "example": {
+      "en": "In a sample of 100 requests per version, eight exceeded two seconds on the new version and six on the old one. The difference is two percentage points. Compare request types and traffic before attributing the slowdown to the update.",
+      "pt": "Em uma amostra de 100 pedidos por versão, oito passaram de dois segundos na nova e seis na antiga. A diferença é de dois pontos percentuais. Compare os tipos de pedido e o tráfego antes de atribuir a lentidão à atualização.",
+      "es": "En una muestra de 100 solicitudes por versión, ocho superaron los dos segundos en la nueva y seis en la anterior. La diferencia es de dos puntos porcentuales. Compara los tipos de solicitud y el tráfico antes de atribuir la demora a la actualización.",
+      "fr": "Sur 100 demandes par version, huit dépassent deux secondes avec la nouvelle version et six avec l’ancienne. L’écart est de deux points de pourcentage. Comparez les types de demandes et le trafic avant d’attribuer le ralentissement à la mise à jour.",
+      "de": "Von je 100 Anfragen dauerten in der neuen Version acht länger als zwei Sekunden, in der alten sechs. Der Unterschied beträgt zwei Prozentpunkte. Vergleichen Sie Anfragearten und Auslastung, bevor Sie das Update als Ursache einstufen."
+    },
+    "review": {
+      "en": "Record the version, sample period, person reviewing the result and when to stop the pilot. The examples below illustrate planning decisions. They do not monitor your systems.",
+      "pt": "Registre a versão, o período da amostra, quem vai revisar o resultado e quando interromper o piloto. Os exemplos abaixo ajudam no planejamento e não monitoram seus sistemas.",
+      "es": "Registra la versión, el periodo de la muestra, quién revisa el resultado y cuándo detener el piloto. Los ejemplos sirven para planificar y no supervisan tus sistemas.",
+      "fr": "Notez la version, la période, la personne chargée de la vérification et le critère d’arrêt du pilote. Les exemples servent à la préparation et ne surveillent pas vos systèmes.",
+      "de": "Dokumentieren Sie Version, Zeitraum, zuständige Person und Abbruchkriterium. Die Beispiele dienen der Planung und überwachen Ihre Systeme nicht."
+    }
   }
 }

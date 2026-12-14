@@ -54,8 +54,16 @@
 <a href="https://github.com/Zion-support/{{ slug }}" hreflang="en">GitHub · EN</a></div></article>
 {% endfor %}{% endif %}
 {% for link in guide.links %}
+{% if link.profile %}
+<article class="card" id="{{ link.id }}">
+<h3 lang="en">{{ link.name | escape }}</h3>
+<p>{{ link.question[code] | escape }}</p>
+<div class="card-links"><a href="/{{ code }}/{{ link.profile }}/#task-example">{{ ui.example | escape }}</a></div>
+</article>
+{% else %}
 <article class="card"><h3>{% if code == 'en' %}{{ link.name | escape }}{% else %}{{ link.localized[code] | escape }}{% endif %}</h3>
 <div class="card-links"><a href="{{ link.url }}" hreflang="en"><span lang="en">{{ link.name | escape }} · EN</span></a></div></article>
+{% endif %}
 {% endfor %}
 </div></section>
 <nav class="related" aria-label="{{ ui.related | escape }}">
