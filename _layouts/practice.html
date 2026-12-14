@@ -1,0 +1,108 @@
+{% assign locale = page.locale %}
+{% assign common = site.data.guide-ui[locale] %}
+{% assign ui = site.data.practice_ui[locale] %}
+{% assign topics = site.data.practice_topics %}
+{% assign topic = topics[page.topic] %}
+{% assign base = '/zion-app-network/' %}
+{% assign url = 'https://ziontechgroup.com/zion-app-network/practice/' %}
+{% assign codes = 'en,pt,es,fr,de' | split: ',' %}
+<!doctype html>
+<html lang="{{ common.lang }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ topic.titles[locale] | escape }} · {{ ui.heading | escape }} | Zion Tech Group</title>
+<meta name="description" content="{{ topic.titles[locale] | escape }}. {{ ui.intro | escape }}">
+<link rel="canonical" href="{{ url }}{{ page.topic }}-{{ locale }}.html">
+{% for code in codes %}<link rel="alternate" hreflang="{{ site.data.guide-ui[code].lang }}" href="{{ url }}{{ page.topic }}-{{ code }}.html">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ url }}{{ page.topic }}-en.html">
+<link rel="stylesheet" href="{{ base }}assets/network-guides.css">
+<link rel="stylesheet" href="{{ base }}assets/practice.css">
+<script defer src="{{ base }}assets/practice.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">{{ common.skip | escape }}</a>
+<header>
+<div class="wrap top"><a class="brand" href="/{{ locale }}/">Zion Tech Group</a>
+<nav aria-label="{{ common.directory | escape }}">
+<a href="{{ base }}{{ ui.entrance }}">{{ common.directory | escape }}</a>
+<a href="{{ ui.catalog }}">{{ common.catalog | escape }}</a>
+<a href="{{ ui.discovery }}">{{ common.discovery | escape }}</a>
+</nav></div>
+<nav class="wrap languages" aria-label="{{ common.languages | escape }}">
+{% for code in codes %}{% assign language = site.data.guide-ui[code] %}
+<a href="{{ base }}practice/{{ page.topic }}-{{ code }}.html" lang="{{ language.lang }}" hreflang="{{ language.lang }}"{% if code == locale %} aria-current="page"{% endif %}>{{ language.name }}</a>
+{% endfor %}</nav></header>
+<main class="wrap" id="main" tabindex="-1">
+<div class="hero">
+<p class="eyebrow">{{ ui.heading | escape }}</p>
+<h1>{{ topic.titles[locale] | escape }}</h1>
+<nav class="shortcuts" aria-label="{{ common.contents | escape }}">
+<a href="#{{ topic.items[0] }}" class="button">{{ ui.begin | escape }} ↓</a>
+<a href="#topics">{{ ui.choose | escape }}</a>
+<a href="{{ base }}collections-{{ locale }}.html">{{ ui.index | escape }}</a>
+</nav>
+<p class="lead">{{ ui.intro | escape }}</p>
+<p hidden data-interactive>{{ ui.instructions | escape }}</p>
+
+</div>
+<div class="workbook">
+<div>
+{% for key in topic.items %}
+{% assign row = site.data.collection_index | where: 'id', key | first %}
+{% assign problem = row.practice[locale] %}
+{% assign item = site.data.practice_cases[key] %}
+{% assign following = topic.items[forloop.index] %}
+<article id="{{ key }}" tabindex="-1" aria-labelledby="question-{{ key }}" data-correct="{{ item.correct }}">
+<div class="position"><span>{{ forloop.index }} / {{ topic.items.size }}</span>{{ row.titles[locale] | escape }}</div>
+<h2 id="question-{{ key }}">{{ problem.question | escape }}</h2>
+<p class="statement" id="claim-{{ key }}"><strong>{{ ui.claim | escape }}</strong>{{ item.statement[locale] | escape }}</p>
+<div class="choices" role="group" aria-labelledby="question-{{ key }} claim-{{ key }}" hidden data-interactive>
+<button type="button" value="true">{{ ui.yes }}</button>
+<button type="button" value="false">{{ ui.no }}</button>
+</div>
+<div class="feedback" role="status" aria-atomic="true" data-right="{{ ui.right | escape }}" data-wrong="{{ ui.wrong | escape }}"></div>
+<details class="solution"><summary>{{ ui.key | escape }}</summary>
+<p><strong>{% if item.correct %}{{ ui.yes }}{% else %}{{ ui.no }}{% endif %}.</strong> {{ problem.answer | escape }}</p></details>
+{% assign profiles = site.data.practice_profiles[key] %}
+{% if profiles %}
+<div class="profiles"><strong>{{ common.example | escape }}</strong>
+{% for profile in profiles %}{% assign example = profile[locale] %}
+<a href="{{ example[0] }}#task-example">{{ example[1] | escape }}</a>
+{% endfor %}</div>
+{% endif %}
+<details class="projects">
+<summary>{{ ui.apps | escape }} ({{ row.projects.size }})</summary>
+<ul>
+{% for project in row.projects %}{% assign dest = project[locale] | default: project.base %}
+{% assign label = site.data.project_topics[dest.url][locale] %}
+<li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>{% if label %}{{ label | escape }}{% endif %}<span lang="{{ dest.lang }}"{% if label %} class="original"{% endif %}>{{ dest.name | escape }}</span></span><small>{{ dest.lang | split: '-' | first | upcase }}</small></a></li>
+{% endfor %}
+</ul></details>
+<div class="case-links">
+<a href="{{ base }}collections-{{ locale }}.html#{{ key }}">{{ ui.back | escape }}</a>
+{% if following %}<a href="#{{ following }}">{{ ui.next | escape }} →</a>{% else %}
+<a href="#score" data-interactive hidden>{{ ui.finish | escape }} ↑</a>{% endif %}
+</div>
+</article>
+{% endfor %}
+</div>
+<aside>
+<div id="score" tabindex="-1" hidden data-interactive>
+<output aria-live="polite" aria-atomic="true"><span>{{ ui.answered }} <b id="answered">0</b> / {{ topic.items.size }}</span><span>{{ ui.points }} <b id="points">0</b></span></output>
+<progress aria-label="{{ ui.answered }}" max="{{ topic.items.size }}" value="0"></progress>
+<button type="button" id="reset" disabled>{{ ui.reset | escape }}</button>
+</div>
+<nav id="topics" aria-label="{{ ui.choose | escape }}">
+<h2>{{ ui.choose | escape }}</h2>
+{% for pair in topics %}{% assign slug = pair[0] %}{% assign other = pair[1] %}
+<a href="{{ base }}practice/{{ slug }}-{{ locale }}.html"{% if page.topic == slug %} aria-current="page"{% endif %}>{{ other.titles[locale] | escape }}</a>
+{% endfor %}
+</nav>
+</aside>
+</div></main>
+<footer><div class="wrap"><p>{{ ui.note | escape }}</p>
+<nav aria-label="{{ common.resources | escape }}"><a href="/{{ locale }}/">{{ common.home | escape }}</a>
+<a href="{{ ui.discovery }}">{{ common.discovery | escape }}</a>
+<a href="https://github.com/Zion-support/zion-app-network" hreflang="en">{{ common.source | escape }} · EN</a></nav>
+</div></footer>
+</body></html>

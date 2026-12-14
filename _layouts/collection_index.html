@@ -68,6 +68,7 @@
 <output for="term topic" aria-live="polite" data-count="{{ page.results | escape }}" data-none="{{ page.none | escape }}"></output>
 </div>
 <nav class="actions" aria-label="{{ ui.resources | escape }}"><a class="button" href="/zion-app-network/app-network-batch49-sept26{{ page.suffix }}.html">{{ page.visit | escape }}</a><a href="{{ page.catalog }}#catalog-find">{{ ui.catalog | escape }}</a></nav>
+{% assign quiz = site.data.practice_ui[page.locale] %}
 <div id="collections">
 {% for entry in data %}
 <article class="card" id="{{ entry.id }}" data-topic="{{ entry.topic }}" tabindex="-1">
@@ -77,6 +78,8 @@
 <details><summary>{{ exercise.question | escape }}<span>{{ page.reveal | escape }}</span></summary>
 <p>{{ exercise.answer | escape }}</p></details>
 {% if entry.calculator %}<a class="full-guide" href="/zion-app-network/{{ entry.file | remove: '.html' }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ fields.ui.button | escape }} · {{ fields[entry.calculator].label | escape }} →</a>{% endif %}
+{% assign challenge = site.data.practice_cases[entry.id] %}
+{% if challenge %}<a class="full-guide practice-link" href="/zion-app-network/practice/{{ challenge.topic }}-{{ page.locale }}.html#{{ entry.id }}">{{ quiz.open | escape }} →</a>{% endif %}
 {% if entry.guide %}<a class="full-guide" href="/zion-app-network/{{ entry.guide }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ page.full_guide | escape }} →</a>{% endif %}
 {% if entry.projects.size > 0 %}<ul>
 {% for item in entry.projects %}{% assign dest = item[page.locale] | default: item.base %}

@@ -1,0 +1,662 @@
+{
+  "guide-october-2026-master-showcase": {
+    "topic": "field",
+    "correct": false,
+    "statement": {
+      "en": "A proposed time slot is enough to send a technician.",
+      "pt": "Uma sugestão de horário basta para enviar o técnico.",
+      "es": "Basta con proponer una hora para enviar al técnico.",
+      "fr": "Un créneau proposé suffit pour envoyer le technicien.",
+      "de": "Ein Terminvorschlag reicht aus, um den Techniker loszuschicken."
+    }
+  },
+  "batch55-sept27": {
+    "topic": "field",
+    "correct": true,
+    "statement": {
+      "en": "A qualified technician may be busy on another job.",
+      "pt": "Um técnico habilitado pode estar em outro atendimento.",
+      "es": "Un técnico cualificado puede estar en otro servicio.",
+      "fr": "Un technicien qualifié peut déjà être en intervention.",
+      "de": "Eine qualifizierte Fachkraft kann bereits anderweitig im Einsatz sein."
+    }
+  },
+  "batch67-sept27": {
+    "topic": "field",
+    "correct": false,
+    "statement": {
+      "en": "The part will be available at the start of the visit.",
+      "pt": "A peça estará disponível no início da visita.",
+      "es": "La pieza estará disponible al inicio de la visita.",
+      "fr": "La pièce sera disponible au début de l’intervention.",
+      "de": "Das Teil ist bei Einsatzbeginn verfügbar."
+    }
+  },
+  "batch91-oct05": {
+    "topic": "field",
+    "correct": true,
+    "statement": {
+      "en": "The work and testing together need another five minutes.",
+      "pt": "O trabalho e o teste juntos exigem mais cinco minutos.",
+      "es": "El trabajo y la prueba juntos requieren cinco minutos más.",
+      "fr": "L’intervention et le test nécessitent ensemble cinq minutes de plus.",
+      "de": "Für Arbeit und Test fehlen zusammen fünf Minuten."
+    }
+  },
+  "guide-batch91-showcase": {
+    "topic": "field",
+    "correct": true,
+    "statement": {
+      "en": "One ticket may have needed two visits.",
+      "pt": "Um chamado pode ter exigido duas visitas.",
+      "es": "Una incidencia pudo requerir dos visitas.",
+      "fr": "Un ticket a pu nécessiter deux visites.",
+      "de": "Ein Ticket kann zwei Einsätze erfordert haben."
+    }
+  },
+  "batch74-oct04": {
+    "topic": "field",
+    "correct": true,
+    "statement": {
+      "en": "The last team to accept the request is the starting point for checking ownership.",
+      "pt": "A última equipe que aceitou o pedido é o ponto de partida para verificar a responsabilidade.",
+      "es": "La última unidad que aceptó la solicitud permite empezar a comprobar quién es responsable.",
+      "fr": "On peut commencer par identifier la dernière équipe qui a accepté la demande.",
+      "de": "Zuerst ist zu klären, welches Team die Anfrage zuletzt übernommen hat."
+    }
+  },
+  "guide-govtech-sustainability-showcase": {
+    "topic": "operations",
+    "correct": false,
+    "statement": {
+      "en": "Each street must count as its own incident.",
+      "pt": "Cada rua deve contar como um incidente separado.",
+      "es": "Cada calle debe contar como una incidencia distinta.",
+      "fr": "Chaque rue doit compter comme un incident distinct.",
+      "de": "Jede Straße zählt zwingend als eigener Vorfall."
+    }
+  },
+  "batch50-sept26": {
+    "topic": "operations",
+    "correct": true,
+    "statement": {
+      "en": "The interruption lasted twelve minutes.",
+      "pt": "A interrupção durou doze minutos.",
+      "es": "La interrupción duró doce minutos.",
+      "fr": "La panne a duré douze minutes.",
+      "de": "Der Ausfall dauerte zwölf Minuten."
+    }
+  },
+  "batch59-sept27": {
+    "topic": "operations",
+    "correct": false,
+    "statement": {
+      "en": "The line was available for 10% of the planned time.",
+      "pt": "A linha ficou disponível em 10% do tempo previsto.",
+      "es": "La línea estuvo disponible el 10 % del tiempo previsto.",
+      "fr": "La ligne était disponible pendant 10 % du temps prévu.",
+      "de": "Die Anlage war während 10 % der geplanten Zeit verfügbar."
+    }
+  },
+  "batch64-sept27": {
+    "topic": "operations",
+    "correct": true,
+    "statement": {
+      "en": "A successful retry still leaves the first failure unexplained.",
+      "pt": "Mesmo com a segunda tentativa bem-sucedida, a primeira falha continua sem explicação.",
+      "es": "El éxito del segundo intento deja sin explicar el primer fallo.",
+      "fr": "Le succès du deuxième essai laisse le premier échec inexpliqué.",
+      "de": "Der erfolgreiche zweite Versuch erklärt den ersten Fehler noch nicht."
+    }
+  },
+  "spotlight": {
+    "topic": "operations",
+    "correct": false,
+    "statement": {
+      "en": "The timing alone proves that the release caused the error.",
+      "pt": "A sequência dos eventos por si só comprova que a publicação causou o erro.",
+      "es": "La secuencia temporal basta para demostrar que la publicación causó el error.",
+      "fr": "La chronologie suffit à prouver que la mise en production a causé l’erreur.",
+      "de": "Die zeitliche Abfolge allein beweist, dass die neue Version den Fehler verursacht hat."
+    }
+  },
+  "guide-data-quantum-devops-showcase": {
+    "topic": "operations",
+    "correct": true,
+    "statement": {
+      "en": "A late data load could explain the zero.",
+      "pt": "Um atraso na carga dos dados pode explicar o zero.",
+      "es": "Un retraso en la carga puede explicar el cero.",
+      "fr": "Un retard de chargement peut expliquer le zéro.",
+      "de": "Eine verspätete Datenlieferung könnte den Nullwert erklären."
+    }
+  },
+  "batch63-sept27": {
+    "topic": "shop",
+    "correct": false,
+    "statement": {
+      "en": "The ad with 15 clicks has the higher click rate.",
+      "pt": "O anúncio com 15 cliques tem a maior taxa de cliques.",
+      "es": "El anuncio con 15 clics tiene la tasa de clics más alta.",
+      "fr": "L’annonce avec 15 clics a le meilleur taux de clics.",
+      "de": "Die Anzeige mit 15 Klicks hat die höhere Klickrate."
+    }
+  },
+  "batch66-sept27": {
+    "topic": "shop",
+    "correct": true,
+    "statement": {
+      "en": "Product codes need checking even when the wording reads well.",
+      "pt": "Mesmo com um texto fluente, é preciso conferir os códigos dos produtos.",
+      "es": "Aunque el texto sea fluido, hay que comprobar los códigos de producto.",
+      "fr": "Même si le texte est fluide, il faut vérifier les codes produits.",
+      "de": "Auch bei flüssigem Text sind die Produktcodes zu prüfen."
+    }
+  },
+  "batch56-sept27": {
+    "topic": "shop",
+    "correct": false,
+    "statement": {
+      "en": "Three quarters of shoppers abandoned checkout.",
+      "pt": "Três quartos dos compradores abandonaram a compra.",
+      "es": "Tres cuartas partes abandonaron la compra.",
+      "fr": "Les trois quarts des clients ont abandonné leur achat.",
+      "de": "Drei Viertel haben den Kauf abgebrochen."
+    }
+  },
+  "batch35-sept25": {
+    "topic": "shop",
+    "correct": true,
+    "statement": {
+      "en": "The rate is 5% if all five returns came from this group.",
+      "pt": "A taxa é de 5% se todas as devoluções forem desse grupo.",
+      "es": "La tasa es del 5 % si todas las devoluciones pertenecen a ese grupo.",
+      "fr": "Le taux est de 5 % si tous les retours concernent ce groupe.",
+      "de": "Die Quote liegt bei 5 %, wenn alle Retouren zu dieser Gruppe gehören."
+    }
+  },
+  "batch44-sept26": {
+    "topic": "shop",
+    "correct": false,
+    "statement": {
+      "en": "The stock on hand covers all 13 units even after reservations.",
+      "pt": "O estoque atende às 13 unidades mesmo após as reservas.",
+      "es": "Las existencias cubren las 13 unidades incluso tras las reservas.",
+      "fr": "Le stock couvre les 13 unités même après les réservations.",
+      "de": "Der Bestand reicht auch nach den Reservierungen für alle 13 Stück."
+    }
+  },
+  "batch37-sept25": {
+    "topic": "shop",
+    "correct": true,
+    "statement": {
+      "en": "Recent questions may reveal a gap in the instructions.",
+      "pt": "As perguntas recentes podem revelar uma lacuna nas instruções.",
+      "es": "Las consultas recientes pueden revelar una laguna en las instrucciones.",
+      "fr": "Les questions récentes peuvent révéler une lacune dans les consignes.",
+      "de": "Aktuelle Fragen können eine Lücke in der Anleitung aufzeigen."
+    }
+  },
+  "batch43-sept26": {
+    "topic": "data",
+    "correct": true,
+    "statement": {
+      "en": "Different treatment of returns can explain the gap.",
+      "pt": "Formas diferentes de contabilizar devoluções podem explicar a diferença.",
+      "es": "Las distintas formas de contabilizar devoluciones pueden explicar la diferencia.",
+      "fr": "Un traitement différent des retours peut expliquer l’écart.",
+      "de": "Eine andere Verbuchung von Retouren kann die Abweichung erklären."
+    }
+  },
+  "batch48-sept26": {
+    "topic": "data",
+    "correct": false,
+    "statement": {
+      "en": "Matching row counts rule out missing records.",
+      "pt": "Totais iguais de linhas descartam a perda de registros.",
+      "es": "El mismo número de filas descarta la pérdida de registros.",
+      "fr": "Un nombre de lignes identique exclut toute perte de données.",
+      "de": "Gleiche Zeilenzahlen schließen fehlende Einträge aus."
+    }
+  },
+  "batch51-sept26": {
+    "topic": "data",
+    "correct": true,
+    "statement": {
+      "en": "Two updates were due during the gap.",
+      "pt": "Duas atualizações deveriam ter chegado nesse intervalo.",
+      "es": "Durante ese intervalo debían llegar dos actualizaciones.",
+      "fr": "Deux mises à jour étaient attendues pendant cet intervalle.",
+      "de": "In diesem Zeitraum waren zwei Aktualisierungen fällig."
+    }
+  },
+  "sept26-data-observability": {
+    "topic": "data",
+    "correct": true,
+    "statement": {
+      "en": "Different cut-off times can shift records into another day.",
+      "pt": "Horários de corte diferentes podem deslocar registros para outro dia.",
+      "es": "Distintas horas de corte pueden trasladar registros a otro día.",
+      "fr": "Des heures de clôture différentes peuvent décaler des opérations d’un jour.",
+      "de": "Unterschiedliche Stichtagszeiten können Einträge einem anderen Tag zuordnen."
+    }
+  },
+  "batch65-sept27": {
+    "topic": "data",
+    "correct": true,
+    "statement": {
+      "en": "A different starting date can change the reported growth rate.",
+      "pt": "Mudar a data inicial pode alterar a taxa de crescimento.",
+      "es": "Cambiar la fecha inicial puede alterar la tasa de crecimiento.",
+      "fr": "Changer la date de départ peut modifier le taux de croissance.",
+      "de": "Ein anderes Startdatum kann die Wachstumsrate verändern."
+    }
+  },
+  "batch90-oct05": {
+    "topic": "data",
+    "correct": false,
+    "statement": {
+      "en": "Unlinked responses must be counted as ten distinct customers.",
+      "pt": "As respostas sem vínculo devem contar como dez clientes distintos.",
+      "es": "Las respuestas sin vincular deben contarse como diez clientes distintos.",
+      "fr": "Les réponses sans identifiant doivent compter pour dix clients différents.",
+      "de": "Die Antworten ohne Kennung müssen als zehn verschiedene Kunden gezählt werden."
+    }
+  },
+  "guide-industry-suites-showcase": {
+    "topic": "ai",
+    "correct": true,
+    "statement": {
+      "en": "A baseline measurement will help the team judge the result.",
+      "pt": "Uma medição inicial ajuda a equipe a avaliar o resultado.",
+      "es": "Una medición inicial ayuda al equipo a evaluar el resultado.",
+      "fr": "Une mesure initiale aidera l’équipe à évaluer le résultat.",
+      "de": "Ein Ausgangswert hilft dem Team, das Ergebnis zu bewerten."
+    }
+  },
+  "batch42-sept25": {
+    "topic": "ai",
+    "correct": false,
+    "statement": {
+      "en": "The agent with the most features always fits best.",
+      "pt": "O agente com mais funções é sempre o mais adequado.",
+      "es": "El agente con más funciones siempre es el más adecuado.",
+      "fr": "L’agent le plus riche en fonctions convient toujours le mieux.",
+      "de": "Der Agent mit den meisten Funktionen passt immer am besten."
+    }
+  },
+  "batch34-sept25": {
+    "topic": "ai",
+    "correct": false,
+    "statement": {
+      "en": "Giving each version different questions makes the comparison fair.",
+      "pt": "Usar perguntas diferentes para cada versão permite uma comparação justa.",
+      "es": "Usar preguntas distintas para cada versión garantiza una comparación justa.",
+      "fr": "Des questions différentes pour chaque version garantissent une comparaison équitable.",
+      "de": "Verschiedene Fragen je Version garantieren einen fairen Vergleich."
+    }
+  },
+  "batch54-sept27": {
+    "topic": "ai",
+    "correct": false,
+    "statement": {
+      "en": "A 90% pass rate alone justifies release.",
+      "pt": "A aprovação em 90% dos testes basta para liberar o agente.",
+      "es": "Superar el 90 % de las pruebas basta para publicar el agente.",
+      "fr": "Réussir 90 % des tests suffit pour déployer l’agent.",
+      "de": "90 % bestandene Tests reichen für die Freigabe aus."
+    }
+  },
+  "guide-ai-trust-safety-showcase": {
+    "topic": "ai",
+    "correct": true,
+    "statement": {
+      "en": "The agreed review process should settle the disagreement.",
+      "pt": "A equipe deve seguir o critério de revisão combinado.",
+      "es": "El equipo debe aplicar el criterio de revisión acordado.",
+      "fr": "L’équipe doit appliquer la règle de révision convenue.",
+      "de": "Das Team sollte die vereinbarte Prüfregel anwenden."
+    }
+  },
+  "sept25-batch38": {
+    "topic": "ai",
+    "correct": true,
+    "statement": {
+      "en": "The cost of rejected attempts belongs in the total.",
+      "pt": "O custo das tentativas rejeitadas entra no total.",
+      "es": "El coste de los intentos rechazados se incluye en el total.",
+      "fr": "Le coût des essais rejetés entre dans le total.",
+      "de": "Die Kosten abgelehnter Versuche zählen zur Gesamtsumme."
+    }
+  },
+  "guide-batch92-showcase": {
+    "topic": "support",
+    "correct": false,
+    "statement": {
+      "en": "The standard delivery date already counts as an agreed deadline.",
+      "pt": "O prazo padrão já vale como data combinada.",
+      "es": "El plazo habitual ya cuenta como fecha acordada.",
+      "fr": "Le délai habituel vaut déjà accord sur la date.",
+      "de": "Die übliche Lieferfrist gilt bereits als vereinbart."
+    }
+  },
+  "wave2-sept23": {
+    "topic": "support",
+    "correct": true,
+    "statement": {
+      "en": "One coordinated message can cover all three tickets.",
+      "pt": "Uma única mensagem pode reunir as atualizações dos três chamados.",
+      "es": "Un solo mensaje puede reunir las novedades de las tres incidencias.",
+      "fr": "Un seul message peut faire le point sur les trois tickets.",
+      "de": "Eine abgestimmte Nachricht kann alle drei Tickets abdecken."
+    }
+  },
+  "sept25-batch31": {
+    "topic": "support",
+    "correct": true,
+    "statement": {
+      "en": "Each resolution costs three credits if the bill covers only these cases.",
+      "pt": "Cada resolução custa três créditos se a conta incluir só esses casos.",
+      "es": "Cada resolución cuesta tres créditos si la factura incluye solo estos casos.",
+      "fr": "Chaque résolution coûte trois crédits si la facture couvre uniquement ces dossiers.",
+      "de": "Jede Lösung kostet drei Punkte, wenn die Rechnung nur diese Fälle abdeckt."
+    }
+  },
+  "batch85-oct05": {
+    "topic": "support",
+    "correct": false,
+    "statement": {
+      "en": "The drop proves that half of all customers left.",
+      "pt": "A queda comprova que metade dos clientes saiu.",
+      "es": "La caída demuestra que se perdió la mitad de los clientes.",
+      "fr": "La baisse prouve que la moitié des clients sont partis.",
+      "de": "Der Rückgang beweist, dass die Hälfte der Kunden abgewandert ist."
+    }
+  },
+  "sept25-batch37": {
+    "topic": "support",
+    "correct": false,
+    "statement": {
+      "en": "The status displayed first is necessarily the current one.",
+      "pt": "O primeiro status exibido é necessariamente o vigente.",
+      "es": "El primer estado que aparece es necesariamente el vigente.",
+      "fr": "Le premier statut affiché est forcément le statut en vigueur.",
+      "de": "Der zuerst angezeigte Status ist zwangsläufig aktuell."
+    }
+  },
+  "sept26-batch53": {
+    "topic": "support",
+    "correct": true,
+    "statement": {
+      "en": "Half the renewals still await confirmation.",
+      "pt": "Metade das renovações ainda aguarda confirmação.",
+      "es": "La mitad de las renovaciones sigue pendiente de confirmación.",
+      "fr": "La moitié des renouvellements reste à confirmer.",
+      "de": "Die Hälfte der Verlängerungen ist noch offen."
+    }
+  },
+  "batch36-sept25": {
+    "topic": "audit",
+    "correct": false,
+    "statement": {
+      "en": "Eight requests submitted means eight accounts ready to use.",
+      "pt": "Oito solicitações enviadas significam oito contas prontas para uso.",
+      "es": "Ocho solicitudes enviadas equivalen a ocho cuentas listas para usar.",
+      "fr": "Huit demandes envoyées équivalent à huit comptes prêts à l’emploi.",
+      "de": "Acht eingereichte Anträge bedeuten acht einsatzbereite Konten."
+    }
+  },
+  "batch42-sept26": {
+    "topic": "audit",
+    "correct": true,
+    "statement": {
+      "en": "Current responsibilities help identify access that needs review.",
+      "pt": "As funções atuais ajudam a identificar acessos que precisam de revisão.",
+      "es": "Las funciones actuales ayudan a identificar accesos que requieren revisión.",
+      "fr": "Les missions actuelles aident à repérer les accès à revoir.",
+      "de": "Die aktuellen Aufgaben zeigen, welche Zugriffe zu prüfen sind."
+    }
+  },
+  "sept25-compliance": {
+    "topic": "audit",
+    "correct": true,
+    "statement": {
+      "en": "Each change should be linked to the evidence it affects.",
+      "pt": "Cada alteração deve ser ligada às evidências que ela afeta.",
+      "es": "Cada cambio debe vincularse a las evidencias que afecta.",
+      "fr": "Chaque modification doit être reliée aux justificatifs concernés.",
+      "de": "Jede Änderung sollte mit den betroffenen Nachweisen verknüpft werden."
+    }
+  },
+  "batch52-sept26": {
+    "topic": "audit",
+    "correct": false,
+    "statement": {
+      "en": "The screenshot alone identifies the month of the review.",
+      "pt": "A captura por si só identifica o mês da revisão.",
+      "es": "La captura por sí sola identifica el mes de la revisión.",
+      "fr": "La capture suffit à identifier le mois du contrôle.",
+      "de": "Der Screenshot allein belegt den Prüfmonat."
+    }
+  },
+  "batch58-sept27": {
+    "topic": "audit",
+    "correct": true,
+    "statement": {
+      "en": "The person responsible for the document should confirm the version.",
+      "pt": "Quem responde pelo documento deve confirmar a versão.",
+      "es": "La persona responsable del documento debe confirmar la versión.",
+      "fr": "La personne responsable du document doit confirmer la version.",
+      "de": "Die zuständige Person sollte die Fassung bestätigen."
+    }
+  },
+  "batch101-oct06": {
+    "topic": "audit",
+    "correct": false,
+    "statement": {
+      "en": "A shared reference proves that both claims describe the same event.",
+      "pt": "A referência igual comprova que os dois sinistros são o mesmo evento.",
+      "es": "Una referencia idéntica demuestra que ambos siniestros son el mismo hecho.",
+      "fr": "Une référence commune prouve qu’il s’agit du même sinistre.",
+      "de": "Das gleiche Aktenzeichen beweist, dass es derselbe Schaden ist."
+    }
+  },
+  "sept25-revops": {
+    "topic": "costs",
+    "correct": false,
+    "statement": {
+      "en": "The two documents agree on how many units to supply.",
+      "pt": "Os dois documentos indicam a mesma quantidade a fornecer.",
+      "es": "Ambos documentos coinciden en la cantidad que se debe entregar.",
+      "fr": "Les deux documents indiquent la même quantité à livrer.",
+      "de": "Beide Dokumente nennen dieselbe Liefermenge."
+    }
+  },
+  "batch53-sept26": {
+    "topic": "costs",
+    "correct": true,
+    "statement": {
+      "en": "Two free trials could explain the difference.",
+      "pt": "Dois períodos de teste grátis podem explicar a diferença.",
+      "es": "Dos pruebas gratuitas podrían explicar la diferencia.",
+      "fr": "Deux essais gratuits pourraient expliquer l’écart.",
+      "de": "Zwei kostenlose Testphasen könnten die Differenz erklären."
+    }
+  },
+  "batch73-oct03": {
+    "topic": "costs",
+    "correct": false,
+    "statement": {
+      "en": "Twelve units will cover the entire delivery period.",
+      "pt": "Doze unidades cobrem todo o prazo de entrega.",
+      "es": "Doce unidades cubren todo el plazo de entrega.",
+      "fr": "Douze unités couvrent tout le délai de livraison.",
+      "de": "Zwölf Stück reichen für die gesamte Lieferzeit."
+    }
+  },
+  "sept25-batch39": {
+    "topic": "costs",
+    "correct": true,
+    "statement": {
+      "en": "The resource’s project can help identify the owner.",
+      "pt": "O projeto vinculado ao recurso ajuda a identificar o responsável.",
+      "es": "El proyecto asociado al recurso ayuda a identificar al responsable.",
+      "fr": "Le projet associé à la ressource aide à identifier le responsable.",
+      "de": "Das zugehörige Projekt hilft, die Zuständigkeit zu klären."
+    }
+  },
+  "guide-blog-october-2026-app-network": {
+    "topic": "costs",
+    "correct": false,
+    "statement": {
+      "en": "Twice the spend means twice the cost per job.",
+      "pt": "O dobro do gasto implica o dobro do custo por tarefa.",
+      "es": "El doble de gasto implica el doble de coste por tarea.",
+      "fr": "Si la dépense double, le coût par tâche double aussi.",
+      "de": "Doppelte Ausgaben bedeuten doppelte Kosten pro Aufgabe."
+    }
+  },
+  "sept26-microapps": {
+    "topic": "costs",
+    "correct": false,
+    "statement": {
+      "en": "The largest saving on a single task always wins over a full week.",
+      "pt": "A maior economia por tarefa sempre gera a maior economia semanal.",
+      "es": "El mayor ahorro por tarea siempre implica el mayor ahorro semanal.",
+      "fr": "Le gain le plus élevé par tâche garantit le meilleur gain hebdomadaire.",
+      "de": "Die größte Ersparnis pro Aufgabe bringt immer den größten Wochengewinn."
+    }
+  },
+  "guide-batch93-showcase": {
+    "topic": "resources",
+    "correct": true,
+    "statement": {
+      "en": "The average is 20 litres per pupil per day.",
+      "pt": "A média é de 20 litros por aluno por dia.",
+      "es": "La media es de 20 litros diarios por alumno.",
+      "fr": "La moyenne est de 20 litres par élève et par jour.",
+      "de": "Der Durchschnitt liegt bei 20 Litern pro Schüler und Tag."
+    }
+  },
+  "batch68-sept30": {
+    "topic": "resources",
+    "correct": false,
+    "statement": {
+      "en": "Each class used an average of 40 kWh.",
+      "pt": "Cada turma consumiu em média 40 kWh.",
+      "es": "Cada clase consumió una media de 40 kWh.",
+      "fr": "Chaque classe a consommé en moyenne 40 kWh.",
+      "de": "Jede Klasse verbrauchte im Schnitt 40 kWh."
+    }
+  },
+  "batch62-sept27": {
+    "topic": "resources",
+    "correct": false,
+    "statement": {
+      "en": "Each unit now takes 10% less water.",
+      "pt": "Cada unidade agora consome 10% menos água.",
+      "es": "Cada unidad consume ahora un 10 % menos de agua.",
+      "fr": "Chaque unité consomme désormais 10 % d’eau en moins.",
+      "de": "Jede Einheit benötigt jetzt 10 % weniger Wasser."
+    }
+  },
+  "guide-batch68-sept28": {
+    "topic": "resources",
+    "correct": true,
+    "statement": {
+      "en": "The reduction amounts to 15% of initial consumption.",
+      "pt": "A redução equivale a 15% do consumo inicial.",
+      "es": "La reducción equivale al 15 % del consumo inicial.",
+      "fr": "La baisse représente 15 % de la consommation initiale.",
+      "de": "Der Rückgang entspricht 15 % des Ausgangsverbrauchs."
+    }
+  },
+  "batch61-sept27": {
+    "topic": "resources",
+    "correct": true,
+    "statement": {
+      "en": "Four in five available rooms were sold.",
+      "pt": "Quatro em cada cinco quartos disponíveis foram vendidos.",
+      "es": "Se vendieron cuatro de cada cinco habitaciones disponibles.",
+      "fr": "Quatre chambres disponibles sur cinq ont été vendues.",
+      "de": "Vier von fünf verfügbaren Zimmern wurden verkauft."
+    }
+  },
+  "guide-hospitality-travel-showcase": {
+    "topic": "resources",
+    "correct": false,
+    "statement": {
+      "en": "The schedule leaves ten minutes per person for walking between rooms.",
+      "pt": "Sobram dez minutos por pessoa para ir de um quarto a outro.",
+      "es": "Sobran diez minutos por persona para desplazarse entre habitaciones.",
+      "fr": "Il reste dix minutes par personne pour passer d’une chambre à l’autre.",
+      "de": "Pro Person bleiben zehn Minuten für die Wege zwischen den Zimmern."
+    }
+  },
+  "sept26-verticals": {
+    "topic": "services",
+    "correct": false,
+    "statement": {
+      "en": "Identical field names ensure identical meanings across industries.",
+      "pt": "Nomes iguais de campos garantem o mesmo significado em setores diferentes.",
+      "es": "Los campos con el mismo nombre siempre significan lo mismo en distintos sectores.",
+      "fr": "Deux champs de même nom ont toujours le même sens d’un secteur à l’autre.",
+      "de": "Gleiche Feldnamen bedeuten in jeder Branche dasselbe."
+    }
+  },
+  "guide-healthcare-platform-showcase": {
+    "topic": "services",
+    "correct": true,
+    "statement": {
+      "en": "Fictional entries can reveal missing required fields.",
+      "pt": "Registros fictícios permitem identificar campos obrigatórios em branco.",
+      "es": "Los registros ficticios permiten detectar campos obligatorios vacíos.",
+      "fr": "Des dossiers fictifs permettent de repérer les champs obligatoires vides.",
+      "de": "Testdaten können leere Pflichtfelder sichtbar machen."
+    }
+  },
+  "batch69-oct01": {
+    "topic": "services",
+    "correct": true,
+    "statement": {
+      "en": "A field name change could explain the empty record.",
+      "pt": "Uma mudança no nome de um campo pode explicar o registro vazio.",
+      "es": "Un cambio de nombre de un campo podría explicar el registro vacío.",
+      "fr": "Un changement de nom de champ peut expliquer la fiche vide.",
+      "de": "Ein geänderter Feldname könnte den leeren Eintrag erklären."
+    }
+  },
+  "batch60-sept27": {
+    "topic": "services",
+    "correct": false,
+    "statement": {
+      "en": "Two separate blocked slots still leave room for nine bookings.",
+      "pt": "Mesmo com dois horários distintos bloqueados, cabem nove visitas.",
+      "es": "Incluso con dos franjas distintas bloqueadas, caben nueve visitas.",
+      "fr": "Même avec deux créneaux distincts bloqués, neuf visites restent possibles.",
+      "de": "Trotz zwei verschiedener gesperrter Termine sind neun Buchungen möglich."
+    }
+  },
+  "batch75-oct04": {
+    "topic": "services",
+    "correct": false,
+    "statement": {
+      "en": "Start and end times alone uniquely identify the shift.",
+      "pt": "Só os horários de entrada e saída identificam o turno sem ambiguidade.",
+      "es": "Basta con las horas de entrada y salida para identificar el turno sin ambigüedad.",
+      "fr": "Les seules heures de début et de fin identifient le service sans ambiguïté.",
+      "de": "Anfangs- und Enduhrzeit allein kennzeichnen die Schicht eindeutig."
+    }
+  },
+  "batch41-sept25": {
+    "topic": "services",
+    "correct": true,
+    "statement": {
+      "en": "The intended audience is part of the final check.",
+      "pt": "O público a que o texto se destina faz parte da conferência final.",
+      "es": "La revisión final incluye comprobar el público destinatario.",
+      "fr": "La vérification finale porte aussi sur le public visé.",
+      "de": "Zur Abschlussprüfung gehört auch die Zielgruppe."
+    }
+  }
+}
