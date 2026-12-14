@@ -505,8 +505,8 @@
         "invalid": "Enter whole minutes from 0 to 1,440. The window and work must each be at least one minute.",
         "advice": "If the plan runs over, review the scope or request more time before confirming the visit.",
         "handoff": "Prepare the handoff",
-        "report": "Open the report template",
-        "catalog": "Browse field support tools"
+        "catalog": "Browse field support tools",
+        "quote": "Prepare a field quote"
       }
     },
     "pt": {
@@ -774,8 +774,8 @@
         "invalid": "Use minutos inteiros de 0 a 1.440. A janela e a execução precisam ter pelo menos um minuto cada.",
         "advice": "Se o tempo previsto ultrapassar a janela, revise o escopo ou peça mais tempo antes de confirmar a visita.",
         "handoff": "Preparar a visita",
-        "report": "Abrir o modelo de relatório",
-        "catalog": "Ver ferramentas de campo"
+        "catalog": "Ver ferramentas de campo",
+        "quote": "Preparar a cotação"
       }
     },
     "es": {
@@ -1043,8 +1043,8 @@
         "invalid": "Use minutos enteros de 0 a 1440. La ventana y el trabajo deben durar al menos un minuto cada uno.",
         "advice": "Si se supera la ventana, revise el alcance o solicite más tiempo antes de confirmar la visita.",
         "handoff": "Preparar la visita",
-        "report": "Abrir la plantilla del informe",
-        "catalog": "Ver herramientas de campo"
+        "catalog": "Ver herramientas de campo",
+        "quote": "Preparar el presupuesto"
       }
     },
     "fr": {
@@ -1312,8 +1312,8 @@
         "invalid": "Saisissez des minutes entières de 0 à 1 440. Prévoyez au moins une minute pour le créneau et une pour les travaux.",
         "advice": "En cas de dépassement, revoyez le périmètre ou demandez un créneau plus long avant de confirmer la visite.",
         "handoff": "Préparer la visite",
-        "report": "Ouvrir le modèle de rapport",
-        "catalog": "Voir les outils d’intervention"
+        "catalog": "Voir les outils d’intervention",
+        "quote": "Préparer le devis"
       }
     },
     "de": {
@@ -1581,8 +1581,8 @@
         "invalid": "Geben Sie ganze Minuten von 0 bis 1.440 ein. Zeitfenster und Arbeiten müssen jeweils mindestens eine Minute dauern.",
         "advice": "Bei einer Überschreitung prüfen Sie den Umfang oder bitten Sie vor der Zusage um mehr Zeit.",
         "handoff": "Einsatz vorbereiten",
-        "report": "Berichtsvorlage öffnen",
-        "catalog": "Werkzeuge für den Außendienst"
+        "catalog": "Werkzeuge für den Außendienst",
+        "quote": "Angebot vorbereiten"
       }
     }
   }
