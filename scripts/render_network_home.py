@@ -95,6 +95,7 @@ def render(data: dict, language: dict) -> str:
     collections = "\n".join(resource_card(item) for item in copy["collections"])
     visit = copy["visit"]
     scanner = visit["scanner"]
+    stock = visit["stock"]
     fields = [
         ("duration", 120, 1), ("access", 15, 0), ("work", 60, 1),
         ("tests", 15, 0), ("rollback", 20, 0),
@@ -168,6 +169,10 @@ def render(data: dict, language: dict) -> str:
 <h3 id="visit-case-title">{esc(scanner['title'])}</h3><p>{esc(scanner['description'])}</p>
 <nav aria-labelledby="visit-case-title">{link('visit_brief', scanner['brief'])}{link('spare_part', scanner['part'])}{link('return_record', scanner['return'])}</nav>
 </aside>
+<article class="visit-case" id="depot-exercise" aria-labelledby="depot-title">
+<h3 id="depot-title">{esc(stock['title'])}</h3><p>{esc(stock['description'])}</p>
+<nav aria-labelledby="depot-title">{link('stock_check', stock['action'])}{link('check_warranty', stock['warranty'])}{link('follow_replacement', stock['track'])}</nav>
+</article>
 </section>
 <section class="section" id="resources" aria-labelledby="resources-title"><div class="section-heading"><p class="eyebrow">{esc(copy['resources_eyebrow'])}</p><h2 id="resources-title">{esc(copy['resources_title'])}</h2><p class="section-intro">{esc(copy['resources_intro'])}</p></div>
 <div class="resource-grid">{resources}</div></section>
