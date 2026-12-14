@@ -100,6 +100,17 @@ class StartHereBrowserTests(unittest.TestCase):
                         "[...el.querySelectorAll('input, button, a')].every(control => "
                         "control.getBoundingClientRect().right <= innerWidth)"
                     ), f"{locale} planner overflows at {width}px")
+                scenario = planner.locator(".visit-case")
+                expect(scenario).to_contain_text("FS-24")
+                prefix = "" if locale == "en" else "/" + locale[:2]
+                for i, slug in enumerate(("site-survey-brief", "spare-parts-matcher", "rma-tracker")):
+                    expect(scenario.locator("a").nth(i)).to_have_attribute(
+                        "href", f"{prefix}/zion-ai-{slug}/#task-example")
+                planner.locator("#visit-tests").fill("30")
+                expect(result).to_have_attribute("data-state", "over")
+                expect(result.locator("span")).to_contain_text("125")
+                planner.get_by_role("button").press("Enter")
+                expect(planner.locator("#visit-tests")).to_have_value("15")
                 duration = planner.locator("#visit-duration")
                 for value, state in (("110", "exact"), ("85", "over"), ("", "invalid")):
                     duration.fill(value)

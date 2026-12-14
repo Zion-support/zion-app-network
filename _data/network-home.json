@@ -96,7 +96,10 @@
       "all_apps": "/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
-      "field_apps": "/apps-network/#field"
+      "field_apps": "/apps-network/#field",
+      "visit_brief": "/zion-ai-site-survey-brief/#task-example",
+      "spare_part": "/zion-ai-spare-parts-matcher/#task-example",
+      "return_record": "/zion-ai-rma-tracker/#task-example"
     },
     "pt": {
       "home": "/pt/",
@@ -131,7 +134,10 @@
       "all_apps": "/pt/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
-      "field_apps": "/pt/apps-network/#field"
+      "field_apps": "/pt/apps-network/#field",
+      "visit_brief": "/pt/zion-ai-site-survey-brief/#task-example",
+      "spare_part": "/pt/zion-ai-spare-parts-matcher/#task-example",
+      "return_record": "/pt/zion-ai-rma-tracker/#task-example"
     },
     "es": {
       "home": "/es/",
@@ -166,7 +172,10 @@
       "all_apps": "/es/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
-      "field_apps": "/es/apps-network/#field"
+      "field_apps": "/es/apps-network/#field",
+      "visit_brief": "/es/zion-ai-site-survey-brief/#task-example",
+      "spare_part": "/es/zion-ai-spare-parts-matcher/#task-example",
+      "return_record": "/es/zion-ai-rma-tracker/#task-example"
     },
     "fr": {
       "home": "/fr/",
@@ -201,7 +210,10 @@
       "all_apps": "/fr/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
-      "field_apps": "/fr/apps-network/#field"
+      "field_apps": "/fr/apps-network/#field",
+      "visit_brief": "/fr/zion-ai-site-survey-brief/#task-example",
+      "spare_part": "/fr/zion-ai-spare-parts-matcher/#task-example",
+      "return_record": "/fr/zion-ai-rma-tracker/#task-example"
     },
     "de": {
       "home": "/de/",
@@ -236,7 +248,10 @@
       "all_apps": "/de/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
-      "field_apps": "/de/apps-network/#field"
+      "field_apps": "/de/apps-network/#field",
+      "visit_brief": "/de/zion-ai-site-survey-brief/#task-example",
+      "spare_part": "/de/zion-ai-spare-parts-matcher/#task-example",
+      "return_record": "/de/zion-ai-rma-tracker/#task-example"
     }
   },
   "locales": {
@@ -506,7 +521,14 @@
         "advice": "If the plan runs over, review the scope or request more time before confirming the visit.",
         "handoff": "Prepare the handoff",
         "catalog": "Browse field support tools",
-        "quote": "Prepare a field quote"
+        "quote": "Prepare a field quote",
+        "scanner": {
+          "title": "When a scanner needs a second test",
+          "description": "In ticket FS-24, the replacement dock charges the scanner, but the first label fails to scan. In the example above, change testing from 15 to 30 minutes. The visit now takes 125 minutes, five more than the 120 available. Agree on a longer window before starting.",
+          "brief": "Plan access and tests",
+          "part": "Check dock compatibility",
+          "return": "Record the return"
+        }
       }
     },
     "pt": {
@@ -775,7 +797,14 @@
         "advice": "Se o tempo previsto ultrapassar a janela, revise o escopo ou peça mais tempo antes de confirmar a visita.",
         "handoff": "Preparar a visita",
         "catalog": "Ver ferramentas de campo",
-        "quote": "Preparar a cotação"
+        "quote": "Preparar a cotação",
+        "scanner": {
+          "title": "Quando o leitor precisa de um segundo teste",
+          "description": "No chamado FS-24, a nova base carrega o leitor, mas a primeira leitura da etiqueta falha. No exemplo acima, altere o tempo de testes de 15 para 30 minutos. A visita passa a exigir 125 minutos, cinco além dos 120 disponíveis. Combine uma janela maior antes de iniciar.",
+          "brief": "Planejar o acesso e os testes",
+          "part": "Conferir a compatibilidade da base",
+          "return": "Registrar a devolução"
+        }
       }
     },
     "es": {
@@ -1044,7 +1073,14 @@
         "advice": "Si se supera la ventana, revise el alcance o solicite más tiempo antes de confirmar la visita.",
         "handoff": "Preparar la visita",
         "catalog": "Ver herramientas de campo",
-        "quote": "Preparar el presupuesto"
+        "quote": "Preparar el presupuesto",
+        "scanner": {
+          "title": "Cuando el lector necesita una segunda prueba",
+          "description": "En el caso FS-24, la nueva base carga el lector, pero falla la primera lectura de la etiqueta. En el ejemplo anterior, cambia las pruebas de 15 a 30 minutos. La visita requiere 125 minutos, cinco más de los 120 disponibles. Acuerda una ventana más amplia antes de empezar.",
+          "brief": "Planificar el acceso y las pruebas",
+          "part": "Comprobar la compatibilidad de la base",
+          "return": "Registrar la devolución"
+        }
       }
     },
     "fr": {
@@ -1313,7 +1349,14 @@
         "advice": "En cas de dépassement, revoyez le périmètre ou demandez un créneau plus long avant de confirmer la visite.",
         "handoff": "Préparer la visite",
         "catalog": "Voir les outils d’intervention",
-        "quote": "Préparer le devis"
+        "quote": "Préparer le devis",
+        "scanner": {
+          "title": "Quand le lecteur nécessite un deuxième test",
+          "description": "Dans le dossier FS-24, le nouveau socle recharge le lecteur, mais la première lecture de l’étiquette échoue. Dans l’exemple ci-dessus, passez de 15 à 30 minutes de tests. La visite dure alors 125 minutes, soit cinq de plus que les 120 prévues. Convenez d’un créneau plus long avant de commencer.",
+          "brief": "Préparer l’accès et les tests",
+          "part": "Vérifier la compatibilité du socle",
+          "return": "Consigner le retour"
+        }
       }
     },
     "de": {
@@ -1582,7 +1625,14 @@
         "advice": "Bei einer Überschreitung prüfen Sie den Umfang oder bitten Sie vor der Zusage um mehr Zeit.",
         "handoff": "Einsatz vorbereiten",
         "catalog": "Werkzeuge für den Außendienst",
-        "quote": "Angebot vorbereiten"
+        "quote": "Angebot vorbereiten",
+        "scanner": {
+          "title": "Wenn der Scanner einen zweiten Test braucht",
+          "description": "Bei Ticket FS-24 lädt der Scanner an der neuen Station, kann aber das erste Etikett nicht lesen. Erhöhen Sie im Beispiel die Testzeit von 15 auf 30 Minuten. Der Einsatz dauert nun 125 Minuten und überschreitet die geplanten 120 Minuten um fünf Minuten. Vereinbaren Sie vor Beginn ein längeres Zeitfenster.",
+          "brief": "Zugang und Tests planen",
+          "part": "Ladestation auf Kompatibilität prüfen",
+          "return": "Rückgabe erfassen"
+        }
       }
     }
   }
