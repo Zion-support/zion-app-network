@@ -1,0 +1,86 @@
+"""Guard the five renderings against stale map references and language leaks."""
+from collections import Counter
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import unittest
+
+from liquid import Environment
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = {key: json.loads((ROOT / f'_data/{key}.json').read_text()) for key in
+        ('collection_index', 'project_topics', 'project_map', 'finder_copy', 'field_calculators', 'guide-ui')}
+
+
+class Links(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.projects, self.edges, self.examples = {}, {}, set()
+        self.groups, self.ids, self.links = [], [], set()
+        self.feed(source)
+
+    def handle_endtag(self, tag):
+        if tag == 'article':
+            del self.current
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a:
+            self.ids.append(a['id'])
+        if tag == 'article':
+            self.current = a['id']
+        if tag != 'a':
+            return
+        url = a['href']
+        self.links.add(url)
+        if 'hreflang' in a and hasattr(self, 'current'):
+            self.projects[self.current] = (url, a['hreflang'])
+        if a.get('class') == 'next':
+            self.edges[self.current] = url[1:]
+        if a.get('class') == 'sample':
+            self.examples.add(url)
+        if '/collections-' in url and '#' in url:
+            self.groups.append((self.current, url))
+
+
+class Finder(unittest.TestCase):
+    def test_all_editions(self):
+        template = Environment().from_string((ROOT / '_layouts/project_finder.html').read_text())
+        rows = DATA['collection_index']
+        for code, ui in DATA['guide-ui'].items():
+            with self.subTest(code=code):
+                path = f'projects-{code}.html'
+                page = yaml.safe_load((ROOT / path).read_text().split('---')[1])
+                html = template.render(site={'data': DATA}, page=page)
+                parsed = Links(html)
+                self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
+                self.assertEqual(len(parsed.projects), 478)
+                self.assertEqual(len(set(parsed.projects.values())), 478)
+                self.assertEqual(len(parsed.examples), 70)
+                self.assertIn(f'<html lang="{ui["lang"]}">', html)
+                self.assertIn(f'https://ziontechgroup.com/zion-app-network/{path}', html)
+                self.assertNotIn('href=""', html)
+                for alt in DATA['guide-ui']:
+                    self.assertIn(f'/zion-app-network/projects-{alt}.html', parsed.links)
+                for link in parsed.links:
+                    if link.endswith('#task-example'):
+                        self.assertIn(link, parsed.examples)
+                        self.assertIn((link.split('#')[0], ui['lang']), parsed.projects.values())
+                assigned = []
+                for row in rows:
+                    for project in row['projects']:
+                        item = project.get(code, project.get('base'))
+                        dest = (item['url'], item['lang'])
+                        self.assertIn(dest, parsed.projects.values())
+                        ref = next(k for k, v in parsed.projects.items() if v == dest)
+                        assigned.append((ref, f'/zion-app-network/collections-{code}.html#{row["id"]}'))
+                self.assertEqual(Counter(assigned), Counter(parsed.groups))
+                first = current = next(iter(parsed.projects))
+                seen = set()
+                for _ in parsed.projects:
+                    self.assertNotIn(current, seen)
+                    seen.add(current)
+                    current = parsed.edges[current]
+                self.assertEqual(first, current)
+                self.assertEqual(seen, set(parsed.projects))

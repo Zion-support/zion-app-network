@@ -1,0 +1,67 @@
+(() => {
+  const form = document.querySelector('#search');
+  const term = form.querySelector('#find');
+  const local = form.querySelector('#local');
+  const samples = form.querySelector('#samples');
+  const output = form.querySelector('output');
+  const code = document.documentElement.lang.split('-')[0];
+  const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/ß/g, 'ss').replace(/[’']/g, '').replace(/[-_./]/g, ' ');
+  const list = Array.from(document.querySelectorAll('#projects article'), card => ({
+    card,
+    lang: card.querySelector('h2 a').hreflang.split('-')[0],
+    example: !!card.querySelector('.sample'),
+    words: fold([card.id.slice(2), ...Array.from(card.querySelectorAll('h2, .original, .context a:not(.sample)'), el => el.textContent)].join(' '))
+  }));
+
+  function filter() {
+    const tokens = fold(term.value).trim().split(/\s+/);
+    let count = 0;
+    for (const row of list) {
+      row.card.hidden = (local.checked && row.lang !== code) || (samples.checked && !row.example)
+        || !tokens.every(token => row.words.includes(token));
+      if (!row.card.hidden) count++;
+    }
+    output.textContent = count ? output.dataset.label + ' · ' + count + ' / ' + list.length : output.dataset.none;
+  }
+
+  function reset() {
+    term.value = '';
+    samples.checked = local.checked = false;
+    filter();
+  }
+
+  function showTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    const selected = target && target.matches('#projects article, details');
+    if (selected && target.hidden) reset();
+    if (selected && target.matches('details')) target.open = true;
+    if (selected) target.scrollIntoView();
+    for (const link of document.querySelectorAll('.languages a')) {
+      link.hash = selected ? target.id : '';
+    }
+  }
+
+  form.addEventListener('input', filter);
+  form.querySelector('button').addEventListener('click', () => { reset(); term.focus(); });
+  const back = document.querySelector('.back');
+  if ('IntersectionObserver' in window) {
+    back.hidden = true;
+    new IntersectionObserver(([entry]) => {
+      back.hidden = entry.boundingClientRect.bottom >= 0;
+    }).observe(form);
+  }
+  back.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.replaceState(null, '', location.pathname + location.search);
+    showTarget();
+    form.scrollIntoView();
+    term.focus({preventScroll: true});
+  });
+  window.addEventListener('hashchange', showTarget);
+  window.addEventListener('pageshow', () => { filter(); showTarget(); });
+  form.hidden = false;
+  filter();
+  showTarget();
+})();

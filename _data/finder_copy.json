@@ -1,0 +1,72 @@
+{
+  "paths": [
+    ["zion-ai-site-survey-brief", "zion-ai-spare-parts-matcher", "zion-ai-rma-tracker"],
+    ["zion-ai-incident-commander", "zion-ai-sla-breach-sentinel", "incident-cost"],
+    ["cloud-cost-estimator", "finops-estimator", "cloud-waste"]
+  ],
+  "en": {
+    "title":"Find an app by task",
+    "intro":"Search the catalog and all 60 collections together. Each project appears once. The language tag tells you what you’ll see when you open it.",
+    "find":"Search by task or project name", "hint":"Try warranty or incident", "clear":"Clear filters",
+    "local":"Only pages in English", "examples":"Only projects with a worked example", "count":"Projects", "none":"No matches. Shorten the search or clear a filter.",
+    "sample":"View example", "link":"Link to this project", "next":"Next project", "top":"Back to search", "cases":"Three ways to start",
+    "notice":"The examples use fictional data. Check each project’s current features before using it. Search runs in this browser. Implementation services are optional.",
+    "cards":[
+      ["A scanner won’t charge","Start with the scanner ID and a test label. Compare the dock revision before choosing a replacement. When the scanner works again, track the old dock separately until it is returned.","Set the acceptance test","Match the dock","Record the return"],
+      ["Three branches are offline","Assign someone to test each branch. Record the first reply and the time service returned separately. For 12 people offline for 30 minutes, count six staff hours of disruption.","Coordinate recovery","Check the reply deadline","Estimate lost time"],
+      ["The cloud bill jumped","Check whether a job ran for 720 hours instead of 160. Separate fixed storage from usage charges. Ask who needs the recovery copies before counting idle disks as savings.","Compare run times","Check usage charges","Review idle disks"]
+    ]
+  },
+  "pt": {
+    "title":"Encontre um app pela tarefa",
+    "intro":"Pesquise no catálogo e nas 60 coleções de uma só vez. Cada projeto aparece uma vez. A sigla ao lado do nome indica o idioma da página de destino.",
+    "find":"Buscar por tarefa ou nome do projeto", "hint":"Experimente garantia ou incidente", "clear":"Limpar filtros",
+    "local":"Só páginas em português", "examples":"Só projetos com exemplo resolvido", "count":"Projetos", "none":"Nenhum resultado. Tente menos palavras ou remova um filtro.",
+    "sample":"Ver exemplo", "link":"Link para este projeto", "next":"Próximo projeto", "top":"Voltar à busca", "cases":"Três situações para começar",
+    "notice":"Os exemplos usam dados fictícios. Confira as funções atuais de cada projeto antes de usá-lo. A busca ocorre neste navegador. Os serviços de implantação são opcionais.",
+    "cards":[
+      ["O leitor não carrega","Identifique o leitor e separe uma etiqueta de teste. Confira a revisão da base antes de escolher a peça. Quando o leitor voltar a funcionar, acompanhe a devolução da base antiga em separado.","Definir o teste de aceite","Conferir a base","Registrar a devolução"],
+      ["Três unidades sem conexão","Defina quem vai testar cada unidade. Registre a primeira resposta e o restabelecimento em horários separados. Se 12 pessoas ficaram paradas por 30 minutos, a equipe perdeu seis horas de trabalho.","Coordenar a retomada","Conferir o prazo de resposta","Estimar o tempo perdido"],
+      ["A conta da nuvem subiu","Confira se a rotina rodou por 720 horas em vez de 160. Separe o custo fixo de armazenamento das cobranças por uso. Antes de estimar a economia, pergunte quem precisa das cópias de recuperação.","Comparar horas de uso","Conferir cobranças","Revisar discos ociosos"]
+    ]
+  },
+  "es": {
+    "title":"Encuentra una aplicación por tarea",
+    "intro":"Busca en el catálogo y en las 60 colecciones a la vez. Cada proyecto aparece una sola vez. La etiqueta indica el idioma de la página de destino.",
+    "find":"Buscar por tarea o nombre del proyecto", "hint":"Prueba con garantía o incidente", "clear":"Quitar filtros",
+    "local":"Solo páginas en español", "examples":"Solo proyectos con un ejemplo resuelto", "count":"Proyectos", "none":"Sin resultados. Prueba con menos palabras o quita un filtro.",
+    "sample":"Ver ejemplo", "link":"Enlace a este proyecto", "next":"Proyecto siguiente", "top":"Volver a la búsqueda", "cases":"Tres casos para empezar",
+    "notice":"Los ejemplos usan datos ficticios. Comprueba las funciones actuales de cada proyecto antes de usarlo. La búsqueda se realiza en este navegador. Los servicios de implantación son opcionales.",
+    "cards":[
+      ["El lector no carga","Identifica el lector y prepara una etiqueta de prueba. Comprueba la revisión de la base antes de elegir el repuesto. Cuando el lector vuelva a funcionar, sigue por separado la devolución de la base anterior.","Definir la prueba de aceptación","Comprobar la base","Registrar la devolución"],
+      ["Tres sedes sin conexión","Asigna una persona para probar cada sede. Anota por separado la primera respuesta y la recuperación del servicio. Si 12 personas no pudieron trabajar durante 30 minutos, el equipo perdió seis horas de trabajo.","Coordinar la recuperación","Revisar el plazo de respuesta","Estimar el tiempo perdido"],
+      ["Subió la factura de la nube","Comprueba si el proceso se ejecutó durante 720 horas en vez de 160. Separa el almacenamiento fijo de los cargos por uso. Antes de calcular el ahorro, pregunta quién necesita las copias de recuperación.","Comparar horas de uso","Comprobar cargos","Revisar discos inactivos"]
+    ]
+  },
+  "fr": {
+    "title":"Trouver une application par tâche",
+    "intro":"Recherchez dans le catalogue et les 60 collections à la fois. Chaque projet apparaît une seule fois. Le code de langue indique la langue de la page de destination.",
+    "find":"Rechercher une tâche ou un projet", "hint":"Essayez garantie ou incident", "clear":"Effacer les filtres",
+    "local":"Pages en français uniquement", "examples":"Projets avec un exemple détaillé uniquement", "count":"Projets", "none":"Aucun résultat. Essayez moins de mots ou retirez un filtre.",
+    "sample":"Voir l’exemple", "link":"Lien vers ce projet", "next":"Projet suivant", "top":"Revenir à la recherche", "cases":"Trois situations pour commencer",
+    "notice":"Les exemples utilisent des données fictives. Vérifiez les fonctions actuelles de chaque projet avant de l’utiliser. La recherche se fait dans ce navigateur. Les services de mise en œuvre sont facultatifs.",
+    "cards":[
+      ["Le lecteur ne se recharge plus","Identifiez le lecteur et préparez une étiquette de test. Vérifiez la version du socle avant de choisir la pièce. Une fois le lecteur remis en service, suivez séparément le retour de l’ancien socle.","Définir le test de réception","Vérifier le socle","Enregistrer le retour"],
+      ["Trois sites hors ligne","Désignez une personne pour tester chaque site. Notez séparément l’heure de la première réponse et celle du rétablissement. Pour 12 personnes à l’arrêt pendant 30 minutes, l’équipe perd six heures de travail.","Coordonner la reprise","Vérifier le délai de réponse","Estimer le temps perdu"],
+      ["La facture cloud augmente","Vérifiez si le traitement a tourné 720 heures au lieu de 160. Distinguez le stockage fixe des frais d’utilisation. Avant de chiffrer les économies, demandez qui a besoin des copies de restauration.","Comparer les durées","Vérifier les frais","Examiner les disques inactifs"]
+    ]
+  },
+  "de": {
+    "title":"Die passende App für Ihre Aufgabe",
+    "intro":"Durchsuchen Sie den Katalog und alle 60 Sammlungen auf einmal. Jedes Projekt erscheint nur einmal. Das Sprachkürzel zeigt die Sprache der Zielseite an.",
+    "find":"Nach Aufgabe oder Projektname suchen", "hint":"Zum Beispiel Garantie oder Störung", "clear":"Filter löschen",
+    "local":"Nur Seiten auf Deutsch", "examples":"Nur Projekte mit einem ausgearbeiteten Beispiel", "count":"Projekte", "none":"Keine Treffer. Versuchen Sie weniger Wörter oder entfernen Sie einen Filter.",
+    "sample":"Beispiel ansehen", "link":"Link zu diesem Projekt", "next":"Nächstes Projekt", "top":"Zurück zur Suche", "cases":"Drei Beispiele zum Einstieg",
+    "notice":"Die Beispiele verwenden fiktive Daten. Prüfen Sie vor dem Einsatz die aktuellen Funktionen jedes Projekts. Die Suche läuft in diesem Browser. Die Umsetzung durch unser Team ist optional.",
+    "cards":[
+      ["Der Scanner lädt nicht","Notieren Sie die Gerätenummer und legen Sie ein Testetikett bereit. Prüfen Sie vor dem Austausch die Version der Ladestation. Verfolgen Sie die Rückgabe der alten Station auch nach dem erfolgreichen Test getrennt weiter.","Abnahmetest festlegen","Ladestation prüfen","Rückgabe erfassen"],
+      ["Drei Standorte sind offline","Legen Sie für jeden Standort fest, wer die Verbindung testet. Erfassen Sie die erste Antwort und die Wiederherstellung getrennt. Fallen zwölf Personen für 30 Minuten aus, fehlen dem Team sechs Arbeitsstunden.","Wiederanlauf koordinieren","Antwortfrist prüfen","Ausfallzeit berechnen"],
+      ["Die Cloud-Rechnung steigt","Prüfen Sie, ob der Prozess 720 statt 160 Stunden lief. Trennen Sie feste Speicherkosten von Nutzungsgebühren. Klären Sie vor der Sparprognose, wer die Sicherungskopien braucht.","Laufzeiten vergleichen","Gebühren prüfen","Ungenutzte Laufwerke prüfen"]
+    ]
+  }
+}

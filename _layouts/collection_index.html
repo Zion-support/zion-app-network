@@ -67,7 +67,7 @@
 {% for pair in fields.topics %}<option value="{{ pair[0] }}">{{ pair[1] | escape }}</option>{% endfor %}</select></div>
 <output for="term topic" aria-live="polite" data-count="{{ page.results | escape }}" data-none="{{ page.none | escape }}"></output>
 </div>
-<nav class="actions" aria-label="{{ ui.resources | escape }}"><a class="button" href="/zion-app-network/app-network-batch49-sept26{{ page.suffix }}.html">{{ page.visit | escape }}</a><a href="{{ page.catalog }}#catalog-find">{{ ui.catalog | escape }}</a></nav>
+<nav class="actions" aria-label="{{ ui.resources | escape }}"><a class="button" href="/zion-app-network/app-network-batch49-sept26{{ page.suffix }}.html">{{ page.visit | escape }}</a><a href="/zion-app-network/projects-{{ page.locale }}.html">{{ site.data.finder_copy[page.locale].title | escape }}</a><a href="{{ page.catalog }}#catalog-find">{{ ui.catalog | escape }}</a></nav>
 {% assign quiz = site.data.practice_ui[page.locale] %}
 <div id="collections">
 {% for entry in data %}
