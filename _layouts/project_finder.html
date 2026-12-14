@@ -57,7 +57,11 @@
 {%- capture url -%}{% unless code == 'en' and item.root %}/{{ code }}{% endunless %}/{{ slug }}/{%- endcapture -%}
 {%- assign original = '' -%}
 {%- else -%}
-{%- assign source = groups[item.ref[0]].projects[item.ref[1]] -%}
+{%- comment -%}Pages Liquid cannot resolve an array index nested inside another lookup.{%- endcomment -%}
+{%- assign group_index = item.ref[0] -%}
+{%- assign project_index = item.ref[1] -%}
+{%- assign collection = groups[group_index] -%}
+{%- assign source = collection.projects[project_index] -%}
 {%- assign dest = source[code] | default: source.base -%}
 {%- assign lang = dest.lang -%}{%- assign url = dest.url -%}
 {%- assign name = site.data.project_topics[url][code] -%}
