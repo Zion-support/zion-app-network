@@ -3,13 +3,13 @@
   const input = filter.querySelector('input');
   const output = filter.querySelector('output');
   const normalize = value => value.toLowerCase().normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[-_]/g, ' ');
+    .replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[-_\u2010-\u2015'\u2018\u2019\u02bc]/g, ' ');
   const entries = Array.from(document.querySelectorAll('#collections article'), card => {
     const names = Array.from(card.querySelectorAll('li a'), a => a.textContent + ' ' + a.pathname);
-    return { card, terms: normalize([card.id, card.querySelector('h2').textContent, card.querySelector('summary').firstChild.textContent, ...names].join(' ')) };
+    return { card, terms: normalize([card.id, card.querySelector('h2').textContent, card.querySelector('summary').firstChild.textContent, card.querySelector('details p').textContent, ...names].join(' ')) };
   });
   function search() {
-    const words = normalize(input.value).trim().split(/\s+/);
+    const words = normalize(input.value).trim().split(/\s+/).filter(Boolean);
     let count = 0;
     for (const { card, terms } of entries) {
       card.hidden = !words.every(word => terms.includes(word));
