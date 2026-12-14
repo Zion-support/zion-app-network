@@ -72,13 +72,13 @@ class DirectoryTests(unittest.TestCase):
         for index in (0, 1, 2):
             self.assertEqual(len({p['services']['cards'][3][index] for p in self.pages.values()}), 5)
 
-    def test_reversible_experiment_has_localized_guide_or_live_portuguese_planner(self):
+    def test_reversible_experiment_opens_the_localized_planner(self):
         expected = {
-            'en': '/apps/discovery-first-win-guide.html',
+            'en': '/en/automation-pilot-planner/',
             'pt': '/automation-pilot-planner/',
-            'es': '/es/apps/discovery-first-win-guide.html',
-            'fr': '/fr/apps/discovery-first-win-guide.html',
-            'de': '/de/apps/discovery-first-win-guide.html',
+            'es': '/es/automation-pilot-planner/',
+            'fr': '/fr/automation-pilot-planner/',
+            'de': '/de/automation-pilot-planner/',
         }
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
@@ -92,11 +92,11 @@ class DirectoryTests(unittest.TestCase):
 
     def test_reversible_experiment_link_names_the_resource_format(self):
         labels = {
-            'pt': 'Abrir planejador interativo',
-            'en': 'Read the 30-day pilot guide',
-            'es': 'Leer la guía del piloto de 30 días',
-            'fr': 'Lire le guide du pilote de 30 jours',
-            'de': 'Leitfaden für den 30-Tage-Pilotversuch lesen',
+            'en': 'Plan a 30-day pilot',
+            'pt': 'Planeje um piloto de 30 dias',
+            'es': 'Planifica un piloto de 30 días',
+            'fr': 'Préparez un pilote de 30 jours',
+            'de': 'Pilotprojekt für 30 Tage planen',
         }
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
