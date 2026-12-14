@@ -13,7 +13,9 @@
       "button": "Open calculator",
       "groups": "Filter by topic",
       "all": "All topics",
-      "previous": "Previous exercise"
+      "previous": "Previous exercise",
+      "read": "Read this collection",
+      "archive": "Archive"
     },
     "delay": {
       "label": "Delivery delay",
@@ -118,7 +120,9 @@
       "button": "Abrir simulador",
       "groups": "Filtrar por tema",
       "all": "Todos os temas",
-      "previous": "Exercício anterior"
+      "previous": "Exercício anterior",
+      "read": "Ler esta coleção",
+      "archive": "Arquivo"
     },
     "delay": {
       "label": "Atraso na entrega",
@@ -223,7 +227,9 @@
       "button": "Abrir simulador",
       "groups": "Filtrar por tema",
       "all": "Todos los temas",
-      "previous": "Ejercicio anterior"
+      "previous": "Ejercicio anterior",
+      "read": "Leer esta colección",
+      "archive": "Archivo"
     },
     "delay": {
       "label": "Retraso en la entrega",
@@ -328,7 +334,9 @@
       "button": "Ouvrir le simulateur",
       "groups": "Filtrer par thème",
       "all": "Tous les thèmes",
-      "previous": "Exercice précédent"
+      "previous": "Exercice précédent",
+      "read": "Lire cette collection",
+      "archive": "Archives"
     },
     "delay": {
       "label": "Retard de livraison",
@@ -433,7 +441,9 @@
       "button": "Rechner öffnen",
       "groups": "Nach Thema filtern",
       "all": "Alle Themen",
-      "previous": "Vorherige Übung"
+      "previous": "Vorherige Übung",
+      "read": "Sammlung lesen",
+      "archive": "Archiv"
     },
     "delay": {
       "label": "Lieferverzug",

@@ -76,6 +76,7 @@
 {% assign exercise = entry.practice[page.locale] %}
 <details><summary>{{ exercise.question | escape }}<span>{{ page.reveal | escape }}</span></summary>
 <p>{{ exercise.answer | escape }}</p></details>
+{% if site.data.reading_notes[entry.id] %}<a class="full-guide" href="/zion-app-network/read/{{ page.locale }}/{{ entry.id }}.html" hreflang="{{ page.lang }}">{{ fields.ui.read | escape }} →</a>{% endif %}
 {% if entry.calculator %}<a class="full-guide" href="/zion-app-network/{{ entry.file | remove: '.html' }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ fields.ui.button | escape }} · {{ fields[entry.calculator].label | escape }} →</a>{% endif %}
 {% if entry.guide %}<a class="full-guide" href="/zion-app-network/{{ entry.guide }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ page.full_guide | escape }} →</a>{% endif %}
 {% if entry.projects.size > 0 %}<ul>

@@ -1,0 +1,22 @@
+.hero { padding: 2rem 0 1rem }
+.hero h1 { font-size: clamp(1.9rem,4vw,3.25rem); max-width: 30ch }
+.exercise { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 1.5rem; padding: clamp(1.1rem,3vw,2rem);
+  background: linear-gradient(115deg,#172841,#231d40); border-radius: 1rem; border: 1px solid #556488 }
+.exercise h2 { font-size: 1.32rem; line-height: 1.4; margin-bottom: 0 }
+.exercise .eyebrow { margin: 0 0 .5rem; color: var(--accent) }
+.exercise > p { border-left: 3px solid var(--violet); padding-left: 1.25rem; margin: 0 }
+.section { margin: 2rem 0 }
+.section h2 span { font-size: .95rem; color: var(--accent); vertical-align: middle; margin-left: .3rem }
+.projects { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: .85rem }
+.projects a { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; text-decoration: none;
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; height: 100%; padding: 1rem 1.1rem; font-weight: 650 }
+.projects small { display: block; color: var(--muted); font-weight: 450 }
+.projects b { color: var(--violet); font-size: .85rem; white-space: nowrap }
+.projects a:hover, .turn a:hover { border-color: var(--accent); text-decoration: underline }
+.turn { border-top: 1px solid var(--line); padding: 1.3rem 0; justify-content: space-between }
+.turn a { max-width: 48%; border: 1px solid var(--line); border-radius: .6rem; padding: .6rem .9rem }
+@media (max-width: 680px) {
+  .exercise { grid-template-columns: 1fr; gap: 1rem }
+  .turn a { width: 100%; max-width: 100% }
+  .turn a:last-child { justify-content: flex-end; text-align: right }
+}

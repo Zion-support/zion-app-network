@@ -1,0 +1,67 @@
+{% assign base = '/zion-app-network/' %}
+{% assign origin = 'https://ziontechgroup.com' %}
+{% assign codes = 'en,pt,es,fr,de' | split: ',' %}
+{% assign rows = site.data.collection_index %}
+{% assign row = rows | where: 'id', page.entry_key | first %}
+{% assign code = page.locale %}
+{% assign ui = site.data.guide-ui[code] %}
+{% assign labels = site.data.field_calculators[code] %}
+{% assign topic = labels.topics[row.topic] %}
+{% assign note = site.data.reading_notes[row.id][code] %}
+{% assign example = row.practice[code] %}
+{% assign title = row.titles[code] %}
+{% assign prev = rows | where: 'next', row.id | first %}
+{% assign following = rows | where: 'id', row.next | first %}
+{% capture url %}{{ origin }}{{ base }}read/{{ code }}/{{ row.id }}.html{% endcapture %}
+<!doctype html>
+<html lang="{{ ui.lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title | escape }} | Zion Tech Group</title>
+<meta name="description" content="{{ note | escape }}">
+<link rel="canonical" href="{{ url }}">
+{% for c in codes %}<link rel="alternate" hreflang="{{ site.data.guide-ui[c].lang }}" href="{{ origin }}{{ base }}read/{{ c }}/{{ row.id }}.html">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ origin }}{{ base }}read/en/{{ row.id }}.html">
+<meta property="og:title" content="{{ title | escape }}"><meta property="og:description" content="{{ note | escape }}"><meta property="og:url" content="{{ url }}">
+<link rel="stylesheet" href="{{ base }}assets/network-guides.css">
+<link rel="stylesheet" href="{{ base }}assets/collection-reader.css">
+</head><body>
+<a class="skip" href="#main">{{ ui.skip | escape }}</a>
+<header><div class="wrap top"><a class="brand" href="/{{ code }}/">Zion Tech Group</a>
+<nav aria-label="{{ ui.directory | escape }}">
+<a href="{{ base }}collections-{{ code }}.html#{{ row.id }}">{{ labels.ui.back | escape }}</a>
+<a href="{% unless code == 'en' %}/{{ code }}{% endunless %}/apps-network/">{{ ui.catalog | escape }}</a>
+<a href="{% unless code == 'pt' %}/{{ code }}{% endunless %}/discovery/#dq">{{ ui.discovery | escape }}</a></nav></div>
+<nav class="wrap languages" aria-label="{{ ui.languages | escape }}">
+{% for c in codes %}{% assign language = site.data.guide-ui[c] %}
+<a href="{{ base }}read/{{ c }}/{{ row.id }}.html" lang="{{ language.lang }}" hreflang="{{ language.lang }}"{% if c == code %} aria-current="page"{% endif %}>{{ language.name }}</a>
+{% endfor %}</nav></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero"><a class="eyebrow" href="{{ base }}collections-{{ code }}.html?topic={{ row.topic }}#{{ row.id }}">{{ topic | escape }}</a>
+<h1>{{ title | escape }}</h1>
+<p class="lead">{{ note | escape }}</p></section>
+<section class="exercise"><div><p class="eyebrow">{{ ui.example | escape }}</p>
+<h2>{{ example.question | escape }}</h2></div><p>{{ example.answer | escape }}</p></section>
+<section class="section" id="projects"><h2>{{ ui.resources | escape }} <span>{{ row.projects.size }}</span></h2>
+<p class="section-intro">{{ labels.ui.note | escape }}</p>
+<ul class="projects">{% for item in row.projects %}
+{% assign dest = item[code] | default: item.base %}
+{% assign task = site.data.project_topics[dest.url][code] %}
+<li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>
+{% if task %}{{ task | escape }}<small lang="{{ dest.lang }}">{{ dest.name | escape }}</small>{% else %}{{ dest.name | escape }}{% endif %}
+</span><b>{{ dest.lang | split: '-' | first | upcase }} <span aria-hidden="true">↗</span></b></a></li>
+{% endfor %}</ul></section>
+<nav class="turn" aria-label="{{ ui.related | escape }}">
+{% assign keys = 'prev,next' | split: ',' %}
+{% for position in keys %}
+{% if position == 'prev' %}{% assign target = prev %}{% else %}{% assign target = following %}{% endif %}
+{% capture href %}{% if site.data.reading_notes[target.id] %}read/{{ code }}/{{ target.id }}.html{% else %}{{ target.file | remove: '.html' }}{% unless code == 'en' %}-{{ code }}{% endunless %}.html{% endif %}{% endcapture %}
+<a rel="{{ position }}" href="{{ base }}{{ href }}">{% if position == 'prev' %}← {% endif %}{{ target.titles[code] | escape }}{% if position == 'next' %} →{% endif %}</a>
+{% endfor %}</nav>
+</main>
+<footer><div class="wrap"><nav aria-label="{{ ui.related | escape }}">
+<a href="{{ base }}collections-{{ code }}.html#{{ row.id }}">{{ labels.ui.back | escape }}</a>
+<a href="{{ base }}directory-{{ code }}.html">{{ ui.directory | escape }}</a>
+<a href="{{ base }}{{ row.file }}" hreflang="en">{{ labels.ui.archive | escape }} · EN</a>
+{% if row.portuguese %}<a href="{{ base }}{{ row.portuguese }}" hreflang="pt-BR">{{ labels.ui.archive | escape }} · PT</a>{% endif %}
+<a href="#main">{{ title | escape }} ↑</a></nav></div></footer>
+</body></html>
