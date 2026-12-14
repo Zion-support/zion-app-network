@@ -10,7 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = {key: json.loads((ROOT / f'_data/{key}.json').read_text()) for key in
-        ('collection_index', 'project_topics', 'project_map', 'finder_copy', 'field_calculators', 'guide-ui')}
+        ('collection_index', 'project_topics', 'project_map', 'finder_copy', 'project_briefs', 'field_calculators', 'guide-ui')}
 
 
 class Links(HTMLParser):
@@ -85,7 +85,7 @@ class Finder(unittest.TestCase):
                 self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
                 self.assertEqual(len(parsed.projects), 478)
                 self.assertEqual(len(set(parsed.projects.values())), 478)
-                self.assertEqual(sum('/lab/' not in link for link in parsed.examples), 74)
+                self.assertEqual(sum("/lab/" not in link for link in parsed.examples), 74 + len(DATA["project_briefs"]["items"]))
                 self.assertEqual(sum('/lab/' in link for link in parsed.examples), 24)
                 self.assertIn(f'<html lang="{ui["lang"]}">', html)
                 self.assertIn(f'https://ziontechgroup.com/zion-app-network/{path}', html)

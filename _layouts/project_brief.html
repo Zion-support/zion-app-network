@@ -8,6 +8,7 @@
 {% assign labels = library.ui[c] %}
 {% assign project = library.items[slug] %}
 {% assign title = project.titles[c] %}
+{% assign story = site.data.work_cases[project.path] %}
 {% assign prev = library.items[project.prev] %}
 {% assign next = library.items[project.next] %}
 <!doctype html>
@@ -21,6 +22,7 @@
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ host }}{{ base }}brief/en/{{ slug }}.html">
 <link rel="stylesheet" href="{{ base }}assets/network-guides.css">
 <link rel="stylesheet" href="{{ base }}assets/project-brief.css">
+<script defer src="{{ base }}assets/case-links.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">{{ ui.skip | escape }}</a>
@@ -42,6 +44,21 @@
 <p>{{ project.tasks[c] | escape }}</p>
 <details><summary>{{ labels.review | escape }}</summary><p>{{ labels.evidence | escape }}</p></details>
 </section>
+{% if story %}
+<section id="task-example" class="case-body" aria-labelledby="case-title">
+<a class="eyebrow" href="{{ base }}cases-{{ c }}.html#{{ project.path }}">{{ labels.paths | escape }} ↗</a>
+<h2 id="case-title">{{ story.name[c] | escape }}</h2>
+<p class="result">{{ story.result[c] | escape }}</p>
+<nav aria-label="{{ labels.pathTitle | escape }}"><ol class="sequence">
+{% for pair in story.steps %}{% assign id = pair[0] %}{% assign other = library.items[id] %}
+<li{% if id == slug %} class="here"{% endif %}>
+{% if id == slug %}<strong aria-current="step">{{ labels.current | escape }} · {{ title | escape }}</strong>
+{% else %}<a href="{{ base }}brief/{{ c }}/{{ id }}.html#task-example">{{ other.titles[c] | escape }} →</a>{% endif %}
+<p>{{ pair[1][c] | escape }}</p></li>
+{% endfor %}</ol></nav>
+<a class="case-index" href="{{ base }}cases-{{ c }}.html">{{ labels.all | escape }} →</a>
+</section>
+{% endif %}
 <section class="more"><h2>{{ ui.related | escape }}</h2>
 <nav class="related"><a rel="prev" href="{{ base }}brief/{{ c }}/{{ project.prev }}.html">← {{ prev.titles[c] | escape }}</a>
 <a rel="next" href="{{ base }}brief/{{ c }}/{{ project.next }}.html">{{ next.titles[c] | escape }} →</a></nav>

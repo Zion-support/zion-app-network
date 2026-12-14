@@ -1,0 +1,867 @@
+{
+  "reports": {
+    "name": {
+      "en": "Field report review",
+      "pt": "Conferência de laudos de campo",
+      "es": "Revisión de informes de campo",
+      "fr": "Vérification des rapports d’intervention",
+      "de": "Einsatzberichte prüfen"
+    },
+    "steps": {
+      "ai-document-classifier": {
+        "en": "Sort visit reports by document type and route unsigned drafts for review.",
+        "pt": "Classifique os laudos por tipo e encaminhe as minutas sem assinatura para revisão.",
+        "es": "Clasifica los informes por tipo y envía los borradores sin firma a revisión.",
+        "fr": "Classez les rapports par type et soumettez les brouillons non signés à une relecture.",
+        "de": "Sortieren Sie Berichte nach Dokumenttyp und lassen Sie unsignierte Entwürfe prüfen."
+      },
+      "ai-document-search": {
+        "en": "Find the signed revision by searching for the equipment tag and the test performed.",
+        "pt": "Localize a revisão assinada pela identificação do equipamento e pelo teste executado.",
+        "es": "Busca la versión firmada por el identificador del equipo y la prueba realizada.",
+        "fr": "Retrouvez la version signée à partir du numéro de matériel et du test effectué.",
+        "de": "Suchen Sie mit Gerätenummer und Prüfschritt nach der unterschriebenen Fassung."
+      },
+      "ai-document-summarizer": {
+        "en": "Summarize the test result and name the person responsible for each open item.",
+        "pt": "Resuma o resultado do teste e identifique o responsável por cada pendência.",
+        "es": "Resume el resultado de la prueba e indica quién se encarga de cada pendiente.",
+        "fr": "Résumez le résultat du test et précisez qui doit traiter chaque point en suspens.",
+        "de": "Fassen Sie das Prüfergebnis zusammen und benennen Sie die Zuständigen für offene Punkte."
+      }
+    },
+    "result": {
+      "en": "The draft says “replaced”. The signed report for scanner S7 says “cleaned, retest pending”. Keep the ticket open and assign the retest to the site team.",
+      "pt": "A minuta diz “substituído”. O laudo assinado do leitor S7 diz “limpo, novo teste pendente”. Mantenha o chamado aberto e atribua o teste à equipe local.",
+      "es": "El borrador dice «sustituido». El informe firmado del lector S7 dice «limpio, falta repetir la prueba». Mantén abierto el caso y asigna la prueba al equipo local.",
+      "fr": "Le brouillon indique « remplacé ». Le rapport signé du lecteur S7 indique « nettoyé, nouveau test en attente ». Gardez le ticket ouvert et confiez le test à l’équipe locale.",
+      "de": "Im Entwurf steht „ersetzt“. Im unterschriebenen Bericht für Scanner S7 steht „gereinigt, Nachtest offen“. Lassen Sie das Ticket offen und beauftragen Sie das Team vor Ort mit dem Test."
+    }
+  },
+  "dispatch": {
+    "name": {
+      "en": "Triage of service requests",
+      "pt": "Triagem de chamados",
+      "es": "Clasificación de solicitudes",
+      "fr": "Tri des demandes d’intervention",
+      "de": "Serviceanfragen zuordnen"
+    },
+    "steps": {
+      "ai-email-classifier": {
+        "en": "Route incoming mail by request type and flag ambiguous subjects.",
+        "pt": "Encaminhe e-mails por tipo de solicitação e sinalize assuntos ambíguos.",
+        "es": "Distribuye los correos por tipo de solicitud y marca los asuntos ambiguos.",
+        "fr": "Aiguillez les courriels selon la demande et signalez les objets ambigus.",
+        "de": "Ordnen Sie E-Mails nach Anliegen zu und markieren Sie unklare Betreffzeilen."
+      },
+      "ai-automation-builder": {
+        "en": "Map the routing rules visually, including a branch for missing information.",
+        "pt": "Desenhe o fluxo de encaminhamento com uma saída para dados incompletos.",
+        "es": "Dibuja el flujo de asignación con una ruta para datos incompletos.",
+        "fr": "Dessinez le circuit de traitement avec une branche pour les dossiers incomplets.",
+        "de": "Zeichnen Sie den Ablauf mit einem eigenen Zweig für fehlende Angaben."
+      },
+      "ai-agent-workflow": {
+        "en": "Define what each agent hands over and where a person has to approve the next step.",
+        "pt": "Defina o que cada agente repassa e em qual etapa uma pessoa precisa aprovar a continuidade.",
+        "es": "Define qué entrega cada agente y dónde hace falta la aprobación de una persona.",
+        "fr": "Définissez les informations transmises par chaque agent et les étapes soumises à validation humaine.",
+        "de": "Legen Sie Übergaben zwischen Agenten und Freigaben durch Personen fest."
+      }
+    },
+    "result": {
+      "en": "“Urgent visit” has no address. Label it as a visit request, ask for the site and wait for written approval before scheduling.",
+      "pt": "“Visita urgente” veio sem endereço. Classifique como pedido de visita, solicite o local e aguarde aprovação por escrito antes de agendar.",
+      "es": "«Visita urgente» no indica dirección. Clasifica la solicitud, pide la ubicación y espera la aprobación por escrito antes de programarla.",
+      "fr": "« Intervention urgente » arrive sans adresse. Classez la demande, demandez le lieu et attendez l’accord écrit avant de planifier la visite.",
+      "de": "Bei „Dringender Einsatz“ fehlt die Adresse. Erfassen Sie die Anfrage, erfragen Sie den Ort und warten Sie vor der Planung auf die schriftliche Freigabe."
+    }
+  },
+  "agents": {
+    "name": {
+      "en": "A shared work queue",
+      "pt": "Fila de trabalho compartilhada",
+      "es": "Cola de trabajo compartida",
+      "fr": "File de travail partagée",
+      "de": "Gemeinsame Warteschlange"
+    },
+    "steps": {
+      "ai-agent-fleet": {
+        "en": "Assign a service queue to a pool of agents and check the workload per agent.",
+        "pt": "Distribua a fila de atendimento entre agentes e confira a carga de cada um.",
+        "es": "Reparte la cola de servicio entre agentes y revisa la carga de cada uno.",
+        "fr": "Répartissez les demandes entre les agents et vérifiez la charge de chacun.",
+        "de": "Verteilen Sie Anfragen auf mehrere Agenten und prüfen Sie die Auslastung pro Agent."
+      },
+      "ai-agent-swarm": {
+        "en": "Split a complex review into independent tasks and combine the findings.",
+        "pt": "Divida uma revisão complexa em tarefas independentes e reúna as conclusões.",
+        "es": "Divide una revisión compleja en tareas independientes y reúne las conclusiones.",
+        "fr": "Découpez une vérification complexe en tâches indépendantes et regroupez les conclusions.",
+        "de": "Zerlegen Sie eine Prüfung in unabhängige Aufgaben und führen Sie die Ergebnisse zusammen."
+      },
+      "ai-agent-swarm-v2": {
+        "en": "Test how agents handle a disagreement before accepting a shared answer.",
+        "pt": "Teste como os agentes resolvem divergências antes de aceitar uma resposta conjunta.",
+        "es": "Prueba cómo resuelven los agentes un desacuerdo antes de aceptar una respuesta común.",
+        "fr": "Vérifiez comment les agents traitent un désaccord avant de retenir une réponse commune.",
+        "de": "Prüfen Sie vor der Übernahme eines Ergebnisses, wie Agenten mit Widersprüchen umgehen."
+      }
+    },
+    "result": {
+      "en": "Two agents read 12 devices and one reads 21. Check the inventory sheet before assigning work. A majority vote can repeat a transcription error.",
+      "pt": "Dois agentes leem 12 equipamentos e um lê 21. Confira o inventário antes de distribuir o trabalho. A maioria pode repetir um erro de digitação.",
+      "es": "Dos agentes leen 12 equipos y otro lee 21. Revisa el inventario antes de repartir el trabajo. La mayoría puede repetir un error de transcripción.",
+      "fr": "Deux agents lisent 12 appareils, un autre en lit 21. Vérifiez l’inventaire avant de répartir le travail. La majorité peut reproduire une erreur de saisie.",
+      "de": "Zwei Agenten zählen 12 Geräte, einer 21. Prüfen Sie vor der Zuteilung die Inventarliste. Auch die Mehrheit kann einen Tippfehler übernehmen."
+    }
+  },
+  "quality": {
+    "name": {
+      "en": "Inventory quality",
+      "pt": "Qualidade do inventário",
+      "es": "Calidad del inventario",
+      "fr": "Qualité de l’inventaire",
+      "de": "Qualität der Bestandsdaten"
+    },
+    "steps": {
+      "ai-data-labeling": {
+        "en": "Label sample inventory rows and set uncertain cases aside for review.",
+        "pt": "Rotule uma amostra do inventário e separe casos duvidosos para revisão.",
+        "es": "Etiqueta una muestra del inventario y reserva los casos dudosos para revisión.",
+        "fr": "Annotez un échantillon de l’inventaire et isolez les cas douteux pour vérification.",
+        "de": "Kennzeichnen Sie eine Stichprobe der Bestände und legen Sie unklare Fälle zur Prüfung vor."
+      },
+      "ai-data-pipeline": {
+        "en": "Combine site exports while keeping the original asset identifiers intact.",
+        "pt": "Reúna as exportações das unidades preservando os identificadores originais dos ativos.",
+        "es": "Combina las exportaciones de las sedes sin alterar los identificadores originales.",
+        "fr": "Regroupez les exports des sites en préservant les identifiants d’origine.",
+        "de": "Führen Sie Standortdaten zusammen und erhalten Sie die ursprünglichen Inventarnummern."
+      },
+      "ai-data-validator": {
+        "en": "Check for missing serial numbers and duplicates before cleaning a list.",
+        "pt": "Procure números de série ausentes e duplicados antes de corrigir a lista.",
+        "es": "Busca números de serie ausentes y duplicados antes de depurar la lista.",
+        "fr": "Repérez les numéros de série manquants et les doublons avant le nettoyage.",
+        "de": "Suchen Sie vor der Bereinigung nach fehlenden und doppelten Seriennummern."
+      }
+    },
+    "result": {
+      "en": "A spreadsheet converts 007 to 7. Import both identifiers as text and check the asset tags before merging the two rows.",
+      "pt": "A planilha converte 007 em 7. Importe os códigos como texto e confira as etiquetas antes de unir as duas linhas.",
+      "es": "Una hoja convierte 007 en 7. Importa los códigos como texto y revisa las etiquetas antes de unir las filas.",
+      "fr": "Le tableur transforme 007 en 7. Importez les codes comme texte et vérifiez les étiquettes avant de fusionner les lignes.",
+      "de": "Die Tabelle wandelt 007 in 7 um. Importieren Sie beide Nummern als Text und prüfen Sie die Etiketten, bevor Sie die Zeilen zusammenführen."
+    }
+  },
+  "capacity": {
+    "name": {
+      "en": "Cloud capacity and energy",
+      "pt": "Capacidade e energia na nuvem",
+      "es": "Capacidad y energía en la nube",
+      "fr": "Capacité et énergie dans le cloud",
+      "de": "Cloud-Kapazität und Energie"
+    },
+    "steps": {
+      "ai-cluster-manager": {
+        "en": "Review Kubernetes resource requests alongside peak usage for each workload.",
+        "pt": "Compare os recursos solicitados no Kubernetes com o pico de uso de cada carga.",
+        "es": "Compara los recursos solicitados en Kubernetes con el pico de uso de cada carga.",
+        "fr": "Comparez les ressources demandées dans Kubernetes aux pics de chaque charge.",
+        "de": "Vergleichen Sie die Ressourcenanforderungen in Kubernetes mit der Spitzenlast je Anwendung."
+      },
+      "ai-cloud-optimizer": {
+        "en": "Compare cloud instance sizes using the cost per completed job.",
+        "pt": "Compare tamanhos de instância pelo custo por tarefa concluída.",
+        "es": "Compara tamaños de instancia por coste de tarea completada.",
+        "fr": "Comparez les tailles d’instance selon le coût par tâche terminée.",
+        "de": "Vergleichen Sie Instanzgrößen anhand der Kosten je abgeschlossener Aufgabe."
+      },
+      "ai-carbon-tracker": {
+        "en": "Track energy per job and record the emissions factor used for each estimate.",
+        "pt": "Acompanhe a energia por tarefa e registre o fator de emissão de cada estimativa.",
+        "es": "Mide la energía por tarea y anota el factor de emisión de cada estimación.",
+        "fr": "Suivez l’énergie par tâche et consignez le facteur d’émission de chaque estimation.",
+        "de": "Erfassen Sie Energie je Auftrag und den verwendeten Emissionsfaktor pro Schätzung."
+      }
+    },
+    "result": {
+      "en": "A batch uses 40 kWh for 200 jobs, then 36 kWh for 150. Consumption per job rises from 0.20 to 0.24 kWh. Check why fewer jobs finished.",
+      "pt": "Um lote usa 40 kWh para 200 tarefas e outro usa 36 kWh para 150. O consumo por tarefa sobe de 0,20 para 0,24 kWh. Verifique por que menos tarefas terminaram.",
+      "es": "Un lote usa 40 kWh para 200 tareas y otro 36 kWh para 150. El consumo por tarea sube de 0,20 a 0,24 kWh. Revisa por qué terminaron menos tareas.",
+      "fr": "Un lot consomme 40 kWh pour 200 tâches, puis 36 kWh pour 150. La consommation par tâche passe de 0,20 à 0,24 kWh. Cherchez pourquoi moins de tâches ont abouti.",
+      "de": "Ein Lauf braucht 40 kWh für 200 Aufgaben, der nächste 36 kWh für 150. Der Verbrauch je Aufgabe steigt von 0,20 auf 0,24 kWh. Prüfen Sie, warum weniger Aufgaben fertig wurden."
+    }
+  },
+  "models": {
+    "name": {
+      "en": "Comparing model versions",
+      "pt": "Comparação de versões de modelos",
+      "es": "Comparación de versiones de modelos",
+      "fr": "Comparaison de versions de modèles",
+      "de": "Modellversionen vergleichen"
+    },
+    "steps": {
+      "ai-hyperparameter-tuner": {
+        "en": "Vary a training parameter and keep the final test set separate.",
+        "pt": "Varie um parâmetro de treinamento e reserve uma amostra independente para o teste final.",
+        "es": "Cambia un parámetro de entrenamiento y separa la muestra de prueba final.",
+        "fr": "Faites varier un paramètre d’entraînement et réservez un jeu de test indépendant.",
+        "de": "Variieren Sie einen Trainingsparameter und halten Sie den abschließenden Testsatz getrennt."
+      },
+      "ai-benchmark-lab": {
+        "en": "Compare models on identical inputs under controlled conditions.",
+        "pt": "Compare modelos com as mesmas entradas em condições controladas.",
+        "es": "Compara modelos con las mismas entradas en condiciones controladas.",
+        "fr": "Comparez les modèles sur les mêmes entrées dans des conditions contrôlées.",
+        "de": "Vergleichen Sie Modelle mit identischen Eingaben unter kontrollierten Bedingungen."
+      },
+      "ai-benchmark-tracker": {
+        "en": "Track each model version and its results on a fixed set of tests.",
+        "pt": "Acompanhe o resultado de cada versão em um conjunto fixo de testes.",
+        "es": "Registra el resultado de cada versión en una serie fija de pruebas.",
+        "fr": "Suivez les résultats de chaque version sur une série fixe de tests.",
+        "de": "Verfolgen Sie die Ergebnisse jeder Modellversion mit einer festen Testreihe."
+      }
+    },
+    "result": {
+      "en": "Version B answers 94 of 100 questions correctly, up from 91. Both versions still miss the same two priority cases. Keep those cases visible in the report.",
+      "pt": "A versão B acerta 94 de 100 perguntas, ante 91 da anterior. Ambas erram os mesmos dois casos prioritários. Destaque esses casos no relatório.",
+      "es": "La versión B acierta 94 de 100 preguntas frente a 91 de la anterior. Ambas fallan en los mismos dos casos prioritarios. Destácalos en el informe.",
+      "fr": "La version B réussit 94 tests sur 100 contre 91 auparavant. Les deux versions échouent sur les mêmes deux cas prioritaires. Signalez-les dans le bilan.",
+      "de": "Version B löst 94 von 100 Aufgaben richtig, zuvor waren es 91. Beide Versionen scheitern an denselben zwei wichtigen Fällen. Heben Sie diese im Bericht hervor."
+    }
+  },
+  "review": {
+    "name": {
+      "en": "A disputed transaction",
+      "pt": "Revisão de transação contestada",
+      "es": "Revisión de una operación cuestionada",
+      "fr": "Vérification d’une opération contestée",
+      "de": "Strittige Buchung prüfen"
+    },
+    "steps": {
+      "ai-fraud-prevention": {
+        "en": "Flag an unusual transaction for review.",
+        "pt": "Sinalize uma transação incomum para revisão.",
+        "es": "Marca una operación inusual para revisión.",
+        "fr": "Signalez une opération inhabituelle pour vérification.",
+        "de": "Markieren Sie einen ungewöhnlichen Vorgang zur Prüfung."
+      },
+      "ai-ai-safety": {
+        "en": "Test whether an assistant distinguishes a suspicion from a verified fact.",
+        "pt": "Teste se o assistente distingue suspeita de fato comprovado.",
+        "es": "Comprueba si el asistente distingue una sospecha de un hecho probado.",
+        "fr": "Vérifiez si l’assistant distingue un soupçon d’un fait établi.",
+        "de": "Prüfen Sie, ob der Assistent Verdacht und belegte Tatsachen auseinanderhält."
+      },
+      "ai-audit-logger": {
+        "en": "Log the decision, the reviewer and the supporting record.",
+        "pt": "Registre a decisão, o revisor e o documento de apoio.",
+        "es": "Registra la decisión, el revisor y el justificante.",
+        "fr": "Consignez la décision, le réviseur et la pièce justificative.",
+        "de": "Halten Sie Entscheidung, Prüfer und Beleg fest."
+      }
+    },
+    "result": {
+      "en": "Two identical totals trigger a review. The receipt numbers differ. Keep both entries until someone checks the order numbers.",
+      "pt": "Dois valores iguais geram um alerta. Os recibos têm números diferentes. Preserve os dois lançamentos até conferir os pedidos.",
+      "es": "Dos importes iguales generan una alerta. Los recibos son distintos. Conserva ambos registros hasta verificar los pedidos.",
+      "fr": "Deux montants identiques déclenchent une alerte. Les reçus sont différents. Conservez les deux écritures jusqu’à la vérification des commandes.",
+      "de": "Zwei gleiche Beträge lösen eine Prüfung aus. Die Belegnummern unterscheiden sich. Behalten Sie beide Buchungen bis zur Prüfung der Bestellungen."
+    }
+  },
+  "station": {
+    "name": {
+      "en": "A remote weather station",
+      "pt": "Estação meteorológica remota",
+      "es": "Estación meteorológica remota",
+      "fr": "Station météo isolée",
+      "de": "Entfernte Wetterstation"
+    },
+    "steps": {
+      "ai-weather-forecast": {
+        "en": "Compare the local forecast with the station reading.",
+        "pt": "Compare a previsão local com a leitura da estação.",
+        "es": "Compara el pronóstico local con la lectura de la estación.",
+        "fr": "Comparez la prévision locale au relevé de la station.",
+        "de": "Vergleichen Sie die lokale Vorhersage mit dem Messwert der Station."
+      },
+      "ai-compute-optimizer": {
+        "en": "Measure how long a forecast takes on each processor.",
+        "pt": "Meça o tempo de previsão em cada processador.",
+        "es": "Mide el tiempo de cálculo en cada procesador.",
+        "fr": "Mesurez la durée du calcul sur chaque processeur.",
+        "de": "Messen Sie die Rechenzeit je Prozessor."
+      },
+      "ai-edge-deployer": {
+        "en": "Check that the on-site device can run the model offline.",
+        "pt": "Confira se o dispositivo local executa o modelo sem conexão.",
+        "es": "Comprueba si el dispositivo local ejecuta el modelo sin conexión.",
+        "fr": "Vérifiez que l’appareil sur place peut exécuter le modèle hors ligne.",
+        "de": "Prüfen Sie, ob das Gerät vor Ort das Modell offline ausführen kann."
+      }
+    },
+    "result": {
+      "en": "Readings arrive every 60 seconds. Processing takes 75 seconds, so after four readings the device is a minute behind. Retest with a smaller model.",
+      "pt": "A estação mede a cada 60 segundos. Cada cálculo leva 75 segundos. Após quatro leituras, o atraso soma um minuto. Repita com um modelo menor.",
+      "es": "Llega una lectura cada 60 segundos. Cada cálculo tarda 75 segundos. Tras cuatro lecturas hay un minuto de retraso. Prueba un modelo más pequeño.",
+      "fr": "Un relevé arrive toutes les 60 secondes. Le calcul en prend 75. Après quatre relevés, le retard atteint une minute. Essayez un modèle plus léger.",
+      "de": "Alle 60 Sekunden kommt ein Messwert. Die Berechnung dauert 75 Sekunden. Nach vier Werten beträgt der Rückstand eine Minute. Testen Sie ein kleineres Modell."
+    }
+  },
+  "release": {
+    "name": {
+      "en": "Migrating a report",
+      "pt": "Migração de um relatório",
+      "es": "Migración de un informe",
+      "fr": "Migration d’un rapport",
+      "de": "Bericht migrieren"
+    },
+    "steps": {
+      "ai-project-tracker": {
+        "en": "Plan a migration milestone with an owner and a test date.",
+        "pt": "Planeje uma etapa da migração com responsável e data de teste.",
+        "es": "Planifica una fase de migración con responsable y fecha de prueba.",
+        "fr": "Planifiez une étape avec un responsable et une date de test.",
+        "de": "Planen Sie einen Meilenstein mit Zuständigkeit und Testtermin."
+      },
+      "ai-code-formatter": {
+        "en": "Separate formatting changes from changes in behavior.",
+        "pt": "Separe alterações de formatação das mudanças de comportamento.",
+        "es": "Separa los cambios de formato de los cambios de comportamiento.",
+        "fr": "Séparez les changements de mise en forme des changements de comportement.",
+        "de": "Trennen Sie Formatierung und Funktionsänderungen."
+      },
+      "ai-code-migration": {
+        "en": "Compare outputs before and after the move to a new framework.",
+        "pt": "Compare as saídas antes e depois da mudança de framework.",
+        "es": "Compara los resultados antes y después del cambio de entorno.",
+        "fr": "Comparez les résultats avant et après le changement de cadriciel.",
+        "de": "Vergleichen Sie die Ergebnisse vor und nach dem Wechsel des Frameworks."
+      }
+    },
+    "result": {
+      "en": "The old report shows 31 visits and the new one shows 30. A visit at midnight changed dates. Align the time zones before signing off.",
+      "pt": "O relatório antigo mostra 31 visitas e o novo, 30. Uma visita à meia-noite mudou de data. Alinhe os fusos antes do aceite.",
+      "es": "El informe anterior muestra 31 visitas y el nuevo, 30. Una visita a medianoche cambió de fecha. Alinea los husos horarios antes de aprobarlo.",
+      "fr": "L’ancien rapport compte 31 visites et le nouveau 30. Une visite à minuit a changé de date. Harmonisez les fuseaux horaires avant validation.",
+      "de": "Der alte Bericht zeigt 31 Besuche, der neue 30. Ein Besuch um Mitternacht ist auf einen anderen Tag gerutscht. Gleichen Sie vor der Freigabe die Zeitzonen ab."
+    }
+  },
+  "expenses": {
+    "name": {
+      "en": "Travel expense trends",
+      "pt": "Despesas de viagem",
+      "es": "Gastos de viaje",
+      "fr": "Frais de déplacement",
+      "de": "Reisekosten"
+    },
+    "steps": {
+      "ai-book-keeper": {
+        "en": "Reconcile travel receipts with the entries for each visit.",
+        "pt": "Concilie recibos de viagem com os lançamentos de cada visita.",
+        "es": "Coteja los recibos de viaje con los registros de cada visita.",
+        "fr": "Rapprochez les reçus des écritures de chaque intervention.",
+        "de": "Gleichen Sie Reisebelege mit den Buchungen je Einsatz ab."
+      },
+      "ai-chart-builder": {
+        "en": "Plot total cost and number of visits by month.",
+        "pt": "Represente o custo total e o número de visitas por mês.",
+        "es": "Representa el coste total y las visitas por mes.",
+        "fr": "Tracez le coût total et le nombre de visites par mois.",
+        "de": "Zeigen Sie Gesamtkosten und Einsätze pro Monat im Diagramm."
+      },
+      "ai-data-viz": {
+        "en": "Show cost per visit alongside the monthly total.",
+        "pt": "Exiba o custo por visita ao lado do total mensal.",
+        "es": "Muestra el coste por visita junto al total mensual.",
+        "fr": "Affichez le coût par visite à côté du total mensuel.",
+        "de": "Stellen Sie die Kosten je Einsatz der Monatssumme gegenüber."
+      }
+    },
+    "result": {
+      "en": "Travel costs rise from 600 to 720 for 10 and 12 visits respectively. Both months cost 60 per visit. Show the extra visits on the chart.",
+      "pt": "As viagens passam de 600 para 720 com 10 e 12 visitas, respectivamente. O custo por visita continua em 60. Mostre as visitas extras no gráfico.",
+      "es": "Los gastos pasan de 600 a 720 con 10 y 12 visitas. Cada visita sigue costando 60. Muestra las visitas adicionales en el gráfico.",
+      "fr": "Les frais passent de 600 à 720 pour 10 puis 12 visites. Le coût reste à 60 par visite. Indiquez les visites supplémentaires sur le graphique.",
+      "de": "Die Reisekosten steigen von 600 auf 720 bei 10 bzw. 12 Einsätzen. Je Einsatz bleiben es 60. Zeigen Sie die zusätzlichen Einsätze im Diagramm."
+    }
+  },
+  "voice": {
+    "name": {
+      "en": "A bilingual service note",
+      "pt": "Nota de atendimento bilíngue",
+      "es": "Nota de servicio bilingüe",
+      "fr": "Compte rendu bilingue",
+      "de": "Zweisprachige Einsatznotiz"
+    },
+    "steps": {
+      "ai-audio-engine": {
+        "en": "Prepare a clean copy of a fictional voice note.",
+        "pt": "Prepare uma cópia sem ruído de uma gravação fictícia.",
+        "es": "Prepara una copia limpia de una nota de voz ficticia.",
+        "fr": "Préparez une copie nettoyée d’un enregistrement fictif.",
+        "de": "Bereiten Sie eine rauschärmere Kopie einer fiktiven Sprachnotiz vor."
+      },
+      "ai-audio-transcriber": {
+        "en": "Separate the speakers and mark uncertain words in the transcript.",
+        "pt": "Separe os interlocutores e marque palavras incertas na transcrição.",
+        "es": "Distingue a los hablantes y marca las palabras dudosas.",
+        "fr": "Distinguez les intervenants et signalez les mots incertains.",
+        "de": "Unterscheiden Sie die Sprecher und kennzeichnen Sie unsichere Wörter im Transkript."
+      },
+      "ai-content-translator": {
+        "en": "Preserve the speaker’s intent, model numbers and units in translation.",
+        "pt": "Preserve a intenção de quem fala, os códigos de modelo e as unidades ao traduzir.",
+        "es": "Conserva la intención del hablante, los códigos de modelo y las unidades al traducir.",
+        "fr": "Préservez l’intention, les références et les unités lors de la traduction.",
+        "de": "Behalten Sie bei der Übersetzung Aussage, Modellnummern und Einheiten bei."
+      }
+    },
+    "result": {
+      "en": "The technician said “fifteen”, but the transcript says “fifty”. Confirm the quantity against the parts list before translating the note.",
+      "pt": "O técnico disse “quinze”, mas a transcrição registra “cinquenta”. Confira a quantidade na lista de peças antes de traduzir.",
+      "es": "El técnico dijo «quince», pero la transcripción indica «cincuenta». Comprueba la lista de piezas antes de traducir.",
+      "fr": "Le technicien a dit « quinze », la transcription indique « cinquante ». Vérifiez la quantité dans la liste des pièces avant de traduire.",
+      "de": "Der Techniker sagte „fünfzehn“, im Text steht „fünfzig“. Prüfen Sie die Stückzahl vor der Übersetzung anhand der Teileliste."
+    }
+  },
+  "media": {
+    "name": {
+      "en": "Provenance of illustrations",
+      "pt": "Origem das ilustrações",
+      "es": "Origen de las ilustraciones",
+      "fr": "Origine des illustrations",
+      "de": "Herkunft von Illustrationen"
+    },
+    "steps": {
+      "ai-avatar-generator": {
+        "en": "Design a fictional presenter for a training guide.",
+        "pt": "Crie um apresentador fictício para um guia de treinamento.",
+        "es": "Crea un presentador ficticio para una guía de formación.",
+        "fr": "Concevez un présentateur fictif pour une formation.",
+        "de": "Entwerfen Sie eine fiktive Figur für eine Schulung."
+      },
+      "ai-image-generator": {
+        "en": "Create a matching illustration and record how it was made.",
+        "pt": "Crie uma ilustração correspondente e registre como ela foi feita.",
+        "es": "Crea una ilustración a juego y documenta su origen.",
+        "fr": "Créez une illustration assortie et documentez sa création.",
+        "de": "Erstellen Sie eine passende Illustration und halten Sie die Entstehung fest."
+      },
+      "ai-deepfake-detector": {
+        "en": "Compare the detection result with known source material.",
+        "pt": "Compare o resultado da detecção com o material de origem conhecida.",
+        "es": "Compara la detección con material de origen conocido.",
+        "fr": "Comparez le résultat de détection à des fichiers d’origine connue.",
+        "de": "Vergleichen Sie das Prüfergebnis mit Material bekannter Herkunft."
+      }
+    },
+    "result": {
+      "en": "The detector misses a generated portrait. Keep the illustration label and record the missed detection with the original file.",
+      "pt": "O detector deixa passar um retrato gerado. Mantenha a indicação de ilustração e registre a falha junto ao arquivo original.",
+      "es": "El detector omite un retrato generado. Conserva la etiqueta de ilustración y registra el fallo junto al original.",
+      "fr": "Le détecteur manque un portrait généré. Conservez la mention « illustration » et notez l’erreur avec le fichier source.",
+      "de": "Das System erkennt ein erzeugtes Porträt nicht. Behalten Sie die Kennzeichnung als Illustration bei und vermerken Sie den Fehler beim Original."
+    }
+  },
+  "publishing": {
+    "name": {
+      "en": "Comparing two captions",
+      "pt": "Comparação de duas legendas",
+      "es": "Comparación de dos textos",
+      "fr": "Comparaison de deux légendes",
+      "de": "Zwei Bildtexte vergleichen"
+    },
+    "steps": {
+      "ai-caption-generator": {
+        "en": "Draft two captions for the same service announcement.",
+        "pt": "Redija duas legendas para o mesmo anúncio de serviço.",
+        "es": "Redacta dos textos para el mismo anuncio de servicio.",
+        "fr": "Rédigez deux légendes pour la même annonce de service.",
+        "de": "Entwerfen Sie zwei Bildtexte für dieselbe Serviceankündigung."
+      },
+      "ai-caption-optimizer": {
+        "en": "Compare responses per view for both versions.",
+        "pt": "Compare respostas por visualização nas duas versões.",
+        "es": "Compara las respuestas por visualización en ambas versiones.",
+        "fr": "Comparez les réponses par vue des deux versions.",
+        "de": "Vergleichen Sie die Antworten pro Aufruf beider Varianten."
+      },
+      "ai-social-manager": {
+        "en": "Schedule comparable time slots and record the audience reached.",
+        "pt": "Planeje horários comparáveis e registre o público alcançado.",
+        "es": "Programa horarios comparables y registra el público alcanzado.",
+        "fr": "Prévoyez des créneaux comparables et notez l’audience atteinte.",
+        "de": "Planen Sie vergleichbare Zeitfenster und erfassen Sie die Reichweite."
+      }
+    },
+    "result": {
+      "en": "A gets 8 replies in 200 views. B gets 6 in 100. B leads by rate, 6% versus 4%. Repeat the test with similar audiences.",
+      "pt": "A recebe 8 respostas em 200 visualizações. B recebe 6 em 100. A taxa de B é maior, 6% contra 4%. Repita com públicos semelhantes.",
+      "es": "A recibe 8 respuestas en 200 vistas y B recibe 6 en 100. B logra un 6% frente al 4%. Repite la prueba con públicos similares.",
+      "fr": "A obtient 8 réponses en 200 vues, B en obtient 6 en 100 vues. B atteint 6 % contre 4 %. Répétez avec des publics similaires.",
+      "de": "A erhält 8 Antworten bei 200 Aufrufen, B bekommt 6 bei 100. B liegt mit 6 % vor 4 %. Wiederholen Sie den Test mit vergleichbaren Zielgruppen."
+    }
+  },
+  "store": {
+    "name": {
+      "en": "Stock before checkout",
+      "pt": "Estoque antes da compra",
+      "es": "Existencias antes de la compra",
+      "fr": "Stock avant commande",
+      "de": "Bestand vor dem Kauf"
+    },
+    "steps": {
+      "ai-retail-suite": {
+        "en": "Reconcile shop stock with units reserved for pickup.",
+        "pt": "Concilie o estoque da loja com as reservas para retirada.",
+        "es": "Contrasta las existencias con las reservas para recogida.",
+        "fr": "Rapprochez le stock des réservations en magasin.",
+        "de": "Gleichen Sie den Lagerbestand mit reservierten Abholungen ab."
+      },
+      "ai-e-commerce": {
+        "en": "Check the quantity that the online store can offer.",
+        "pt": "Confira a quantidade que a loja virtual pode oferecer.",
+        "es": "Comprueba la cantidad que puede ofrecer la tienda.",
+        "fr": "Vérifiez la quantité disponible à la vente en ligne.",
+        "de": "Prüfen Sie die im Onlineshop verfügbare Menge."
+      },
+      "ai-ecommerce-optimizer": {
+        "en": "Review product suggestions when stock runs low.",
+        "pt": "Revise as sugestões de produtos quando o estoque baixar.",
+        "es": "Revisa las sugerencias si quedan pocas unidades.",
+        "fr": "Revoyez les suggestions en cas de stock faible.",
+        "de": "Prüfen Sie Empfehlungen bei knappem Bestand."
+      }
+    },
+    "result": {
+      "en": "Of 12 adapters, 9 are reserved. Only 3 are available. A request for 4 needs another source or a revised date.",
+      "pt": "De 12 adaptadores, 9 estão reservados. Sobram 3. Para entregar 4, procure outra fonte ou revise a data.",
+      "es": "De 12 adaptadores hay 9 reservados. Quedan 3. Para entregar 4 hace falta otra fuente o una nueva fecha.",
+      "fr": "Sur 12 adaptateurs, 9 sont réservés. Il en reste 3. Pour en livrer 4, cherchez une autre source ou revoyez la date.",
+      "de": "Von 12 Adaptern sind 9 reserviert. Es bleiben 3. Für 4 Stück brauchen Sie eine andere Quelle oder einen neuen Termin."
+    }
+  },
+  "routine": {
+    "name": {
+      "en": "A weekly cooking goal",
+      "pt": "Meta semanal de cozinha",
+      "es": "Objetivo semanal de cocina",
+      "fr": "Objectif de cuisine hebdomadaire",
+      "de": "Wöchentliches Kochziel"
+    },
+    "steps": {
+      "ai-coach": {
+        "en": "Turn a personal goal into a weekly plan.",
+        "pt": "Transforme uma meta pessoal em um plano semanal.",
+        "es": "Convierte una meta personal en un plan semanal.",
+        "fr": "Transformez un objectif personnel en programme hebdomadaire.",
+        "de": "Übersetzen Sie ein persönliches Ziel in einen Wochenplan."
+      },
+      "ai-recipe-generator": {
+        "en": "Adjust a recipe to the number of portions planned.",
+        "pt": "Ajuste a receita ao número de porções planejadas.",
+        "es": "Adapta la receta al número de raciones previstas.",
+        "fr": "Adaptez une recette au nombre de portions prévu.",
+        "de": "Passen Sie ein Rezept an die geplante Portionszahl an."
+      },
+      "ai-health-tracker": {
+        "en": "Distinguish missing entries from days with no activity.",
+        "pt": "Diferencie registros ausentes de dias sem atividade.",
+        "es": "Distingue los registros ausentes de los días sin actividad.",
+        "fr": "Distinguez les jours sans saisie des jours sans activité.",
+        "de": "Unterscheiden Sie fehlende Einträge von Tagen ohne Aktivität."
+      }
+    },
+    "result": {
+      "en": "Three dinners are planned. Two are logged and Friday is blank. Record two confirmed dinners and one unknown.",
+      "pt": "Há três jantares previstos. Dois foram registrados e a sexta está em branco. Marque dois confirmados e um sem informação.",
+      "es": "Hay tres cenas previstas. Dos están registradas y el viernes está vacío. Anota dos confirmadas y una sin datos.",
+      "fr": "Trois dîners sont prévus. Deux sont saisis, vendredi reste vide. Comptez deux dîners confirmés et un inconnu.",
+      "de": "Drei Abendessen sind geplant. Zwei sind erfasst, der Freitag ist leer. Vermerken Sie zwei bestätigte Essen und einen offenen Eintrag."
+    }
+  },
+  "quotes": {
+    "name": {
+      "en": "Checking price snapshots",
+      "pt": "Conferência de cotações",
+      "es": "Comprobación de cotizaciones",
+      "fr": "Vérification de relevés de prix",
+      "de": "Kursstände prüfen"
+    },
+    "steps": {
+      "ai-crypto-tracker": {
+        "en": "Record the time and unit of a fictional quote.",
+        "pt": "Registre o horário e a unidade de uma cotação fictícia.",
+        "es": "Registra la hora y la unidad de una cotización ficticia.",
+        "fr": "Notez l’heure et l’unité d’un cours fictif.",
+        "de": "Erfassen Sie Zeit und Einheit eines fiktiven Kurses."
+      },
+      "ai-arbitrage-finder": {
+        "en": "Compare quotes from the same observation window.",
+        "pt": "Compare cotações do mesmo intervalo.",
+        "es": "Compara cotizaciones del mismo intervalo.",
+        "fr": "Comparez des prix relevés sur la même période.",
+        "de": "Vergleichen Sie Kurse aus demselben Zeitfenster."
+      },
+      "ai-crypto-arbitrage": {
+        "en": "Check whether two venues use the same trading pair.",
+        "pt": "Confira se as duas plataformas usam o mesmo par de negociação.",
+        "es": "Verifica que las plataformas usen el mismo par.",
+        "fr": "Vérifiez que les plateformes utilisent la même paire.",
+        "de": "Prüfen Sie, ob beide Handelsplätze dasselbe Paar ausweisen."
+      },
+      "ai-blockchain-ai": {
+        "en": "Check the time of the recorded event against the source.",
+        "pt": "Confira o horário do evento registrado na fonte.",
+        "es": "Contrasta la hora del evento con la fuente.",
+        "fr": "Vérifiez l’heure de l’événement à la source.",
+        "de": "Vergleichen Sie die Ereigniszeit mit der Quelle."
+      }
+    },
+    "result": {
+      "en": "One feed updates at 10:00 and another at 10:15. Mark the times as different and collect a synchronized sample before comparing values.",
+      "pt": "Uma fonte atualiza às 10h e outra às 10h15. Marque a diferença de horário e colete uma amostra simultânea para comparar valores.",
+      "es": "Una fuente se actualiza a las 10 y otra a las 10:15. Registra el desfase y toma una muestra simultánea antes de comparar valores.",
+      "fr": "Une source se met à jour à 10 h et l’autre à 10 h 15. Notez le décalage et relevez les prix au même instant avant de les comparer.",
+      "de": "Eine Quelle aktualisiert um 10 Uhr, die andere um 10.15 Uhr. Vermerken Sie den Versatz und erfassen Sie zeitgleiche Werte zum Vergleich."
+    }
+  },
+  "property": {
+    "name": {
+      "en": "Comparable listings",
+      "pt": "Imóveis comparáveis",
+      "es": "Inmuebles comparables",
+      "fr": "Annonces comparables",
+      "de": "Vergleichbare Immobilien"
+    },
+    "steps": {
+      "ai-deep-research": {
+        "en": "Cross-check a listing against independent sources.",
+        "pt": "Confira o anúncio em fontes independentes.",
+        "es": "Contrasta el anuncio con fuentes independientes.",
+        "fr": "Recoupez l’annonce avec des sources indépendantes.",
+        "de": "Prüfen Sie ein Inserat anhand unabhängiger Quellen."
+      },
+      "ai-real-estate-hub": {
+        "en": "Group listings by area, date and property type.",
+        "pt": "Agrupe anúncios por região, data e tipo de imóvel.",
+        "es": "Agrupa anuncios por zona, fecha y tipo de inmueble.",
+        "fr": "Regroupez les annonces par quartier, date et type de bien.",
+        "de": "Gruppieren Sie Inserate nach Lage, Datum und Objektart."
+      },
+      "ai-real-estate-valuer": {
+        "en": "Check which floor area is used in the comparison.",
+        "pt": "Verifique qual área foi usada na comparação.",
+        "es": "Verifica qué superficie se usó en la comparación.",
+        "fr": "Vérifiez la surface retenue pour la comparaison.",
+        "de": "Prüfen Sie, welche Fläche dem Vergleich zugrunde liegt."
+      }
+    },
+    "result": {
+      "en": "Two ads show 90 m². One includes a 15 m² terrace. Compare the indoor areas of 75 and 90 m² separately.",
+      "pt": "Dois anúncios indicam 90 m². Um inclui 15 m² de terraço. Compare as áreas internas de 75 e 90 m² separadamente.",
+      "es": "Dos anuncios indican 90 m². Uno incluye 15 m² de terraza. Compara por separado las superficies interiores de 75 y 90 m².",
+      "fr": "Deux annonces indiquent 90 m². L’une inclut une terrasse de 15 m². Distinguez les surfaces intérieures de 75 et 90 m².",
+      "de": "Zwei Anzeigen nennen 90 m². Eine schließt 15 m² Terrasse ein. Vergleichen Sie die Innenflächen von 75 und 90 m² getrennt."
+    }
+  },
+  "training": {
+    "name": {
+      "en": "A practical skills check",
+      "pt": "Avaliação prática da equipe",
+      "es": "Evaluación práctica del equipo",
+      "fr": "Évaluation pratique de l’équipe",
+      "de": "Praktischer Kompetenztest"
+    },
+    "steps": {
+      "ai-assessment-engine": {
+        "en": "Choose an observable task and define how to score it.",
+        "pt": "Escolha uma tarefa observável e defina o critério de pontuação.",
+        "es": "Elige una tarea observable y define cómo puntuarla.",
+        "fr": "Choisissez une tâche observable et fixez le barème.",
+        "de": "Wählen Sie eine beobachtbare Aufgabe und legen Sie die Bewertung fest."
+      },
+      "skills-gap-analyzer": {
+        "en": "Compare the required skill with the demonstration.",
+        "pt": "Compare a habilidade exigida com a demonstração.",
+        "es": "Compara la habilidad exigida con la demostración.",
+        "fr": "Comparez la compétence attendue à la démonstration.",
+        "de": "Vergleichen Sie Anforderung und Vorführung."
+      },
+      "ai-education-platform": {
+        "en": "Assign a short lesson and repeat the exercise.",
+        "pt": "Indique uma aula curta e repita o exercício.",
+        "es": "Asigna una lección breve y repite el ejercicio.",
+        "fr": "Proposez une courte leçon et répétez l’exercice.",
+        "de": "Weisen Sie eine kurze Lektion zu und wiederholen Sie die Übung."
+      }
+    },
+    "result": {
+      "en": "Four of five reports omit the serial number. Show a completed report, then check five new reports for the same field.",
+      "pt": "Quatro de cinco laudos omitem o número de série. Mostre um laudo preenchido e confira o campo em cinco novos laudos.",
+      "es": "Cuatro de cinco informes omiten el número de serie. Muestra un informe completo y revisa el campo en cinco nuevos informes.",
+      "fr": "Quatre rapports sur cinq omettent le numéro de série. Montrez un rapport complet puis contrôlez ce champ dans cinq nouveaux rapports.",
+      "de": "Vier von fünf Berichten enthalten keine Seriennummer. Zeigen Sie ein vollständiges Beispiel und prüfen Sie das Feld in fünf neuen Berichten."
+    }
+  },
+  "crew": {
+    "name": {
+      "en": "Field team coverage",
+      "pt": "Cobertura da equipe de campo",
+      "es": "Cobertura del equipo de campo",
+      "fr": "Couverture des interventions",
+      "de": "Einsatzplanung im Außendienst"
+    },
+    "steps": {
+      "skills-matrix-ai": {
+        "en": "List the technicians qualified for each site.",
+        "pt": "Liste os técnicos habilitados para cada unidade.",
+        "es": "Enumera los técnicos habilitados para cada sede.",
+        "fr": "Recensez les techniciens qualifiés pour chaque site.",
+        "de": "Ermitteln Sie die qualifizierten Fachkräfte je Standort."
+      },
+      "workforce-capacity-planner": {
+        "en": "Deduct existing commitments from available hours.",
+        "pt": "Desconte das horas disponíveis os compromissos já assumidos.",
+        "es": "Resta de las horas disponibles los compromisos existentes.",
+        "fr": "Déduisez les engagements pris des heures disponibles.",
+        "de": "Ziehen Sie bereits gebuchte Zeiten von den verfügbaren Stunden ab."
+      },
+      "shift-scheduler-ai": {
+        "en": "Check that each shift has a qualified backup.",
+        "pt": "Confira se cada turno tem um substituto habilitado.",
+        "es": "Verifica que cada turno tenga un suplente cualificado.",
+        "fr": "Vérifiez qu’un suppléant qualifié est prévu par équipe.",
+        "de": "Prüfen Sie die qualifizierte Vertretung je Schicht."
+      }
+    },
+    "result": {
+      "en": "Two sites need a technician at 9 am. Only one of three technicians has access to both. Reserve that person for the restricted site and confirm access for the other visit.",
+      "pt": "Dois locais precisam de técnico às 9h. Só um dos três tem acesso a ambos. Reserve esse técnico para o local restrito e confirme o acesso para a outra visita.",
+      "es": "Dos sedes necesitan un técnico a las 9. Solo uno de tres tiene acceso a ambas. Resérvalo para la sede restringida y confirma el acceso para la otra visita.",
+      "fr": "Deux sites demandent un technicien à 9 h. Un seul des trois accède aux deux. Réservez-le au site restreint et vérifiez l’accès pour l’autre visite.",
+      "de": "Zwei Standorte brauchen um 9 Uhr Hilfe. Nur eine von drei Fachkräften hat Zugang zu beiden. Planen Sie diese für den gesperrten Bereich ein und prüfen Sie den Zugang am anderen Standort."
+    }
+  },
+  "line": {
+    "name": {
+      "en": "A production stop",
+      "pt": "Parada de produção",
+      "es": "Parada de producción",
+      "fr": "Arrêt de production",
+      "de": "Produktionsstopp"
+    },
+    "steps": {
+      "quality-vision-inspector": {
+        "en": "Compare flagged images with inspected parts.",
+        "pt": "Compare as imagens sinalizadas com as peças inspecionadas.",
+        "es": "Compara las imágenes marcadas con las piezas inspeccionadas.",
+        "fr": "Comparez les images signalées aux pièces contrôlées.",
+        "de": "Vergleichen Sie markierte Bilder mit geprüften Teilen."
+      },
+      "predictive-maintenance-ai": {
+        "en": "Check sensor trends for the same time window.",
+        "pt": "Confira as tendências dos sensores no mesmo intervalo.",
+        "es": "Revisa las tendencias de los sensores en el mismo intervalo.",
+        "fr": "Examinez les mesures des capteurs sur la même période.",
+        "de": "Prüfen Sie die Sensordaten im gleichen Zeitraum."
+      },
+      "production-schedule-ai": {
+        "en": "Recalculate line capacity after an inspection stop.",
+        "pt": "Recalcule a capacidade da linha após a parada para inspeção.",
+        "es": "Recalcula la capacidad tras la parada de inspección.",
+        "fr": "Recalculez la capacité après l’arrêt pour inspection.",
+        "de": "Berechnen Sie die Kapazität nach dem Prüfstopp neu."
+      }
+    },
+    "result": {
+      "en": "At 60 units per hour, a 20-minute stop removes 20 units of planned capacity. Recheck the delivery date before releasing the next batch.",
+      "pt": "A 60 unidades por hora, uma parada de 20 minutos reduz a capacidade prevista em 20 unidades. Confira o prazo antes de liberar o próximo lote.",
+      "es": "A 60 unidades por hora, una parada de 20 minutos reduce en 20 unidades la capacidad prevista. Revisa el plazo antes de liberar el siguiente lote.",
+      "fr": "À 60 unités par heure, un arrêt de 20 minutes réduit la capacité prévue de 20 unités. Revoyez le délai avant de lancer le lot suivant.",
+      "de": "Bei 60 Stück pro Stunde sinkt die geplante Kapazität durch 20 Minuten Stillstand um 20 Stück. Prüfen Sie den Liefertermin vor der nächsten Charge."
+    }
+  },
+  "window": {
+    "name": {
+      "en": "A delayed spare part",
+      "pt": "Atraso de peça de reposição",
+      "es": "Retraso de un repuesto",
+      "fr": "Retard d’une pièce",
+      "de": "Verspätetes Ersatzteil"
+    },
+    "steps": {
+      "ai-logistics-suite": {
+        "en": "Compare the delivery estimate with site access hours.",
+        "pt": "Compare a previsão de entrega com o horário de acesso ao local.",
+        "es": "Compara la entrega prevista con el horario de acceso.",
+        "fr": "Comparez la livraison prévue aux horaires d’accès.",
+        "de": "Vergleichen Sie den Liefertermin mit den Zutrittszeiten."
+      },
+      "ai-automated-booking": {
+        "en": "Offer a new slot after the part arrives.",
+        "pt": "Proponha um novo horário após a chegada da peça.",
+        "es": "Propón otro horario tras la llegada del repuesto.",
+        "fr": "Proposez un nouveau créneau après réception de la pièce.",
+        "de": "Schlagen Sie nach Eingang des Teils einen neuen Termin vor."
+      },
+      "report-scheduler-ai": {
+        "en": "Set a time for the next status report and name its recipients.",
+        "pt": "Defina o horário do próximo boletim e quem deve recebê-lo.",
+        "es": "Define la hora y los destinatarios del próximo informe.",
+        "fr": "Fixez l’heure et les destinataires du prochain bilan.",
+        "de": "Legen Sie Zeitpunkt und Empfänger des nächsten Berichts fest."
+      }
+    },
+    "result": {
+      "en": "The site closes at 17:00. A part arrives at 16:30 and the job takes 45 minutes. Report the 15-minute gap and request a new window.",
+      "pt": "O local fecha às 17h. A peça chega às 16h30 e o serviço leva 45 minutos. Informe que faltam 15 minutos e solicite outra janela.",
+      "es": "La sede cierra a las 17 h. El repuesto llega a las 16:30 y el trabajo dura 45 minutos. Informa de los 15 minutos que faltan y pide otro horario.",
+      "fr": "Le site ferme à 17 h. La pièce arrive à 16 h 30 et le travail dure 45 minutes. Signalez les 15 minutes manquantes et demandez un autre créneau.",
+      "de": "Der Standort schließt um 17 Uhr. Das Teil kommt um 16.30 Uhr, die Arbeit dauert 45 Minuten. Melden Sie die fehlenden 15 Minuten und bitten Sie um einen neuen Termin."
+    }
+  },
+  "restore": {
+    "name": {
+      "en": "A recovery drill",
+      "pt": "Teste de recuperação",
+      "es": "Prueba de recuperación",
+      "fr": "Exercice de restauration",
+      "de": "Wiederherstellungstest"
+    },
+    "steps": {
+      "incident-timeline-builder": {
+        "en": "Put the outage and recovery events in order.",
+        "pt": "Ordene os eventos de indisponibilidade e recuperação.",
+        "es": "Ordena los eventos de caída y recuperación.",
+        "fr": "Classez les événements de panne et de reprise.",
+        "de": "Ordnen Sie Ausfall und Wiederanlauf zeitlich ein."
+      },
+      "ai-backup-recovery": {
+        "en": "Compare the restored copy with the target recovery point.",
+        "pt": "Compare a cópia restaurada com o ponto de recuperação desejado.",
+        "es": "Compara la copia restaurada con el punto de recuperación previsto.",
+        "fr": "Comparez la copie restaurée au point de reprise visé.",
+        "de": "Vergleichen Sie die wiederhergestellte Kopie mit dem Zielzeitpunkt."
+      },
+      "data-quality-watchdog": {
+        "en": "Check restored records for missing fields and unexpected totals.",
+        "pt": "Confira campos ausentes e totais inesperados nos registros restaurados.",
+        "es": "Revisa campos ausentes y totales inesperados en los datos restaurados.",
+        "fr": "Vérifiez les champs manquants et les totaux inattendus après restauration.",
+        "de": "Prüfen Sie die wiederhergestellten Daten auf Lücken und unerwartete Summen."
+      }
+    },
+    "result": {
+      "en": "The service restarts in 20 minutes, but 8 of 500 records are missing. Record both results and reconcile the eight records before closing the drill.",
+      "pt": "O serviço volta em 20 minutos, mas faltam 8 de 500 registros. Anote os dois resultados e reconcilie os oito registros antes de encerrar o teste.",
+      "es": "El servicio vuelve en 20 minutos, pero faltan 8 de 500 registros. Anota ambos resultados y concilia los ocho registros antes de cerrar la prueba.",
+      "fr": "Le service revient en 20 minutes, mais il manque 8 fiches sur 500. Notez les deux résultats et vérifiez les huit fiches avant de clore l’exercice.",
+      "de": "Der Dienst läuft nach 20 Minuten wieder, aber 8 von 500 Datensätzen fehlen. Halten Sie beides fest und klären Sie die acht Fälle vor Abschluss des Tests."
+    }
+  }
+}

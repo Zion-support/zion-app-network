@@ -589,10 +589,30 @@
     }
    },
    {
-    "base": {
-     "url": "/report-scheduler-ai/",
+    "en": {
+     "url": "/zion-app-network/brief/en/report-scheduler-ai.html",
      "name": "Report Scheduler AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/report-scheduler-ai.html",
+     "name": "Agendamento de relatórios",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/report-scheduler-ai.html",
+     "name": "Programación de informes",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/report-scheduler-ai.html",
+     "name": "Planification des rapports",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/report-scheduler-ai.html",
+     "name": "Berichtsplanung",
+     "lang": "de"
     }
    },
    {
@@ -2258,10 +2278,30 @@
     }
    },
    {
-    "base": {
-     "url": "/skills-gap-analyzer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/skills-gap-analyzer.html",
      "name": "Skills Gap Analyzer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/skills-gap-analyzer.html",
+     "name": "Lacunas de competências",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/skills-gap-analyzer.html",
+     "name": "Brechas de competencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/skills-gap-analyzer.html",
+     "name": "Écarts de compétences",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/skills-gap-analyzer.html",
+     "name": "Kompetenzlücken",
+     "lang": "de"
     }
    },
    {
@@ -2911,10 +2951,30 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/ai-retail-suite/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-retail-suite.html",
      "name": "AI Retail & E-commerce Suite",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-retail-suite.html",
+     "name": "Varejo e comércio eletrônico",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-retail-suite.html",
+     "name": "Comercio minorista y electrónico",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-retail-suite.html",
+     "name": "Commerce de détail et en ligne",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-retail-suite.html",
+     "name": "Einzelhandel und E-Commerce",
+     "lang": "de"
     }
    },
    {
@@ -2999,10 +3059,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-logistics-suite/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-logistics-suite.html",
      "name": "AI Logistics & Transportation Suite",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-logistics-suite.html",
+     "name": "Logística e transporte",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-logistics-suite.html",
+     "name": "Logística y transporte",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-logistics-suite.html",
+     "name": "Logistique et transport",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-logistics-suite.html",
+     "name": "Logistik und Transport",
+     "lang": "de"
     }
    },
    {
@@ -3772,10 +3852,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-assessment-engine/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-assessment-engine.html",
      "name": "AI Assessment Engine",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-assessment-engine.html",
+     "name": "Avaliação de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-assessment-engine.html",
+     "name": "Evaluación de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-assessment-engine.html",
+     "name": "Évaluation de l’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-assessment-engine.html",
+     "name": "KI-Bewertung",
+     "lang": "de"
     }
    },
    {
@@ -3813,10 +3913,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-backup-recovery/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-backup-recovery.html",
      "name": "AI Backup & Recovery",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-backup-recovery.html",
+     "name": "Backup e recuperação",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-backup-recovery.html",
+     "name": "Copias y recuperación",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-backup-recovery.html",
+     "name": "Sauvegarde et reprise",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-backup-recovery.html",
+     "name": "Sicherung und Wiederherstellung",
+     "lang": "de"
     }
    }
   ],
@@ -3857,10 +3977,30 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/skills-matrix-ai/",
+    "en": {
+     "url": "/zion-app-network/brief/en/skills-matrix-ai.html",
      "name": "Skills Matrix AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/skills-matrix-ai.html",
+     "name": "Matriz de competências",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/skills-matrix-ai.html",
+     "name": "Matriz de competencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/skills-matrix-ai.html",
+     "name": "Matrice des compétences",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/skills-matrix-ai.html",
+     "name": "Kompetenzmatrix",
+     "lang": "de"
     }
    },
    {
@@ -3892,10 +4032,30 @@
     }
    },
    {
-    "base": {
-     "url": "/workforce-capacity-planner/",
+    "en": {
+     "url": "/zion-app-network/brief/en/workforce-capacity-planner.html",
      "name": "Workforce Capacity Planner",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/workforce-capacity-planner.html",
+     "name": "Capacidade da equipe",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/workforce-capacity-planner.html",
+     "name": "Capacidad del equipo",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/workforce-capacity-planner.html",
+     "name": "Capacité de l’équipe",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/workforce-capacity-planner.html",
+     "name": "Teamkapazität",
+     "lang": "de"
     }
    },
    {
@@ -4157,24 +4317,84 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/production-schedule-ai/",
+    "en": {
+     "url": "/zion-app-network/brief/en/production-schedule-ai.html",
      "name": "Production Schedule AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/production-schedule-ai.html",
+     "name": "Programação da produção",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/production-schedule-ai.html",
+     "name": "Programación de producción",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/production-schedule-ai.html",
+     "name": "Planification de production",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/production-schedule-ai.html",
+     "name": "Produktionsplanung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/quality-vision-inspector/",
+    "en": {
+     "url": "/zion-app-network/brief/en/quality-vision-inspector.html",
      "name": "Quality Vision Inspector",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/quality-vision-inspector.html",
+     "name": "Inspeção visual de qualidade",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/quality-vision-inspector.html",
+     "name": "Inspección visual de calidad",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/quality-vision-inspector.html",
+     "name": "Contrôle qualité visuel",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/quality-vision-inspector.html",
+     "name": "Visuelle Qualitätsprüfung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/predictive-maintenance-ai/",
+    "en": {
+     "url": "/zion-app-network/brief/en/predictive-maintenance-ai.html",
      "name": "Predictive Maintenance AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/predictive-maintenance-ai.html",
+     "name": "Manutenção preditiva",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/predictive-maintenance-ai.html",
+     "name": "Mantenimiento predictivo",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/predictive-maintenance-ai.html",
+     "name": "Maintenance prédictive",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/predictive-maintenance-ai.html",
+     "name": "Vorausschauende Wartung",
+     "lang": "de"
     }
    },
    {
@@ -4595,10 +4815,30 @@
     }
    },
    {
-    "base": {
-     "url": "/incident-timeline-builder/",
+    "en": {
+     "url": "/zion-app-network/brief/en/incident-timeline-builder.html",
      "name": "Incident Timeline Builder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/incident-timeline-builder.html",
+     "name": "Cronologia do incidente",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/incident-timeline-builder.html",
+     "name": "Cronología del incidente",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/incident-timeline-builder.html",
+     "name": "Chronologie de l’incident",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/incident-timeline-builder.html",
+     "name": "Störungsverlauf",
+     "lang": "de"
     }
    },
    {
@@ -5045,24 +5285,84 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/ai-assessment-engine/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-assessment-engine.html",
      "name": "AI Assessment Engine",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-assessment-engine.html",
+     "name": "Avaliação de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-assessment-engine.html",
+     "name": "Evaluación de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-assessment-engine.html",
+     "name": "Évaluation de l’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-assessment-engine.html",
+     "name": "KI-Bewertung",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-automated-booking/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-automated-booking.html",
      "name": "AI Automated Booking",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-automated-booking.html",
+     "name": "Reservas automáticas",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-automated-booking.html",
+     "name": "Reservas automáticas",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-automated-booking.html",
+     "name": "Réservations automatiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-automated-booking.html",
+     "name": "Automatische Buchungen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-backup-recovery/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-backup-recovery.html",
      "name": "AI Backup & Recovery",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-backup-recovery.html",
+     "name": "Backup e recuperação",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-backup-recovery.html",
+     "name": "Copias y recuperación",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-backup-recovery.html",
+     "name": "Sauvegarde et reprise",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-backup-recovery.html",
+     "name": "Sicherung und Wiederherstellung",
+     "lang": "de"
     }
    },
    {
@@ -5107,10 +5407,30 @@
     }
    },
    {
-    "base": {
-     "url": "/report-scheduler-ai/",
+    "en": {
+     "url": "/zion-app-network/brief/en/report-scheduler-ai.html",
      "name": "Report Scheduler AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/report-scheduler-ai.html",
+     "name": "Agendamento de relatórios",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/report-scheduler-ai.html",
+     "name": "Programación de informes",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/report-scheduler-ai.html",
+     "name": "Planification des rapports",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/report-scheduler-ai.html",
+     "name": "Berichtsplanung",
+     "lang": "de"
     }
    },
    {
@@ -5683,10 +6003,30 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/shift-scheduler-ai/",
+    "en": {
+     "url": "/zion-app-network/brief/en/shift-scheduler-ai.html",
      "name": "Zion Shift Scheduler AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/shift-scheduler-ai.html",
+     "name": "Escala de turnos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/shift-scheduler-ai.html",
+     "name": "Planificación de turnos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/shift-scheduler-ai.html",
+     "name": "Planning des équipes",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/shift-scheduler-ai.html",
+     "name": "Schichtplanung",
+     "lang": "de"
     }
    },
    {
@@ -5718,10 +6058,30 @@
     }
    },
    {
-    "base": {
-     "url": "/skills-gap-analyzer/",
+    "en": {
+     "url": "/zion-app-network/brief/en/skills-gap-analyzer.html",
      "name": "Skills Gap Analyzer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/skills-gap-analyzer.html",
+     "name": "Lacunas de competências",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/skills-gap-analyzer.html",
+     "name": "Brechas de competencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/skills-gap-analyzer.html",
+     "name": "Écarts de compétences",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/skills-gap-analyzer.html",
+     "name": "Kompetenzlücken",
+     "lang": "de"
     }
    }
   ],
@@ -5812,10 +6172,30 @@
     }
    },
    {
-    "base": {
-     "url": "/data-quality-watchdog/",
+    "en": {
+     "url": "/zion-app-network/brief/en/data-quality-watchdog.html",
      "name": "Data Quality Watchdog",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/data-quality-watchdog.html",
+     "name": "Alertas de qualidade de dados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/data-quality-watchdog.html",
+     "name": "Alertas de calidad de datos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/data-quality-watchdog.html",
+     "name": "Alertes qualité des données",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/data-quality-watchdog.html",
+     "name": "Datenqualitätswarnungen",
+     "lang": "de"
     }
    }
   ],
@@ -5856,10 +6236,30 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/data-quality-watchdog/",
+    "en": {
+     "url": "/zion-app-network/brief/en/data-quality-watchdog.html",
      "name": "Data Quality Watchdog",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/data-quality-watchdog.html",
+     "name": "Alertas de qualidade de dados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/data-quality-watchdog.html",
+     "name": "Alertas de calidad de datos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/data-quality-watchdog.html",
+     "name": "Alertes qualité des données",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/data-quality-watchdog.html",
+     "name": "Datenqualitätswarnungen",
+     "lang": "de"
     }
    },
    {
@@ -6243,10 +6643,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-fraud-prevention/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-fraud-prevention.html",
      "name": "AI Fraud Prevention",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-fraud-prevention.html",
+     "name": "Prevenção a fraudes",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-fraud-prevention.html",
+     "name": "Prevención de fraude",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-fraud-prevention.html",
+     "name": "Prévention de la fraude",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-fraud-prevention.html",
+     "name": "Betrugsprävention",
+     "lang": "de"
     }
    },
    {
@@ -7370,10 +7790,30 @@
   },
   "projects": [
    {
-    "base": {
-     "url": "/data-quality-watchdog/",
+    "en": {
+     "url": "/zion-app-network/brief/en/data-quality-watchdog.html",
      "name": "Data Quality Watchdog",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/data-quality-watchdog.html",
+     "name": "Alertas de qualidade de dados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/data-quality-watchdog.html",
+     "name": "Alertas de calidad de datos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/data-quality-watchdog.html",
+     "name": "Alertes qualité des données",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/data-quality-watchdog.html",
+     "name": "Datenqualitätswarnungen",
+     "lang": "de"
     }
    },
    {
@@ -8692,10 +9132,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-fraud-prevention/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-fraud-prevention.html",
      "name": "AI Fraud Prevention",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-fraud-prevention.html",
+     "name": "Prevenção a fraudes",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-fraud-prevention.html",
+     "name": "Prevención de fraude",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-fraud-prevention.html",
+     "name": "Prévention de la fraude",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-fraud-prevention.html",
+     "name": "Betrugsprävention",
+     "lang": "de"
     }
    },
    {
@@ -8989,10 +9449,30 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-real-estate-hub/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-real-estate-hub.html",
      "name": "AI Real Estate Hub",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-real-estate-hub.html",
+     "name": "Mercado imobiliário",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-real-estate-hub.html",
+     "name": "Mercado inmobiliario",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-real-estate-hub.html",
+     "name": "Immobilier",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-real-estate-hub.html",
+     "name": "Immobilien",
+     "lang": "de"
     }
    },
    {
@@ -9010,17 +9490,57 @@
     }
    },
    {
-    "base": {
-     "url": "/ai-logistics-suite/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-logistics-suite.html",
      "name": "AI Logistics & Transportation Suite",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-logistics-suite.html",
+     "name": "Logística e transporte",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-logistics-suite.html",
+     "name": "Logística y transporte",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-logistics-suite.html",
+     "name": "Logistique et transport",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-logistics-suite.html",
+     "name": "Logistik und Transport",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/ai-retail-suite/",
+    "en": {
+     "url": "/zion-app-network/brief/en/ai-retail-suite.html",
      "name": "AI Retail & E-commerce Suite",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/ai-retail-suite.html",
+     "name": "Varejo e comércio eletrônico",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/ai-retail-suite.html",
+     "name": "Comercio minorista y electrónico",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/ai-retail-suite.html",
+     "name": "Commerce de détail et en ligne",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/ai-retail-suite.html",
+     "name": "Einzelhandel und E-Commerce",
+     "lang": "de"
     }
    }
   ],
@@ -9082,10 +9602,30 @@
     }
    },
    {
-    "base": {
-     "url": "/incident-timeline-builder/",
+    "en": {
+     "url": "/zion-app-network/brief/en/incident-timeline-builder.html",
      "name": "Incident Timeline Builder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/incident-timeline-builder.html",
+     "name": "Cronologia do incidente",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/incident-timeline-builder.html",
+     "name": "Cronología del incidente",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/incident-timeline-builder.html",
+     "name": "Chronologie de l’incident",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/incident-timeline-builder.html",
+     "name": "Störungsverlauf",
+     "lang": "de"
     }
    },
    {

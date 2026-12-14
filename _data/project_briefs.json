@@ -5,35 +5,60 @@
       "scope": "This is a planning guide. Use a fictional example to assess the idea before requesting a demonstration.",
       "exercise": "Try this task",
       "review": "What should I record?",
-      "evidence": "Save the sample, the result you expected and what you observed. If they differ, identify who will review the discrepancy before a pilot."
+      "evidence": "Save the sample, the result you expected and what you observed. If they differ, identify who will review the discrepancy before a pilot.",
+      "paths": "Work through a case",
+      "all": "Browse all cases",
+      "intro": "Choose a situation and open a step to see a worked example. Each guide links to the other steps. The cases use fictional data.",
+      "current": "Current step",
+      "pathTitle": "Steps in this case"
     },
     "pt": {
       "guide": "Guias de projetos",
       "scope": "Este guia ajuda a planejar um teste. Use dados fictícios para avaliar a ideia antes de pedir uma demonstração.",
       "exercise": "Experimente esta tarefa",
       "review": "O que devo registrar?",
-      "evidence": "Guarde a amostra, o resultado esperado e o que você observou. Se houver diferença, defina quem vai examiná-la antes de iniciar um piloto."
+      "evidence": "Guarde a amostra, o resultado esperado e o que você observou. Se houver diferença, defina quem vai examiná-la antes de iniciar um piloto.",
+      "paths": "Roteiros por tarefa",
+      "all": "Ver todos os roteiros",
+      "intro": "Escolha uma situação e abra uma etapa para ver o exemplo resolvido. Cada guia leva às outras etapas. Os casos usam dados fictícios.",
+      "current": "Etapa atual",
+      "pathTitle": "Etapas deste roteiro"
     },
     "es": {
       "guide": "Guías de proyectos",
       "scope": "Esta guía ayuda a planificar una prueba. Usa datos ficticios para evaluar la idea antes de pedir una demostración.",
       "exercise": "Prueba esta tarea",
       "review": "¿Qué debo registrar?",
-      "evidence": "Guarda la muestra, el resultado esperado y lo que observaste. Si difieren, indica quién revisará la diferencia antes de iniciar un piloto."
+      "evidence": "Guarda la muestra, el resultado esperado y lo que observaste. Si difieren, indica quién revisará la diferencia antes de iniciar un piloto.",
+      "paths": "Casos por tarea",
+      "all": "Ver todos los casos",
+      "intro": "Elige una situación y abre un paso para ver el ejemplo resuelto. Cada guía enlaza con los demás pasos. Los casos usan datos ficticios.",
+      "current": "Paso actual",
+      "pathTitle": "Pasos del caso"
     },
     "fr": {
       "guide": "Guides de projets",
       "scope": "Ce guide aide à préparer un essai. Évaluez l’idée avec des données fictives avant de demander une démonstration.",
       "exercise": "Exercice pratique",
       "review": "Que faut-il consigner ?",
-      "evidence": "Conservez l’échantillon, le résultat attendu et le résultat observé. En cas d’écart, désignez la personne chargée de l’examiner avant le pilote."
+      "evidence": "Conservez l’échantillon, le résultat attendu et le résultat observé. En cas d’écart, désignez la personne chargée de l’examiner avant le pilote.",
+      "paths": "Parcours par tâche",
+      "all": "Tous les parcours",
+      "intro": "Choisissez une situation et ouvrez une étape pour voir un exemple résolu. Chaque guide donne accès aux autres étapes. Les données sont fictives.",
+      "current": "Étape en cours",
+      "pathTitle": "Étapes de ce parcours"
     },
     "de": {
       "guide": "Projektleitfäden",
       "scope": "Dieser Leitfaden hilft bei der Testplanung. Prüfen Sie die Idee mit fiktiven Daten, bevor Sie eine Vorführung anfordern.",
       "exercise": "Aufgabe ausprobieren",
       "review": "Was sollte ich festhalten?",
-      "evidence": "Halten Sie das Beispiel, das erwartete und das beobachtete Ergebnis fest. Bestimmen Sie bei Abweichungen, wer diese vor dem Pilotversuch prüft."
+      "evidence": "Halten Sie das Beispiel, das erwartete und das beobachtete Ergebnis fest. Bestimmen Sie bei Abweichungen, wer diese vor dem Pilotversuch prüft.",
+      "paths": "Praxisfälle nach Aufgabe",
+      "all": "Alle Praxisfälle",
+      "intro": "Wählen Sie einen Fall und öffnen Sie einen Schritt für ein Lösungsbeispiel. Jeder Leitfaden verlinkt die weiteren Schritte. Alle Daten sind fiktiv.",
+      "current": "Aktueller Schritt",
+      "pathTitle": "Schritte in diesem Fall"
     }
   },
   "items": {
@@ -53,8 +78,9 @@
         "de": "Verteilen Sie 12 Aufgaben auf drei Agenten. Prüfen Sie die eindeutige Zuständigkeit."
       },
       "number": 1,
-      "prev": "ai-code-migration",
-      "next": "ai-agent-swarm"
+      "prev": "data-quality-watchdog",
+      "next": "ai-agent-swarm",
+      "path": "agents"
     },
     "ai-agent-swarm": {
       "titles": {
@@ -73,7 +99,8 @@
       },
       "number": 2,
       "prev": "ai-agent-fleet",
-      "next": "ai-agent-swarm-v2"
+      "next": "ai-agent-swarm-v2",
+      "path": "agents"
     },
     "ai-agent-swarm-v2": {
       "titles": {
@@ -92,7 +119,8 @@
       },
       "number": 3,
       "prev": "ai-agent-swarm",
-      "next": "ai-agent-workflow"
+      "next": "ai-agent-workflow",
+      "path": "agents"
     },
     "ai-agent-workflow": {
       "titles": {
@@ -111,7 +139,8 @@
       },
       "number": 4,
       "prev": "ai-agent-swarm-v2",
-      "next": "ai-automation-builder"
+      "next": "ai-automation-builder",
+      "path": "dispatch"
     },
     "ai-automation-builder": {
       "titles": {
@@ -130,7 +159,8 @@
       },
       "number": 5,
       "prev": "ai-agent-workflow",
-      "next": "ai-audit-logger"
+      "next": "ai-audit-logger",
+      "path": "dispatch"
     },
     "ai-audit-logger": {
       "titles": {
@@ -149,7 +179,8 @@
       },
       "number": 6,
       "prev": "ai-automation-builder",
-      "next": "ai-ai-safety"
+      "next": "ai-ai-safety",
+      "path": "review"
     },
     "ai-ai-safety": {
       "titles": {
@@ -168,7 +199,8 @@
       },
       "number": 7,
       "prev": "ai-audit-logger",
-      "next": "ai-benchmark-lab"
+      "next": "ai-benchmark-lab",
+      "path": "review"
     },
     "ai-benchmark-lab": {
       "titles": {
@@ -187,7 +219,8 @@
       },
       "number": 8,
       "prev": "ai-ai-safety",
-      "next": "ai-benchmark-tracker"
+      "next": "ai-benchmark-tracker",
+      "path": "models"
     },
     "ai-benchmark-tracker": {
       "titles": {
@@ -206,7 +239,8 @@
       },
       "number": 9,
       "prev": "ai-benchmark-lab",
-      "next": "ai-hyperparameter-tuner"
+      "next": "ai-hyperparameter-tuner",
+      "path": "models"
     },
     "ai-hyperparameter-tuner": {
       "titles": {
@@ -225,7 +259,8 @@
       },
       "number": 10,
       "prev": "ai-benchmark-tracker",
-      "next": "ai-compute-optimizer"
+      "next": "ai-compute-optimizer",
+      "path": "models"
     },
     "ai-compute-optimizer": {
       "titles": {
@@ -244,7 +279,8 @@
       },
       "number": 11,
       "prev": "ai-hyperparameter-tuner",
-      "next": "ai-cluster-manager"
+      "next": "ai-cluster-manager",
+      "path": "station"
     },
     "ai-cluster-manager": {
       "titles": {
@@ -263,7 +299,8 @@
       },
       "number": 12,
       "prev": "ai-compute-optimizer",
-      "next": "ai-edge-deployer"
+      "next": "ai-edge-deployer",
+      "path": "capacity"
     },
     "ai-edge-deployer": {
       "titles": {
@@ -282,7 +319,8 @@
       },
       "number": 13,
       "prev": "ai-cluster-manager",
-      "next": "ai-cloud-optimizer"
+      "next": "ai-cloud-optimizer",
+      "path": "station"
     },
     "ai-cloud-optimizer": {
       "titles": {
@@ -301,7 +339,8 @@
       },
       "number": 14,
       "prev": "ai-edge-deployer",
-      "next": "ai-carbon-tracker"
+      "next": "ai-carbon-tracker",
+      "path": "capacity"
     },
     "ai-carbon-tracker": {
       "titles": {
@@ -320,7 +359,8 @@
       },
       "number": 15,
       "prev": "ai-cloud-optimizer",
-      "next": "ai-weather-forecast"
+      "next": "ai-weather-forecast",
+      "path": "capacity"
     },
     "ai-weather-forecast": {
       "titles": {
@@ -339,7 +379,8 @@
       },
       "number": 16,
       "prev": "ai-carbon-tracker",
-      "next": "ai-health-tracker"
+      "next": "ai-health-tracker",
+      "path": "station"
     },
     "ai-health-tracker": {
       "titles": {
@@ -358,7 +399,8 @@
       },
       "number": 17,
       "prev": "ai-weather-forecast",
-      "next": "ai-recipe-generator"
+      "next": "ai-recipe-generator",
+      "path": "routine"
     },
     "ai-recipe-generator": {
       "titles": {
@@ -377,7 +419,8 @@
       },
       "number": 18,
       "prev": "ai-health-tracker",
-      "next": "ai-coach"
+      "next": "ai-coach",
+      "path": "routine"
     },
     "ai-coach": {
       "titles": {
@@ -396,7 +439,8 @@
       },
       "number": 19,
       "prev": "ai-recipe-generator",
-      "next": "ai-education-platform"
+      "next": "ai-education-platform",
+      "path": "routine"
     },
     "ai-education-platform": {
       "titles": {
@@ -415,7 +459,8 @@
       },
       "number": 20,
       "prev": "ai-coach",
-      "next": "ai-project-tracker"
+      "next": "ai-project-tracker",
+      "path": "training"
     },
     "ai-project-tracker": {
       "titles": {
@@ -434,7 +479,8 @@
       },
       "number": 21,
       "prev": "ai-education-platform",
-      "next": "ai-book-keeper"
+      "next": "ai-book-keeper",
+      "path": "release"
     },
     "ai-book-keeper": {
       "titles": {
@@ -453,7 +499,8 @@
       },
       "number": 22,
       "prev": "ai-project-tracker",
-      "next": "ai-blockchain-ai"
+      "next": "ai-blockchain-ai",
+      "path": "expenses"
     },
     "ai-blockchain-ai": {
       "titles": {
@@ -472,7 +519,8 @@
       },
       "number": 23,
       "prev": "ai-book-keeper",
-      "next": "ai-arbitrage-finder"
+      "next": "ai-arbitrage-finder",
+      "path": "quotes"
     },
     "ai-arbitrage-finder": {
       "titles": {
@@ -491,7 +539,8 @@
       },
       "number": 24,
       "prev": "ai-blockchain-ai",
-      "next": "ai-crypto-arbitrage"
+      "next": "ai-crypto-arbitrage",
+      "path": "quotes"
     },
     "ai-crypto-arbitrage": {
       "titles": {
@@ -510,7 +559,8 @@
       },
       "number": 25,
       "prev": "ai-arbitrage-finder",
-      "next": "ai-crypto-tracker"
+      "next": "ai-crypto-tracker",
+      "path": "quotes"
     },
     "ai-crypto-tracker": {
       "titles": {
@@ -529,7 +579,8 @@
       },
       "number": 26,
       "prev": "ai-crypto-arbitrage",
-      "next": "ai-real-estate-valuer"
+      "next": "ai-real-estate-valuer",
+      "path": "quotes"
     },
     "ai-real-estate-valuer": {
       "titles": {
@@ -548,7 +599,8 @@
       },
       "number": 27,
       "prev": "ai-crypto-tracker",
-      "next": "ai-chart-builder"
+      "next": "ai-chart-builder",
+      "path": "property"
     },
     "ai-chart-builder": {
       "titles": {
@@ -567,7 +619,8 @@
       },
       "number": 28,
       "prev": "ai-real-estate-valuer",
-      "next": "ai-data-viz"
+      "next": "ai-data-viz",
+      "path": "expenses"
     },
     "ai-data-viz": {
       "titles": {
@@ -586,7 +639,8 @@
       },
       "number": 29,
       "prev": "ai-chart-builder",
-      "next": "ai-data-validator"
+      "next": "ai-data-validator",
+      "path": "expenses"
     },
     "ai-data-validator": {
       "titles": {
@@ -605,7 +659,8 @@
       },
       "number": 30,
       "prev": "ai-data-viz",
-      "next": "ai-data-pipeline"
+      "next": "ai-data-pipeline",
+      "path": "quality"
     },
     "ai-data-pipeline": {
       "titles": {
@@ -624,7 +679,8 @@
       },
       "number": 31,
       "prev": "ai-data-validator",
-      "next": "ai-data-labeling"
+      "next": "ai-data-labeling",
+      "path": "quality"
     },
     "ai-data-labeling": {
       "titles": {
@@ -643,7 +699,8 @@
       },
       "number": 32,
       "prev": "ai-data-pipeline",
-      "next": "ai-document-classifier"
+      "next": "ai-document-classifier",
+      "path": "quality"
     },
     "ai-document-classifier": {
       "titles": {
@@ -662,7 +719,8 @@
       },
       "number": 33,
       "prev": "ai-data-labeling",
-      "next": "ai-document-search"
+      "next": "ai-document-search",
+      "path": "reports"
     },
     "ai-document-search": {
       "titles": {
@@ -681,7 +739,8 @@
       },
       "number": 34,
       "prev": "ai-document-classifier",
-      "next": "ai-document-summarizer"
+      "next": "ai-document-summarizer",
+      "path": "reports"
     },
     "ai-document-summarizer": {
       "titles": {
@@ -700,7 +759,8 @@
       },
       "number": 35,
       "prev": "ai-document-search",
-      "next": "ai-deep-research"
+      "next": "ai-deep-research",
+      "path": "reports"
     },
     "ai-deep-research": {
       "titles": {
@@ -719,7 +779,8 @@
       },
       "number": 36,
       "prev": "ai-document-summarizer",
-      "next": "ai-email-classifier"
+      "next": "ai-email-classifier",
+      "path": "property"
     },
     "ai-email-classifier": {
       "titles": {
@@ -738,7 +799,8 @@
       },
       "number": 37,
       "prev": "ai-deep-research",
-      "next": "ai-content-translator"
+      "next": "ai-content-translator",
+      "path": "dispatch"
     },
     "ai-content-translator": {
       "titles": {
@@ -757,7 +819,8 @@
       },
       "number": 38,
       "prev": "ai-email-classifier",
-      "next": "ai-audio-transcriber"
+      "next": "ai-audio-transcriber",
+      "path": "voice"
     },
     "ai-audio-transcriber": {
       "titles": {
@@ -776,7 +839,8 @@
       },
       "number": 39,
       "prev": "ai-content-translator",
-      "next": "ai-audio-engine"
+      "next": "ai-audio-engine",
+      "path": "voice"
     },
     "ai-audio-engine": {
       "titles": {
@@ -795,7 +859,8 @@
       },
       "number": 40,
       "prev": "ai-audio-transcriber",
-      "next": "ai-avatar-generator"
+      "next": "ai-avatar-generator",
+      "path": "voice"
     },
     "ai-avatar-generator": {
       "titles": {
@@ -814,7 +879,8 @@
       },
       "number": 41,
       "prev": "ai-audio-engine",
-      "next": "ai-image-generator"
+      "next": "ai-image-generator",
+      "path": "media"
     },
     "ai-image-generator": {
       "titles": {
@@ -833,7 +899,8 @@
       },
       "number": 42,
       "prev": "ai-avatar-generator",
-      "next": "ai-deepfake-detector"
+      "next": "ai-deepfake-detector",
+      "path": "media"
     },
     "ai-deepfake-detector": {
       "titles": {
@@ -852,7 +919,8 @@
       },
       "number": 43,
       "prev": "ai-image-generator",
-      "next": "ai-caption-generator"
+      "next": "ai-caption-generator",
+      "path": "media"
     },
     "ai-caption-generator": {
       "titles": {
@@ -871,7 +939,8 @@
       },
       "number": 44,
       "prev": "ai-deepfake-detector",
-      "next": "ai-caption-optimizer"
+      "next": "ai-caption-optimizer",
+      "path": "publishing"
     },
     "ai-caption-optimizer": {
       "titles": {
@@ -890,7 +959,8 @@
       },
       "number": 45,
       "prev": "ai-caption-generator",
-      "next": "ai-social-manager"
+      "next": "ai-social-manager",
+      "path": "publishing"
     },
     "ai-social-manager": {
       "titles": {
@@ -909,7 +979,8 @@
       },
       "number": 46,
       "prev": "ai-caption-optimizer",
-      "next": "ai-e-commerce"
+      "next": "ai-e-commerce",
+      "path": "publishing"
     },
     "ai-e-commerce": {
       "titles": {
@@ -928,7 +999,8 @@
       },
       "number": 47,
       "prev": "ai-social-manager",
-      "next": "ai-ecommerce-optimizer"
+      "next": "ai-ecommerce-optimizer",
+      "path": "store"
     },
     "ai-ecommerce-optimizer": {
       "titles": {
@@ -947,7 +1019,8 @@
       },
       "number": 48,
       "prev": "ai-e-commerce",
-      "next": "ai-code-formatter"
+      "next": "ai-code-formatter",
+      "path": "store"
     },
     "ai-code-formatter": {
       "titles": {
@@ -966,7 +1039,8 @@
       },
       "number": 49,
       "prev": "ai-ecommerce-optimizer",
-      "next": "ai-code-migration"
+      "next": "ai-code-migration",
+      "path": "release"
     },
     "ai-code-migration": {
       "titles": {
@@ -985,6 +1059,347 @@
       },
       "number": 50,
       "prev": "ai-code-formatter",
+      "next": "ai-fraud-prevention",
+      "path": "release"
+    },
+    "ai-fraud-prevention": {
+      "titles": {
+        "en": "AI Fraud Prevention",
+        "pt": "Prevenção a fraudes",
+        "es": "Prevención de fraude",
+        "fr": "Prévention de la fraude",
+        "de": "Betrugsprävention"
+      },
+      "tasks": {
+        "en": "Flag an unusual transaction for review.",
+        "pt": "Sinalize uma transação incomum para revisão.",
+        "es": "Marca una operación inusual para revisión.",
+        "fr": "Signalez une opération inhabituelle pour vérification.",
+        "de": "Markieren Sie einen ungewöhnlichen Vorgang zur Prüfung."
+      },
+      "number": 51,
+      "path": "review",
+      "prev": "ai-code-migration",
+      "next": "ai-retail-suite"
+    },
+    "ai-retail-suite": {
+      "titles": {
+        "en": "AI Retail & E-commerce Suite",
+        "pt": "Varejo e comércio eletrônico",
+        "es": "Comercio minorista y electrónico",
+        "fr": "Commerce de détail et en ligne",
+        "de": "Einzelhandel und E-Commerce"
+      },
+      "tasks": {
+        "en": "Reconcile shop stock with units reserved for pickup.",
+        "pt": "Concilie o estoque da loja com as reservas para retirada.",
+        "es": "Contrasta las existencias con las reservas para recogida.",
+        "fr": "Rapprochez le stock des réservations en magasin.",
+        "de": "Gleichen Sie den Lagerbestand mit reservierten Abholungen ab."
+      },
+      "number": 52,
+      "path": "store",
+      "prev": "ai-fraud-prevention",
+      "next": "ai-real-estate-hub"
+    },
+    "ai-real-estate-hub": {
+      "titles": {
+        "en": "AI Real Estate Hub",
+        "pt": "Mercado imobiliário",
+        "es": "Mercado inmobiliario",
+        "fr": "Immobilier",
+        "de": "Immobilien"
+      },
+      "tasks": {
+        "en": "Group listings by area, date and property type.",
+        "pt": "Agrupe anúncios por região, data e tipo de imóvel.",
+        "es": "Agrupa anuncios por zona, fecha y tipo de inmueble.",
+        "fr": "Regroupez les annonces par quartier, date et type de bien.",
+        "de": "Gruppieren Sie Inserate nach Lage, Datum und Objektart."
+      },
+      "number": 53,
+      "path": "property",
+      "prev": "ai-retail-suite",
+      "next": "ai-assessment-engine"
+    },
+    "ai-assessment-engine": {
+      "titles": {
+        "en": "AI Assessment Engine",
+        "pt": "Avaliação de IA",
+        "es": "Evaluación de IA",
+        "fr": "Évaluation de l’IA",
+        "de": "KI-Bewertung"
+      },
+      "tasks": {
+        "en": "Choose an observable task and define how to score it.",
+        "pt": "Escolha uma tarefa observável e defina o critério de pontuação.",
+        "es": "Elige una tarea observable y define cómo puntuarla.",
+        "fr": "Choisissez une tâche observable et fixez le barème.",
+        "de": "Wählen Sie eine beobachtbare Aufgabe und legen Sie die Bewertung fest."
+      },
+      "number": 54,
+      "path": "training",
+      "prev": "ai-real-estate-hub",
+      "next": "skills-gap-analyzer"
+    },
+    "skills-gap-analyzer": {
+      "titles": {
+        "en": "Skills Gap Analyzer",
+        "pt": "Lacunas de competências",
+        "es": "Brechas de competencias",
+        "fr": "Écarts de compétences",
+        "de": "Kompetenzlücken"
+      },
+      "tasks": {
+        "en": "Compare the required skill with the demonstration.",
+        "pt": "Compare a habilidade exigida com a demonstração.",
+        "es": "Compara la habilidad exigida con la demostración.",
+        "fr": "Comparez la compétence attendue à la démonstration.",
+        "de": "Vergleichen Sie Anforderung und Vorführung."
+      },
+      "number": 55,
+      "path": "training",
+      "prev": "ai-assessment-engine",
+      "next": "skills-matrix-ai"
+    },
+    "skills-matrix-ai": {
+      "titles": {
+        "en": "Skills Matrix AI",
+        "pt": "Matriz de competências",
+        "es": "Matriz de competencias",
+        "fr": "Matrice des compétences",
+        "de": "Kompetenzmatrix"
+      },
+      "tasks": {
+        "en": "List the technicians qualified for each site.",
+        "pt": "Liste os técnicos habilitados para cada unidade.",
+        "es": "Enumera los técnicos habilitados para cada sede.",
+        "fr": "Recensez les techniciens qualifiés pour chaque site.",
+        "de": "Ermitteln Sie die qualifizierten Fachkräfte je Standort."
+      },
+      "number": 56,
+      "path": "crew",
+      "prev": "skills-gap-analyzer",
+      "next": "workforce-capacity-planner"
+    },
+    "workforce-capacity-planner": {
+      "titles": {
+        "en": "Workforce Capacity Planner",
+        "pt": "Capacidade da equipe",
+        "es": "Capacidad del equipo",
+        "fr": "Capacité de l’équipe",
+        "de": "Teamkapazität"
+      },
+      "tasks": {
+        "en": "Deduct existing commitments from available hours.",
+        "pt": "Desconte das horas disponíveis os compromissos já assumidos.",
+        "es": "Resta de las horas disponibles los compromisos existentes.",
+        "fr": "Déduisez les engagements pris des heures disponibles.",
+        "de": "Ziehen Sie bereits gebuchte Zeiten von den verfügbaren Stunden ab."
+      },
+      "number": 57,
+      "path": "crew",
+      "prev": "skills-matrix-ai",
+      "next": "shift-scheduler-ai"
+    },
+    "shift-scheduler-ai": {
+      "titles": {
+        "en": "Zion Shift Scheduler AI",
+        "pt": "Escala de turnos",
+        "es": "Planificación de turnos",
+        "fr": "Planning des équipes",
+        "de": "Schichtplanung"
+      },
+      "tasks": {
+        "en": "Check that each shift has a qualified backup.",
+        "pt": "Confira se cada turno tem um substituto habilitado.",
+        "es": "Verifica que cada turno tenga un suplente cualificado.",
+        "fr": "Vérifiez qu’un suppléant qualifié est prévu par équipe.",
+        "de": "Prüfen Sie die qualifizierte Vertretung je Schicht."
+      },
+      "number": 58,
+      "path": "crew",
+      "prev": "workforce-capacity-planner",
+      "next": "quality-vision-inspector"
+    },
+    "quality-vision-inspector": {
+      "titles": {
+        "en": "Quality Vision Inspector",
+        "pt": "Inspeção visual de qualidade",
+        "es": "Inspección visual de calidad",
+        "fr": "Contrôle qualité visuel",
+        "de": "Visuelle Qualitätsprüfung"
+      },
+      "tasks": {
+        "en": "Compare flagged images with inspected parts.",
+        "pt": "Compare as imagens sinalizadas com as peças inspecionadas.",
+        "es": "Compara las imágenes marcadas con las piezas inspeccionadas.",
+        "fr": "Comparez les images signalées aux pièces contrôlées.",
+        "de": "Vergleichen Sie markierte Bilder mit geprüften Teilen."
+      },
+      "number": 59,
+      "path": "line",
+      "prev": "shift-scheduler-ai",
+      "next": "predictive-maintenance-ai"
+    },
+    "predictive-maintenance-ai": {
+      "titles": {
+        "en": "Predictive Maintenance AI",
+        "pt": "Manutenção preditiva",
+        "es": "Mantenimiento predictivo",
+        "fr": "Maintenance prédictive",
+        "de": "Vorausschauende Wartung"
+      },
+      "tasks": {
+        "en": "Check sensor trends for the same time window.",
+        "pt": "Confira as tendências dos sensores no mesmo intervalo.",
+        "es": "Revisa las tendencias de los sensores en el mismo intervalo.",
+        "fr": "Examinez les mesures des capteurs sur la même période.",
+        "de": "Prüfen Sie die Sensordaten im gleichen Zeitraum."
+      },
+      "number": 60,
+      "path": "line",
+      "prev": "quality-vision-inspector",
+      "next": "production-schedule-ai"
+    },
+    "production-schedule-ai": {
+      "titles": {
+        "en": "Production Schedule AI",
+        "pt": "Programação da produção",
+        "es": "Programación de producción",
+        "fr": "Planification de production",
+        "de": "Produktionsplanung"
+      },
+      "tasks": {
+        "en": "Recalculate line capacity after an inspection stop.",
+        "pt": "Recalcule a capacidade da linha após a parada para inspeção.",
+        "es": "Recalcula la capacidad tras la parada de inspección.",
+        "fr": "Recalculez la capacité après l’arrêt pour inspection.",
+        "de": "Berechnen Sie die Kapazität nach dem Prüfstopp neu."
+      },
+      "number": 61,
+      "path": "line",
+      "prev": "predictive-maintenance-ai",
+      "next": "ai-logistics-suite"
+    },
+    "ai-logistics-suite": {
+      "titles": {
+        "en": "AI Logistics & Transportation Suite",
+        "pt": "Logística e transporte",
+        "es": "Logística y transporte",
+        "fr": "Logistique et transport",
+        "de": "Logistik und Transport"
+      },
+      "tasks": {
+        "en": "Compare the delivery estimate with site access hours.",
+        "pt": "Compare a previsão de entrega com o horário de acesso ao local.",
+        "es": "Compara la entrega prevista con el horario de acceso.",
+        "fr": "Comparez la livraison prévue aux horaires d’accès.",
+        "de": "Vergleichen Sie den Liefertermin mit den Zutrittszeiten."
+      },
+      "number": 62,
+      "path": "window",
+      "prev": "production-schedule-ai",
+      "next": "ai-automated-booking"
+    },
+    "ai-automated-booking": {
+      "titles": {
+        "en": "AI Automated Booking",
+        "pt": "Reservas automáticas",
+        "es": "Reservas automáticas",
+        "fr": "Réservations automatiques",
+        "de": "Automatische Buchungen"
+      },
+      "tasks": {
+        "en": "Offer a new slot after the part arrives.",
+        "pt": "Proponha um novo horário após a chegada da peça.",
+        "es": "Propón otro horario tras la llegada del repuesto.",
+        "fr": "Proposez un nouveau créneau après réception de la pièce.",
+        "de": "Schlagen Sie nach Eingang des Teils einen neuen Termin vor."
+      },
+      "number": 63,
+      "path": "window",
+      "prev": "ai-logistics-suite",
+      "next": "report-scheduler-ai"
+    },
+    "report-scheduler-ai": {
+      "titles": {
+        "en": "Report Scheduler AI",
+        "pt": "Agendamento de relatórios",
+        "es": "Programación de informes",
+        "fr": "Planification des rapports",
+        "de": "Berichtsplanung"
+      },
+      "tasks": {
+        "en": "Set a time for the next status report and name its recipients.",
+        "pt": "Defina o horário do próximo boletim e quem deve recebê-lo.",
+        "es": "Define la hora y los destinatarios del próximo informe.",
+        "fr": "Fixez l’heure et les destinataires du prochain bilan.",
+        "de": "Legen Sie Zeitpunkt und Empfänger des nächsten Berichts fest."
+      },
+      "number": 64,
+      "path": "window",
+      "prev": "ai-automated-booking",
+      "next": "incident-timeline-builder"
+    },
+    "incident-timeline-builder": {
+      "titles": {
+        "en": "Incident Timeline Builder",
+        "pt": "Cronologia do incidente",
+        "es": "Cronología del incidente",
+        "fr": "Chronologie de l’incident",
+        "de": "Störungsverlauf"
+      },
+      "tasks": {
+        "en": "Put the outage and recovery events in order.",
+        "pt": "Ordene os eventos de indisponibilidade e recuperação.",
+        "es": "Ordena los eventos de caída y recuperación.",
+        "fr": "Classez les événements de panne et de reprise.",
+        "de": "Ordnen Sie Ausfall und Wiederanlauf zeitlich ein."
+      },
+      "number": 65,
+      "path": "restore",
+      "prev": "report-scheduler-ai",
+      "next": "ai-backup-recovery"
+    },
+    "ai-backup-recovery": {
+      "titles": {
+        "en": "AI Backup & Recovery",
+        "pt": "Backup e recuperação",
+        "es": "Copias y recuperación",
+        "fr": "Sauvegarde et reprise",
+        "de": "Sicherung und Wiederherstellung"
+      },
+      "tasks": {
+        "en": "Compare the restored copy with the target recovery point.",
+        "pt": "Compare a cópia restaurada com o ponto de recuperação desejado.",
+        "es": "Compara la copia restaurada con el punto de recuperación previsto.",
+        "fr": "Comparez la copie restaurée au point de reprise visé.",
+        "de": "Vergleichen Sie die wiederhergestellte Kopie mit dem Zielzeitpunkt."
+      },
+      "number": 66,
+      "path": "restore",
+      "prev": "incident-timeline-builder",
+      "next": "data-quality-watchdog"
+    },
+    "data-quality-watchdog": {
+      "titles": {
+        "en": "Data Quality Watchdog",
+        "pt": "Alertas de qualidade de dados",
+        "es": "Alertas de calidad de datos",
+        "fr": "Alertes qualité des données",
+        "de": "Datenqualitätswarnungen"
+      },
+      "tasks": {
+        "en": "Check restored records for missing fields and unexpected totals.",
+        "pt": "Confira campos ausentes e totais inesperados nos registros restaurados.",
+        "es": "Revisa campos ausentes y totales inesperados en los datos restaurados.",
+        "fr": "Vérifiez les champs manquants et les totaux inattendus après restauration.",
+        "de": "Prüfen Sie die wiederhergestellten Daten auf Lücken und unerwartete Summen."
+      },
+      "number": 67,
+      "path": "restore",
+      "prev": "ai-backup-recovery",
       "next": "ai-agent-fleet"
     }
   }

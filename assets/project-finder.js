@@ -76,10 +76,10 @@
 
   const flags = new URLSearchParams(location.search);
   for (const box of [local, samples, labs, briefs]) box.checked = flags.get(box.id) === '1';
-  if (briefs.checked) samples.checked = labs.checked = false;
+  if (briefs.checked) labs.checked = false;
   form.addEventListener('input', event => {
-    if (event.target === briefs && briefs.checked) samples.checked = labs.checked = false;
-    if ((event.target === samples || event.target === labs) && event.target.checked) briefs.checked = false;
+    if (event.target === briefs && briefs.checked) labs.checked = false;
+    if (event.target === labs && labs.checked) briefs.checked = false;
     filter();
   });
   form.querySelector('button').addEventListener('click', () => { reset(); term.focus(); });
