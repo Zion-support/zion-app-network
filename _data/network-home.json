@@ -108,7 +108,8 @@
       "sim_delay": "/zion-app-network/app-network-batch67-sept27.html",
       "sim_team": "/zion-app-network/app-network-batch55-sept27.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27.html"
+      "sim_line": "/zion-app-network/app-network-batch59-sept27.html",
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026.html"
     },
     "pt": {
       "home": "/pt/",
@@ -155,7 +156,8 @@
       "sim_delay": "/zion-app-network/app-network-batch67-sept27-pt.html",
       "sim_team": "/zion-app-network/app-network-batch55-sept27-pt.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-pt.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html"
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html",
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html"
     },
     "es": {
       "home": "/es/",
@@ -202,7 +204,8 @@
       "sim_delay": "/zion-app-network/app-network-batch67-sept27-es.html",
       "sim_team": "/zion-app-network/app-network-batch55-sept27-es.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-es.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html"
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html",
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-es.html"
     },
     "fr": {
       "home": "/fr/",
@@ -249,7 +252,8 @@
       "sim_delay": "/zion-app-network/app-network-batch67-sept27-fr.html",
       "sim_team": "/zion-app-network/app-network-batch55-sept27-fr.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-fr.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html"
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html",
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-fr.html"
     },
     "de": {
       "home": "/de/",
@@ -296,7 +300,8 @@
       "sim_delay": "/zion-app-network/app-network-batch67-sept27-de.html",
       "sim_team": "/zion-app-network/app-network-batch55-sept27-de.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-de.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html"
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html",
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-de.html"
     }
   },
   "locales": {
@@ -503,6 +508,13 @@
           "description": "Prepare a service request, spot conflicting asset details and carry the approved scope into a completion report.",
           "route": "form_builder_planning",
           "label": "Connect the request to its completion report"
+        },
+        {
+          "id": "storage-maintenance-briefing",
+          "title": "Plan storage maintenance and its evidence",
+          "description": "Separate the brief, execution record and client acceptance with an illustrative checklist and free Discovery.",
+          "route": "storage_maintenance",
+          "label": "Open the storage maintenance brief"
         }
       ],
       "collections_eyebrow": "Explore by topic",
@@ -826,6 +838,13 @@
           "description": "Prepare um pedido de serviço, identifique divergências no equipamento e leve o escopo aprovado até o relatório de conclusão.",
           "route": "form_builder_planning",
           "label": "Conecte o pedido ao relatório de conclusão"
+        },
+        {
+          "id": "storage-maintenance-briefing",
+          "title": "Planeje a manutenção de storage e suas evidências",
+          "description": "Separe briefing, registro de execução e aceite do cliente com um checklist ilustrativo e Discovery gratuito.",
+          "route": "storage_maintenance",
+          "label": "Abrir o briefing de manutenção de storage"
         }
       ],
       "collections_eyebrow": "Explore por assunto",
@@ -1149,6 +1168,13 @@
           "description": "Prepara una solicitud de servicio, identifica discrepancias del equipo y lleva el alcance aprobado al informe de cierre.",
           "route": "form_builder_planning",
           "label": "Conecta la solicitud con su informe de cierre"
+        },
+        {
+          "id": "storage-maintenance-briefing",
+          "title": "Planifique el mantenimiento de almacenamiento y sus evidencias",
+          "description": "Separe solicitud, registro de ejecución y aceptación del cliente con una lista ilustrativa y Discovery gratuito.",
+          "route": "storage_maintenance",
+          "label": "Abrir la solicitud de mantenimiento de almacenamiento"
         }
       ],
       "collections_eyebrow": "Explore por tema",
@@ -1472,6 +1498,13 @@
           "description": "Préparez une demande de service, repérez les incohérences du matériel et transmettez le périmètre approuvé au compte rendu de clôture.",
           "route": "form_builder_planning",
           "label": "Relier la demande à son compte rendu de clôture"
+        },
+        {
+          "id": "storage-maintenance-briefing",
+          "title": "Préparer la maintenance du stockage et ses preuves",
+          "description": "Distinguez demande, compte rendu d’exécution et acceptation du client avec une liste illustrative et Discovery gratuit.",
+          "route": "storage_maintenance",
+          "label": "Ouvrir la demande de maintenance du stockage"
         }
       ],
       "collections_eyebrow": "Explorer par thème",
@@ -1795,6 +1828,13 @@
           "description": "Bereiten Sie eine Serviceanfrage vor, erkennen Sie widersprüchliche Geräteangaben und übernehmen Sie den freigegebenen Umfang in den Abschlussbericht.",
           "route": "form_builder_planning",
           "label": "Anfrage und Abschlussbericht verbinden"
+        },
+        {
+          "id": "storage-maintenance-briefing",
+          "title": "Speicherwartung und ihre Nachweise planen",
+          "description": "Trennen Sie Anfrage, Ausführungsbericht und Kundenabnahme mit einer beispielhaften Checkliste und kostenlosem Discovery.",
+          "route": "storage_maintenance",
+          "label": "Anfrage zur Speicherwartung öffnen"
         }
       ],
       "collections_eyebrow": "Nach Thema entdecken",
