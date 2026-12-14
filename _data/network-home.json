@@ -97,9 +97,9 @@
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
       "field_apps": "/apps-network/#field",
-      "visit_brief": "/zion-ai-site-survey-brief/#task-example",
-      "spare_part": "/zion-ai-spare-parts-matcher/#task-example",
-      "return_record": "/zion-ai-rma-tracker/#task-example",
+      "visit_brief": "/en/zion-ai-site-survey-brief/#task-example",
+      "spare_part": "/en/zion-ai-spare-parts-matcher/#task-example",
+      "return_record": "/en/zion-ai-rma-tracker/#task-example",
       "pilot_planner": "/en/automation-pilot-planner/",
       "field_decisions": "/zion-app-network/app-network-batch49-sept26.html"
     },
