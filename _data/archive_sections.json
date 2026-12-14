@@ -1,0 +1,121 @@
+{
+  "CATALOG-AGENTFORGE.html": {
+    "en": "en",
+    "pt": "pt",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  },
+  "CATALOG-DEVOPS-REVIEW.html": {
+    "en": "en",
+    "pt": "pt",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  },
+  "CATALOG-NAVIGATION.html": {
+    "en": "en",
+    "pt": "pt",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  },
+  "CATALOG-PRODUCTIVITY-REVIEW.html": {
+    "en": "en",
+    "pt": "pt",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  },
+  "FIELD-EVIDENCE-2026-10-09.html": {
+    "en": "english",
+    "pt": "português",
+    "es": "español",
+    "fr": "français",
+    "de": "deutsch"
+  },
+  "PILOT-LOCALE-ROUTING-2026-10-11.html": {
+    "en": "english",
+    "pt": "português",
+    "es": "español",
+    "fr": "français",
+    "de": "deutsch"
+  },
+  "PILOT-NAVIGATION-2026-10-11.html": {
+    "en": "english",
+    "pt": "português",
+    "es": "español",
+    "fr": "français",
+    "de": "deutsch"
+  },
+  "PILOT-PLANNER-2026-10-11.html": {
+    "en": "english",
+    "pt": "português",
+    "es": "español",
+    "fr": "français",
+    "de": "deutsch"
+  },
+  "SUPPLIER-RUNTIME-GUARD-2026-10-12.html": {
+    "en": "english--try-the-local-example",
+    "pt": "português-brasileiro--teste-o-exemplo-local",
+    "es": "español--pruebe-el-ejemplo-local",
+    "fr": "français--essayez-lexemple-local",
+    "de": "deutsch--lokales-beispiel-prüfen"
+  },
+  "TRANSLATIONS-COVERAGE-2026-10-12.html": {
+    "en": "english--choose-one-evidence-backed-path",
+    "pt": "português--escolha-um-percurso-com-evidências",
+    "es": "español--elija-una-ruta-respaldada-por-evidencias",
+    "fr": "français--choisissez-un-parcours-étayé-par-des-preuves",
+    "de": "deutsch--wählen-sie-einen-belegten-einstieg"
+  },
+  "docs/FINOPS-PILOT-PATHS.html": {
+    "en": "english",
+    "pt": "português",
+    "es": "español",
+    "fr": "français",
+    "de": "deutsch"
+  },
+  "docs/catalog-navigation-history-2026-10-30.html": {
+    "en": "english",
+    "pt": "português",
+    "es": "español",
+    "fr": "français",
+    "de": "deutsch"
+  },
+  "homepage-content-complete-a-z-2026.html": {
+    "en": "en",
+    "pt": "pt-br",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  },
+  "homepage-content-consolidation-2026.html": {
+    "en": "en",
+    "pt": "pt-br",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  },
+  "homepage-content-restored-g-l-2026.html": {
+    "en": "en",
+    "pt": "pt-br",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  },
+  "homepage-content-restored-m-p-2026.html": {
+    "en": "en",
+    "pt": "pt-br",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  },
+  "homepage-content-restored-q-z-2026.html": {
+    "en": "en",
+    "pt": "pt-br",
+    "es": "es",
+    "fr": "fr",
+    "de": "de"
+  }
+}

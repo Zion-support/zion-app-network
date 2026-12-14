@@ -1,0 +1,27 @@
+{
+  "en": {
+    "section": "Read in English",
+    "guide": "Related guide in English",
+    "find": "Find projects in English"
+  },
+  "pt": {
+    "section": "Ler em português",
+    "guide": "Guia relacionado em português",
+    "find": "Buscar projetos em português"
+  },
+  "es": {
+    "section": "Leer en español",
+    "guide": "Guía relacionada en español",
+    "find": "Buscar proyectos en español"
+  },
+  "fr": {
+    "section": "Lire en français",
+    "guide": "Guide associé en français",
+    "find": "Chercher des projets en français"
+  },
+  "de": {
+    "section": "Auf Deutsch lesen",
+    "guide": "Passender Leitfaden auf Deutsch",
+    "find": "Projekte auf Deutsch suchen"
+  }
+}

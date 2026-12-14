@@ -1,0 +1,86 @@
+{%- comment -%}
+GitHub Pages uses this layout for Markdown. Keep the source and its anchors.
+Only show a related edition if the document identifies one guide unambiguously.
+{%- endcomment -%}
+{% assign base = '/zion-app-network/' %}
+{% assign codes = 'en,pt,es,fr,de' | split: ',' %}
+{% assign doc = page.url | remove_first: '/' %}
+{% assign sections = site.data.archive_sections[doc] %}
+{% assign matches = 0 %}
+{% unless sections %}
+  {% for row in site.data.collection_index %}
+    {% if content contains row.file %}
+      {% assign matches = matches | plus: 1 %}
+      {% assign reader = row.id %}
+      {% assign reader_file = row.file %}
+    {% endif %}
+  {% endfor %}
+  {% for group in site.data.more_guides.groups %}
+    {% for item in group.links %}
+      {% assign guide_path = item.href.en | split: '#' | first | remove_first: base %}
+      {% if guide_path != reader_file and content contains guide_path %}
+        {% assign matches = matches | plus: 1 %}
+        {% assign related = item.href %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endunless %}
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% seo %}
+<link rel="stylesheet" href="{{ base }}assets/network-guides.css">
+<link rel="stylesheet" href="{{ base }}assets/network-documents.css">
+</head>
+<body>
+<a class="skip" href="#document-body">Skip to document</a>
+<header>
+<div class="wrap top">
+<a class="brand" href="{{ base }}">Zion Tech Group <span>App Network</span></a>
+<nav aria-label="Network">
+<a href="{{ base }}directory-en.html">Network directory</a>
+<a href="{{ base }}collections-en.html">Practice by topic</a>
+<a href="/apps-network/">Apps catalog</a>
+</nav>
+</div>
+</header>
+<main class="wrap archive">
+<aside aria-label="Reading options">
+<p class="eyebrow">Network documentation</p>
+<p>This document may describe an earlier release. Check the project page for current features.</p>
+<nav class="languages" aria-label="Language options">
+{% for c in codes %}
+  {% assign language = site.data.guide-ui[c] %}
+  {% assign label = site.data.archive_labels[c] %}
+  {% if sections %}
+    <a href="#{{ sections[c] | escape }}" lang="{{ language.lang }}" hreflang="{{ language.lang }}">{{ label.section }}</a>
+  {% elsif matches == 1 %}
+    {% if reader and site.data.reading_notes[reader] == nil %}
+      {% capture path %}{{ base }}{{ reader_file | remove: '.html' }}{% unless c == 'en' %}-{{ c }}{% endunless %}.html{% endcapture %}
+    {% elsif reader %}
+      {% capture path %}{{ base }}read/{{ c }}/{{ reader }}.html{% endcapture %}
+    {% else %}
+      {% assign path = related[c] %}
+    {% endif %}
+    <a href="{{ path | escape }}" lang="{{ language.lang }}" hreflang="{{ language.lang }}">{{ label.guide }}</a>
+  {% else %}
+    <a href="{{ base }}projects-{{ c }}.html" lang="{{ language.lang }}" hreflang="{{ language.lang }}">{{ label.find }}</a>
+  {% endif %}
+{% endfor %}
+</nav>
+</aside>
+<article id="document-body" tabindex="-1">
+{{ content }}
+</article>
+</main>
+<footer class="wrap">
+<nav aria-label="Network directories">
+{% for c in codes %}{% assign language = site.data.guide-ui[c] %}
+<a href="{{ base }}directory-{{ c }}.html" lang="{{ language.lang }}" hreflang="{{ language.lang }}">{{ language.directory }}</a>
+{% endfor %}
+</nav>
+</footer>
+</body>
+</html>
