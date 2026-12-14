@@ -162,7 +162,7 @@ def render(data: dict, language: dict) -> str:
 <progress aria-hidden="true"></progress></div>
 <button type="button">{esc(visit['reset'])}</button></div></div>
 <p>{esc(visit['advice'])}</p>
-<nav aria-label="{esc(visit['nav'])}">{link('field_quote', visit['quote'])}{link('handoff', visit['handoff'])}{link('field_apps', visit['catalog'])}</nav>
+<nav aria-label="{esc(visit['nav'])}">{link('field_quote_preview', visit['quote'])}{link('handoff', visit['handoff'])}{link('field_apps', visit['catalog'])}</nav>
 </section>
 <section class="section" id="resources" aria-labelledby="resources-title"><div class="section-heading"><p class="eyebrow">{esc(copy['resources_eyebrow'])}</p><h2 id="resources-title">{esc(copy['resources_title'])}</h2><p class="section-intro">{esc(copy['resources_intro'])}</p></div>
 <div class="resource-grid">{resources}</div></section>
