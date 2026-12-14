@@ -58,6 +58,8 @@
 <a href="{{ base }}projects-{{ c }}.html#p-{{ slug }}">{{ finder.title | escape }}</a>
 {% for idx in site.data.project_map[slug].groups %}{% assign group = site.data.collection_index[idx] %}
 <a href="{{ base }}collections-{{ c }}.html#{{ group.id }}">{{ group.titles[c] | escape }}</a>{% endfor %}
-<a href="/{{ slug }}/" hreflang="en">{{ t.source | escape }} · EN</a>
+{% if site.data.project_map[slug].example %}
+<a href="/{{ slug }}/{% unless c == 'en' %}{{ c }}/{% endunless %}" hreflang="{{ ui.lang }}">{{ t.source | escape }} · {{ c | upcase }}</a>
+{% else %}<a href="/{{ slug }}/" hreflang="en">{{ t.source | escape }} · EN</a>{% endif %}
 </nav></div></footer>
 </body></html>

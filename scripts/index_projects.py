@@ -55,7 +55,9 @@ def build(out):
     for i, row in enumerate(rows):
         for j, dest in enumerate(row['projects']):
             url = (dest.get('base') or dest['en'])['url']
-            slug = url.rstrip('/').split('/')[-1].removesuffix('.html')
+            parts = url.strip('/').split('/')
+            # Standalone apps may keep the original Portuguese page at /slug/.
+            slug = parts[-2] if len(parts) == 2 and parts[-1] in LANGS else parts[-1].removesuffix('.html')
             if not re.fullmatch('[a-z0-9-]+', slug):
                 raise ValueError(url)
             entry = profiles.setdefault(slug, {'ref': [i, j], 'groups': []})
@@ -72,6 +74,9 @@ def build(out):
                 entry['groups'].append(i)
     # Preserve display order explicitly. Each project has a permanent fragment
     # and a next link, even with scripting disabled.
+    from operations_tools.phrases import SLUGS
+    for slug in SLUGS.values():
+        profiles[slug]['example'] = True
     order = list(profiles)
     for index, record in enumerate(profiles.values()):
         record['next'] = order[(index + 1) % len(order)]

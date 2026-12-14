@@ -76,7 +76,7 @@
 {% if original != '' %}<span class="original" lang="{{ lang }}">{{ original | escape }}</span>{% endif %}
 <div class="context">
 {% if url contains '/zion-app-network/lab/' %}<a class="sample scenario" href="{{ url }}#task-example">{{ copy.scenarios | escape }}</a>
-{% elsif item.names %}<a class="sample" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>{% endif %}
+{% elsif item.names or item.example %}<a class="sample" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>{% endif %}
 {% for idx in item.groups %}{% assign group = groups[idx] %}<a href="{{ base }}collections-{{ code }}.html#{{ group.id }}">{{ group.titles[code] | escape }}</a>{% endfor %}
 </div>
 <div class="move"><a class="previous" href="#p-{{ previous_slug }}">← {{ copy.previous | escape }}</a>

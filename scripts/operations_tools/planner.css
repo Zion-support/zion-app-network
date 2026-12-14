@@ -1,0 +1,51 @@
+:root{color-scheme:dark;--line:#344660;--muted:#bdcce0;--aqua:#78e9f9;--panel:#101a2d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0,#251941,transparent 45rem) no-repeat #070b16;color:#f2f6ff;font:1rem/1.55 system-ui,sans-serif}
+.wrap{max-width:1136px;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
+h1,h2,p,nav,label,a,strong{overflow-wrap:anywhere}
+a{color:var(--aqua);text-underline-offset:.2em}
+a:hover{color:white}
+a,button,input,select{touch-action:manipulation}
+:focus-visible,#result:focus{outline:3px solid #fde68a;outline-offset:4px}
+.skip{position:absolute;left:-9999px;background:#131e31;padding:1rem}
+.skip:focus{left:1rem;top:1rem}
+header,aside h2:nth-of-type(2){border-bottom:1px solid var(--line)}
+.top,nav,.actions,footer{display:flex;align-items:center;gap:.3rem 1rem;flex-wrap:wrap}
+.top,footer{justify-content:space-between;padding-block:1rem}
+.brand{color:white;font-size:1.125rem;font-weight:800;text-decoration:none}
+nav a,footer a{display:inline-flex;min-height:44px;align-items:center}
+.languages{gap:.3rem;padding-bottom:1rem}
+.languages a{border:1px solid transparent;padding:.35rem .7rem;text-decoration:none;color:var(--muted);border-radius:.6rem}
+.languages [aria-current]{background:#29204b;color:white;border-color:#9780d4}
+.eyebrow{margin:2rem 0 .4rem;color:#c4b5fd;font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+h1{font-size:clamp(1.95rem,4.7vw,3.5rem);line-height:1.12;letter-spacing:-.035em;margin:0}
+.lead{color:var(--muted);font-size:1.125rem;margin:.8rem 0 1.5rem;max-width:65ch}
+.desk{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+form,aside,.more a{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,2.8vw,1.65rem);min-width:0}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));align-items:start;gap:.8rem 1rem}
+label{display:grid;gap:.3rem;min-width:0;font-weight:650}
+input,select,button{min-width:0;min-height:46px;border-radius:.6rem;border:1px solid #6983a3;background:#080f20;color:white;padding:.55rem .65rem;font:inherit}
+input,select{width:100%;font-weight:500}
+input:focus,select:focus,#result{scroll-margin-top:6rem}
+small,aside p{color:var(--muted);font-weight:400}
+.actions{gap:.55rem;margin:1.2rem 0}
+button{cursor:pointer;background:#15253e;font-weight:650;padding-inline:1rem}
+button[type=submit]{background:var(--aqua);color:#052538;border-color:var(--aqua)}
+button:hover,.more a:hover{border-color:white}
+[aria-invalid=true]{border-color:#ff9ba6}.error{color:#ffb9ba}
+h2{font-size:1.2rem;line-height:1.35;margin:0 0 .6rem}
+p{margin:.35rem 0}
+aside h2:nth-of-type(2){border-top:1px solid var(--line);border-bottom:0;padding-top:1.2rem;margin-top:1.2rem}
+#result:not(:empty){background:#0c2736;padding:1rem 1.15rem;border-radius:.7rem;margin-bottom:1rem;border-inline-start:4px solid var(--aqua)}
+#result h2{font-size:1rem;font-weight:600}
+strong{display:block;font-size:clamp(1.35rem,3vw,2rem);line-height:1.3;color:var(--aqua);font-variant-numeric:tabular-nums}
+progress{width:100%;accent-color:var(--aqua);margin-top:.6rem}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:1rem 0}
+th,td{padding:.4rem .15rem;text-align:end;border-bottom:1px solid #39556c;overflow-wrap:anywhere}
+th:first-child{text-align:start}
+tr:last-child td{font-weight:750;color:var(--aqua)}
+.more{padding:2rem 0}.more nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.65rem}
+.more a{padding:1rem;justify-content:space-between;gap:.5rem;height:100%;font-weight:650}
+footer{border-top:1px solid var(--line)}
+@media(max-width:800px){.desk{grid-template-columns:minmax(0,1fr)}.languages a{padding:.25rem .4rem}.top{padding-block:.6rem}.eyebrow{margin-top:1.25rem}.actions button{flex:1 1 auto}}
+@media(max-width:440px){table{table-layout:fixed;font-size:.86rem}#result:not(:empty){padding:.8rem}.inputs{grid-template-columns:minmax(0,1fr)}}

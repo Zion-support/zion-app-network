@@ -1764,10 +1764,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-context-window-planner/",
-     "name": "Zion Context Window Planner",
+     "name": "Plan a context window",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-context-window-planner/pt/",
+     "name": "Planeje a janela de contexto",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-context-window-planner/es/",
+     "name": "Planifica la ventana de contexto",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-context-window-planner/fr/",
+     "name": "Répartir la fenêtre de contexte",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-context-window-planner/de/",
+     "name": "Kontextfenster planen",
+     "lang": "de"
     }
    },
    {
@@ -3172,10 +3192,30 @@
     }
    },
    {
-    "base": {
+    "en": {
+     "url": "/managed-it-health-check/en/",
+     "name": "Review your IT support",
+     "lang": "en"
+    },
+    "pt": {
      "url": "/managed-it-health-check/",
-     "name": "Managed IT Health Check",
+     "name": "Avalie o suporte de TI",
      "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/managed-it-health-check/es/",
+     "name": "Evalúa el soporte de TI",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/managed-it-health-check/fr/",
+     "name": "Évaluer le support informatique",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/managed-it-health-check/de/",
+     "name": "IT-Support prüfen",
+     "lang": "de"
     }
    },
    {
@@ -7777,10 +7817,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/sla-forecast-guardian/",
-     "name": "SLA Forecast Guardian",
+     "name": "Check a ticket deadline",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/sla-forecast-guardian/pt/",
+     "name": "Confira o prazo de um chamado",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/sla-forecast-guardian/es/",
+     "name": "Comprueba el plazo de un ticket",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/sla-forecast-guardian/fr/",
+     "name": "Vérifier le délai d’un ticket",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/sla-forecast-guardian/de/",
+     "name": "Ticketfrist prüfen",
+     "lang": "de"
     }
    },
    {
