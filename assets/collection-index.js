@@ -4,13 +4,24 @@
   const topic = filter.querySelector('#topic');
   const output = filter.querySelector('output');
   const normalize = value => value.toLowerCase().normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[-_]/g, ' ');
+    .replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[’‘]/g, "'")
+    .replace(/[-_\s]+/g, ' ').trim();
   const entries = Array.from(document.querySelectorAll('#collections article'), card => {
-    const names = Array.from(card.querySelectorAll('li a'), a => a.textContent + ' ' + a.pathname);
+    const names = new Set();
+    const paths = [];
+    for (const link of card.querySelectorAll('li a')) {
+      // Keep a localized task and the original project name as separate phrases.
+      paths.push(link.pathname);
+      const label = link.querySelector('span');
+      const original = link.querySelector('.project-name');
+      if (label) { names.add(normalize(label.firstChild.textContent)); }
+      if (original) { names.add(normalize(original.textContent)); }
+      names.add(normalize(link.pathname.replace(/^\/|\/$/g, '')));
+    }
     const terms = [card.id, card.querySelector('h2').textContent, card.querySelector('.ref').textContent,
       card.querySelector('summary').firstChild.textContent, card.querySelector('details p').textContent,
-      card.querySelector('.full-guide')?.textContent || '', ...names];
-    return { card, terms: normalize(terms.join(' ')) };
+      card.querySelector('.full-guide')?.textContent || '', ...names, ...paths];
+    return { card, names, terms: normalize(terms.join(' ')) };
   });
   // Preserve the topic when following a link to another language. Search words are language-specific.
   function updateLinks() {
@@ -21,11 +32,15 @@
     }
   }
   function search() {
-    const words = normalize(input.value).trim().split(/\s+/);
+    const query = normalize(input.value);
+    const words = query.split(' ');
+    // A full name should not match fragments scattered across unrelated projects.
+    // Partial terms still search every field, including the exercise and its answer.
+    const exact = words.length > 1 && entries.some(row => row.names.has(query));
     let count = 0;
-    for (const { card, terms } of entries) {
+    for (const { card, names, terms } of entries) {
       card.hidden = Boolean(topic?.value && card.dataset.topic !== topic.value) ||
-        !words.every(word => terms.includes(word));
+        (exact ? !names.has(query) : !words.every(word => terms.includes(word)));
       if (!card.hidden) { count++; }
     }
     output.textContent = count ? output.dataset.count + ' · ' + count + ' / ' + entries.length : output.dataset.none;
