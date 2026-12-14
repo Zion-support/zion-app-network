@@ -53,29 +53,11 @@
     "fr": "Conception d’architecture",
     "de": "Architekturentwurf"
   },
-  "/ai-assessment-engine/": {
-    "pt": "Avaliação de IA",
-    "es": "Evaluación de IA",
-    "fr": "Évaluation de l’IA",
-    "de": "KI-Bewertung"
-  },
-  "/ai-automated-booking/": {
-    "pt": "Reservas automáticas",
-    "es": "Reservas automáticas",
-    "fr": "Réservations automatiques",
-    "de": "Automatische Buchungen"
-  },
   "/ai-backup-integrity/": {
     "pt": "Integridade de backups",
     "es": "Integridad de las copias",
     "fr": "Intégrité des sauvegardes",
     "de": "Sicherungsintegrität"
-  },
-  "/ai-backup-recovery/": {
-    "pt": "Backup e recuperação",
-    "es": "Copias y recuperación",
-    "fr": "Sauvegarde et reprise",
-    "de": "Sicherung und Wiederherstellung"
   },
   "/ai-compliance-guardian/": {
     "pt": "Controle de conformidade",
@@ -112,12 +94,6 @@
     "es": "Servicios financieros",
     "fr": "Services financiers",
     "de": "Finanzdienstleistungen"
-  },
-  "/ai-fraud-prevention/": {
-    "pt": "Prevenção a fraudes",
-    "es": "Prevención de fraude",
-    "fr": "Prévention de la fraude",
-    "de": "Betrugsprävention"
   },
   "/ai-gov-services-platform/": {
     "pt": "Serviços governamentais",
@@ -160,12 +136,6 @@
     "es": "Apoyo jurídico",
     "fr": "Assistance juridique",
     "de": "Rechtliche Unterstützung"
-  },
-  "/ai-logistics-suite/": {
-    "pt": "Logística e transporte",
-    "es": "Logística y transporte",
-    "fr": "Logistique et transport",
-    "de": "Logistik und Transport"
   },
   "/ai-media-entertainment-hub/": {
     "pt": "Mídia e entretenimento",
@@ -221,23 +191,11 @@
     "fr": "Préparation à l’IA",
     "de": "KI-Bereitschaft"
   },
-  "/ai-real-estate-hub/": {
-    "pt": "Mercado imobiliário",
-    "es": "Mercado inmobiliario",
-    "fr": "Immobilier",
-    "de": "Immobilien"
-  },
   "/ai-resume-screener/": {
     "pt": "Triagem de currículos",
     "es": "Revisión de currículos",
     "fr": "Tri des CV",
     "de": "Lebensläufe sichten"
-  },
-  "/ai-retail-suite/": {
-    "pt": "Varejo e comércio eletrônico",
-    "es": "Comercio minorista y electrónico",
-    "fr": "Commerce de détail et en ligne",
-    "de": "Einzelhandel und E-Commerce"
   },
   "/ai-sales-email-copilot/": {
     "pt": "E-mails de vendas",
@@ -551,12 +509,6 @@
     "fr": "Contrôle qualité des données",
     "de": "Datenqualität prüfen"
   },
-  "/data-quality-watchdog/": {
-    "pt": "Alertas de qualidade de dados",
-    "es": "Alertas de calidad de datos",
-    "fr": "Alertes qualité des données",
-    "de": "Datenqualitätswarnungen"
-  },
   "/data-retention-manager/": {
     "pt": "Retenção de dados",
     "es": "Retención de datos",
@@ -850,12 +802,6 @@
     "es": "Coordinación de incidentes",
     "fr": "Coordination des incidents",
     "de": "Störungskoordination"
-  },
-  "/incident-timeline-builder/": {
-    "pt": "Cronologia do incidente",
-    "es": "Cronología del incidente",
-    "fr": "Chronologie de l’incident",
-    "de": "Störungsverlauf"
   },
   "/insurance-fraud-sentinel/": {
     "pt": "Fraudes em seguros",
@@ -1187,12 +1133,6 @@
     "fr": "Rédaction de politiques",
     "de": "Richtlinien erstellen"
   },
-  "/predictive-maintenance-ai/": {
-    "pt": "Manutenção preditiva",
-    "es": "Mantenimiento predictivo",
-    "fr": "Maintenance prédictive",
-    "de": "Vorausschauende Wartung"
-  },
   "/pricing-optimizer-ai/": {
     "pt": "Otimização de preços",
     "es": "Optimización de precios",
@@ -1217,12 +1157,6 @@
     "fr": "Description de produits",
     "de": "Produktbeschreibung"
   },
-  "/production-schedule-ai/": {
-    "pt": "Programação da produção",
-    "es": "Programación de producción",
-    "fr": "Planification de production",
-    "de": "Produktionsplanung"
-  },
   "/prompt-forge/": {
     "pt": "Criação de prompts",
     "es": "Creación de instrucciones",
@@ -1246,12 +1180,6 @@
     "es": "Redacción de propuestas",
     "fr": "Rédaction des offres",
     "de": "Angebotstexte"
-  },
-  "/quality-vision-inspector/": {
-    "pt": "Inspeção visual de qualidade",
-    "es": "Inspección visual de calidad",
-    "fr": "Contrôle qualité visuel",
-    "de": "Visuelle Qualitätsprüfung"
   },
   "/quantum-safe-migrator/": {
     "pt": "Migração pós-quântica",
@@ -1319,12 +1247,6 @@
     "fr": "Renouvellement et extension",
     "de": "Verlängerung und Ausbau"
   },
-  "/report-scheduler-ai/": {
-    "pt": "Agendamento de relatórios",
-    "es": "Programación de informes",
-    "fr": "Planification des rapports",
-    "de": "Berichtsplanung"
-  },
   "/restaurant-waste-reducer/": {
     "pt": "Desperdício em restaurantes",
     "es": "Desperdicio en restaurantes",
@@ -1390,24 +1312,6 @@
     "es": "SEO de páginas de producto",
     "fr": "SEO des fiches produits",
     "de": "SEO für Produktseiten"
-  },
-  "/shift-scheduler-ai/": {
-    "pt": "Escala de turnos",
-    "es": "Planificación de turnos",
-    "fr": "Planning des équipes",
-    "de": "Schichtplanung"
-  },
-  "/skills-gap-analyzer/": {
-    "pt": "Lacunas de competências",
-    "es": "Brechas de competencias",
-    "fr": "Écarts de compétences",
-    "de": "Kompetenzlücken"
-  },
-  "/skills-matrix-ai/": {
-    "pt": "Matriz de competências",
-    "es": "Matriz de competencias",
-    "fr": "Matrice des compétences",
-    "de": "Kompetenzmatrix"
   },
   "/sli-slo-tracker/": {
     "pt": "Indicadores e metas de serviço",
@@ -1606,12 +1510,6 @@
     "es": "Ventas ganadas y perdidas",
     "fr": "Ventes gagnées et perdues",
     "de": "Gewonnene und verlorene Aufträge"
-  },
-  "/workforce-capacity-planner/": {
-    "pt": "Capacidade da equipe",
-    "es": "Capacidad del equipo",
-    "fr": "Capacité de l’équipe",
-    "de": "Teamkapazität"
   },
   "/zion-ai-access-auditor/": {
     "pt": "Auditoria de acessos",
