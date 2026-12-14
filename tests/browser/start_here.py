@@ -72,6 +72,47 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_visit_window_mobile_and_locale_navigation(self):
+        page = self.page
+        homes = {
+            locale: GUIDE_ROOT + ("" if locale == "en" else f"home-{locale[:2]}.html")
+            for locale in LOCALES
+        }
+        for url in homes.values():
+            file = ROOT / (url.removeprefix(GUIDE_ROOT) or "index.html")
+            page.route(ORIGIN + url, lambda route, file=file: route.fulfill(path=file))
+        for asset in ("network-home.css", "network-guides.css", "visit-window.js"):
+            file = ROOT / "assets" / asset
+            page.route(ORIGIN + GUIDE_ROOT + "assets/" + asset,
+                       lambda route, file=file: route.fulfill(path=file))
+
+        for locale, url in homes.items():
+            with self.subTest(locale=locale):
+                page.goto(ORIGIN + url + "#visit-window")
+                planner = page.locator("#visit-window")
+                result = planner.locator("output")
+                expect(result).to_have_attribute("data-state", "spare")
+                expect(result.locator("strong")).to_contain_text("10")
+                for width in (320, 390, 768, 1280):
+                    page.set_viewport_size({"width": width, "height": 860})
+                    self.assertTrue(planner.evaluate(
+                        "(el) => el.scrollWidth <= el.clientWidth && "
+                        "[...el.querySelectorAll('input, button, a')].every(control => "
+                        "control.getBoundingClientRect().right <= innerWidth)"
+                    ), f"{locale} planner overflows at {width}px")
+                duration = planner.locator("#visit-duration")
+                for value, state in (("110", "exact"), ("85", "over"), ("", "invalid")):
+                    duration.fill(value)
+                    expect(result).to_have_attribute("data-state", state)
+                planner.get_by_role("button").press("Enter")
+                expect(duration).to_have_value("120")
+                expect(result).to_have_attribute("data-state", "spare")
+                other = "pt-BR" if locale == "en" else "en"
+                page.locator(f'header .languages a[hreflang="{other}"]').press("Enter")
+                expect(page).to_have_url(ORIGIN + homes[other] + "#visit-window")
+                expect(page.locator("html")).to_have_attribute("lang", other)
+                expect(planner).to_be_in_viewport()
+
     def open_guide(self, locale):
         url = ORIGIN + GUIDES[locale]
         response = self.page.goto(url)
