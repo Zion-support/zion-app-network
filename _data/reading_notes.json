@@ -1,0 +1,380 @@
+{
+  "guide-blog-october-2026-app-network": {
+    "en": "Compare two months with the same type of workload. Doubling both the bill and the number of jobs leaves the unit cost unchanged.",
+    "pt": "Compare dois meses com o mesmo tipo de tarefa. Se a conta e a quantidade de tarefas dobrarem, o custo unitário fica igual.",
+    "es": "Compara dos meses con el mismo tipo de tarea. Si se duplican la factura y las tareas, el coste unitario se mantiene.",
+    "fr": "Comparez deux mois pour un même type de tâche. Si la facture et le nombre de tâches doublent, le coût unitaire reste stable.",
+    "de": "Vergleichen Sie zwei Monate mit gleichartigen Aufgaben. Verdoppeln sich Kosten und Auftragszahl, bleibt der Stückpreis gleich."
+  },
+  "guide-ai-trust-safety-showcase": {
+    "en": "Give both reviewers the same example and ask each to point to the exact rule behind the decision.",
+    "pt": "Entregue o mesmo exemplo aos dois revisores e peça que cada um indique a regra usada na decisão.",
+    "es": "Da el mismo ejemplo a ambos revisores y pide a cada uno que indique la regla aplicada.",
+    "fr": "Donnez le même exemple aux deux personnes et demandez à chacune de citer la règle appliquée.",
+    "de": "Lassen Sie beide Personen dasselbe Beispiel bewerten und die jeweils angewandte Regel angeben."
+  },
+  "guide-batch91-showcase": {
+    "en": "Keep one row per visit and reuse the ticket ID on a return trip. Compare the count of rows with the count of unique tickets.",
+    "pt": "Registre cada visita em uma linha e repita o código do chamado no retorno. Compare o número de linhas com o total de chamados distintos.",
+    "es": "Anota cada visita en una fila y conserva el código del caso al volver. Compara las filas con los casos únicos.",
+    "fr": "Prévoyez une ligne par visite et gardez le numéro du ticket lors du retour. Comparez lignes et tickets distincts.",
+    "de": "Erfassen Sie jeden Besuch einzeln und verwenden Sie bei der Rückkehr dieselbe Ticketnummer. Vergleichen Sie Zeilen und eindeutige Tickets."
+  },
+  "guide-batch92-showcase": {
+    "en": "Keep the requested date and the confirmed date in separate fields. A blank confirmation should leave the booking open.",
+    "pt": "Separe a data solicitada da confirmada. Se a confirmação estiver em branco, mantenha o agendamento em aberto.",
+    "es": "Separa la fecha solicitada de la confirmada. Si falta la confirmación, deja la cita pendiente.",
+    "fr": "Séparez la date souhaitée de la date confirmée. Sans confirmation, laissez le rendez-vous en attente.",
+    "de": "Trennen Sie Wunschtermin und bestätigten Termin. Lassen Sie die Buchung offen, solange die Bestätigung fehlt."
+  },
+  "guide-batch93-showcase": {
+    "en": "Count attendance by day. Ten pupils attending for three days contribute 30 pupil-days.",
+    "pt": "Some as presenças diárias. Dez alunos presentes por três dias somam 30 dias-aluno.",
+    "es": "Suma la asistencia diaria. Diez alumnos durante tres días suman 30 días de asistencia.",
+    "fr": "Additionnez les présences quotidiennes. Dix élèves présents trois jours représentent 30 journées-élèves.",
+    "de": "Addieren Sie die täglichen Anwesenheiten. Zehn Kinder an drei Tagen ergeben 30 Schülertage."
+  },
+  "guide-data-quantum-devops-showcase": {
+    "en": "Place the last successful refresh time next to the chart. Mark missing readings separately from measured zeros.",
+    "pt": "Mostre a hora da última atualização ao lado do gráfico. Diferencie leituras ausentes de zeros medidos.",
+    "es": "Muestra la hora de la última actualización junto al gráfico. Distingue las lecturas ausentes de los ceros medidos.",
+    "fr": "Placez l’heure de la dernière mise à jour près du graphique. Distinguez les données absentes des zéros mesurés.",
+    "de": "Zeigen Sie die letzte erfolgreiche Aktualisierung neben dem Diagramm. Kennzeichnen Sie fehlende Werte getrennt von gemessenen Nullen."
+  },
+  "guide-govtech-sustainability-showcase": {
+    "en": "Keep the three reports and link them to one incident only after checking that they describe the same outage.",
+    "pt": "Preserve os três relatos. Vincule todos a um único incidente apenas depois de confirmar que descrevem a mesma interrupção.",
+    "es": "Conserva los tres avisos. Vincúlalos a un solo incidente cuando confirmes que describen el mismo corte.",
+    "fr": "Conservez les trois signalements. Regroupez-les après avoir vérifié qu’ils concernent la même panne.",
+    "de": "Bewahren Sie alle drei Meldungen auf. Ordnen Sie sie erst nach Bestätigung derselben Störung einem Vorfall zu."
+  },
+  "guide-healthcare-platform-showcase": {
+    "en": "Create a fictional record, omit one required field and verify that the form identifies that field by name.",
+    "pt": "Monte um registro fictício, omita um campo obrigatório e confira se o formulário indica o nome desse campo.",
+    "es": "Crea un registro ficticio, omite un campo obligatorio y comprueba que el formulario lo identifica por su nombre.",
+    "fr": "Créez une fiche fictive, omettez un champ obligatoire et vérifiez que le formulaire le désigne par son nom.",
+    "de": "Lassen Sie bei einem fiktiven Datensatz ein Pflichtfeld aus. Prüfen Sie, ob die Meldung das Feld nennt."
+  },
+  "guide-hospitality-travel-showcase": {
+    "en": "Allow for travel between rooms. Five two-minute transfers add ten minutes to each six-room round.",
+    "pt": "Inclua o deslocamento. Cinco trajetos de dois minutos somam dez minutos à rodada de seis quartos por pessoa.",
+    "es": "Incluye los desplazamientos. Cinco trayectos de dos minutos suman diez minutos a cada ronda de seis habitaciones.",
+    "fr": "Ajoutez les déplacements. Cinq trajets de deux minutes ajoutent dix minutes à chaque tournée de six chambres.",
+    "de": "Berücksichtigen Sie Wegezeiten. Fünf Wege zu je zwei Minuten verlängern jede Runde mit sechs Zimmern um zehn Minuten."
+  },
+  "guide-industry-suites-showcase": {
+    "en": "Write down how often the task occurs, how long it takes and who will verify the result after a week.",
+    "pt": "Anote a frequência da tarefa, quanto tempo ela leva e quem verificará o resultado após uma semana.",
+    "es": "Anota la frecuencia de la tarea, su duración y quién revisará el resultado al cabo de una semana.",
+    "fr": "Notez la fréquence, la durée et la personne qui vérifiera le résultat après une semaine.",
+    "de": "Halten Sie Häufigkeit und Dauer der Aufgabe fest und bestimmen Sie, wer nach einer Woche das Ergebnis prüft."
+  },
+  "guide-october-2026-master-showcase": {
+    "en": "Keep the proposed window separate from dispatch approval. Record who confirmed site access and when.",
+    "pt": "Separe a janela proposta da autorização de deslocamento. Registre quem confirmou o acesso ao local e quando.",
+    "es": "Separa el horario propuesto de la autorización de desplazamiento. Anota quién confirmó el acceso y cuándo.",
+    "fr": "Distinguez le créneau proposé de l’autorisation de déplacement. Notez qui a validé l’accès et à quelle heure.",
+    "de": "Trennen Sie Terminvorschlag und Einsatzfreigabe. Vermerken Sie, wer wann den Zutritt bestätigt hat."
+  },
+  "batch101-oct06": {
+    "en": "Check whether one reference covers two events. Keep both source files until the reviewer confirms the match.",
+    "pt": "Confira se a mesma referência cobre dois eventos. Guarde os dois arquivos até a confirmação do revisor.",
+    "es": "Comprueba si la referencia abarca dos sucesos. Guarda ambos archivos hasta que se confirme la coincidencia.",
+    "fr": "Vérifiez si une référence couvre deux événements. Conservez les deux fichiers jusqu’à confirmation du rapprochement.",
+    "de": "Prüfen Sie, ob eine Referenz zwei Ereignisse abdeckt. Bewahren Sie beide Dateien bis zur Bestätigung auf."
+  },
+  "batch34-sept25": {
+    "en": "Decide what a complete answer must contain before testing either prompt. Compare the same examples side by side.",
+    "pt": "Defina o que uma resposta completa deve conter antes de testar as duas instruções. Compare lado a lado os mesmos exemplos.",
+    "es": "Define qué debe contener una respuesta completa antes de probar ambas instrucciones. Compara los mismos ejemplos en paralelo.",
+    "fr": "Définissez les éléments attendus avant de tester les deux consignes. Comparez les mêmes exemples côte à côte.",
+    "de": "Legen Sie vor dem Test fest, was eine vollständige Antwort enthalten muss. Vergleichen Sie identische Beispiele direkt."
+  },
+  "batch35-sept25": {
+    "en": "Match each return to its original shipment. Keep returns from earlier shipments outside this group.",
+    "pt": "Associe cada devolução à remessa de origem. Conte à parte os itens de remessas anteriores.",
+    "es": "Asocia cada devolución a su envío de origen. Separa las de envíos anteriores.",
+    "fr": "Rattachez chaque retour à son envoi d’origine. Comptez séparément les retours des envois antérieurs.",
+    "de": "Ordnen Sie Rückgaben der jeweiligen Lieferung zu. Zählen Sie Rückgaben aus früheren Lieferungen getrennt."
+  },
+  "batch36-sept25": {
+    "en": "Compare approved accounts with successful first sign-ins. Assign a contact for each outstanding request.",
+    "pt": "Compare contas aprovadas com os primeiros acessos concluídos. Defina um contato para cada pedido pendente.",
+    "es": "Compara las cuentas aprobadas con los primeros accesos realizados. Asigna un contacto a cada solicitud pendiente.",
+    "fr": "Comparez les comptes approuvés et les premières connexions réussies. Désignez un contact pour chaque demande en attente.",
+    "de": "Vergleichen Sie genehmigte Konten mit erfolgreichen Erstanmeldungen. Bestimmen Sie je offenem Antrag eine Ansprechperson."
+  },
+  "batch37-sept25": {
+    "en": "Group repeated questions by the step where customers get stuck. Rewrite that instruction and review the next ten tickets.",
+    "pt": "Agrupe as dúvidas pela etapa em que o cliente trava. Reescreva a instrução e avalie os próximos dez chamados.",
+    "es": "Agrupa las dudas por el paso que causa problemas. Reescribe la instrucción y revisa los diez casos siguientes.",
+    "fr": "Regroupez les questions par étape bloquante. Reformulez la consigne et examinez les dix tickets suivants.",
+    "de": "Gruppieren Sie Rückfragen nach dem schwierigen Schritt. Formulieren Sie die Anweisung neu und prüfen Sie die nächsten zehn Tickets."
+  },
+  "batch41-sept25": {
+    "en": "Open the final link on a phone and compare the event date with the approved draft.",
+    "pt": "Abra o link final no celular e compare a data do evento com o texto aprovado.",
+    "es": "Abre el enlace final en el móvil y contrasta la fecha del evento con el texto aprobado.",
+    "fr": "Ouvrez le lien final sur mobile et comparez la date de l’événement au texte validé.",
+    "de": "Öffnen Sie den Link am Handy und vergleichen Sie den Veranstaltungstermin mit dem freigegebenen Entwurf."
+  },
+  "batch42-sept25": {
+    "en": "Remove a required detail from the sample request. Check which tool asks for the missing information.",
+    "pt": "Retire um dado obrigatório do pedido de teste. Observe qual ferramenta pede o dado que falta.",
+    "es": "Retira un dato obligatorio de la solicitud de prueba. Observa qué herramienta pide el dato que falta.",
+    "fr": "Retirez une donnée obligatoire de la demande fictive. Observez quel outil réclame la précision manquante.",
+    "de": "Entfernen Sie eine Pflichtangabe aus der Testanfrage. Prüfen Sie, welches Werkzeug nachfragt."
+  },
+  "batch42-sept26": {
+    "en": "For each temporary permission, list its owner and planned end date. Send overdue items for review.",
+    "pt": "Para cada permissão temporária, liste o responsável e a data final prevista. Encaminhe as vencidas para revisão.",
+    "es": "Anota el responsable y el vencimiento de cada permiso temporal. Remite los vencidos a revisión.",
+    "fr": "Pour chaque droit temporaire, indiquez le responsable et la date de fin prévue. Faites vérifier les droits échus.",
+    "de": "Erfassen Sie für jede befristete Berechtigung Zuständigkeit und Enddatum. Lassen Sie abgelaufene Einträge prüfen."
+  },
+  "batch43-sept26": {
+    "en": "Trace one refunded order through both reports. Identify the date and amount recorded in each.",
+    "pt": "Acompanhe um pedido reembolsado nos dois relatórios. Confira a data e o valor registrado em cada um.",
+    "es": "Sigue un pedido reembolsado en ambos informes. Identifica la fecha y el importe en cada uno.",
+    "fr": "Suivez une commande remboursée dans les deux rapports. Comparez les dates et les montants.",
+    "de": "Verfolgen Sie eine erstattete Bestellung in beiden Berichten. Vergleichen Sie Datum und Betrag."
+  },
+  "batch44-sept26": {
+    "en": "Mark reserved units before promising delivery. Check whether a partial shipment is acceptable to the customer.",
+    "pt": "Separe as unidades reservadas antes de prometer a entrega. Confirme se o cliente aceita receber parte do pedido.",
+    "es": "Aparta las unidades reservadas antes de prometer la entrega. Confirma si el cliente acepta un envío parcial.",
+    "fr": "Isolez les unités réservées avant de promettre une livraison. Vérifiez si le client accepte un envoi partiel.",
+    "de": "Ziehen Sie reservierte Einheiten vor der Lieferzusage ab. Klären Sie, ob eine Teillieferung möglich ist."
+  },
+  "batch48-sept26": {
+    "en": "Replace one row with a duplicate in a test copy. Check whether the reconciliation finds both the missing and repeated IDs.",
+    "pt": "Em uma cópia de teste, substitua uma linha por outra repetida. Confira se a conciliação encontra o código ausente e o duplicado.",
+    "es": "En una copia de prueba, sustituye una fila por un duplicado. Comprueba que se detectan ambos códigos, el ausente y el repetido.",
+    "fr": "Sur une copie de test, remplacez une ligne par un doublon. Vérifiez que le contrôle trouve les deux identifiants, absent et répété.",
+    "de": "Ersetzen Sie in einer Testkopie eine Zeile durch ein Duplikat. Prüfen Sie, ob der Abgleich die fehlende und die doppelte Kennung findet."
+  },
+  "batch51-sept26": {
+    "en": "Mark the expected updates on a timeline. If the last load was at 08:00, check for entries at 08:15 and 08:30.",
+    "pt": "Marque as atualizações esperadas. Se a última carga foi às 8h, procure os registros das 8h15 e 8h30.",
+    "es": "Anota las actualizaciones previstas. Si la última carga fue a las 8:00, busca las de las 8:15 y las 8:30.",
+    "fr": "Notez les mises à jour prévues. Après un chargement à 8 h, cherchez les traces de 8 h 15 et 8 h 30.",
+    "de": "Markieren Sie die erwarteten Aktualisierungen. Prüfen Sie nach dem Laden um 8 Uhr die Einträge um 8:15 und 8:30 Uhr."
+  },
+  "batch52-sept26": {
+    "en": "Open a sample record from the monthly report and make sure another reviewer can find the same evidence.",
+    "pt": "Abra um registro do relatório mensal e confira se outro revisor consegue localizar a mesma evidência.",
+    "es": "Abre un registro del informe mensual y comprueba que otra persona puede localizar la misma evidencia.",
+    "fr": "Ouvrez une fiche du rapport mensuel et vérifiez qu’un autre réviseur retrouve le même justificatif.",
+    "de": "Öffnen Sie einen Eintrag des Monatsberichts und prüfen Sie, ob eine zweite Person denselben Beleg findet."
+  },
+  "batch53-sept26": {
+    "en": "Match subscriptions and invoices by billing period. Review unmatched items before adding up amounts.",
+    "pt": "Cruze assinaturas e faturas pelo período de cobrança. Revise as diferenças antes de somar valores.",
+    "es": "Cruza suscripciones y facturas por período de cobro. Revisa las diferencias antes de sumar importes.",
+    "fr": "Rapprochez abonnements et factures par période. Examinez les écarts avant de calculer les montants.",
+    "de": "Gleichen Sie Abos und Rechnungen je Zeitraum ab. Prüfen Sie Abweichungen, bevor Sie Beträge addieren."
+  },
+  "batch54-sept27": {
+    "en": "Distinguish a formatting issue from a missed urgent request. Record the consequence of each failure.",
+    "pt": "Diferencie um erro de formatação de um pedido urgente ignorado. Registre a consequência de cada falha.",
+    "es": "Distingue un fallo de formato de una solicitud urgente ignorada. Anota las consecuencias de cada fallo.",
+    "fr": "Distinguez une erreur de présentation d’une urgence ignorée. Notez la conséquence de chaque échec.",
+    "de": "Unterscheiden Sie einen Formatfehler von einer übersehenen dringenden Anfrage. Halten Sie die Folgen beider Fehler fest."
+  },
+  "batch56-sept27": {
+    "en": "Start with shoppers who reached checkout. Count each shopper once and separate paid orders from abandoned checkouts.",
+    "pt": "Considere quem iniciou o pagamento. Conte cada comprador uma vez e separe as compras pagas das abandonadas.",
+    "es": "Parte de quienes iniciaron el pago. Cuenta una vez a cada comprador y separa las compras pagadas de las abandonadas.",
+    "fr": "Partez des clients arrivés au paiement. Comptez chaque client une fois et séparez les achats payés des abandons.",
+    "de": "Betrachten Sie alle Personen, die den Bezahlvorgang begonnen haben. Zählen Sie jede einmal und trennen Sie Käufe und Abbrüche."
+  },
+  "batch58-sept27": {
+    "en": "Put the two versions side by side and highlight changes to dates, quantities and responsible parties.",
+    "pt": "Coloque as duas versões lado a lado e destaque mudanças de datas, quantidades e responsáveis.",
+    "es": "Compara ambas versiones y resalta los cambios de fechas, cantidades y responsables.",
+    "fr": "Comparez les deux versions et repérez les changements de dates, de quantités et de responsables.",
+    "de": "Vergleichen Sie beide Fassungen und markieren Sie geänderte Termine, Mengen und Zuständigkeiten."
+  },
+  "batch60-sept27": {
+    "en": "Draw a row for each time slot. If two blocks cover the same slot, subtract it only once.",
+    "pt": "Crie uma linha para cada horário. Se dois bloqueios coincidirem, desconte aquele horário uma vez só.",
+    "es": "Crea una fila para cada horario. Si dos bloqueos coinciden, resta ese horario una sola vez.",
+    "fr": "Créez une ligne par créneau. Si deux blocages coïncident, ne retirez le créneau qu’une fois.",
+    "de": "Erfassen Sie jeden Termin einzeln. Ziehen Sie einen doppelt gesperrten Termin nur einmal ab."
+  },
+  "batch61-sept27": {
+    "en": "Remove rooms closed for repairs before calculating occupancy. Apply the same rule on both dates.",
+    "pt": "Retire os quartos fechados para manutenção antes do cálculo. Use a mesma regra nas duas datas.",
+    "es": "Excluye las habitaciones en reparación antes del cálculo. Aplica la misma regla en las dos fechas.",
+    "fr": "Écartez les chambres en travaux avant le calcul. Utilisez cette règle pour les deux dates.",
+    "de": "Ziehen Sie vor der Berechnung gesperrte Zimmer ab. Wenden Sie an beiden Tagen dieselbe Regel an."
+  },
+  "batch62-sept27": {
+    "en": "Try 100 litres for 100 items and then 90 litres for 50 items. Compare litres per item in each period.",
+    "pt": "Teste 100 litros para 100 peças e depois 90 litros para 50 peças. Compare os litros por peça nos dois períodos.",
+    "es": "Prueba con 100 litros para 100 unidades y luego 90 para 50. Compara el consumo por unidad en ambos períodos.",
+    "fr": "Essayez 100 litres pour 100 pièces, puis 90 litres pour 50 pièces. Comparez la consommation par pièce.",
+    "de": "Vergleichen Sie 100 Liter für 100 Stück mit 90 Litern für 50 Stück. Berechnen Sie den Verbrauch je Stück."
+  },
+  "batch63-sept27": {
+    "en": "Compare the proportion of clicks first. Then check how many of those clicks led to a request.",
+    "pt": "Compare a proporção de cliques. Depois confira quantos desses cliques geraram uma solicitação.",
+    "es": "Compara el porcentaje de clics. Después revisa cuántos de ellos dieron lugar a una solicitud.",
+    "fr": "Comparez les taux de clics puis vérifiez combien de clics ont abouti à une demande.",
+    "de": "Vergleichen Sie die Klickraten und prüfen Sie anschließend, wie viele Klicks zu einer Anfrage führten."
+  },
+  "batch64-sept27": {
+    "en": "Write down the version, start time and first failed step for each run. Look for a changed input.",
+    "pt": "Anote versão, início e primeira etapa com erro em cada execução. Procure uma entrada que tenha mudado.",
+    "es": "Anota versión, inicio y primer paso fallido de cada ejecución. Busca algún cambio en los datos de entrada.",
+    "fr": "Pour chaque exécution, notez la version, l’heure et la première étape en échec. Cherchez une entrée modifiée.",
+    "de": "Halten Sie je Lauf Version, Start und ersten fehlerhaften Schritt fest. Suchen Sie nach geänderten Eingaben."
+  },
+  "batch65-sept27": {
+    "en": "Choose one week and reproduce both chart totals from the underlying rows.",
+    "pt": "Escolha uma semana e recalcule os totais dos dois gráficos com as linhas de origem.",
+    "es": "Elige una semana y recalcula los totales de ambos gráficos a partir de los datos originales.",
+    "fr": "Choisissez une semaine et recalculez les totaux des deux graphiques à partir des données sources.",
+    "de": "Wählen Sie eine Woche und berechnen Sie beide Diagrammsummen aus den Quelldaten neu."
+  },
+  "batch66-sept27": {
+    "en": "Check a decimal price and a dimension on a phone. Confirm that the translated button opens the matching product.",
+    "pt": "Confira no celular um preço com centavos e uma medida. Verifique se o botão traduzido abre o produto certo.",
+    "es": "Revisa en el móvil un precio con decimales y una medida. Comprueba que el botón traducido abre el producto correcto.",
+    "fr": "Vérifiez sur mobile un prix décimal et une dimension. Testez le bouton traduit pour retrouver le bon produit.",
+    "de": "Prüfen Sie auf dem Handy einen Preis mit Nachkommastellen und ein Maß. Öffnet die übersetzte Schaltfläche das richtige Produkt?"
+  },
+  "batch68-sept30": {
+    "en": "Compare two classes of different lengths using energy per hour. Keep the total for the building separate.",
+    "pt": "Compare aulas de durações diferentes pelo consumo por hora. Mantenha separado o total do prédio.",
+    "es": "Compara clases de distinta duración por consumo por hora. Separa el total del edificio.",
+    "fr": "Comparez des cours de durées différentes selon leur consommation horaire. Isolez le total du bâtiment.",
+    "de": "Vergleichen Sie unterschiedlich lange Unterrichtseinheiten anhand des Stundenverbrauchs. Halten Sie den Gebäudeverbrauch getrennt."
+  },
+  "batch69-oct01": {
+    "en": "Follow the same fictional ID from the form to the export. Note the first step where a value disappears.",
+    "pt": "Acompanhe o mesmo código fictício do formulário à exportação. Marque a primeira etapa em que o valor some.",
+    "es": "Sigue el mismo código ficticio desde el formulario hasta la exportación. Marca el primer paso donde desaparece un valor.",
+    "fr": "Suivez le même identifiant fictif du formulaire à l’export. Relevez la première étape où une valeur disparaît.",
+    "de": "Verfolgen Sie dieselbe fiktive Kennung vom Formular bis zum Export. Markieren Sie den ersten Schritt mit einem fehlenden Wert."
+  },
+  "batch74-oct04": {
+    "en": "Check the handoff history for a named recipient, a time of acceptance and a promised reply date.",
+    "pt": "Confira no histórico quem recebeu o caso, quando aceitou e que data prometeu para o retorno.",
+    "es": "Revisa en el historial quién recibió el caso, cuándo lo aceptó y para qué fecha prometió responder.",
+    "fr": "Vérifiez dans l’historique le destinataire, l’heure de prise en charge et la date de réponse prévue.",
+    "de": "Prüfen Sie in der Übergabe, wer den Fall wann angenommen und bis wann eine Antwort zugesagt hat."
+  },
+  "batch75-oct04": {
+    "en": "Split a 22:00–02:00 shift into two hours on each date. Keep one shift ID across both rows.",
+    "pt": "Divida o turno das 22h às 2h em duas horas por data. Mantenha o mesmo código de turno nas duas linhas.",
+    "es": "Separa el turno de 22:00 a 02:00 en dos horas por fecha. Conserva el mismo código en ambas filas.",
+    "fr": "Répartissez le service de 22 h à 2 h en deux heures par date. Gardez le même identifiant sur les deux lignes.",
+    "de": "Teilen Sie die Schicht von 22 bis 2 Uhr auf zwei Stunden je Kalendertag auf. Verwenden Sie dieselbe Schichtnummer."
+  },
+  "batch85-oct05": {
+    "en": "Run the old and new definitions over the same sample. Measure how much of the change comes from counting rules.",
+    "pt": "Aplique as definições antiga e nova à mesma amostra. Meça quanto da diferença vem da regra de contagem.",
+    "es": "Aplica la definición antigua y la nueva a la misma muestra. Mide cuánto cambia el resultado por la forma de contar.",
+    "fr": "Appliquez les deux définitions au même échantillon. Mesurez l’écart dû à la règle de comptage.",
+    "de": "Wenden Sie beide Definitionen auf dieselbe Stichprobe an. Bestimmen Sie den Anteil der Zählweise an der Abweichung."
+  },
+  "batch90-oct05": {
+    "en": "Show the share of unlinked answers next to the customer result so readers can judge the missing coverage.",
+    "pt": "Mostre o percentual de respostas sem vínculo junto do resultado por cliente para deixar clara a cobertura da análise.",
+    "es": "Muestra el porcentaje de respuestas sin vincular junto al resultado por cliente para aclarar la cobertura.",
+    "fr": "Indiquez la part des réponses non rattachées à côté des résultats par client pour préciser la couverture.",
+    "de": "Weisen Sie neben dem Kundenergebnis den Anteil nicht zugeordneter Antworten aus. So wird die Abdeckung deutlich."
+  },
+  "sept25-batch31": {
+    "en": "Use case IDs to group repeat calls. Count a resolved case once even if it took three conversations.",
+    "pt": "Agrupe ligações repetidas pelo código do caso. Conte uma resolução mesmo quando foram necessárias três conversas.",
+    "es": "Agrupa las llamadas por código de caso. Cuenta una resolución aunque hicieran falta tres conversaciones.",
+    "fr": "Regroupez les appels par dossier. Comptez une seule résolution même après trois échanges.",
+    "de": "Gruppieren Sie Anrufe nach Fallnummer. Zählen Sie einen gelösten Fall auch nach drei Gesprächen nur einmal."
+  },
+  "sept25-batch37": {
+    "en": "Compare the renewal start date with the cancellation date and flag records that cover the same period.",
+    "pt": "Compare o início da renovação com a data de cancelamento e sinalize registros que cobrem o mesmo período.",
+    "es": "Compara el inicio de la renovación y la fecha de cancelación. Marca los registros del mismo período.",
+    "fr": "Comparez le début du renouvellement à la date de résiliation. Repérez les fiches couvrant la même période.",
+    "de": "Vergleichen Sie Verlängerungsbeginn und Kündigungsdatum. Markieren Sie Einträge für denselben Zeitraum."
+  },
+  "sept25-batch38": {
+    "en": "A test costing 50 credits for 25 accepted answers costs two credits per answer. Compare the next model on the same questions.",
+    "pt": "Um teste de 50 créditos com 25 respostas aceitas custa dois créditos por resposta. Use as mesmas perguntas no segundo modelo.",
+    "es": "Una prueba de 50 créditos con 25 respuestas aceptadas cuesta dos créditos por respuesta. Repite las preguntas con el segundo modelo.",
+    "fr": "Avec 50 crédits pour 25 réponses acceptées, chaque réponse coûte deux crédits. Posez les mêmes questions au second modèle.",
+    "de": "50 Punkte für 25 akzeptierte Antworten ergeben zwei Punkte je Antwort. Stellen Sie dem zweiten Modell dieselben Fragen."
+  },
+  "sept25-batch39": {
+    "en": "Keep an unassigned cost line while tracing the owner. Check that allocated and unassigned amounts still add up to the invoice.",
+    "pt": "Mantenha uma linha de custos sem atribuição enquanto busca o responsável. Confira se a soma com os custos atribuídos bate com a fatura.",
+    "es": "Mantén una partida sin asignar mientras localizas al responsable. Comprueba que la suma de todas las partidas coincide con la factura.",
+    "fr": "Gardez une ligne de frais non affectés pendant la recherche du responsable. Vérifiez que le total rejoint la facture.",
+    "de": "Führen Sie ungeklärte Kosten separat. Prüfen Sie, ob zugeordnete und offene Beträge zusammen den Rechnungsbetrag ergeben."
+  },
+  "sept25-compliance": {
+    "en": "Trace one revised clause from the source document to the checklist and its most recent review record.",
+    "pt": "Siga uma cláusula alterada do documento de origem até a lista de verificação e o registro da última revisão.",
+    "es": "Sigue una cláusula modificada desde el documento original hasta la lista y su última revisión.",
+    "fr": "Suivez une clause modifiée du texte source à la liste de contrôle et à la dernière vérification.",
+    "de": "Verfolgen Sie eine geänderte Klausel vom Original über die Prüfliste bis zum letzten Prüfvermerk."
+  },
+  "sept25-revops": {
+    "en": "Try a partial order. Record which two units remain open and whether pricing and freight still apply to eight.",
+    "pt": "Simule um pedido parcial. Registre quais duas unidades ficaram em aberto e confira se preço e frete valem para oito.",
+    "es": "Simula un pedido parcial. Anota las dos unidades pendientes y verifica si el precio y el transporte se mantienen para ocho.",
+    "fr": "Simulez une commande partielle. Repérez les deux unités en attente et vérifiez le prix et le transport pour huit.",
+    "de": "Simulieren Sie eine Teilbestellung. Erfassen Sie die zwei offenen Einheiten und prüfen Sie Preis und Fracht für acht Stück."
+  },
+  "sept26-batch53": {
+    "en": "Assign each pending renewal an owner and a next review date. Keep signed amounts visible as a separate subtotal.",
+    "pt": "Registre o responsável e a próxima revisão de cada renovação pendente. Mostre o valor das assinadas em um subtotal separado.",
+    "es": "Asigna un responsable y una fecha de revisión a cada renovación pendiente. Muestra el importe firmado en un subtotal aparte.",
+    "fr": "Attribuez un responsable et une date de suivi à chaque renouvellement en attente. Isolez le sous-total des contrats signés.",
+    "de": "Ordnen Sie jeder offenen Verlängerung eine Person und einen Prüftermin zu. Zeigen Sie die Summe der bestätigten Verträge separat."
+  },
+  "sept26-data-observability": {
+    "en": "Follow one transaction near midnight and compare the date assigned by each region before summing the day.",
+    "pt": "Acompanhe uma transação perto da meia-noite e compare a data atribuída em cada região antes de somar o dia.",
+    "es": "Sigue una operación cercana a medianoche y compara la fecha asignada en cada región antes de sumar el día.",
+    "fr": "Suivez une opération proche de minuit et comparez la date retenue par chaque région avant le calcul du total.",
+    "de": "Vergleichen Sie vor der Tagesabrechnung, welchem Datum jede Region einen Vorgang kurz vor Mitternacht zuordnet."
+  },
+  "sept26-microapps": {
+    "en": "Saving three minutes on 20 tasks frees an hour. If review takes 15 minutes in total, the net saving is 45 minutes.",
+    "pt": "Economizar três minutos em 20 tarefas libera uma hora. Com 15 minutos de revisão no total, sobram 45 minutos.",
+    "es": "Ahorrar tres minutos en 20 tareas libera una hora. Si la revisión total lleva 15 minutos, el ahorro neto es de 45 minutos.",
+    "fr": "Trois minutes gagnées sur 20 tâches libèrent une heure. Après 15 minutes de vérification, le gain net est de 45 minutes.",
+    "de": "Drei Minuten Zeitgewinn bei 20 Aufgaben ergeben eine Stunde. Nach insgesamt 15 Minuten Prüfung bleiben 45 Minuten."
+  },
+  "sept26-verticals": {
+    "en": "Compare what each team means by delivery. One may record arrival and the other customer acceptance.",
+    "pt": "Compare o significado de entrega para cada equipe. Uma pode registrar a chegada e a outra, o aceite do cliente.",
+    "es": "Compara qué entiende cada equipo por entrega. Uno puede registrar la llegada y otro la aceptación del cliente.",
+    "fr": "Comparez les définitions de la livraison. Une équipe peut noter l’arrivée et l’autre la réception validée par le client.",
+    "de": "Klären Sie, was eine Lieferung für jedes Team bedeutet. Ein Team erfasst vielleicht die Ankunft, das andere die Abnahme."
+  },
+  "spotlight": {
+    "en": "Compare errors per 100 requests before and after the release in both groups. Check for changes in traffic.",
+    "pt": "Compare erros por 100 solicitações antes e depois da publicação nos dois grupos. Confira se o tráfego mudou.",
+    "es": "Compara los errores por cada 100 solicitudes antes y después de la publicación en ambos grupos. Revisa los cambios de tráfico.",
+    "fr": "Comparez les erreurs pour 100 requêtes avant et après la mise en ligne dans les deux groupes. Vérifiez les variations de trafic.",
+    "de": "Vergleichen Sie Fehler je 100 Anfragen in beiden Gruppen vor und nach der Veröffentlichung. Prüfen Sie Veränderungen im Datenverkehr."
+  },
+  "wave2-sept23": {
+    "en": "Write one line per ticket with its current status, owner and next update time. Agree who will send the summary.",
+    "pt": "Escreva uma linha por chamado com situação, responsável e horário da próxima atualização. Combine quem enviará o resumo.",
+    "es": "Escribe una línea por caso con estado, responsable y hora de la próxima actualización. Acuerda quién enviará el resumen.",
+    "fr": "Rédigez une ligne par ticket avec son état, son responsable et l’heure du prochain point. Désignez la personne qui enverra le bilan.",
+    "de": "Halten Sie je Ticket Status, Zuständigkeit und nächsten Meldetermin fest. Vereinbaren Sie, wer die Übersicht verschickt."
+  },
+  "guide-batch68-sept28": {
+    "en": "Compare periods of equal length and record operating hours. A shorter working week can explain part of the saving.",
+    "pt": "Compare períodos de mesma duração e anote as horas de operação. Uma semana de trabalho mais curta pode explicar parte da economia.",
+    "es": "Compara períodos de igual duración y registra las horas de funcionamiento. Una semana laboral más corta puede explicar parte del ahorro.",
+    "fr": "Comparez des périodes de même durée et relevez les heures de fonctionnement. Une semaine plus courte peut expliquer une partie du gain.",
+    "de": "Vergleichen Sie gleich lange Zeiträume und erfassen Sie Betriebsstunden. Eine kürzere Arbeitswoche kann einen Teil der Einsparung erklären."
+  }
+}

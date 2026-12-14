@@ -77,6 +77,7 @@
 {% assign exercise = entry.practice[page.locale] %}
 <details><summary>{{ exercise.question | escape }}<span>{{ page.reveal | escape }}</span></summary>
 <p>{{ exercise.answer | escape }}</p></details>
+{% if site.data.reading_notes[entry.id] %}<a class="full-guide" href="/zion-app-network/read/{{ page.locale }}/{{ entry.id }}.html" hreflang="{{ page.lang }}">{{ fields.ui.read | escape }} →</a>{% endif %}
 {% if entry.calculator %}<a class="full-guide" href="/zion-app-network/{{ entry.file | remove: '.html' }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ fields.ui.button | escape }} · {{ fields[entry.calculator].label | escape }} →</a>{% endif %}
 {% assign challenge = site.data.practice_cases[entry.id] %}
 {% if challenge %}<a class="full-guide practice-link" href="/zion-app-network/practice/{{ challenge.topic }}-{{ page.locale }}.html#{{ entry.id }}">{{ quiz.open | escape }} →</a>{% endif %}

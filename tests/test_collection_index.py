@@ -14,7 +14,7 @@ CODES = ('en', 'pt', 'es', 'fr', 'de')
 
 def render(code):
     data = {name: json.loads((ROOT / f'_data/{name}.json').read_text())
-            for name in ('collection_index', 'guide-ui', 'project_topics', 'field_calculators')}
+            for name in ('collection_index', 'guide-ui', 'project_topics', 'field_calculators', 'reading_notes')}
     source = (ROOT / f'collections-{code}.html').read_text()
     page = yaml.safe_load(source.split('---', 2)[1])
     template = Environment().from_string((ROOT / '_layouts/collection_index.html').read_text())
@@ -49,6 +49,8 @@ class Collections(unittest.TestCase):
                 self.assertTrue(row['titles'][code])
                 self.assertTrue(row['projects'], row['file'])
                 self.assertIn('/zion-app-network/' + row['file'], page.links)
+                if not row.get('guide') and not row.get('calculator'):
+                    self.assertIn(f'/zion-app-network/read/{code}/{row["id"]}.html', page.links)
                 if row.get('calculator'):
                     suffix = '' if code == 'en' else '-' + code
                     local = row['file'][:-5] + suffix + '.html'
