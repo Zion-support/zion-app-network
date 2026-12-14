@@ -1,0 +1,33 @@
+.archive { max-width: 1100px; padding-block: 2rem 3rem; overflow-wrap: anywhere; }
+.archive aside { border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+.archive aside p:not(.eyebrow) { max-width: 76ch; color: var(--muted); }
+.archive .languages a { border-color: var(--line); color: var(--accent); }
+.archive .languages a:hover { border-color: currentColor; }
+.archive h1 { font-size: clamp(1.8rem, 4.5vw, 3.1rem); max-width: 32ch; }
+.archive h2, .archive h3 { margin-top: 1.8em; }
+.archive article > p, .archive article > ul, .archive article > ol { max-width: 78ch; }
+.archive article :target { outline: 2px solid var(--focus); outline-offset: 4px; }
+.archive table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin-block: 1.5rem; }
+.archive th, .archive td { min-width: min(10rem, 50vw); padding: .7rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.archive th { background: var(--panel); color: var(--accent); }
+.archive tr:nth-child(even) { background-color: #64748b17; }
+.archive pre, .archive blockquote { padding: 1rem; margin: 1rem 0; background: var(--panel); border-left: 3px solid var(--violet); }
+.archive pre, .archive code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.archive img, .archive video, .archive iframe { max-width: 100%; }
+.archive img { height: auto; }
+.archive hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+@media print {
+  .archive .languages { display: none; }
+  .archive table { display: table; width: 100%; font-size: 9pt; }
+  .archive th, .archive td { min-width: 0; padding: 4pt; }
+  .archive th, .archive pre, .archive blockquote { background: white; color: black; }
+}
+@media (max-width: 580px) {
+  .archive { padding-top: 1rem; }
+  .archive aside { margin-bottom: 1.25rem; }
+  .archive aside p:not(.eyebrow) { font-size: .94rem; line-height: 1.45; }
+  .archive .languages { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
+  .archive .languages a { font-size: .875rem; line-height: 1.3; padding: .5rem; }
+  header .top { padding-top: .65rem; gap: .25rem; }
+  header .top nav { gap: 0; font-size: .9rem; }
+}
