@@ -523,6 +523,13 @@
           "title": "Plan an app evaluation by industry",
           "description": "Compare planning guides for property, teams and IT operations. Decide what evidence you need before starting a pilot.",
           "label": "Open the industry planning guide"
+        },
+        {
+          "id": "collection-exercises",
+          "route": "history",
+          "title": "Browse all 60 exercises",
+          "description": "From stock checks to service recovery, choose a question, check your answer and find related projects.",
+          "label": "Search past collections"
         }
       ],
       "all_guides": "Explore all guide collections",
@@ -817,6 +824,13 @@
           "title": "Avalie apps por setor",
           "description": "Compare guias de planejamento para imóveis, equipes e operações de TI. Decida quais evidências reunir antes de iniciar um piloto.",
           "label": "Abrir o guia de planejamento por setor"
+        },
+        {
+          "id": "collection-exercises",
+          "route": "history",
+          "title": "Explorar os 60 exercícios",
+          "description": "Do estoque à recuperação de um serviço, escolha uma pergunta, confira a resposta e encontre projetos relacionados.",
+          "label": "Pesquisar coleções anteriores"
         }
       ],
       "all_guides": "Explorar todas as coleções de guias",
@@ -1111,6 +1125,13 @@
           "title": "Evalúe aplicaciones por sector",
           "description": "Compare guías de planificación para inmuebles, equipos y operaciones de TI. Decida qué evidencia necesita antes de iniciar un piloto.",
           "label": "Abra la guía de planificación por sector"
+        },
+        {
+          "id": "collection-exercises",
+          "route": "history",
+          "title": "Explorar los 60 ejercicios",
+          "description": "Del inventario a la recuperación de un servicio, elige una pregunta, comprueba tu respuesta y encuentra proyectos relacionados.",
+          "label": "Buscar colecciones anteriores"
         }
       ],
       "all_guides": "Explorar todas las colecciones de guías",
@@ -1405,6 +1426,13 @@
           "title": "Évaluer les applications par secteur",
           "description": "Comparez des guides pour l’immobilier, les équipes et l’exploitation informatique. Définissez les preuves à recueillir avant un pilote.",
           "label": "Ouvrir le guide de planification par secteur"
+        },
+        {
+          "id": "collection-exercises",
+          "route": "history",
+          "title": "Parcourir les 60 exercices",
+          "description": "Du stock au rétablissement d’un service, choisissez une question, vérifiez votre réponse et explorez les projets associés.",
+          "label": "Rechercher les anciennes collections"
         }
       ],
       "all_guides": "Explorer toutes les collections de guides",
@@ -1699,6 +1727,13 @@
           "title": "Apps nach Branche bewerten",
           "description": "Vergleichen Sie Leitfäden für Immobilien, Teams und IT-Betrieb. Legen Sie fest, welche Nachweise Sie vor einem Pilotversuch benötigen.",
           "label": "Planungsleitfaden nach Branche öffnen"
+        },
+        {
+          "id": "collection-exercises",
+          "route": "history",
+          "title": "Alle 60 Übungen ansehen",
+          "description": "Vom Lagerbestand bis zur Wiederherstellung eines Dienstes. Wählen Sie eine Frage, prüfen Sie die Antwort und entdecken Sie passende Projekte.",
+          "label": "Frühere Sammlungen durchsuchen"
         }
       ],
       "all_guides": "Alle Leitfadensammlungen entdecken",

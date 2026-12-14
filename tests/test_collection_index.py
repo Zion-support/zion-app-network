@@ -58,3 +58,35 @@ class Collections(unittest.TestCase):
                     source = (ROOT / filename).read_text()
                     self.assertEqual(source.count('data-collection-index'), 1)
                     self.assertIn(f'/zion-app-network/collections-{code}.html#{row["id"]}', source)
+
+    def test_all_exercises_form_one_localized_cycle(self):
+        rows = json.loads((ROOT / '_data/collection_index.json').read_text())
+        by_id = {row['id']: row for row in rows}
+        for code in CODES:
+            source = render(code)
+            page = Page(source)
+            current = rows[0]['id']
+            seen = set()
+            for _ in rows:
+                self.assertNotIn(current, seen)
+                seen.add(current)
+                row = by_id[current]
+                self.assertEqual(set(row['practice']), set(CODES))
+                question = row['practice'][code]
+                self.assertTrue(question['question'].endswith('?') and question['answer'])
+                self.assertIn('href="#' + row['next'] + '"><span>', source)
+                if row.get('guide'):
+                    suffix = '' if code == 'en' else '-' + code
+                    path = row['guide'] + suffix + '.html'
+                    self.assertIn('/zion-app-network/' + path, page.links)
+                    guide = (ROOT / path).read_text()
+                    self.assertEqual(guide.count('<time '), 3)
+                    for target in row['projects']:
+                        dest = target.get(code, target.get('base'))
+                        self.assertIn('href="' + dest['url'] + '"', guide)
+                    for lang in CODES:
+                        alt = '' if lang == 'en' else '-' + lang
+                        self.assertIn('/zion-app-network/' + row['guide'] + alt + '.html', guide)
+                current = row['next']
+            self.assertEqual(current, rows[0]['id'])
+            self.assertEqual(source.count('<details>'), len(rows))

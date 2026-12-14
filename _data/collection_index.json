@@ -45,7 +45,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Cloud spend doubled. Did unit cost rise?",
+    "answer": "Divide each bill by the jobs completed that month."
+   },
+   "pt": {
+    "question": "O gasto com nuvem dobrou. O custo unitário subiu?",
+    "answer": "Divida cada fatura pelo número de tarefas concluídas no mês."
+   },
+   "es": {
+    "question": "Se duplicó el gasto en la nube. ¿Subió el coste unitario?",
+    "answer": "Divide cada factura por las tareas completadas ese mes."
+   },
+   "fr": {
+    "question": "La facture cloud a doublé. Le coût unitaire a-t-il augmenté ?",
+    "answer": "Divisez chaque facture par le nombre de tâches achevées dans le mois."
+   },
+   "de": {
+    "question": "Die Cloudkosten haben sich verdoppelt. Stiegen die Stückkosten?",
+    "answer": "Teilen Sie jede Rechnung durch die Zahl der im Monat erledigten Aufträge."
+   }
+  },
+  "next": "guide-october-2026-master-showcase"
  },
  {
   "id": "guide-ai-trust-safety-showcase",
@@ -205,7 +228,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Two reviewers disagree on an AI answer. Who decides?",
+    "answer": "Record both reasons and apply the agreed review rule."
+   },
+   "pt": {
+    "question": "Dois revisores discordam sobre uma resposta de IA. Quem decide?",
+    "answer": "Registre os motivos de ambos e aplique o critério de revisão acordado."
+   },
+   "es": {
+    "question": "Dos revisores discrepan sobre una respuesta de IA. ¿Quién decide?",
+    "answer": "Documenta ambos motivos y aplica el criterio acordado."
+   },
+   "fr": {
+    "question": "Deux avis divergent sur une réponse de l’IA. Qui tranche ?",
+    "answer": "Notez les deux motifs et appliquez la règle convenue."
+   },
+   "de": {
+    "question": "Zwei Prüfer bewerten eine KI-Antwort unterschiedlich. Wer entscheidet?",
+    "answer": "Halten Sie beide Gründe fest und wenden Sie die vereinbarte Prüfregel an."
+   }
+  },
+  "next": "batch42-sept26"
  },
  {
   "id": "guide-batch91-showcase",
@@ -259,7 +305,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A report shows 21 visits for 20 tickets. Is one wrong?",
+    "answer": "Group visits by ticket and check for a return trip."
+   },
+   "pt": {
+    "question": "O relatório mostra 21 visitas para 20 chamados. Há um erro?",
+    "answer": "Agrupe as visitas por chamado e confira se houve retorno."
+   },
+   "es": {
+    "question": "Hay 21 visitas para 20 incidencias. ¿Es un error?",
+    "answer": "Agrupa las visitas por incidencia y busca una segunda visita."
+   },
+   "fr": {
+    "question": "Le rapport compte 21 visites pour 20 tickets. Une erreur ?",
+    "answer": "Regroupez les visites par ticket et cherchez une seconde intervention."
+   },
+   "de": {
+    "question": "21 Einsätze für 20 Tickets. Ein Fehler?",
+    "answer": "Gruppieren Sie die Einsätze nach Ticket und prüfen Sie, ob ein zweiter Besuch nötig war."
+   }
+  },
+  "next": "guide-batch92-showcase"
  },
  {
   "id": "guide-batch92-showcase",
@@ -300,7 +369,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A request lacks a deadline. Can you promise delivery?",
+    "answer": "Mark the date as open and ask the requester to confirm it."
+   },
+   "pt": {
+    "question": "O pedido veio sem prazo. Dá para prometer a entrega?",
+    "answer": "Deixe a data em aberto e peça confirmação ao solicitante."
+   },
+   "es": {
+    "question": "La solicitud no tiene plazo. ¿Puedes prometer una fecha?",
+    "answer": "Déjala pendiente y pide confirmación al solicitante."
+   },
+   "fr": {
+    "question": "La demande ne précise aucun délai. Peut-on promettre une date ?",
+    "answer": "Laissez-la en attente et demandez une confirmation."
+   },
+   "de": {
+    "question": "Die Anfrage enthält keine Frist. Können Sie einen Termin zusagen?",
+    "answer": "Lassen Sie das Datum offen und bitten Sie um Bestätigung."
+   }
+  },
+  "next": "batch52-sept26"
  },
  {
   "id": "guide-batch93-showcase",
@@ -341,7 +433,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A school used 600 litres over 30 pupil-days. What is the daily rate per pupil?",
+    "answer": "Divide 600 by 30 to get 20 litres."
+   },
+   "pt": {
+    "question": "Uma escola consumiu 600 litros em 30 dias-aluno. Qual é a média diária por aluno?",
+    "answer": "Divida 600 por 30 para obter 20 litros."
+   },
+   "es": {
+    "question": "Una escuela consumió 600 litros en 30 jornadas de alumnado. ¿Cuánto consumió cada alumno por día en promedio?",
+    "answer": "Al dividir 600 entre 30 se obtienen 20 litros."
+   },
+   "fr": {
+    "question": "Une école utilise 600 litres pour 30 journées de présence. Quelle moyenne par élève et par jour ?",
+    "answer": "Divisez 600 par 30, soit 20 litres."
+   },
+   "de": {
+    "question": "Eine Schule verbraucht 600 Liter bei 30 Anwesenheitstagen aller Schüler zusammen. Wie viel ist das pro Schüler und Tag?",
+    "answer": "600 geteilt durch 30 ergibt 20 Liter."
+   }
+  },
+  "next": "batch68-sept30"
  },
  {
   "id": "guide-data-quantum-devops-showcase",
@@ -424,7 +539,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "The dashboard hit zero at noon. Did demand stop?",
+    "answer": "Check the last successful data load before interpreting the chart."
+   },
+   "pt": {
+    "question": "O painel zerou ao meio-dia. A demanda parou?",
+    "answer": "Confira a última carga de dados concluída antes de interpretar o gráfico."
+   },
+   "es": {
+    "question": "El panel cayó a cero al mediodía. ¿Cesó la demanda?",
+    "answer": "Comprueba la última carga de datos antes de interpretar el gráfico."
+   },
+   "fr": {
+    "question": "Le tableau affiche zéro à midi. La demande a-t-elle disparu ?",
+    "answer": "Vérifiez le dernier chargement réussi avant de lire la courbe."
+   },
+   "de": {
+    "question": "Das Diagramm fällt mittags auf null. Ist die Nachfrage weg?",
+    "answer": "Prüfen Sie zuerst den letzten erfolgreichen Datenimport."
+   }
+  },
+  "next": "batch43-sept26"
  },
  {
   "id": "guide-govtech-sustainability-showcase",
@@ -465,7 +603,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Three streets report an outage. Are there three incidents?",
+    "answer": "Compare the times and service areas before counting."
+   },
+   "pt": {
+    "question": "Três ruas relatam falta de serviço. São três incidentes?",
+    "answer": "Compare horários e áreas atendidas antes de contar."
+   },
+   "es": {
+    "question": "Tres calles notifican un corte. ¿Son tres incidentes?",
+    "answer": "Compara horarios y zonas de servicio antes de contarlos."
+   },
+   "fr": {
+    "question": "Trois rues signalent une coupure. Est-ce trois incidents ?",
+    "answer": "Comparez les horaires et les zones desservies avant de compter."
+   },
+   "de": {
+    "question": "Drei Straßen melden einen Ausfall. Sind es drei Störungen?",
+    "answer": "Vergleichen Sie zuerst die Zeiten und Versorgungsgebiete."
+   }
+  },
+  "next": "batch62-sept27"
  },
  {
   "id": "guide-healthcare-platform-showcase",
@@ -589,7 +750,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "How do you test a form without patient records?",
+    "answer": "Use invented entries and check which required fields are missing."
+   },
+   "pt": {
+    "question": "Como testar um formulário sem dados de pacientes?",
+    "answer": "Use registros fictícios e confira quais campos obrigatórios ficaram vazios."
+   },
+   "es": {
+    "question": "¿Cómo probar un formulario sin datos de pacientes?",
+    "answer": "Usa registros ficticios y revisa los campos obligatorios vacíos."
+   },
+   "fr": {
+    "question": "Comment tester un formulaire sans données de patients ?",
+    "answer": "Utilisez des fiches fictives et repérez les champs obligatoires vides."
+   },
+   "de": {
+    "question": "Wie testen Sie ein Formular ohne Patientendaten?",
+    "answer": "Verwenden Sie erfundene Einträge und suchen Sie nach leeren Pflichtfeldern."
+   }
+  },
+  "next": "batch69-oct01"
  },
  {
   "id": "guide-hospitality-travel-showcase",
@@ -644,7 +828,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Twelve rooms need 20 minutes each. Can two people finish in two hours?",
+    "answer": "Only with an even split and no time between rooms."
+   },
+   "pt": {
+    "question": "Doze quartos exigem 20 minutos cada. Duas pessoas terminam em duas horas?",
+    "answer": "Só se dividirem o trabalho igualmente e não perderem tempo entre quartos."
+   },
+   "es": {
+    "question": "Doce habitaciones requieren 20 minutos cada una. ¿Bastan dos personas durante dos horas?",
+    "answer": "Solo con reparto equitativo y sin tiempo entre habitaciones."
+   },
+   "fr": {
+    "question": "Douze chambres prennent chacune 20 minutes. Deux personnes ont-elles assez de deux heures ?",
+    "answer": "Oui, à parts égales et sans délai entre les chambres."
+   },
+   "de": {
+    "question": "Zwölf Zimmer brauchen je 20 Minuten. Reichen zwei Personen für zwei Stunden?",
+    "answer": "Nur bei gleicher Aufteilung und ohne Wegezeiten."
+   }
+  },
+  "next": "batch61-sept27"
  },
  {
   "id": "guide-industry-suites-showcase",
@@ -1026,7 +1233,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Two teams want a pilot. Where do you start?",
+    "answer": "Choose a repeatable task with a measurable baseline and a named reviewer."
+   },
+   "pt": {
+    "question": "Duas equipes querem um piloto. Por onde começar?",
+    "answer": "Escolha uma tarefa repetível com resultado inicial mensurável e um responsável pela revisão."
+   },
+   "es": {
+    "question": "Dos equipos quieren un piloto. ¿Por dónde empezar?",
+    "answer": "Elige una tarea repetible con una medición inicial y un responsable de revisión."
+   },
+   "fr": {
+    "question": "Deux équipes veulent un pilote. Par où commencer ?",
+    "answer": "Choisissez une tâche répétable avec une mesure initiale et une personne chargée de la revue."
+   },
+   "de": {
+    "question": "Zwei Teams möchten einen Pilotversuch. Wo beginnen Sie?",
+    "answer": "Wählen Sie eine wiederholbare Aufgabe mit Ausgangswert und zuständiger Prüfperson."
+   }
+  },
+  "next": "sept26-verticals"
  },
  {
   "id": "guide-october-2026-master-showcase",
@@ -1093,7 +1323,30 @@
      "lang": "de"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A site visit is proposed. What is still missing?",
+    "answer": "Check scope, written acceptance, purchase order and Zion approval before dispatch."
+   },
+   "pt": {
+    "question": "A visita foi proposta. O que falta?",
+    "answer": "Confira escopo, aceite escrito, pedido de compra e liberação da Zion antes do deslocamento."
+   },
+   "es": {
+    "question": "La visita está propuesta. ¿Qué falta?",
+    "answer": "Revisa alcance, aceptación escrita, orden de compra y autorización de Zion antes de enviar al técnico."
+   },
+   "fr": {
+    "question": "La visite est proposée. Que manque-t-il ?",
+    "answer": "Vérifiez le périmètre, l’accord écrit, le bon de commande et le feu vert de Zion avant le départ."
+   },
+   "de": {
+    "question": "Ein Einsatz ist vorgeschlagen. Was fehlt?",
+    "answer": "Prüfen Sie vor der Anfahrt Umfang, schriftliche Zusage, Bestellung und Freigabe durch Zion."
+   }
+  },
+  "next": "guide-industry-suites-showcase"
  },
  {
   "id": "batch101-oct06",
@@ -1141,7 +1394,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Two claims share a reference. Are they duplicates?",
+    "answer": "Compare event dates and attachments before combining records."
+   },
+   "pt": {
+    "question": "Dois sinistros têm a mesma referência. São duplicados?",
+    "answer": "Compare datas e anexos antes de juntar os registros."
+   },
+   "es": {
+    "question": "Dos siniestros comparten referencia. ¿Son duplicados?",
+    "answer": "Compara fechas y adjuntos antes de unir los registros."
+   },
+   "fr": {
+    "question": "Deux sinistres ont la même référence. Un doublon ?",
+    "answer": "Comparez les dates et les pièces avant toute fusion."
+   },
+   "de": {
+    "question": "Zwei Schadenmeldungen haben dieselbe Nummer. Ein Duplikat?",
+    "answer": "Vergleichen Sie vor dem Zusammenführen Datum und Anlagen."
+   }
+  },
+  "next": "sept25-batch37"
  },
  {
   "id": "batch34-sept25",
@@ -1209,7 +1485,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Which prompt is clearer?",
+    "answer": "Give both versions the same ten questions and count answers that meet the rubric."
+   },
+   "pt": {
+    "question": "Qual instrução é mais clara?",
+    "answer": "Use as mesmas dez perguntas nas duas versões e conte as respostas que atendem aos critérios."
+   },
+   "es": {
+    "question": "¿Qué instrucción resulta más clara?",
+    "answer": "Usa las mismas diez preguntas y cuenta las respuestas que cumplen los criterios."
+   },
+   "fr": {
+    "question": "Quelle consigne est la plus claire ?",
+    "answer": "Posez les mêmes dix questions et comptez les réponses conformes aux critères."
+   },
+   "de": {
+    "question": "Welche Anweisung ist klarer?",
+    "answer": "Stellen Sie dieselben zehn Fragen und zählen Sie die Antworten, die alle Kriterien erfüllen."
+   }
+  },
+  "next": "guide-ai-trust-safety-showcase"
  },
  {
   "id": "batch35-sept25",
@@ -1292,7 +1591,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Five returns for 100 deliveries. What is the return rate?",
+    "answer": "It is 5% if all five belong to those deliveries."
+   },
+   "pt": {
+    "question": "Cinco devoluções em 100 entregas. Qual é a taxa?",
+    "answer": "É 5% se as cinco forem dessas entregas."
+   },
+   "es": {
+    "question": "Cinco devoluciones en 100 entregas. ¿Qué tasa resulta?",
+    "answer": "Un 5 % si las cinco corresponden a esas entregas."
+   },
+   "fr": {
+    "question": "Cinq retours pour 100 livraisons. Quel taux ?",
+    "answer": "5 % si les retours concernent ces livraisons."
+   },
+   "de": {
+    "question": "Fünf Rücksendungen bei 100 Lieferungen. Wie hoch ist die Quote?",
+    "answer": "5 %, wenn alle fünf zu diesen Lieferungen gehören."
+   }
+  },
+  "next": "batch56-sept27"
  },
  {
   "id": "batch36-sept25",
@@ -1382,7 +1704,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Eight new hires need accounts. Are they ready?",
+    "answer": "Compare the roster with confirmed access and list unresolved requests."
+   },
+   "pt": {
+    "question": "Oito pessoas precisam de contas. Está tudo pronto?",
+    "answer": "Compare a lista com os acessos confirmados e identifique os pedidos pendentes."
+   },
+   "es": {
+    "question": "Ocho personas necesitan cuentas. ¿Está todo listo?",
+    "answer": "Compara la lista con los accesos confirmados y anota las solicitudes pendientes."
+   },
+   "fr": {
+    "question": "Huit recrues ont besoin de comptes. Tout est prêt ?",
+    "answer": "Comparez la liste aux accès confirmés et relevez les demandes en attente."
+   },
+   "de": {
+    "question": "Acht neue Mitarbeitende brauchen Konten. Ist alles bereit?",
+    "answer": "Gleichen Sie die Liste mit bestätigten Zugängen ab und erfassen Sie offene Anträge."
+   }
+  },
+  "next": "batch55-sept27"
  },
  {
   "id": "batch37-sept25",
@@ -1458,7 +1803,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Why do customers keep asking about returns?",
+    "answer": "Compare ten recent questions with the instructions in the help centre."
+   },
+   "pt": {
+    "question": "Por que os clientes ainda perguntam sobre devoluções?",
+    "answer": "Compare dez dúvidas recentes com as instruções da central de ajuda."
+   },
+   "es": {
+    "question": "¿Por qué siguen preguntando por devoluciones?",
+    "answer": "Compara diez consultas recientes con las instrucciones del centro de ayuda."
+   },
+   "fr": {
+    "question": "Pourquoi les questions sur les retours persistent-elles ?",
+    "answer": "Comparez dix demandes récentes aux consignes du centre d’aide."
+   },
+   "de": {
+    "question": "Warum gibt es immer wieder Fragen zu Rücksendungen?",
+    "answer": "Vergleichen Sie zehn aktuelle Anfragen mit der Anleitung im Hilfecenter."
+   }
+  },
+  "next": "wave2-sept23"
  },
  {
   "id": "batch41-sept25",
@@ -1513,7 +1881,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Can a draft be published today?",
+    "answer": "Verify the date, audience and destination link against the original brief."
+   },
+   "pt": {
+    "question": "O texto pode sair hoje?",
+    "answer": "Confira data, público e link de destino no pedido original."
+   },
+   "es": {
+    "question": "¿Se puede publicar hoy el borrador?",
+    "answer": "Comprueba la fecha, el público y el enlace con la solicitud original."
+   },
+   "fr": {
+    "question": "Peut-on publier le texte aujourd’hui ?",
+    "answer": "Vérifiez la date, le public et le lien dans la demande initiale."
+   },
+   "de": {
+    "question": "Kann der Entwurf heute erscheinen?",
+    "answer": "Prüfen Sie Datum, Zielgruppe und Link anhand des ursprünglichen Auftrags."
+   }
+  },
+  "next": "batch37-sept25"
  },
  {
   "id": "batch42-sept25",
@@ -1553,7 +1944,30 @@
      "lang": "de"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Which agent fits the task?",
+    "answer": "Compare required inputs and expected outputs using the same fictional request."
+   },
+   "pt": {
+    "question": "Qual agente serve para a tarefa?",
+    "answer": "Compare os dados exigidos e os resultados esperados com o mesmo pedido fictício."
+   },
+   "es": {
+    "question": "¿Qué agente sirve para la tarea?",
+    "answer": "Compara datos necesarios y resultados esperados con la misma solicitud ficticia."
+   },
+   "fr": {
+    "question": "Quel agent choisir ?",
+    "answer": "Comparez les données requises et les résultats attendus sur une même demande fictive."
+   },
+   "de": {
+    "question": "Welcher Agent passt zur Aufgabe?",
+    "answer": "Vergleichen Sie Eingaben und erwartete Ergebnisse mit derselben fiktiven Anfrage."
+   }
+  },
+  "next": "batch54-sept27"
  },
  {
   "id": "batch42-sept26",
@@ -1662,7 +2076,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A project ended yesterday. What needs review?",
+    "answer": "Match active permissions to current roles and flag exceptions for the owner."
+   },
+   "pt": {
+    "question": "O projeto terminou ontem. O que revisar?",
+    "answer": "Compare permissões ativas com funções atuais e sinalize exceções ao responsável."
+   },
+   "es": {
+    "question": "El proyecto terminó ayer. ¿Qué revisar?",
+    "answer": "Compara los permisos activos con las funciones actuales e informa de las excepciones al responsable."
+   },
+   "fr": {
+    "question": "Le projet est terminé. Que revoir ?",
+    "answer": "Comparez les droits actifs aux rôles actuels et signalez les écarts au responsable."
+   },
+   "de": {
+    "question": "Das Projekt ist beendet. Was ist zu prüfen?",
+    "answer": "Gleichen Sie aktive Rechte mit aktuellen Rollen ab und melden Sie Abweichungen der zuständigen Person."
+   }
+  },
+  "next": "sept25-batch39"
  },
  {
   "id": "batch43-sept26",
@@ -1717,7 +2154,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Two reports define sales differently. How do you reconcile them?",
+    "answer": "Document whether each includes tax and returns."
+   },
+   "pt": {
+    "question": "Dois relatórios definem vendas de modos diferentes. Como conciliar?",
+    "answer": "Registre se cada um inclui impostos e devoluções."
+   },
+   "es": {
+    "question": "Dos informes definen las ventas de forma distinta. ¿Cómo conciliarlos?",
+    "answer": "Documenta si incluyen impuestos y devoluciones."
+   },
+   "fr": {
+    "question": "Deux rapports divergent sur les ventes. Comment les rapprocher ?",
+    "answer": "Précisez si chacun inclut les taxes et les retours."
+   },
+   "de": {
+    "question": "Zwei Berichte definieren Umsatz unterschiedlich. Wie lassen sie sich abgleichen?",
+    "answer": "Halten Sie fest, ob Steuern und Retouren enthalten sind."
+   }
+  },
+  "next": "batch48-sept26"
  },
  {
   "id": "batch44-sept26",
@@ -1814,7 +2274,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "There are 18 units and six reservations. Can you fill an order for 13?",
+    "answer": "Only 12 are free, leaving a gap of one."
+   },
+   "pt": {
+    "question": "Há 18 unidades e seis reservas. Dá para atender um pedido de 13?",
+    "answer": "Sobram 12 livres e falta uma."
+   },
+   "es": {
+    "question": "Hay 18 unidades y seis reservas. ¿Se puede servir un pedido de 13?",
+    "answer": "Quedan 12 libres y falta una."
+   },
+   "fr": {
+    "question": "Sur 18 unités, six sont réservées. Peut-on en livrer 13 ?",
+    "answer": "Il en reste 12 de libres, il en manque une."
+   },
+   "de": {
+    "question": "Von 18 Stück sind sechs reserviert. Reicht das für 13?",
+    "answer": "Zwölf sind frei, eines fehlt."
+   }
+  },
+  "next": "batch35-sept25"
  },
  {
   "id": "batch48-sept26",
@@ -1869,7 +2352,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Both systems have 500 rows. Did the migration work?",
+    "answer": "Compare unique IDs and totals to detect missing or repeated records."
+   },
+   "pt": {
+    "question": "Ambos os sistemas têm 500 linhas. A migração funcionou?",
+    "answer": "Compare identificadores únicos e totais para detectar omissões ou duplicações."
+   },
+   "es": {
+    "question": "Ambos sistemas tienen 500 filas. ¿Funcionó la migración?",
+    "answer": "Compara identificadores únicos y totales para detectar ausencias o duplicados."
+   },
+   "fr": {
+    "question": "Les deux systèmes ont 500 lignes. La migration est-elle réussie ?",
+    "answer": "Comparez les identifiants uniques et les totaux pour repérer les oublis ou doublons."
+   },
+   "de": {
+    "question": "Beide Systeme enthalten 500 Zeilen. War die Migration erfolgreich?",
+    "answer": "Prüfen Sie eindeutige IDs und Summen auf Lücken und Duplikate."
+   }
+  },
+  "next": "batch51-sept26"
  },
  {
   "id": "batch50-sept26",
@@ -1945,7 +2451,31 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "An outage began at 09:04 and service returned at 09:16. How long was the interruption?",
+    "answer": "Twelve minutes. Record the recovery test separately."
+   },
+   "pt": {
+    "question": "Uma falha começou às 09h04 e o serviço voltou às 09h16. Quanto durou a interrupção?",
+    "answer": "Doze minutos. Registre o teste de recuperação à parte."
+   },
+   "es": {
+    "question": "El servicio falló a las 09:04 y volvió a las 09:16. ¿Cuánto duró el corte?",
+    "answer": "Doce minutos. Registra aparte la prueba de recuperación."
+   },
+   "fr": {
+    "question": "La panne commence à 9 h 04 et le service reprend à 9 h 16. Quelle durée ?",
+    "answer": "Douze minutes. Consignez séparément le test de reprise."
+   },
+   "de": {
+    "question": "Der Ausfall begann um 09:04 Uhr und endete um 09:16 Uhr. Wie lange dauerte er?",
+    "answer": "Zwölf Minuten. Dokumentieren Sie den Funktionstest gesondert."
+   }
+  },
+  "next": "batch91-oct05",
+  "guide": "app-network-batch50-sept26"
  },
  {
   "id": "batch51-sept26",
@@ -2014,7 +2544,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A feed arrives every 15 minutes. Is a 40-minute gap normal?",
+    "answer": "Two expected updates are missing. Check the last successful load."
+   },
+   "pt": {
+    "question": "Uma fonte atualiza a cada 15 minutos. Uma pausa de 40 minutos é normal?",
+    "answer": "Faltam duas atualizações. Confira a última carga concluída."
+   },
+   "es": {
+    "question": "Los datos llegan cada 15 minutos. ¿Es normal una pausa de 40 minutos?",
+    "answer": "Faltan dos actualizaciones. Revisa la última carga correcta."
+   },
+   "fr": {
+    "question": "Les données arrivent toutes les 15 minutes. Une pause de 40 minutes est-elle normale ?",
+    "answer": "Deux mises à jour manquent. Vérifiez le dernier chargement réussi."
+   },
+   "de": {
+    "question": "Daten kommen alle 15 Minuten. Sind 40 Minuten Pause normal?",
+    "answer": "Zwei Aktualisierungen fehlen. Prüfen Sie den letzten erfolgreichen Import."
+   }
+  },
+  "next": "sept26-data-observability"
  },
  {
   "id": "batch52-sept26",
@@ -2083,7 +2636,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Does an undated screenshot prove a monthly check?",
+    "answer": "Request the period, reviewer and a reference to the original record."
+   },
+   "pt": {
+    "question": "Uma captura sem data comprova a revisão mensal?",
+    "answer": "Peça o período, o nome do revisor e a referência do registro original."
+   },
+   "es": {
+    "question": "¿Una captura sin fecha acredita la revisión mensual?",
+    "answer": "Pide el periodo, el nombre del revisor y la referencia del registro original."
+   },
+   "fr": {
+    "question": "Une capture sans date prouve-t-elle le contrôle mensuel ?",
+    "answer": "Demandez la période, le nom du responsable et la référence du registre."
+   },
+   "de": {
+    "question": "Belegt ein undatierter Screenshot die Monatsprüfung?",
+    "answer": "Fragen Sie nach Zeitraum, Prüfperson und Verweis auf den Originalbeleg."
+   }
+  },
+  "next": "sept25-compliance"
  },
  {
   "id": "batch53-sept26",
@@ -2152,7 +2728,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Of 40 subscriptions, 38 were billed. Is revenue missing?",
+    "answer": "Check for two trials or cancellations before estimating a loss."
+   },
+   "pt": {
+    "question": "De 40 assinaturas, 38 foram faturadas. Faltou receita?",
+    "answer": "Verifique se houve dois testes gratuitos ou cancelamentos antes de estimar a perda."
+   },
+   "es": {
+    "question": "Se facturaron 38 de 40 suscripciones. ¿Faltan ingresos?",
+    "answer": "Revisa si hubo dos pruebas gratuitas o cancelaciones antes de estimar la pérdida."
+   },
+   "fr": {
+    "question": "Sur 40 abonnements, 38 sont facturés. Un manque à gagner ?",
+    "answer": "Vérifiez les essais et résiliations avant de chiffrer une perte."
+   },
+   "de": {
+    "question": "38 von 40 Abos wurden abgerechnet. Fehlt Umsatz?",
+    "answer": "Prüfen Sie zunächst, ob es Probeabos oder Kündigungen gab."
+   }
+  },
+  "next": "sept25-revops"
  },
  {
   "id": "batch54-sept27",
@@ -2214,7 +2813,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "An agent passed 18 of 20 tests. Is that enough?",
+    "answer": "Review the two failures against the release criteria before deciding."
+   },
+   "pt": {
+    "question": "Um agente passou em 18 de 20 testes. Basta?",
+    "answer": "Compare as duas falhas com os critérios de liberação antes de decidir."
+   },
+   "es": {
+    "question": "Un agente superó 18 de 20 pruebas. ¿Basta?",
+    "answer": "Contrasta los dos fallos con los criterios de publicación antes de decidir."
+   },
+   "fr": {
+    "question": "L’agent réussit 18 tests sur 20. Est-ce suffisant ?",
+    "answer": "Comparez les deux échecs aux critères de mise en service avant de décider."
+   },
+   "de": {
+    "question": "Ein Agent besteht 18 von 20 Tests. Reicht das?",
+    "answer": "Bewerten Sie beide Fehler anhand der Freigabekriterien."
+   }
+  },
+  "next": "batch34-sept25"
  },
  {
   "id": "batch55-sept27",
@@ -2283,7 +2905,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A shift needs three certified technicians. Are four names enough?",
+    "answer": "Verify both credentials and availability for that shift."
+   },
+   "pt": {
+    "question": "O turno exige três técnicos certificados. Quatro nomes bastam?",
+    "answer": "Confira certificação e disponibilidade para aquele turno."
+   },
+   "es": {
+    "question": "El turno exige tres técnicos certificados. ¿Bastan cuatro nombres?",
+    "answer": "Verifica la certificación y disponibilidad para ese turno."
+   },
+   "fr": {
+    "question": "Il faut trois techniciens certifiés. Quatre noms suffisent-ils ?",
+    "answer": "Vérifiez les certifications et la disponibilité sur ce créneau."
+   },
+   "de": {
+    "question": "Eine Schicht braucht drei zertifizierte Fachkräfte. Reichen vier Namen?",
+    "answer": "Prüfen Sie Qualifikation und Verfügbarkeit für diese Schicht."
+   }
+  },
+  "next": "batch75-oct04"
  },
  {
   "id": "batch56-sept27",
@@ -2352,7 +2997,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Of 80 shoppers who started checkout, 60 paid. What share dropped out?",
+    "answer": "Twenty of 80, or 25%."
+   },
+   "pt": {
+    "question": "De 80 pessoas que iniciaram a compra, 60 pagaram. Qual foi o abandono?",
+    "answer": "Vinte de 80, ou 25%."
+   },
+   "es": {
+    "question": "De 80 personas que iniciaron el pago, 60 lo completaron. ¿Cuál fue el abandono?",
+    "answer": "Veinte de 80, un 25 %."
+   },
+   "fr": {
+    "question": "Sur 80 clients passés en caisse, 60 ont payé. Quel taux d’abandon ?",
+    "answer": "Vingt sur 80, soit 25 %."
+   },
+   "de": {
+    "question": "Von 80 Personen an der Kasse haben 60 bezahlt. Wie hoch ist die Abbruchquote?",
+    "answer": "20 von 80, also 25 %."
+   }
+  },
+  "next": "batch66-sept27"
  },
  {
   "id": "batch58-sept27",
@@ -2421,7 +3089,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Two contract drafts show different dates. Which one goes to review?",
+    "answer": "Identify both versions and ask the document owner to confirm."
+   },
+   "pt": {
+    "question": "Duas minutas mostram datas diferentes. Qual vai para revisão?",
+    "answer": "Identifique as duas versões e peça confirmação ao responsável pelo documento."
+   },
+   "es": {
+    "question": "Dos borradores muestran fechas distintas. ¿Cuál se revisa?",
+    "answer": "Identifica ambas versiones y pide confirmación al responsable del documento."
+   },
+   "fr": {
+    "question": "Deux projets de contrat portent des dates différentes. Lequel relire ?",
+    "answer": "Identifiez les deux versions et consultez le responsable du document."
+   },
+   "de": {
+    "question": "Zwei Vertragsentwürfe tragen verschiedene Daten. Welcher wird geprüft?",
+    "answer": "Kennzeichnen Sie beide Fassungen und lassen Sie die Auswahl bestätigen."
+   }
+  },
+  "next": "batch74-oct04"
  },
  {
   "id": "batch59-sept27",
@@ -2476,7 +3167,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A line ran for 450 of 500 planned minutes. What was its availability?",
+    "answer": "Divide 450 by 500 to get 90%."
+   },
+   "pt": {
+    "question": "Uma linha operou 450 dos 500 minutos previstos. Qual foi a disponibilidade?",
+    "answer": "Divida 450 por 500 para obter 90%."
+   },
+   "es": {
+    "question": "La línea funcionó 450 de 500 minutos previstos. ¿Qué disponibilidad tuvo?",
+    "answer": "Divide 450 entre 500 para obtener el 90 %."
+   },
+   "fr": {
+    "question": "La ligne tourne 450 minutes sur 500 prévues. Quelle disponibilité ?",
+    "answer": "450 divisé par 500 donne 90 %."
+   },
+   "de": {
+    "question": "Eine Anlage lief 450 von 500 geplanten Minuten. Wie hoch war die Verfügbarkeit?",
+    "answer": "450 geteilt durch 500 ergibt 90 %."
+   }
+  },
+  "next": "batch44-sept26"
  },
  {
   "id": "batch60-sept27",
@@ -2545,7 +3259,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A calendar has ten slots and two blocks. Can you book nine visits?",
+    "answer": "Only eight slots remain if the blocks are separate."
+   },
+   "pt": {
+    "question": "A agenda tem dez horários e dois bloqueios. Cabem nove visitas?",
+    "answer": "Restam oito horários se os bloqueios forem distintos."
+   },
+   "es": {
+    "question": "La agenda tiene diez franjas y dos bloqueos. ¿Caben nueve visitas?",
+    "answer": "Solo quedan ocho si los bloqueos son distintos."
+   },
+   "fr": {
+    "question": "Dix créneaux, dont deux bloqués. Peut-on prévoir neuf visites ?",
+    "answer": "Il en reste huit si les blocages sont distincts."
+   },
+   "de": {
+    "question": "Zehn Termine, zwei davon gesperrt. Passen neun Besuche hinein?",
+    "answer": "Bei zwei getrennten Sperren bleiben acht Termine."
+   }
+  },
+  "next": "guide-healthcare-platform-showcase"
  },
  {
   "id": "batch61-sept27",
@@ -2600,7 +3337,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A hotel sold 36 of 45 available rooms. What was occupancy?",
+    "answer": "Divide 36 by 45 to get 80%."
+   },
+   "pt": {
+    "question": "O hotel vendeu 36 dos 45 quartos disponíveis. Qual foi a ocupação?",
+    "answer": "Divida 36 por 45 para obter 80%."
+   },
+   "es": {
+    "question": "El hotel vendió 36 de 45 habitaciones disponibles. ¿Qué ocupación tuvo?",
+    "answer": "El resultado de dividir 36 entre 45 es el 80 %."
+   },
+   "fr": {
+    "question": "L’hôtel a loué 36 des 45 chambres disponibles. Quel taux d’occupation ?",
+    "answer": "36 divisé par 45 donne 80 %."
+   },
+   "de": {
+    "question": "Ein Hotel vermietete 36 von 45 verfügbaren Zimmern. Wie hoch war die Auslastung?",
+    "answer": "36 geteilt durch 45 ergibt 80 %."
+   }
+  },
+  "next": "batch60-sept27"
  },
  {
   "id": "batch62-sept27",
@@ -2655,7 +3415,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Water use fell by 10% while output halved. Did efficiency improve?",
+    "answer": "Water per unit rose by 80%, since 0.9 divided by 0.5 is 1.8."
+   },
+   "pt": {
+    "question": "O consumo de água caiu 10% e a produção, 50%. A eficiência melhorou?",
+    "answer": "O consumo por unidade subiu 80%, pois 0,9 dividido por 0,5 é 1,8."
+   },
+   "es": {
+    "question": "El uso de agua bajó un 10 % y la producción un 50 %. ¿Mejoró la eficiencia?",
+    "answer": "El uso por unidad subió un 80 %, ya que 0,9 dividido entre 0,5 da 1,8."
+   },
+   "fr": {
+    "question": "L’eau consommée baisse de 10 % et la production de 50 %. Un gain d’efficacité ?",
+    "answer": "La consommation par unité augmente de 80 %, car 0,9 divisé par 0,5 donne 1,8."
+   },
+   "de": {
+    "question": "Wasserverbrauch sinkt um 10 %, Produktion um 50 %. Bessere Effizienz?",
+    "answer": "Der Verbrauch pro Stück stieg um 80 %, denn 0,9 geteilt durch 0,5 ergibt 1,8."
+   }
+  },
+  "next": "guide-batch68-sept28"
  },
  {
   "id": "batch63-sept27",
@@ -2710,7 +3493,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Which ad performs better with 12 clicks from 300 views or 15 from 500?",
+    "answer": "The first has a 4% click rate versus 3% for the second."
+   },
+   "pt": {
+    "question": "Qual anúncio tem melhor taxa, 12 cliques em 300 exibições ou 15 em 500?",
+    "answer": "O primeiro tem 4% e o segundo, 3%."
+   },
+   "es": {
+    "question": "¿Qué anuncio tiene mejor tasa, 12 clics en 300 impresiones o 15 en 500?",
+    "answer": "El primero alcanza el 4 % y el segundo el 3 %."
+   },
+   "fr": {
+    "question": "Quelle annonce obtient le meilleur taux, 12 clics sur 300 vues ou 15 sur 500 ?",
+    "answer": "La première atteint 4 % contre 3 % pour la seconde."
+   },
+   "de": {
+    "question": "Welche Anzeige hat die höhere Klickrate, 12 Klicks bei 300 Aufrufen oder 15 bei 500?",
+    "answer": "Die erste erreicht 4 %, die zweite 3 %."
+   }
+  },
+  "next": "batch41-sept25"
  },
  {
   "id": "batch64-sept27",
@@ -2765,7 +3571,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A build passes on retry. Is the cause known?",
+    "answer": "Compare logs and inputs from both runs before closing the issue."
+   },
+   "pt": {
+    "question": "A compilação passou na segunda tentativa. A causa está clara?",
+    "answer": "Compare registros e entradas das duas execuções antes de encerrar o caso."
+   },
+   "es": {
+    "question": "La compilación funciona al reintentar. ¿Se conoce la causa?",
+    "answer": "Compara registros y entradas de ambas ejecuciones antes de cerrar el caso."
+   },
+   "fr": {
+    "question": "La compilation réussit au second essai. La cause est-elle connue ?",
+    "answer": "Comparez les journaux et données des deux essais avant de clôturer le ticket."
+   },
+   "de": {
+    "question": "Der zweite Build läuft durch. Ist die Ursache klar?",
+    "answer": "Vergleichen Sie die Protokolle und Eingaben beider Läufe vor dem Abschluss."
+   }
+  },
+  "next": "spotlight"
  },
  {
   "id": "batch65-sept27",
@@ -2834,7 +3663,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Two charts show different growth rates. Why?",
+    "answer": "Check the starting date, units and excluded rows in each source."
+   },
+   "pt": {
+    "question": "Dois gráficos mostram crescimentos diferentes. Por quê?",
+    "answer": "Confira data inicial, unidades e linhas excluídas de cada fonte."
+   },
+   "es": {
+    "question": "Dos gráficos muestran crecimientos distintos. ¿Por qué?",
+    "answer": "Comprueba fecha inicial, unidades y filas excluidas en cada fuente."
+   },
+   "fr": {
+    "question": "Deux graphiques montrent des hausses différentes. Pourquoi ?",
+    "answer": "Vérifiez la date initiale, les unités et les lignes exclues de chaque source."
+   },
+   "de": {
+    "question": "Zwei Diagramme zeigen unterschiedliches Wachstum. Warum?",
+    "answer": "Prüfen Sie Startdatum, Einheiten und ausgelassene Zeilen in beiden Quellen."
+   }
+  },
+  "next": "batch64-sept27"
  },
  {
   "id": "batch66-sept27",
@@ -2896,7 +3748,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Is the translated product page ready?",
+    "answer": "Compare sizes, units and product codes with the original before publishing."
+   },
+   "pt": {
+    "question": "A página traduzida está pronta?",
+    "answer": "Compare medidas, unidades e códigos do produto com o original antes de publicar."
+   },
+   "es": {
+    "question": "¿Está lista la página traducida?",
+    "answer": "Compara medidas, unidades y códigos del producto con el original antes de publicar."
+   },
+   "fr": {
+    "question": "La fiche traduite est-elle prête ?",
+    "answer": "Comparez dimensions, unités et références du produit avec l’original avant publication."
+   },
+   "de": {
+    "question": "Ist die übersetzte Produktseite fertig?",
+    "answer": "Vergleichen Sie Maße, Einheiten und Artikelnummern vor der Veröffentlichung mit dem Original."
+   }
+  },
+  "next": "batch63-sept27"
  },
  {
   "id": "batch67-sept27",
@@ -2965,7 +3840,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A part arrives at noon for a 10:00 visit. Can the visit proceed?",
+    "answer": "Ask whether any approved work can start without the part."
+   },
+   "pt": {
+    "question": "A peça chega ao meio-dia e a visita é às 10h. Dá para começar?",
+    "answer": "Confirme se há alguma atividade aprovada que dispense a peça."
+   },
+   "es": {
+    "question": "La pieza llega a mediodía y la visita es a las 10:00. ¿Se puede empezar?",
+    "answer": "Confirma si hay tareas autorizadas que no requieren la pieza."
+   },
+   "fr": {
+    "question": "La pièce arrive à midi pour une visite à 10 h. Peut-on commencer ?",
+    "answer": "Vérifiez si une tâche autorisée peut se faire sans la pièce."
+   },
+   "de": {
+    "question": "Das Teil kommt mittags, der Termin ist um 10 Uhr. Ist ein Beginn möglich?",
+    "answer": "Klären Sie, welche freigegebenen Arbeiten ohne das Teil möglich sind."
+   }
+  },
+  "next": "batch73-oct03"
  },
  {
   "id": "batch68-sept30",
@@ -3048,7 +3946,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Four classes used 120 kWh. What is the average per class?",
+    "answer": "Divide 120 by four to get 30 kWh. Check class duration before comparing."
+   },
+   "pt": {
+    "question": "Quatro turmas consumiram 120 kWh. Qual é a média por turma?",
+    "answer": "São 30 kWh. Confira a duração das aulas antes de comparar."
+   },
+   "es": {
+    "question": "Cuatro clases consumieron 120 kWh. ¿Cuál es la media por clase?",
+    "answer": "Son 30 kWh. Comprueba la duración antes de comparar."
+   },
+   "fr": {
+    "question": "Quatre cours ont consommé 120 kWh. Quelle moyenne par cours ?",
+    "answer": "30 kWh. Vérifiez la durée avant toute comparaison."
+   },
+   "de": {
+    "question": "Vier Kurse verbrauchten 120 kWh. Wie viel war das im Schnitt pro Kurs?",
+    "answer": "30 kWh. Prüfen Sie vor dem Vergleich die Kursdauer."
+   }
+  },
+  "next": "guide-govtech-sustainability-showcase"
  },
  {
   "id": "batch69-oct01",
@@ -3110,7 +4031,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A blank form reaches the archive. Where did the data disappear?",
+    "answer": "Follow a fictional record through each handoff and compare field names."
+   },
+   "pt": {
+    "question": "Um formulário chega vazio ao arquivo. Onde os dados sumiram?",
+    "answer": "Acompanhe um registro fictício em cada etapa e compare os nomes dos campos."
+   },
+   "es": {
+    "question": "Un formulario llega vacío al archivo. ¿Dónde se perdieron los datos?",
+    "answer": "Sigue un registro ficticio en cada etapa y compara los nombres de los campos."
+   },
+   "fr": {
+    "question": "Un formulaire arrive vide aux archives. Où les données ont-elles disparu ?",
+    "answer": "Suivez un dossier fictif à chaque étape et comparez les noms des champs."
+   },
+   "de": {
+    "question": "Ein leeres Formular landet im Archiv. Wo gingen die Daten verloren?",
+    "answer": "Verfolgen Sie einen fiktiven Datensatz und vergleichen Sie die Feldnamen an jeder Station."
+   }
+  },
+  "next": "guide-batch93-showcase"
  },
  {
   "id": "batch73-oct03",
@@ -3180,7 +4124,30 @@
     }
    }
   ],
-  "portuguese": "app-network-batch73-oct03-pt.html"
+  "portuguese": "app-network-batch73-oct03-pt.html",
+  "practice": {
+   "en": {
+    "question": "Delivery takes five days and usage is three units a day. How much stock covers the wait?",
+    "answer": "Fifteen units before any safety buffer."
+   },
+   "pt": {
+    "question": "A entrega leva cinco dias e o consumo é de três unidades por dia. Quanto cobre a espera?",
+    "answer": "Quinze unidades, sem contar o estoque de segurança."
+   },
+   "es": {
+    "question": "El envío tarda cinco días y se usan tres unidades al día. ¿Cuántas cubren la espera?",
+    "answer": "Quince, sin contar el stock de seguridad."
+   },
+   "fr": {
+    "question": "La livraison prend cinq jours à raison de trois unités consommées par jour. Quel stock prévoir ?",
+    "answer": "Quinze unités hors stock de sécurité."
+   },
+   "de": {
+    "question": "Die Lieferung dauert fünf Tage bei drei Stück Verbrauch pro Tag. Welcher Bestand reicht bis dahin?",
+    "answer": "15 Stück ohne Sicherheitsreserve."
+   }
+  },
+  "next": "batch59-sept27"
  },
  {
   "id": "batch74-oct04",
@@ -3292,7 +4259,30 @@
     }
    }
   ],
-  "portuguese": "app-network-batch74-oct04-pt.html"
+  "portuguese": "app-network-batch74-oct04-pt.html",
+  "practice": {
+   "en": {
+    "question": "A request was forwarded twice. Who owns it?",
+    "answer": "Check the last accepted handoff and record the next action."
+   },
+   "pt": {
+    "question": "Um pedido foi encaminhado duas vezes. Quem responde por ele?",
+    "answer": "Confira a última transferência aceita e registre a próxima ação."
+   },
+   "es": {
+    "question": "Una solicitud se derivó dos veces. ¿Quién la gestiona?",
+    "answer": "Comprueba la última transferencia aceptada y registra la siguiente acción."
+   },
+   "fr": {
+    "question": "Une demande a été transférée deux fois. Qui la traite ?",
+    "answer": "Vérifiez le dernier transfert accepté et consignez la prochaine action."
+   },
+   "de": {
+    "question": "Eine Anfrage wurde zweimal weitergeleitet. Wer ist zuständig?",
+    "answer": "Prüfen Sie die letzte bestätigte Übergabe und halten Sie den nächsten Schritt fest."
+   }
+  },
+  "next": "batch101-oct06"
  },
  {
   "id": "batch75-oct04",
@@ -3348,7 +4338,30 @@
     }
    }
   ],
-  "portuguese": "app-network-batch75-oct04-pt.html"
+  "portuguese": "app-network-batch75-oct04-pt.html",
+  "practice": {
+   "en": {
+    "question": "One shift crosses midnight. How do you avoid double counting?",
+    "answer": "Use dated start and end times and match the shift ID in both reports."
+   },
+   "pt": {
+    "question": "Um turno atravessa a meia-noite. Como evitar dupla contagem?",
+    "answer": "Inclua as datas de início e fim e confira o código do turno nos dois relatórios."
+   },
+   "es": {
+    "question": "Un turno cruza la medianoche. ¿Cómo evitar duplicarlo?",
+    "answer": "Incluye las fechas de inicio y fin y coteja el código del turno en ambos informes."
+   },
+   "fr": {
+    "question": "Un service passe minuit. Comment éviter de le compter deux fois ?",
+    "answer": "Datez le début et la fin et comparez son identifiant dans les deux rapports."
+   },
+   "de": {
+    "question": "Eine Schicht geht über Mitternacht. Wie vermeiden Sie Doppelzählungen?",
+    "answer": "Erfassen Sie beide Daten und gleichen Sie die Schichtnummer in beiden Berichten ab."
+   }
+  },
+  "next": "guide-hospitality-travel-showcase"
  },
  {
   "id": "batch85-oct05",
@@ -3417,7 +4430,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Customer activity halved after a tracking change. Is churn rising?",
+    "answer": "Compare event definitions before and after the change."
+   },
+   "pt": {
+    "question": "A atividade caiu pela metade após uma mudança na medição. A perda de clientes aumentou?",
+    "answer": "Compare as definições dos eventos antes e depois da mudança."
+   },
+   "es": {
+    "question": "La actividad se redujo a la mitad tras cambiar la medición. ¿Aumentaron las bajas?",
+    "answer": "Compara las definiciones de los eventos antes y después."
+   },
+   "fr": {
+    "question": "L’activité a diminué de moitié après un changement de mesure. Les départs augmentent-ils ?",
+    "answer": "Comparez la définition des événements avant et après."
+   },
+   "de": {
+    "question": "Nach einer Messumstellung halbiert sich die Aktivität. Steigt die Abwanderung?",
+    "answer": "Vergleichen Sie die Ereignisdefinitionen vor und nach der Umstellung."
+   }
+  },
+  "next": "batch36-sept25"
  },
  {
   "id": "batch90-oct05",
@@ -3458,7 +4494,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Ten survey responses lack a customer ID. Should you discard them?",
+    "answer": "Report unmatched responses separately and count the linked sample."
+   },
+   "pt": {
+    "question": "Dez respostas vieram sem código do cliente. É preciso descartá-las?",
+    "answer": "Informe as respostas sem vínculo à parte e conte a amostra identificada."
+   },
+   "es": {
+    "question": "Diez respuestas no tienen código de cliente. ¿Hay que descartarlas?",
+    "answer": "Informa por separado de las respuestas sin vincular y cuenta las identificadas."
+   },
+   "fr": {
+    "question": "Dix réponses sans identifiant client. Faut-il les écarter ?",
+    "answer": "Présentez-les séparément et comptez les réponses rattachées à un client."
+   },
+   "de": {
+    "question": "Zehn Antworten haben keine Kundennummer. Müssen sie entfallen?",
+    "answer": "Weisen Sie diese getrennt aus und zählen Sie die zugeordneten Antworten."
+   }
+  },
+  "next": "batch85-oct05"
  },
  {
   "id": "batch91-oct05",
@@ -3512,7 +4571,31 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A 60-minute visit needs 15 minutes for testing. Will a 70-minute slot work?",
+    "answer": "It falls five minutes short. Confirm a longer slot before scheduling."
+   },
+   "pt": {
+    "question": "Uma visita de 60 minutos exige mais 15 de teste. Cabe em 70 minutos?",
+    "answer": "Faltam cinco minutos. Confirme uma janela maior antes de agendar."
+   },
+   "es": {
+    "question": "Una visita de 60 minutos exige 15 más de pruebas. ¿Cabe en 70 minutos?",
+    "answer": "Faltan cinco minutos. Confirma una franja más larga antes de programar."
+   },
+   "fr": {
+    "question": "Une visite de 60 minutes exige 15 minutes de test en plus. Un créneau de 70 minutes suffit-il ?",
+    "answer": "Il manque cinq minutes. Confirmez un créneau plus long avant de planifier."
+   },
+   "de": {
+    "question": "Ein Einsatz dauert 60 Minuten plus 15 Minuten für Tests. Reichen 70 Minuten?",
+    "answer": "Es fehlen fünf Minuten. Klären Sie vor der Planung ein längeres Zeitfenster."
+   }
+  },
+  "next": "guide-batch91-showcase",
+  "guide": "app-network-batch91-oct05"
  },
  {
   "id": "sept25-batch31",
@@ -3649,7 +4732,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Calls cost 240 credits and 80 cases were resolved. What is the cost per resolution?",
+    "answer": "Three credits if the costs cover those cases alone."
+   },
+   "pt": {
+    "question": "As ligações custaram 240 créditos e 80 casos foram resolvidos. Qual é o custo por resolução?",
+    "answer": "Três créditos se o gasto corresponder só a esses casos."
+   },
+   "es": {
+    "question": "Las llamadas costaron 240 créditos y se resolvieron 80 casos. ¿Cuánto costó cada resolución?",
+    "answer": "Tres créditos si el gasto corresponde solo a esos casos."
+   },
+   "fr": {
+    "question": "Les appels coûtent 240 crédits pour 80 dossiers résolus. Quel coût par résolution ?",
+    "answer": "Trois crédits si la dépense concerne uniquement ces dossiers."
+   },
+   "de": {
+    "question": "Anrufe kosteten 240 Punkte für 80 gelöste Fälle. Was kostete ein gelöster Fall?",
+    "answer": "Drei Punkte, sofern nur diese Fälle abgerechnet wurden."
+   }
+  },
+  "next": "sept25-batch38"
  },
  {
   "id": "sept25-batch37",
@@ -3732,7 +4838,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A renewal is marked lost and active. Which status is current?",
+    "answer": "Check the latest signed record and its effective date."
+   },
+   "pt": {
+    "question": "Uma renovação aparece como perdida e ativa. Qual status vale?",
+    "answer": "Confira o último registro assinado e a data de vigência."
+   },
+   "es": {
+    "question": "La renovación figura como perdida y activa. ¿Qué estado está vigente?",
+    "answer": "Consulta el último registro firmado y su fecha de efecto."
+   },
+   "fr": {
+    "question": "Un renouvellement est indiqué comme perdu et actif. Quel statut retenir ?",
+    "answer": "Vérifiez le dernier document signé et sa date d’effet."
+   },
+   "de": {
+    "question": "Eine Verlängerung gilt als verloren und aktiv. Welcher Status stimmt?",
+    "answer": "Prüfen Sie den jüngsten unterzeichneten Beleg und das Gültigkeitsdatum."
+   }
+  },
+  "next": "sept26-batch53"
  },
  {
   "id": "sept25-batch38",
@@ -3848,7 +4977,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Which model costs less per accepted answer?",
+    "answer": "Divide the full test cost, including retries, by the number of accepted answers."
+   },
+   "pt": {
+    "question": "Qual modelo custa menos por resposta aceita?",
+    "answer": "Divida o custo total do teste, incluindo novas tentativas, pelo número de respostas aceitas."
+   },
+   "es": {
+    "question": "¿Qué modelo cuesta menos por respuesta aceptada?",
+    "answer": "Divide el coste total de la prueba con sus reintentos entre las respuestas aceptadas."
+   },
+   "fr": {
+    "question": "Quel modèle coûte le moins par réponse acceptée ?",
+    "answer": "Divisez le coût total du test, reprises comprises, par le nombre de réponses acceptées."
+   },
+   "de": {
+    "question": "Welches Modell kostet weniger pro akzeptierter Antwort?",
+    "answer": "Teilen Sie die gesamten Testkosten einschließlich Wiederholungen durch die Zahl akzeptierter Antworten."
+   }
+  },
+  "next": "guide-data-quantum-devops-showcase"
  },
  {
   "id": "sept25-batch39",
@@ -3971,7 +5123,30 @@
      "lang": "de"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "The cloud bill includes an unnamed resource. Which team pays?",
+    "answer": "Trace its project and owner before assigning the cost."
+   },
+   "pt": {
+    "question": "A fatura de nuvem traz um recurso sem identificação. Qual equipe paga?",
+    "answer": "Localize o projeto e o responsável antes de atribuir o custo."
+   },
+   "es": {
+    "question": "La factura de nube incluye un recurso sin identificar. ¿Qué equipo paga?",
+    "answer": "Localiza el proyecto y el responsable antes de asignar el coste."
+   },
+   "fr": {
+    "question": "La facture cloud contient une ressource sans nom. Quelle équipe paie ?",
+    "answer": "Retrouvez le projet et son responsable avant d’affecter le coût."
+   },
+   "de": {
+    "question": "Eine Cloudressource auf der Rechnung ist unbenannt. Welches Team zahlt?",
+    "answer": "Ermitteln Sie vor der Zuordnung Projekt und Zuständigkeit."
+   }
+  },
+  "next": "sept25-batch31"
  },
  {
   "id": "sept25-compliance",
@@ -4068,7 +5243,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A policy changed this week. Which checklist needs updating?",
+    "answer": "Match each changed section to its owner and current evidence."
+   },
+   "pt": {
+    "question": "Uma política mudou nesta semana. Qual lista precisa de revisão?",
+    "answer": "Relacione cada trecho alterado ao responsável e à evidência atual."
+   },
+   "es": {
+    "question": "Cambió una política esta semana. ¿Qué lista debe revisarse?",
+    "answer": "Vincula cada sección modificada con su responsable y la evidencia actual."
+   },
+   "fr": {
+    "question": "Une règle a changé cette semaine. Quelle liste revoir ?",
+    "answer": "Associez chaque section modifiée à son responsable et à son justificatif actuel."
+   },
+   "de": {
+    "question": "Eine Richtlinie hat sich geändert. Welche Prüfliste braucht ein Update?",
+    "answer": "Ordnen Sie jedem geänderten Abschnitt Zuständigkeit und aktuellen Nachweis zu."
+   }
+  },
+  "next": "batch58-sept27"
  },
  {
   "id": "sept25-revops",
@@ -4179,7 +5377,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A quote lists ten units and the order lists eight. What comes next?",
+    "answer": "Confirm the quantity in writing and reconcile both documents before fulfilment."
+   },
+   "pt": {
+    "question": "A proposta indica dez unidades e o pedido, oito. Como seguir?",
+    "answer": "Confirme a quantidade por escrito e concilie os documentos antes de atender."
+   },
+   "es": {
+    "question": "La oferta indica diez unidades y el pedido ocho. ¿Cómo seguir?",
+    "answer": "Confirma la cantidad por escrito y concilia los documentos antes de la entrega."
+   },
+   "fr": {
+    "question": "Le devis indique dix unités et la commande huit. Quelle suite donner ?",
+    "answer": "Confirmez la quantité par écrit et rapprochez les documents avant livraison."
+   },
+   "de": {
+    "question": "Das Angebot nennt zehn Stück, die Bestellung acht. Was nun?",
+    "answer": "Bestätigen Sie die Menge schriftlich und gleichen Sie die Belege vor der Lieferung ab."
+   }
+  },
+  "next": "batch67-sept27"
  },
  {
   "id": "sept26-batch53",
@@ -4234,7 +5455,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Six of 12 renewals are signed. Is the forecast complete?",
+    "answer": "Report the six confirmed renewals separately from the six still open."
+   },
+   "pt": {
+    "question": "Seis de 12 renovações foram assinadas. A previsão está fechada?",
+    "answer": "Separe as seis confirmadas das seis em aberto."
+   },
+   "es": {
+    "question": "Se firmaron seis de 12 renovaciones. ¿Está cerrada la previsión?",
+    "answer": "Separa las seis confirmadas de las seis pendientes."
+   },
+   "fr": {
+    "question": "Six renouvellements sur 12 sont signés. La prévision est-elle définitive ?",
+    "answer": "Distinguez les six confirmations des six dossiers ouverts."
+   },
+   "de": {
+    "question": "Sechs von zwölf Verlängerungen sind unterschrieben. Ist die Prognose sicher?",
+    "answer": "Weisen Sie die sechs bestätigten und die sechs offenen Fälle getrennt aus."
+   }
+  },
+  "next": "batch53-sept26"
  },
  {
   "id": "sept26-data-observability",
@@ -4331,7 +5575,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Daily totals differ across regions. What should you check first?",
+    "answer": "Align time zones and day boundaries, then recalculate."
+   },
+   "pt": {
+    "question": "Totais diários divergem entre regiões. O que conferir primeiro?",
+    "answer": "Alinhe fusos e horários de corte antes de recalcular."
+   },
+   "es": {
+    "question": "Los totales diarios difieren por región. ¿Qué comprobar primero?",
+    "answer": "Alinea zonas horarias y horas de corte antes de recalcular."
+   },
+   "fr": {
+    "question": "Les totaux journaliers diffèrent selon les régions. Que vérifier en premier ?",
+    "answer": "Alignez les fuseaux et les heures de clôture, puis recalculez."
+   },
+   "de": {
+    "question": "Die Tagessummen variieren je nach Region. Was zuerst prüfen?",
+    "answer": "Gleichen Sie Zeitzonen und Tagesgrenzen vor der Neuberechnung ab."
+   }
+  },
+  "next": "batch65-sept27"
  },
  {
   "id": "sept26-microapps",
@@ -4722,7 +5989,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Which small tool saves more time?",
+    "answer": "Multiply minutes saved per task by weekly volume and subtract review time."
+   },
+   "pt": {
+    "question": "Qual ferramenta economiza mais tempo?",
+    "answer": "Multiplique os minutos poupados por tarefa pelo volume semanal e desconte o tempo de revisão."
+   },
+   "es": {
+    "question": "¿Qué herramienta ahorra más tiempo?",
+    "answer": "Multiplica los minutos ahorrados por tarea por el volumen semanal y resta el tiempo de revisión."
+   },
+   "fr": {
+    "question": "Quel outil fait gagner le plus de temps ?",
+    "answer": "Multipliez les minutes gagnées par tâche par le volume hebdomadaire et déduisez le temps de relecture."
+   },
+   "de": {
+    "question": "Welches Werkzeug spart mehr Zeit?",
+    "answer": "Multiplizieren Sie die gesparten Minuten pro Aufgabe mit der Wochenmenge und ziehen Sie die Prüfzeit ab."
+   }
+  },
+  "next": "batch42-sept25"
  },
  {
   "id": "sept26-verticals",
@@ -4833,7 +6123,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Can one template serve two industries?",
+    "answer": "Test one fictional request in each and list fields that need different definitions."
+   },
+   "pt": {
+    "question": "Um modelo serve para dois setores?",
+    "answer": "Teste um pedido fictício em cada um e liste os campos que exigem definições diferentes."
+   },
+   "es": {
+    "question": "¿Sirve una plantilla para dos sectores?",
+    "answer": "Prueba una solicitud ficticia en cada uno y anota los campos que requieren definiciones distintas."
+   },
+   "fr": {
+    "question": "Un modèle peut-il servir à deux secteurs ?",
+    "answer": "Testez une demande fictive par secteur et relevez les champs à définir différemment."
+   },
+   "de": {
+    "question": "Passt eine Vorlage für zwei Branchen?",
+    "answer": "Testen Sie je eine fiktive Anfrage und markieren Sie Felder mit abweichender Bedeutung."
+   }
+  },
+  "next": "sept26-microapps"
  },
  {
   "id": "spotlight",
@@ -5014,7 +6327,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "An error followed a release by five minutes. Did the release cause it?",
+    "answer": "Compare affected versions and a control group before drawing conclusions."
+   },
+   "pt": {
+    "question": "Um erro surgiu cinco minutos após a publicação. A versão causou o erro?",
+    "answer": "Compare as versões afetadas com um grupo de controle antes de concluir."
+   },
+   "es": {
+    "question": "El error apareció cinco minutos después de publicar. ¿Lo causó la nueva versión?",
+    "answer": "Compara las versiones afectadas con un grupo de control antes de concluir."
+   },
+   "fr": {
+    "question": "Une erreur apparaît cinq minutes après la mise en ligne. La version est-elle en cause ?",
+    "answer": "Comparez les versions touchées à un groupe témoin avant de conclure."
+   },
+   "de": {
+    "question": "Fünf Minuten nach Veröffentlichung tritt ein Fehler auf. War die neue Version schuld?",
+    "answer": "Vergleichen Sie die betroffenen Versionen zuerst mit einer Kontrollgruppe."
+   }
+  },
+  "next": "batch50-sept26"
  },
  {
   "id": "wave2-sept23",
@@ -5286,7 +6622,30 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "A customer has three open tickets. Should three people call?",
+    "answer": "Assign one contact and agree on a single update covering all three."
+   },
+   "pt": {
+    "question": "Um cliente tem três chamados abertos. Três pessoas devem ligar?",
+    "answer": "Defina um contato e reúna as três atualizações em uma mensagem."
+   },
+   "es": {
+    "question": "Un cliente tiene tres incidencias abiertas. ¿Deben llamar tres personas?",
+    "answer": "Designa un contacto y reúne las tres novedades en un mensaje."
+   },
+   "fr": {
+    "question": "Un client a trois tickets ouverts. Faut-il trois appels ?",
+    "answer": "Désignez un interlocuteur et regroupez les trois réponses dans un message."
+   },
+   "de": {
+    "question": "Ein Kunde hat drei offene Tickets. Sind drei Anrufe sinnvoll?",
+    "answer": "Bestimmen Sie eine Ansprechperson und fassen Sie die drei Meldungen zusammen."
+   }
+  },
+  "next": "batch90-oct05"
  },
  {
   "id": "guide-batch68-sept28",
@@ -5320,6 +6679,29 @@
      "lang": "en"
     }
    }
-  ]
+  ],
+  "practice": {
+   "en": {
+    "question": "Electricity fell from 500 to 425 kWh. What was the saving?",
+    "answer": "The difference is 75 kWh, or 15% of the starting value."
+   },
+   "pt": {
+    "question": "O consumo caiu de 500 para 425 kWh. Qual foi a economia?",
+    "answer": "A diferença é de 75 kWh, ou 15% do valor inicial."
+   },
+   "es": {
+    "question": "El consumo bajó de 500 a 425 kWh. ¿Cuál fue el ahorro?",
+    "answer": "La diferencia es de 75 kWh, el 15 % del valor inicial."
+   },
+   "fr": {
+    "question": "La consommation passe de 500 à 425 kWh. Quelle économie ?",
+    "answer": "L’écart est de 75 kWh, soit 15 % de la valeur initiale."
+   },
+   "de": {
+    "question": "Der Verbrauch sank von 500 auf 425 kWh. Wie hoch ist die Ersparnis?",
+    "answer": "75 kWh oder 15 % des Ausgangswerts."
+   }
+  },
+  "next": "guide-blog-october-2026-app-network"
  }
 ]

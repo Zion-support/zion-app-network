@@ -1,0 +1,23 @@
+.hero { padding: 2.25rem 0 1rem }
+.timeline, .resources { list-style: none; padding: 0; margin: 0 }
+.timeline { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem }
+.timeline li, .resources li { padding: 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px }
+.timeline li { border-top: 3px solid var(--accent) }
+.timeline li:last-child { border-top-color: var(--violet) }
+.timeline time { font: 750 1.65rem/1.25 system-ui; font-variant-numeric: tabular-nums; color: var(--accent) }
+.timeline li:last-child time, .resources small { color: var(--violet) }
+.timeline p { margin: .5rem 0 0; color: var(--muted) }
+.answer { margin: 1rem 0; background: #1e1c3d; border: 1px solid #8276b7; border-radius: 14px }
+.answer summary { padding: 1rem 1.25rem; cursor: pointer; font-weight: 700; color: var(--accent) }
+.answer summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+.answer p { margin: 0; padding: 0 1.25rem 1.2rem; max-width: 82ch }
+.resources li { display: flex; flex-direction: column; min-width: 0 }
+.resources p { margin: 0 0 .35rem; font-weight: 600 }
+.resources .card-links { align-items: center; gap: 0 .65rem }
+.resources a { max-width: 100% }
+@media (max-width: 680px) {
+  .timeline { grid-template-columns: 1fr }
+  .timeline li { display: grid; grid-template-columns: 4rem 1fr; gap: .65rem; padding: 1rem }
+  .timeline time { font-size: 1.25rem }
+  .timeline p { margin: 0 }
+}

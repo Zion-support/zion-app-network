@@ -6,7 +6,7 @@
     .replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[-_]/g, ' ');
   const entries = Array.from(document.querySelectorAll('#collections article'), card => {
     const names = Array.from(card.querySelectorAll('li a'), a => a.textContent + ' ' + a.pathname);
-    return { card, terms: normalize([card.id, card.querySelector('h2').textContent, ...names].join(' ')) };
+    return { card, terms: normalize([card.id, card.querySelector('h2').textContent, card.querySelector('summary').firstChild.textContent, ...names].join(' ')) };
   });
   function search() {
     const words = normalize(input.value).trim().split(/\s+/);
@@ -27,6 +27,14 @@
     for (const link of document.querySelectorAll('.languages a')) {
       link.hash = target ? target.card.id : '';
     }
+  }
+  // Reveal filtered neighbours before the browser tries to focus the fragment.
+  for (const { card } of entries) {
+    card.querySelector('.follow').addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+      input.value = '';
+      search();
+    });
   }
   filter.querySelector('button').addEventListener('click', () => {
     input.value = '';
