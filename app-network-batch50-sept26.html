@@ -1,23 +1,42 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Batch 50 — SRE & Reliability Suite | Zion App Network</title>
-<meta name="description" content="Six new AI reliability apps: incident command, release risk, chaos engineering, on-call optimization, deployment guardrails and SLO tracking.">
-<style>body{font-family:system-ui,Arial;margin:0;background:#0b1020;color:#eef}header{padding:60px 20px;text-align:center;background:linear-gradient(135deg,#1a2340,#0b1020)}section{max-width:1000px;margin:0 auto;padding:40px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.card{display:block;background:#151d33;border:1px solid #2a3554;border-radius:12px;padding:18px;color:#9ec1ff;text-decoration:none}.card:hover{border-color:#4d6fd1}.card p{color:#cdd6ee;font-size:.95rem}a{color:#9ec1ff}footer{text-align:center;padding:30px;color:#667}</style>
-</head>
-<body><nav data-collection-index aria-label="Collection index" style="box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25rem .9rem;background:#101c30;color:#f4f7ff;padding:.6rem 1rem;margin:0 auto 1.2rem;font:500 1rem/1.4 system-ui;border-radius:.7rem"><strong>Collections</strong><a style="display:inline-flex;align-items:center;min-height:44px;color:#86e6ff;text-decoration:underline" href="/zion-app-network/collections-en.html#batch50-sept26" lang="en" hreflang="en">English</a><a style="display:inline-flex;align-items:center;min-height:44px;color:#86e6ff;text-decoration:underline" href="/zion-app-network/collections-pt.html#batch50-sept26" lang="pt-BR" hreflang="pt-BR">Português</a><a style="display:inline-flex;align-items:center;min-height:44px;color:#86e6ff;text-decoration:underline" href="/zion-app-network/collections-es.html#batch50-sept26" lang="es" hreflang="es">Español</a><a style="display:inline-flex;align-items:center;min-height:44px;color:#86e6ff;text-decoration:underline" href="/zion-app-network/collections-fr.html#batch50-sept26" lang="fr" hreflang="fr">Français</a><a style="display:inline-flex;align-items:center;min-height:44px;color:#86e6ff;text-decoration:underline" href="/zion-app-network/collections-de.html#batch50-sept26" lang="de" hreflang="de">Deutsch</a></nav>
-<header><h1>Batch 50 — SRE & Reliability Suite</h1><p>Six new AI apps to ship software that stays up — September 26, 2026</p></header>
-<section><div class="grid">
-<a class="card" href="https://ziontechgroup.com/incident-commander-ai/"><h3>AI Incident Commander</h3><p>Automated incident response coordination — timelines, comms, postmortems.</p></a>
-<a class="card" href="https://ziontechgroup.com/release-risk-radar/"><h3>Release Risk Radar</h3><p>Score every release for risk before it ships.</p></a>
-<a class="card" href="https://ziontechgroup.com/chaos-engineering-ai/"><h3>Chaos Engineering AI</h3><p>Design, run and learn from resilience experiments.</p></a>
-<a class="card" href="https://ziontechgroup.com/oncall-optimizer-ai/"><h3>On-Call Optimizer</h3><p>Fair rotations, burnout alerts and escalation tuning.</p></a>
-<a class="card" href="https://ziontechgroup.com/deployment-guardian-ai/"><h3>Deployment Guardian</h3><p>Progressive delivery guardrails with canary analysis and auto-rollback.</p></a>
-<a class="card" href="https://ziontechgroup.com/sli-slo-tracker/"><h3>SLI/SLO Tracker</h3><p>SLI/SLO registry, error-budget alerts and forecasting.</p></a>
-</div></section>
-<section><h2>Related apps</h2><p><a href="https://ziontechgroup.com/ai-infrastructure-monitor/">AI Infrastructure Monitor</a> · <a href="https://ziontechgroup.com/ai-cluster-manager/">AI Cluster Manager</a> · <a href="https://ziontechgroup.com/zion-ai-incident-runbook/">Incident Runbook Generator</a></p></section>
-<footer><a href="https://ziontechgroup.com/zion-app-network/">Zion App Network</a> · <a href="https://ziontechgroup.com/">ziontechgroup.com</a></footer>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When did service actually return? | Zion Tech Group</title>
+<meta name="description" content="A checkout stopped accepting orders. Reconstruct the interruption from three events, then choose which evidence belongs in the handoff.">
+<link rel="canonical" href="https://ziontechgroup.com/zion-app-network/app-network-batch50-sept26.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/zion-app-network/app-network-batch50-sept26.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/zion-app-network/app-network-batch50-sept26-pt.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/zion-app-network/app-network-batch50-sept26-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/zion-app-network/app-network-batch50-sept26-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/zion-app-network/app-network-batch50-sept26-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/zion-app-network/app-network-batch50-sept26.html">
+<meta property="og:title" content="When did service actually return?"><meta property="og:description" content="A checkout stopped accepting orders. Reconstruct the interruption from three events, then choose which evidence belongs in the handoff."><meta property="og:url" content="https://ziontechgroup.com/zion-app-network/app-network-batch50-sept26.html">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/zion-app-network/assets/operations-cases.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/en/">Zion Tech Group</a>
+<nav aria-label="Network directory"><a href="/zion-app-network/collections-en.html#batch50-sept26">Browse all 60 exercises</a><a href="/apps-network/">Apps catalog</a><a href="/en/discovery/#dq">Free Discovery</a></nav></div>
+<nav class="wrap languages" aria-label="Language"><a href="/zion-app-network/app-network-batch50-sept26.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/zion-app-network/app-network-batch50-sept26-pt.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/zion-app-network/app-network-batch50-sept26-es.html" lang="es" hreflang="es">Español</a><a href="/zion-app-network/app-network-batch50-sept26-fr.html" lang="fr" hreflang="fr">Français</a><a href="/zion-app-network/app-network-batch50-sept26-de.html" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="hero"><p class="eyebrow">Worked example · Reliability and incident response</p>
+<h1>When did service actually return?</h1><p class="lead">A checkout stopped accepting orders. Reconstruct the interruption from three events, then choose which evidence belongs in the handoff.</p></section>
+<ol class="timeline"><li><time datetime="09:04">09:04</time><p>The first order fails. The operator logs the time and the affected checkout.</p></li><li><time datetime="09:08">09:08</time><p>Support acknowledges the ticket. A second order still fails.</p></li><li><time datetime="09:16">09:16</time><p>The operator completes a test order and confirms that the receipt is correct.</p></li></ol>
+<details class="answer"><summary>What would you record?</summary>
+<p>The response took four minutes. Recovery took twelve minutes from the first failure. Keep the test reference with the timeline. The cause still needs investigation.</p></details>
+<section class="section" id="tools"><h2>Choose a tool for each question</h2>
+<p class="section-intro">This fictional exercise stays on this page. Project links show their language. Check each project’s current features before using it with your team.</p>
+<ul class="grid resources"><li><p>Who records each decision and informs the next shift?</p><div class="card-links"><a href="/incident-commander-ai/" hreflang="en">AI Incident Commander</a><small>EN</small></div></li>
+<li><p>Which recent change needs a closer look?</p><div class="card-links"><a href="/release-risk-radar/" hreflang="en">Release Risk Radar</a><small>EN</small></div></li>
+<li><p>How would a test team rehearse this outage in isolation?</p><div class="card-links"><a href="/chaos-engineering-ai/" hreflang="en">Chaos Engineering AI</a><small>EN</small></div></li>
+<li><p>Who covers the shift if the incident stays open?</p><div class="card-links"><a href="/oncall-optimizer-ai/" hreflang="en">On-Call Optimizer</a><small>EN</small></div></li>
+<li><p>Which test must pass before a release continues?</p><div class="card-links"><a href="/deployment-guardian-ai/" hreflang="en">Deployment Guardian</a><small>EN</small></div></li>
+<li><p>Which service target applies to the twelve minutes lost?</p><div class="card-links"><a href="/sli-slo-tracker/" hreflang="en">SLI/SLO Tracker</a><small>EN</small></div></li>
+<li><p>What else changed at the time of the first failure?</p><div class="card-links"><a href="/ai-infrastructure-monitor/" hreflang="en">AI Infrastructure Monitor</a><small>EN</small></div></li>
+<li><p>Did other services in the same cluster show symptoms?</p><div class="card-links"><a href="/ai-cluster-manager/" hreflang="en">AI Cluster Manager</a><small>EN</small></div></li>
+<li><p>What recovery check should the team repeat next time?</p><div class="card-links"><a href="/zion-ai-incident-runbook/" hreflang="en">Zion AI Incident Runbook</a><small>EN</small></div></li></ul></section>
+<section class="section"><h2>Continue with a related guide</h2><nav class="related"><a href="/zion-app-network/app-network-batch91-oct05.html">Will the visit fit before closing time?</a><a href="/zion-app-network/app-network-batch49-sept26.html">Visit scheduling · FS-90</a></nav></section>
+</main>
+<footer><div class="wrap"><p>Browse all 60 exercises</p><nav data-collection-index aria-label="Browse all 60 exercises"><a href="/zion-app-network/collections-en.html#batch50-sept26" lang="en" hreflang="en">English</a><a href="/zion-app-network/collections-pt.html#batch50-sept26" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/zion-app-network/collections-es.html#batch50-sept26" lang="es" hreflang="es">Español</a><a href="/zion-app-network/collections-fr.html#batch50-sept26" lang="fr" hreflang="fr">Français</a><a href="/zion-app-network/collections-de.html#batch50-sept26" lang="de" hreflang="de">Deutsch</a></nav>
+<nav><a href="/zion-app-network/directory-en.html">Network directory</a><a href="https://github.com/Zion-support/zion-app-network">View source</a></nav></div></footer>
+</body></html>

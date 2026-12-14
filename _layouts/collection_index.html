@@ -32,6 +32,18 @@
 #collections li small{flex:none;white-space:nowrap;font:600 .75rem system-ui;color:#c4b5fd}
 #collections .card-links{margin-top:.35rem}
 #collections .ref{font-size:.9rem;color:#b3cbe8}
+#collections article{scroll-margin-top:1rem}
+#collections details{background:#12233b;margin:.5rem 0;border-left:3px solid var(--accent);border-radius:.3rem .7rem .7rem .3rem}
+#collections summary{cursor:pointer;padding:.8rem 1rem;min-height:44px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+#collections summary::marker{color:var(--accent)}
+#collections summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#collections summary span{display:block;font-size:.9rem;color:var(--accent);font-weight:500}
+#collections details[open] summary span{display:none}
+#collections details p{margin:0;padding:0 1rem 1rem;color:#f4f7ff}
+#collections .follow{display:block;padding:.7rem 0;border-top:1px solid var(--line)}
+#collections .follow span{display:block;font-size:.83rem;color:var(--violet)}
+#collections article:not(:target) .follow{border-color:#34445e}
+#collections .full-guide{min-height:44px;display:flex;align-items:center;font-weight:bold}
 </style></head>
 <body><a class="skip" href="#main">{{ ui.skip | escape }}</a>
 <header><div class="wrap top"><a class="brand" href="/{{ page.locale }}/">Zion Tech Group</a>
@@ -52,11 +64,17 @@
 {% for entry in data %}
 <article class="card" id="{{ entry.id }}">
 <h2><a href="#{{ entry.id }}">{{ entry.titles[page.locale] | escape }}</a></h2>
+{% assign exercise = entry.practice[page.locale] %}
+<details><summary>{{ exercise.question | escape }}<span>{{ page.reveal | escape }}</span></summary>
+<p>{{ exercise.answer | escape }}</p></details>
+{% if entry.guide %}<a class="full-guide" href="/zion-app-network/{{ entry.guide }}{{ page.suffix }}.html" hreflang="{{ page.lang }}">{{ page.full_guide | escape }} →</a>{% endif %}
 {% if entry.projects.size > 0 %}<ul>
 {% for item in entry.projects %}{% assign dest = item[page.locale] | default: item.base %}
 <li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>{{ dest.name | escape }}</span><small>{{ dest.lang | split: '-' | first | upcase }}</small></a></li>
 {% endfor %}</ul>{% endif %}
-<div class="card-links"><a class="ref" href="/zion-app-network/{{ entry.file | escape }}" hreflang="en">{{ page.original | escape }} · EN</a>
+{% assign following = data | where: "id", entry.next | first %}
+<a class="follow" href="#{{ following.id }}"><span>{{ page.following | escape }}</span>{{ following.titles[page.locale] | escape }} →</a>
+<div class="card-links">{% unless entry.guide and page.locale == 'en' %}<a class="ref" href="/zion-app-network/{{ entry.file | escape }}" hreflang="en">{{ page.original | escape }} · EN</a>{% endunless %}
 {% if entry.portuguese %}<a class="ref" href="/zion-app-network/{{ entry.portuguese | escape }}" hreflang="pt-BR">{{ page.original | escape }} · PT</a>{% endif %}
 <a class="ref" href="#main">{{ page.top | escape }}</a></div></article>
 {% endfor %}
