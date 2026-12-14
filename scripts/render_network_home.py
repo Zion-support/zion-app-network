@@ -43,6 +43,7 @@ def render(data: dict, language: dict) -> str:
     routes = data["routes"][code]
     practice = json.loads((ROOT / "_data/practice_ui.json").read_text(encoding="utf-8"))[code]
     canonical = ORIGIN + language["path"]
+    finder = json.loads((ROOT / "_data/finder_copy.json").read_text())[code]["title"]
 
     def link(route: str, label: str, css_class: str = "") -> str:
         class_attr = f' class="{esc(css_class)}"' if css_class else ""
@@ -143,7 +144,7 @@ def render(data: dict, language: dict) -> str:
 <a class="skip" href="#main">{esc(copy['skip'])}</a>
 <header class="home-header">
 <div class="wrap top"><a class="brand" href="{esc(routes['home'])}">Zion Tech Group<span>{esc(copy['network_label'])}</span></a>
-<nav aria-label="{esc(copy['nav_label'])}">{link('home', copy['labels']['home'])}{link('catalog', copy['labels']['catalog'])}{link('guides', copy['labels']['guides'])}{link('discovery', copy['labels']['discovery'])}</nav></div>
+<nav aria-label="{esc(copy['nav_label'])}">{link('home', copy['labels']['home'])}<a href="/zion-app-network/projects-{esc(code)}.html">{esc(finder)}</a>{link('catalog', copy['labels']['catalog'])}{link('guides', copy['labels']['guides'])}{link('discovery', copy['labels']['discovery'])}</nav></div>
 <nav class="wrap languages" aria-label="{esc(copy['language_label'])}">{language_links}</nav>
 </header>
 <main class="wrap" id="main" tabindex="-1">

@@ -1,0 +1,81 @@
+{% assign code = page.locale %}
+{% assign ui = site.data.guide-ui[code] %}
+{% assign copy = site.data.finder_copy[code] %}
+{% assign fields = site.data.field_calculators[code].ui %}
+{% assign projects = site.data.project_map %}
+{% assign groups = site.data.collection_index %}
+{% assign base = '/zion-app-network/' %}
+{% assign root = 'https://ziontechgroup.com/zion-app-network/' %}
+<!doctype html>
+<html lang="{{ page.lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ copy.title | escape }} | Zion Tech Group</title>
+<meta name="description" content="{{ copy.intro | escape }}">
+<link rel="canonical" href="{{ root }}projects-{{ code }}.html">
+{% for pair in site.data.guide-ui %}<link rel="alternate" hreflang="{{ pair[1].lang }}" href="{{ root }}projects-{{ pair[0] }}.html">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ root }}projects-en.html">
+<link rel="stylesheet" href="{{ base }}assets/network-guides.css">
+<link rel="stylesheet" href="{{ base }}assets/project-finder.css">
+<script defer src="{{ base }}assets/project-finder.js"></script>
+</head><body>
+<a class="skip" href="#main">{{ ui.skip | escape }}</a>
+<header>
+<div class="wrap top"><a class="brand" href="/{{ code }}/">Zion Tech Group</a>
+<nav aria-label="{{ ui.directory | escape }}">
+<a href="{{ base }}{% unless code == 'en' %}home-{{ code }}.html{% endunless %}">{{ ui.directory | escape }}</a>
+<a href="{% unless code == 'en' %}/{{ code }}{% endunless %}/apps-network/">{{ ui.catalog | escape }}</a>
+<a href="{{ base }}collections-{{ code }}.html">{{ fields.back | escape }}</a>
+<a href="{% unless code == 'pt' %}/{{ code }}{% endunless %}/discovery/#dq">{{ ui.discovery | escape }}</a></nav></div>
+<nav class="wrap languages" aria-label="{{ ui.languages | escape }}">
+{% for pair in site.data.guide-ui %}<a href="{{ base }}projects-{{ pair[0] }}.html" lang="{{ pair[1].lang }}" hreflang="{{ pair[1].lang }}"{% if pair[0] == code %} aria-current="page"{% endif %}>{{ pair[1].name | escape }}</a>
+{% endfor %}</nav></header>
+<main class="wrap" id="main" tabindex="-1">
+<div class="finder-head">
+<div><h1>{{ copy.title | escape }}</h1><p class="lead">{{ copy.intro | escape }}</p></div>
+<aside aria-labelledby="examples"><h2 id="examples">{{ copy.cases | escape }}</h2>
+{% for story in copy.cards %}{% assign path = site.data.finder_copy.paths[forloop.index0] %}
+<details id="case-{{ forloop.index }}"><summary>{{ story[0] | escape }}</summary>
+<p>{{ story[1] | escape }}</p><ol>
+{% for id in path %}{% assign idx = forloop.index | plus: 1 %}
+<li><a href="{% unless code == 'en' and projects[id].root %}/{{ code }}{% endunless %}/{{ id }}/#task-example">{{ story[idx] | escape }}</a></li>
+{% endfor %}</ol></details>{% endfor %}</aside></div>
+<div id="search" hidden role="search">
+<label for="find">{{ copy.find | escape }}</label>
+<div class="query"><input id="find" type="search" maxlength="120" autocomplete="off" placeholder="{{ copy.hint | escape }}" aria-controls="projects">
+<button type="button">{{ copy.clear | escape }}</button></div>
+<div class="choices">
+<label><input type="checkbox" id="local" aria-controls="projects"> {{ copy.local | escape }}</label>
+<label><input type="checkbox" id="samples" aria-controls="projects"> {{ copy.examples | escape }}</label>
+<output for="find local samples" aria-live="polite" data-none="{{ copy.none | escape }}" data-label="{{ copy.count | escape }}"></output></div>
+</div>
+<p class="note">{{ copy.notice | escape }}</p>
+<section id="projects" aria-label="{{ copy.count | escape }}">
+{% for pair in projects %}
+{%- assign slug = pair[0] -%}{%- assign item = pair[1] -%}
+{%- if item.names -%}
+{%- assign title = item.names[code] -%}{%- assign lang = page.lang -%}
+{%- capture url -%}{% unless code == 'en' and item.root %}/{{ code }}{% endunless %}/{{ slug }}/{%- endcapture -%}
+{%- assign original = '' -%}
+{%- else -%}
+{%- assign source = groups[item.ref[0]].projects[item.ref[1]] -%}
+{%- assign dest = source[code] | default: source.base -%}
+{%- assign lang = dest.lang -%}{%- assign url = dest.url -%}
+{%- assign name = site.data.project_topics[url][code] -%}
+{%- assign title = name | default: dest.name -%}
+{%- assign original = '' -%}{%- if name -%}{%- assign original = dest.name -%}{%- endif -%}
+{%- endif -%}
+<article id="p-{{ slug }}" tabindex="-1">
+<div class="item"><h2><a href="{{ url | escape }}" hreflang="{{ lang }}">{{ title | escape }}</a></h2>
+<span class="tag" lang="{{ lang }}">{{ lang | split: '-' | first | upcase }}</span></div>
+{% if original != '' %}<span class="original" lang="{{ lang }}">{{ original | escape }}</span>{% endif %}
+<div class="context">
+{% if item.names %}<a class="sample" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>{% endif %}
+{% for idx in item.groups %}{% assign group = groups[idx] %}<a href="{{ base }}collections-{{ code }}.html#{{ group.id }}">{{ group.titles[code] | escape }}</a>{% endfor %}
+</div>
+<div class="move"><a class="self" href="#p-{{ slug }}" aria-label="{{ copy.link | escape }} · {{ title | escape }}">#</a>
+<a href="#p-{{ item.next }}" class="next">{{ copy.next | escape }} →</a></div></article>
+{% endfor %}
+</section></main>
+<footer><div class="wrap"><a href="https://github.com/Zion-support/zion-app-network" hreflang="en">{{ ui.source | escape }}</a></div></footer>
+<a class="back" href="#main">{{ copy.top | escape }} ↑</a>
+</body></html>
