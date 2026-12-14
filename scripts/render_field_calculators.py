@@ -52,7 +52,7 @@ def render(model, code):
         indices.append(anchor(f'{BASE}collections-{key}.html#{row["id"]}', locale['name'], attrs))
     for project in row['projects']:
         dest = project.get(code, project.get('base'))
-        slug = project['base']['url'].strip('/')
+        slug = dest['url'].rstrip('/').split('/')[-1].removesuffix('.html')
         prompt = escape(text['projects'][slug])
         tool = anchor(dest['url'], dest['name'], f' hreflang="{dest["lang"]}"')
         source = ''

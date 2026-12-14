@@ -1,0 +1,1170 @@
+{
+  "ui": {
+    "en": {
+      "group": "Scenario calculators",
+      "go": "Calculate",
+      "error": "Check the highlighted values. Use numbers within the indicated ranges.",
+      "privacy": "Your values stay in this tab. These examples use fictional inputs.",
+      "year": "Year",
+      "more": "Try another scenario",
+      "method": "How the estimate works",
+      "source": "Original project"
+    },
+    "pt": {
+      "group": "Simuladores",
+      "go": "Calcular",
+      "error": "Revise os valores destacados. Use números dentro dos limites indicados.",
+      "privacy": "Os valores ficam nesta aba. Os exemplos usam dados fictícios.",
+      "year": "Ano",
+      "more": "Teste outro cenário",
+      "method": "Como interpretar a estimativa",
+      "source": "Projeto original"
+    },
+    "es": {
+      "group": "Simuladores",
+      "go": "Calcular",
+      "error": "Revisa los valores resaltados. Usa números dentro de los límites indicados.",
+      "privacy": "Los valores quedan en esta pestaña. Los ejemplos usan datos ficticios.",
+      "year": "Año",
+      "more": "Prueba otro escenario",
+      "method": "Cómo interpretar la estimación",
+      "source": "Proyecto original"
+    },
+    "fr": {
+      "group": "Simulateurs",
+      "go": "Calculer",
+      "error": "Vérifiez les valeurs signalées et respectez les limites indiquées.",
+      "privacy": "Les valeurs restent dans cet onglet. Les exemples utilisent des données fictives.",
+      "year": "Année",
+      "more": "Tester un autre scénario",
+      "method": "Comment interpréter le résultat",
+      "source": "Projet d’origine"
+    },
+    "de": {
+      "group": "Szenariorechner",
+      "go": "Berechnen",
+      "error": "Prüfen Sie die markierten Werte und halten Sie die angegebenen Grenzen ein.",
+      "privacy": "Ihre Eingaben bleiben in diesem Tab. Die Beispiele verwenden fiktive Daten.",
+      "year": "Jahr",
+      "more": "Weiteres Szenario testen",
+      "method": "So lesen Sie das Ergebnis",
+      "source": "Ursprüngliches Projekt"
+    }
+  },
+  "models": {
+    "compute": {
+      "slug": "ai-infrastructure-monitor",
+      "inputs": [
+        [
+          45,
+          0,
+          100,
+          "any"
+        ],
+        [
+          92,
+          0,
+          100,
+          "any"
+        ],
+        [
+          8,
+          0.01,
+          100,
+          "any"
+        ]
+      ],
+      "en": {
+        "title": "Is that CPU reading unusual?",
+        "lead": "Compare one reading with its usual range. This simulator has no connection to your servers.",
+        "labels": [
+          "Average CPU (%)",
+          "Current CPU (%)",
+          "Standard deviation (pp)"
+        ],
+        "metrics": [
+          "Difference (pp)",
+          "Z-score"
+        ],
+        "method": "Subtract the average from the reading and divide by the standard deviation. Review deviations greater than 2 or 3 in either direction. These illustrative thresholds cannot identify a cause.",
+        "example": "At 92% against a 45% average, the gap is 47 percentage points. Divide by 8 to get 5.875.",
+        "notes": [
+          "Within two standard deviations. Compare similar periods.",
+          "Over two. Recheck at the next interval.",
+          "Over three. Check logs and workload before taking action."
+        ]
+      },
+      "pt": {
+        "title": "O uso de CPU está fora do padrão?",
+        "lead": "Compare uma leitura com a faixa habitual. Este simulador não se conecta aos servidores.",
+        "labels": [
+          "CPU média (%)",
+          "CPU atual (%)",
+          "Desvio padrão (p.p.)"
+        ],
+        "metrics": [
+          "Diferença (p.p.)",
+          "Escore Z"
+        ],
+        "method": "Subtraia a média da leitura e divida pelo desvio padrão. Examine desvios acima de 2 ou 3 em qualquer direção. Esses limites ilustrativos não identificam a causa.",
+        "example": "Com 92% de uso e média de 45%, a diferença é de 47 pontos percentuais. Divida por 8 para obter 5,875.",
+        "notes": [
+          "Até dois desvios. Compare períodos semelhantes.",
+          "Mais de dois. Repita a leitura no próximo intervalo.",
+          "Mais de três. Verifique os registros e a carga antes de agir."
+        ]
+      },
+      "es": {
+        "title": "¿Es inusual el uso de CPU?",
+        "lead": "Compara una lectura con su rango habitual. El simulador no se conecta a tus servidores.",
+        "labels": [
+          "CPU media (%)",
+          "CPU actual (%)",
+          "Desviación típica (p.p.)"
+        ],
+        "metrics": [
+          "Diferencia (p.p.)",
+          "Puntuación Z"
+        ],
+        "method": "Resta la media a la lectura y divide por la desviación típica. Examina las desviaciones superiores a 2 o 3 en ambos sentidos. Estos umbrales ilustrativos no identifican la causa.",
+        "example": "Con un 92% de uso y una media del 45%, la diferencia es de 47 puntos. Al dividir por 8 se obtiene 5,875.",
+        "notes": [
+          "Hasta dos desviaciones. Compara periodos similares.",
+          "Más de dos. Repite la lectura en el siguiente intervalo.",
+          "Más de tres. Revisa los registros y la carga antes de actuar."
+        ]
+      },
+      "fr": {
+        "title": "Cette charge processeur est-elle inhabituelle ?",
+        "lead": "Comparez une valeur à sa plage habituelle. Le simulateur ne se connecte pas à vos serveurs.",
+        "labels": [
+          "CPU moyen (%)",
+          "CPU actuel (%)",
+          "Écart type (points)"
+        ],
+        "metrics": [
+          "Écart (points)",
+          "Score Z"
+        ],
+        "method": "Soustrayez la moyenne de la mesure, puis divisez par l’écart type. Examinez les écarts supérieurs à 2 ou 3 dans les deux sens. Ces seuils indicatifs ne permettent pas d’identifier la cause.",
+        "example": "À 92 % pour une moyenne de 45 %, l’écart est de 47 points. Divisez par 8 pour obtenir 5,875.",
+        "notes": [
+          "Deux écarts types ou moins. Comparez des périodes similaires.",
+          "Plus de deux. Relevez la mesure au prochain intervalle.",
+          "Plus de trois. Vérifiez les journaux et la charge avant toute action."
+        ]
+      },
+      "de": {
+        "title": "Ist diese CPU-Auslastung ungewöhnlich?",
+        "lead": "Vergleichen Sie einen Messwert mit dem üblichen Bereich. Der Rechner greift auf keine Server zu.",
+        "labels": [
+          "CPU-Mittelwert (%)",
+          "CPU aktuell (%)",
+          "Standardabweichung (Prozentpunkte)"
+        ],
+        "metrics": [
+          "Differenz (Prozentpunkte)",
+          "Z-Wert"
+        ],
+        "method": "Ziehen Sie den Mittelwert vom Messwert ab und teilen Sie durch die Standardabweichung. Prüfen Sie Abweichungen über 2 oder 3 in beide Richtungen. Diese Beispielwerte erklären keine Ursache.",
+        "example": "Bei 92 % und einem Mittelwert von 45 % beträgt die Differenz 47 Prozentpunkte. Geteilt durch 8 ergibt das 5,875.",
+        "notes": [
+          "Bis zu zwei Standardabweichungen. Vergleichen Sie ähnliche Zeiträume.",
+          "Über zwei. Prüfen Sie den nächsten Messwert.",
+          "Über drei. Prüfen Sie zuerst Protokolle und Arbeitslast."
+        ]
+      }
+    },
+    "plan": {
+      "slug": "ai-capacity-planner",
+      "inputs": [
+        [
+          50,
+          1,
+          500,
+          1
+        ],
+        [
+          20,
+          1,
+          500,
+          1
+        ],
+        [
+          10,
+          1,
+          100,
+          1
+        ],
+        [
+          25,
+          0,
+          100,
+          "any"
+        ],
+        [
+          3,
+          1,
+          5,
+          1
+        ]
+      ],
+      "en": {
+        "title": "Plan infrastructure growth",
+        "lead": "Estimate annual demand for servers, storage and bandwidth. Compare the last year with your actual limits.",
+        "labels": [
+          "Virtual machines",
+          "Storage (TB)",
+          "Network (Gbps)",
+          "Annual growth (%)",
+          "Years"
+        ],
+        "metrics": [
+          "VMs",
+          "TB",
+          "Gbps"
+        ],
+        "method": "Compound growth each year. Storage grows at 1.2 times the entered rate and bandwidth at 0.8 times. Round only the displayed values.",
+        "example": "At 25% annual growth, 50 virtual machines become about 98 after three years.",
+        "notes": [
+          "Year 0 is today. The final value is projected demand, not measured utilization."
+        ]
+      },
+      "pt": {
+        "title": "Planeje o crescimento da infraestrutura",
+        "lead": "Projete a demanda anual por servidores, armazenamento e banda. Compare o último ano com os limites reais.",
+        "labels": [
+          "Máquinas virtuais",
+          "Armazenamento (TB)",
+          "Rede (Gbps)",
+          "Crescimento anual (%)",
+          "Anos"
+        ],
+        "metrics": [
+          "VMs",
+          "TB",
+          "Gbps"
+        ],
+        "method": "O crescimento se acumula a cada ano. A taxa do armazenamento é 1,2 vez a taxa informada e a da rede é 0,8 vez essa taxa. Só arredondamos os valores exibidos.",
+        "example": "Com crescimento de 25% ao ano, 50 máquinas virtuais chegam a cerca de 98 em três anos.",
+        "notes": [
+          "O ano 0 representa hoje. A projeção indica demanda. A utilização real depende da capacidade instalada."
+        ]
+      },
+      "es": {
+        "title": "Planifica el crecimiento de la infraestructura",
+        "lead": "Proyecta la demanda anual de servidores, almacenamiento y ancho de banda. Compara el último año con los límites reales.",
+        "labels": [
+          "Máquinas virtuales",
+          "Almacenamiento (TB)",
+          "Red (Gbps)",
+          "Crecimiento anual (%)",
+          "Años"
+        ],
+        "metrics": [
+          "MV",
+          "TB",
+          "Gbps"
+        ],
+        "method": "Aplica crecimiento compuesto. La tasa de almacenamiento se multiplica por 1,2 y la de red por 0,8. Solo se redondean los valores mostrados.",
+        "example": "Con un crecimiento anual del 25%, 50 máquinas virtuales pasan a unas 98 en tres años.",
+        "notes": [
+          "El año 0 representa hoy. La demanda prevista no mide la utilización real."
+        ]
+      },
+      "fr": {
+        "title": "Planifier la croissance de l’infrastructure",
+        "lead": "Estimez les besoins annuels en serveurs, stockage et bande passante. Comparez la dernière année aux limites réelles.",
+        "labels": [
+          "Machines virtuelles",
+          "Stockage (To)",
+          "Réseau (Gbit/s)",
+          "Croissance annuelle (%)",
+          "Années"
+        ],
+        "metrics": [
+          "VM",
+          "To",
+          "Gbit/s"
+        ],
+        "method": "La croissance est composée chaque année. Multipliez le taux par 1,2 pour le stockage et par 0,8 pour le réseau. Seul l’affichage est arrondi.",
+        "example": "À 25 % de croissance annuelle, 50 machines virtuelles deviennent environ 98 en trois ans.",
+        "notes": [
+          "L’année 0 correspond à aujourd’hui. La demande projetée ne mesure pas l’utilisation réelle."
+        ]
+      },
+      "de": {
+        "title": "Wachstum der Infrastruktur planen",
+        "lead": "Schätzen Sie den jährlichen Bedarf an Servern, Speicher und Bandbreite. Vergleichen Sie das letzte Jahr mit Ihren tatsächlichen Grenzen.",
+        "labels": [
+          "Virtuelle Maschinen",
+          "Speicher (TB)",
+          "Netz (Gbit/s)",
+          "Wachstum pro Jahr (%)",
+          "Jahre"
+        ],
+        "metrics": [
+          "VMs",
+          "TB",
+          "Gbit/s"
+        ],
+        "method": "Die jährlichen Raten wirken kumulativ. Für Speicher gilt das 1,2-Fache, für Bandbreite das 0,8-Fache der Rate. Nur die Anzeige wird gerundet.",
+        "example": "Bei 25 % Wachstum pro Jahr werden aus 50 virtuellen Maschinen nach drei Jahren etwa 98.",
+        "notes": [
+          "Jahr 0 ist heute. Der prognostizierte Bedarf sagt nichts über die tatsächliche Auslastung aus."
+        ]
+      }
+    },
+    "carbon": {
+      "slug": "website-carbon-estimator",
+      "inputs": [
+        [
+          2.4,
+          0,
+          100000,
+          "any"
+        ],
+        [
+          100000,
+          0,
+          1000000000,
+          1
+        ]
+      ],
+      "en": {
+        "title": "Estimate page emissions",
+        "lead": "Compare two page sizes with the same number of views. Use the data transferred per visit.",
+        "labels": [
+          "Transfer per view (MB)",
+          "Monthly views"
+        ],
+        "metrics": [
+          "g CO₂ per view",
+          "kg CO₂ per month"
+        ],
+        "method": "The model uses 1,024 MB per GB, 0.442 kWh per GB and 442 g CO₂ per kWh. Actual electricity sources vary.",
+        "example": "At 100,000 views, reducing 2.4 MB to 1.2 MB halves the estimate from 45.8 to 22.9 kg per month.",
+        "notes": [
+          "Check the largest files first. This estimate covers transfers only."
+        ]
+      },
+      "pt": {
+        "title": "Estime as emissões de uma página",
+        "lead": "Compare dois tamanhos de página com o mesmo número de acessos. Use os dados transferidos por visita.",
+        "labels": [
+          "Transferência por acesso (MB)",
+          "Acessos por mês"
+        ],
+        "metrics": [
+          "g de CO₂ por acesso",
+          "kg de CO₂ por mês"
+        ],
+        "method": "O modelo usa 1.024 MB por GB, 0,442 kWh por GB e 442 g de CO₂ por kWh. A matriz elétrica varia.",
+        "example": "Com 100 mil acessos, reduzir de 2,4 MB para 1,2 MB diminui a estimativa de 45,8 para 22,9 kg por mês.",
+        "notes": [
+          "Comece pelos arquivos maiores. A estimativa abrange apenas a transferência."
+        ]
+      },
+      "es": {
+        "title": "Estima las emisiones de una página",
+        "lead": "Compara dos tamaños de página con las mismas visitas. Usa los datos transferidos por visita.",
+        "labels": [
+          "Transferencia por visita (MB)",
+          "Visitas al mes"
+        ],
+        "metrics": [
+          "g de CO₂ por visita",
+          "kg de CO₂ al mes"
+        ],
+        "method": "El modelo usa 1.024 MB por GB, 0,442 kWh por GB y 442 g de CO₂ por kWh. La fuente de energía varía.",
+        "example": "Con 100.000 visitas, bajar de 2,4 a 1,2 MB reduce la estimación de 45,8 a 22,9 kg al mes.",
+        "notes": [
+          "Revisa los archivos más grandes. Solo se estima la transferencia."
+        ]
+      },
+      "fr": {
+        "title": "Estimer les émissions d’une page",
+        "lead": "Comparez deux tailles de page à fréquentation égale. Utilisez les données transférées par visite.",
+        "labels": [
+          "Transfert par visite (Mo)",
+          "Visites par mois"
+        ],
+        "metrics": [
+          "g de CO₂ par visite",
+          "kg de CO₂ par mois"
+        ],
+        "method": "Le modèle utilise 1 024 Mo par Go, 0,442 kWh par Go et 442 g de CO₂ par kWh. Le mix électrique varie.",
+        "example": "Pour 100 000 visites, passer de 2,4 à 1,2 Mo ramène l’estimation de 45,8 à 22,9 kg par mois.",
+        "notes": [
+          "Examinez les plus gros fichiers. Seuls les transferts sont pris en compte."
+        ]
+      },
+      "de": {
+        "title": "Emissionen einer Webseite schätzen",
+        "lead": "Vergleichen Sie zwei Seitengrößen bei gleicher Aufrufzahl. Verwenden Sie die pro Aufruf übertragenen Daten.",
+        "labels": [
+          "Daten pro Aufruf (MB)",
+          "Aufrufe pro Monat"
+        ],
+        "metrics": [
+          "g CO₂ pro Aufruf",
+          "kg CO₂ pro Monat"
+        ],
+        "method": "Das Modell rechnet mit 1.024 MB pro GB, 0,442 kWh pro GB und 442 g CO₂ pro kWh. Der Strommix variiert.",
+        "example": "Bei 100.000 Aufrufen sinkt die Schätzung bei einer Reduktion von 2,4 auf 1,2 MB von 45,8 auf 22,9 kg pro Monat.",
+        "notes": [
+          "Prüfen Sie zuerst die größten Dateien. Die Schätzung umfasst nur die Übertragung."
+        ]
+      }
+    },
+    "risk": {
+      "slug": "vendor-risk-scorecard",
+      "inputs": [
+        [
+          3,
+          1,
+          5,
+          1
+        ],
+        [
+          2,
+          1,
+          5,
+          1
+        ],
+        [
+          3,
+          1,
+          5,
+          1
+        ],
+        [
+          4,
+          1,
+          5,
+          1
+        ]
+      ],
+      "en": {
+        "title": "Review vendor risk",
+        "lead": "Rate each factor from 1 (low risk) to 5 (high). Use the result to plan a review.",
+        "labels": [
+          "Security",
+          "Financial stability",
+          "Compliance",
+          "Operational dependency"
+        ],
+        "metrics": [
+          "Weighted score / 5"
+        ],
+        "method": "Weights are 35%, 20%, 25% and 20% in order. Review bands start at 2.5 and 3.5 after rounding to one decimal.",
+        "example": "Scores of 3, 2, 3 and 4 give 3.0 out of 5. Discuss the fallback plan with the vendor.",
+        "notes": [
+          "Low. Schedule a yearly review.",
+          "Medium. Review service levels quarterly.",
+          "High. Request corrective actions and evaluate an alternative."
+        ]
+      },
+      "pt": {
+        "title": "Avalie o risco de um fornecedor",
+        "lead": "Dê uma nota de 1 (risco baixo) a 5 (alto) a cada fator. Use o resultado para planejar uma revisão.",
+        "labels": [
+          "Segurança",
+          "Estabilidade financeira",
+          "Conformidade",
+          "Dependência operacional"
+        ],
+        "metrics": [
+          "Nota ponderada / 5"
+        ],
+        "method": "Os pesos são 35%, 20%, 25% e 20%, nessa ordem. As faixas começam em 2,5 e 3,5 após arredondar para uma casa decimal.",
+        "example": "As notas 3, 2, 3 e 4 resultam em 3,0 de 5. Discuta a contingência com o fornecedor.",
+        "notes": [
+          "Baixo. Planeje uma revisão anual.",
+          "Médio. Revise os níveis de serviço a cada trimestre.",
+          "Alto. Solicite um plano de correção e avalie uma alternativa."
+        ]
+      },
+      "es": {
+        "title": "Evalúa el riesgo de un proveedor",
+        "lead": "Puntúa cada factor de 1 (riesgo bajo) a 5 (alto). Usa el resultado para planificar una revisión.",
+        "labels": [
+          "Seguridad",
+          "Estabilidad financiera",
+          "Cumplimiento",
+          "Dependencia operativa"
+        ],
+        "metrics": [
+          "Nota ponderada / 5"
+        ],
+        "method": "Los pesos son 35%, 20%, 25% y 20%, en ese orden. Los tramos empiezan en 2,5 y 3,5 tras redondear a un decimal.",
+        "example": "Las notas 3, 2, 3 y 4 dan 3,0 sobre 5. Revisa el plan alternativo con el proveedor.",
+        "notes": [
+          "Bajo. Programa una revisión anual.",
+          "Medio. Revisa los niveles de servicio cada trimestre.",
+          "Alto. Pide un plan correctivo y evalúa otra opción."
+        ]
+      },
+      "fr": {
+        "title": "Examiner le risque fournisseur",
+        "lead": "Notez chaque facteur de 1 (risque faible) à 5 (élevé). Utilisez le résultat pour préparer une revue.",
+        "labels": [
+          "Sécurité",
+          "Stabilité financière",
+          "Conformité",
+          "Dépendance opérationnelle"
+        ],
+        "metrics": [
+          "Note pondérée / 5"
+        ],
+        "method": "Les poids sont de 35 %, 20 %, 25 % et 20 % dans cet ordre. Les seuils sont de 2,5 et 3,5 après arrondi au dixième.",
+        "example": "Les notes 3, 2, 3 et 4 donnent 3,0 sur 5. Vérifiez le plan de secours avec le fournisseur.",
+        "notes": [
+          "Faible. Prévoyez une revue annuelle.",
+          "Modéré. Vérifiez les niveaux de service chaque trimestre.",
+          "Élevé. Demandez un plan correctif et examinez une alternative."
+        ]
+      },
+      "de": {
+        "title": "Lieferantenrisiko einschätzen",
+        "lead": "Bewerten Sie jeden Faktor von 1 (geringes Risiko) bis 5 (hoch). Planen Sie anhand des Ergebnisses die Überprüfung.",
+        "labels": [
+          "Sicherheit",
+          "Finanzstabilität",
+          "Regeltreue",
+          "Betriebliche Abhängigkeit"
+        ],
+        "metrics": [
+          "Gewichteter Wert / 5"
+        ],
+        "method": "Die Gewichte betragen der Reihe nach 35 %, 20 %, 25 % und 20 %. Die Stufen beginnen nach Rundung auf eine Dezimalstelle bei 2,5 und 3,5.",
+        "example": "Die Werte 3, 2, 3 und 4 ergeben 3,0 von 5. Besprechen Sie den Ausweichplan mit dem Lieferanten.",
+        "notes": [
+          "Gering. Planen Sie eine jährliche Prüfung.",
+          "Mittel. Prüfen Sie die Servicequalität vierteljährlich.",
+          "Hoch. Fordern Sie einen Maßnahmenplan an und prüfen Sie eine Alternative."
+        ]
+      }
+    },
+    "impact": {
+      "slug": "",
+      "inputs": [
+        [
+          100,
+          0,
+          10000000,
+          1
+        ],
+        [
+          15,
+          0,
+          100000,
+          "any"
+        ],
+        [
+          12,
+          0,
+          100,
+          "any"
+        ]
+      ],
+      "en": {
+        "title": "How much time could you save?",
+        "lead": "Estimate time for one recurring task. Change the percentage to compare a conservative pilot with a more ambitious one.",
+        "labels": [
+          "Tasks per month",
+          "Minutes per task",
+          "Assumed reduction (%)"
+        ],
+        "metrics": [
+          "Hours now",
+          "Hours saved",
+          "Hours remaining"
+        ],
+        "method": "Multiply the number of tasks by the minutes per task. Divide by 60 and apply the percentage. Include review and rework in your pilot measurements.",
+        "example": "100 tasks at 15 minutes take 25 hours. A hypothetical 12% reduction saves 3 hours and leaves 22.",
+        "notes": [
+          "The percentage is an assumption. Measure the same task before and after the pilot."
+        ]
+      },
+      "pt": {
+        "title": "Quanto tempo você poderia poupar?",
+        "lead": "Estime o tempo de uma tarefa recorrente. Mude o percentual para comparar uma meta conservadora com uma mais ambiciosa.",
+        "labels": [
+          "Tarefas por mês",
+          "Minutos por tarefa",
+          "Redução simulada (%)"
+        ],
+        "metrics": [
+          "Horas atuais",
+          "Horas poupadas",
+          "Horas restantes"
+        ],
+        "method": "Multiplique as tarefas pelos minutos por tarefa. Divida por 60 e aplique o percentual. Inclua revisão e retrabalho nas medições do piloto.",
+        "example": "100 tarefas de 15 minutos levam 25 horas. Com uma redução hipotética de 12%, você pouparia 3 horas e ainda precisaria de 22.",
+        "notes": [
+          "O percentual é uma hipótese. Meça a mesma tarefa antes e depois do piloto."
+        ]
+      },
+      "es": {
+        "title": "¿Cuánto tiempo podrías ahorrar?",
+        "lead": "Estima el tiempo de una tarea recurrente. Cambia el porcentaje para comparar una meta conservadora con otra más ambiciosa.",
+        "labels": [
+          "Tareas al mes",
+          "Minutos por tarea",
+          "Reducción simulada (%)"
+        ],
+        "metrics": [
+          "Horas actuales",
+          "Horas ahorradas",
+          "Horas restantes"
+        ],
+        "method": "Multiplica las tareas por los minutos por tarea. Divide por 60 y aplica el porcentaje. Incluye la revisión y las correcciones en la prueba.",
+        "example": "100 tareas de 15 minutos suman 25 horas. Una reducción hipotética del 12% ahorraría 3 horas y quedarían 22.",
+        "notes": [
+          "El porcentaje es una hipótesis. Mide la misma tarea antes y después de la prueba."
+        ]
+      },
+      "fr": {
+        "title": "Combien de temps pourriez-vous gagner ?",
+        "lead": "Estimez la durée d’une tâche récurrente. Modifiez le pourcentage pour comparer un objectif prudent à un objectif plus ambitieux.",
+        "labels": [
+          "Tâches par mois",
+          "Minutes par tâche",
+          "Réduction simulée (%)"
+        ],
+        "metrics": [
+          "Heures actuelles",
+          "Heures gagnées",
+          "Heures restantes"
+        ],
+        "method": "Multipliez le nombre de tâches par la durée en minutes. Divisez par 60 et appliquez le pourcentage. Incluez les vérifications et les corrections dans le test.",
+        "example": "100 tâches de 15 minutes prennent 25 heures. Une réduction hypothétique de 12 % ferait gagner 3 heures et il en resterait 22.",
+        "notes": [
+          "Le pourcentage est une hypothèse. Mesurez la même tâche avant et après le test."
+        ]
+      },
+      "de": {
+        "title": "Wie viel Zeit könnten Sie sparen?",
+        "lead": "Schätzen Sie den Zeitbedarf einer wiederkehrenden Aufgabe. Ändern Sie den Prozentsatz, um zwei Ziele zu vergleichen.",
+        "labels": [
+          "Aufgaben pro Monat",
+          "Minuten je Aufgabe",
+          "Angenommene Reduktion (%)"
+        ],
+        "metrics": [
+          "Stunden bisher",
+          "Gesparte Stunden",
+          "Verbleibende Stunden"
+        ],
+        "method": "Multiplizieren Sie die Anzahl der Aufgaben mit der Dauer in Minuten. Teilen Sie durch 60 und wenden Sie den Prozentsatz an. Berücksichtigen Sie Prüfung und Nacharbeit.",
+        "example": "100 Aufgaben zu je 15 Minuten dauern 25 Stunden. Bei einer angenommenen Reduktion von 12 % sparen Sie 3 Stunden und benötigen noch 22.",
+        "notes": [
+          "Der Prozentsatz ist eine Annahme. Messen Sie dieselbe Aufgabe vor und nach dem Test."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "ai-infrastructure-monitor": {
+      "titles": {
+        "en": "Is that CPU reading unusual?",
+        "pt": "O uso de CPU está fora do padrão?",
+        "es": "¿Es inusual el uso de CPU?",
+        "fr": "Cette charge processeur est-elle inhabituelle ?",
+        "de": "Ist diese CPU-Auslastung ungewöhnlich?"
+      },
+      "model": "compute",
+      "links": [
+        "ai-capacity-planner",
+        "ai-governance-dashboard",
+        "ai-inventory-forecaster"
+      ]
+    },
+    "ai-capacity-planner": {
+      "titles": {
+        "en": "Plan infrastructure growth",
+        "pt": "Planeje o crescimento da infraestrutura",
+        "es": "Planifica el crecimiento de la infraestructura",
+        "fr": "Planifier la croissance de l’infrastructure",
+        "de": "Wachstum der Infrastruktur planen"
+      },
+      "model": "plan",
+      "links": [
+        "website-carbon-estimator",
+        "ai-infrastructure-monitor",
+        "ai-governance-dashboard"
+      ]
+    },
+    "website-carbon-estimator": {
+      "titles": {
+        "en": "Estimate page emissions",
+        "pt": "Estime as emissões de uma página",
+        "es": "Estima las emisiones de una página",
+        "fr": "Estimer les émissions d’une page",
+        "de": "Emissionen einer Webseite schätzen"
+      },
+      "model": "carbon",
+      "links": [
+        "vendor-risk-scorecard",
+        "ai-infrastructure-monitor",
+        "ai-capacity-planner"
+      ]
+    },
+    "vendor-risk-scorecard": {
+      "titles": {
+        "en": "Review vendor risk",
+        "pt": "Avalie o risco de um fornecedor",
+        "es": "Evalúa el riesgo de un proveedor",
+        "fr": "Examiner le risque fournisseur",
+        "de": "Lieferantenrisiko einschätzen"
+      },
+      "model": "risk",
+      "links": [
+        "ai-cart-recovery",
+        "audit-readiness-copilot",
+        "policy-attestation-tracker"
+      ]
+    },
+    "ai-cart-recovery": {
+      "model": "impact",
+      "task": {
+        "en": "Time a review of one abandoned cart before contacting the buyer.",
+        "pt": "Cronometre a análise de um carrinho abandonado antes do contato.",
+        "es": "Mide la revisión de un carrito abandonado antes del contacto.",
+        "fr": "Chronométrez la vérification d’un panier abandonné avant la relance.",
+        "de": "Messen Sie die Prüfung eines verlassenen Warenkorbs vor der Kontaktaufnahme."
+      },
+      "titles": {
+        "en": "AI Cart Recovery",
+        "pt": "Recuperação de carrinhos",
+        "es": "Recuperación de carritos",
+        "fr": "Relance des paniers",
+        "de": "Warenkorbrückgewinnung"
+      },
+      "links": [
+        "ai-finops-suite",
+        "inventory-forecast-ai",
+        "ai-inventory-forecaster"
+      ]
+    },
+    "ai-finops-suite": {
+      "model": "impact",
+      "task": {
+        "en": "Time the reconciliation of one cloud invoice line with its owner.",
+        "pt": "Meça o tempo para conciliar um item da fatura de nuvem com o responsável.",
+        "es": "Mide la conciliación de una partida de nube con su responsable.",
+        "fr": "Mesurez le temps de rapprochement d’une ligne de facture cloud avec son responsable.",
+        "de": "Messen Sie den Abgleich einer Cloud-Rechnungsposition mit der zuständigen Person."
+      },
+      "titles": {
+        "en": "AI FinOps Suite",
+        "pt": "Gestão de gastos em nuvem",
+        "es": "Gestión del gasto en la nube",
+        "fr": "Gestion des dépenses cloud",
+        "de": "Cloudkosten verwalten"
+      },
+      "links": [
+        "ai-governance-dashboard",
+        "ai-infrastructure-monitor",
+        "ai-capacity-planner"
+      ]
+    },
+    "ai-governance-dashboard": {
+      "model": "impact",
+      "task": {
+        "en": "Time the review of one model record, including its owner and approval date.",
+        "pt": "Meça a revisão do cadastro de um modelo, incluindo responsável e data de aprovação.",
+        "es": "Mide la revisión de un modelo, con responsable y fecha de aprobación.",
+        "fr": "Chronométrez la revue d’une fiche de modèle avec responsable et date de validation.",
+        "de": "Messen Sie die Prüfung eines Modelleintrags samt Zuständigkeit und Freigabedatum."
+      },
+      "titles": {
+        "en": "AI Governance Dashboard",
+        "pt": "Governança de IA",
+        "es": "Gobernanza de IA",
+        "fr": "Gouvernance de l’IA",
+        "de": "KI-Governance"
+      },
+      "links": [
+        "ai-inventory-forecaster",
+        "ai-infrastructure-monitor",
+        "ai-capacity-planner"
+      ]
+    },
+    "ai-inventory-forecaster": {
+      "model": "impact",
+      "task": {
+        "en": "Measure a stock check for one part, including open orders.",
+        "pt": "Meça a conferência do estoque de uma peça, incluindo pedidos em aberto.",
+        "es": "Mide la comprobación de existencias de una pieza, incluidos pedidos pendientes.",
+        "fr": "Mesurez la vérification du stock d’une pièce, commandes en cours comprises.",
+        "de": "Messen Sie die Bestandsprüfung eines Teils einschließlich offener Bestellungen."
+      },
+      "titles": {
+        "en": "AI Inventory Forecaster",
+        "pt": "Previsão de estoque",
+        "es": "Previsión de existencias",
+        "fr": "Prévision des stocks",
+        "de": "Bestandsprognose"
+      },
+      "links": [
+        "ai-pricing-optimizer",
+        "ai-infrastructure-monitor",
+        "ai-capacity-planner"
+      ]
+    },
+    "ai-pricing-optimizer": {
+      "model": "impact",
+      "task": {
+        "en": "Time a price review for one item after a cost change.",
+        "pt": "Meça a revisão do preço de um item após uma mudança de custo.",
+        "es": "Mide la revisión del precio de un artículo tras un cambio de coste.",
+        "fr": "Mesurez la révision du prix d’un article après une variation de coût.",
+        "de": "Messen Sie die Preisprüfung eines Artikels nach einer Kostenänderung."
+      },
+      "titles": {
+        "en": "AI Pricing Optimizer",
+        "pt": "Ajuste de preços",
+        "es": "Ajuste de precios",
+        "fr": "Ajustement des prix",
+        "de": "Preisanpassung"
+      },
+      "links": [
+        "ai-product-description-writer",
+        "ai-cart-recovery",
+        "ai-inventory-forecaster"
+      ]
+    },
+    "ai-product-description-writer": {
+      "model": "impact",
+      "task": {
+        "en": "Include writing and fact-checking one product description.",
+        "pt": "Inclua a redação e a verificação dos dados de uma descrição de produto.",
+        "es": "Incluye la redacción y verificación de una descripción de producto.",
+        "fr": "Incluez la rédaction et la vérification d’une fiche produit.",
+        "de": "Berücksichtigen Sie das Schreiben und Prüfen einer Produktbeschreibung."
+      },
+      "titles": {
+        "en": "AI Product Description Writer",
+        "pt": "Redação de descrições de produtos",
+        "es": "Redacción de fichas de producto",
+        "fr": "Rédaction de fiches produits",
+        "de": "Produkttexte erstellen"
+      },
+      "links": [
+        "ai-returns-reducer",
+        "ai-cart-recovery",
+        "ai-inventory-forecaster"
+      ]
+    },
+    "ai-returns-reducer": {
+      "model": "impact",
+      "task": {
+        "en": "Time the review of one return reason against the product listing.",
+        "pt": "Meça a conferência do motivo de uma devolução com o anúncio do produto.",
+        "es": "Mide el contraste de un motivo de devolución con la ficha del producto.",
+        "fr": "Mesurez la comparaison d’un motif de retour avec la fiche produit.",
+        "de": "Messen Sie den Abgleich eines Rückgabegrunds mit der Produktseite."
+      },
+      "titles": {
+        "en": "AI Returns Reducer",
+        "pt": "Redução de devoluções",
+        "es": "Reducción de devoluciones",
+        "fr": "Réduction des retours",
+        "de": "Retouren reduzieren"
+      },
+      "links": [
+        "ai-review-insights",
+        "ai-cart-recovery",
+        "ai-inventory-forecaster"
+      ]
+    },
+    "ai-review-insights": {
+      "model": "impact",
+      "task": {
+        "en": "Time the classification of one customer review by topic and urgency.",
+        "pt": "Cronometre a classificação de uma avaliação por tema e urgência.",
+        "es": "Mide la clasificación de una reseña por tema y urgencia.",
+        "fr": "Mesurez le classement d’un avis par thème et urgence.",
+        "de": "Messen Sie die Einordnung einer Bewertung nach Thema und Dringlichkeit."
+      },
+      "titles": {
+        "en": "AI Review Insights",
+        "pt": "Análise de avaliações",
+        "es": "Análisis de reseñas",
+        "fr": "Analyse des avis",
+        "de": "Rezensionen auswerten"
+      },
+      "links": [
+        "ar-collections-prioritizer",
+        "ai-cart-recovery",
+        "ai-inventory-forecaster"
+      ]
+    },
+    "ar-collections-prioritizer": {
+      "model": "impact",
+      "task": {
+        "en": "Time a check for payment or dispute before following up on one invoice.",
+        "pt": "Meça a verificação de pagamento ou contestação antes de cobrar uma fatura.",
+        "es": "Mide la comprobación de pagos o disputas antes de reclamar una factura.",
+        "fr": "Mesurez la vérification des paiements ou litiges avant une relance.",
+        "de": "Messen Sie die Prüfung auf Zahlung oder Widerspruch vor einer Mahnung."
+      },
+      "titles": {
+        "en": "AR Collections Prioritizer",
+        "pt": "Prioridade de cobranças",
+        "es": "Prioridad de cobros",
+        "fr": "Priorité de recouvrement",
+        "de": "Forderungen priorisieren"
+      },
+      "links": [
+        "audit-readiness-copilot",
+        "inventory-forecast-ai",
+        "newsletter-growth-copilot"
+      ]
+    },
+    "audit-readiness-copilot": {
+      "model": "impact",
+      "task": {
+        "en": "Time the preparation and verification of one audit sample.",
+        "pt": "Meça a preparação e a revisão de uma amostra de auditoria.",
+        "es": "Mide la preparación y revisión de una muestra de auditoría.",
+        "fr": "Mesurez la préparation et la vérification d’un échantillon d’audit.",
+        "de": "Messen Sie Vorbereitung und Prüfung einer Auditstichprobe."
+      },
+      "titles": {
+        "en": "Audit Readiness Copilot",
+        "pt": "Preparo para auditoria",
+        "es": "Preparación de auditoría",
+        "fr": "Préparation de l’audit",
+        "de": "Auditvorbereitung"
+      },
+      "links": [
+        "churn-signal-radar",
+        "compliance-evidence-collector",
+        "vendor-risk-scorecard"
+      ]
+    },
+    "churn-signal-radar": {
+      "model": "impact",
+      "task": {
+        "en": "Time a review of one account after a drop in usage.",
+        "pt": "Meça a análise de uma conta após uma queda de uso.",
+        "es": "Mide la revisión de una cuenta tras una caída de uso.",
+        "fr": "Mesurez l’examen d’un compte après une baisse d’utilisation.",
+        "de": "Messen Sie die Prüfung eines Kontos nach einem Nutzungsrückgang."
+      },
+      "titles": {
+        "en": "Churn Signal Radar",
+        "pt": "Sinais de cancelamento",
+        "es": "Señales de cancelación",
+        "fr": "Signes de résiliation",
+        "de": "Kündigungssignale"
+      },
+      "links": [
+        "compliance-evidence-collector",
+        "audit-readiness-copilot",
+        "ai-infrastructure-monitor"
+      ]
+    },
+    "compliance-evidence-collector": {
+      "model": "impact",
+      "task": {
+        "en": "Time locating and dating one document for a control.",
+        "pt": "Meça a localização e a conferência da data de um documento de controle.",
+        "es": "Mide la búsqueda y verificación de la fecha de un documento de control.",
+        "fr": "Mesurez la recherche et la vérification de la date d’un justificatif.",
+        "de": "Messen Sie Suche und Datumsprüfung eines Kontrollnachweises."
+      },
+      "titles": {
+        "en": "Compliance Evidence Collector",
+        "pt": "Evidências de conformidade",
+        "es": "Evidencias de cumplimiento",
+        "fr": "Preuves de conformité",
+        "de": "Konformitätsnachweise"
+      },
+      "links": [
+        "inventory-forecast-ai",
+        "audit-readiness-copilot",
+        "churn-signal-radar"
+      ]
+    },
+    "inventory-forecast-ai": {
+      "model": "impact",
+      "task": {
+        "en": "Time a demand update for one item using recent orders.",
+        "pt": "Cronometre a atualização da demanda de um item com os pedidos recentes.",
+        "es": "Mide la actualización de demanda de un artículo con pedidos recientes.",
+        "fr": "Mesurez la mise à jour de la demande d’un article à partir des commandes récentes.",
+        "de": "Messen Sie die Bedarfsaktualisierung für einen Artikel anhand neuer Bestellungen."
+      },
+      "titles": {
+        "en": "Inventory Forecast AI",
+        "pt": "Projeção de estoque",
+        "es": "Proyección de inventario",
+        "fr": "Projection des stocks",
+        "de": "Bestandsplanung"
+      },
+      "links": [
+        "newsletter-growth-copilot",
+        "ai-cart-recovery",
+        "ai-inventory-forecaster"
+      ]
+    },
+    "newsletter-growth-copilot": {
+      "model": "impact",
+      "task": {
+        "en": "Time the review of one campaign, including signups and unsubscribes.",
+        "pt": "Meça a análise de uma campanha, incluindo inscrições e cancelamentos.",
+        "es": "Mide el análisis de una campaña, con altas y bajas.",
+        "fr": "Mesurez l’analyse d’une campagne, inscriptions et désabonnements compris.",
+        "de": "Messen Sie die Auswertung einer Kampagne mit An- und Abmeldungen."
+      },
+      "titles": {
+        "en": "Newsletter Growth Copilot",
+        "pt": "Crescimento da newsletter",
+        "es": "Crecimiento del boletín",
+        "fr": "Croissance de la lettre d’information",
+        "de": "Newsletter-Wachstum"
+      },
+      "links": [
+        "policy-attestation-tracker",
+        "ar-collections-prioritizer",
+        "inventory-forecast-ai"
+      ]
+    },
+    "policy-attestation-tracker": {
+      "model": "impact",
+      "task": {
+        "en": "Time a check that one acknowledgement matches the current policy version.",
+        "pt": "Meça a conferência de um aceite com a versão vigente da política.",
+        "es": "Mide la comprobación de una aceptación frente a la versión vigente.",
+        "fr": "Mesurez la vérification d’un accusé de lecture par rapport à la version en vigueur.",
+        "de": "Messen Sie den Abgleich einer Bestätigung mit der aktuellen Richtlinie."
+      },
+      "titles": {
+        "en": "Policy Attestation Tracker",
+        "pt": "Aceite de políticas",
+        "es": "Aceptación de políticas",
+        "fr": "Acceptation des politiques",
+        "de": "Richtlinienbestätigung"
+      },
+      "links": [
+        "pricing-signal-radar",
+        "vendor-risk-scorecard",
+        "ar-collections-prioritizer"
+      ]
+    },
+    "pricing-signal-radar": {
+      "model": "impact",
+      "task": {
+        "en": "Time the verification of a price change for an equivalent package.",
+        "pt": "Meça a verificação de uma mudança de preço para uma embalagem equivalente.",
+        "es": "Mide la verificación de un cambio de precio en un envase equivalente.",
+        "fr": "Mesurez la vérification d’un changement de prix à conditionnement égal.",
+        "de": "Messen Sie die Prüfung einer Preisänderung bei gleicher Packungsgröße."
+      },
+      "titles": {
+        "en": "Pricing Signal Radar",
+        "pt": "Sinais de preço",
+        "es": "Señales de precios",
+        "fr": "Signaux tarifaires",
+        "de": "Preissignale"
+      },
+      "links": [
+        "revenue-leak-detector",
+        "ai-cart-recovery",
+        "inventory-forecast-ai"
+      ]
+    },
+    "revenue-leak-detector": {
+      "model": "impact",
+      "task": {
+        "en": "Time the comparison of one billed line with the agreed quantity.",
+        "pt": "Cronometre a comparação de uma linha faturada com a quantidade acordada.",
+        "es": "Mide el contraste de una partida facturada con la cantidad acordada.",
+        "fr": "Mesurez la comparaison d’une ligne facturée avec la quantité convenue.",
+        "de": "Messen Sie den Abgleich einer Rechnungsposition mit der vereinbarten Menge."
+      },
+      "titles": {
+        "en": "Revenue Leak Detector",
+        "pt": "Perdas de receita",
+        "es": "Pérdidas de ingresos",
+        "fr": "Pertes de revenus",
+        "de": "Umsatzverluste"
+      },
+      "links": [
+        "shipping-delay-alerter",
+        "ai-governance-dashboard",
+        "pricing-signal-radar"
+      ]
+    },
+    "shipping-delay-alerter": {
+      "model": "impact",
+      "task": {
+        "en": "Measure the time to compare a shipment update with the promised date.",
+        "pt": "Meça o tempo para comparar a atualização de uma entrega com a data prometida.",
+        "es": "Mide el tiempo de comparar el estado de un envío con la fecha prometida.",
+        "fr": "Mesurez le temps nécessaire pour comparer le suivi d’un envoi à la date promise.",
+        "de": "Messen Sie den Abgleich einer Versandmeldung mit dem zugesagten Termin."
+      },
+      "titles": {
+        "en": "Shipping Delay Alerter",
+        "pt": "Atrasos em entregas",
+        "es": "Retrasos de entrega",
+        "fr": "Retards de livraison",
+        "de": "Lieferverzug"
+      },
+      "links": [
+        "subscription-dunning-hero",
+        "vendor-risk-scorecard",
+        "pricing-signal-radar"
+      ]
+    },
+    "subscription-dunning-hero": {
+      "model": "impact",
+      "task": {
+        "en": "Time a failed payment check before preparing a reminder.",
+        "pt": "Meça a análise de um pagamento recusado antes de preparar um lembrete.",
+        "es": "Mide la revisión de un pago rechazado antes de preparar un aviso.",
+        "fr": "Mesurez la vérification d’un paiement refusé avant de préparer une relance.",
+        "de": "Messen Sie die Prüfung einer fehlgeschlagenen Zahlung vor einer Erinnerung."
+      },
+      "titles": {
+        "en": "Subscription Dunning Hero",
+        "pt": "Cobrança de assinaturas",
+        "es": "Cobro de suscripciones",
+        "fr": "Relance des abonnements",
+        "de": "Abomahnungen"
+      },
+      "links": [
+        "zion-insight-dashboard",
+        "pricing-signal-radar",
+        "revenue-leak-detector"
+      ]
+    },
+    "zion-insight-dashboard": {
+      "model": "impact",
+      "task": {
+        "en": "Time the verification of a dashboard value against its source.",
+        "pt": "Meça a conferência de um indicador do painel com a fonte dos dados.",
+        "es": "Mide la comprobación de un indicador frente a su fuente.",
+        "fr": "Mesurez la vérification d’un indicateur par rapport à sa source.",
+        "de": "Messen Sie den Abgleich einer Kennzahl mit ihrer Datenquelle."
+      },
+      "titles": {
+        "en": "Zion Insight Dashboard",
+        "pt": "Painel de indicadores",
+        "es": "Panel de indicadores",
+        "fr": "Tableau de bord",
+        "de": "Kennzahlenübersicht"
+      },
+      "links": [
+        "ai-infrastructure-monitor",
+        "ai-governance-dashboard",
+        "revenue-leak-detector"
+      ]
+    }
+  }
+}

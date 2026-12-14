@@ -167,12 +167,6 @@
     "fr": "Tenue des comptes",
     "de": "Buchhaltung"
   },
-  "/ai-capacity-planner/": {
-    "pt": "Planejamento de capacidade",
-    "es": "Planificación de capacidad",
-    "fr": "Planification de capacité",
-    "de": "Kapazitätsplanung"
-  },
   "/ai-caption-generator/": {
     "pt": "Criação de legendas",
     "es": "Creación de subtítulos",
@@ -190,12 +184,6 @@
     "es": "Emisiones de carbono",
     "fr": "Émissions de carbone",
     "de": "CO₂-Emissionen"
-  },
-  "/ai-cart-recovery/": {
-    "pt": "Recuperação de carrinhos",
-    "es": "Recuperación de carritos",
-    "fr": "Relance des paniers",
-    "de": "Warenkorbrückgewinnung"
   },
   "/ai-chart-builder/": {
     "pt": "Criação de gráficos",
@@ -377,12 +365,6 @@
     "fr": "Services financiers",
     "de": "Finanzdienstleistungen"
   },
-  "/ai-finops-suite/": {
-    "pt": "Gestão de gastos em nuvem",
-    "es": "Gestión del gasto en la nube",
-    "fr": "Gestion des dépenses cloud",
-    "de": "Cloudkosten verwalten"
-  },
   "/ai-fraud-prevention/": {
     "pt": "Prevenção a fraudes",
     "es": "Prevención de fraude",
@@ -394,12 +376,6 @@
     "es": "Servicios públicos",
     "fr": "Services administratifs",
     "de": "Behördendienste"
-  },
-  "/ai-governance-dashboard/": {
-    "pt": "Governança de IA",
-    "es": "Gobernanza de IA",
-    "fr": "Gouvernance de l’IA",
-    "de": "KI-Governance"
   },
   "/ai-health-tracker/": {
     "pt": "Indicadores de saúde",
@@ -443,23 +419,11 @@
     "fr": "Génération d’images",
     "de": "Bilderzeugung"
   },
-  "/ai-infrastructure-monitor/": {
-    "pt": "Monitoramento de infraestrutura",
-    "es": "Supervisión de infraestructura",
-    "fr": "Suivi de l’infrastructure",
-    "de": "Infrastrukturüberwachung"
-  },
   "/ai-insurance-suite/": {
     "pt": "Seguros",
     "es": "Seguros",
     "fr": "Assurances",
     "de": "Versicherungen"
-  },
-  "/ai-inventory-forecaster/": {
-    "pt": "Previsão de estoque",
-    "es": "Previsión de existencias",
-    "fr": "Prévision des stocks",
-    "de": "Bestandsprognose"
   },
   "/ai-legal-advisor/": {
     "pt": "Apoio jurídico",
@@ -509,23 +473,11 @@
     "fr": "Sensibilisation au hameçonnage",
     "de": "Phishing-Schulung"
   },
-  "/ai-pricing-optimizer/": {
-    "pt": "Ajuste de preços",
-    "es": "Ajuste de precios",
-    "fr": "Ajustement des prix",
-    "de": "Preisanpassung"
-  },
   "/ai-procurement-copilot/": {
     "pt": "Apoio a compras",
     "es": "Apoyo a compras",
     "fr": "Aide aux achats",
     "de": "Beschaffung"
-  },
-  "/ai-product-description-writer/": {
-    "pt": "Redação de descrições de produtos",
-    "es": "Redacción de fichas de producto",
-    "fr": "Rédaction de fiches produits",
-    "de": "Produkttexte erstellen"
   },
   "/ai-project-tracker/": {
     "pt": "Acompanhamento de projetos",
@@ -575,18 +527,6 @@
     "fr": "Commerce de détail et en ligne",
     "de": "Einzelhandel und E-Commerce"
   },
-  "/ai-returns-reducer/": {
-    "pt": "Redução de devoluções",
-    "es": "Reducción de devoluciones",
-    "fr": "Réduction des retours",
-    "de": "Retouren reduzieren"
-  },
-  "/ai-review-insights/": {
-    "pt": "Análise de avaliações",
-    "es": "Análisis de reseñas",
-    "fr": "Analyse des avis",
-    "de": "Rezensionen auswerten"
-  },
   "/ai-sales-email-copilot/": {
     "pt": "E-mails de vendas",
     "es": "Correos comerciales",
@@ -629,23 +569,11 @@
     "fr": "Disponibilité des API",
     "de": "API-Verfügbarkeit"
   },
-  "/ar-collections-prioritizer/": {
-    "pt": "Prioridade de cobranças",
-    "es": "Prioridad de cobros",
-    "fr": "Priorité de recouvrement",
-    "de": "Forderungen priorisieren"
-  },
   "/attrition-risk-radar/": {
     "pt": "Risco de saída de funcionários",
     "es": "Riesgo de rotación laboral",
     "fr": "Risque de départ du personnel",
     "de": "Fluktuationsrisiko"
-  },
-  "/audit-readiness-copilot/": {
-    "pt": "Preparo para auditoria",
-    "es": "Preparación de auditoría",
-    "fr": "Préparation de l’audit",
-    "de": "Auditvorbereitung"
   },
   "/audit-trail-analyzer/": {
     "pt": "Trilha de auditoria",
@@ -731,12 +659,6 @@
     "fr": "Risque de résiliation",
     "de": "Kündigungsrisiko"
   },
-  "/churn-signal-radar/": {
-    "pt": "Sinais de cancelamento",
-    "es": "Señales de cancelación",
-    "fr": "Signes de résiliation",
-    "de": "Kündigungssignale"
-  },
   "/ci-failure-doctor/": {
     "pt": "Falhas de integração contínua",
     "es": "Fallos de integración continua",
@@ -796,12 +718,6 @@
     "es": "Comparación salarial",
     "fr": "Comparaison salariale",
     "de": "Gehaltsvergleich"
-  },
-  "/compliance-evidence-collector/": {
-    "pt": "Evidências de conformidade",
-    "es": "Evidencias de cumplimiento",
-    "fr": "Preuves de conformité",
-    "de": "Konformitätsnachweise"
   },
   "/compliance-gap-scanner/": {
     "pt": "Lacunas de conformidade",
@@ -1259,12 +1175,6 @@
     "fr": "Préparation d’entretien",
     "de": "Vorstellungsgespräch vorbereiten"
   },
-  "/inventory-forecast-ai/": {
-    "pt": "Projeção de estoque",
-    "es": "Proyección de inventario",
-    "fr": "Projection des stocks",
-    "de": "Bestandsplanung"
-  },
   "/invoice-fraud-detector/": {
     "pt": "Fraudes em faturas",
     "es": "Fraude en facturas",
@@ -1463,12 +1373,6 @@
     "fr": "Simulation d’API",
     "de": "API-Simulation"
   },
-  "/newsletter-growth-copilot/": {
-    "pt": "Crescimento da newsletter",
-    "es": "Crecimiento del boletín",
-    "fr": "Croissance de la lettre d’information",
-    "de": "Newsletter-Wachstum"
-  },
   "/nps-analyzer-ai/": {
     "pt": "Análise de NPS",
     "es": "Análisis de NPS",
@@ -1571,12 +1475,6 @@
     "fr": "Réutilisation de podcasts",
     "de": "Podcasts weiterverwerten"
   },
-  "/policy-attestation-tracker/": {
-    "pt": "Aceite de políticas",
-    "es": "Aceptación de políticas",
-    "fr": "Acceptation des politiques",
-    "de": "Richtlinienbestätigung"
-  },
   "/policy-change-tracker/": {
     "pt": "Mudanças de políticas",
     "es": "Cambios de políticas",
@@ -1606,12 +1504,6 @@
     "es": "Optimización de precios",
     "fr": "Optimisation des prix",
     "de": "Preisoptimierung"
-  },
-  "/pricing-signal-radar/": {
-    "pt": "Sinais de preço",
-    "es": "Señales de precios",
-    "fr": "Signaux tarifaires",
-    "de": "Preissignale"
   },
   "/privacy-dsr-assistant/": {
     "pt": "Solicitações dos titulares",
@@ -1757,12 +1649,6 @@
     "fr": "Gestion des retours",
     "de": "Retourenmanagement"
   },
-  "/revenue-leak-detector/": {
-    "pt": "Perdas de receita",
-    "es": "Pérdidas de ingresos",
-    "fr": "Pertes de revenus",
-    "de": "Umsatzverluste"
-  },
   "/revenue-recognition-copilot/": {
     "pt": "Reconhecimento de receita",
     "es": "Reconocimiento de ingresos",
@@ -1816,12 +1702,6 @@
     "es": "Planificación de turnos",
     "fr": "Planning des équipes",
     "de": "Schichtplanung"
-  },
-  "/shipping-delay-alerter/": {
-    "pt": "Atrasos em entregas",
-    "es": "Retrasos de entrega",
-    "fr": "Retards de livraison",
-    "de": "Lieferverzug"
   },
   "/skills-gap-analyzer/": {
     "pt": "Lacunas de competências",
@@ -1888,12 +1768,6 @@
     "es": "Seguimiento de alumnos",
     "fr": "Suivi des élèves",
     "de": "Lernfortschritt verfolgen"
-  },
-  "/subscription-dunning-hero/": {
-    "pt": "Cobrança de assinaturas",
-    "es": "Cobro de suscripciones",
-    "fr": "Relance des abonnements",
-    "de": "Abomahnungen"
   },
   "/supplier-risk-radar/": {
     "pt": "Risco de fornecedores",
@@ -2009,12 +1883,6 @@
     "fr": "Évaluation du risque fournisseur",
     "de": "Anbieterrisiko bewerten"
   },
-  "/vendor-risk-scorecard/": {
-    "pt": "Quadro de risco de fornecedores",
-    "es": "Cuadro de riesgos de proveedores",
-    "fr": "Tableau des risques fournisseurs",
-    "de": "Lieferantenrisiko im Überblick"
-  },
   "/vendor-risk-screener/": {
     "pt": "Triagem de risco de fornecedores",
     "es": "Cribado de riesgo de proveedores",
@@ -2044,12 +1912,6 @@
     "es": "Uso de agua",
     "fr": "Consommation d’eau",
     "de": "Wasserverbrauch"
-  },
-  "/website-carbon-estimator/": {
-    "pt": "Emissões de sites",
-    "es": "Emisiones de sitios web",
-    "fr": "Émissions des sites web",
-    "de": "Website-Emissionen"
   },
   "/win-loss-analyzer-ai/": {
     "pt": "Vendas ganhas e perdidas",
@@ -2278,12 +2140,6 @@
     "es": "Clasificación de incidentes",
     "fr": "Tri des incidents",
     "de": "Störungen einordnen"
-  },
-  "/zion-insight-dashboard/": {
-    "pt": "Painel de indicadores",
-    "es": "Panel de indicadores",
-    "fr": "Tableau de bord",
-    "de": "Kennzahlenübersicht"
   },
   "/zion-model-integrity/": {
     "pt": "Integridade de modelos",
