@@ -1,0 +1,5325 @@
+[
+ {
+  "id": "guide-blog-october-2026-app-network",
+  "file": "app/blog-october-2026-app-network.html",
+  "titles": {
+   "en": "October network overview",
+   "pt": "Panorama da rede em outubro",
+   "es": "Panorama de la red en octubre",
+   "fr": "La plateforme en octobre",
+   "de": "Netzwerkübersicht im Oktober"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/k8s-rightsizer-ai/",
+     "name": "K8s Rightsizer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/terraform-cost-guard/",
+     "name": "Terraform Cost Guard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/health-risk-screener/",
+     "name": "Health Risk Screener",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/care-plan-generator/",
+     "name": "Care Plan Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/remote-patient-monitoring-ai/",
+     "name": "Remote Patient Monitoring AI",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-ai-trust-safety-showcase",
+  "file": "app/network-ai-trust-safety-showcase.html",
+  "titles": {
+   "en": "Trust and oversight in AI",
+   "pt": "Confiança e supervisão em IA",
+   "es": "Confianza y supervisión de la IA",
+   "fr": "Confiance et supervision de l’IA",
+   "de": "Vertrauen und Aufsicht bei KI"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/zion-ai-red-team/",
+     "name": "Zion AI Red Team",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-prompt-shield/",
+     "name": "Zion Prompt Shield",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-data-guardian/",
+     "name": "Zion Data Guardian",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-model-integrity/",
+     "name": "Zion Model Integrity",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-compliance-copilot/",
+     "name": "Zion AI Compliance Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-incident-triage/",
+     "name": "Zion Incident Triage",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-security-posture/",
+     "name": "Zion AI Security Posture",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-vuln-prioritizer/",
+     "name": "Zion AI Vuln Prioritizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-zero-trust-gateway/",
+     "name": "Zion AI Zero Trust Gateway",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-incident-forensics/",
+     "name": "Zion AI Incident Forensics",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-secrets-sentinel/",
+     "name": "Zion AI Secrets Sentinel",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-ssl-monitor/",
+     "name": "Zion AI SSL Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-privacy-shield/",
+     "name": "Zion AI Privacy Shield",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-compliance-scanner/",
+     "name": "Zion AI Compliance Scanner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-access-auditor/",
+     "name": "Zion AI Access Auditor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/access-review-ai/",
+     "name": "Access Review AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-retention-manager/",
+     "name": "Data Retention Manager",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/policy-writer-ai/",
+     "name": "Policy Writer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/security-training-tracker/",
+     "name": "Security Training Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-risk-assessor/",
+     "name": "Vendor Risk Assessor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/audit-trail-analyzer/",
+     "name": "Audit Trail Analyzer",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-batch91-showcase",
+  "file": "app/network-batch91-showcase.html",
+  "titles": {
+   "en": "Development and operations tools",
+   "pt": "Ferramentas para desenvolvimento e operações",
+   "es": "Herramientas de desarrollo y operaciones",
+   "fr": "Outils de développement et d’exploitation",
+   "de": "Werkzeuge für Entwicklung und Betrieb"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/sql-query-explainer/",
+     "name": "SQL Query Explainer",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/technician-scheduler-ai/",
+     "name": "Visit scheduling",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/technician-scheduler-ai/pt/",
+     "name": "Agenda da visita",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/technician-scheduler-ai/es/",
+     "name": "Agenda de la visita",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/technician-scheduler-ai/fr/",
+     "name": "Planification de la visite",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/technician-scheduler-ai/de/",
+     "name": "Termin planen",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-agent-observability/",
+     "name": "Zion Agent Observability Scorecard",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-batch92-showcase",
+  "file": "app/network-batch92-showcase.html",
+  "titles": {
+   "en": "Prompts, service tickets and proposals",
+   "pt": "Prompts, chamados e propostas",
+   "es": "Prompts, incidencias y propuestas",
+   "fr": "Requêtes, tickets et propositions",
+   "de": "Prompts, Tickets und Angebote"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/zion-ai-prompt-forge/",
+     "name": "Zion AI Prompt Forge",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-rfp-responder/",
+     "name": "Zion AI Rfp Responder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-ticket-triage/",
+     "name": "Zion AI Ticket Triage",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/synthetic-data-lab/",
+     "name": "Generate sample support tickets",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-batch93-showcase",
+  "file": "app/network-batch93-showcase.html",
+  "titles": {
+   "en": "Education, water and emissions",
+   "pt": "Educação, água e emissões",
+   "es": "Educación, agua y emisiones",
+   "fr": "Éducation, eau et émissions",
+   "de": "Bildung, Wasser und Emissionen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/student-progress-radar/",
+     "name": "Student Progress Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/tutoring-copilot-ai/",
+     "name": "Tutoring Copilot AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/website-carbon-estimator/",
+     "name": "Website Carbon Estimator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/water-usage-optimizer/",
+     "name": "Water Usage Optimizer",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-data-quantum-devops-showcase",
+  "file": "app/network-data-quantum-devops-showcase.html",
+  "titles": {
+   "en": "Data, quantum computing and DevOps",
+   "pt": "Dados, computação quântica e DevOps",
+   "es": "Datos, computación cuántica y DevOps",
+   "fr": "Données, calcul quantique et DevOps",
+   "de": "Daten, Quantencomputing und DevOps"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/etl-pipeline-monitor/",
+     "name": "ETL Pipeline Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/metric-anomaly-alerter/",
+     "name": "Metric Anomaly Alerter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/report-scheduler-ai/",
+     "name": "Report Scheduler AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-model-router/",
+     "name": "Model Router Configurator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-rag-eval-kit/",
+     "name": "RAG Eval Kit",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-threat-modeler/",
+     "name": "Prepare a system design review",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/k8s-rightsizer-ai/",
+     "name": "K8s Rightsizer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/terraform-cost-guard/",
+     "name": "Terraform Cost Guard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ci-failure-doctor/",
+     "name": "CI Failure Doctor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-devops-automation/",
+     "name": "Zion DevOps Automation",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-govtech-sustainability-showcase",
+  "file": "app/network-govtech-sustainability-showcase.html",
+  "titles": {
+   "en": "City services and sustainability",
+   "pt": "Serviços municipais e sustentabilidade",
+   "es": "Servicios municipales y sostenibilidad",
+   "fr": "Services municipaux et développement durable",
+   "de": "Kommunale Dienste und Nachhaltigkeit"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/traffic-flow-optimizer/",
+     "name": "Traffic Flow Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/utility-outage-predictor/",
+     "name": "Utility Outage Predictor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/water-usage-optimizer/",
+     "name": "Water Usage Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/website-carbon-estimator/",
+     "name": "Website Carbon Estimator",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-healthcare-platform-showcase",
+  "file": "app/network-healthcare-platform-showcase.html",
+  "titles": {
+   "en": "Healthcare operations and AI platforms",
+   "pt": "Operações de saúde e plataformas de IA",
+   "es": "Operaciones sanitarias y plataformas de IA",
+   "fr": "Gestion des soins et plateformes d’IA",
+   "de": "Gesundheitswesen und KI-Plattformen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/clinical-documentation-ai/",
+     "name": "Clinical Documentation AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/patient-engagement-copilot/",
+     "name": "Patient Engagement Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/medical-billing-auditor/",
+     "name": "Medical Billing Auditor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/remote-patient-monitoring-ai/",
+     "name": "Remote Patient Monitoring AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/care-plan-generator/",
+     "name": "Care Plan Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/health-risk-screener/",
+     "name": "Health Risk Screener",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/en/zion-edge-ai-platform/",
+     "name": "Edge AI Deployment Platform",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/zion-edge-ai-platform/",
+     "name": "Plataforma de Edge AI",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/zion-edge-ai-platform/",
+     "name": "Plataforma de Edge AI",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/zion-edge-ai-platform/",
+     "name": "Plateforme Edge IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/zion-edge-ai-platform/",
+     "name": "Edge-KI-Platform",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-edge-deployer/",
+     "name": "AI Edge Deployer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-model-router/",
+     "name": "Model Router Configurator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-rag-eval-kit/",
+     "name": "RAG Eval Kit",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-pr-review-swarm/",
+     "name": "Zion AI PR Review Swarm",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-threat-modeler/",
+     "name": "Prepare a system design review",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-devops-automation/",
+     "name": "Zion DevOps Automation",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-hospitality-travel-showcase",
+  "file": "app/network-hospitality-travel-showcase.html",
+  "titles": {
+   "en": "Hotels, guests and travel",
+   "pt": "Hotelaria, hóspedes e viagens",
+   "es": "Hoteles, huéspedes y viajes",
+   "fr": "Hôtellerie, clientèle et voyages",
+   "de": "Hotels, Gäste und Reisen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/menu-margin-optimizer/",
+     "name": "Menu Margin Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/hotel-dynamic-pricing/",
+     "name": "Hotel Dynamic Pricing",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/travel-itinerary-builder/",
+     "name": "Travel Itinerary Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/housekeeping-scheduler-ai/",
+     "name": "Housekeeping Scheduler AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/guest-experience-concierge/",
+     "name": "Guest Experience Concierge",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/booking-channel-optimizer/",
+     "name": "Booking Channel Optimizer",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-industry-suites-showcase",
+  "file": "app/network-industry-suites-showcase.html",
+  "titles": {
+   "en": "Industries and business functions",
+   "pt": "Setores e áreas de negócio",
+   "es": "Sectores y áreas de negocio",
+   "fr": "Secteurs et fonctions de l’entreprise",
+   "de": "Branchen und Geschäftsbereiche"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/sales-forecast-ai/",
+     "name": "Sales Forecast AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/lead-scoring-ai/",
+     "name": "Lead Scoring AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/deal-coach-ai/",
+     "name": "Deal Coach AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/deal-desk-ai/",
+     "name": "Deal Desk AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/pipeline-risk-radar/",
+     "name": "Pipeline Risk Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/win-loss-analyzer-ai/",
+     "name": "Win/Loss Analyzer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/renewal-upsell-radar/",
+     "name": "Renewal & Upsell Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/outbound-sequencer-ai/",
+     "name": "Outbound Sequencer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/pricing-optimizer-ai/",
+     "name": "Pricing Optimizer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/revenue-leak-detector/",
+     "name": "Revenue Leak Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/finance-close-copilot/",
+     "name": "Finance Close Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/cashflow-forecaster-ai/",
+     "name": "Cashflow Forecaster AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/budget-variance-radar/",
+     "name": "Budget Variance Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/invoice-fraud-detector/",
+     "name": "Invoice Fraud Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/expense-audit-ai/",
+     "name": "Expense Audit AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/payroll-anomaly-detector/",
+     "name": "Payroll Anomaly Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/revenue-recognition-copilot/",
+     "name": "Revenue Recognition Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/finops-spend-analyzer/",
+     "name": "FinOps Spend Analyzer",
+     "lang": "pt-BR"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-cloud-optimizer/",
+     "name": "AI Cloud Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/en/cloud-cost-estimator/",
+     "name": "Cloud cost estimator",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/cloud-cost-estimator/",
+     "name": "Estimador de custo de nuvem",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/cloud-cost-estimator/",
+     "name": "Estimador de coste de nube",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/cloud-cost-estimator/",
+     "name": "Estimateur de coût cloud",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/cloud-cost-estimator/",
+     "name": "Cloud-Kostenschätzer",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-security-posture/",
+     "name": "Zion AI Security Posture",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-vuln-prioritizer/",
+     "name": "Zion AI Vuln Prioritizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-zero-trust-gateway/",
+     "name": "Zion AI Zero Trust Gateway",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-access-auditor/",
+     "name": "Zion AI Access Auditor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-privacy-shield/",
+     "name": "Zion AI Privacy Shield",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-incident-forensics/",
+     "name": "Zion AI Incident Forensics",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-threat-brief/",
+     "name": "AI Threat Brief",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-phishing-simulator/",
+     "name": "AI Phishing Simulator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/prompt-injection-playground/",
+     "name": "Prompt Injection Playground",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-data-pipeline-hub/",
+     "name": "Zion Data Pipeline Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/etl-copilot-ai/",
+     "name": "ETL Copilot AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-catalog-ai/",
+     "name": "Data Catalog AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-quality-guard/",
+     "name": "Data Quality Guard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/stream-analytics-hub/",
+     "name": "Stream Analytics Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/metric-anomaly-alerter/",
+     "name": "Metric Anomaly Alerter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/dashboard-insight-narrator/",
+     "name": "Dashboard Insight Narrator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-insight-dashboard/",
+     "name": "Zion Insight Dashboard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ticket-triage-ai/",
+     "name": "Ticket Triage AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/support-copilot-ai/",
+     "name": "Support Copilot AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/cs-escalation-radar/",
+     "name": "CS Escalation Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/knowledge-base-gen/",
+     "name": "Knowledge Base Gen",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/help-center-optimizer/",
+     "name": "Help Center Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/feedback-loop-ai/",
+     "name": "Feedback Loop AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-eval-harness/",
+     "name": "AI Eval Harness",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/en/model-observatory/",
+     "name": "Model Observatory",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/model-observatory/",
+     "name": "Observatório de modelos",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/model-observatory/",
+     "name": "Observatorio de modelos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/model-observatory/",
+     "name": "Observatoire de modèles",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/model-observatory/",
+     "name": "Modell-Observatorium",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-compute-optimizer/",
+     "name": "AI Compute Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-governance-dashboard/",
+     "name": "AI Governance Dashboard",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-october-2026-master-showcase",
+  "file": "app/network-october-2026-master-showcase.html",
+  "titles": {
+   "en": "October collections by topic",
+   "pt": "Coleções de outubro por tema",
+   "es": "Colecciones de octubre por tema",
+   "fr": "Collections d’octobre par thème",
+   "de": "Oktoberkollektionen nach Thema"
+  },
+  "projects": [
+   {
+    "en": {
+     "url": "/zion-app-network/app/network-q4-2026-showcase.html",
+     "name": "Q4 2026 showcase: choose a practical app evaluation",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/app/network-q4-2026-showcase-pt.html",
+     "name": "Coleção do 4º trimestre de 2026: escolha uma avaliação prática",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/app/network-q4-2026-showcase-es.html",
+     "name": "Colección del cuarto trimestre de 2026: elija una evaluación práctica",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/app/network-q4-2026-showcase-fr.html",
+     "name": "Collection du quatrième trimestre 2026 : choisir une évaluation pratique",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/app/network-q4-2026-showcase-de.html",
+     "name": "Sammlung zum vierten Quartal 2026: eine praktische App-Prüfung planen",
+     "lang": "de"
+    }
+   },
+   {
+    "en": {
+     "url": "/zion-app-network/app/network-field-service-showcase.html",
+     "name": "Field service: from scope to documented completion",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/app/network-field-service-showcase-pt-br.html",
+     "name": "Serviços de campo: do escopo à conclusão documentada",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/app/network-field-service-showcase-es.html",
+     "name": "Servicios de campo: del alcance al cierre documentado",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/app/network-field-service-showcase-fr.html",
+     "name": "Intervention sur site : du périmètre à la clôture documentée",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/app/network-field-service-showcase-de.html",
+     "name": "Vor-Ort-Service: vom Leistungsumfang zum dokumentierten Abschluss",
+     "lang": "de"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch101-oct06",
+  "file": "app-network-batch101-oct06.html",
+  "titles": {
+   "en": "Insurance claims and policy renewals",
+   "pt": "Sinistros e renovação de apólices",
+   "es": "Siniestros y renovación de pólizas",
+   "fr": "Sinistres et renouvellement des contrats",
+   "de": "Schadenfälle und Vertragsverlängerungen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/claims-triage-copilot/",
+     "name": "Claims Triage Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/underwriting-risk-radar/",
+     "name": "underwriting-risk-radar",
+     "lang": "en-US"
+    }
+   },
+   {
+    "base": {
+     "url": "/policy-servicing-ai/",
+     "name": "Policy Servicing AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/insurance-fraud-sentinel/",
+     "name": "Insurance Fraud Sentinel",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/broker-renewal-copilot/",
+     "name": "Broker Renewal Copilot",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch34-sept25",
+  "file": "app-network-batch34-sept25.html",
+  "titles": {
+   "en": "Test prompts and compare language models",
+   "pt": "Testar prompts e comparar modelos de linguagem",
+   "es": "Probar prompts y comparar modelos de lenguaje",
+   "fr": "Tester des requêtes et comparer les modèles de langage",
+   "de": "Prompts testen und Sprachmodelle vergleichen"
+  },
+  "projects": [
+   {
+    "en": {
+     "url": "/en/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/rag-forge/",
+     "name": "RAG Forge",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-eval-generator/",
+     "name": "Zion Eval Question Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-context-window-planner/",
+     "name": "Zion Context Window Planner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-embedding-picker/",
+     "name": "Zion Embedding Model Picker",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch35-sept25",
+  "file": "app-network-batch35-sept25.html",
+  "titles": {
+   "en": "Online stores, orders and returns",
+   "pt": "Lojas virtuais, pedidos e devoluções",
+   "es": "Tiendas en línea, pedidos y devoluciones",
+   "fr": "Boutiques en ligne, commandes et retours",
+   "de": "Onlineshops, Bestellungen und Retouren"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-e-commerce/",
+     "name": "AI E-Commerce Platform",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-ecommerce-optimizer/",
+     "name": "AI E-commerce Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-pricing-optimizer/",
+     "name": "AI Pricing Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-product-description-writer/",
+     "name": "AI Product Description Writer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-cart-recovery/",
+     "name": "AI Cart Recovery",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-returns-reducer/",
+     "name": "AI Returns Reducer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/returns-optimization-ai/",
+     "name": "Returns Optimization AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-inventory-forecaster/",
+     "name": "AI Inventory Forecaster",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/inventory-forecast-ai/",
+     "name": "Inventory Forecast AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-review-insights/",
+     "name": "AI Review Insights",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch36-sept25",
+  "file": "app-network-batch36-sept25.html",
+  "titles": {
+   "en": "Recruitment and onboarding",
+   "pt": "Recrutamento e integração de pessoas",
+   "es": "Selección e incorporación de personal",
+   "fr": "Recrutement et intégration",
+   "de": "Personalsuche und Einarbeitung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/zion-ai-recruiter/",
+     "name": "Zion AI Recruiter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-resume-screener/",
+     "name": "AI Resume Screener",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-interview-copilot/",
+     "name": "Zion AI Interview Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/interview-prep-copilot/",
+     "name": "Interview Prep Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-hr-talent-platform/",
+     "name": "AI HR Talent Platform",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/onboarding-journey-ai/",
+     "name": "Onboarding Journey AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/onboarding-buddy-ai/",
+     "name": "Onboarding Buddy AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/learning-path-copilot/",
+     "name": "Learning Path Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/skills-gap-analyzer/",
+     "name": "Skills Gap Analyzer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/attrition-risk-radar/",
+     "name": "Attrition Risk Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/employee-engagement-pulse/",
+     "name": "Employee Engagement Pulse",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch37-sept25",
+  "file": "app-network-batch37-sept25.html",
+  "titles": {
+   "en": "Customer support and feedback",
+   "pt": "Suporte e opiniões dos clientes",
+   "es": "Atención y opiniones de clientes",
+   "fr": "Assistance et avis clients",
+   "de": "Kundendienst und Rückmeldungen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/voice-of-customer-hub/",
+     "name": "Voice of Customer Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/nps-insight-engine/",
+     "name": "NPS Insight Engine",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/support-sentiment-monitor/",
+     "name": "Support Sentiment Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/help-center-copilot/",
+     "name": "Help Center Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/knowledge-gap-finder/",
+     "name": "Knowledge Gap Finder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/support-deflection-analyzer/",
+     "name": "Support Deflection Analyzer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/escalation-sentinel/",
+     "name": "Escalation Sentinel",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/sla-risk-forecaster/",
+     "name": "SLA Risk Forecaster",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/upsell-signal-scout/",
+     "name": "Upsell Signal Scout",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch41-sept25",
+  "file": "app-network-batch41-sept25.html",
+  "titles": {
+   "en": "Everyday writing and planning",
+   "pt": "Redação e planejamento diário",
+   "es": "Redacción y planificación diaria",
+   "fr": "Rédaction et organisation quotidienne",
+   "de": "Texte und Tagesplanung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-recipe-generator/",
+     "name": "AI Recipe Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-weather-forecast/",
+     "name": "AI Weather Forecast",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-caption-generator/",
+     "name": "AI Caption Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-social-manager/",
+     "name": "AI Social Media Manager",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-book-keeper/",
+     "name": "AI Book Keeper",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-sales-email-copilot/",
+     "name": "AI Sales Email Copilot",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch42-sept25",
+  "file": "app-network-batch42-sept25.html",
+  "titles": {
+   "en": "AI agents and messaging",
+   "pt": "Agentes de IA e mensagens",
+   "es": "Agentes de IA y mensajería",
+   "fr": "Agents IA et messagerie",
+   "de": "KI-Agenten und Nachrichten"
+  },
+  "projects": [
+   {
+    "en": {
+     "url": "/en/zion-ai-agent-marketplace/",
+     "name": "Agent Marketplace",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/zion-ai-agent-marketplace/",
+     "name": "Marketplace de Agentes",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/zion-ai-agent-marketplace/",
+     "name": "Marketplace de agentes",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/zion-ai-agent-marketplace/",
+     "name": "Marketplace d'agents",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/zion-ai-agent-marketplace/",
+     "name": "Agenten-Marktplatz",
+     "lang": "de"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch42-sept26",
+  "file": "app-network-batch42-sept26.html",
+  "titles": {
+   "en": "Security and access controls",
+   "pt": "Segurança e controles de acesso",
+   "es": "Seguridad y controles de acceso",
+   "fr": "Sécurité et contrôles d’accès",
+   "de": "Sicherheit und Zugriffskontrolle"
+  },
+  "projects": [
+   {
+    "en": {
+     "url": "/en/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/prompt-injection-playground/",
+     "name": "Prompt Injection Playground",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/en/secrets-sentinel/",
+     "name": "Secrets Sentinel",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/secrets-sentinel/",
+     "name": "Sentinel de Secrets",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/secrets-sentinel/",
+     "name": "Centinela de secretos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/secrets-sentinel/",
+     "name": "Sentinelle de secrets",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/secrets-sentinel/",
+     "name": "Secrets-Sentinel",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/ssl-config-auditor/",
+     "name": "SSL/TLS Config Auditor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/k8s-pod-security-scanner/",
+     "name": "K8s Pod Security Scanner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-phishing-simulator/",
+     "name": "AI Phishing Simulator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/security-awareness-coach/",
+     "name": "Practise reporting an unusual request",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/quantum-safe-migrator/",
+     "name": "Quantum Safe Migrator",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch43-sept26",
+  "file": "app-network-batch43-sept26.html",
+  "titles": {
+   "en": "Manage data pipelines and catalogs",
+   "pt": "Gerenciar fluxos e catálogos de dados",
+   "es": "Gestionar flujos y catálogos de datos",
+   "fr": "Gérer les flux et catalogues de données",
+   "de": "Datenflüsse und Kataloge verwalten"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/zion-data-pipeline-hub/",
+     "name": "Zion Data Pipeline Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/etl-copilot-ai/",
+     "name": "ETL Copilot AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-quality-guard/",
+     "name": "Data Quality Guard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/stream-analytics-hub/",
+     "name": "Stream Analytics Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-catalog-ai/",
+     "name": "Data Catalog AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/warehouse-optimizer-ai/",
+     "name": "Warehouse Optimizer AI",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch44-sept26",
+  "file": "app-network-batch44-sept26.html",
+  "titles": {
+   "en": "Retail stock and logistics",
+   "pt": "Estoque do varejo e logística",
+   "es": "Inventario minorista y logística",
+   "fr": "Stocks et logistique du commerce",
+   "de": "Warenbestand und Logistik"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-retail-suite/",
+     "name": "AI Retail & E-commerce Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/inventory-forecast-ai/",
+     "name": "Inventory Forecast AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-cart-recovery/",
+     "name": "AI Cart Recovery",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/pricing-signal-radar/",
+     "name": "Pricing Signal Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-logistics-suite/",
+     "name": "AI Logistics & Transportation Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/smart-dispatch-optimizer/",
+     "name": "Smart Dispatch Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/freight-rate-scout/",
+     "name": "Freight Rate Scout",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/warehouse-optimizer-ai/",
+     "name": "Warehouse Optimizer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-construction-suite/",
+     "name": "AI Construction Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-hospitality-suite/",
+     "name": "AI Hospitality Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-financial-services-suite/",
+     "name": "AI Financial Services Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-healthcare-platform/",
+     "name": "AI Healthcare Platform",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch48-sept26",
+  "file": "app-network-batch48-sept26.html",
+  "titles": {
+   "en": "Data quality and migration",
+   "pt": "Qualidade e migração de dados",
+   "es": "Calidad y migración de datos",
+   "fr": "Qualité et migration des données",
+   "de": "Datenqualität und Migration"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/zion-ai-data-anonymizer/",
+     "name": "Zion AI Data Anonymizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-data-contract-enforcer/",
+     "name": "Zion AI Data Contract Enforcer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-data-migration/",
+     "name": "Zion AI Data Migration",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-data-quality/",
+     "name": "Zion AI Data Quality",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-data-analyst/",
+     "name": "Zion AI Data Analyst",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-doc-processor/",
+     "name": "Zion AI Doc Processor",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch50-sept26",
+  "file": "app-network-batch50-sept26.html",
+  "titles": {
+   "en": "Reliability and incident response",
+   "pt": "Confiabilidade e resposta a incidentes",
+   "es": "Fiabilidad y respuesta a incidentes",
+   "fr": "Fiabilité et gestion des incidents",
+   "de": "Zuverlässigkeit und Störungsbehebung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/incident-commander-ai/",
+     "name": "AI Incident Commander",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/release-risk-radar/",
+     "name": "Release Risk Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/chaos-engineering-ai/",
+     "name": "Chaos Engineering AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/oncall-optimizer-ai/",
+     "name": "On-Call Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/deployment-guardian-ai/",
+     "name": "Deployment Guardian",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/sli-slo-tracker/",
+     "name": "SLI/SLO Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-infrastructure-monitor/",
+     "name": "AI Infrastructure Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-cluster-manager/",
+     "name": "AI Cluster Manager",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-incident-runbook/",
+     "name": "Zion AI Incident Runbook",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch51-sept26",
+  "file": "app-network-batch51-sept26.html",
+  "titles": {
+   "en": "Monitor data flows",
+   "pt": "Monitorar fluxos de dados",
+   "es": "Supervisar flujos de datos",
+   "fr": "Surveiller les flux de données",
+   "de": "Datenflüsse überwachen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/zion-data-pipeline-hub/",
+     "name": "Zion Data Pipeline Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/etl-copilot-ai/",
+     "name": "ETL Copilot AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-quality-guard/",
+     "name": "Data Quality Guard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/stream-analytics-hub/",
+     "name": "Stream Analytics Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/warehouse-optimizer-ai/",
+     "name": "Warehouse Optimizer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-catalog-ai/",
+     "name": "Data Catalog AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/metric-anomaly-alerter/",
+     "name": "Metric Anomaly Alerter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/dashboard-insight-narrator/",
+     "name": "Dashboard Insight Narrator",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch52-sept26",
+  "file": "app-network-batch52-sept26.html",
+  "titles": {
+   "en": "Risk assessment and audit evidence",
+   "pt": "Avaliação de riscos e evidências de auditoria",
+   "es": "Evaluación de riesgos y evidencias de auditoría",
+   "fr": "Évaluation des risques et justificatifs d’audit",
+   "de": "Risikobewertung und Prüfnachweise"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/cybersecurity-risk-assessment/",
+     "name": "Cybersecurity Risk Assessment",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/managed-it-health-check/",
+     "name": "Managed IT Health Check",
+     "lang": "pt-BR"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-readiness-assessment/",
+     "name": "AI Readiness Assessment",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/compliance-evidence-collector/",
+     "name": "Compliance Evidence Collector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/audit-readiness-copilot/",
+     "name": "Audit Readiness Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/policy-change-tracker/",
+     "name": "Policy Change Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-risk-screener/",
+     "name": "Vendor Risk Screener",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/contract-clause-extractor/",
+     "name": "Contract Clause Extractor",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch53-sept26",
+  "file": "app-network-batch53-sept26.html",
+  "titles": {
+   "en": "Revenue, pricing and supplier signals",
+   "pt": "Receita, preços e sinais de fornecedores",
+   "es": "Ingresos, precios e indicadores de proveedores",
+   "fr": "Revenus, prix et indicateurs fournisseurs",
+   "de": "Umsatz, Preise und Lieferantenkennzahlen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/revenue-leak-detector/",
+     "name": "Revenue Leak Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/subscription-dunning-hero/",
+     "name": "Subscription Dunning Hero",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/pricing-signal-radar/",
+     "name": "Pricing Signal Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-pricing-optimizer/",
+     "name": "Zion AI Pricing Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/supplier-risk-radar/",
+     "name": "Supplier Risk Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/shipping-delay-alerter/",
+     "name": "Shipping Delay Alerter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-onboarding-copilot/",
+     "name": "Vendor Onboarding Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/energy-demand-forecaster/",
+     "name": "Energy Demand Forecaster",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch54-sept27",
+  "file": "app-network-batch54-sept27.html",
+  "titles": {
+   "en": "AI agent quality checks",
+   "pt": "Verificação da qualidade de agentes de IA",
+   "es": "Control de calidad de agentes de IA",
+   "fr": "Contrôle qualité des agents IA",
+   "de": "Qualitätsprüfung von KI-Agenten"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/zion-ai-agent-builder/",
+     "name": "Zion AI Agent Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/voice-agent-studio/",
+     "name": "Voice Agent Studio",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-eval-harness/",
+     "name": "AI Eval Harness",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-assessment-engine/",
+     "name": "AI Assessment Engine",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-threat-brief/",
+     "name": "AI Threat Brief",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-compliance-auditor/",
+     "name": "Review an AI pilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-backup-recovery/",
+     "name": "AI Backup & Recovery",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch55-sept27",
+  "file": "app-network-batch55-sept27.html",
+  "titles": {
+   "en": "Workforce planning",
+   "pt": "Planejamento de equipes",
+   "es": "Planificación de equipos",
+   "fr": "Planification des effectifs",
+   "de": "Personalplanung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/skills-matrix-ai/",
+     "name": "skills-matrix-ai",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/retention-risk-radar/",
+     "name": "retention-risk-radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/interview-intelligence-ai/",
+     "name": "interview-intelligence-ai",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/comp-benchmark-scout/",
+     "name": "comp-benchmark-scout",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/engagement-pulse-ai/",
+     "name": "engagement-pulse-ai",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/workforce-capacity-planner/",
+     "name": "workforce-capacity-planner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/learning-path-ai/",
+     "name": "learning-path-ai",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/hiring-funnel-optimizer/",
+     "name": "hiring-funnel-optimizer",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch56-sept27",
+  "file": "app-network-batch56-sept27.html",
+  "titles": {
+   "en": "Online sales and conversion",
+   "pt": "Vendas online e conversão",
+   "es": "Ventas en línea y conversión",
+   "fr": "Ventes en ligne et conversion",
+   "de": "Onlineumsatz und Kaufabschlüsse"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/cart-abandonment-ai/",
+     "name": "cart-abandonment-ai",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/product-description-gen/",
+     "name": "product-description-gen",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/review-sentiment-hub/",
+     "name": "review-sentiment-hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/dynamic-pricing-pilot/",
+     "name": "dynamic-pricing-pilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/checkout-funnel-optimizer/",
+     "name": "checkout-funnel-optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/inventory-demand-planner/",
+     "name": "inventory-demand-planner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/loyalty-program-optimizer/",
+     "name": "loyalty-program-optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/seo-product-pages-ai/",
+     "name": "seo-product-pages-ai",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch58-sept27",
+  "file": "app-network-batch58-sept27.html",
+  "titles": {
+   "en": "Legal operations and compliance",
+   "pt": "Operações jurídicas e conformidade",
+   "es": "Operaciones jurídicas y cumplimiento",
+   "fr": "Opérations juridiques et conformité",
+   "de": "Rechtsabteilung und Compliance"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/legal-brief-drafter/",
+     "name": "Legal Brief Drafter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/e-discovery-copilot/",
+     "name": "E-Discovery Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/dpo-privacy-assistant/",
+     "name": "DPO Privacy Assistant",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/contract-negotiation-ai/",
+     "name": "Contract Negotiation AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ip-portfolio-tracker/",
+     "name": "IP Portfolio Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/regulatory-filing-copilot/",
+     "name": "Regulatory Filing Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/litigation-risk-scorer/",
+     "name": "Litigation Risk Scorer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/legal-spend-optimizer/",
+     "name": "Legal Spend Optimizer",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch59-sept27",
+  "file": "app-network-batch59-sept27.html",
+  "titles": {
+   "en": "Production and industrial maintenance",
+   "pt": "Produção e manutenção industrial",
+   "es": "Producción y mantenimiento industrial",
+   "fr": "Production et maintenance industrielle",
+   "de": "Produktion und Instandhaltung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/production-schedule-ai/",
+     "name": "Production Schedule AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/quality-vision-inspector/",
+     "name": "Quality Vision Inspector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/predictive-maintenance-ai/",
+     "name": "Predictive Maintenance AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/oee-dashboard-ai/",
+     "name": "OEE Dashboard AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/factory-energy-optimizer/",
+     "name": "Factory Energy Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/supplier-risk-radar/",
+     "name": "Supplier Risk Radar",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch60-sept27",
+  "file": "app-network-batch60-sept27.html",
+  "titles": {
+   "en": "Healthcare administration",
+   "pt": "Administração de serviços de saúde",
+   "es": "Administración sanitaria",
+   "fr": "Administration des services de santé",
+   "de": "Verwaltung im Gesundheitswesen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/patient-flow-optimizer/",
+     "name": "patient-flow-optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/clinical-doc-copilot/",
+     "name": "clinical-doc-copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/medical-billing-scrubber/",
+     "name": "medical-billing-scrubber",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/telehealth-scheduler-ai/",
+     "name": "telehealth-scheduler-ai",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/hipaa-compliance-scanner/",
+     "name": "hipaa-compliance-scanner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/pharma-coldchain-monitor/",
+     "name": "pharma-coldchain-monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/clinical-trial-matcher/",
+     "name": "clinical-trial-matcher",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/care-gap-radar/",
+     "name": "care-gap-radar",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch61-sept27",
+  "file": "app-network-batch61-sept27.html",
+  "titles": {
+   "en": "Travel planning and hotel operations",
+   "pt": "Planejamento de viagens e operação hoteleira",
+   "es": "Planificación de viajes y gestión hotelera",
+   "fr": "Organisation de voyages et gestion hôtelière",
+   "de": "Reiseplanung und Hotelbetrieb"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/travel-risk-monitor/",
+     "name": "Travel Risk Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/restaurant-waste-reducer/",
+     "name": "Restaurant Waste Reducer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/hotel-revenue-pilot/",
+     "name": "Hotel Revenue Pilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/guest-experience-ai/",
+     "name": "Guest Experience AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/itinerary-builder-ai/",
+     "name": "Itinerary Builder AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/event-demand-forecaster/",
+     "name": "Event Demand Forecaster",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch62-sept27",
+  "file": "app-network-batch62-sept27.html",
+  "titles": {
+   "en": "Sustainability and resource use",
+   "pt": "Sustentabilidade e uso de recursos",
+   "es": "Sostenibilidad y uso de recursos",
+   "fr": "Développement durable et ressources",
+   "de": "Nachhaltigkeit und Ressourcennutzung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/esg-report-builder/",
+     "name": "ESG Report Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/carbon-accounting-hub/",
+     "name": "Carbon Accounting Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/climate-risk-assessor/",
+     "name": "Climate Risk Assessor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/green-procurement-copilot/",
+     "name": "Green Procurement Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/circular-economy-tracker/",
+     "name": "Circular Economy Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/esg-data-collector/",
+     "name": "ESG Data Collector",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch63-sept27",
+  "file": "app-network-batch63-sept27.html",
+  "titles": {
+   "en": "Marketing campaigns and experiments",
+   "pt": "Campanhas e experimentos de marketing",
+   "es": "Campañas y pruebas de marketing",
+   "fr": "Campagnes et tests marketing",
+   "de": "Marketingkampagnen und Tests"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/growth-experiment-tracker/",
+     "name": "Growth Experiment Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/abm-play-builder/",
+     "name": "ABM Play Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/email-deliverability-fixer/",
+     "name": "Email Deliverability Fixer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/affiliate-program-hub/",
+     "name": "Affiliate Program Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/podcast-content-repurposer/",
+     "name": "Podcast Content Repurposer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/marketing-mix-modeler/",
+     "name": "Marketing Mix Modeler",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch64-sept27",
+  "file": "app-network-batch64-sept27.html",
+  "titles": {
+   "en": "Deployments and cloud capacity",
+   "pt": "Publicações de software e capacidade de nuvem",
+   "es": "Despliegues y capacidad en la nube",
+   "fr": "Déploiements et capacité cloud",
+   "de": "Bereitstellung und Cloud-Kapazität"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ci-failure-doctor/",
+     "name": "CI Failure Doctor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/k8s-rightsizer-ai/",
+     "name": "K8s Rightsizer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/terraform-cost-guard/",
+     "name": "Terraform Cost Guard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/runbook-executor-ai/",
+     "name": "Runbook Executor AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/incident-timeline-builder/",
+     "name": "Incident Timeline Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/api-deprecation-tracker/",
+     "name": "API Deprecation Tracker",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch65-sept27",
+  "file": "app-network-batch65-sept27.html",
+  "titles": {
+   "en": "Research, code and charts",
+   "pt": "Pesquisa, código e gráficos",
+   "es": "Investigación, código y gráficos",
+   "fr": "Recherche, code et graphiques",
+   "de": "Recherche, Code und Diagramme"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-deep-research/",
+     "name": "AI Deep Research",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-prompt-engineer/",
+     "name": "AI Prompt Engineer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-ml-pipeline/",
+     "name": "AI ML Pipeline Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-code-migration/",
+     "name": "AI Code Migration",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-code-formatter/",
+     "name": "AI Code Formatter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-chart-builder/",
+     "name": "AI Chart Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-document-summarizer/",
+     "name": "AI Document Summarizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-project-tracker/",
+     "name": "AI Project Tracker",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch66-sept27",
+  "file": "app-network-batch66-sept27.html",
+  "titles": {
+   "en": "Creative content and online sales",
+   "pt": "Conteúdo criativo e vendas online",
+   "es": "Contenido creativo y ventas en línea",
+   "fr": "Création de contenus et vente en ligne",
+   "de": "Kreativinhalte und Onlinehandel"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-advertising-optimizer/",
+     "name": "AI Advertising Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-image-generator/",
+     "name": "AI Image Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-image-editor/",
+     "name": "AI Image Editor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-content-translator/",
+     "name": "AI Content Translator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-e-commerce/",
+     "name": "AI E-Commerce Platform",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-ecommerce-optimizer/",
+     "name": "AI E-commerce Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-edge-deployer/",
+     "name": "AI Edge Deployer",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch67-sept27",
+  "file": "app-network-batch67-sept27.html",
+  "titles": {
+   "en": "Suppliers, bookings and delivery",
+   "pt": "Fornecedores, agendamentos e entregas",
+   "es": "Proveedores, reservas y entregas",
+   "fr": "Fournisseurs, réservations et livraisons",
+   "de": "Lieferanten, Buchungen und Lieferungen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-assessment-engine/",
+     "name": "AI Assessment Engine",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-automated-booking/",
+     "name": "AI Automated Booking",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-backup-recovery/",
+     "name": "AI Backup & Recovery",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-onboarding-copilot/",
+     "name": "Vendor Onboarding Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/shipping-delay-alerter/",
+     "name": "Shipping Delay Alerter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/energy-demand-forecaster/",
+     "name": "Energy Demand Forecaster",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/report-scheduler-ai/",
+     "name": "Report Scheduler AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/feedback-loop-ai/",
+     "name": "Feedback Loop AI",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch68-sept30",
+  "file": "app-network-batch68-sept30.html",
+  "titles": {
+   "en": "Learning outcomes and energy use",
+   "pt": "Resultados de aprendizagem e consumo de energia",
+   "es": "Resultados educativos y consumo de energía",
+   "fr": "Résultats pédagogiques et consommation d’énergie",
+   "de": "Lernergebnisse und Energieverbrauch"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/learning-outcome-dashboard/",
+     "name": "Learning Outcome Dashboard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/tutoring-session-analyzer/",
+     "name": "Tutoring Session Analyzer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/lesson-plan-generator/",
+     "name": "Lesson Plan Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/student-progress-tracker/",
+     "name": "Student Progress Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/curriculum-alignment-checker/",
+     "name": "Curriculum Alignment Checker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/smart-grid-load-balancer/",
+     "name": "Smart Grid Load Balancer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/renewable-energy-forecaster/",
+     "name": "Renewable Energy Forecaster",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/carbon-footprint-tracker/",
+     "name": "Carbon Footprint Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/energy-audit-copilot/",
+     "name": "Energy Audit Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/energy-optimizer-ai/",
+     "name": "Energy Optimizer AI",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch69-oct01",
+  "file": "app-network-batch69-oct01.html",
+  "titles": {
+   "en": "Healthcare and life sciences workflows",
+   "pt": "Processos de saúde e ciências da vida",
+   "es": "Procesos de salud y ciencias de la vida",
+   "fr": "Processus de santé et sciences de la vie",
+   "de": "Abläufe im Gesundheitswesen und in den Biowissenschaften"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/clinical-documentation-ai/",
+     "name": "Clinical Documentation AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/patient-engagement-copilot/",
+     "name": "Patient Engagement Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/medical-billing-auditor/",
+     "name": "Medical Billing Auditor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/remote-patient-monitoring-ai/",
+     "name": "Remote Patient Monitoring AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/care-plan-generator/",
+     "name": "Care Plan Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/health-risk-screener/",
+     "name": "Health Risk Screener",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/healthcare-it-hipaa/",
+     "name": "Healthcare IT HIPAA",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch73-oct03",
+  "file": "app-network-batch73-oct03.html",
+  "titles": {
+   "en": "Infrastructure, procurement and continuity",
+   "pt": "Infraestrutura, compras e continuidade",
+   "es": "Infraestructura, compras y continuidad",
+   "fr": "Infrastructure, achats et continuité",
+   "de": "Infrastruktur, Einkauf und Kontinuität"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-carbon-tracker/",
+     "name": "AI Carbon Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-cluster-manager/",
+     "name": "AI Cluster Manager",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-inventory-forecaster/",
+     "name": "AI Inventory Forecaster",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-procurement-copilot/",
+     "name": "AI Procurement Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-capacity-planner/",
+     "name": "AI Capacity Planner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-infrastructure-monitor/",
+     "name": "AI Infrastructure Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-vendor-comparator/",
+     "name": "AI Vendor Comparator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-backup-integrity/",
+     "name": "AI Backup Integrity Monitor",
+     "lang": "en"
+    }
+   }
+  ],
+  "portuguese": "app-network-batch73-oct03-pt.html"
+ },
+ {
+  "id": "batch74-oct04",
+  "file": "app-network-batch74-oct04.html",
+  "titles": {
+   "en": "Contracts, privacy and customer service",
+   "pt": "Contratos, privacidade e atendimento",
+   "es": "Contratos, privacidad y atención al cliente",
+   "fr": "Contrats, confidentialité et service client",
+   "de": "Verträge, Datenschutz und Kundenservice"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/contract-clause-analyzer/",
+     "name": "Contract Clause Analyzer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/legal-doc-drafter/",
+     "name": "Legal Document Drafter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/compliance-gap-scanner/",
+     "name": "Compliance Gap Scanner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/privacy-request-handler/",
+     "name": "Privacy Request Handler",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/litigation-doc-reviewer/",
+     "name": "Litigation Document Reviewer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/regulation-change-tracker/",
+     "name": "Regulation Change Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/legal-contract-analyzer/",
+     "name": "Legal Contract Analyzer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/gdpr-dsar-autopilot/",
+     "name": "GDPR DSAR Autopilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/litigation-hold-manager/",
+     "name": "Litigation Hold Manager",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/support-sentiment-radar/",
+     "name": "Support Sentiment Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/onboarding-journey-optimizer/",
+     "name": "Onboarding Journey Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/customer-feedback-analyzer/",
+     "name": "Customer Feedback Analyzer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/nps-insight-copilot/",
+     "name": "NPS Insight Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/loyalty-program-optimizer/",
+     "name": "loyalty-program-optimizer",
+     "lang": "en"
+    }
+   }
+  ],
+  "portuguese": "app-network-batch74-oct04-pt.html"
+ },
+ {
+  "id": "batch75-oct04",
+  "file": "app-network-batch75-oct04.html",
+  "titles": {
+   "en": "Shifts, payroll and hiring",
+   "pt": "Escalas, folha de pagamento e contratações",
+   "es": "Turnos, nóminas y contratación",
+   "fr": "Horaires, paie et recrutement",
+   "de": "Schichten, Lohnabrechnung und Einstellung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/shift-scheduler-ai/",
+     "name": "Zion Shift Scheduler AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/recruiting-screening-ai/",
+     "name": "Recruiting Screening AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/employee-sentiment-pulse/",
+     "name": "Zion Employee Sentiment Pulse",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/hr-onboarding-copilot/",
+     "name": "Zion HR Onboarding Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/payroll-anomaly-detector/",
+     "name": "Payroll Anomaly Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/skills-gap-analyzer/",
+     "name": "Skills Gap Analyzer",
+     "lang": "en"
+    }
+   }
+  ],
+  "portuguese": "app-network-batch75-oct04-pt.html"
+ },
+ {
+  "id": "batch85-oct05",
+  "file": "app-network-batch85-oct05.html",
+  "titles": {
+   "en": "Data quality and customer retention",
+   "pt": "Qualidade de dados e retenção de clientes",
+   "es": "Calidad de datos y retención de clientes",
+   "fr": "Qualité des données et fidélisation",
+   "de": "Datenqualität und Kundenbindung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/data-drift-detector/",
+     "name": "Data Drift Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-pipeline-monitor/",
+     "name": "Data Pipeline Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/etl-observability/",
+     "name": "ETL Observability",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/customer-360-builder/",
+     "name": "Customer 360 Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/nps-analyzer-ai/",
+     "name": "NPS Analyzer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/churn-risk-radar/",
+     "name": "Churn Risk Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/customer-health-scoreboard/",
+     "name": "Customer Health Scoreboard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-quality-watchdog/",
+     "name": "Data Quality Watchdog",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch90-oct05",
+  "file": "app-network-batch90-oct05.html",
+  "titles": {
+   "en": "Data checks and customer experience",
+   "pt": "Conferência de dados e experiência do cliente",
+   "es": "Control de datos y experiencia del cliente",
+   "fr": "Contrôle des données et expérience client",
+   "de": "Datenprüfung und Kundenerlebnis"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/data-quality-watchdog/",
+     "name": "Data Quality Watchdog",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/customer-health-scoreboard/",
+     "name": "Customer Health Scoreboard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/etl-copilot-ai/",
+     "name": "ETL Copilot AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/mock-api-generator/",
+     "name": "Mock API Generator",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "batch91-oct05",
+  "file": "app-network-batch91-oct05.html",
+  "titles": {
+   "en": "Tools for technical teams",
+   "pt": "Ferramentas para equipes técnicas",
+   "es": "Herramientas para equipos técnicos",
+   "fr": "Outils pour équipes techniques",
+   "de": "Werkzeuge für technische Teams"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/sql-query-explainer/",
+     "name": "SQL Query Explainer",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/technician-scheduler-ai/",
+     "name": "Visit scheduling",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/technician-scheduler-ai/pt/",
+     "name": "Agenda da visita",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/technician-scheduler-ai/es/",
+     "name": "Agenda de la visita",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/technician-scheduler-ai/fr/",
+     "name": "Planification de la visite",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/technician-scheduler-ai/de/",
+     "name": "Termin planen",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-agent-observability/",
+     "name": "Zion Agent Observability Scorecard",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept25-batch31",
+  "file": "app-network-sept25-batch31.html",
+  "titles": {
+   "en": "Voice, cloud costs and trust",
+   "pt": "Voz, custos de nuvem e confiança",
+   "es": "Voz, costes de nube y confianza",
+   "fr": "Voix, coûts cloud et confiance",
+   "de": "Sprache, Cloud-Kosten und Vertrauen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/voice-agent-studio/",
+     "name": "Voice Agent Studio",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/en/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/finops-spend-analyzer/",
+     "name": "FinOps Spend Analyzer",
+     "lang": "pt-BR"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-deepfake-detector/",
+     "name": "AI Deepfake Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/en/zion-security-shield/",
+     "name": "Zion Security Shield",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/zion-security-shield/",
+     "name": "Escudo de Segurança Zion",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/zion-security-shield/",
+     "name": "Escudo de seguridad Zion",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/zion-security-shield/",
+     "name": "Bouclier de sécurité Zion",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/zion-security-shield/",
+     "name": "Zion Sicherheitsschild",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-document-classifier/",
+     "name": "AI Document Classifier",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-document-search/",
+     "name": "AI Document Search",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-education-platform/",
+     "name": "AI Education Platform",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-training-academy/",
+     "name": "Zion AI Training Academy",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-fraud-prevention/",
+     "name": "AI Fraud Prevention",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-health-tracker/",
+     "name": "AI Health Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-healthcare-platform/",
+     "name": "AI Healthcare Platform",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept25-batch37",
+  "file": "app-network-sept25-batch37.html",
+  "titles": {
+   "en": "Customer churn and compliance",
+   "pt": "Perda de clientes e conformidade",
+   "es": "Pérdida de clientes y cumplimiento",
+   "fr": "Départs de clients et conformité",
+   "de": "Kundenabwanderung und Compliance"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/churn-signal-radar/",
+     "name": "Churn Signal Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/churn-radar/",
+     "name": "Churn Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/customer-health-scoreboard/",
+     "name": "Customer Health Scoreboard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/customer-health-scorer/",
+     "name": "Customer Health Scorer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/compliance-evidence-collector/",
+     "name": "Compliance Evidence Collector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/audit-readiness-copilot/",
+     "name": "Audit Readiness Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/cloud-architect-diagram-builder/",
+     "name": "Cloud Architecture Diagram Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-architecture-design/",
+     "name": "AI Architecture Design",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/cybersecurity-risk-assessment/",
+     "name": "Cybersecurity Risk Assessment",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-threat-modeler/",
+     "name": "Prepare a system design review",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept25-batch38",
+  "file": "app-network-sept25-batch38.html",
+  "titles": {
+   "en": "Language model engineering and costs",
+   "pt": "Engenharia e custos de modelos de linguagem",
+   "es": "Ingeniería y costes de modelos de lenguaje",
+   "fr": "Ingénierie et coûts des modèles de langage",
+   "de": "Entwicklung und Kosten von Sprachmodellen"
+  },
+  "projects": [
+   {
+    "en": {
+     "url": "/en/llm-gateway/",
+     "name": "LLM Gateway",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/llm-gateway/",
+     "name": "Gateway de LLM",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/llm-gateway/",
+     "name": "Gateway de LLM",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/llm-gateway/",
+     "name": "Passerelle LLM",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/llm-gateway/",
+     "name": "LLM-Gateway",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-api-health-monitor/",
+     "name": "AI API Health Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-model-cost-calculator/",
+     "name": "AI Model Cost Calculator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/llm-cost-optimizer/",
+     "name": "LLM Cost Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-finops-suite/",
+     "name": "AI FinOps Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/prompt-forge/",
+     "name": "AI Prompt Forge",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/rag-forge/",
+     "name": "RAG Forge",
+     "lang": "en"
+    }
+   },
+   {
+    "en": {
+     "url": "/en/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/prompt-shield/",
+     "name": "Prompt Shield",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/prompt-injection-playground/",
+     "name": "Prompt Injection Playground",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept25-batch39",
+  "file": "app-network-sept25-batch39.html",
+  "titles": {
+   "en": "Security and cloud spending",
+   "pt": "Segurança e gastos com nuvem",
+   "es": "Seguridad y gasto en la nube",
+   "fr": "Sécurité et dépenses cloud",
+   "de": "Sicherheit und Cloud-Ausgaben"
+  },
+  "projects": [
+   {
+    "en": {
+     "url": "/en/secrets-sentinel/",
+     "name": "Secrets Sentinel",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/secrets-sentinel/",
+     "name": "Sentinel de Secrets",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/secrets-sentinel/",
+     "name": "Centinela de secretos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/secrets-sentinel/",
+     "name": "Sentinelle de secrets",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/secrets-sentinel/",
+     "name": "Secrets-Sentinel",
+     "lang": "de"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-secrets-sentinel/",
+     "name": "Zion AI Secrets Sentinel",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ssl-config-auditor/",
+     "name": "SSL/TLS Config Auditor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-ssl-monitor/",
+     "name": "Zion AI SSL Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/k8s-pod-security-scanner/",
+     "name": "K8s Pod Security Scanner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/k8s-yaml-linter/",
+     "name": "Kubernetes YAML Linter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-finops-suite/",
+     "name": "AI FinOps Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-finops/",
+     "name": "Zion AI FinOps",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/finops-spend-analyzer/",
+     "name": "FinOps Spend Analyzer",
+     "lang": "pt-BR"
+    }
+   },
+   {
+    "en": {
+     "url": "/en/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/finops-autopilot/",
+     "name": "FinOps Autopilot",
+     "lang": "de"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept25-compliance",
+  "file": "app-network-sept25-compliance.html",
+  "titles": {
+   "en": "Privacy and governance",
+   "pt": "Privacidade e governança",
+   "es": "Privacidad y gobernanza",
+   "fr": "Confidentialité et gouvernance",
+   "de": "Datenschutz und Governance"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/privacy-dsr-assistant/",
+     "name": "Privacy DSR Assistant",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/dpia-generator/",
+     "name": "DPIA Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/regulatory-change-radar/",
+     "name": "Regulatory Change Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/policy-change-tracker/",
+     "name": "Policy Change Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/audit-readiness-copilot/",
+     "name": "Audit Readiness Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/compliance-policy-writer/",
+     "name": "Compliance Policy Writer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/policy-attestation-tracker/",
+     "name": "Policy Attestation Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-compliance-guardian/",
+     "name": "AI Compliance Guardian",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-dpa-checker/",
+     "name": "Vendor DPA Checker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-risk-screener/",
+     "name": "Vendor Risk Screener",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-risk-scorecard/",
+     "name": "Vendor Risk Scorecard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/contract-clause-extractor/",
+     "name": "Contract Clause Extractor",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept25-revops",
+  "file": "app-network-sept25-revops.html",
+  "titles": {
+   "en": "From proposals to payment",
+   "pt": "Da proposta ao pagamento",
+   "es": "De la propuesta al pago",
+   "fr": "De la proposition au paiement",
+   "de": "Vom Angebot zur Zahlung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/proposal-writer-ai/",
+     "name": "Proposal Writer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/pipeline-forecast-ai/",
+     "name": "Pipeline Forecast AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/deal-desk-copilot/",
+     "name": "Deal Desk Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/quote-to-cash-accelerator/",
+     "name": "Quote-to-Cash Accelerator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ar-collections-prioritizer/",
+     "name": "AR Collections Prioritizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/sales-call-analyzer/",
+     "name": "Sales Call Analyzer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/contract-redline-copilot/",
+     "name": "Contract Redline Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/newsletter-growth-copilot/",
+     "name": "Newsletter Growth Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/social-listening-radar/",
+     "name": "Social Listening Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/inventory-forecast-ai/",
+     "name": "Inventory Forecast AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/demand-sensing-hub/",
+     "name": "Demand Sensing Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/freight-rate-scout/",
+     "name": "Freight Rate Scout",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-contract-validator/",
+     "name": "Data Contract Validator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/policy-attestation-tracker/",
+     "name": "Policy Attestation Tracker",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept26-batch53",
+  "file": "app-network-sept26-batch53.html",
+  "titles": {
+   "en": "Sales forecasts and renewals",
+   "pt": "Previsões de vendas e renovações",
+   "es": "Previsiones de ventas y renovaciones",
+   "fr": "Prévisions de ventes et renouvellements",
+   "de": "Vertriebsprognosen und Verlängerungen"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/pipeline-risk-radar/",
+     "name": "Pipeline Risk Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/renewal-upsell-radar/",
+     "name": "Renewal & Upsell Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/deal-coach-ai/",
+     "name": "Deal Coach AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/forecast-accuracy-ai/",
+     "name": "Forecast Accuracy AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/outbound-sequencer-ai/",
+     "name": "Outbound Sequencer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/win-loss-analyzer-ai/",
+     "name": "Win/Loss Analyzer AI",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept26-data-observability",
+  "file": "app-network-sept26-data-observability.html",
+  "titles": {
+   "en": "Data monitoring and reporting",
+   "pt": "Monitoramento de dados e relatórios",
+   "es": "Supervisión de datos e informes",
+   "fr": "Suivi des données et rapports",
+   "de": "Datenüberwachung und Berichte"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/data-quality-watchdog/",
+     "name": "Data Quality Watchdog",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/etl-pipeline-monitor/",
+     "name": "ETL Pipeline Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/metric-anomaly-alerter/",
+     "name": "Metric Anomaly Alerter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-catalog-copilot/",
+     "name": "Data Catalog Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/dashboard-insight-narrator/",
+     "name": "Dashboard Insight Narrator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-data-analyst/",
+     "name": "Zion AI Data Analyst",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/synthetic-data-lab/",
+     "name": "Generate sample support tickets",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-drift-detector/",
+     "name": "Zion AI Drift Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-insight-dashboard/",
+     "name": "Zion Insight Dashboard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/api-health-probe/",
+     "name": "API Health Probe",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-eval-harness/",
+     "name": "AI Eval Harness",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/data-contract-validator/",
+     "name": "Data Contract Validator",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept26-microapps",
+  "file": "app-network-sept26-microapps.html",
+  "titles": {
+   "en": "Small tools for individual tasks",
+   "pt": "Ferramentas para tarefas específicas",
+   "es": "Herramientas para tareas concretas",
+   "fr": "Outils dédiés à une tâche",
+   "de": "Werkzeuge für einzelne Aufgaben"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-agent-fleet/",
+     "name": "AI Agent Fleet",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-agent-swarm/",
+     "name": "AI Agent Swarm",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-agent-swarm-v2/",
+     "name": "Agent Swarm V2",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-agent-workflow/",
+     "name": "AI Agent Workflow",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-ai-safety/",
+     "name": "AI Safety Guardrails",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-arbitrage-finder/",
+     "name": "AI Arbitrage Finder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-audio-engine/",
+     "name": "AI Audio Engine",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-audio-transcriber/",
+     "name": "Audio Transcriber",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-audit-logger/",
+     "name": "AI Audit Logger",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-automation-builder/",
+     "name": "Automation Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-avatar-generator/",
+     "name": "AI Avatar Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-benchmark-lab/",
+     "name": "AI Benchmark Lab",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-benchmark-tracker/",
+     "name": "AI Benchmark Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-blockchain-ai/",
+     "name": "Blockchain AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-book-keeper/",
+     "name": "AI Book Keeper",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-capacity-planner/",
+     "name": "AI Capacity Planner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-caption-generator/",
+     "name": "AI Caption Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-caption-optimizer/",
+     "name": "Caption Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-carbon-tracker/",
+     "name": "AI Carbon Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-chart-builder/",
+     "name": "AI Chart Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-cloud-optimizer/",
+     "name": "AI Cloud Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-cluster-manager/",
+     "name": "AI Cluster Manager",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-coach/",
+     "name": "AI Coach",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-code-formatter/",
+     "name": "AI Code Formatter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-code-migration/",
+     "name": "AI Code Migration",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-compute-optimizer/",
+     "name": "AI Compute Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-content-translator/",
+     "name": "AI Content Translator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-crypto-arbitrage/",
+     "name": "AI Crypto Arbitrage",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-crypto-tracker/",
+     "name": "AI Crypto Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-data-labeling/",
+     "name": "AI Data Labeling",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-data-pipeline/",
+     "name": "AI Data Pipeline",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-data-validator/",
+     "name": "AI Data Validator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-data-viz/",
+     "name": "AI Data Visualization",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-deep-research/",
+     "name": "AI Deep Research",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-deepfake-detector/",
+     "name": "AI Deepfake Detector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-document-classifier/",
+     "name": "AI Document Classifier",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-document-search/",
+     "name": "AI Document Search",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-document-summarizer/",
+     "name": "AI Document Summarizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-e-commerce/",
+     "name": "AI E-Commerce Platform",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-ecommerce-optimizer/",
+     "name": "AI E-commerce Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-edge-deployer/",
+     "name": "AI Edge Deployer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-education-platform/",
+     "name": "AI Education Platform",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-email-classifier/",
+     "name": "AI Email Classifier",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-fraud-prevention/",
+     "name": "AI Fraud Prevention",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-governance-dashboard/",
+     "name": "AI Governance Dashboard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-hyperparameter-tuner/",
+     "name": "AI Hyperparameter Tuner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-image-editor/",
+     "name": "AI Image Editor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-image-generator/",
+     "name": "AI Image Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-infrastructure-monitor/",
+     "name": "AI Infrastructure Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-legal-advisor/",
+     "name": "AI Legal Advisor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-ml-pipeline/",
+     "name": "AI ML Pipeline Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-project-tracker/",
+     "name": "AI Project Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-prompt-engineer/",
+     "name": "AI Prompt Engineer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-real-estate-valuer/",
+     "name": "AI Real Estate Valuer",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sept26-verticals",
+  "file": "app-network-sept26-verticals.html",
+  "titles": {
+   "en": "Industry-specific tools",
+   "pt": "Ferramentas por setor",
+   "es": "Herramientas por sector",
+   "fr": "Outils par secteur",
+   "de": "Branchenspezifische Werkzeuge"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ai-education-suite/",
+     "name": "AI Education Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-pharma-suite/",
+     "name": "AI Pharma Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-media-entertainment-hub/",
+     "name": "AI Media & Entertainment Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-energy-utilities-suite/",
+     "name": "AI Energy & Utilities Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-transportation-suite/",
+     "name": "AI Transportation Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-construction-suite/",
+     "name": "AI Construction Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-agriculture-platform/",
+     "name": "AI Agriculture Platform",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-nonprofit-hub/",
+     "name": "AI Nonprofit Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-hospitality-suite/",
+     "name": "AI Hospitality Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-real-estate-hub/",
+     "name": "AI Real Estate Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-insurance-suite/",
+     "name": "AI Insurance Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-gov-services-platform/",
+     "name": "AI Gov Services Platform",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-logistics-suite/",
+     "name": "AI Logistics & Transportation Suite",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-retail-suite/",
+     "name": "AI Retail & E-commerce Suite",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "spotlight",
+  "file": "app-network-spotlight.html",
+  "titles": {
+   "en": "Operations and engineering highlights",
+   "pt": "Destaques de operações e engenharia",
+   "es": "Selección de operaciones e ingeniería",
+   "fr": "Sélection pour les opérations et l’ingénierie",
+   "de": "Auswahl für Betrieb und Entwicklung"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/ci-failure-doctor/",
+     "name": "CI Failure Doctor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/terraform-cost-guard/",
+     "name": "Terraform Cost Guard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/k8s-rightsizer-ai/",
+     "name": "K8s Rightsizer AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/incident-timeline-builder/",
+     "name": "Incident Timeline Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/api-deprecation-tracker/",
+     "name": "API Deprecation Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/runbook-executor-ai/",
+     "name": "Runbook Executor AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/growth-experiment-hub/",
+     "name": "Growth Experiment Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ad-creative-generator/",
+     "name": "Ad Creative Generator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/seo-keyword-cluster-ai/",
+     "name": "SEO Keyword Cluster AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/social-scheduler-ai/",
+     "name": "Social Scheduler AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/email-subject-optimizer/",
+     "name": "Email Subject Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/marketing-budget-allocator/",
+     "name": "Marketing Budget Allocator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/esg-report-builder/",
+     "name": "ESG Report Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/carbon-accounting-hub/",
+     "name": "Carbon Accounting Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/climate-risk-assessor/",
+     "name": "Climate Risk Assessor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/green-procurement-copilot/",
+     "name": "Green Procurement Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/circular-economy-tracker/",
+     "name": "Circular Economy Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/esg-data-collector/",
+     "name": "ESG Data Collector",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/travel-risk-monitor/",
+     "name": "Travel Risk Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/restaurant-waste-reducer/",
+     "name": "Restaurant Waste Reducer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/hotel-revenue-pilot/",
+     "name": "Hotel Revenue Pilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/guest-experience-ai/",
+     "name": "Guest Experience AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/itinerary-builder-ai/",
+     "name": "Itinerary Builder AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/event-demand-forecaster/",
+     "name": "Event Demand Forecaster",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "wave2-sept23",
+  "file": "app-network-wave2-sept23.html",
+  "titles": {
+   "en": "Customer relationships and service",
+   "pt": "Relacionamento e atendimento ao cliente",
+   "es": "Relación y atención al cliente",
+   "fr": "Relation client et assistance",
+   "de": "Kundenbeziehungen und Service"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/churn-risk-radar/",
+     "name": "Churn Risk Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/customer-health-scorer/",
+     "name": "Customer Health Scorer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/nps-insight-engine/",
+     "name": "NPS Insight Engine",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/upsell-signal-scout/",
+     "name": "Upsell Signal Scout",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/onboarding-journey-tracker/",
+     "name": "Onboarding Journey Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/support-sentiment-monitor/",
+     "name": "Support Sentiment Monitor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/voice-of-customer-hub/",
+     "name": "Voice of Customer Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/support-deflection-analyzer/",
+     "name": "Support Deflection Analyzer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-sales-email-copilot/",
+     "name": "AI Sales Email Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/proposal-builder-ai/",
+     "name": "Proposal Builder AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/content-roi-dashboard/",
+     "name": "Content ROI Dashboard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/seo-content-optimizer/",
+     "name": "SEO Content Optimizer",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/sla-risk-forecaster/",
+     "name": "SLA Risk Forecaster",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/sla-forecast-guardian/",
+     "name": "SLA Forecast Guardian",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/sla-breach-predictor/",
+     "name": "SLA Breach Predictor",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/uptime-status-hub/",
+     "name": "Uptime Status Hub",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/incident-comms-writer/",
+     "name": "Draft an incident update",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/patch-priority-radar/",
+     "name": "Patch Priority Radar",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/security-awareness-coach/",
+     "name": "Practise reporting an unusual request",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-risk-scorecard/",
+     "name": "Vendor Risk Scorecard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/vendor-questionnaire-autopilot/",
+     "name": "Vendor Questionnaire Autopilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/accessibility-statement-gen/",
+     "name": "Accessibility Statement Gen",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/expense-audit-ai/",
+     "name": "Expense Audit AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/cloud-budget-guard/",
+     "name": "Cloud Budget Guard",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/license-renewal-planner/",
+     "name": "License Renewal Planner",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/it-asset-lifecycle-tracker/",
+     "name": "IT Asset Lifecycle Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/contract-obligation-tracker/",
+     "name": "Contract Obligation Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/shipping-delay-alerter/",
+     "name": "Shipping Delay Alerter",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/returns-optimization-ai/",
+     "name": "Returns Optimization AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/knowledge-base-copilot/",
+     "name": "Knowledge Base Copilot",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/knowledge-gap-finder/",
+     "name": "Knowledge Gap Finder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/ai-meeting-notes-copilot/",
+     "name": "AI Meeting Notes Copilot: local recap",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/employee-engagement-pulse/",
+     "name": "Employee Engagement Pulse",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/onboarding-buddy-ai/",
+     "name": "Onboarding Buddy AI",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-dispatch-orchestrator/",
+     "name": "Zion AI Dispatch Orchestrator",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/zion-ai-ticket-sentinel/",
+     "name": "Ticket triage",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/quote-builder-ai/",
+     "name": "Quote Builder AI",
+     "lang": "en"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guide-batch68-sept28",
+  "file": "zion-app-network/app-network-batch68-sept28.html",
+  "titles": {
+   "en": "Emissions, energy and reporting",
+   "pt": "Emissões, energia e relatórios",
+   "es": "Emisiones, energía e informes",
+   "fr": "Émissions, énergie et rapports",
+   "de": "Emissionen, Energie und Berichte"
+  },
+  "projects": [
+   {
+    "base": {
+     "url": "/carbon-footprint-tracker/",
+     "name": "Carbon Footprint Tracker",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/esg-report-builder/",
+     "name": "ESG Report Builder",
+     "lang": "en"
+    }
+   },
+   {
+    "base": {
+     "url": "/energy-optimizer-ai/",
+     "name": "Energy Optimizer AI",
+     "lang": "en"
+    }
+   }
+  ]
+ }
+]

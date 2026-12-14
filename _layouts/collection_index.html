@@ -1,0 +1,66 @@
+{% assign codes = 'en,pt,es,fr,de' | split: ',' %}
+{% assign data = site.data.collection_index %}
+{% assign ui = site.data.guide-ui[page.locale] %}
+{% assign base = '/zion-app-network/collections-' %}
+<!doctype html>
+<html lang="{{ page.lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} | Zion Tech Group</title>
+<meta name="description" content="{{ page.summary | escape }}">
+<link rel="canonical" href="https://ziontechgroup.com{{ base }}{{ page.locale }}.html">
+{% for code in codes %}<link rel="alternate" hreflang="{{ site.data.guide-ui[code].lang }}" href="https://ziontechgroup.com{{ base }}{{ code }}.html">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com{{ base }}en.html">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<script defer src="/zion-app-network/assets/collection-index.js"></script>
+<style>
+[hidden]{display:none!important}
+.hero{padding:2rem 0 .5rem}
+.filter{margin:1rem 0 1.5rem;padding:1.2rem;background:#111d31;border:1px solid #465979;border-radius:1rem}
+.filter label{display:block;font-weight:700;margin-bottom:.5rem}
+.filter div{display:flex;gap:.65rem;flex-wrap:wrap}
+.filter input,.filter button{font:inherit;border-radius:.55rem;padding:.65rem .9rem;border:1px solid #779abb;min-height:44px}
+.filter input{background:#0b1426;color:white;flex:1 1 16rem;min-width:0;max-width:100%}
+.filter button{font-weight:700;color:#08202b;background:#67e8f9;cursor:pointer}
+.filter output{display:block;color:#c4d6ec;margin-top:.7rem}
+.filter :focus-visible{outline:3px solid #fde68a;outline-offset:3px}
+#collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,29rem),1fr));gap:1rem;margin-top:1rem;align-items:start}
+#collections article:target{outline:3px solid var(--accent);outline-offset:2px}
+#collections h2{font-size:1.35rem;margin-bottom:.4rem}
+#collections h2 a{color:var(--text);text-decoration-color:#526885}
+#collections ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.4rem}
+#collections li a{min-height:44px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:.35rem;padding:.45rem .6rem;background:#081427;border-radius:.5rem}
+#collections li small{flex:none;white-space:nowrap;font:600 .75rem system-ui;color:#c4b5fd}
+#collections .card-links{margin-top:.35rem}
+#collections .ref{font-size:.9rem;color:#b3cbe8}
+</style></head>
+<body><a class="skip" href="#main">{{ ui.skip | escape }}</a>
+<header><div class="wrap top"><a class="brand" href="/{{ page.locale }}/">Zion Tech Group</a>
+<nav aria-label="{{ ui.directory | escape }}"><a href="/zion-app-network/{{ page.entrance }}">{{ ui.directory | escape }}</a><a href="{{ page.catalog }}">{{ ui.catalog | escape }}</a><a href="{{ page.discovery }}">{{ ui.discovery | escape }}</a></nav></div>
+<nav class="wrap languages" aria-label="{{ ui.languages | escape }}">
+{% for code in codes %}{% assign lang = site.data.guide-ui[code] %}<a href="{{ base }}{{ code }}.html" lang="{{ lang.lang }}" hreflang="{{ lang.lang }}"{% if code == page.locale %} aria-current="page"{% endif %}>{{ lang.name }}</a>
+{% endfor %}</nav></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="hero"><p class="eyebrow">Zion · {{ page.period | escape }}</p><h1>{{ page.title | escape }}</h1>
+<p class="lead">{{ page.summary | escape }}</p></section>
+<div class="filter" role="search" hidden>
+<label for="term">{{ page.find | escape }}</label>
+<div><input id="term" type="search" autocomplete="off" aria-controls="collections"><button type="button">{{ page.clear | escape }}</button></div>
+<output for="term" aria-live="polite" data-count="{{ page.results | escape }}" data-none="{{ page.none | escape }}"></output>
+</div>
+<nav class="actions" aria-label="{{ ui.resources | escape }}"><a class="button" href="/zion-app-network/app-network-batch49-sept26{{ page.suffix }}.html">{{ page.visit | escape }}</a><a href="{{ page.catalog }}#catalog-find">{{ ui.catalog | escape }}</a></nav>
+<div id="collections">
+{% for entry in data %}
+<article class="card" id="{{ entry.id }}">
+<h2><a href="#{{ entry.id }}">{{ entry.titles[page.locale] | escape }}</a></h2>
+{% if entry.projects.size > 0 %}<ul>
+{% for item in entry.projects %}{% assign dest = item[page.locale] | default: item.base %}
+<li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>{{ dest.name | escape }}</span><small>{{ dest.lang | split: '-' | first | upcase }}</small></a></li>
+{% endfor %}</ul>{% endif %}
+<div class="card-links"><a class="ref" href="/zion-app-network/{{ entry.file | escape }}" hreflang="en">{{ page.original | escape }} · EN</a>
+{% if entry.portuguese %}<a class="ref" href="/zion-app-network/{{ entry.portuguese | escape }}" hreflang="pt-BR">{{ page.original | escape }} · PT</a>{% endif %}
+<a class="ref" href="#main">{{ page.top | escape }}</a></div></article>
+{% endfor %}
+</div></main>
+<footer><div class="wrap"><p>{{ page.notice | escape }}</p>
+<nav aria-label="{{ ui.related | escape }}"><a href="/zion-app-network/CATALOG-NAVIGATION.html">{{ page.legacy | escape }}</a><a href="{{ page.discovery }}">{{ ui.discovery | escape }}</a></nav></div></footer>
+</body></html>
