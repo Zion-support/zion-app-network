@@ -109,7 +109,8 @@
       "sim_team": "/zion-app-network/app-network-batch55-sept27.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27.html",
-      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026.html"
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026.html",
+      "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example"
     },
     "pt": {
       "home": "/pt/",
@@ -157,7 +158,8 @@
       "sim_team": "/zion-app-network/app-network-batch55-sept27-pt.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-pt.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html",
-      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html"
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html",
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example"
     },
     "es": {
       "home": "/es/",
@@ -205,7 +207,8 @@
       "sim_team": "/zion-app-network/app-network-batch55-sept27-es.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-es.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html",
-      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-es.html"
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-es.html",
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example"
     },
     "fr": {
       "home": "/fr/",
@@ -253,7 +256,8 @@
       "sim_team": "/zion-app-network/app-network-batch55-sept27-fr.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-fr.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html",
-      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-fr.html"
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-fr.html",
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example"
     },
     "de": {
       "home": "/de/",
@@ -301,7 +305,8 @@
       "sim_team": "/zion-app-network/app-network-batch55-sept27-de.html",
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-de.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html",
-      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-de.html"
+      "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-de.html",
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example"
     }
   },
   "locales": {
@@ -468,10 +473,10 @@
         {
           "id": "field-visit-handoff-2026",
           "heading_id": "field-visit-handoff-title",
-          "route": "handoff",
+          "route": "scope_change",
           "title": "Field visit handoff",
-          "description": "Check the agreed scope, access window, technician and parts. Before booking, buying or dispatching, obtain written client acceptance of the scope and price, the matching purchase order (PO), and separate operational clearance from Zion.",
-          "label": "Prepare the handoff"
+          "description": "Review the agreed scope, access window, technician and parts. Use a fictional extra-outlet request to document a scope change, obtain a revised quote and reconcile written client approval, the matching PO and Zion's operational release.",
+          "label": "Review the scope-change example"
         },
         {
           "id": "field-service-completion-pack",
@@ -798,10 +803,10 @@
         {
           "id": "field-visit-handoff-2026",
           "heading_id": "field-visit-handoff-title",
-          "route": "handoff",
+          "route": "scope_change",
           "title": "Passagem de visita técnica",
-          "description": "Confira escopo acordado, janela de acesso, técnico e peças. Antes de reservar, comprar ou despachar, obtenha o aceite escrito do cliente para o escopo e o preço, o pedido de compra (PO) correspondente e a liberação operacional separada da Zion.",
-          "label": "Preparar a passagem da visita"
+          "description": "Confira escopo, janela de acesso, técnico e peças. Use o pedido fictício de um ponto de rede extra para registrar a mudança, obter uma cotação revisada e conciliar o aceite escrito do cliente, o PO correspondente e a liberação operacional da Zion.",
+          "label": "Veja o exemplo de mudança de escopo"
         },
         {
           "id": "field-service-completion-pack",
@@ -1128,10 +1133,10 @@
         {
           "id": "field-visit-handoff-2026",
           "heading_id": "field-visit-handoff-title",
-          "route": "handoff",
+          "route": "scope_change",
           "title": "Traspaso de visita técnica",
-          "description": "Revise el alcance acordado, la ventana de acceso, el técnico y las piezas. Antes de reservar, comprar o movilizar al personal, obtenga la aceptación escrita del cliente del alcance y del precio, la orden de compra (PO) correspondiente y la autorización operativa de Zion por separado.",
-          "label": "Preparar el traspaso"
+          "description": "Revise el alcance, la ventana de acceso, el técnico y las piezas. Use una solicitud ficticia de una toma adicional para documentar el cambio, obtener un presupuesto revisado y conciliar la aceptación escrita del cliente, el PO y la autorización operativa de Zion.",
+          "label": "Vea el ejemplo de cambio de alcance"
         },
         {
           "id": "field-service-completion-pack",
@@ -1458,10 +1463,10 @@
         {
           "id": "field-visit-handoff-2026",
           "heading_id": "field-visit-handoff-title",
-          "route": "handoff",
+          "route": "scope_change",
           "title": "Préparation d’une visite technique",
-          "description": "Vérifiez le périmètre convenu, le créneau d’accès, le technicien et les pièces. Avant de réserver, d’acheter ou de mobiliser un technicien, obtenez l’accord écrit du client sur le périmètre et le prix, le bon de commande (PO) correspondant et la validation opérationnelle distincte de Zion.",
-          "label": "Préparer la transmission"
+          "description": "Vérifiez le périmètre, le créneau d'accès, le technicien et les pièces. Une demande fictive de prise supplémentaire montre comment consigner le changement, obtenir un devis révisé et rapprocher l'accord écrit du client, le PO et l'autorisation opérationnelle de Zion.",
+          "label": "Voir l'exemple de changement de périmètre"
         },
         {
           "id": "field-service-completion-pack",
@@ -1788,10 +1793,10 @@
         {
           "id": "field-visit-handoff-2026",
           "heading_id": "field-visit-handoff-title",
-          "route": "handoff",
+          "route": "scope_change",
           "title": "Übergabe eines Technikereinsatzes",
-          "description": "Prüfen Sie den vereinbarten Umfang, das Zugangsfenster, den Techniker und die Ersatzteile. Holen Sie vor jeder Reservierung, jedem Einkauf oder jeder Entsendung die schriftliche Zustimmung des Kunden zu Umfang und Preis, die dazugehörige Bestellung (PO) und die gesonderte operative Freigabe von Zion ein.",
-          "label": "Einsatzübergabe vorbereiten"
+          "description": "Prüfen Sie Umfang, Zugangsfenster, Techniker und Ersatzteile. Eine fiktive Zusatzanfrage für eine Netzwerkdose zeigt, wie Sie die Änderung dokumentieren, ein neues Angebot einholen und Kundenzustimmung, passende PO und operative Zion-Freigabe abgleichen.",
+          "label": "Beispiel zur Umfangsänderung ansehen"
         },
         {
           "id": "field-service-completion-pack",
