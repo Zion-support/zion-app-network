@@ -1290,27 +1290,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links, [{"href": href, "hreflang": lang}])
         self.assertEqual(page.find("form"), [])
 
-    def test_pilot_planner_directory_labels_the_available_portuguese_tool(self):
+    def test_pilot_planner_directory_opens_the_matching_tool(self):
         html = (ROOT / "pilot-planner-languages.html").read_text(encoding="utf-8")
         labels = {
-            "en": "Plan a reversible 30-day pilot (in Portuguese)",
-            "pt-BR": "Planejar um piloto reversível de 30 dias (em português)",
-            "es": "Planificar un piloto reversible de 30 días (en portugués)",
-            "fr": "Planifier un pilote réversible de 30 jours (en portugais)",
-            "de": "Einen reversiblen 30-Tage-Piloten planen (auf Portugiesisch)",
+            "en": "Plan a 30-day pilot",
+            "pt-BR": "Planeje um piloto de 30 dias",
+            "es": "Planifica un piloto de 30 días",
+            "fr": "Préparez un pilote de 30 jours",
+            "de": "Pilotprojekt für 30 Tage planen",
         }
         for lang, label in labels.items():
             with self.subTest(locale=lang):
                 block = re.search(rf'<section\b[^>]*\blang="{lang}"[^>]*>(.*?)</section>', html, re.S)
                 self.assertIsNotNone(block)
                 self.assertEqual(Page(block[1]).find("a")[0],
-                                 {"href": "/automation-pilot-planner/", "hreflang": "pt-BR"})
+                                 {"href": ("" if lang == "pt-BR" else f"/{lang}") + "/automation-pilot-planner/", "hreflang": lang})
                 link_text = re.search(r'<a\b[^>]*>([^<]+)</a>', block[1])
                 self.assertIsNotNone(link_text)
                 self.assertEqual(link_text[1], label)
         description = next(meta["content"] for meta in Page(html).find("meta")
                            if meta.get("name") == "description")
-        self.assertIn("planner in Portuguese", description)
+        self.assertIn("English, Portuguese, Spanish, French or German", description)
+        self.assertNotIn("only in Portuguese", html)
 
     def test_pilot_planner_directory_links_to_a_localized_worked_stop_decision(self):
         html = (ROOT / "pilot-planner-languages.html").read_text(encoding="utf-8")
@@ -1325,7 +1326,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = f"/zion-app-network/{target}#pilot-acceptance-example"
                 links = Page(block[1]).find("a")
                 self.assertEqual([link.get("href") for link in links], [
-                    "/automation-pilot-planner/",
+                    f"{discovery_prefix}/automation-pilot-planner/",
                     f"{discovery_prefix}/discovery/#dq",
                     f"/apps/field-service-evidence-guide{evidence_suffix}.html",
                     href,
@@ -1726,7 +1727,8 @@ class LocalizedGuideTests(unittest.TestCase):
                          if first_win in card.split('</article>', 1)[0]]
                 self.assertEqual(len(cards), 1)
                 self.assertEqual([link['href'] for link in Page(cards[0]).find('a')],
-                                 [first_win, scorecard, route])
+                                 [first_win, ('/' if locale == 'pt' else f'/{locale}/') + 'automation-pilot-planner/',
+                                  scorecard, route])
                 self.assertEqual([link['href'] for link in Page(home).find('a')].count(route), 1)
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], language['lang'])

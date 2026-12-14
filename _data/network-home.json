@@ -99,7 +99,8 @@
       "field_apps": "/apps-network/#field",
       "visit_brief": "/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/zion-ai-spare-parts-matcher/#task-example",
-      "return_record": "/zion-ai-rma-tracker/#task-example"
+      "return_record": "/zion-ai-rma-tracker/#task-example",
+      "pilot_planner": "/en/automation-pilot-planner/"
     },
     "pt": {
       "home": "/pt/",
@@ -137,7 +138,8 @@
       "field_apps": "/pt/apps-network/#field",
       "visit_brief": "/pt/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/pt/zion-ai-spare-parts-matcher/#task-example",
-      "return_record": "/pt/zion-ai-rma-tracker/#task-example"
+      "return_record": "/pt/zion-ai-rma-tracker/#task-example",
+      "pilot_planner": "/automation-pilot-planner/"
     },
     "es": {
       "home": "/es/",
@@ -175,7 +177,8 @@
       "field_apps": "/es/apps-network/#field",
       "visit_brief": "/es/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/es/zion-ai-spare-parts-matcher/#task-example",
-      "return_record": "/es/zion-ai-rma-tracker/#task-example"
+      "return_record": "/es/zion-ai-rma-tracker/#task-example",
+      "pilot_planner": "/es/automation-pilot-planner/"
     },
     "fr": {
       "home": "/fr/",
@@ -213,7 +216,8 @@
       "field_apps": "/fr/apps-network/#field",
       "visit_brief": "/fr/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/fr/zion-ai-spare-parts-matcher/#task-example",
-      "return_record": "/fr/zion-ai-rma-tracker/#task-example"
+      "return_record": "/fr/zion-ai-rma-tracker/#task-example",
+      "pilot_planner": "/fr/automation-pilot-planner/"
     },
     "de": {
       "home": "/de/",
@@ -251,7 +255,8 @@
       "field_apps": "/de/apps-network/#field",
       "visit_brief": "/de/zion-ai-site-survey-brief/#task-example",
       "spare_part": "/de/zion-ai-spare-parts-matcher/#task-example",
-      "return_record": "/de/zion-ai-rma-tracker/#task-example"
+      "return_record": "/de/zion-ai-rma-tracker/#task-example",
+      "pilot_planner": "/de/automation-pilot-planner/"
     }
   },
   "locales": {
@@ -330,11 +335,15 @@
         },
         {
           "title": "A measurable AI pilot",
-          "description": "Choose a process, define a baseline and agree on a small experiment with a named reviewer.",
+          "description": "Try 20 sample tickets. Set a target of 10 minutes instead of 15 per ticket and stop if an urgent case is missed. Download a plan your team can review.",
           "links": [
             {
               "route": "first_win",
               "label": "Plan the first measured result"
+            },
+            {
+              "route": "pilot_planner",
+              "label": "Plan a 30-day pilot"
             },
             {
               "route": "scorecard",
@@ -606,11 +615,15 @@
         },
         {
           "title": "Um piloto de IA mensurável",
-          "description": "Escolha um processo, defina a situação inicial e combine um experimento pequeno com uma pessoa responsável pela revisão.",
+          "description": "Teste a triagem com 20 chamados fictícios. A meta é passar de 15 para 10 minutos por chamado. Se uma urgência passar despercebida, interrompa o teste. Baixe o plano para revisar com a equipe.",
           "links": [
             {
               "route": "first_win",
               "label": "Planejar o primeiro resultado mensurável"
+            },
+            {
+              "route": "pilot_planner",
+              "label": "Planeje um piloto de 30 dias"
             },
             {
               "route": "scorecard",
@@ -882,11 +895,15 @@
         },
         {
           "title": "Un piloto de IA medible",
-          "description": "Elija un proceso, defina una referencia inicial y acuerde un experimento pequeño con una persona responsable de revisarlo.",
+          "description": "Prueba con 20 avisos ficticios. La meta es pasar de 15 a 10 minutos por aviso. Detén la prueba si se pasa por alto una urgencia. Descarga el plan para revisarlo con tu equipo.",
           "links": [
             {
               "route": "first_win",
               "label": "Planificar el primer resultado medible"
+            },
+            {
+              "route": "pilot_planner",
+              "label": "Planifica un piloto de 30 días"
             },
             {
               "route": "scorecard",
@@ -1158,11 +1175,15 @@
         },
         {
           "title": "Un pilote IA mesurable",
-          "description": "Choisissez un processus, définissez une référence initiale et convenez d’une petite expérimentation avec une personne chargée de la revue.",
+          "description": "Testez le tri sur 20 demandes fictives. Visez 10 minutes par demande au lieu de 15. Arrêtez le test si une urgence passe inaperçue. Téléchargez le plan pour le relire en équipe.",
           "links": [
             {
               "route": "first_win",
               "label": "Planifier le premier résultat mesurable"
+            },
+            {
+              "route": "pilot_planner",
+              "label": "Préparez un pilote de 30 jours"
             },
             {
               "route": "scorecard",
@@ -1434,11 +1455,15 @@
         },
         {
           "title": "Einen messbaren KI-Piloten",
-          "description": "Wählen Sie einen Prozess, definieren Sie einen Ausgangswert und vereinbaren Sie einen kleinen Versuch mit einer benannten prüfenden Person.",
+          "description": "Testen Sie die Zuordnung mit 20 fiktiven Anfragen. Ziel sind 10 statt 15 Minuten pro Anfrage. Stoppen Sie den Test, wenn ein dringender Fall übersehen wird. Laden Sie den Plan zur Prüfung im Team herunter.",
           "links": [
             {
               "route": "first_win",
               "label": "Das erste messbare Ergebnis planen"
+            },
+            {
+              "route": "pilot_planner",
+              "label": "Pilotprojekt für 30 Tage planen"
             },
             {
               "route": "scorecard",
