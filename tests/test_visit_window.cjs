@@ -46,7 +46,7 @@ for (const { code, file } of data.languages) {
     assert.equal(result.span.textContent, copy.total.replace('{total}', 125).replace('{window}', 120));
     events.click();
     assert.equal(fields[3].value, '15');
-    const prefix = code === 'en' ? '' : '/' + code;
+    const prefix = '/' + code;
     const scenario = page.split('<aside class="visit-case"')[1].split('</aside>')[0];
     assert.match(scenario, /FS-24.*15.*30.*125.*120/);
     assert.deepEqual([...scenario.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
