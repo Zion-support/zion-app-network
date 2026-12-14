@@ -1,0 +1,1632 @@
+{
+  "guide-blog-october-2026-app-network": [
+    {
+      "en": [
+        "/en/cloud-cost-estimator/",
+        "Cloud cost estimator"
+      ],
+      "pt": [
+        "/pt/cloud-cost-estimator/",
+        "Estimador de custo de nuvem"
+      ],
+      "es": [
+        "/es/cloud-cost-estimator/",
+        "Estimador de coste de nube"
+      ],
+      "fr": [
+        "/fr/cloud-cost-estimator/",
+        "Estimateur de coût cloud"
+      ],
+      "de": [
+        "/de/cloud-cost-estimator/",
+        "Cloud-Kostenschätzer"
+      ]
+    },
+    {
+      "en": [
+        "/en/finops-estimator/",
+        "FinOps estimator"
+      ],
+      "pt": [
+        "/pt/finops-estimator/",
+        "Estimador FinOps"
+      ],
+      "es": [
+        "/es/finops-estimator/",
+        "Estimador FinOps"
+      ],
+      "fr": [
+        "/fr/finops-estimator/",
+        "Estimateur FinOps"
+      ],
+      "de": [
+        "/de/finops-estimator/",
+        "FinOps-Schätzer"
+      ]
+    },
+    {
+      "en": [
+        "/finops-suite/",
+        "FinOps Suite"
+      ],
+      "pt": [
+        "/pt/finops-suite/",
+        "Suite FinOps"
+      ],
+      "es": [
+        "/es/finops-suite/",
+        "Suite FinOps"
+      ],
+      "fr": [
+        "/fr/finops-suite/",
+        "Suite FinOps"
+      ],
+      "de": [
+        "/de/finops-suite/",
+        "FinOps-Suite"
+      ]
+    }
+  ],
+  "sept25-batch39": [
+    {
+      "en": [
+        "/cloud-waste/",
+        "Cloud waste"
+      ],
+      "pt": [
+        "/pt/cloud-waste/",
+        "Desperdício em nuvem"
+      ],
+      "es": [
+        "/es/cloud-waste/",
+        "Desperdicio en la nube"
+      ],
+      "fr": [
+        "/fr/cloud-waste/",
+        "Gaspillage cloud"
+      ],
+      "de": [
+        "/de/cloud-waste/",
+        "Cloud-Verschwendung"
+      ]
+    },
+    {
+      "en": [
+        "/en/finops-autopilot/",
+        "FinOps Autopilot"
+      ],
+      "pt": [
+        "/pt/finops-autopilot/",
+        "FinOps Autopilot"
+      ],
+      "es": [
+        "/es/finops-autopilot/",
+        "FinOps Autopilot"
+      ],
+      "fr": [
+        "/fr/finops-autopilot/",
+        "FinOps Autopilot"
+      ],
+      "de": [
+        "/de/finops-autopilot/",
+        "FinOps Autopilot"
+      ]
+    }
+  ],
+  "sept26-microapps": [
+    {
+      "en": [
+        "/roi-calc/",
+        "Manual workload cost calculator"
+      ],
+      "pt": [
+        "/pt/roi-calc/",
+        "Calculadora de custo do trabalho manual"
+      ],
+      "es": [
+        "/es/roi-calc/",
+        "Calculadora del coste del trabajo manual"
+      ],
+      "fr": [
+        "/fr/roi-calc/",
+        "Calculateur du coût du travail manuel"
+      ],
+      "de": [
+        "/de/roi-calc/",
+        "Rechner für manuelle Arbeitskosten"
+      ]
+    }
+  ],
+  "sept25-batch38": [
+    {
+      "en": [
+        "/token-cost/",
+        "Token cost"
+      ],
+      "pt": [
+        "/pt/token-cost/",
+        "Custo de tokens"
+      ],
+      "es": [
+        "/es/token-cost/",
+        "Costo de tokens"
+      ],
+      "fr": [
+        "/fr/token-cost/",
+        "Coût des jetons"
+      ],
+      "de": [
+        "/de/token-cost/",
+        "Token-Kosten"
+      ]
+    },
+    {
+      "en": [
+        "/en/llm-gateway/",
+        "LLM Gateway"
+      ],
+      "pt": [
+        "/pt/llm-gateway/",
+        "Gateway de LLM"
+      ],
+      "es": [
+        "/es/llm-gateway/",
+        "Gateway de LLM"
+      ],
+      "fr": [
+        "/fr/llm-gateway/",
+        "Passerelle LLM"
+      ],
+      "de": [
+        "/de/llm-gateway/",
+        "LLM-Gateway"
+      ]
+    }
+  ],
+  "batch53-sept26": [
+    {
+      "en": [
+        "/zion-ai-billing-harmonizer/",
+        "Zion AI Billing Harmonizer"
+      ],
+      "pt": [
+        "/pt/zion-ai-billing-harmonizer/",
+        "Harmonizador de Faturamento IA"
+      ],
+      "es": [
+        "/es/zion-ai-billing-harmonizer/",
+        "Armonizador de facturación IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-billing-harmonizer/",
+        "Harmoniseur de facturation IA"
+      ],
+      "de": [
+        "/de/zion-ai-billing-harmonizer/",
+        "KI-Abrechnungs-Harmonisierer"
+      ]
+    }
+  ],
+  "batch75-oct04": [
+    {
+      "en": [
+        "/zion-ai-payroll-cleaner/",
+        "Zion AI Payroll Cleaner"
+      ],
+      "pt": [
+        "/pt/zion-ai-payroll-cleaner/",
+        "Revisão da folha de pagamento com IA"
+      ],
+      "es": [
+        "/es/zion-ai-payroll-cleaner/",
+        "Limpiador de nómina IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-payroll-cleaner/",
+        "Nettoyeur de paie IA"
+      ],
+      "de": [
+        "/de/zion-ai-payroll-cleaner/",
+        "KI-Payroll-Bereiniger"
+      ]
+    },
+    {
+      "en": [
+        "/zion-ai-hours-tracker/",
+        "Zion AI Hours Tracker"
+      ],
+      "pt": [
+        "/pt/zion-ai-hours-tracker/",
+        "Registrador de Horas IA"
+      ],
+      "es": [
+        "/es/zion-ai-hours-tracker/",
+        "Registrador de horas IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-hours-tracker/",
+        "Suiveur d'heures IA"
+      ],
+      "de": [
+        "/de/zion-ai-hours-tracker/",
+        "KI-Stunden-Tracker"
+      ]
+    }
+  ],
+  "batch63-sept27": [
+    {
+      "en": [
+        "/zion-ai-sales-campaign-orbiter/",
+        "Zion AI Sales Campaign Orbiter"
+      ],
+      "pt": [
+        "/pt/zion-ai-sales-campaign-orbiter/",
+        "Orbitador de Campanhas de Vendas IA"
+      ],
+      "es": [
+        "/es/zion-ai-sales-campaign-orbiter/",
+        "Orbitador de campañas de ventas IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-sales-campaign-orbiter/",
+        "Orbiteur de campagnes commerciales IA"
+      ],
+      "de": [
+        "/de/zion-ai-sales-campaign-orbiter/",
+        "KI-Vertriebskampagnen-Orbiter"
+      ]
+    }
+  ],
+  "sept25-revops": [
+    {
+      "en": [
+        "/en/zion-invoice-genius/",
+        "Zion Invoice Genius"
+      ],
+      "pt": [
+        "/pt/zion-invoice-genius/",
+        "Gênio da Fatura Zion"
+      ],
+      "es": [
+        "/es/zion-invoice-genius/",
+        "Genio de la factura Zion"
+      ],
+      "fr": [
+        "/fr/zion-invoice-genius/",
+        "Génie de la facture Zion"
+      ],
+      "de": [
+        "/de/zion-invoice-genius/",
+        "Zion Rechnungs-Genie"
+      ]
+    },
+    {
+      "en": [
+        "/partner-marketplace/",
+        "AI Partner Marketplace"
+      ],
+      "pt": [
+        "/pt/partner-marketplace/",
+        "Mercado de Parceiros de IA"
+      ],
+      "es": [
+        "/es/partner-marketplace/",
+        "Mercado de Socios de IA"
+      ],
+      "fr": [
+        "/fr/partner-marketplace/",
+        "Marketplace de Partenaires IA"
+      ],
+      "de": [
+        "/de/partner-marketplace/",
+        "KI-Partneermarktplatz"
+      ]
+    }
+  ],
+  "sept26-batch53": [
+    {
+      "en": [
+        "/en/zion-ai-lead-scoring/",
+        "AI Lead Scoring"
+      ],
+      "pt": [
+        "/pt/zion-ai-lead-scoring/",
+        "Classificação de Leads IA"
+      ],
+      "es": [
+        "/es/zion-ai-lead-scoring/",
+        "Clasificación de Leads IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-lead-scoring/",
+        "Classification de Leads IA"
+      ],
+      "de": [
+        "/de/zion-ai-lead-scoring/",
+        "KI-Lead-Scoring"
+      ]
+    }
+  ],
+  "batch74-oct04": [
+    {
+      "en": [
+        "/ai-ticket-sentinel/",
+        "AI Ticket Sentinel"
+      ],
+      "pt": [
+        "/pt/ai-ticket-sentinel/",
+        "Sentinel de Tickets IA"
+      ],
+      "es": [
+        "/es/ai-ticket-sentinel/",
+        "Centinela de tickets IA"
+      ],
+      "fr": [
+        "/fr/ai-ticket-sentinel/",
+        "Sentinelle de tickets IA"
+      ],
+      "de": [
+        "/de/ai-ticket-sentinel/",
+        "KI-Ticket-Wächter"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-rma-tracker/",
+        "AI RMA Tracker"
+      ],
+      "pt": [
+        "/pt/zion-ai-rma-tracker/",
+        "Rastreador de RMA IA"
+      ],
+      "es": [
+        "/es/zion-ai-rma-tracker/",
+        "Rastreador de RMA IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-rma-tracker/",
+        "Suivi RMA IA"
+      ],
+      "de": [
+        "/de/zion-ai-rma-tracker/",
+        "KI-RMA-Tracker"
+      ]
+    }
+  ],
+  "spotlight": [
+    {
+      "en": [
+        "/change-risk/",
+        "Change risk"
+      ],
+      "pt": [
+        "/pt/change-risk/",
+        "Risco de mudança"
+      ],
+      "es": [
+        "/es/change-risk/",
+        "Riesgo de cambio"
+      ],
+      "fr": [
+        "/fr/change-risk/",
+        "Risque de changement"
+      ],
+      "de": [
+        "/de/change-risk/",
+        "Änderungsrisiko"
+      ]
+    }
+  ],
+  "batch50-sept26": [
+    {
+      "en": [
+        "/incident-cost/",
+        "Incident cost"
+      ],
+      "pt": [
+        "/pt/incident-cost/",
+        "Custo de incidente"
+      ],
+      "es": [
+        "/es/incident-cost/",
+        "Costo de incidente"
+      ],
+      "fr": [
+        "/fr/incident-cost/",
+        "Coût d'incident"
+      ],
+      "de": [
+        "/de/incident-cost/",
+        "Incident-Kosten"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-sla-breach-sentinel/",
+        "AI SLA Breach Sentinel"
+      ],
+      "pt": [
+        "/pt/zion-ai-sla-breach-sentinel/",
+        "Sentinel de Violação de SLA IA"
+      ],
+      "es": [
+        "/es/zion-ai-sla-breach-sentinel/",
+        "Centinela de incumplimiento de SLA IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-sla-breach-sentinel/",
+        "Sentinelle de violation de SLA IA"
+      ],
+      "de": [
+        "/de/zion-ai-sla-breach-sentinel/",
+        "KI-SLA-Verletzungs-Wächter"
+      ]
+    }
+  ],
+  "guide-batch91-showcase": [
+    {
+      "en": [
+        "/it-support-services/",
+        "IT Support Services"
+      ],
+      "pt": [
+        "/pt/it-support-services/",
+        "Serviços de Suporte de TI"
+      ],
+      "es": [
+        "/es/it-support-services/",
+        "Servicios de soporte de TI"
+      ],
+      "fr": [
+        "/fr/it-support-services/",
+        "Services de support IT"
+      ],
+      "de": [
+        "/de/it-support-services/",
+        "IT-Support-Services"
+      ]
+    }
+  ],
+  "batch64-sept27": [
+    {
+      "en": [
+        "/en/ops-runbook-ai/",
+        "Ops Runbook AI"
+      ],
+      "pt": [
+        "/pt/ops-runbook-ai/",
+        "Runbook de Ops IA"
+      ],
+      "es": [
+        "/es/ops-runbook-ai/",
+        "Runbook de ops IA"
+      ],
+      "fr": [
+        "/fr/ops-runbook-ai/",
+        "Runbook ops IA"
+      ],
+      "de": [
+        "/de/ops-runbook-ai/",
+        "Ops-Runbook KI"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-edge-ai-platform/",
+        "Edge AI Deployment Platform"
+      ],
+      "pt": [
+        "/pt/zion-edge-ai-platform/",
+        "Plataforma de Edge AI"
+      ],
+      "es": [
+        "/es/zion-edge-ai-platform/",
+        "Plataforma de Edge AI"
+      ],
+      "fr": [
+        "/fr/zion-edge-ai-platform/",
+        "Plateforme Edge IA"
+      ],
+      "de": [
+        "/de/zion-edge-ai-platform/",
+        "Edge-KI-Platform"
+      ]
+    }
+  ],
+  "batch91-oct05": [
+    {
+      "en": [
+        "/patch-window/",
+        "Patch window"
+      ],
+      "pt": [
+        "/pt/patch-window/",
+        "Janela de patch"
+      ],
+      "es": [
+        "/es/patch-window/",
+        "Ventana de parcheo"
+      ],
+      "fr": [
+        "/fr/patch-window/",
+        "Fenêtre de correctifs"
+      ],
+      "de": [
+        "/de/patch-window/",
+        "Patch-Fenster"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-site-survey-planner/",
+        "AI Site Survey Planner"
+      ],
+      "pt": [
+        "/pt/zion-ai-site-survey-planner/",
+        "Planejador de Vistoria IA"
+      ],
+      "es": [
+        "/es/zion-ai-site-survey-planner/",
+        "Planificador de inspección IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-site-survey-planner/",
+        "Planificateur de visite IA"
+      ],
+      "de": [
+        "/de/zion-ai-site-survey-planner/",
+        "KI-Begehungsplaner"
+      ]
+    }
+  ],
+  "batch59-sept27": [
+    {
+      "en": [
+        "/sla-calculator/",
+        "SLA downtime and credit calculator"
+      ],
+      "pt": [
+        "/pt/sla-calculator/",
+        "Calculadora de indisponibilidade e créditos de SLA"
+      ],
+      "es": [
+        "/es/sla-calculator/",
+        "Calculadora de inactividad y créditos de SLA"
+      ],
+      "fr": [
+        "/fr/sla-calculator/",
+        "Calculateur d’indisponibilité et de crédits SLA"
+      ],
+      "de": [
+        "/de/sla-calculator/",
+        "SLA-Ausfallzeit- und Gutschriftrechner"
+      ]
+    }
+  ],
+  "batch90-oct05": [
+    {
+      "en": [
+        "/en/zion-ai-chatbot-analytics/",
+        "Zion AI Chatbot Analytics"
+      ],
+      "pt": [
+        "/pt/zion-ai-chatbot-analytics/",
+        "Zion AI Chatbot Analytics"
+      ],
+      "es": [
+        "/es/zion-ai-chatbot-analytics/",
+        "Zion AI Chatbot Analytics"
+      ],
+      "fr": [
+        "/fr/zion-ai-chatbot-analytics/",
+        "Zion AI Chatbot Analytics"
+      ],
+      "de": [
+        "/de/zion-ai-chatbot-analytics/",
+        "Zion AI Chatbot Analytics"
+      ]
+    }
+  ],
+  "wave2-sept23": [
+    {
+      "en": [
+        "/en/zion-ai-help-desk/",
+        "Zion AI Help Desk"
+      ],
+      "pt": [
+        "/pt/zion-ai-help-desk/",
+        "Zion AI Help Desk"
+      ],
+      "es": [
+        "/es/zion-ai-help-desk/",
+        "Zion AI Help Desk"
+      ],
+      "fr": [
+        "/fr/zion-ai-help-desk/",
+        "Zion AI Help Desk"
+      ],
+      "de": [
+        "/de/zion-ai-help-desk/",
+        "Zion AI Help Desk"
+      ]
+    },
+    {
+      "en": [
+        "/en/ai-customer-support-pro/",
+        "AI Customer Support Pro"
+      ],
+      "pt": [
+        "/pt/ai-customer-support-pro/",
+        "Suporte ao Cliente IA Pro"
+      ],
+      "es": [
+        "/es/ai-customer-support-pro/",
+        "Soporte al cliente IA Pro"
+      ],
+      "fr": [
+        "/fr/ai-customer-support-pro/",
+        "Support client IA Pro"
+      ],
+      "de": [
+        "/de/ai-customer-support-pro/",
+        "KI-Kundensupport Pro"
+      ]
+    }
+  ],
+  "guide-govtech-sustainability-showcase": [
+    {
+      "en": [
+        "/en/zion-ai-incident-commander/",
+        "AI Incident Commander"
+      ],
+      "pt": [
+        "/pt/zion-ai-incident-commander/",
+        "Comandante de Incidentes IA"
+      ],
+      "es": [
+        "/es/zion-ai-incident-commander/",
+        "Comandante de incidentes IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-incident-commander/",
+        "Commandant d'incidents IA"
+      ],
+      "de": [
+        "/de/zion-ai-incident-commander/",
+        "KI-Incident-Commander"
+      ]
+    },
+    {
+      "en": [
+        "/ai-soc/",
+        "AI Security Operations Center"
+      ],
+      "pt": [
+        "/pt/ai-soc/",
+        "Centro de Operações de Segurança IA"
+      ],
+      "es": [
+        "/es/ai-soc/",
+        "Centro de Operaciones de Seguridad IA"
+      ],
+      "fr": [
+        "/fr/ai-soc/",
+        "Centre Opérations de Sécurité IA"
+      ],
+      "de": [
+        "/de/ai-soc/",
+        "KI-Sicherheitsoperationszentrum (SIOC)"
+      ]
+    }
+  ],
+  "batch55-sept27": [
+    {
+      "en": [
+        "/zion-ai-workforce-optimizer/",
+        "Zion AI Workforce Optimizer"
+      ],
+      "pt": [
+        "/pt/zion-ai-workforce-optimizer/",
+        "Otimizador de Força de Trabalho IA"
+      ],
+      "es": [
+        "/es/zion-ai-workforce-optimizer/",
+        "Optimizador de plantilla IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-workforce-optimizer/",
+        "Optimiseur de main-d'œuvre IA"
+      ],
+      "de": [
+        "/de/zion-ai-workforce-optimizer/",
+        "KI-Personal-Optimierer"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-field-dispatch-optimizer/",
+        "AI Field Dispatch Optimizer"
+      ],
+      "pt": [
+        "/pt/zion-ai-field-dispatch-optimizer/",
+        "Otimizador de Despacho de Campo IA"
+      ],
+      "es": [
+        "/es/zion-ai-field-dispatch-optimizer/",
+        "Optimizador de despacho de campo IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-field-dispatch-optimizer/",
+        "Affectation des techniciens par IA"
+      ],
+      "de": [
+        "/de/zion-ai-field-dispatch-optimizer/",
+        "KI-Einsatzplanung"
+      ]
+    }
+  ],
+  "guide-data-quantum-devops-showcase": [
+    {
+      "en": [
+        "/en/zion-performance-monitor/",
+        "Zion Performance Monitor"
+      ],
+      "pt": [
+        "/pt/zion-performance-monitor/",
+        "Monitor de Performance Zion"
+      ],
+      "es": [
+        "/es/zion-performance-monitor/",
+        "Monitor de rendimiento Zion"
+      ],
+      "fr": [
+        "/fr/zion-performance-monitor/",
+        "Moniteur de performance Zion"
+      ],
+      "de": [
+        "/de/zion-performance-monitor/",
+        "Zion Leistungsmonitor"
+      ]
+    }
+  ],
+  "guide-industry-suites-showcase": [
+    {
+      "en": [
+        "/en/zion-project-master/",
+        "Zion Project Master"
+      ],
+      "pt": [
+        "/pt/zion-project-master/",
+        "Mestre de Projetos Zion"
+      ],
+      "es": [
+        "/es/zion-project-master/",
+        "Máster de proyectos Zion"
+      ],
+      "fr": [
+        "/fr/zion-project-master/",
+        "Maître de projet Zion"
+      ],
+      "de": [
+        "/de/zion-project-master/",
+        "Zion Projekt-Meister"
+      ]
+    },
+    {
+      "en": [
+        "/en/discovery/",
+        "Free AI Discovery"
+      ],
+      "pt": [
+        "/pt/discovery/",
+        "Discovery gratuita"
+      ],
+      "es": [
+        "/es/discovery/",
+        "Discovery gratuito"
+      ],
+      "fr": [
+        "/fr/discovery/",
+        "Discovery gratuit"
+      ],
+      "de": [
+        "/de/discovery/",
+        "Kostenloses Discovery"
+      ]
+    }
+  ],
+  "batch52-sept26": [
+    {
+      "en": [
+        "/itad-tracker/",
+        "ITAD Tracker"
+      ],
+      "pt": [
+        "/pt/itad-tracker/",
+        "ITAD Tracker"
+      ],
+      "es": [
+        "/es/itad-tracker/",
+        "ITAD Tracker"
+      ],
+      "fr": [
+        "/fr/itad-tracker/",
+        "ITAD Tracker"
+      ],
+      "de": [
+        "/de/itad-tracker/",
+        "ITAD Tracker"
+      ]
+    },
+    {
+      "en": [
+        "/en/licitacao-radar/",
+        "Licitação Radar"
+      ],
+      "pt": [
+        "/pt/licitacao-radar/",
+        "Radar de Licitações"
+      ],
+      "es": [
+        "/es/licitacao-radar/",
+        "Radar de licitaciones"
+      ],
+      "fr": [
+        "/fr/licitacao-radar/",
+        "Radar d'appels d'offres"
+      ],
+      "de": [
+        "/de/licitacao-radar/",
+        "Ausschreibungsradar"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-trade-compliance-checker/",
+        "AI Trade Compliance Checker"
+      ],
+      "pt": [
+        "/pt/zion-ai-trade-compliance-checker/",
+        "Verificador de Conformidade Comercial IA"
+      ],
+      "es": [
+        "/es/zion-ai-trade-compliance-checker/",
+        "Verificador de conformidad comercial IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-trade-compliance-checker/",
+        "Vérificateur de conformité commerciale IA"
+      ],
+      "de": [
+        "/de/zion-ai-trade-compliance-checker/",
+        "KI-Handelscompliance-Prüfer"
+      ]
+    }
+  ],
+  "batch51-sept26": [
+    {
+      "en": [
+        "/en/zion-ai-observability/",
+        "AI & Agent Observability"
+      ],
+      "pt": [
+        "/pt/zion-ai-observability/",
+        "Observabilidade de IA e Agentes"
+      ],
+      "es": [
+        "/es/zion-ai-observability/",
+        "Observabilidad de IA y Agentes"
+      ],
+      "fr": [
+        "/fr/zion-ai-observability/",
+        "Observabilité IA et Agents"
+      ],
+      "de": [
+        "/de/zion-ai-observability/",
+        "KI- und Agenten-Beobachtung"
+      ]
+    }
+  ],
+  "guide-ai-trust-safety-showcase": [
+    {
+      "en": [
+        "/ai-governance-checklist/",
+        "AI governance self-assessment"
+      ],
+      "pt": [
+        "/pt/ai-governance-checklist/",
+        "Autoavaliação de governança de IA"
+      ],
+      "es": [
+        "/es/ai-governance-checklist/",
+        "Autoevaluación de gobernanza de IA"
+      ],
+      "fr": [
+        "/fr/ai-governance-checklist/",
+        "Autoévaluation de la gouvernance de l’IA"
+      ],
+      "de": [
+        "/de/ai-governance-checklist/",
+        "KI-Governance-Selbsteinschätzung"
+      ]
+    },
+    {
+      "en": [
+        "/en/prompt-shield/",
+        "Prompt Shield"
+      ],
+      "pt": [
+        "/pt/prompt-shield/",
+        "Prompt Shield"
+      ],
+      "es": [
+        "/es/prompt-shield/",
+        "Prompt Shield"
+      ],
+      "fr": [
+        "/fr/prompt-shield/",
+        "Prompt Shield"
+      ],
+      "de": [
+        "/de/prompt-shield/",
+        "Prompt Shield"
+      ]
+    }
+  ],
+  "batch58-sept27": [
+    {
+      "en": [
+        "/en/ai-tender-scout/",
+        "AI Tender Scout"
+      ],
+      "pt": [
+        "/pt/ai-tender-scout/",
+        "Tender Scout IA"
+      ],
+      "es": [
+        "/es/ai-tender-scout/",
+        "Tender Scout IA"
+      ],
+      "fr": [
+        "/fr/ai-tender-scout/",
+        "Tender Scout IA"
+      ],
+      "de": [
+        "/de/ai-tender-scout/",
+        "KI-Ausschreibungs-Scout"
+      ]
+    },
+    {
+      "en": [
+        "/edital-desk/",
+        "Edital Desk"
+      ],
+      "pt": [
+        "/pt/edital-desk/",
+        "Edital Desk"
+      ],
+      "es": [
+        "/es/edital-desk/",
+        "Edital Desk"
+      ],
+      "fr": [
+        "/fr/edital-desk/",
+        "Edital Desk"
+      ],
+      "de": [
+        "/de/edital-desk/",
+        "Edital Desk"
+      ]
+    }
+  ],
+  "guide-batch92-showcase": [
+    {
+      "en": [
+        "/rfp-readiness/",
+        "RFP readiness"
+      ],
+      "pt": [
+        "/pt/rfp-readiness/",
+        "Prontidão para RFP"
+      ],
+      "es": [
+        "/es/rfp-readiness/",
+        "Preparación para RFP"
+      ],
+      "fr": [
+        "/fr/rfp-readiness/",
+        "Prêt pour RFP"
+      ],
+      "de": [
+        "/de/rfp-readiness/",
+        "RFP-Ready"
+      ]
+    }
+  ],
+  "batch42-sept26": [
+    {
+      "en": [
+        "/en/secrets-sentinel/",
+        "Secrets Sentinel"
+      ],
+      "pt": [
+        "/pt/secrets-sentinel/",
+        "Sentinel de Secrets"
+      ],
+      "es": [
+        "/es/secrets-sentinel/",
+        "Centinela de secretos"
+      ],
+      "fr": [
+        "/fr/secrets-sentinel/",
+        "Sentinelle de secrets"
+      ],
+      "de": [
+        "/de/secrets-sentinel/",
+        "Secrets-Sentinel"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-security-shield/",
+        "Zion Security Shield"
+      ],
+      "pt": [
+        "/pt/zion-security-shield/",
+        "Escudo de Segurança Zion"
+      ],
+      "es": [
+        "/es/zion-security-shield/",
+        "Escudo de seguridad Zion"
+      ],
+      "fr": [
+        "/fr/zion-security-shield/",
+        "Bouclier de sécurité Zion"
+      ],
+      "de": [
+        "/de/zion-security-shield/",
+        "Zion Sicherheitsschild"
+      ]
+    }
+  ],
+  "sept25-compliance": [
+    {
+      "en": [
+        "/stack-audit/",
+        "Stack audit"
+      ],
+      "pt": [
+        "/pt/stack-audit/",
+        "Auditoria de stack"
+      ],
+      "es": [
+        "/es/stack-audit/",
+        "Auditoría de stack"
+      ],
+      "fr": [
+        "/fr/stack-audit/",
+        "Audit de stack"
+      ],
+      "de": [
+        "/de/stack-audit/",
+        "Stack-Audit"
+      ]
+    }
+  ],
+  "batch42-sept25": [
+    {
+      "en": [
+        "/agent-brief/",
+        "Agent brief"
+      ],
+      "pt": [
+        "/pt/agent-brief/",
+        "Briefing de agente"
+      ],
+      "es": [
+        "/es/agent-brief/",
+        "Brief de agente"
+      ],
+      "fr": [
+        "/fr/agent-brief/",
+        "Brief d'agent"
+      ],
+      "de": [
+        "/de/agent-brief/",
+        "Agenten-Brief"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-chatbot-builder/",
+        "Zion AI Chatbot Builder"
+      ],
+      "pt": [
+        "/pt/zion-ai-chatbot-builder/",
+        "Construtor de Chatbots IA Zion"
+      ],
+      "es": [
+        "/es/zion-ai-chatbot-builder/",
+        "Constructor de Chatbots IA Zion"
+      ],
+      "fr": [
+        "/fr/zion-ai-chatbot-builder/",
+        "Constructeur de Chatbots IA Zion"
+      ],
+      "de": [
+        "/de/zion-ai-chatbot-builder/",
+        "Zion KI-Chatbot-Builder"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-agent-marketplace/",
+        "Agent Marketplace"
+      ],
+      "pt": [
+        "/pt/zion-ai-agent-marketplace/",
+        "Marketplace de Agentes"
+      ],
+      "es": [
+        "/es/zion-ai-agent-marketplace/",
+        "Marketplace de agentes"
+      ],
+      "fr": [
+        "/fr/zion-ai-agent-marketplace/",
+        "Marketplace d'agents"
+      ],
+      "de": [
+        "/de/zion-ai-agent-marketplace/",
+        "Agenten-Marktplatz"
+      ]
+    }
+  ],
+  "sept26-verticals": [
+    {
+      "en": [
+        "/services-hub/",
+        "Services Hub"
+      ],
+      "pt": [
+        "/pt/services-hub/",
+        "Hub de Serviços"
+      ],
+      "es": [
+        "/es/services-hub/",
+        "Portal de Servicios"
+      ],
+      "fr": [
+        "/fr/services-hub/",
+        "Portail Services"
+      ],
+      "de": [
+        "/de/services-hub/",
+        "Services-Hub"
+      ]
+    }
+  ],
+  "batch34-sept25": [
+    {
+      "en": [
+        "/prompt-library/",
+        "Prompt library"
+      ],
+      "pt": [
+        "/pt/prompt-library/",
+        "Biblioteca de prompts"
+      ],
+      "es": [
+        "/es/prompt-library/",
+        "Biblioteca de prompts"
+      ],
+      "fr": [
+        "/fr/prompt-library/",
+        "Bibliothèque de prompts"
+      ],
+      "de": [
+        "/de/prompt-library/",
+        "Prompt-Bibliothek"
+      ]
+    }
+  ],
+  "batch54-sept27": [
+    {
+      "en": [
+        "/en/ai-chatbot-builder/",
+        "AI Chatbot Builder"
+      ],
+      "pt": [
+        "/pt/ai-chatbot-builder/",
+        "Construtor de Chatbots IA"
+      ],
+      "es": [
+        "/es/ai-chatbot-builder/",
+        "Constructor de chatbots IA"
+      ],
+      "fr": [
+        "/fr/ai-chatbot-builder/",
+        "Constructeur de chatbots IA"
+      ],
+      "de": [
+        "/de/ai-chatbot-builder/",
+        "KI-Chatbot-Builder"
+      ]
+    },
+    {
+      "en": [
+        "/en/model-observatory/",
+        "Model Observatory"
+      ],
+      "pt": [
+        "/pt/model-observatory/",
+        "Observatório de modelos"
+      ],
+      "es": [
+        "/es/model-observatory/",
+        "Observatorio de modelos"
+      ],
+      "fr": [
+        "/fr/model-observatory/",
+        "Observatoire de modèles"
+      ],
+      "de": [
+        "/de/model-observatory/",
+        "Modell-Observatorium"
+      ]
+    }
+  ],
+  "sept25-batch31": [
+    {
+      "en": [
+        "/en/zion-ai-customer-support-pro/",
+        "Zion AI Customer Support Pro"
+      ],
+      "pt": [
+        "/pt/zion-ai-customer-support-pro/",
+        "Zion AI Customer Support Pro"
+      ],
+      "es": [
+        "/es/zion-ai-customer-support-pro/",
+        "Zion AI Customer Support Pro"
+      ],
+      "fr": [
+        "/fr/zion-ai-customer-support-pro/",
+        "Zion AI Customer Support Pro"
+      ],
+      "de": [
+        "/de/zion-ai-customer-support-pro/",
+        "Zion AI Customer Support Pro"
+      ]
+    }
+  ],
+  "batch37-sept25": [
+    {
+      "en": [
+        "/en/zion-chatbot-builder/",
+        "AI Chatbot Builder"
+      ],
+      "pt": [
+        "/pt/zion-chatbot-builder/",
+        "Construtor de Chatbots IA"
+      ],
+      "es": [
+        "/es/zion-chatbot-builder/",
+        "Constructor de chatbots IA"
+      ],
+      "fr": [
+        "/fr/zion-chatbot-builder/",
+        "Constructeur de chatbots IA"
+      ],
+      "de": [
+        "/de/zion-chatbot-builder/",
+        "KI-Chatbot-Builder"
+      ]
+    }
+  ],
+  "guide-healthcare-platform-showcase": [
+    {
+      "en": [
+        "/healthcare-ai-suite/",
+        "Healthcare AI Automation Suite"
+      ],
+      "pt": [
+        "/pt/healthcare-ai-suite/",
+        "Suite de Automação de IA para Saúde"
+      ],
+      "es": [
+        "/es/healthcare-ai-suite/",
+        "Suite de Automatización de IA para Salud"
+      ],
+      "fr": [
+        "/fr/healthcare-ai-suite/",
+        "Suite d'Automatisation IA pour la Santé"
+      ],
+      "de": [
+        "/de/healthcare-ai-suite/",
+        "KI-Automatisierungssuite für Gesundheit"
+      ]
+    }
+  ],
+  "batch35-sept25": [
+    {
+      "en": [
+        "/retail-ai-suite/",
+        "Retail AI Automation Suite"
+      ],
+      "pt": [
+        "/pt/retail-ai-suite/",
+        "Suite de Automação de IA para Varejo"
+      ],
+      "es": [
+        "/es/retail-ai-suite/",
+        "Suite de Automatización de IA para Varezo"
+      ],
+      "fr": [
+        "/fr/retail-ai-suite/",
+        "Suite d'Automatisation IA pour le Retail"
+      ],
+      "de": [
+        "/de/retail-ai-suite/",
+        "KI-Automatisierungssuite für Einzelhandel"
+      ]
+    }
+  ],
+  "batch67-sept27": [
+    {
+      "en": [
+        "/logistics-ai-suite/",
+        "Logistics AI Automation Suite"
+      ],
+      "pt": [
+        "/pt/logistics-ai-suite/",
+        "Suite de Automação de IA para Logística"
+      ],
+      "es": [
+        "/es/logistics-ai-suite/",
+        "Suite de Automatización de IA para Logística"
+      ],
+      "fr": [
+        "/fr/logistics-ai-suite/",
+        "Suite d'Automatisation IA pour la Logistique"
+      ],
+      "de": [
+        "/de/logistics-ai-suite/",
+        "KI-Automatisierungssuite für Logistik"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-spare-parts-matcher/",
+        "AI Spare Parts Matcher"
+      ],
+      "pt": [
+        "/pt/zion-ai-spare-parts-matcher/",
+        "Busca de peças com IA"
+      ],
+      "es": [
+        "/es/zion-ai-spare-parts-matcher/",
+        "Buscador de repuestos IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-spare-parts-matcher/",
+        "Recherche de pièces par IA"
+      ],
+      "de": [
+        "/de/zion-ai-spare-parts-matcher/",
+        "KI-Ersatzteilsuche"
+      ]
+    }
+  ],
+  "batch43-sept26": [
+    {
+      "en": [
+        "/financial-services-ai-suite/",
+        "Financial Services AI Automation Suite"
+      ],
+      "pt": [
+        "/pt/financial-services-ai-suite/",
+        "Suite de Automação de IA para Serviços Financeiros"
+      ],
+      "es": [
+        "/es/financial-services-ai-suite/",
+        "Suite de Automatización de IA para Servicios Financieros"
+      ],
+      "fr": [
+        "/fr/financial-services-ai-suite/",
+        "Suite d'Automatisation IA pour les Services Financiers"
+      ],
+      "de": [
+        "/de/financial-services-ai-suite/",
+        "KI-Automatisierungssuite für Finanzdienstleistungen"
+      ]
+    }
+  ],
+  "batch73-oct03": [
+    {
+      "en": [
+        "/en/depot-stock-balancer/",
+        "Depot Stock Balancer"
+      ],
+      "pt": [
+        "/pt/depot-stock-balancer/",
+        "Balanceador de Estoque"
+      ],
+      "es": [
+        "/es/depot-stock-balancer/",
+        "Equilibrador de stock"
+      ],
+      "fr": [
+        "/fr/depot-stock-balancer/",
+        "Équilibreur de stock"
+      ],
+      "de": [
+        "/de/depot-stock-balancer/",
+        "Lager-Balancer"
+      ]
+    }
+  ],
+  "batch101-oct06": [
+    {
+      "en": [
+        "/en/warranty-lens/",
+        "Warranty Lens"
+      ],
+      "pt": [
+        "/pt/warranty-lens/",
+        "Warranty Lens"
+      ],
+      "es": [
+        "/es/warranty-lens/",
+        "Warranty Lens"
+      ],
+      "fr": [
+        "/fr/warranty-lens/",
+        "Warranty Lens"
+      ],
+      "de": [
+        "/de/warranty-lens/",
+        "Warranty Lens"
+      ]
+    },
+    {
+      "en": [
+        "/en/zion-ai-warranty-tracker/",
+        "AI Warranty Tracker"
+      ],
+      "pt": [
+        "/pt/zion-ai-warranty-tracker/",
+        "Rastreador de Garantia IA"
+      ],
+      "es": [
+        "/es/zion-ai-warranty-tracker/",
+        "Rastreador de garantía IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-warranty-tracker/",
+        "Suivi de garantie IA"
+      ],
+      "de": [
+        "/de/zion-ai-warranty-tracker/",
+        "KI-Garantie-Tracker"
+      ]
+    }
+  ],
+  "guide-october-2026-master-showcase": [
+    {
+      "en": [
+        "/en/zion-ai-site-survey-brief/",
+        "AI Site Survey Brief"
+      ],
+      "pt": [
+        "/pt/zion-ai-site-survey-brief/",
+        "Briefing de Vistoria IA"
+      ],
+      "es": [
+        "/es/zion-ai-site-survey-brief/",
+        "Resumen de inspección con IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-site-survey-brief/",
+        "Brief de visite IA"
+      ],
+      "de": [
+        "/de/zion-ai-site-survey-brief/",
+        "KI-Begehungsbrief"
+      ]
+    },
+    {
+      "en": [
+        "/amazon-dc-field-services/",
+        "Amazon DC Field Services"
+      ],
+      "pt": [
+        "/pt/amazon-dc-field-services/",
+        "Amazon DC Field Services"
+      ],
+      "es": [
+        "/es/amazon-dc-field-services/",
+        "Amazon DC Field Services"
+      ],
+      "fr": [
+        "/fr/amazon-dc-field-services/",
+        "Amazon DC Field Services"
+      ],
+      "de": [
+        "/de/amazon-dc-field-services/",
+        "Amazon DC Field Services"
+      ]
+    }
+  ],
+  "sept25-batch37": [
+    {
+      "en": [
+        "/en/zion-ai-warranty-lifecycle/",
+        "AI Warranty Lifecycle"
+      ],
+      "pt": [
+        "/pt/zion-ai-warranty-lifecycle/",
+        "Ciclo de Vida de Garantia IA"
+      ],
+      "es": [
+        "/es/zion-ai-warranty-lifecycle/",
+        "Ciclo de vida de garantía IA"
+      ],
+      "fr": [
+        "/fr/zion-ai-warranty-lifecycle/",
+        "Cycle de vie de garantie IA"
+      ],
+      "de": [
+        "/de/zion-ai-warranty-lifecycle/",
+        "KI-Garantie-Lebenszyklus"
+      ]
+    }
+  ],
+  "batch85-oct05": [
+    {
+      "en": [
+        "/en/zion-crm-intelligence/",
+        "Zion CRM Intelligence"
+      ],
+      "pt": [
+        "/pt/zion-crm-intelligence/",
+        "Inteligência de CRM Zion"
+      ],
+      "es": [
+        "/es/zion-crm-intelligence/",
+        "Inteligencia de CRM Zion"
+      ],
+      "fr": [
+        "/fr/zion-crm-intelligence/",
+        "Intelligence CRM Zion"
+      ],
+      "de": [
+        "/de/zion-crm-intelligence/",
+        "Zion CRM-Intelligenz"
+      ]
+    }
+  ],
+  "batch56-sept27": [
+    {
+      "en": [
+        "/en/zion-lead-magnet/",
+        "Zion Lead Magnet"
+      ],
+      "pt": [
+        "/pt/zion-lead-magnet/",
+        "Ímã de Leads Zion"
+      ],
+      "es": [
+        "/es/zion-lead-magnet/",
+        "Imán de leads Zion"
+      ],
+      "fr": [
+        "/fr/zion-lead-magnet/",
+        "Aimant à leads Zion"
+      ],
+      "de": [
+        "/de/zion-lead-magnet/",
+        "Zion Lead-Magnet"
+      ]
+    }
+  ]
+}

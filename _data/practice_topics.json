@@ -1,0 +1,172 @@
+{
+  "field": {
+    "titles": {
+      "en": "Planning a field visit",
+      "pt": "Planejar uma visita técnica",
+      "es": "Planificar una visita técnica",
+      "fr": "Préparer une intervention sur site",
+      "de": "Einen Vor-Ort-Einsatz planen"
+    },
+    "items": [
+      "guide-october-2026-master-showcase",
+      "batch55-sept27",
+      "batch67-sept27",
+      "batch91-oct05",
+      "guide-batch91-showcase",
+      "batch74-oct04"
+    ]
+  },
+  "operations": {
+    "titles": {
+      "en": "Investigating an outage",
+      "pt": "Investigar uma interrupção",
+      "es": "Investigar una interrupción",
+      "fr": "Analyser une panne",
+      "de": "Einen Ausfall untersuchen"
+    },
+    "items": [
+      "guide-govtech-sustainability-showcase",
+      "batch50-sept26",
+      "batch59-sept27",
+      "batch64-sept27",
+      "spotlight",
+      "guide-data-quantum-devops-showcase"
+    ]
+  },
+  "shop": {
+    "titles": {
+      "en": "From ad click to return",
+      "pt": "Do anúncio à devolução",
+      "es": "Del anuncio a la devolución",
+      "fr": "De l’annonce au retour du produit",
+      "de": "Von der Anzeige zur Retoure"
+    },
+    "items": [
+      "batch63-sept27",
+      "batch66-sept27",
+      "batch56-sept27",
+      "batch35-sept25",
+      "batch44-sept26",
+      "batch37-sept25"
+    ]
+  },
+  "data": {
+    "titles": {
+      "en": "Checking a report",
+      "pt": "Conferir um relatório",
+      "es": "Comprobar un informe",
+      "fr": "Vérifier un rapport",
+      "de": "Einen Bericht prüfen"
+    },
+    "items": [
+      "batch43-sept26",
+      "batch48-sept26",
+      "batch51-sept26",
+      "sept26-data-observability",
+      "batch65-sept27",
+      "batch90-oct05"
+    ]
+  },
+  "ai": {
+    "titles": {
+      "en": "Evaluating an AI pilot",
+      "pt": "Avaliar um piloto de IA",
+      "es": "Evaluar un piloto de IA",
+      "fr": "Évaluer un projet pilote d’IA",
+      "de": "Ein KI-Pilotprojekt bewerten"
+    },
+    "items": [
+      "guide-industry-suites-showcase",
+      "batch42-sept25",
+      "batch34-sept25",
+      "batch54-sept27",
+      "guide-ai-trust-safety-showcase",
+      "sept25-batch38"
+    ]
+  },
+  "support": {
+    "titles": {
+      "en": "From support to renewal",
+      "pt": "Do atendimento à renovação",
+      "es": "Del soporte a la renovación",
+      "fr": "De l’assistance au renouvellement",
+      "de": "Vom Support zur Vertragsverlängerung"
+    },
+    "items": [
+      "guide-batch92-showcase",
+      "wave2-sept23",
+      "sept25-batch31",
+      "batch85-oct05",
+      "sept25-batch37",
+      "sept26-batch53"
+    ]
+  },
+  "audit": {
+    "titles": {
+      "en": "Reviewing access and evidence",
+      "pt": "Revisar acessos e evidências",
+      "es": "Revisar accesos y evidencias",
+      "fr": "Vérifier les accès et les justificatifs",
+      "de": "Zugriffe und Nachweise prüfen"
+    },
+    "items": [
+      "batch36-sept25",
+      "batch42-sept26",
+      "sept25-compliance",
+      "batch52-sept26",
+      "batch58-sept27",
+      "batch101-oct06"
+    ]
+  },
+  "costs": {
+    "titles": {
+      "en": "Comparing costs and quantities",
+      "pt": "Comparar custos e quantidades",
+      "es": "Comparar costes y cantidades",
+      "fr": "Comparer les coûts et les quantités",
+      "de": "Kosten und Mengen vergleichen"
+    },
+    "items": [
+      "sept25-revops",
+      "batch53-sept26",
+      "batch73-oct03",
+      "sept25-batch39",
+      "guide-blog-october-2026-app-network",
+      "sept26-microapps"
+    ]
+  },
+  "resources": {
+    "titles": {
+      "en": "Measuring resource use",
+      "pt": "Medir o uso de recursos",
+      "es": "Medir el uso de recursos",
+      "fr": "Mesurer la consommation de ressources",
+      "de": "Ressourceneinsatz messen"
+    },
+    "items": [
+      "guide-batch93-showcase",
+      "batch68-sept30",
+      "batch62-sept27",
+      "guide-batch68-sept28",
+      "batch61-sept27",
+      "guide-hospitality-travel-showcase"
+    ]
+  },
+  "services": {
+    "titles": {
+      "en": "Testing forms and schedules",
+      "pt": "Testar formulários e agendas",
+      "es": "Probar formularios y agendas",
+      "fr": "Tester les formulaires et les plannings",
+      "de": "Formulare und Termine prüfen"
+    },
+    "items": [
+      "sept26-verticals",
+      "guide-healthcare-platform-showcase",
+      "batch69-oct01",
+      "batch60-sept27",
+      "batch75-oct04",
+      "batch41-sept25"
+    ]
+  }
+}
