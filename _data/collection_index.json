@@ -267,10 +267,30 @@
   },
   "projects": [
    {
-    "base": {
+    "en": {
      "url": "/sql-query-explainer/",
      "name": "SQL Query Explainer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/sql-query-explainer/",
+     "name": "Entenda uma consulta SQL",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/sql-query-explainer/",
+     "name": "Entiende una consulta SQL",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/sql-query-explainer/",
+     "name": "Comprendre une requête SQL",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/sql-query-explainer/",
+     "name": "Eine SQL-Abfrage verstehen",
+     "lang": "de"
     }
    },
    {
@@ -301,10 +321,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-agent-observability/",
      "name": "Zion Agent Observability Scorecard",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/zion-agent-observability/",
+     "name": "Observabilidade de agentes de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/zion-agent-observability/",
+     "name": "Observabilidad de agentes de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/zion-agent-observability/",
+     "name": "Observabilité des agents d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/zion-agent-observability/",
+     "name": "Beobachtbarkeit von KI-Agenten",
+     "lang": "de"
     }
    }
   ],
@@ -4581,10 +4621,30 @@
   },
   "projects": [
    {
-    "base": {
+    "en": {
      "url": "/sql-query-explainer/",
      "name": "SQL Query Explainer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/sql-query-explainer/",
+     "name": "Entenda uma consulta SQL",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/sql-query-explainer/",
+     "name": "Entiende una consulta SQL",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/sql-query-explainer/",
+     "name": "Comprendre une requête SQL",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/sql-query-explainer/",
+     "name": "Eine SQL-Abfrage verstehen",
+     "lang": "de"
     }
    },
    {
@@ -4615,10 +4675,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-agent-observability/",
      "name": "Zion Agent Observability Scorecard",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/zion-agent-observability/",
+     "name": "Observabilidade de agentes de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/zion-agent-observability/",
+     "name": "Observabilidad de agentes de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/zion-agent-observability/",
+     "name": "Observabilité des agents d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/zion-agent-observability/",
+     "name": "Beobachtbarkeit von KI-Agenten",
+     "lang": "de"
     }
    }
   ],
@@ -6643,10 +6723,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/ai-meeting-notes-copilot/",
      "name": "AI Meeting Notes Copilot: local recap",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/ai-meeting-notes-copilot/",
+     "name": "Copiloto de atas: resumo local",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/ai-meeting-notes-copilot/",
+     "name": "Copiloto de notas: resumen local",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/ai-meeting-notes-copilot/",
+     "name": "Copilote de réunion : synthèse locale",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/ai-meeting-notes-copilot/",
+     "name": "Besprechungsnotizen: lokale Zusammenfassung",
+     "lang": "de"
     }
    },
    {

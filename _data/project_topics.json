@@ -485,12 +485,6 @@
     "fr": "Médias et divertissement",
     "de": "Medien und Unterhaltung"
   },
-  "/ai-meeting-notes-copilot/": {
-    "pt": "Resumo local de reunião",
-    "es": "Resumen local de reunión",
-    "fr": "Compte rendu local de réunion",
-    "de": "Lokale Besprechungsnotizen"
-  },
   "/ai-ml-pipeline/": {
     "pt": "Fluxos de aprendizado de máquina",
     "es": "Flujos de aprendizaje automático",
@@ -1931,12 +1925,6 @@
     "fr": "Planification des publications",
     "de": "Beiträge planen"
   },
-  "/sql-query-explainer/": {
-    "pt": "Explicação de consultas SQL",
-    "es": "Explicación de consultas SQL",
-    "fr": "Explication de requêtes SQL",
-    "de": "SQL-Abfragen erklären"
-  },
   "/ssl-config-auditor/": {
     "pt": "Configuração SSL/TLS",
     "es": "Configuración SSL/TLS",
@@ -2152,12 +2140,6 @@
     "es": "Capacidad del equipo",
     "fr": "Capacité de l’équipe",
     "de": "Teamkapazität"
-  },
-  "/zion-agent-observability/": {
-    "pt": "Monitoramento de agentes",
-    "es": "Supervisión de agentes",
-    "fr": "Suivi des agents",
-    "de": "Agentenüberwachung"
   },
   "/zion-ai-access-auditor/": {
     "pt": "Auditoria de acessos",
