@@ -1325,12 +1325,6 @@
     "fr": "Programme de fidélité",
     "de": "Treueprogramm"
   },
-  "/managed-it-health-check/": {
-    "pt": "Avaliação de TI gerenciada",
-    "es": "Evaluación de TI gestionada",
-    "fr": "Bilan informatique en infogérance",
-    "de": "IT-Betrieb bewerten"
-  },
   "/marketing-budget-allocator/": {
     "pt": "Orçamento de marketing",
     "es": "Presupuesto de marketing",
@@ -1715,12 +1709,6 @@
     "fr": "Matrice des compétences",
     "de": "Kompetenzmatrix"
   },
-  "/sla-forecast-guardian/": {
-    "pt": "Projeção de níveis de serviço",
-    "es": "Previsión de niveles de servicio",
-    "fr": "Prévision des niveaux de service",
-    "de": "Serviceziele prognostizieren"
-  },
   "/sli-slo-tracker/": {
     "pt": "Indicadores e metas de serviço",
     "es": "Indicadores y objetivos de servicio",
@@ -2098,12 +2086,6 @@
     "es": "Control de acceso Zero Trust",
     "fr": "Contrôle d’accès Zero Trust",
     "de": "Zero-Trust-Zugang"
-  },
-  "/zion-context-window-planner/": {
-    "pt": "Janela de contexto",
-    "es": "Ventana de contexto",
-    "fr": "Fenêtre de contexte",
-    "de": "Kontextfenster"
   },
   "/zion-data-guardian/": {
     "pt": "Proteção de dados",

@@ -2987,6 +2987,12 @@ class LocalizedGuideTests(unittest.TestCase):
             for locale in guides.LOCALES:
                 hrefs={a['href'] for a in Page(guides.render(model,locale,self.models)).find('a')}
                 expected = set(self.original[model['id']])
+                if locale != 'en' and model['id'] in ('infrastructure', 'calculator-planning'):
+                    for slug in ('ai-capacity-planner', 'ai-infrastructure-monitor'):
+                        route = guides.ORIGIN + '/' + slug + '/'
+                        if route in expected:
+                            expected.remove(route)
+                            expected.add(route + locale + '/')
                 if model['id'] == 'field-service':
                     q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
                     # Keep the same six field applications in their published language.

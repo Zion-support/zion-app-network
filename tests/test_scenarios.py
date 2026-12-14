@@ -32,6 +32,9 @@ class ScenarioPages(unittest.TestCase):
                     self.assertIn(f'<html lang="{ui["lang"]}">', html)
                     self.assertIn(f'href="https://ziontechgroup.com{url}"', html)
                     self.assertIn(f'projects-{code}.html#p-{slug}', html)
+                    if slug in ('ai-capacity-planner', 'ai-infrastructure-monitor', 'website-carbon-estimator'):
+                        origin = '/' + slug + '/' + (code + '/' if code != 'en' else '')
+                        self.assertIn(f'href="{origin}" hreflang="{ui["lang"]}"', html)
                     self.assertIn('id="task-example"', html)
                     self.assertEqual(html.count('<input '), len(model[code]['labels']))
                     self.assertEqual(len(model[code]['labels']), len(model['inputs']))

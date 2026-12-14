@@ -31,17 +31,25 @@
     const count = visible.length;
     visible.forEach((row, i) => {
       row.prev.hidden = row.next.hidden = count < 2;
-      row.prev.hash = visible[(i + count - 1) % count].card.id;
-      row.next.hash = visible[(i + 1) % count].card.id;
+      for (const [link, offset] of [[row.prev, -1], [row.next, 1]]) {
+        const hash = '#' + visible[(i + count + offset) % count].card.id;
+        if (link.hash !== hash) link.hash = hash;
+      }
     });
     const current = new URL(location.href);
-    if (labs.checked) current.searchParams.set('labs', '1');
-    else current.searchParams.delete('labs');
+    // Preserve only the language-independent switches, never a typed search.
+    const switches = [local, samples, labs];
+    function copySwitches(url) {
+      for (const box of switches) {
+        if (box.checked) url.searchParams.set(box.id, '1');
+        else url.searchParams.delete(box.id);
+      }
+    }
+    copySwitches(current);
     if (current.href !== location.href) history.replaceState(history.state, '', current);
     for (const link of document.querySelectorAll('.languages a')) {
       const url = new URL(link.href);
-      if (labs.checked) url.searchParams.set('labs', '1');
-      else url.searchParams.delete('labs');
+      copySwitches(url);
       link.href = url.href;
     }
     output.textContent = count ? output.dataset.label + ' · ' + count + ' / ' + list.length : output.dataset.none;
@@ -64,7 +72,8 @@
     }
   }
 
-  labs.checked = new URLSearchParams(location.search).get('labs') === '1';
+  const flags = new URLSearchParams(location.search);
+  for (const box of [local, samples, labs]) box.checked = flags.get(box.id) === '1';
   form.addEventListener('input', filter);
   form.querySelector('button').addEventListener('click', () => { reset(); term.focus(); });
   const back = document.querySelector('.back');

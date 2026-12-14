@@ -82,8 +82,8 @@
               "linkLabel": "Open the fictional restore-test example"
             },
             {
-              "name": "Capacity planning",
-              "description": "Compare forecast demand with available infrastructure capacity.",
+              "name": "Plan infrastructure growth",
+              "description": "Starting with 50 VMs, 20 TB and 10 Gbit/s at 25% growth, year three needs about 98 VMs, 44 TB and 17 Gbit/s.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "en"
@@ -261,11 +261,11 @@
               "linkLabel": "Abrir o exemplo fictício de restauração"
             },
             {
-              "name": "Planejamento de capacidade",
-              "description": "Compare a demanda prevista com a capacidade disponível de infraestrutura.",
-              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "name": "Planeje o crescimento da infraestrutura",
+              "description": "Partindo de 50 máquinas virtuais, 20 TB e 10 Gbit/s, com crescimento de 25%, o terceiro ano exige cerca de 98 máquinas, 44 TB e 17 Gbit/s.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/pt/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "language": "en"
+              "language": "pt"
             }
           ],
           "table": {
@@ -440,11 +440,11 @@
               "linkLabel": "Abrir el ejemplo ficticio de restauración"
             },
             {
-              "name": "Planificación de capacidad",
-              "description": "Compara la demanda prevista con la capacidad disponible de la infraestructura.",
-              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "name": "Planifica el crecimiento de la infraestructura",
+              "description": "Con 50 máquinas virtuales, 20 TB, 10 Gbit/s y un crecimiento del 25 %, el tercer año requiere unas 98 máquinas, 44 TB y 17 Gbit/s.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/es/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "language": "en"
+              "language": "es"
             }
           ],
           "table": {
@@ -619,11 +619,11 @@
               "linkLabel": "Ouvrir l’exemple fictif de restauration"
             },
             {
-              "name": "Planification de la capacité",
-              "description": "Comparez la demande prévue avec la capacité disponible de l’infrastructure.",
-              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "name": "Planifier la capacité informatique",
+              "description": "Avec 50 machines virtuelles, 20 To, 10 Gbit/s et 25 % de croissance, il faut environ 98 machines, 44 To et 17 Gbit/s la troisième année.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/fr/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "language": "en"
+              "language": "fr"
             }
           ],
           "table": {
@@ -798,11 +798,11 @@
               "linkLabel": "Fiktives Beispiel zum Wiederherstellungstest öffnen"
             },
             {
-              "name": "Kapazitätsplanung",
-              "description": "Vergleichen Sie den erwarteten Bedarf mit der verfügbaren Infrastrukturkapazität.",
-              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "name": "IT-Kapazität planen",
+              "description": "Bei 50 virtuellen Maschinen, 20 TB, 10 Gbit/s und 25 % Wachstum ergibt sich für Jahr drei ein Bedarf von rund 98 Maschinen, 44 TB und 17 Gbit/s.",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/de/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "language": "en"
+              "language": "de"
             }
           ],
           "table": {

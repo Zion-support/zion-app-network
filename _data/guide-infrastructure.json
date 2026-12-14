@@ -1,14 +1,16 @@
 {
   "id": "infrastructure",
   "basePath": "app-network-batch77-oct04",
-  "relatedGuideIds": ["reliability-sre"],
+  "relatedGuideIds": [
+    "reliability-sre"
+  ],
   "fullCatalog": true,
   "locales": {
     "en": {
       "title": "Infrastructure and space operations: assess the evidence",
       "description": "Compare eight Zion infrastructure and space-operation resources, distinguish local demonstrations from reference pages and prepare a reviewable pilot.",
       "intro": "Choose the resource that matches your next planning question. The infrastructure monitor and capacity planner provide local calculation demonstrations; the other links offer reference material or a sample dashboard. Establish the evidence needed before proposing a connected service or operational change.",
-      "scope": "The linked resource pages currently open in English. A browser calculation or sample status table does not establish live monitoring, a trained model, successful restores or automated control. Record the responsible owner, demonstration results and approval requirements for any proposed implementation.",
+      "scope": "A browser calculation or sample status table does not establish live monitoring, a trained model, successful restores or automated control. Record the responsible owner, demonstration results and approval requirements for any proposed implementation.",
       "sections": [
         {
           "id": "space",
@@ -71,10 +73,10 @@
           },
           "resources": [
             {
-              "name": "AI Infrastructure Monitor",
+              "name": "Check a CPU spike",
               "href": "https://ziontechgroup.com/ai-infrastructure-monitor/",
               "source": "https://github.com/Zion-support/ai-infrastructure-monitor",
-              "description": "Local demonstration that calculates a z-score from three entered numbers. Its messages are fixed rules; no telemetry connection or causal analysis is established by the page.",
+              "description": "At 92% versus a 45% average and an 8-point standard deviation, the reading is 5.88 standard deviations above average. Check when the spike began.",
               "language": "en"
             },
             {
@@ -85,10 +87,10 @@
               "language": "en"
             },
             {
-              "name": "AI Capacity Planner",
+              "name": "Plan infrastructure growth",
               "href": "https://ziontechgroup.com/ai-capacity-planner/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "description": "Local growth-scenario calculator using entered baselines and fixed formulas. Its chart alerts are illustrative, not measured capacity utilization; compare assumptions with observed demand and actual limits.",
+              "description": "Starting with 50 VMs, 20 TB and 10 Gbit/s at 25% growth, year three needs about 98 VMs, 44 TB and 17 Gbit/s.",
               "language": "en"
             },
             {
@@ -138,7 +140,7 @@
       "title": "Infraestrutura e operações espaciais: avalie as evidências",
       "description": "Compare oito recursos Zion de infraestrutura e operações espaciais, diferencie demonstrações locais de páginas de referência e prepare um piloto revisável.",
       "intro": "Escolha o recurso adequado à sua próxima pergunta de planejamento. O monitor de infraestrutura e o planejador de capacidade oferecem demonstrações de cálculo local; os demais links apresentam material de referência ou um painel de exemplo. Defina as evidências necessárias antes de propor um serviço conectado ou uma mudança operacional.",
-      "scope": "As páginas dos recursos abrem atualmente em inglês. Um cálculo no navegador ou uma tabela de exemplo não comprova monitoramento ao vivo, modelo treinado, restauração bem-sucedida ou controle automatizado. Registre o responsável, os resultados demonstrados e as aprovações necessárias para qualquer implementação proposta.",
+      "scope": "Um cálculo no navegador ou uma tabela de exemplo não comprova monitoramento ao vivo, modelo treinado, restauração bem-sucedida ou controle automatizado. Registre o responsável, os resultados demonstrados e as aprovações necessárias para qualquer implementação proposta.",
       "sections": [
         {
           "id": "space",
@@ -201,11 +203,11 @@
           },
           "resources": [
             {
-              "name": "AI Infrastructure Monitor",
-              "href": "https://ziontechgroup.com/ai-infrastructure-monitor/",
+              "name": "Avalie um pico de CPU",
+              "href": "https://ziontechgroup.com/ai-infrastructure-monitor/pt/",
               "source": "https://github.com/Zion-support/ai-infrastructure-monitor",
-              "description": "Demonstração local que calcula um escore z com três números informados. As mensagens seguem regras fixas; a página não comprova conexão com telemetria nem análise de causa.",
-              "language": "en"
+              "description": "Com 92% de uso, média de 45% e desvio padrão de 8 pontos, a leitura fica 5,88 desvios acima da média. Confira quando o pico começou.",
+              "language": "pt"
             },
             {
               "name": "AI Cluster Manager",
@@ -215,11 +217,11 @@
               "language": "en"
             },
             {
-              "name": "AI Capacity Planner",
-              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "name": "Planeje o crescimento da infraestrutura",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/pt/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "description": "Calculadora local de cenários de crescimento com valores informados e fórmulas fixas. Os alertas do gráfico são ilustrativos, não medições de utilização; compare as premissas com a demanda observada e os limites reais.",
-              "language": "en"
+              "description": "Partindo de 50 máquinas virtuais, 20 TB e 10 Gbit/s, com crescimento de 25%, o terceiro ano exige cerca de 98 máquinas, 44 TB e 17 Gbit/s.",
+              "language": "pt"
             },
             {
               "name": "Leve o cenário de capacidade ao planejamento do projeto",
@@ -268,7 +270,7 @@
       "title": "Infraestructura y operaciones espaciales: evalúe las pruebas",
       "description": "Compare ocho recursos Zion de infraestructura y operaciones espaciales, distinga demostraciones locales de páginas de referencia y prepare un piloto revisable.",
       "intro": "Elija el recurso que corresponda a su próxima pregunta de planificación. El monitor de infraestructura y el planificador de capacidad ofrecen demostraciones de cálculo local; los demás enlaces aportan referencias o un panel de ejemplo. Defina las pruebas necesarias antes de proponer un servicio conectado o un cambio operativo.",
-      "scope": "Las páginas de los recursos se abren actualmente en inglés. Un cálculo en el navegador o una tabla de ejemplo no demuestra supervisión en vivo, un modelo entrenado, restauraciones satisfactorias ni control automatizado. Registre la persona responsable, los resultados demostrados y las aprobaciones necesarias para cualquier implementación propuesta.",
+      "scope": "Un cálculo en el navegador o una tabla de ejemplo no demuestra supervisión en vivo, un modelo entrenado, restauraciones satisfactorias ni control automatizado. Registre la persona responsable, los resultados demostrados y las aprobaciones necesarias para cualquier implementación propuesta.",
       "sections": [
         {
           "id": "space",
@@ -331,11 +333,11 @@
           },
           "resources": [
             {
-              "name": "AI Infrastructure Monitor",
-              "href": "https://ziontechgroup.com/ai-infrastructure-monitor/",
+              "name": "Evalúa un pico de CPU",
+              "href": "https://ziontechgroup.com/ai-infrastructure-monitor/es/",
               "source": "https://github.com/Zion-support/ai-infrastructure-monitor",
-              "description": "Demostración local que calcula una puntuación z con tres números introducidos. Sus mensajes siguen reglas fijas; la página no acredita conexión con telemetría ni análisis causal.",
-              "language": "en"
+              "description": "Con un uso del 92 %, una media del 45 % y una desviación típica de 8 puntos, la lectura supera la media en 5,88 desviaciones. Revisa cuándo empezó el pico.",
+              "language": "es"
             },
             {
               "name": "AI Cluster Manager",
@@ -345,11 +347,11 @@
               "language": "en"
             },
             {
-              "name": "AI Capacity Planner",
-              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "name": "Planifica el crecimiento de la infraestructura",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/es/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "description": "Calculadora local de escenarios de crecimiento con valores introducidos y fórmulas fijas. Las alertas son ilustrativas, no mediciones de utilización; compare los supuestos con la demanda observada y los límites reales.",
-              "language": "en"
+              "description": "Con 50 máquinas virtuales, 20 TB, 10 Gbit/s y un crecimiento del 25 %, el tercer año requiere unas 98 máquinas, 44 TB y 17 Gbit/s.",
+              "language": "es"
             },
             {
               "name": "Lleve el escenario de capacidad a la planificación del proyecto",
@@ -398,7 +400,7 @@
       "title": "Infrastructure et opérations spatiales : examiner les preuves",
       "description": "Comparez huit ressources Zion d’infrastructure et d’opérations spatiales, distinguez démonstrations locales et références, puis préparez un pilote vérifiable.",
       "intro": "Choisissez la ressource adaptée à votre prochaine question de préparation. Le moniteur d’infrastructure et le planificateur de capacité proposent des démonstrations de calcul local ; les autres liens présentent des références ou un tableau de bord d’exemple. Définissez les preuves nécessaires avant de proposer un service connecté ou un changement opérationnel.",
-      "scope": "Les pages des ressources s’ouvrent actuellement en anglais. Un calcul dans le navigateur ou un tableau d’exemple ne prouve ni supervision en direct, ni modèle entraîné, ni restauration réussie, ni commande automatisée. Consignez le responsable, les résultats démontrés et les approbations requises pour toute mise en œuvre proposée.",
+      "scope": "Un calcul dans le navigateur ou un tableau d’exemple ne prouve ni supervision en direct, ni modèle entraîné, ni restauration réussie, ni commande automatisée. Consignez le responsable, les résultats démontrés et les approbations requises pour toute mise en œuvre proposée.",
       "sections": [
         {
           "id": "space",
@@ -461,11 +463,11 @@
           },
           "resources": [
             {
-              "name": "AI Infrastructure Monitor",
-              "href": "https://ziontechgroup.com/ai-infrastructure-monitor/",
+              "name": "Évaluer un pic de processeur",
+              "href": "https://ziontechgroup.com/ai-infrastructure-monitor/fr/",
               "source": "https://github.com/Zion-support/ai-infrastructure-monitor",
-              "description": "Démonstration locale calculant un score z à partir de trois nombres saisis. Les messages suivent des règles fixes ; la page ne démontre ni connexion à une télémétrie ni analyse causale.",
-              "language": "en"
+              "description": "Avec une charge de 92 %, une moyenne de 45 % et un écart type de 8 points, la mesure dépasse la moyenne de 5,88 écarts types. Vérifiez le début du pic.",
+              "language": "fr"
             },
             {
               "name": "AI Cluster Manager",
@@ -475,11 +477,11 @@
               "language": "en"
             },
             {
-              "name": "AI Capacity Planner",
-              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "name": "Planifier la capacité informatique",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/fr/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "description": "Calculateur local de scénarios de croissance fondé sur les valeurs saisies et des formules fixes. Les alertes sont illustratives, pas des mesures d’utilisation ; comparez les hypothèses à la demande observée et aux limites réelles.",
-              "language": "en"
+              "description": "Avec 50 machines virtuelles, 20 To, 10 Gbit/s et 25 % de croissance, il faut environ 98 machines, 44 To et 17 Gbit/s la troisième année.",
+              "language": "fr"
             },
             {
               "name": "Intégrez le scénario de capacité à la préparation du projet",
@@ -528,7 +530,7 @@
       "title": "Infrastruktur und Raumfahrtbetrieb: Nachweise prüfen",
       "description": "Vergleichen Sie acht Zion-Ressourcen für Infrastruktur und Raumfahrtbetrieb, unterscheiden Sie lokale Demos von Referenzseiten und planen Sie einen überprüfbaren Piloten.",
       "intro": "Wählen Sie die Ressource passend zu Ihrer nächsten Planungsfrage. Infrastrukturmonitor und Kapazitätsplaner bieten lokale Rechendemonstrationen; die anderen Links führen zu Referenzmaterial oder einem Beispiel-Dashboard. Bestimmen Sie die nötigen Nachweise, bevor Sie einen vernetzten Dienst oder eine betriebliche Änderung vorschlagen.",
-      "scope": "Die Ressourcenseiten öffnen sich derzeit auf Englisch. Eine Browserberechnung oder Beispieltabelle belegt weder Live-Überwachung noch ein trainiertes Modell, erfolgreiche Wiederherstellung oder automatische Steuerung. Dokumentieren Sie Verantwortung, nachgewiesene Ergebnisse und Freigaben für jede vorgeschlagene Umsetzung.",
+      "scope": "Eine Browserberechnung oder Beispieltabelle belegt weder Live-Überwachung noch ein trainiertes Modell, erfolgreiche Wiederherstellung oder automatische Steuerung. Dokumentieren Sie Verantwortung, nachgewiesene Ergebnisse und Freigaben für jede vorgeschlagene Umsetzung.",
       "sections": [
         {
           "id": "space",
@@ -591,11 +593,11 @@
           },
           "resources": [
             {
-              "name": "AI Infrastructure Monitor",
-              "href": "https://ziontechgroup.com/ai-infrastructure-monitor/",
+              "name": "CPU-Spitzen prüfen",
+              "href": "https://ziontechgroup.com/ai-infrastructure-monitor/de/",
               "source": "https://github.com/Zion-support/ai-infrastructure-monitor",
-              "description": "Lokale Demonstration, die aus drei eingegebenen Zahlen einen z-Wert berechnet. Die Meldungen folgen festen Regeln; die Seite belegt weder Telemetrieanbindung noch Ursachenanalyse.",
-              "language": "en"
+              "description": "Bei 92 % Last, 45 % Mittelwert und 8 Prozentpunkten Standardabweichung liegt der Wert 5,88 Standardabweichungen über dem Mittelwert. Prüfen Sie den Beginn der Spitze.",
+              "language": "de"
             },
             {
               "name": "AI Cluster Manager",
@@ -605,11 +607,11 @@
               "language": "en"
             },
             {
-              "name": "AI Capacity Planner",
-              "href": "https://ziontechgroup.com/ai-capacity-planner/",
+              "name": "IT-Kapazität planen",
+              "href": "https://ziontechgroup.com/ai-capacity-planner/de/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
-              "description": "Lokaler Rechner für Wachstumsszenarien mit eingegebenen Ausgangswerten und festen Formeln. Die Diagrammwarnungen sind illustrativ, keine Auslastungsmessungen; vergleichen Sie Annahmen mit beobachtetem Bedarf und tatsächlichen Grenzen.",
-              "language": "en"
+              "description": "Bei 50 virtuellen Maschinen, 20 TB, 10 Gbit/s und 25 % Wachstum ergibt sich für Jahr drei ein Bedarf von rund 98 Maschinen, 44 TB und 17 Gbit/s.",
+              "language": "de"
             },
             {
               "name": "Das Kapazitätsszenario in die Projektplanung übernehmen",

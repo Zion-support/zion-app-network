@@ -75,7 +75,7 @@ class Finder(unittest.TestCase):
                 self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
                 self.assertEqual(len(parsed.projects), 478)
                 self.assertEqual(len(set(parsed.projects.values())), 478)
-                self.assertEqual(sum('/lab/' not in link for link in parsed.examples), 70)
+                self.assertEqual(sum('/lab/' not in link for link in parsed.examples), 73)
                 self.assertEqual(sum('/lab/' in link for link in parsed.examples), 24)
                 self.assertIn(f'<html lang="{ui["lang"]}">', html)
                 self.assertIn(f'https://ziontechgroup.com/zion-app-network/{path}', html)
