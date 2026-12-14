@@ -56,7 +56,7 @@ def render(key, locale):
         target = link(d['url'], d['name'], f' hreflang="{d["lang"]}"')
         source = ''
         if not incident:
-            repo = d['url'].split('/')[1]
+            repo = item['en']['url'].split('/')[1]
             source = link(GITHUB + repo, ui['source'], ' hreflang="en"')
         cards.append(f'<li><p>{escape(question)}</p><div class="card-links">{target}<small>{d["lang"][:2].upper()}</small>{source}</div></li>')
     if not incident:

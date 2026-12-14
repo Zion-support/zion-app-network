@@ -45,6 +45,21 @@ class Links(HTMLParser):
 
 
 class Finder(unittest.TestCase):
+    def test_localized_app_paths(self):
+        # The website owns language prefixes, standalone apps use suffixes.
+        prefixed = {'sql-query-explainer', 'zion-agent-observability', 'ai-meeting-notes-copilot'}
+        suffixed = {'ai-compliance-auditor', 'incident-comms-writer', 'outbound-sequencer-ai',
+                    'quote-builder-ai', 'sales-call-analyzer', 'security-awareness-coach',
+                    'synthetic-data-lab', 'zion-ai-threat-modeler', 'zion-ai-ticket-sentinel'}
+        for slug in prefixed | suffixed:
+            group, index = DATA['project_map'][slug]['ref']
+            item = DATA['collection_index'][group]['projects'][index]
+            self.assertEqual(item['en']['url'], '/' + slug + '/')
+            for code in ('pt', 'es', 'fr', 'de'):
+                url = f'/{code}/{slug}/' if slug in prefixed else f'/{slug}/{code}/'
+                self.assertEqual(item[code]['url'], url)
+                self.assertEqual(item[code]['lang'], DATA['guide-ui'][code]['lang'])
+
     def test_all_editions(self):
         template = Environment().from_string((ROOT / '_layouts/project_finder.html').read_text())
         rows = DATA['collection_index']

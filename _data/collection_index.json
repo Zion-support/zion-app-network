@@ -267,10 +267,30 @@
   },
   "projects": [
    {
-    "base": {
+    "en": {
      "url": "/sql-query-explainer/",
      "name": "SQL Query Explainer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/sql-query-explainer/",
+     "name": "Entenda uma consulta SQL",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/sql-query-explainer/",
+     "name": "Entiende una consulta SQL",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/sql-query-explainer/",
+     "name": "Comprendre une requête SQL",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/sql-query-explainer/",
+     "name": "Eine SQL-Abfrage verstehen",
+     "lang": "de"
     }
    },
    {
@@ -301,10 +321,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-agent-observability/",
      "name": "Zion Agent Observability Scorecard",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/zion-agent-observability/",
+     "name": "Observabilidade de agentes de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/zion-agent-observability/",
+     "name": "Observabilidad de agentes de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/zion-agent-observability/",
+     "name": "Observabilité des agents d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/zion-agent-observability/",
+     "name": "Beobachtbarkeit von KI-Agenten",
+     "lang": "de"
     }
    }
   ],
@@ -366,10 +406,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/synthetic-data-lab/",
      "name": "Generate sample support tickets",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/synthetic-data-lab/pt/",
+     "name": "Gerar chamados fictícios",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/synthetic-data-lab/es/",
+     "name": "Generar casos de soporte ficticios",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/synthetic-data-lab/fr/",
+     "name": "Générer des tickets fictifs",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/synthetic-data-lab/de/",
+     "name": "Fiktive Supporttickets erstellen",
+     "lang": "de"
     }
    }
   ],
@@ -510,10 +570,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-ai-threat-modeler/",
      "name": "Prepare a system design review",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-ai-threat-modeler/pt/",
+     "name": "Preparar uma revisão de arquitetura",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-ai-threat-modeler/es/",
+     "name": "Preparar una revisión de arquitectura",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-ai-threat-modeler/fr/",
+     "name": "Préparer une revue d’architecture",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-ai-threat-modeler/de/",
+     "name": "Eine Architekturprüfung vorbereiten",
+     "lang": "de"
     }
    },
    {
@@ -744,10 +824,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-ai-threat-modeler/",
      "name": "Prepare a system design review",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-ai-threat-modeler/pt/",
+     "name": "Preparar uma revisão de arquitetura",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-ai-threat-modeler/es/",
+     "name": "Preparar una revisión de arquitectura",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-ai-threat-modeler/fr/",
+     "name": "Préparer une revue d’architecture",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-ai-threat-modeler/de/",
+     "name": "Eine Architekturprüfung vorbereiten",
+     "lang": "de"
     }
    },
    {
@@ -923,10 +1023,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/outbound-sequencer-ai/",
      "name": "Outbound Sequencer AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/outbound-sequencer-ai/pt/",
+     "name": "Sequência de prospecção · Guia manual",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/outbound-sequencer-ai/es/",
+     "name": "Secuencia de prospección · Guía manual",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/outbound-sequencer-ai/fr/",
+     "name": "Séquence de prospection · Guide manuel",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/outbound-sequencer-ai/de/",
+     "name": "Kontaktfolge im Vertrieb · Manueller Leitfaden",
+     "lang": "de"
     }
    },
    {
@@ -2081,10 +2201,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/security-awareness-coach/",
      "name": "Practise reporting an unusual request",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/security-awareness-coach/pt/",
+     "name": "Praticar o relato de uma solicitação suspeita",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/security-awareness-coach/es/",
+     "name": "Practicar cómo informar de una solicitud sospechosa",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/security-awareness-coach/fr/",
+     "name": "S’entraîner à signaler une demande suspecte",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/security-awareness-coach/de/",
+     "name": "Den Umgang mit verdächtigen Anfragen üben",
+     "lang": "de"
     }
    },
    {
@@ -2826,10 +2966,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/ai-compliance-auditor/",
      "name": "Review an AI pilot",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/ai-compliance-auditor/pt/",
+     "name": "Revisar um piloto de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/ai-compliance-auditor/es/",
+     "name": "Revisar un piloto de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/ai-compliance-auditor/fr/",
+     "name": "Examiner un pilote d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/ai-compliance-auditor/de/",
+     "name": "Ein KI-Pilotprojekt prüfen",
+     "lang": "de"
     }
    },
    {
@@ -4581,10 +4741,30 @@
   },
   "projects": [
    {
-    "base": {
+    "en": {
      "url": "/sql-query-explainer/",
      "name": "SQL Query Explainer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/sql-query-explainer/",
+     "name": "Entenda uma consulta SQL",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/sql-query-explainer/",
+     "name": "Entiende una consulta SQL",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/sql-query-explainer/",
+     "name": "Comprendre une requête SQL",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/sql-query-explainer/",
+     "name": "Eine SQL-Abfrage verstehen",
+     "lang": "de"
     }
    },
    {
@@ -4615,10 +4795,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-agent-observability/",
      "name": "Zion Agent Observability Scorecard",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/zion-agent-observability/",
+     "name": "Observabilidade de agentes de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/zion-agent-observability/",
+     "name": "Observabilidad de agentes de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/zion-agent-observability/",
+     "name": "Observabilité des agents d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/zion-agent-observability/",
+     "name": "Beobachtbarkeit von KI-Agenten",
+     "lang": "de"
     }
    }
   ],
@@ -4884,10 +5084,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-ai-threat-modeler/",
      "name": "Prepare a system design review",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-ai-threat-modeler/pt/",
+     "name": "Preparar uma revisão de arquitetura",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-ai-threat-modeler/es/",
+     "name": "Preparar una revisión de arquitectura",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-ai-threat-modeler/fr/",
+     "name": "Préparer une revue d’architecture",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-ai-threat-modeler/de/",
+     "name": "Eine Architekturprüfung vorbereiten",
+     "lang": "de"
     }
    }
   ],
@@ -5371,10 +5591,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/sales-call-analyzer/",
      "name": "Sales Call Analyzer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/sales-call-analyzer/pt/",
+     "name": "Análise de chamadas comerciais · Guia manual",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/sales-call-analyzer/es/",
+     "name": "Análisis de llamadas de ventas · Guía manual",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/sales-call-analyzer/fr/",
+     "name": "Analyse des appels commerciaux · Guide manuel",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/sales-call-analyzer/de/",
+     "name": "Vertriebsgespräche analysieren · Manueller Leitfaden",
+     "lang": "de"
     }
    },
    {
@@ -5499,10 +5739,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/outbound-sequencer-ai/",
      "name": "Outbound Sequencer AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/outbound-sequencer-ai/pt/",
+     "name": "Sequência de prospecção · Guia manual",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/outbound-sequencer-ai/es/",
+     "name": "Secuencia de prospección · Guía manual",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/outbound-sequencer-ai/fr/",
+     "name": "Séquence de prospection · Guide manuel",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/outbound-sequencer-ai/de/",
+     "name": "Kontaktfolge im Vertrieb · Manueller Leitfaden",
+     "lang": "de"
     }
    },
    {
@@ -5592,10 +5852,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/synthetic-data-lab/",
      "name": "Generate sample support tickets",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/synthetic-data-lab/pt/",
+     "name": "Gerar chamados fictícios",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/synthetic-data-lab/es/",
+     "name": "Generar casos de soporte ficticios",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/synthetic-data-lab/fr/",
+     "name": "Générer des tickets fictifs",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/synthetic-data-lab/de/",
+     "name": "Fiktive Supporttickets erstellen",
+     "lang": "de"
     }
    },
    {
@@ -6538,10 +6818,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/incident-comms-writer/",
      "name": "Draft an incident update",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/incident-comms-writer/pt/",
+     "name": "Redigir um comunicado de incidente",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/incident-comms-writer/es/",
+     "name": "Redactar un aviso de incidente",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/incident-comms-writer/fr/",
+     "name": "Rédiger un point sur un incident",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/incident-comms-writer/de/",
+     "name": "Störungsmeldung verfassen",
+     "lang": "de"
     }
    },
    {
@@ -6552,10 +6852,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/security-awareness-coach/",
      "name": "Practise reporting an unusual request",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/security-awareness-coach/pt/",
+     "name": "Praticar o relato de uma solicitação suspeita",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/security-awareness-coach/es/",
+     "name": "Practicar cómo informar de una solicitud sospechosa",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/security-awareness-coach/fr/",
+     "name": "S’entraîner à signaler une demande suspecte",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/security-awareness-coach/de/",
+     "name": "Den Umgang mit verdächtigen Anfragen üben",
+     "lang": "de"
     }
    },
    {
@@ -6643,10 +6963,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/ai-meeting-notes-copilot/",
      "name": "AI Meeting Notes Copilot: local recap",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/pt/ai-meeting-notes-copilot/",
+     "name": "Copiloto de atas: resumo local",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/es/ai-meeting-notes-copilot/",
+     "name": "Copiloto de notas: resumen local",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/fr/ai-meeting-notes-copilot/",
+     "name": "Copilote de réunion : synthèse locale",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/de/ai-meeting-notes-copilot/",
+     "name": "Besprechungsnotizen: lokale Zusammenfassung",
+     "lang": "de"
     }
    },
    {
@@ -6671,17 +7011,57 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/zion-ai-ticket-sentinel/",
      "name": "Ticket triage",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-ai-ticket-sentinel/pt/",
+     "name": "Triagem de chamados",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-ai-ticket-sentinel/es/",
+     "name": "Clasificar avisos",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-ai-ticket-sentinel/fr/",
+     "name": "Trier les demandes",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-ai-ticket-sentinel/de/",
+     "name": "Anfragen einstufen",
+     "lang": "de"
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/quote-builder-ai/",
      "name": "Quote Builder AI",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/quote-builder-ai/pt/",
+     "name": "Planejador de custos de serviço",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/quote-builder-ai/es/",
+     "name": "Planificador de costes de servicio",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/quote-builder-ai/fr/",
+     "name": "Planificateur de coûts de service",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/quote-builder-ai/de/",
+     "name": "Planer für Servicekosten",
+     "lang": "de"
     }
    }
   ],

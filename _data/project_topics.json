@@ -233,12 +233,6 @@
     "fr": "Migration du code",
     "de": "Codemigration"
   },
-  "/ai-compliance-auditor/": {
-    "pt": "Revisão de piloto de IA",
-    "es": "Revisión del piloto de IA",
-    "fr": "Revue d’un pilote IA",
-    "de": "KI-Pilotprojekt prüfen"
-  },
   "/ai-compliance-guardian/": {
     "pt": "Controle de conformidade",
     "es": "Control de cumplimiento",
@@ -484,12 +478,6 @@
     "es": "Medios y entretenimiento",
     "fr": "Médias et divertissement",
     "de": "Medien und Unterhaltung"
-  },
-  "/ai-meeting-notes-copilot/": {
-    "pt": "Resumo local de reunião",
-    "es": "Resumen local de reunión",
-    "fr": "Compte rendu local de réunion",
-    "de": "Lokale Besprechungsnotizen"
   },
   "/ai-ml-pipeline/": {
     "pt": "Fluxos de aprendizado de máquina",
@@ -1247,12 +1235,6 @@
     "fr": "Coordination des incidents",
     "de": "Störungskoordination"
   },
-  "/incident-comms-writer/": {
-    "pt": "Comunicado de incidente",
-    "es": "Comunicado de incidente",
-    "fr": "Message d’incident",
-    "de": "Störungsmeldung"
-  },
   "/incident-timeline-builder/": {
     "pt": "Cronologia do incidente",
     "es": "Cronología del incidente",
@@ -1547,12 +1529,6 @@
     "fr": "Planning d’astreinte",
     "de": "Bereitschaftsplan"
   },
-  "/outbound-sequencer-ai/": {
-    "pt": "Sequência de prospecção",
-    "es": "Secuencia de prospección",
-    "fr": "Séquence de prospection",
-    "de": "Kontaktfolge im Vertrieb"
-  },
   "/patch-priority-radar/": {
     "pt": "Prioridade de atualizações",
     "es": "Prioridad de actualizaciones",
@@ -1703,12 +1679,6 @@
     "fr": "Migration post-quantique",
     "de": "Postquantenmigration"
   },
-  "/quote-builder-ai/": {
-    "pt": "Criação de cotações",
-    "es": "Elaboración de presupuestos",
-    "fr": "Création de devis",
-    "de": "Kostenvoranschläge"
-  },
   "/quote-to-cash-accelerator/": {
     "pt": "Da cotação ao pagamento",
     "es": "Del presupuesto al cobro",
@@ -1817,23 +1787,11 @@
     "fr": "Exécution de procédures",
     "de": "Betriebsabläufe ausführen"
   },
-  "/sales-call-analyzer/": {
-    "pt": "Análise de chamadas comerciais",
-    "es": "Análisis de llamadas de ventas",
-    "fr": "Analyse des appels commerciaux",
-    "de": "Vertriebsgespräche analysieren"
-  },
   "/sales-forecast-ai/": {
     "pt": "Previsão de vendas",
     "es": "Previsión de ventas",
     "fr": "Prévision des ventes",
     "de": "Umsatzprognose"
-  },
-  "/security-awareness-coach/": {
-    "pt": "Relato de solicitação incomum",
-    "es": "Aviso de solicitud inusual",
-    "fr": "Signalement de demande inhabituelle",
-    "de": "Ungewöhnliche Anfrage melden"
   },
   "/security-training-tracker/": {
     "pt": "Treinamento em segurança",
@@ -1931,12 +1889,6 @@
     "fr": "Planification des publications",
     "de": "Beiträge planen"
   },
-  "/sql-query-explainer/": {
-    "pt": "Explicação de consultas SQL",
-    "es": "Explicación de consultas SQL",
-    "fr": "Explication de requêtes SQL",
-    "de": "SQL-Abfragen erklären"
-  },
   "/ssl-config-auditor/": {
     "pt": "Configuração SSL/TLS",
     "es": "Configuración SSL/TLS",
@@ -1996,12 +1948,6 @@
     "es": "Sentimiento en atención al cliente",
     "fr": "Ressenti des clients",
     "de": "Kundenstimmung"
-  },
-  "/synthetic-data-lab/": {
-    "pt": "Chamados fictícios de suporte",
-    "es": "Incidencias ficticias de soporte",
-    "fr": "Tickets d’assistance fictifs",
-    "de": "Beispieltickets"
   },
   "/telehealth-scheduler-ai/": {
     "pt": "Agenda de teleatendimento",
@@ -2152,12 +2098,6 @@
     "es": "Capacidad del equipo",
     "fr": "Capacité de l’équipe",
     "de": "Teamkapazität"
-  },
-  "/zion-agent-observability/": {
-    "pt": "Monitoramento de agentes",
-    "es": "Supervisión de agentes",
-    "fr": "Suivi des agents",
-    "de": "Agentenüberwachung"
   },
   "/zion-ai-access-auditor/": {
     "pt": "Auditoria de acessos",
@@ -2320,18 +2260,6 @@
     "es": "Resumen de amenazas",
     "fr": "Synthèse des menaces",
     "de": "Bedrohungsübersicht"
-  },
-  "/zion-ai-threat-modeler/": {
-    "pt": "Revisão de arquitetura de sistemas",
-    "es": "Revisión de arquitectura de sistemas",
-    "fr": "Revue d’architecture système",
-    "de": "Systemarchitektur prüfen"
-  },
-  "/zion-ai-ticket-sentinel/": {
-    "pt": "Classificação de chamados",
-    "es": "Clasificación de solicitudes",
-    "fr": "Classement des tickets",
-    "de": "Ticketklassifizierung"
   },
   "/zion-ai-ticket-triage/": {
     "pt": "Triagem de suporte",
