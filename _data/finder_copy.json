@@ -57,7 +57,16 @@
     ],
     "previous": "Previous",
     "labs": "Only scenario calculators",
-    "scenarios": "Try a scenario", "briefs":"Project guides"
+    "scenarios": "Try a scenario",
+    "briefs": "Project guides",
+    "dispatch_case": [
+      "Two urgent field tickets, one available technician",
+      "Fictional example: one site loses its connection and another reports an intermittent scanner fault. Compare business impact, confirm the technician’s skills and access window, then assess the remaining SLA risk before agreeing a visit. A guide or estimate is not a dispatch authorization.",
+      "Triage both requests",
+      "Compare technician assignment",
+      "Review SLA risk",
+      "Practise field decisions"
+    ]
   },
   "pt": {
     "title": "Encontre um app pela tarefa",
@@ -100,7 +109,16 @@
     ],
     "previous": "Anterior",
     "labs": "Só simuladores de cenários",
-    "scenarios": "Simular um cenário", "briefs":"Guias de projetos"
+    "scenarios": "Simular um cenário",
+    "briefs": "Guias de projetos",
+    "dispatch_case": [
+      "Dois chamados urgentes, um técnico disponível",
+      "Exemplo fictício: uma unidade perde a conexão e outra relata falha intermitente de um leitor. Compare o impacto operacional, confirme as competências do técnico e a janela de acesso e avalie o risco de SLA antes de combinar a visita. Um guia ou estimativa não autoriza o despacho.",
+      "Fazer a triagem dos chamados",
+      "Comparar a alocação do técnico",
+      "Avaliar o risco de SLA",
+      "Praticar decisões de campo"
+    ]
   },
   "es": {
     "title": "Encuentra una aplicación por tarea",
@@ -143,7 +161,16 @@
     ],
     "previous": "Anterior",
     "labs": "Solo simuladores de escenarios",
-    "scenarios": "Simular un escenario", "briefs":"Guías de proyectos"
+    "scenarios": "Simular un escenario",
+    "briefs": "Guías de proyectos",
+    "dispatch_case": [
+      "Dos incidencias urgentes y un técnico disponible",
+      "Ejemplo ficticio: una sede pierde la conexión y otra informa de un fallo intermitente del lector. Compara el impacto operativo, confirma las competencias del técnico y la ventana de acceso y evalúa el riesgo del SLA antes de acordar la visita. Una guía o estimación no autoriza el desplazamiento.",
+      "Clasificar las incidencias",
+      "Comparar la asignación del técnico",
+      "Evaluar el riesgo del SLA",
+      "Practicar decisiones de campo"
+    ]
   },
   "fr": {
     "title": "Trouver une application par tâche",
@@ -186,7 +213,16 @@
     ],
     "previous": "Précédent",
     "labs": "Simulateurs de scénarios uniquement",
-    "scenarios": "Tester un scénario", "briefs":"Guides de projets"
+    "scenarios": "Tester un scénario",
+    "briefs": "Guides de projets",
+    "dispatch_case": [
+      "Deux incidents urgents, un technicien disponible",
+      "Exemple fictif : un site perd sa connexion et un autre signale une panne intermittente du lecteur. Comparez l’impact opérationnel, confirmez les compétences du technicien et le créneau d’accès, puis évaluez le risque lié au SLA avant de convenir d’une visite. Un guide ou une estimation ne constitue pas une autorisation de déplacement.",
+      "Qualifier les incidents",
+      "Comparer l’affectation du technicien",
+      "Évaluer le risque lié au SLA",
+      "S’exercer aux décisions de terrain"
+    ]
   },
   "de": {
     "title": "Die passende App für Ihre Aufgabe",
@@ -229,6 +265,15 @@
     ],
     "previous": "Zurück",
     "labs": "Nur Szenariorechner",
-    "scenarios": "Szenario testen", "briefs":"Projektleitfäden"
+    "scenarios": "Szenario testen",
+    "briefs": "Projektleitfäden",
+    "dispatch_case": [
+      "Zwei dringende Störungen, ein verfügbarer Techniker",
+      "Fiktives Beispiel: Ein Standort verliert seine Verbindung, ein anderer meldet einen zeitweiligen Scannerfehler. Vergleichen Sie die betrieblichen Auswirkungen, bestätigen Sie die Qualifikation und das Zutrittsfenster und bewerten Sie das SLA-Risiko vor der Terminvereinbarung. Ein Leitfaden oder eine Schätzung ist keine Einsatzfreigabe.",
+      "Störungen priorisieren",
+      "Technikerzuordnung vergleichen",
+      "SLA-Risiko bewerten",
+      "Einsatzentscheidungen üben"
+    ]
   }
 }
