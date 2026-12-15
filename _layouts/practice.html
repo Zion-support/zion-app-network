@@ -40,6 +40,7 @@
 <a href="#{{ topic.items[0] }}" class="button">{{ ui.begin | escape }} ↓</a>
 <a href="#topics">{{ ui.choose | escape }}</a>
 <a href="{{ base }}collections-{{ locale }}.html">{{ ui.index | escape }}</a>
+{% if page.topic == 'field' %}<a href="{{ base }}{{ ui.report.route | escape }}#report">{{ ui.report.label | escape }}</a>{% endif %}
 </nav>
 <p class="lead">{{ ui.intro | escape }}</p>
 <p hidden data-interactive>{{ ui.instructions | escape }}</p>
