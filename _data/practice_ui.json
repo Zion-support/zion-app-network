@@ -24,7 +24,8 @@
     "entrance": "",
     "discovery": "/en/discovery/#dq",
     "catalog": "/apps-network/",
-    "begin": "Start"
+    "begin": "Start",
+    "report": {"label":"Prepare the field service report","route":"field-service-completion-pack-2026.html"}
   },
   "pt": {
     "heading": "Pratique por tema",
@@ -51,7 +52,8 @@
     "entrance": "home-pt.html",
     "discovery": "/discovery/#dq",
     "catalog": "/pt/apps-network/",
-    "begin": "Começar"
+    "begin": "Começar",
+    "report": {"label":"Preparar o relatório de campo","route":"field-service-completion-pack-2026-pt-br.html"}
   },
   "es": {
     "heading": "Practica por tema",
@@ -78,7 +80,8 @@
     "entrance": "home-es.html",
     "discovery": "/es/discovery/#dq",
     "catalog": "/es/apps-network/",
-    "begin": "Empezar"
+    "begin": "Empezar",
+    "report": {"label":"Preparar el informe de la intervención","route":"field-service-completion-pack-2026-es.html"}
   },
   "fr": {
     "heading": "S’entraîner par thème",
@@ -105,7 +108,8 @@
     "entrance": "home-fr.html",
     "discovery": "/fr/discovery/#dq",
     "catalog": "/fr/apps-network/",
-    "begin": "Commencer"
+    "begin": "Commencer",
+    "report": {"label":"Préparer le compte rendu d’intervention","route":"field-service-completion-pack-2026-fr.html"}
   },
   "de": {
     "heading": "Nach Thema üben",
@@ -132,6 +136,7 @@
     "entrance": "home-de.html",
     "discovery": "/de/discovery/#dq",
     "catalog": "/de/apps-network/",
-    "begin": "Starten"
+    "begin": "Starten",
+    "report": {"label":"Vor-Ort-Servicebericht vorbereiten","route":"field-service-completion-pack-2026-de.html"}
   }
 }
