@@ -110,7 +110,9 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27.html",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example",
+      "monthly_return_cost": "/returns-optimization-ai/#task-example",
+      "monthly_control_effort": "/ai-compliance-guardian/#task-example"
     },
     "pt": {
       "home": "/pt/",
@@ -159,7 +161,9 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-pt.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example",
+      "monthly_return_cost": "/returns-optimization-ai/pt/#task-example",
+      "monthly_control_effort": "/ai-compliance-guardian/pt/#task-example"
     },
     "es": {
       "home": "/es/",
@@ -208,7 +212,9 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-es.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-es.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example",
+      "monthly_return_cost": "/returns-optimization-ai/es/#task-example",
+      "monthly_control_effort": "/ai-compliance-guardian/es/#task-example"
     },
     "fr": {
       "home": "/fr/",
@@ -257,7 +263,9 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-fr.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-fr.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example",
+      "monthly_return_cost": "/returns-optimization-ai/fr/#task-example",
+      "monthly_control_effort": "/ai-compliance-guardian/fr/#task-example"
     },
     "de": {
       "home": "/de/",
@@ -306,7 +314,9 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-de.html",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-de.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example",
+      "monthly_return_cost": "/returns-optimization-ai/de/#task-example",
+      "monthly_control_effort": "/ai-compliance-guardian/de/#task-example"
     }
   },
   "locales": {
@@ -520,6 +530,20 @@
           "description": "Separate the brief, execution record and client acceptance with an illustrative checklist and free Discovery.",
           "route": "storage_maintenance",
           "label": "Open the storage maintenance brief"
+        },
+        {
+          "id": "monthly-return-cost",
+          "route": "monthly_return_cost",
+          "title": "What does a lower return rate change?",
+          "description": "For 2,000 orders, a return rate of 8% means 160 returns. A relative reduction of 25% brings the rate to 6%. At USD 35 per return, the modeled difference is USD 1,400 per month. Illustrative scenarios only; neither savings nor compliance are guaranteed.",
+          "label": "Compare return costs"
+        },
+        {
+          "id": "monthly-control-effort",
+          "route": "monthly_control_effort",
+          "title": "How much time could documentation free up?",
+          "description": "120 controls at two hours each take 240 hours. A 25% reduction in documentation time would free 60 hours, valued at USD 5,100 at USD 85 per hour. Keep the control count unchanged. Illustrative scenarios only; neither savings nor compliance are guaranteed.",
+          "label": "Compare control effort"
         }
       ],
       "collections_eyebrow": "Explore by topic",
@@ -850,6 +874,20 @@
           "description": "Separe briefing, registro de execução e aceite do cliente com um checklist ilustrativo e Discovery gratuito.",
           "route": "storage_maintenance",
           "label": "Abrir o briefing de manutenção de storage"
+        },
+        {
+          "id": "monthly-return-cost",
+          "route": "monthly_return_cost",
+          "title": "O que muda com uma taxa menor de devoluções?",
+          "description": "Em 2.000 pedidos, uma taxa de 8% representa 160 devoluções. Uma redução relativa de 25% leva a taxa a 6%. A US$ 35 por devolução, a diferença simulada é de US$ 1.400 por mês. Cenários ilustrativos, sem garantia de economia ou conformidade.",
+          "label": "Comparar custos de devoluções"
+        },
+        {
+          "id": "monthly-control-effort",
+          "route": "monthly_control_effort",
+          "title": "Quanto tempo a documentação pode liberar?",
+          "description": "120 controles de duas horas somam 240 horas. Reduzir o tempo de documentação em 25% liberaria 60 horas, equivalentes a US$ 5.100 a US$ 85 por hora. Mantenha a quantidade de controles. Cenários ilustrativos, sem garantia de economia ou conformidade.",
+          "label": "Comparar esforço de controle"
         }
       ],
       "collections_eyebrow": "Explore por assunto",
@@ -1180,6 +1218,20 @@
           "description": "Separe solicitud, registro de ejecución y aceptación del cliente con una lista ilustrativa y Discovery gratuito.",
           "route": "storage_maintenance",
           "label": "Abrir la solicitud de mantenimiento de almacenamiento"
+        },
+        {
+          "id": "monthly-return-cost",
+          "route": "monthly_return_cost",
+          "title": "¿Qué cambia al bajar la tasa de devoluciones?",
+          "description": "En 2.000 pedidos, una tasa del 8 % equivale a 160 devoluciones. Una reducción relativa del 25 % lleva la tasa al 6 %. A 35 USD por devolución, la diferencia simulada es de 1.400 USD al mes. Escenarios ilustrativos, sin garantía de ahorro ni de cumplimiento.",
+          "label": "Comparar costes de devolución"
+        },
+        {
+          "id": "monthly-control-effort",
+          "route": "monthly_control_effort",
+          "title": "¿Cuánto tiempo podría liberar la documentación?",
+          "description": "120 controles de dos horas suman 240 horas. Reducir el tiempo de documentación un 25 % liberaría 60 horas, valoradas en 5.100 USD a 85 USD por hora. Mantén el número de controles. Escenarios ilustrativos, sin garantía de ahorro ni de cumplimiento.",
+          "label": "Comparar esfuerzo de control"
         }
       ],
       "collections_eyebrow": "Explore por tema",
@@ -1510,6 +1562,20 @@
           "description": "Distinguez demande, compte rendu d’exécution et acceptation du client avec une liste illustrative et Discovery gratuit.",
           "route": "storage_maintenance",
           "label": "Ouvrir la demande de maintenance du stockage"
+        },
+        {
+          "id": "monthly-return-cost",
+          "route": "monthly_return_cost",
+          "title": "Que change une baisse du taux de retour ?",
+          "description": "Sur 2 000 commandes, un taux de 8 % représente 160 retours. Une réduction relative de 25 % ramène ce taux à 6 %. À 35 USD par retour, l’écart simulé est de 1 400 USD par mois. Scénarios illustratifs, sans garantie d’économie ni de conformité.",
+          "label": "Comparer le coût des retours"
+        },
+        {
+          "id": "monthly-control-effort",
+          "route": "monthly_control_effort",
+          "title": "Combien de temps la documentation pourrait-elle libérer ?",
+          "description": "120 contrôles de deux heures représentent 240 heures. Réduire le temps de documentation de 25 % libérerait 60 heures, valorisées à 5 100 USD à 85 USD par heure. Gardez le même nombre de contrôles. Scénarios illustratifs, sans garantie d’économie ni de conformité.",
+          "label": "Comparer le temps de contrôle"
         }
       ],
       "collections_eyebrow": "Explorer par thème",
@@ -1840,6 +1906,20 @@
           "description": "Trennen Sie Anfrage, Ausführungsbericht und Kundenabnahme mit einer beispielhaften Checkliste und kostenlosem Discovery.",
           "route": "storage_maintenance",
           "label": "Anfrage zur Speicherwartung öffnen"
+        },
+        {
+          "id": "monthly-return-cost",
+          "route": "monthly_return_cost",
+          "title": "Was ändert eine niedrigere Retourenquote?",
+          "description": "Bei 2.000 Bestellungen bedeuten 8 % Retourenquote 160 Retouren. Eine relative Senkung um 25 % reduziert die Quote auf 6 %. Bei 35 USD pro Retoure beträgt die modellierte Differenz 1.400 USD pro Monat. Illustrative Szenarien; weder Einsparungen noch Konformität sind garantiert.",
+          "label": "Retourenkosten vergleichen"
+        },
+        {
+          "id": "monthly-control-effort",
+          "route": "monthly_control_effort",
+          "title": "Wie viel Zeit könnte die Dokumentation einsparen?",
+          "description": "120 Kontrollen zu je zwei Stunden ergeben 240 Stunden. 25 % weniger Dokumentationszeit würden 60 Stunden freisetzen, bei 85 USD pro Stunde im Wert von 5.100 USD. Die Anzahl der Kontrollen bleibt gleich. Illustrative Szenarien; weder Einsparungen noch Konformität sind garantiert.",
+          "label": "Kontrollaufwand vergleichen"
         }
       ],
       "collections_eyebrow": "Nach Thema entdecken",
