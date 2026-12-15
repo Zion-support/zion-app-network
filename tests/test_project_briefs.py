@@ -16,7 +16,7 @@ class Briefs(unittest.TestCase):
     def test_briefs(self):
         template = Environment().from_string((ROOT / '_layouts/project_brief.html').read_text())
         items = DATA['project_briefs']['items']
-        self.assertEqual(len(items), 67)
+        self.assertEqual(len(items), 70)
         first = current = next(iter(items))
         visited = set()
         for number in range(1, len(items) + 1):
@@ -61,7 +61,7 @@ class Briefs(unittest.TestCase):
         layout = Environment().from_string((ROOT / '_layouts/work_cases.html').read_text())
         cases = DATA['work_cases']
         guides = DATA['project_briefs']['items']
-        self.assertEqual(len(cases), 22)
+        self.assertEqual(len(cases), 23)
         self.assertCountEqual([s for case in cases.values() for s in case['steps']], list(guides))
         for code, ui in DATA['guide-ui'].items():
             page = yaml.safe_load((ROOT / f'cases-{code}.html').read_text().split('---')[1])

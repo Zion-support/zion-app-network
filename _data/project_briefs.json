@@ -78,7 +78,7 @@
         "de": "Verteilen Sie 12 Aufgaben auf drei Agenten. Prüfen Sie die eindeutige Zuständigkeit."
       },
       "number": 1,
-      "prev": "data-quality-watchdog",
+      "prev": "contract-obligation-tracker",
       "next": "ai-agent-swarm",
       "path": "agents"
     },
@@ -1400,6 +1400,66 @@
       "number": 67,
       "path": "restore",
       "prev": "ai-backup-recovery",
+      "next": "it-asset-lifecycle-tracker"
+    },
+    "it-asset-lifecycle-tracker": {
+      "titles": {
+        "en": "IT Asset Lifecycle Tracker",
+        "pt": "Ciclo de vida de ativos de TI",
+        "es": "Ciclo de vida de activos de TI",
+        "fr": "Cycle de vie des actifs informatiques",
+        "de": "Lebenszyklus von IT-Geräten"
+      },
+      "tasks": {
+        "en": "Reconcile a sample inventory of 25 laptops with 23 assigned devices and two retired devices. Record each status and flag any missing retirement evidence.",
+        "pt": "Concilie um inventário fictício de 25 notebooks com 23 equipamentos em uso e dois baixados. Registre cada situação e sinalize a falta de comprovantes de baixa.",
+        "es": "Concilia un inventario ficticio de 25 portátiles con 23 equipos asignados y dos retirados. Registra cada estado y señala las bajas sin justificante.",
+        "fr": "Rapprochez un inventaire fictif de 25 ordinateurs portables avec 23 appareils affectés et deux retirés. Notez chaque statut et signalez les retraits sans justificatif.",
+        "de": "Gleichen Sie einen fiktiven Bestand von 25 Notebooks mit 23 zugewiesenen und zwei ausgemusterten Geräten ab. Erfassen Sie den Status und markieren Sie fehlende Ausmusterungsbelege."
+      },
+      "number": 68,
+      "path": "asset-renewal",
+      "prev": "data-quality-watchdog",
+      "next": "license-renewal-planner"
+    },
+    "license-renewal-planner": {
+      "titles": {
+        "en": "License Renewal Planner",
+        "pt": "Planejamento de renovação de licenças",
+        "es": "Planificación de renovación de licencias",
+        "fr": "Planification des renouvellements de licences",
+        "de": "Planung von Lizenzverlängerungen"
+      },
+      "tasks": {
+        "en": "Compare 30 paid seats with 23 assigned users. At 12 currency units per seat per month, seven seats represent 84 per month; verify entitlement and minimum commitments before reducing them.",
+        "pt": "Compare 30 licenças pagas com 23 usuários ativos. A R$ 12 por licença ao mês, sete licenças representam R$ 84 mensais; verifique os direitos de uso e o mínimo contratado antes de reduzir.",
+        "es": "Compara 30 licencias de pago con 23 usuarios asignados. A 12 unidades monetarias por licencia al mes, siete licencias representan 84 al mes; verifica los derechos y el mínimo contratado antes de reducirlas.",
+        "fr": "Comparez 30 licences payées avec 23 utilisateurs affectés. À 12 unités monétaires par licence et par mois, sept licences représentent 84 par mois ; vérifiez les droits et le minimum contractuel avant toute réduction.",
+        "de": "Vergleichen Sie 30 bezahlte Lizenzen mit 23 zugewiesenen Nutzern. Bei 12 Geldeinheiten je Lizenz und Monat entsprechen sieben Lizenzen 84 pro Monat; prüfen Sie Nutzungsrechte und Mindestabnahme vor einer Reduzierung."
+      },
+      "number": 69,
+      "path": "asset-renewal",
+      "prev": "it-asset-lifecycle-tracker",
+      "next": "contract-obligation-tracker"
+    },
+    "contract-obligation-tracker": {
+      "titles": {
+        "en": "Contract Obligation Tracker",
+        "pt": "Controle de obrigações contratuais",
+        "es": "Seguimiento de obligaciones contractuales",
+        "fr": "Suivi des obligations contractuelles",
+        "de": "Vertragsverpflichtungen verfolgen"
+      },
+      "tasks": {
+        "en": "The fictional contract renews on 31 March and requires notice at least 30 calendar days beforehand. Record 1 March as the latest example notice date, confirm the counting rule and assign a reviewer before sending anything.",
+        "pt": "O contrato fictício renova em 31 de março e exige aviso com pelo menos 30 dias corridos de antecedência. Registre 1º de março como a data-limite do exemplo, confirme a regra de contagem e indique quem revisará antes de enviar qualquer aviso.",
+        "es": "El contrato ficticio se renueva el 31 de marzo y exige un preaviso de al menos 30 días naturales. Registra el 1 de marzo como fecha límite del ejemplo, confirma la regla de cómputo y asigna un revisor antes de enviar nada.",
+        "fr": "Le contrat fictif se renouvelle le 31 mars et exige un préavis d’au moins 30 jours calendaires. Notez le 1er mars comme date limite de l’exemple, confirmez la règle de calcul et désignez un responsable de la vérification avant tout envoi.",
+        "de": "Der fiktive Vertrag verlängert sich am 31. März und verlangt mindestens 30 Kalendertage Vorlauf. Erfassen Sie den 1. März als beispielhafte späteste Frist, prüfen Sie die Zählregel und bestimmen Sie vor jeder Mitteilung eine prüfende Person."
+      },
+      "number": 70,
+      "path": "asset-renewal",
+      "prev": "license-renewal-planner",
       "next": "ai-agent-fleet"
     }
   }

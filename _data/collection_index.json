@@ -10134,24 +10134,84 @@
     }
    },
    {
-    "base": {
-     "url": "/license-renewal-planner/",
+    "en": {
+     "url": "/zion-app-network/brief/en/license-renewal-planner.html",
      "name": "License Renewal Planner",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/license-renewal-planner.html",
+     "name": "Planejamento de renovação de licenças",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/license-renewal-planner.html",
+     "name": "Planificación de renovación de licencias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/license-renewal-planner.html",
+     "name": "Planification des renouvellements de licences",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/license-renewal-planner.html",
+     "name": "Planung von Lizenzverlängerungen",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/it-asset-lifecycle-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/it-asset-lifecycle-tracker.html",
      "name": "IT Asset Lifecycle Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/it-asset-lifecycle-tracker.html",
+     "name": "Ciclo de vida de ativos de TI",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/it-asset-lifecycle-tracker.html",
+     "name": "Ciclo de vida de activos de TI",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/it-asset-lifecycle-tracker.html",
+     "name": "Cycle de vie des actifs informatiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/it-asset-lifecycle-tracker.html",
+     "name": "Lebenszyklus von IT-Geräten",
+     "lang": "de"
     }
    },
    {
-    "base": {
-     "url": "/contract-obligation-tracker/",
+    "en": {
+     "url": "/zion-app-network/brief/en/contract-obligation-tracker.html",
      "name": "Contract Obligation Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/zion-app-network/brief/pt/contract-obligation-tracker.html",
+     "name": "Controle de obrigações contratuais",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/zion-app-network/brief/es/contract-obligation-tracker.html",
+     "name": "Seguimiento de obligaciones contractuales",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/zion-app-network/brief/fr/contract-obligation-tracker.html",
+     "name": "Suivi des obligations contractuelles",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/zion-app-network/brief/de/contract-obligation-tracker.html",
+     "name": "Vertragsverpflichtungen verfolgen",
+     "lang": "de"
     }
    },
    {

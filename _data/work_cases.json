@@ -863,5 +863,44 @@
       "fr": "Le service revient en 20 minutes, mais il manque 8 fiches sur 500. Notez les deux résultats et vérifiez les huit fiches avant de clore l’exercice.",
       "de": "Der Dienst läuft nach 20 Minuten wieder, aber 8 von 500 Datensätzen fehlen. Halten Sie beides fest und klären Sie die acht Fälle vor Abschluss des Tests."
     }
+  },
+  "asset-renewal": {
+    "name": {
+      "en": "Review assets before a license renewal",
+      "pt": "Revise os ativos antes de renovar licenças",
+      "es": "Revisa los activos antes de renovar licencias",
+      "fr": "Vérifier les actifs avant le renouvellement des licences",
+      "de": "IT-Bestand vor der Lizenzverlängerung prüfen"
+    },
+    "steps": {
+      "it-asset-lifecycle-tracker": {
+        "en": "Reconcile a sample inventory of 25 laptops with 23 assigned devices and two retired devices. Record each status and flag any missing retirement evidence.",
+        "pt": "Concilie um inventário fictício de 25 notebooks com 23 equipamentos em uso e dois baixados. Registre cada situação e sinalize a falta de comprovantes de baixa.",
+        "es": "Concilia un inventario ficticio de 25 portátiles con 23 equipos asignados y dos retirados. Registra cada estado y señala las bajas sin justificante.",
+        "fr": "Rapprochez un inventaire fictif de 25 ordinateurs portables avec 23 appareils affectés et deux retirés. Notez chaque statut et signalez les retraits sans justificatif.",
+        "de": "Gleichen Sie einen fiktiven Bestand von 25 Notebooks mit 23 zugewiesenen und zwei ausgemusterten Geräten ab. Erfassen Sie den Status und markieren Sie fehlende Ausmusterungsbelege."
+      },
+      "license-renewal-planner": {
+        "en": "Compare 30 paid seats with 23 assigned users. At 12 currency units per seat per month, seven seats represent 84 per month; verify entitlement and minimum commitments before reducing them.",
+        "pt": "Compare 30 licenças pagas com 23 usuários ativos. A R$ 12 por licença ao mês, sete licenças representam R$ 84 mensais; verifique os direitos de uso e o mínimo contratado antes de reduzir.",
+        "es": "Compara 30 licencias de pago con 23 usuarios asignados. A 12 unidades monetarias por licencia al mes, siete licencias representan 84 al mes; verifica los derechos y el mínimo contratado antes de reducirlas.",
+        "fr": "Comparez 30 licences payées avec 23 utilisateurs affectés. À 12 unités monétaires par licence et par mois, sept licences représentent 84 par mois ; vérifiez les droits et le minimum contractuel avant toute réduction.",
+        "de": "Vergleichen Sie 30 bezahlte Lizenzen mit 23 zugewiesenen Nutzern. Bei 12 Geldeinheiten je Lizenz und Monat entsprechen sieben Lizenzen 84 pro Monat; prüfen Sie Nutzungsrechte und Mindestabnahme vor einer Reduzierung."
+      },
+      "contract-obligation-tracker": {
+        "en": "The fictional contract renews on 31 March and requires notice at least 30 calendar days beforehand. Record 1 March as the latest example notice date, confirm the counting rule and assign a reviewer before sending anything.",
+        "pt": "O contrato fictício renova em 31 de março e exige aviso com pelo menos 30 dias corridos de antecedência. Registre 1º de março como a data-limite do exemplo, confirme a regra de contagem e indique quem revisará antes de enviar qualquer aviso.",
+        "es": "El contrato ficticio se renueva el 31 de marzo y exige un preaviso de al menos 30 días naturales. Registra el 1 de marzo como fecha límite del ejemplo, confirma la regla de cómputo y asigna un revisor antes de enviar nada.",
+        "fr": "Le contrat fictif se renouvelle le 31 mars et exige un préavis d’au moins 30 jours calendaires. Notez le 1er mars comme date limite de l’exemple, confirmez la règle de calcul et désignez un responsable de la vérification avant tout envoi.",
+        "de": "Der fiktive Vertrag verlängert sich am 31. März und verlangt mindestens 30 Kalendertage Vorlauf. Erfassen Sie den 1. März als beispielhafte späteste Frist, prüfen Sie die Zählregel und bestimmen Sie vor jeder Mitteilung eine prüfende Person."
+      }
+    },
+    "result": {
+      "en": "Seven unassigned seats cost 84 per month in this fictional example. Treat that as a possible reduction, not confirmed savings; check the inventory, contract minimum and notice procedure before approval.",
+      "pt": "Sete licenças sem usuário custam R$ 84 por mês neste exemplo fictício. Trate o valor como redução possível, não economia confirmada; confira inventário, mínimo contratual e procedimento de aviso antes do aceite.",
+      "es": "Siete licencias sin usuario cuestan 84 al mes en este ejemplo ficticio. Trátalo como una reducción posible, no un ahorro confirmado; verifica inventario, mínimo contractual y procedimiento de preaviso antes de aprobar.",
+      "fr": "Sept licences non affectées coûtent 84 par mois dans cet exemple fictif. Il s’agit d’une réduction possible, pas d’une économie confirmée ; vérifiez l’inventaire, le minimum contractuel et le préavis avant validation.",
+      "de": "Sieben nicht zugewiesene Lizenzen kosten im fiktiven Beispiel 84 pro Monat. Das ist eine mögliche Reduzierung, keine bestätigte Einsparung; prüfen Sie Bestand, Mindestabnahme und Mitteilungsverfahren vor der Freigabe."
+    }
   }
 }
