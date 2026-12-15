@@ -276,5 +276,73 @@ class StartHereBrowserTests(unittest.TestCase):
                     )
 
 
+    def test_field_completion_links_to_same_language_practice_on_mobile(self):
+        """Exercise the published URL contract without network or publishing."""
+        context = self.browser.new_context(
+            viewport={"width": 360, "height": 780},
+            is_mobile=True,
+            has_touch=True,
+        )
+        self.addCleanup(context.close)
+        page = context.new_page()
+        guides = {}
+        practice = {}
+        cases = []
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale.split("-")[0]
+            guide = f"field-service-completion-pack-2026{suffix}.html"
+            path = f"practice/field-{code}.html"
+            guide_url = ORIGIN + GUIDE_ROOT + guide
+            practice_url = ORIGIN + GUIDE_ROOT + path
+            guides[guide_url] = ROOT / guide
+            practice[practice_url] = locale
+            cases.append((locale, guide_url, practice_url))
+            # These destinations are rendered by Jekyll in production. Check
+            # the actual source metadata while keeping this browser test offline.
+            source = (ROOT / path).read_text(encoding="utf-8")
+            self.assertIn(f"\nlocale: {code}\n", source)
+            self.assertIn("\ntopic: field\n", source)
+            self.assertIn("\nlayout: practice\n", source)
+
+        def serve(route):
+            request = route.request
+            url = request.url
+            if request.method != "GET":
+                return route.abort()
+            if url in guides:
+                return route.fulfill(
+                    content_type="text/html; charset=utf-8",
+                    body=guides[url].read_text(encoding="utf-8"),
+                )
+            if url in practice and request.is_navigation_request():
+                return route.fulfill(
+                    content_type="text/html; charset=utf-8",
+                    body=f'<!doctype html><html lang="{practice[url]}"><body></body></html>',
+                )
+            return route.abort()
+
+        context.route("**/*", serve)
+        for locale, guide_url, target in cases:
+            with self.subTest(locale=locale):
+                response = page.goto(guide_url)
+                self.assertEqual(response.status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                field_path = target.removeprefix(ORIGIN + GUIDE_ROOT)
+                link = page.locator(f'a[href="{field_path}"]')
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                expect(link).to_be_visible()
+                link.scroll_into_view_if_needed()
+                box = link.bounding_box()
+                self.assertIsNotNone(box)
+                viewport_width = page.evaluate("document.documentElement.clientWidth")
+                self.assertEqual(viewport_width, 360)
+                self.assertGreaterEqual(box["height"], 44)
+                self.assertGreaterEqual(box["x"], -1)
+                self.assertLessEqual(box["x"] + box["width"], viewport_width + 1)
+                link.click()
+                expect(page).to_have_url(target)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
