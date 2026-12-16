@@ -62,6 +62,12 @@ class StartHereBrowserTests(unittest.TestCase):
             name = f"app-network-ai-customer-support-2026{support_suffix}.html"
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
         tracked[ORIGIN + GUIDE_ROOT + "support-review.css"] = ROOT / "support-review.css"
+        tracked[ORIGIN + GUIDE_ROOT] = ROOT / "index.html"
+        for code in ("pt", "es", "fr", "de"):
+            name = f"home-{code}.html"
+            tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
+        for name in ("assets/visit-window.js", "assets/network-guides.css", "assets/network-home.css"):
+            tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
         for name in ("app-selection-evidence-scorecard-2026.js", "assets/preserve-field-guide-fragments.js"):
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
 
@@ -76,6 +82,41 @@ class StartHereBrowserTests(unittest.TestCase):
         context.route("**/*", serve)
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
+
+    def test_visit_quote_extra_time_opens_local_calculator_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                home = "" if locale == "en" else f"home-{locale[:2]}.html"
+                quote = ORIGIN + GUIDE_ROOT + f"field-quote-readiness-2026{suffix}.html"
+                self.assertEqual(page.goto(quote + "#quote-fixed-and-extra").status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                case = page.locator("#quote-fixed-and-extra")
+                expect(case.get_by_role("heading", level=3)).to_be_visible()
+                for minutes in ("120", "110", "140", "45"):
+                    self.assertIn(minutes, case.inner_text())
+                link = case.get_by_role("link")
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.scroll_into_view_if_needed()
+                expect(link).to_be_in_viewport()
+                link.press("Enter")
+                expect(page).to_have_url(ORIGIN + GUIDE_ROOT + home + "#visit-window")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                planner = page.locator("#visit-window")
+                access = planner.locator("#visit-access")
+                total = planner.locator("output span")
+                change = planner.locator("output strong")
+                expect(access).to_have_value("15")
+                expect(total).to_contain_text("110")
+                access.fill("45")
+                expect(total).to_contain_text("140")
+                expect(change).to_contain_text("20")
+                expect(planner.locator("output")).to_have_attribute("data-state", "over")
+                planner.locator(".visit-controls button").press("Enter")
+                expect(access).to_have_value("15")
+                expect(total).to_contain_text("110")
 
     def test_pilot_and_ticket_review_round_trip_at_390px(self):
         page = self.page
