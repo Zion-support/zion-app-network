@@ -3314,6 +3314,10 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
         case = layout.split("{% elsif pair[0] == 'voice' %}", 1)[1].split("\n{% elsif", 1)[0]
         self.assertIn("{{ story.result[c] | escape }}", case)
+        self.assertIn('app-network-ai-voice-omnichannel-2026{{ voice_suffix }}.html#transcript-review" hreflang="{{ ui.lang }}"', case)
+        self.assertIn("unless c == 'en'", case)
+        for locale in ("pt", "es", "fr", "de"):
+            self.assertIn(f"when '{locale}'", case)
         voice = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["voice"]
         words = {
             "en": ("fifteen", "fifty"),
@@ -3326,7 +3330,7 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 suffix = "" if locale == "en" else f"-{locale}"
                 html = (ROOT / f"app-network-ai-voice-omnichannel-2026{suffix}.html").read_text(encoding="utf-8")
-                snippet = html.split('<div class="card"><h3>🗣️', 1)[1].split("</div>", 1)[0]
+                snippet = html.split('<div class="card"><h3 id="transcript-review" tabindex="-1">🗣️', 1)[1].split("</div>", 1)[0]
                 href = f"/zion-app-network/cases-{locale}.html#voice"
                 lang = guides.UI[locale]["lang"]
                 self.assertEqual([a["href"] for a in Page(snippet).find("a")], [
@@ -3338,6 +3342,8 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": href, "hreflang": lang}])
                 self.assertEqual(Page(html).find("html")[0]["lang"], lang)
                 self.assertEqual([a["href"] for a in Page(html).find("a")].count(href), 1)
+                self.assertEqual([h for h in Page(html).find("h3") if h.get("id") == "transcript-review"],
+                                 [{"id": "transcript-review", "tabindex": "-1"}])
                 self.assertEqual(html.count('<div class="card">'), 6)
                 target = (ROOT / f"cases-{locale}.html").read_text(encoding="utf-8")
                 self.assertIn(f"layout: work_cases\nlocale: {locale}\n", target)
