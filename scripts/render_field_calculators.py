@@ -55,7 +55,7 @@ def return_check(code):
     attrs = ' '.join(f'data-{k}="{escape(case[k])}"' for k in ('metric','zero','positive','negative','error'))
     ui = COPY[code]['ui']
     suffix = {'en': '', 'pt': '-pt-br'}.get(code, '-' + code)
-    guide = BASE + 'asset-return-verification-guide' + suffix + '.html'
+    guide = BASE + 'asset-return-verification-guide' + suffix + '.html#rental-kit'
     return f"""<section class="workbench" id="returns" aria-labelledby="returns-title">
 <div class="sample"><h2 id="returns-title">{escape(case['title'])}</h2><p>{escape(case['example'])}</p>
 <p>{anchor(guide,case['verify'])}</p></div>
