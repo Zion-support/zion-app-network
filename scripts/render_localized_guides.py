@@ -69,6 +69,9 @@ def render(guide, locale, guides):
     preserve_planning_paths = guide['id'] == 'industry-planning'
     language_nav_attrs = ' data-preserve-planning-paths' if preserve_planning_paths else ''
     language_script = '<script defer src="/zion-app-network/assets/preserve-planning-paths.js"></script>' if preserve_planning_paths else ''
+    if guide['id'] == 'asset-return-verification':
+        language_nav_attrs = ' data-preserve-return-guide'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-return-guide.js"></script>'
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
     languages = ''.join(link(route(guide,l), UI[l]['name'], f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"' + (' aria-current="page"' if l == locale else '')) for l in LOCALES)
     navigation = link(home,u['home']) + link(catalog_path,u['catalog']) + link('/zion-app-network/directory-'+locale+'.html',u['directory']) + link(discovery_path,u['discovery'])
