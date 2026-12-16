@@ -2402,7 +2402,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(catalog, locale, self.models)
                 workflow = html.split(f'id="field-ticket-{locale}"', 1)[1].split('</section>', 1)[0]
                 links = Page(workflow).find('a')
-                for href in (base + '#report', base + '#' + anchor):
+                practice = f'{guides.ORIGIN}/zion-app-network/practice/field-{locale}.html'
+                for href in (base + '#report', base + '#' + anchor, practice):
                     self.assertEqual([a['hreflang'] for a in links if a['href'] == href], [guides.UI[locale]['lang']])
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == anchor], [anchor])
@@ -2663,7 +2664,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(catalog, locale, self.models)
                 section = html.split(f'id="field-ticket-{locale}"', 1)[1].split('</section>', 1)[0]
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 9)
+                self.assertEqual(len(links), 10)
                 self.assertIn('operations-evidence-checklist', links[2]['href'])
                 self.assertEqual(links[3], {'href': guides.route(field, locale) + '#service-workflow',
                                             'hreflang': guides.UI[locale]['lang']})
