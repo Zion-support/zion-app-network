@@ -3861,6 +3861,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "report" for a in page.find("section")), 1)
 
 
+    def test_network_home_simulator_shortcuts_open_the_local_controls(self):
+        module = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
+        renderer = importlib.util.module_from_spec(module)
+        module.loader.exec_module(renderer)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                home = 'index.html' if locale == 'en' else f'home-{locale}.html'
+                source = (ROOT / home).read_text(encoding='utf-8')
+                panel = source.split('id="field-calculators"', 1)[1].split('</article>', 1)[0]
+                expected = [renderer.path(model, locale) + '#calculator' for model in ('delay', 'team', 'stock', 'line')]
+                self.assertEqual([a['href'] for a in Page(panel).find('a')], expected)
+                for href in expected:
+                    dest = href.split('#', 1)[0].removeprefix(renderer.BASE)
+                    dest_source = (ROOT / dest).read_text(encoding='utf-8')
+                    page = Page(dest_source)
+                    self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                    self.assertEqual(len([s for s in page.find('section') if s.get('id') == 'calculator']), 1)
+                    calculator = dest_source.split('id="calculator"', 1)[1].split('</section>', 1)[0]
+                    self.assertTrue(Page(calculator).find('input'))
+                    self.assertTrue(Page(calculator).find('output'))
+
     def test_rental_return_simulator_distinguishes_counting_from_reuse(self):
         module = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
         renderer = importlib.util.module_from_spec(module)
