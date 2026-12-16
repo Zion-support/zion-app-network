@@ -98,6 +98,22 @@ def delay_handoff(code):
     return anchor(url, label, f' hreflang="{GUIDE[code]["lang"]}"')
 
 
+TEAM_COVERAGE_CONTEXT = {
+    "en": ("A shift total does not prove that both sites are covered. Check which technicians have access to each site and can cover it at the required time.", "Review the two-site assignment case"),
+    "pt": ("O total do turno não comprova cobertura nos dois locais. Confira quais técnicos têm acesso a cada local e podem atendê-lo no horário exigido.", "Ver o caso de alocação em dois locais"),
+    "es": ("El total del turno no demuestra cobertura en ambas sedes. Compruebe qué técnicos tienen acceso a cada sede y pueden atenderla a la hora requerida.", "Ver el caso de asignación en dos sedes"),
+    "fr": ("L’effectif total ne prouve pas que les deux sites sont couverts. Vérifiez quels techniciens ont accès à chaque site et y sont disponibles au moment voulu.", "Voir le cas d’affectation sur deux sites"),
+    "de": ("Die Gesamtzahl der Schicht reicht als Nachweis für beide Standorte nicht aus. Prüfen Sie, welche Fachkräfte Zugang zum jeweiligen Standort haben und zur nötigen Zeit verfügbar sind.", "Fallbeispiel zur Einteilung an zwei Standorten ansehen"),
+}
+
+
+def team_coverage_context(code):
+    note, label = TEAM_COVERAGE_CONTEXT[code]
+    url = f"{BASE}cases-{code}.html#crew"
+    metadata = f' hreflang="{GUIDE[code]["lang"]}"'
+    return f"<p>{escape(note)} {anchor(url, label, metadata)}</p>"
+
+
 def render(model, code):
     row, lang = ROWS[model], GUIDE[code]['lang']
     text = COPY[code]
@@ -163,7 +179,7 @@ def render(model, code):
 <section class="hero"><p class="eyebrow">{escape(row['titles'][code])}</p>
 <h1>{title}</h1><p class="lead">{intro}</p></section>
 <section class="workbench" id="calculator" aria-label="{escape(ui['title'])}">
-<div class="sample"><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p>{line_evidence(code) if model == 'line' else ''}</div>
+<div class="sample"><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p>{line_evidence(code) if model == 'line' else team_coverage_context(code) if model == 'team' else ''}</div>
 <div class="controls" hidden data-calculator="{model}">
 <h2>{escape(ui['try'])}</h2>
 <div class="values">{''.join(inputs)}</div>
