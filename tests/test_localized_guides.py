@@ -1831,10 +1831,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 destination = f'app-network-batch40-sept25{suffix}.html'
                 href = destination + '#more-planning'
                 scorecard = f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html#criterion-4'
+                support_suffix = '-pt' if locale == 'pt' else suffix
+                support_name = f'app-network-ai-customer-support-2026{support_suffix}.html'
                 self.assertEqual(Page(example).find('a'), [
                     {'href': href, 'hreflang': lang},
                     {'href': scorecard, 'hreflang': lang},
+                    {'href': support_name + '#steps', 'hreflang': lang},
                 ])
+                support = (ROOT / support_name).read_text(encoding='utf-8')
+                self.assertEqual(Page(support).find('html')[0]['lang'], lang)
+                steps = 'id="steps" tabindex="-1"'
+                self.assertEqual(support.count(steps), 1)
+                support_steps = support.split(steps, 1)[1].split('</section>', 1)[0]
+                back_link = {'href': source_name + '#pilot-acceptance-example', 'hreflang': lang}
+                self.assertEqual(Page(support_steps).find('a').count(back_link), 1)
                 self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
                 target = Page((ROOT / destination).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
