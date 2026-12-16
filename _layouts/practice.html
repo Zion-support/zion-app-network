@@ -89,6 +89,9 @@
 {% elsif row.guide %}
 <a href="{{ base }}{{ row.guide }}{{ calculator_suffix }}.html" hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>
 {% endif %}
+{% if key == 'batch67-sept27' and site.data.reading_notes[key] %}
+<a href="{{ base }}read/{{ locale }}/{{ key }}.html#example" hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>
+{% endif %}
 {% if key == 'spotlight' %}
 {% assign change_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign change_suffix = '' %}{% elsif locale == 'pt' %}{% assign change_suffix = '-pt-br' %}{% endif %}
 <a href="{{ base }}app-network-batch57-sept27{{ change_suffix }}.html#controlled-change" hreflang="{{ common.lang }}">{{ ui.compareChange | escape }}</a>
