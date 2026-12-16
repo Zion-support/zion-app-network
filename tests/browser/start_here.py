@@ -83,6 +83,37 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_equipment_quote_lot_example_reaches_the_local_warranty_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                filename = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                url = ORIGIN + GUIDE_ROOT + filename
+                target = f"{ORIGIN}/{locale[:2]}/warranty-lens/"
+                page.route(url, lambda route, *, path=ROOT / filename:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                # Warranty Lens is owned by the institutional site. Do not make
+                # a live request in CI; verify the real destination after Pages.
+                page.route(target, lambda route, *, lang=locale: route.fulfill(
+                    body=f'<!doctype html><html lang="{lang}"><main><h1 id="task-example">Example</h1></main></html>',
+                    content_type="text/html"))
+                self.assertEqual(page.goto(url + "#equipment-purchase-lot").status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                case = page.locator("#equipment-purchase-lot")
+                expect(case.get_by_role("heading", level=2)).to_be_visible()
+                for qty in ("6", "4", "2"):
+                    self.assertIn(qty, case.inner_text())
+                expect(page.locator("#equipment-availability-example")).to_have_count(1)
+                expect(page.locator("#equipment-destination-example")).to_have_count(1)
+                link = case.get_by_role("link")
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.scroll_into_view_if_needed()
+                expect(link).to_be_in_viewport()
+                link.press("Enter")
+                expect(page).to_have_url(target + "#task-example")
+
     def test_reader_locale_switch_preserves_direct_and_scrolled_sections_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
