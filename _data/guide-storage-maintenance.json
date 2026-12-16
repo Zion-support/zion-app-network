@@ -1,6 +1,7 @@
 {
   "id": "storage-maintenance",
   "fullCatalog": true,
+  "directDiscoveryCta": true,
   "basePath": "storage-maintenance-briefing-2026",
   "showInRelatedGuides": false,
   "relatedGuideIds": [
