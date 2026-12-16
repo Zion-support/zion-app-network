@@ -84,6 +84,10 @@
 {% if row.calculator %}
 {% assign calculator = calculator_fields[row.calculator] %}
 <a href="{{ base }}{{ row.file | remove: '.html' | escape }}{{ calculator_suffix }}.html#calculator" hreflang="{{ common.lang }}">{{ calculator_fields.ui.button | escape }} · {{ calculator.label | escape }}</a>
+{% elsif site.data.reading_notes[key] %}
+<a href="{{ base }}read/{{ locale }}/{{ key }}.html" hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>
+{% elsif row.guide %}
+<a href="{{ base }}{{ row.guide }}{{ calculator_suffix }}.html" hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>
 {% endif %}
 <a href="{{ base }}collections-{{ locale }}.html#{{ key }}">{{ ui.back | escape }}</a>
 {% if following %}<a href="#{{ following }}">{{ ui.next | escape }} →</a>{% else %}
