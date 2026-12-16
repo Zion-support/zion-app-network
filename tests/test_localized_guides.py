@@ -2187,7 +2187,12 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': target, 'hreflang': guides.UI[locale]['lang']},
                     {'href': f'field-visit-handoff-2026{suffix}.html#assisted-installation',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example',
+                     'hreflang': guides.UI[locale]['lang']},
                 ])
+                lifecycle = Page((ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8'))
+                self.assertEqual(lifecycle.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(sum(s.get('id') == 'equipment-availability-example' for s in lifecycle.find('section')), 1)
                 destination = (ROOT / guides.local_path(request, locale)).read_text()
                 self.assertIn('id="prepare-quote"', destination)
                 self.assertEqual(Page(destination).find('html')[0]['lang'], guides.UI[locale]['lang'])
