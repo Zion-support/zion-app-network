@@ -3934,5 +3934,24 @@ class LocalizedGuideTests(unittest.TestCase):
                                  ["500", "450"])
 
 
+    def test_pilot_worked_cost_example_keeps_quality_threshold_independent(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                page = (ROOT / f"app-to-pilot-paths-2026{suffix}.html").read_text(encoding="utf-8")
+                sample = page.split('id="pilot-acceptance-example"', 1)[1].split("</section>", 1)[0]
+                part = re.search(r'<div id="pilot-unit-cost-example"[^>]*>.*?</div>', sample)
+                self.assertIsNotNone(part)
+                block = part[0]
+                self.assertEqual(Page(block).find("div"), [{"id": "pilot-unit-cost-example", "tabindex": "-1",
+                                                            "role": "group", "aria-labelledby": "pilot-unit-cost-title"}])
+                self.assertEqual(Page(block).find("h3"), [{"id": "pilot-unit-cost-title"}])
+                for number in ("20", "18", "17", "16"):
+                    self.assertRegex(block, rf"\b{number}\b")
+                decimal = "." if locale == "en" else ","
+                self.assertIn(f"{18 / 18:.2f}".replace(".", decimal), block)
+                self.assertIn(f"{17 / 16:.2f}".replace(".", decimal), block)
+
+
 if __name__=='__main__':
     unittest.main()
