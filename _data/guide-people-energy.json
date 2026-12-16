@@ -389,10 +389,10 @@
           "intro": "Mantenha o ponto de entrada original da rede e o repositório de fontes disponíveis. As coleções vizinhas em inglês continuam vinculadas abaixo.",
           "resources": [
             {
-              "name": "Hub original da rede",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Página inicial da rede",
+              "href": "https://ziontechgroup.com/zion-app-network/home-pt.html",
               "description": "Explore as coleções existentes e compare a descrição atual de cada destino com as evidências de implementação.",
-              "language": "en"
+              "language": "pt"
             },
             {
               "name": "Repositório de fontes da rede",
@@ -578,10 +578,10 @@
           "intro": "Conserve el punto de entrada original de la red y su repositorio de fuentes. Las colecciones vecinas en inglés siguen enlazadas abajo.",
           "resources": [
             {
-              "name": "Portal original de la red",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Inicio de la red",
+              "href": "https://ziontechgroup.com/zion-app-network/home-es.html",
               "description": "Explore las colecciones existentes y compare la descripción actual de cada destino con las pruebas de su implementación.",
-              "language": "en"
+              "language": "es"
             },
             {
               "name": "Repositorio de fuentes de la red",
@@ -767,10 +767,10 @@
           "intro": "Conservez l’accès au portail d’origine du réseau et au dépôt des sources. Les collections voisines en anglais restent liées ci-dessous.",
           "resources": [
             {
-              "name": "Portail original du réseau",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Accueil du réseau",
+              "href": "https://ziontechgroup.com/zion-app-network/home-fr.html",
               "description": "Explorez les collections existantes et comparez chaque description actuelle aux preuves de mise en œuvre.",
-              "language": "en"
+              "language": "fr"
             },
             {
               "name": "Dépôt des sources du réseau",
@@ -956,10 +956,10 @@
           "intro": "Der ursprüngliche Netzwerkzugang und das Quellcode-Repository bleiben erreichbar. Die benachbarten englischen Sammlungen sind unten weiterhin verlinkt.",
           "resources": [
             {
-              "name": "Ursprünglicher Netzwerkzugang",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Startseite des App-Netzwerks",
+              "href": "https://ziontechgroup.com/zion-app-network/home-de.html",
               "description": "Durchsuchen Sie bestehende Sammlungen und vergleichen Sie die aktuelle Beschreibung jedes Ziels mit seinen Implementierungsnachweisen.",
-              "language": "en"
+              "language": "de"
             },
             {
               "name": "Quellcode-Repository des Netzwerks",
