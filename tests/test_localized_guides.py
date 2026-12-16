@@ -419,6 +419,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(store["steps"]), 3)
 
 
+    def test_stock_case_displays_existing_localized_availability_result(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        marker = "{% elsif pair[0] == 'store' %}"
+        self.assertEqual(layout.count(marker), 1)
+        branch = layout.split(marker, 1)[1].split("{% endif %}", 1)[0].strip()
+        self.assertEqual(branch, "<p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>")
+        self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
+        self.assertIn('<a href="#main">↑ {{ ui.contents | escape }}</a>', layout)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        result = cases["store"]["result"]
+        self.assertEqual(set(result), set(guides.LOCALES))
+        self.assertEqual(len(set(result.values())), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                self.assertEqual(re.findall(r"\b\d+\b", result[locale]), ["12", "9", "3", "4"])
+
+
     def test_support_cost_per_resolution_question_opens_local_pilot_unit_cost(self):
         layout = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
         scoped = layout.split("{% if key == 'sept25-batch31' %}", 1)[1].split("</div>", 1)[0]
