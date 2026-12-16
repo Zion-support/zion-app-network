@@ -259,6 +259,26 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(len(tags.ids), len(set(tags.ids)))
 
 
+    def test_visit_handoff_example_returns_to_the_local_delay_simulator(self):
+        for filename, lang, _, _ in CASES:
+            with self.subTest(locale=lang):
+                src = filename.replace("field-quote-readiness", "field-visit-handoff")
+                suffix = "" if lang == "en" else "-" + lang[:2]
+                dest = f"app-network-batch67-sept27{suffix}.html"
+                html = (ROOT / src).read_text(encoding="utf-8")
+                example = html.split('aria-labelledby="sample-handoff"', 1)[1].split("</aside>", 1)[0]
+                links = Tags()
+                links.feed(example)
+                self.assertEqual(links.links.count(dest + "#calculator"), 1)
+                self.assertEqual(links.link_attributes[0], {"href": dest + "#calculator", "hreflang": lang})
+                self.assertEqual(len(links.links), 3)
+                simulator = (ROOT / dest).read_text(encoding="utf-8")
+                target = Tags()
+                target.feed(simulator)
+                self.assertEqual(target.html_lang, lang)
+                self.assertEqual(target.ids.count("calculator"), 1)
+                self.assertEqual(target.links.count("/zion-app-network/" + src + "#sample-handoff"), 1)
+
     def test_visit_handoff_reciprocal_locales(self):
         for filename, lang, _, _, _, tags in self.each_page():
             with self.subTest(worksheet=filename):
