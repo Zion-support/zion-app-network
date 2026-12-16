@@ -4609,12 +4609,20 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn("{{ story.result[c] | escape }}", section)
         self.assertIn('field-service-completion-pack-2026{{ completion_suffix }}.html#representative-test" hreflang="{{ ui.lang }}"', section)
         self.assertIn("{{ story.pendingTestLabel[c] | escape }}", section)
+        return_href = 'href="/{{ c }}/#field-report-case" hreflang="{{ ui.lang }}"'
+        self.assertEqual(layout.count(return_href), 1)
+        self.assertEqual(section.count(return_href), 1)
+        self.assertIn("{{ story.homepageReportLabel[c] | escape }}", section)
         self.assertIn("assign completion_suffix = '-pt-br'", section)
         cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
         self.assertEqual(len(cases), 22)
         reports = cases["reports"]
         self.assertEqual(len(reports["steps"]), 3)
         self.assertEqual(set(reports["pendingTestLabel"]), set(guides.LOCALES))
+        labels = reports["homepageReportLabel"]
+        self.assertEqual(set(labels), set(guides.LOCALES))
+        self.assertEqual(len(set(labels.values())), len(guides.LOCALES))
+        self.assertTrue(all(label.strip() for label in labels.values()))
         self.assertEqual(len(set(reports["pendingTestLabel"].values())), len(guides.LOCALES))
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):

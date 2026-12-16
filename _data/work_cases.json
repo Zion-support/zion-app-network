@@ -43,6 +43,13 @@
       "es": "Vea cómo registrar una prueba que sigue pendiente",
       "fr": "Voyez comment consigner un test encore en attente",
       "de": "Lesen Sie, wie ein noch ausstehender Test dokumentiert wird"
+    },
+    "homepageReportLabel": {
+      "en": "See the scanner report example on the Zion homepage",
+      "pt": "Ver o exemplo do laudo na página inicial da Zion",
+      "es": "Ver el caso del informe en la página de inicio de Zion",
+      "fr": "Voir le cas du rapport sur la page d’accueil de Zion",
+      "de": "Das Beispiel zum Einsatzbericht auf der Zion-Startseite ansehen"
     }
   },
   "dispatch": {
