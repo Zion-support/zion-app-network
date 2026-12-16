@@ -1068,6 +1068,22 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn('{% if follow_up_guide %}<p><a href="{{ base }}{{ follow_up_guide.path | escape }}"'
                       ' hreflang="{{ common.lang }}">{{ follow_up_guide.label | escape }}</a></p>{% endif %}', layout)
 
+    def test_equipment_lifecycle_opens_the_free_local_discovery_questionnaire(self):
+        locales = {
+            'en': ('', '/en/discovery/#dq', 'Open the free Discovery questionnaire'),
+            'pt-BR': ('-pt-br', '/discovery/#dq', 'Abrir o questionário gratuito do Discovery'),
+            'es': ('-es', '/es/discovery/#dq', 'Abrir el cuestionario gratuito de Discovery'),
+            'fr': ('-fr', '/fr/discovery/#dq', 'Ouvrir le questionnaire Discovery gratuit'),
+            'de': ('-de', '/de/discovery/#dq', 'Kostenlosen Discovery-Fragebogen öffnen'),
+        }
+        for lang, (suffix, href, label) in locales.items():
+            with self.subTest(locale=lang):
+                source = (ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8')
+                page = Page(source)
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                self.assertEqual([a['href'] for a in page.find('a') if '/discovery/' in a.get('href', '')], [href])
+                self.assertIn(f'href="{href}">{label}</a>', source)
+
     def test_equipment_lifecycle_returns_to_local_directory_service_planning(self):
         layout = (ROOT / '_layouts/network_directory.html').read_text()
         self.assertIn('id="service-planning-title"', layout)
