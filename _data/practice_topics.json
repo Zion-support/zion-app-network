@@ -104,7 +104,29 @@
       "batch54-sept27",
       "guide-ai-trust-safety-showcase",
       "sept25-batch38"
-    ]
+    ],
+    "guide": {
+      "en": {
+        "label": "Open the pilot readiness scorecard",
+        "path": "app-selection-evidence-scorecard-2026.html#main"
+      },
+      "pt": {
+        "label": "Abrir o placar de prontidão do piloto",
+        "path": "app-selection-evidence-scorecard-2026-pt-br.html#main"
+      },
+      "es": {
+        "label": "Abrir la ficha de preparación del piloto",
+        "path": "app-selection-evidence-scorecard-2026-es.html#main"
+      },
+      "fr": {
+        "label": "Ouvrir la grille de préparation du pilote",
+        "path": "app-selection-evidence-scorecard-2026-fr.html#main"
+      },
+      "de": {
+        "label": "Bewertungsmatrix zur Pilotbereitschaft öffnen",
+        "path": "app-selection-evidence-scorecard-2026-de.html#main"
+      }
+    }
   },
   "support": {
     "titles": {
