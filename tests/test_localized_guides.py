@@ -1651,6 +1651,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in handoff.find('h2') if h.get('id') == 'checklist-title'],
                                  ['checklist-title'])
 
+    def test_on_call_guide_exposes_the_local_peak_coverage_example(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        destination = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source = (ROOT / guides.local_path(model, locale)).read_text(encoding="utf-8")
+                section = source.split('id="on-call-planning"', 1)[1].split("</section>", 1)[0]
+                href = guides.ORIGIN + guides.route(destination, locale) + "#people-planning"
+                lang = guides.UI[locale]["lang"]
+                self.assertEqual([a["href"] for a in Page(section).find("a")], [
+                    "https://ziontechgroup.com/oncall-optimizer-ai/",
+                    "https://github.com/Zion-support/oncall-optimizer-ai",
+                    href,
+                ])
+                self.assertEqual([a for a in Page(section).find("a") if a["href"] == href],
+                                 [{"href": href, "hreflang": lang}])
+                self.assertEqual(len(Page(section).find("article")), 2)
+                target = Page((ROOT / guides.local_path(destination, locale)).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], lang)
+                self.assertEqual([s.get("tabindex") for s in target.find("section")
+                                  if s.get("id") == "people-planning"], ["-1"])
+
+
     def test_pilot_readiness_example_opens_the_local_scorecard_criteria(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
