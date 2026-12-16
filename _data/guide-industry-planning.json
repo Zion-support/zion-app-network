@@ -87,6 +87,13 @@
               "href": "/zion-app-network/form-builder-planning-guide.html",
               "language": "en",
               "linkLabel": "Open the form planning guide"
+            },
+            {
+              "name": "Practice assigning ownership",
+              "description": "Apply the same rule to a request that was forwarded twice but still has no confirmed owner.",
+              "href": "/zion-app-network/practice/field-en.html#batch74-oct04",
+              "language": "en",
+              "linkLabel": "Open the field handoff exercise"
             }
           ]
         },
@@ -201,6 +208,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html",
               "language": "pt",
               "linkLabel": "Abra o guia de planejamento do formulário"
+            },
+            {
+              "name": "Pratique a definição de responsável",
+              "description": "Aplique a mesma regra a uma solicitação encaminhada duas vezes, mas ainda sem responsável confirmado.",
+              "href": "/zion-app-network/practice/field-pt.html#batch74-oct04",
+              "language": "pt",
+              "linkLabel": "Abra o exercício de passagem de turno em campo"
             }
           ]
         },
@@ -315,6 +329,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-es.html",
               "language": "es",
               "linkLabel": "Abra la guía de planificación del formulario"
+            },
+            {
+              "name": "Practique la asignación de responsabilidad",
+              "description": "Aplique la misma regla a una solicitud reenviada dos veces, pero aún sin responsable confirmado.",
+              "href": "/zion-app-network/practice/field-es.html#batch74-oct04",
+              "language": "es",
+              "linkLabel": "Abra el ejercicio de relevo de campo"
             }
           ]
         },
@@ -429,6 +450,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-fr.html",
               "language": "fr",
               "linkLabel": "Ouvrir le guide de préparation du formulaire"
+            },
+            {
+              "name": "Entraînez-vous à désigner un responsable",
+              "description": "Appliquez la même règle à une demande transférée deux fois, mais toujours sans responsable confirmé.",
+              "href": "/zion-app-network/practice/field-fr.html#batch74-oct04",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exercice de relève sur le terrain"
             }
           ]
         },
@@ -543,6 +571,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-de.html",
               "language": "de",
               "linkLabel": "Leitfaden zur Formularplanung öffnen"
+            },
+            {
+              "name": "Zuständigkeit zuweisen üben",
+              "description": "Wenden Sie dieselbe Regel auf eine zweimal weitergeleitete Anfrage an, für die noch keine Zuständigkeit bestätigt ist.",
+              "href": "/zion-app-network/practice/field-de.html#batch74-oct04",
+              "language": "de",
+              "linkLabel": "Übung zur Übergabe im Außendienst öffnen"
             }
           ]
         },
