@@ -184,6 +184,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Review coverage and escalation requirements using agreed availability, roles and handover rules. People approve assignments; do not infer health, emotions or job performance from activity data.",
               "language": "en"
+            },
+            {
+              "name": "Check peak on-call coverage",
+              "description": "A weekly hours total can hide a gap in the busiest window. Check confirmed availability, the required skills and who can cover escalation before assigning the shift.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html#people-planning",
+              "linkLabel": "Open the peak coverage example",
+              "language": "en"
             }
           ]
         },
@@ -362,6 +369,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Revise cobertura e escalonamento com disponibilidade acordada, funções e regras de passagem de plantão. As atribuições dependem de aprovação humana; não deduza saúde, emoções ou desempenho profissional a partir de dados de atividade.",
               "language": "en"
+            },
+            {
+              "name": "Confira a cobertura no pico do plantão",
+              "description": "O total de horas da semana pode esconder uma lacuna no horário de maior demanda. Antes de montar a escala, confira a disponibilidade confirmada, as competências necessárias e quem pode assumir um escalonamento.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-pt-br.html#people-planning",
+              "linkLabel": "Abrir o exemplo de cobertura no horário de pico",
+              "language": "pt"
             }
           ]
         },
@@ -540,6 +554,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Revise cobertura y escalado con disponibilidad acordada, funciones y reglas de relevo. Las personas aprueban las asignaciones; no deduzca salud, emociones ni rendimiento laboral a partir de datos de actividad.",
               "language": "en"
+            },
+            {
+              "name": "Compruebe la cobertura de guardia en horas punta",
+              "description": "El total de horas semanales puede ocultar un hueco en el periodo de mayor demanda. Antes de asignar el turno, confirme la disponibilidad, las competencias necesarias y quién puede atender un escalamiento.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-es.html#people-planning",
+              "linkLabel": "Abrir el ejemplo de cobertura en horas punta",
+              "language": "es"
             }
           ]
         },
@@ -718,6 +739,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Examinez la couverture et l’escalade à partir des disponibilités convenues, des rôles et des règles de relève. Les affectations sont validées par des personnes ; ne déduisez pas la santé, les émotions ou la performance professionnelle de données d’activité.",
               "language": "en"
+            },
+            {
+              "name": "Vérifier la couverture d’astreinte en heure de pointe",
+              "description": "Le total d’heures de la semaine peut masquer un manque de couverture au moment le plus chargé. Avant d’attribuer le créneau, vérifiez les disponibilités confirmées, les compétences requises et la personne qui peut prendre en charge une escalade.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-fr.html#people-planning",
+              "linkLabel": "Ouvrir l’exemple de couverture en heure de pointe",
+              "language": "fr"
             }
           ]
         },
@@ -896,6 +924,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Prüfen Sie Abdeckung und Eskalation anhand vereinbarter Verfügbarkeit, Rollen und Übergaberegeln. Menschen genehmigen die Einteilung; leiten Sie aus Aktivitätsdaten weder Gesundheit noch Emotionen oder Arbeitsleistung ab.",
               "language": "en"
+            },
+            {
+              "name": "Bereitschaft zur Spitzenzeit prüfen",
+              "description": "Die Summe der Wochenstunden kann eine Lücke zur arbeitsreichsten Zeit verdecken. Prüfen Sie vor der Schichtplanung die bestätigte Verfügbarkeit, die nötigen Fachkenntnisse und wer Eskalationen übernehmen kann.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-de.html#people-planning",
+              "linkLabel": "Beispiel zur Abdeckung in der Spitzenzeit öffnen",
+              "language": "de"
             }
           ]
         },
