@@ -2748,6 +2748,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in collection_links], [guides.UI[locale]['lang']] * 2)
                 anchor = f'<a id="workflow-{locale}"></a>'
                 self.assertEqual(example.count(anchor), 1)
+                lang = guides.UI[locale]['lang']
+                wrapper = f'<div lang="{lang}" markdown="block">'
+                for target in (locale, f'workflow-{locale}'):
+                    fragment = f'<a id="{target}"></a>'
+                    self.assertEqual(example.count(fragment), 1)
+                    start, body = example.split(fragment, 1)
+                    self.assertTrue(start.endswith(wrapper + '\n\n'))
+                    inside = body.split('</div>', 1)[0]
+                    self.assertIn('\n##', inside)
+                    self.assertNotIn('<a id=', inside)
+                    if target.startswith('workflow'):
+                        self.assertEqual(len(re.findall(r'^\d+\. \*\*', inside, re.M)), 4)
+                self.assertEqual(example.count(wrapper), 2)
 
     def test_catalog_replaces_retired_mining_guide_with_local_sample_review(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
