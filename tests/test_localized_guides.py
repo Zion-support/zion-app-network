@@ -3407,6 +3407,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual({a['href'] for a in page.find('a') if 'lang' in a},
                                  {visit.route(lang, app) for lang in guides.LOCALES})
 
+    def test_people_energy_sources_open_the_network_home_in_the_readers_language(self):
+        model = next(g for g in self.models if g['id'] == 'people-energy')
+        root = guides.ORIGIN + '/zion-app-network/'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                expected = root if locale == 'en' else root + f'home-{locale}.html'
+                html = guides.render(model, locale, self.models)
+                section = html.split('id="source-history"', 1)[1].split('</section>', 1)[0]
+                links = Page(section).find('a')
+                self.assertEqual([(a['href'], a['hreflang']) for a in links], [
+                    (expected, lang), ('https://github.com/Zion-support/zion-app-network', 'en'),
+                ])
+                home_card, repo_card, _ = section.split('</article>')
+                self.assertNotIn('class="language-note"', home_card)
+                self.assertEqual('class="language-note"' in repo_card, locale != 'en')
+                legacy = [a for a in Page(html).find('a')
+                          if a.get('href') in [item['href'] for item in model['legacyLinks']]]
+                self.assertEqual([a.get('hreflang') for a in legacy], ['en', 'en'])
+                dest = 'index.html' if locale == 'en' else f'home-{locale}.html'
+                self.assertEqual(Page((ROOT / dest).read_text(encoding='utf-8')).find('html')[0]['lang'], lang)
+
     def test_reliability_sources_return_to_the_network_home_in_the_readers_language(self):
         model = next(g for g in self.models if g['id'] == 'reliability-sre')
         root = guides.ORIGIN + '/zion-app-network/'

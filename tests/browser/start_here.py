@@ -72,6 +72,35 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_people_energy_source_opens_the_local_network_home_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                source = f"app-network-batch78-oct04{suffix}.html"
+                dest = "index.html" if locale == "en" else f"home-{locale[:2]}.html"
+                dest_url = ORIGIN + GUIDE_ROOT + ("" if locale == "en" else dest)
+                for url, file in (
+                    (ORIGIN + GUIDE_ROOT + source, source),
+                    (dest_url, dest),
+                    (ORIGIN + GUIDE_ROOT + "assets/network-guides.css", "assets/network-guides.css"),
+                    (ORIGIN + GUIDE_ROOT + "assets/network-home.css", "assets/network-home.css"),
+                ):
+                    page.route(url, lambda route, *, file=file: route.fulfill(path=ROOT / file))
+                page.goto(ORIGIN + GUIDE_ROOT + source + "#source-history")
+                card = page.locator("#source-history article").first
+                link = card.get_by_role("link")
+                expect(link).to_have_attribute("href", dest_url)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.scroll_into_view_if_needed()
+                expect(link).to_be_in_viewport()
+                self.assertTrue(link.evaluate("(el) => { const r = el.getBoundingClientRect(); "
+                                              "return r.left >= 0 && r.right <= innerWidth; }"))
+                link.press("Enter")
+                expect(page).to_have_url(dest_url)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_visit_window_mobile_and_locale_navigation(self):
         page = self.page
         homes = {
