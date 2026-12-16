@@ -1431,7 +1431,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 example = source.split('id="pilot-acceptance-example"', 1)[1].split('</section>', 1)[0]
                 destination = f'app-network-batch40-sept25{suffix}.html'
                 href = destination + '#more-planning'
-                self.assertEqual(Page(example).find('a'), [{'href': href, 'hreflang': lang}])
+                scorecard = f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html#criterion-4'
+                self.assertEqual(Page(example).find('a'), [
+                    {'href': href, 'hreflang': lang},
+                    {'href': scorecard, 'hreflang': lang},
+                ])
                 self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
                 target = Page((ROOT / destination).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
