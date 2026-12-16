@@ -177,7 +177,29 @@
       "sept25-batch39",
       "guide-blog-october-2026-app-network",
       "sept26-microapps"
-    ]
+    ],
+    "guide": {
+      "en": {
+        "label": "Try the equipment returns simulator",
+        "path": "app-network-batch73-oct03.html#returns"
+      },
+      "pt": {
+        "label": "Testar o simulador de devolução de equipamentos",
+        "path": "app-network-batch73-oct03-pt.html#returns"
+      },
+      "es": {
+        "label": "Probar el simulador de devolución de equipos",
+        "path": "app-network-batch73-oct03-es.html#returns"
+      },
+      "fr": {
+        "label": "Essayer le simulateur de retour de matériel",
+        "path": "app-network-batch73-oct03-fr.html#returns"
+      },
+      "de": {
+        "label": "Simulator für Materialrückgaben testen",
+        "path": "app-network-batch73-oct03-de.html#returns"
+      }
+    }
   },
   "resources": {
     "titles": {
