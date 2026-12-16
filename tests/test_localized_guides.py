@@ -4568,7 +4568,9 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 path = renderer.path("line", locale).removeprefix(renderer.BASE)
                 page = (ROOT / path).read_text(encoding="utf-8")
-                sample = page.split('<div class="sample">', 1)[1].split("</div>", 1)[0]
+                example_marker = '<div class="sample" id="line-worked-example" tabindex="-1" role="group"'
+                self.assertEqual(page.count(example_marker), 1)
+                sample = page.split(example_marker, 1)[1].split("</div>", 1)[0]
                 expected = renderer.line_evidence(locale)
                 self.assertIn(expected, renderer.render("line", locale))
                 self.assertNotIn(expected, renderer.render("delay", locale))
@@ -4587,6 +4589,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a["value"] for a in Page(page).find("input") if a.get("id") in ("v0", "v1")],
                                  ["500", "450"])
 
+
+    def test_production_stop_case_opens_read_only_local_availability_example(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        block = layout.split("{% elsif pair[0] == 'line' %}", 1)[1].split("\n{% elsif", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", block)
+        self.assertIn("{{ story.lineAvailabilityLabel[c] | escape }}", block)
+        self.assertIn('app-network-batch59-sept27{{ availability_suffix }}.html#line-worked-example" hreflang="{{ ui.lang }}"', block)
+        data = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["line"]
+        self.assertEqual(len(data["steps"]), 3)
+        self.assertEqual(len(set(data["lineAvailabilityLabel"].values())), len(guides.LOCALES))
+        self.assertEqual(set(data["lineAvailabilityLabel"]), set(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                self.assertEqual(re.findall(r"\b\d+\b", data["result"][locale]), ["60", "20", "20"])
+                suffix = "" if locale == "en" else "-" + locale
+                html = (ROOT / f"app-network-batch59-sept27{suffix}.html").read_text(encoding="utf-8")
+                targets = [a for a in Page(html).find("div") if a.get("id") == "line-worked-example"]
+                self.assertEqual(targets, [{"class": "sample", "id": "line-worked-example",
+                                            "tabindex": "-1", "role": "group",
+                                            "aria-label": guides.UI[locale]["example"]}])
+                section = html.split('id="line-worked-example"', 1)[1].split("</div>", 1)[0]
+                self.assertFalse(Page(section).find("input"))
+                self.assertFalse(Page(section).find("form"))
 
     def test_pilot_worked_cost_example_keeps_quality_threshold_independent(self):
         for locale in guides.LOCALES:

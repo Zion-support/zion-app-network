@@ -115,6 +115,7 @@ def team_coverage_context(code):
 
 
 def render(model, code):
+    line_example_attrs = ' id="line-worked-example" tabindex="-1" role="group" aria-label="' + escape(GUIDE[code]['example']) + '"' if model == 'line' else ''
     row, lang = ROWS[model], GUIDE[code]['lang']
     text = COPY[code]
     case, ui, guide = text[model], text['ui'], GUIDE[code]
@@ -179,7 +180,7 @@ def render(model, code):
 <section class="hero"><p class="eyebrow">{escape(row['titles'][code])}</p>
 <h1>{title}</h1><p class="lead">{intro}</p></section>
 <section class="workbench" id="calculator" aria-label="{escape(ui['title'])}">
-<div class="sample"><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p>{line_evidence(code) if model == 'line' else team_coverage_context(code) if model == 'team' else ''}</div>
+<div class="sample"{line_example_attrs}><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p>{line_evidence(code) if model == 'line' else team_coverage_context(code) if model == 'team' else ''}</div>
 <div class="controls" hidden data-calculator="{model}">
 <h2>{escape(ui['try'])}</h2>
 <div class="values">{''.join(inputs)}</div>
