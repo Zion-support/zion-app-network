@@ -83,6 +83,41 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                guide = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                kit = f"asset-return-verification-guide{suffix}.html"
+                source = ORIGIN + GUIDE_ROOT + guide
+                destination = ORIGIN + GUIDE_ROOT + kit
+                for url, filename in ((source, guide), (destination, kit)):
+                    page.route(url, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                example = "#equipment-availability-example"
+                self.assertEqual(page.goto(source + example).status, 200)
+                forward = page.locator(f'{example} a[href="{kit}#rental-kit"]')
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.press("Enter")
+                expect(page).to_have_url(destination + "#rental-kit")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                kit_section = page.locator("#rental-kit")
+                expect(kit_section.locator("tbody tr")).to_have_count(4)
+                expect(kit_section.locator('a[href$="#return-intake"]')).to_have_count(1)
+                calculator = kit_section.locator('a[href$="#returns"]')
+                expect(calculator).to_have_count(1)
+                back = kit_section.locator(f'a[href="{GUIDE_ROOT}{guide}{example}"]')
+                expect(back).to_have_count(1)
+                expect(back).to_have_attribute("hreflang", locale)
+                calculator.press("Tab")
+                expect(back).to_be_focused()
+                expect(back).to_be_in_viewport()
+                back.press("Enter")
+                expect(page).to_have_url(source + example)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#equipment-availability-title")).to_be_in_viewport()
+
     def test_second_technician_handoff_opens_local_shift_calculator_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

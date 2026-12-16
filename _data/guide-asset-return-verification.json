@@ -117,6 +117,12 @@
               "description": "Use a separate fictional example to compare items sent out, returns to the warehouse, and documented transfers.",
               "href": "/zion-app-network/app-network-batch73-oct03.html#returns",
               "linkLabel": "Open the returns calculator"
+            },
+            {
+              "name": "Review the original rental decision",
+              "description": "Before booking a future rental, confirm the compatible equipment, dates and who owns the return in writing.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-availability-example",
+              "linkLabel": "Return to the repair, rental and purchase comparison"
             }
           ]
         }
@@ -254,6 +260,12 @@
               "description": "Use outro exemplo fictício para comparar os itens enviados, as devoluções ao depósito e as transferências comprovadas.",
               "href": "/zion-app-network/app-network-batch73-oct03-pt.html#returns",
               "linkLabel": "Abrir o simulador de devoluções"
+            },
+            {
+              "name": "Revise a decisão de locar",
+              "description": "Antes de reservar uma próxima locação, confirme por escrito o equipamento compatível, as datas e quem ficará responsável pela devolução.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
+              "linkLabel": "Voltar à comparação entre reparo, locação e compra"
             }
           ]
         }
@@ -391,6 +403,12 @@
               "description": "Usa otro ejemplo ficticio para comparar los artículos enviados, las devoluciones al almacén y los traslados documentados.",
               "href": "/zion-app-network/app-network-batch73-oct03-es.html#returns",
               "linkLabel": "Abrir el simulador de devoluciones"
+            },
+            {
+              "name": "Revisa la decisión de alquilar",
+              "description": "Antes de reservar otro alquiler, confirma por escrito el equipo compatible, las fechas y quién se hará cargo de la devolución.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-availability-example",
+              "linkLabel": "Volver a la comparación entre reparación, alquiler y compra"
             }
           ]
         }
@@ -528,6 +546,12 @@
               "description": "À partir d’un autre exemple fictif, comparez les articles expédiés, ceux revenus à l’entrepôt et les transferts justifiés.",
               "href": "/zion-app-network/app-network-batch73-oct03-fr.html#returns",
               "linkLabel": "Ouvrir le simulateur de retours"
+            },
+            {
+              "name": "Revoyez la décision de louer",
+              "description": "Avant de réserver une autre location, confirmez par écrit le matériel compatible, les dates et la personne responsable du retour.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-availability-example",
+              "linkLabel": "Revenir à la comparaison entre réparation, location et achat"
             }
           ]
         }
@@ -665,6 +689,12 @@
               "description": "Vergleichen Sie in einem weiteren fiktiven Beispiel die ausgegebenen Artikel, die Rückgaben ins Lager und die belegten Umlagerungen.",
               "href": "/zion-app-network/app-network-batch73-oct03-de.html#returns",
               "linkLabel": "Rückgaberechner öffnen"
+            },
+            {
+              "name": "Entscheidung zur Miete prüfen",
+              "description": "Bestätigen Sie vor einer weiteren Reservierung schriftlich das kompatible Gerät, die Termine und die Zuständigkeit für die Rückgabe.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
+              "linkLabel": "Zum Vergleich von Reparatur, Miete und Kauf zurückkehren"
             }
           ]
         }
