@@ -31,7 +31,29 @@
       "batch64-sept27",
       "spotlight",
       "guide-data-quantum-devops-showcase"
-    ]
+    ],
+    "guide": {
+      "en": {
+        "label": "Read the incident evidence guide",
+        "path": "app-network-batch57-sept27.html#incident-evidence"
+      },
+      "pt": {
+        "label": "Consultar o guia de evidências de incidentes",
+        "path": "app-network-batch57-sept27-pt-br.html#incident-evidence"
+      },
+      "es": {
+        "label": "Consultar la guía de evidencias de incidentes",
+        "path": "app-network-batch57-sept27-es.html#incident-evidence"
+      },
+      "fr": {
+        "label": "Consulter le guide des preuves d’incident",
+        "path": "app-network-batch57-sept27-fr.html#incident-evidence"
+      },
+      "de": {
+        "label": "Leitfaden zu Vorfallnachweisen öffnen",
+        "path": "app-network-batch57-sept27-de.html#incident-evidence"
+      }
+    }
   },
   "shop": {
     "titles": {
