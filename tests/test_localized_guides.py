@@ -4200,6 +4200,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "reliability" for a in guide.find("section")), 1)
 
 
+    def test_cloud_capacity_case_links_to_local_energy_baseline(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        section = layout.split("{% elsif pair[0] == 'capacity' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", section)
+        self.assertIn('app-network-batch78-oct04{{ energy_suffix }}.html#energy-water" hreflang="{{ ui.lang }}"', section)
+        self.assertIn("{{ story.energyBaselineLabel[c] | escape }}", section)
+        self.assertIn("assign energy_suffix = '-pt-br'", section)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 22)
+        case = cases["capacity"]
+        self.assertEqual(len(case["steps"]), 3)
+        self.assertEqual(set(case["energyBaselineLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(case["energyBaselineLabel"].values())), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for sample in ("40 kWh", "36 kWh", "200", "150"):
+                    self.assertIn(sample, case["result"][locale])
+                for rate in ("0.20", "0.24"):
+                    self.assertIn(rate if locale == "en" else rate.replace(".", ","), case["result"][locale])
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                html = (ROOT / f"app-network-batch78-oct04{suffix}.html").read_text(encoding="utf-8")
+                self.assertEqual(Page(html).find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual(html.count('id="energy-water"'), 1)
+
+
     def test_model_comparison_case_links_to_local_pilot_stop_example(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         section = layout.split("{% elsif pair[0] == 'models' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
