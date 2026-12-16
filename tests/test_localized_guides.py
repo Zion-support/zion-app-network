@@ -4296,6 +4296,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a["id"] for a in Page(calculator).find("input")], ["v0", "v1", "v2"])
 
 
+    def test_field_report_case_opens_the_local_pending_test_example(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        section = layout.split("{% elsif pair[0] == 'reports' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", section)
+        self.assertIn('field-service-completion-pack-2026{{ completion_suffix }}.html#representative-test" hreflang="{{ ui.lang }}"', section)
+        self.assertIn("{{ story.pendingTestLabel[c] | escape }}", section)
+        self.assertIn("assign completion_suffix = '-pt-br'", section)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 22)
+        reports = cases["reports"]
+        self.assertEqual(len(reports["steps"]), 3)
+        self.assertEqual(set(reports["pendingTestLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(reports["pendingTestLabel"].values())), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                self.assertIn("S7", reports["result"][locale])
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                html = Page((ROOT / f"field-service-completion-pack-2026{suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(html.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([a.get("tabindex") for a in html.find("section")
+                                  if a.get("id") == "representative-test"], ["-1"])
+
+
     def test_cloud_capacity_case_links_to_local_energy_baseline(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         section = layout.split("{% elsif pair[0] == 'capacity' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
