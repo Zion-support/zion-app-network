@@ -3861,5 +3861,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "report" for a in page.find("section")), 1)
 
 
+    def test_rental_return_simulator_distinguishes_counting_from_reuse(self):
+        module = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
+        renderer = importlib.util.module_from_spec(module)
+        module.loader.exec_module(renderer)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source = renderer.path("stock", locale).removeprefix(renderer.BASE)
+                page = (ROOT / source).read_text(encoding="utf-8")
+                section = renderer.return_check(locale)
+                self.assertEqual(page.count(section), 1)
+                parsed = Page(section)
+                self.assertEqual(parsed.find("section"), [{"class": "workbench", "id": "returns", "tabindex": "-1",
+                                                          "aria-labelledby": "returns-title"}])
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                dest = f"asset-return-verification-guide{suffix}.html"
+                lang = guides.UI[locale]["lang"]
+                self.assertEqual(parsed.find("a"), [{"href": "/zion-app-network/" + dest + "#rental-kit", "hreflang": lang}])
+                self.assertIn(renderer.escape(renderer.RETURNS[locale]["reuseNote"]), section)
+                self.assertEqual([a["value"] for a in parsed.find("input")], ["10", "8", "2"])
+                target = Page((ROOT / dest).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], lang)
+                self.assertEqual(sum(a.get("id") == "rental-kit" for a in target.find("section")), 1)
+
+
 if __name__=='__main__':
     unittest.main()
