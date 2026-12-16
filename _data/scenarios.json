@@ -801,6 +801,13 @@
         "fr": "Mesurez la vérification du stock d’une pièce, commandes en cours comprises.",
         "de": "Messen Sie die Bestandsprüfung eines Teils einschließlich offener Bestellungen."
       },
+      "example": {
+        "en": "For one item, compare the recorded stock with the physical count. List open purchase orders separately; goods not yet received do not count as stock on hand. At 100 checks a month and 15 minutes per check, this takes 25 hours. If a pilot cuts that time by 12%, it saves 3 hours and leaves 22 hours of work. This measures checking time, not inventory accuracy.",
+        "pt": "Para cada item, compare o saldo no sistema com a contagem física. Liste à parte os pedidos de compra em aberto: o que ainda não chegou não conta como estoque disponível. Com 100 conferências por mês a 15 minutos cada, são 25 horas de trabalho. Se o piloto reduzir esse tempo em 12%, você economiza 3 horas e ainda precisa de 22. A simulação mede o tempo de conferência, não a acurácia do estoque.",
+        "es": "Para cada artículo, compara las existencias registradas con el recuento físico. Anota aparte los pedidos de compra pendientes: lo que aún no se ha recibido no cuenta como existencias disponibles. Con 100 comprobaciones al mes de 15 minutos cada una, son 25 horas. Si un piloto reduce ese tiempo un 12 %, ahorras 3 horas y quedan 22. Se mide el tiempo de comprobación, no la exactitud del inventario.",
+        "fr": "Pour chaque article, comparez le stock enregistré au comptage physique. Notez à part les commandes d’achat en cours : les articles non réceptionnés ne sont pas en stock. À raison de 100 vérifications par mois de 15 minutes chacune, il faut 25 heures. Si un pilote réduit ce temps de 12 %, vous gagnez 3 heures et il en reste 22. On mesure le temps de contrôle, pas la fiabilité du stock.",
+        "de": "Vergleichen Sie für jeden Artikel den gebuchten Bestand mit der tatsächlich gezählten Menge. Erfassen Sie offene Bestellungen separat: Nicht eingegangene Ware zählt nicht zum verfügbaren Bestand. Bei 100 Prüfungen pro Monat und 15 Minuten je Prüfung fallen 25 Stunden an. Spart ein Pilotprojekt 12 % dieser Zeit ein, gewinnen Sie 3 Stunden und benötigen noch 22. Gemessen wird die Prüfzeit, nicht die Bestandsgenauigkeit."
+      },
       "titles": {
         "en": "AI Inventory Forecaster",
         "pt": "Previsão de estoque",
@@ -998,6 +1005,13 @@
         "es": "Mide la actualización de demanda de un artículo con pedidos recientes.",
         "fr": "Mesurez la mise à jour de la demande d’un article à partir des commandes récentes.",
         "de": "Messen Sie die Bedarfsaktualisierung für einen Artikel anhand neuer Bestellungen."
+      },
+      "example": {
+        "en": "For one item, review recent orders and flag any promotion that made demand atypical before updating the forecast. At 100 item updates a month and 15 minutes per update, this takes 25 hours. If a pilot cuts that time by 12%, it saves 3 hours and leaves 22 hours of work. Compare forecast error separately once actual demand is known.",
+        "pt": "Para cada item, revise os pedidos recentes e sinalize promoções que tenham alterado a demanda antes de atualizar a previsão. Com 100 atualizações por mês a 15 minutos cada, são 25 horas de trabalho. Se o piloto reduzir esse tempo em 12%, você economiza 3 horas e ainda precisa de 22. Avalie o erro da previsão separadamente, quando souber qual foi a demanda real.",
+        "es": "Para cada artículo, revisa los pedidos recientes y marca las promociones que hayan alterado la demanda antes de actualizar la previsión. Con 100 actualizaciones al mes de 15 minutos cada una, son 25 horas. Si un piloto reduce ese tiempo un 12 %, ahorras 3 horas y quedan 22. Evalúa el error de la previsión por separado cuando conozcas la demanda real.",
+        "fr": "Pour chaque article, relisez les commandes récentes et signalez les promotions qui ont modifié la demande avant de mettre à jour les prévisions. À raison de 100 mises à jour par mois de 15 minutes chacune, il faut 25 heures. Si un pilote réduit ce temps de 12 %, vous gagnez 3 heures et il en reste 22. Évaluez séparément l’erreur de prévision une fois la demande réelle connue.",
+        "de": "Prüfen Sie für jeden Artikel die jüngsten Bestellungen. Kennzeichnen Sie vor der Prognoseaktualisierung Verkaufsaktionen, die die Nachfrage verändert haben. Bei 100 Aktualisierungen pro Monat und 15 Minuten je Aktualisierung fallen 25 Stunden an. Spart ein Pilotprojekt 12 % dieser Zeit ein, gewinnen Sie 3 Stunden und benötigen noch 22. Bewerten Sie den Prognosefehler separat, sobald die tatsächliche Nachfrage bekannt ist."
       },
       "titles": {
         "en": "Inventory Forecast AI",
