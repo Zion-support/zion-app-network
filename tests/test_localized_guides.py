@@ -1666,7 +1666,8 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_scorecard_returns_to_directory_resource_choices_in_the_same_language(self):
         layout = (ROOT / '_layouts/network_directory.html').read_text()
-        self.assertIn('id="resource-paths-title"', layout)
+        self.assertEqual([h for h in Page(layout).find('h2') if h.get('id') == 'resource-paths-title'],
+                         [{'id': 'resource-paths-title', 'tabindex': '-1'}])
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
@@ -2143,8 +2144,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(f'lang: {lang}\n', directory)
                 self.assertIn(f'/zion-app-network/{name}#checklist-title]', directory)
                 layout = Page((ROOT / '_layouts/network_directory.html').read_text())
-                self.assertEqual([h['id'] for h in layout.find('h2') if h.get('id') == 'resource-paths-title'],
-                                 ['resource-paths-title'])
+                self.assertEqual([h for h in layout.find('h2') if h.get('id') == 'resource-paths-title'],
+                                 [{'id': 'resource-paths-title', 'tabindex': '-1'}])
 
     def test_assisted_visit_quote_links_directly_to_local_cost_evidence(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
