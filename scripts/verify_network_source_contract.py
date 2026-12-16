@@ -143,16 +143,13 @@ def verify(root:Path):
                                  if urlsplit(url).path.rstrip('/').endswith('/discovery')]
                 if discovery_links != [canonical, canonical+'#dq']:
                     errors.append(f'{filename}: use the canonical Discovery overview and its #dq questionnaire')
-            elif LANGS[i]=='pt-BR':
-                canonical=SITE+'/discovery/'
-                alias=SITE+localized_discovery(i)
+            else:
+                canonical=SITE+('/discovery/' if LANGS[i]=='pt-BR' else localized_discovery(i))
                 discovery_links=[url for url in (urljoin(expected,href) for href in page.links)
-                                 if url in {canonical, alias}]
-                want=3
-                if discovery_links != [canonical]*want:
-                    errors.append(f'{filename}: all {want} links must link directly to the canonical Discovery')
-            elif SITE+localized_discovery(i) not in absolute:
-                errors.append(f'{filename}: missing localized Discovery link')
+                                 if urlsplit(url).path.rstrip('/').endswith('/discovery')]
+                overview_count=2 if LANGS[i] in {'en','pt-BR'} else 1
+                if discovery_links != [canonical]*overview_count + [canonical+'#dq']:
+                    errors.append(f'{filename}: use {overview_count} canonical Discovery overview link(s) and one #dq action')
             if family=='ops':
                 catalog_paths={
                     f'{prefix}/{kind}/'
