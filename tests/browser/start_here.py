@@ -57,13 +57,18 @@ class StartHereBrowserTests(unittest.TestCase):
             ):
                 name = f"{filename}{suffix}.html"
                 tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
+        for locale, (suffix, _) in LOCALES.items():
+            support_suffix = "-pt" if locale == "pt-BR" else suffix
+            name = f"app-network-ai-customer-support-2026{support_suffix}.html"
+            tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
+        tracked[ORIGIN + GUIDE_ROOT + "support-review.css"] = ROOT / "support-review.css"
         for name in ("app-selection-evidence-scorecard-2026.js", "assets/preserve-field-guide-fragments.js"):
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
 
         def serve(route):
             path = tracked.get(route.request.url)
             if path is not None:
-                content_type = "text/javascript" if path.suffix == ".js" else "text/html"
+                content_type = {".js": "text/javascript", ".css": "text/css"}.get(path.suffix, "text/html")
                 route.fulfill(path=path, content_type=content_type + "; charset=utf-8")
             else:
                 route.abort()
@@ -71,6 +76,37 @@ class StartHereBrowserTests(unittest.TestCase):
         context.route("**/*", serve)
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
+
+    def test_pilot_and_ticket_review_round_trip_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                support_suffix = "-pt" if locale == "pt-BR" else suffix
+                pilot = f"app-to-pilot-paths-2026{suffix}.html#pilot-acceptance-example"
+                support = f"app-network-ai-customer-support-2026{support_suffix}.html#steps"
+                start = ORIGIN + GUIDE_ROOT + pilot
+                target = ORIGIN + GUIDE_ROOT + support
+                self.assertEqual(page.goto(start).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                forward = page.locator(f'#pilot-acceptance-example a[href="{support}"]')
+                expect(forward).to_have_count(1)
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.scroll_into_view_if_needed()
+                expect(forward).to_be_in_viewport()
+                forward.press("Enter")
+                expect(page).to_have_url(target)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#steps")).to_be_focused()
+                expect(page.locator("#steps article")).to_have_count(3)
+                back = page.locator(f'main section a[href="{pilot}"]')
+                expect(back).to_have_count(1)
+                expect(back).to_have_attribute("hreflang", locale)
+                back.scroll_into_view_if_needed()
+                expect(back).to_be_in_viewport()
+                back.press("Enter")
+                expect(page).to_have_url(start)
+                expect(page.locator("#pilot-acceptance-example")).to_be_focused()
 
     def test_finder_locale_switch_keeps_homepage_search_link_at_390px(self):
         script = ROOT / "assets/project-finder.js"
