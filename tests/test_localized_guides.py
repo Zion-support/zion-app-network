@@ -3369,6 +3369,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual({a['href'] for a in page.find('a') if 'lang' in a},
                                  {visit.route(lang, app) for lang in guides.LOCALES})
 
+    def test_reliability_sources_return_to_the_network_home_in_the_readers_language(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        root = guides.ORIGIN + '/zion-app-network/'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                html = guides.render(model, locale, self.models)
+                section = html.split('id="source-history"', 1)[1].split('</section>', 1)[0]
+                expected = root if locale == 'en' else root + f'home-{locale}.html'
+                references = Page(section).find('a')
+                home_links = [a for a in references if a.get('href') in (root, expected)]
+                self.assertEqual(len(home_links), 1)
+                self.assertEqual((home_links[0]['href'], home_links[0]['hreflang']), (expected, lang))
+                card = next(card for card in section.split('</article>') if f'href="{expected}"' in card)
+                self.assertNotIn('class="language-note"', card)
+                self.assertEqual(
+                    [a['hreflang'] for a in references
+                     if a.get('href', '').endswith(('APPS_INDEX.md', 'SPOTLIGHT-2026-09-27-BATCH57.md'))],
+                    ['en', 'en'])
+                dest = 'index.html' if locale == 'en' else f'home-{locale}.html'
+                self.assertEqual(Page((ROOT / dest).read_text(encoding='utf-8')).find('html')[0]['lang'], lang)
+
     def test_original_app_destinations_survive_in_every_language(self):
         for model in self.models:
             if model['id'] not in self.original:
