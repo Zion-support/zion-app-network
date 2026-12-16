@@ -4580,9 +4580,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]["lang"]
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 target = f"app-network-batch57-sept27{suffix}.html"
+                return_href = f"{renderer.BASE}cases-{locale}.html#line"
                 self.assertEqual(Page(sample).find("a"), [
                     {"href": renderer.BASE + target + "#incident-evidence", "hreflang": lang},
+                    {"href": return_href, "hreflang": lang},
                 ])
+                case_return = renderer.line_case_return(locale)
+                self.assertEqual(sample.count(case_return), 1)
+                self.assertNotIn(case_return, renderer.render("team", locale))
+                self.assertTrue((ROOT / f"cases-{locale}.html").is_file())
                 evidence = Page((ROOT / target).read_text(encoding="utf-8"))
                 self.assertEqual(evidence.find("html")[0]["lang"], lang)
                 self.assertEqual(sum(a.get("id") == "incident-evidence" for a in evidence.find("section")), 1)

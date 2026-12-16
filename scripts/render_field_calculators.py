@@ -83,6 +83,21 @@ def line_evidence(code):
     return f"<p>{escape(note)} {anchor(url, label, metadata)}</p>"
 
 
+LINE_CASE_LABELS = {
+    "en": "See how downtime changes planned units in the production-stop case",
+    "pt": "Veja quantas unidades deixam de ser produzidas no exemplo de parada",
+    "es": "Consulta cuántas unidades deja de producir la línea durante una parada",
+    "fr": "Voir combien d’unités la ligne ne produit pas pendant un arrêt",
+    "de": "Im Praxisfall prüfen, wie sich der Stillstand auf die geplante Stückzahl auswirkt",
+}
+
+
+def line_case_return(code):
+    target = f"{BASE}cases-{code}.html#line"
+    metadata = f' hreflang="{GUIDE[code]["lang"]}"'
+    return f"<p>{anchor(target, LINE_CASE_LABELS[code], metadata)}</p>"
+
+
 DELAY_HANDOFF = {
     "en": ("", "Review how to confirm receipt and the maintenance window"),
     "pt": ("-pt-br", "Veja como confirmar o recebimento e a janela de manutenção"),
@@ -180,7 +195,7 @@ def render(model, code):
 <section class="hero"><p class="eyebrow">{escape(row['titles'][code])}</p>
 <h1>{title}</h1><p class="lead">{intro}</p></section>
 <section class="workbench" id="calculator" aria-label="{escape(ui['title'])}">
-<div class="sample"{line_example_attrs}><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p>{line_evidence(code) if model == 'line' else team_coverage_context(code) if model == 'team' else ''}</div>
+<div class="sample"{line_example_attrs}><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p>{line_evidence(code) + line_case_return(code) if model == 'line' else team_coverage_context(code) if model == 'team' else ''}</div>
 <div class="controls" hidden data-calculator="{model}">
 <h2>{escape(ui['try'])}</h2>
 <div class="values">{''.join(inputs)}</div>
