@@ -3085,8 +3085,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 scripts = [s for s in p.find('script') if s.get('type') != 'application/ld+json']
                 if model['id'] == 'industry-planning':
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-planning-paths.js'}])
+                elif model['id'] == 'asset-return-verification':
+                    self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide.js'}])
                 else:
                     self.assertEqual(scripts, [])
+                return_nav = [nav for nav in p.find('nav') if 'data-preserve-return-guide' in nav]
+                if model['id'] == 'asset-return-verification':
+                    self.assertEqual(len(return_nav), 1)
+                    self.assertEqual(return_nav[0].get('class'), 'wrap languages')
+                    self.assertTrue({'rental-kit', 'verify-return'} <= set(ids))
+                else:
+                    self.assertEqual(return_nav, [])
 
     def test_shared_navigation_and_crosslinks_keep_the_selected_language(self):
         for model in self.models:
