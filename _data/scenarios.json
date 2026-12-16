@@ -951,6 +951,13 @@
         "fr": "Mesurez la préparation et la vérification d’un échantillon d’audit.",
         "de": "Messen Sie Vorbereitung und Prüfung einer Auditstichprobe."
       },
+      "example": {
+        "en": "For each sampled access review, compare the evidence with the audit checklist and log missing approvals as exceptions. Reviewing 100 sampled items a month at 15 minutes each takes 25 hours. If a pilot cuts that time by 12%, it saves 3 hours and leaves 22. The estimate measures preparation time, not whether the sample passes.",
+        "pt": "Para cada revisão de acesso da amostra, compare a evidência com a lista de verificação da auditoria e registre aprovações ausentes como exceções. Revisar 100 itens por mês a 15 minutos cada leva 25 horas. Se o piloto reduzir esse tempo em 12%, você economiza 3 horas e ainda precisa de 22. A estimativa mede o tempo de preparação, não se a amostra atende aos critérios da auditoria.",
+        "es": "Para cada revisión de accesos de la muestra, compara la evidencia con la lista de verificación de auditoría y registra las aprobaciones que falten como excepciones. Revisar 100 elementos al mes a 15 minutos cada uno lleva 25 horas. Si un piloto reduce ese tiempo un 12 %, ahorras 3 horas y quedan 22. La estimación mide el tiempo de preparación, no si la muestra cumple los criterios de auditoría.",
+        "fr": "Pour chaque revue des accès de l’échantillon, comparez les justificatifs à la liste de contrôle d’audit et consignez les validations manquantes comme des écarts. Examiner 100 éléments par mois à raison de 15 minutes chacun prend 25 heures. Si un pilote réduit ce temps de 12 %, vous gagnez 3 heures et il en reste 22. L’estimation mesure le temps de préparation, pas la conformité de l’échantillon aux critères d’audit.",
+        "de": "Gleichen Sie für jede Berechtigungsprüfung in der Stichprobe die Nachweise mit der Audit-Checkliste ab. Erfassen Sie fehlende Freigaben als Abweichungen. Bei 100 Stichprobenelementen pro Monat und 15 Minuten je Element sind das 25 Stunden. Senkt ein Pilotprojekt den Zeitaufwand um 12 %, sparen Sie 3 Stunden; 22 Stunden bleiben. Die Schätzung betrifft die Vorbereitungszeit, nicht das Bestehen der Stichprobenprüfung."
+      },
       "titles": {
         "en": "Audit Readiness Copilot",
         "pt": "Preparo para auditoria",
@@ -994,6 +1001,13 @@
         "es": "Mide la búsqueda y verificación de la fecha de un documento de control.",
         "fr": "Mesurez la recherche et la vérification de la date d’un justificatif.",
         "de": "Messen Sie Suche und Datumsprüfung eines Kontrollnachweises."
+      },
+      "example": {
+        "en": "Find the latest control record for the month under review and check whether its date falls within that period. Log a gap if the record cannot be found. At 100 lookups a month and 15 minutes per lookup, this takes 25 hours. If a pilot cuts that time by 12%, it saves 3 hours and leaves 22. Finding a dated record does not prove the control worked.",
+        "pt": "Localize o registro mais recente do controle para o mês em análise e confira se a data pertence ao período. Se não encontrar o registro, anote a lacuna. Com 100 buscas por mês a 15 minutos cada, são 25 horas. Se o piloto reduzir esse tempo em 12%, você economiza 3 horas e ainda precisa de 22. Encontrar um registro datado não comprova que o controle funcionou.",
+        "es": "Localiza el registro del control más reciente para el mes analizado y comprueba que la fecha esté dentro del período. Si no encuentras el registro, deja constancia de la ausencia. Con 100 búsquedas al mes de 15 minutos cada una, son 25 horas. Si un piloto reduce ese tiempo un 12 %, ahorras 3 horas y quedan 22. Encontrar un registro fechado no demuestra que el control haya funcionado.",
+        "fr": "Retrouvez la trace la plus récente du contrôle pour le mois examiné et vérifiez que sa date se situe dans la période. Si vous ne trouvez pas le justificatif, signalez son absence. À raison de 100 recherches mensuelles de 15 minutes chacune, il faut 25 heures. Si un pilote réduit ce temps de 12 %, vous gagnez 3 heures et il en reste 22. La présence d’un justificatif daté ne prouve pas l’efficacité du contrôle.",
+        "de": "Suchen Sie den jüngsten Kontrollnachweis für den geprüften Monat und prüfen Sie, ob das Datum im Prüfzeitraum liegt. Dokumentieren Sie es als Lücke, wenn der Nachweis fehlt. Bei 100 Suchen pro Monat und 15 Minuten je Suche sind das 25 Stunden. Senkt ein Pilotprojekt den Zeitaufwand um 12 %, sparen Sie 3 Stunden; 22 Stunden bleiben. Ein datierter Nachweis belegt nicht, dass die Kontrolle wirksam war."
       },
       "titles": {
         "en": "Compliance Evidence Collector",
