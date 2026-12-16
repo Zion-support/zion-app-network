@@ -3387,6 +3387,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h for h in target.find("h3") if h.get("id") == anchor],
                                  [{"id": anchor, "tabindex": "-1"}])
 
+    def test_support_handoff_opens_local_field_receipt_example(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else f"-{locale}"
+                field_suffix = "-pt-br" if locale == "pt" else suffix
+                source = ROOT / f"app-network-ai-customer-support-2026{suffix}.html"
+                destination = ROOT / f"field-visit-handoff-2026{field_suffix}.html"
+                html = source.read_text(encoding="utf-8")
+                example = html.split('<div aria-labelledby="support-handoff-worked-example">', 1)[1]
+                example = example.split("</div>", 1)[0]
+                lang = guides.UI[locale]["lang"]
+                href = f"{destination.name}#sample-handoff"
+                self.assertEqual(Page(example).find("a"), [
+                    {"class": "support-field-receipt-example", "href": href, "hreflang": lang},
+                ])
+                self.assertEqual(
+                    [a.get("href") for a in Page(html).find("a")].count(href), 1
+                )
+                field = Page(destination.read_text(encoding="utf-8"))
+                self.assertEqual(field.find("html")[0]["lang"], lang)
+                self.assertEqual(
+                    [h for h in field.find("h2") if h.get("id") == "sample-handoff"],
+                    [{"id": "sample-handoff", "tabindex": "-1"}],
+                )
+
     def test_q4_edge_deployment_opens_the_local_station_latency_case(self):
         q4 = next(g for g in self.models if g["id"] == "q4-showcase")
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
