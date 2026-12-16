@@ -160,7 +160,29 @@
       "batch52-sept26",
       "batch58-sept27",
       "batch101-oct06"
-    ]
+    ],
+    "guide": {
+      "en": {
+        "label": "Review how to verify a clause against its source",
+        "path": "app-network-batch80-oct05.html#documents"
+      },
+      "pt": {
+        "label": "Veja como conferir uma cláusula na fonte original",
+        "path": "app-network-batch80-oct05-pt-br.html#documents"
+      },
+      "es": {
+        "label": "Vea cómo verificar una cláusula en la fuente original",
+        "path": "app-network-batch80-oct05-es.html#documents"
+      },
+      "fr": {
+        "label": "Vérifier une clause dans le document source",
+        "path": "app-network-batch80-oct05-fr.html#documents"
+      },
+      "de": {
+        "label": "Eine Klausel anhand des Originaldokuments prüfen",
+        "path": "app-network-batch80-oct05-de.html#documents"
+      }
+    }
   },
   "costs": {
     "titles": {

@@ -1186,7 +1186,7 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_operations_practice_returns_to_local_incident_evidence(self):
         topics = json.loads((ROOT / '_data/practice_topics.json').read_text())
-        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations', 'ai', 'costs', 'services'])
+        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations', 'ai', 'audit', 'costs', 'services'])
         self.assertEqual(set(topics['operations']['guide']), set(guides.LOCALES))
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
         for locale, link in topics['operations']['guide'].items():
@@ -1200,6 +1200,30 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn('{% assign follow_up_guide = topic.guide[locale] %}', layout)
         self.assertIn('{% if follow_up_guide %}<p><a href="{{ base }}{{ follow_up_guide.path | escape }}"'
                       ' hreflang="{{ common.lang }}">{{ follow_up_guide.label | escape }}</a></p>{% endif %}', layout)
+
+    def test_audit_practice_opens_local_document_source_review(self):
+        topics = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
+        topic = topics["audit"]
+        self.assertEqual(len(topic["items"]), 6)
+        self.assertEqual(set(topic["guide"]), set(guides.LOCALES))
+        self.assertEqual(len({link["label"] for link in topic["guide"].values()}), len(guides.LOCALES))
+        guide = next(guide for guide in self.models if guide["id"] == "legal-ops")
+        for locale, link in topic["guide"].items():
+            with self.subTest(locale=locale):
+                path = guides.local_path(guide, locale)
+                self.assertEqual(link["path"], path + "#documents")
+                html = (ROOT / path).read_text(encoding="utf-8")
+                self.assertEqual(html, guides.render(guide, locale, self.models))
+                page = Page(html)
+                self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([a for a in page.find("section") if a.get("id") == "documents"],
+                                 [{"class": "section", "id": "documents", "tabindex": "-1",
+                                   "aria-labelledby": "documents-title"}])
+                source = html.split('id="documents"', 1)[1].split("</section>", 1)[0]
+                self.assertIn("D-02", source)
+                self.assertEqual(len(Page(source).find("table")), 1)
+                self.assertIn(f"locale: {locale}\ntopic: audit\n", (ROOT / f"practice/audit-{locale}.html").read_text())
+
 
     def test_ai_practice_opens_local_readiness_scorecard(self):
         topics = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
@@ -3946,9 +3970,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 sample = source.split('<aside class="card" aria-labelledby="sample-handoff">', 1)[1].split('</aside>', 1)[0]
                 self.assertEqual(source.count(f'href="{href}"'), 1)
                 request = f'field-documentation-readiness{suffix}.html#pedido-titulo'
+                delay_suffix = '' if locale == 'en' else '-' + locale
+                delay_file = f'app-network-batch67-sept27{delay_suffix}.html'
+                delay = delay_file + '#calculator'
                 self.assertEqual(Page(sample).find('a'), [
+                    {'href': delay, 'hreflang': lang},
                     {'href': request, 'hreflang': lang}, {'href': href, 'hreflang': lang},
                 ])
+                delay_page = Page((ROOT / delay_file).read_text(encoding='utf-8'))
+                self.assertEqual(delay_page.find('html')[0]['lang'], lang)
+                self.assertEqual([a['id'] for a in delay_page.find('section')
+                                  if a.get('id') == 'calculator'], ['calculator'])
                 target = Page((ROOT / target_name).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual(sum(section.get('id') == 'equipment-destination-example'
