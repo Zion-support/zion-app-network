@@ -72,6 +72,27 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_quote_release_opens_the_scope_change_example_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                src = f"field-quote-readiness-2026{suffix}.html"
+                target = f"field-visit-handoff-2026{suffix}.html"
+                root = ORIGIN + GUIDE_ROOT
+                page.route(root + target, lambda route, *, target=target: route.fulfill(path=ROOT / target))
+                page.goto(root + src + "#quote-written-release")
+                link = page.locator('a[href$="#scope-change-title"]')
+                expect(link).to_have_attribute("hreflang", locale)
+                expect(link).to_be_in_viewport()
+                self.assertTrue(link.evaluate("(el) => { const r = el.getBoundingClientRect(); "
+                                              "return r.left >= 0 && r.right <= innerWidth; }"))
+                link.press("Enter")
+                expect(page).to_have_url(root + target + "#scope-change-title")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#scope-change-title")).to_be_in_viewport()
+                expect(page.locator("#scope-change-message")).to_be_visible()
+
     def test_people_energy_source_opens_the_local_network_home_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
