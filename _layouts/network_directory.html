@@ -93,7 +93,7 @@
       </div>
     </section>
     <section aria-labelledby="resource-paths-title">
-      <h2 id="resource-paths-title">{{ c.entry.resources_heading | escape }}</h2>
+      <h2 id="resource-paths-title" tabindex="-1">{{ c.entry.resources_heading | escape }}</h2>
       <p class="section-intro">{{ c.entry.resources_intro | escape }}</p>
       <div class="grid">
         {% assign routes = c.routes %}{% for card in c.cards %}
