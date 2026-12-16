@@ -1941,6 +1941,25 @@ class LocalizedGuideTests(unittest.TestCase):
                     home_source = (ROOT / home).read_text(encoding='utf-8')
                     self.assertEqual(Page(home_source).find('html')[0]['lang'], lang)
 
+    def test_recent_clusters_discovery_actions_open_the_correct_language(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                page = (ROOT / f'app-network-q4-2026-recent-clusters{suffix}.html').read_text(encoding='utf-8')
+                nav = Page(page.split('<nav', 1)[1].split('</nav>', 1)[0])
+                action = [a for a in Page(page).find('a')
+                          if a.get('class') == 'button primary' and '/discovery/' in a.get('href', '')]
+                header = [a for a in nav.find('a') if '/discovery/' in a.get('href', '')]
+                self.assertEqual(len(header), 1)
+                self.assertEqual(len(action), 1)
+                if locale == 'pt':
+                    # Keep the verified Portuguese overview until the institutional fragment is reliable.
+                    self.assertEqual([a['href'] for a in header + action], [guides.ORIGIN + '/discovery/'] * 2)
+                else:
+                    url = f'{guides.ORIGIN}/{locale}/discovery/'
+                    self.assertEqual([a['href'] for a in header + action], [url, url + '#dq'])
+                    self.assertEqual([a['hreflang'] for a in header + action], [guides.UI[locale]['lang']] * 2)
+
     def test_agriculture_and_telecom_return_to_their_local_q4_sections(self):
         agriculture = json.loads((ROOT / '_data/agriculture111.json').read_text(encoding='utf-8'))
         routes = {item['key']: item for item in agriculture['locales']}
