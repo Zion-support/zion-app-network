@@ -3650,10 +3650,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = handoff_name + '#sample-handoff'
                 self.assertEqual(source.count(f'href="{href}"'), 1)
                 section = source.split('id="equipment-destination-example"', 1)[1].split('</section>', 1)[0]
+                return_guide = f'asset-return-verification-guide{suffix}.html'
                 self.assertEqual(Page(section).find('a'), [
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
                     {'href': href, 'hreflang': lang},
+                    {'href': return_guide + '#verify-return', 'hreflang': lang},
                 ])
+                verification = (ROOT / return_guide).read_text(encoding='utf-8')
+                self.assertEqual(Page(verification).find('html')[0]['lang'], lang)
+                self.assertEqual(sum(s.get('id') == 'verify-return' for s in Page(verification).find('section')), 1)
+                verification_example = verification.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertIn({'href': '/zion-app-network/' + source_name + '#equipment-destination-example',
+                               'hreflang': lang}, Page(verification_example).find('a'))
                 handoff = (ROOT / handoff_name).read_text()
                 self.assertEqual(Page(handoff).find('html')[0]['lang'], lang)
                 heading = [attrs for attrs in Page(handoff).find('h2') if attrs.get('id') == 'sample-handoff']
