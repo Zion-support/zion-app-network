@@ -199,6 +199,13 @@
       "es": "Un lote usa 40 kWh para 200 tareas y otro 36 kWh para 150. El consumo por tarea sube de 0,20 a 0,24 kWh. Revisa por qué terminaron menos tareas.",
       "fr": "Un lot consomme 40 kWh pour 200 tâches, puis 36 kWh pour 150. La consommation par tâche passe de 0,20 à 0,24 kWh. Cherchez pourquoi moins de tâches ont abouti.",
       "de": "Ein Lauf braucht 40 kWh für 200 Aufgaben, der nächste 36 kWh für 150. Der Verbrauch je Aufgabe steigt von 0,20 auf 0,24 kWh. Prüfen Sie, warum weniger Aufgaben fertig wurden."
+    },
+    "energyBaselineLabel": {
+      "en": "Check how to define a comparable energy baseline",
+      "pt": "Veja como definir uma linha de base de energia comparável",
+      "es": "Vea cómo establecer una línea base energética comparable",
+      "fr": "Voyez comment définir une référence énergétique comparable",
+      "de": "Lesen Sie, wie Sie eine vergleichbare Energiebasis festlegen"
     }
   },
   "models": {
