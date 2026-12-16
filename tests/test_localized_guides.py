@@ -1167,6 +1167,30 @@ class LocalizedGuideTests(unittest.TestCase):
                               (ROOT / f"practice/services-{locale}.html").read_text(encoding="utf-8"))
 
 
+    def test_data_practice_explains_how_duplicate_ids_mask_a_missing_row(self):
+        items = json.loads((ROOT / "_data/collection_index.json").read_text(encoding="utf-8"))
+        migration = next(item for item in items if item["id"] == "batch48-sept26")
+        cases = json.loads((ROOT / "_data/practice_cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(cases[migration["id"]]["topic"], "data")
+        self.assertIs(cases[migration["id"]]["correct"], False)
+        labels = {
+            "en": ("fictional", "R-03 is missing", "R-02 is duplicated"),
+            "pt": ("fictícia", "falta R-03", "R-02 aparece duas vezes"),
+            "es": ("ficticia", "falta R-03", "R-02 está duplicado"),
+            "fr": ("fictif", "R-03 manque", "R-02 est en double"),
+            "de": ("fiktiven", "R-03 fehlt", "R-02 ist doppelt"),
+        }
+        for locale, phrases in labels.items():
+            with self.subTest(locale=locale):
+                content = migration["practice"][locale]
+                self.assertIn("500", content["question"])
+                answer = content["answer"]
+                ids = re.findall(r"R-0[123]", answer)
+                self.assertEqual(ids[:6], ["R-01", "R-02", "R-03", "R-01", "R-02", "R-02"])
+                for phrase in phrases:
+                    self.assertIn(phrase, answer)
+
+
     def test_costs_practice_opens_local_returns_simulator(self):
         topics = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
         topic = topics["costs"]
