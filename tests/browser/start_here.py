@@ -68,7 +68,11 @@ class StartHereBrowserTests(unittest.TestCase):
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
         for name in ("assets/visit-window.js", "assets/network-guides.css", "assets/network-home.css"):
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
-        for name in ("app-selection-evidence-scorecard-2026.js", "assets/preserve-field-guide-fragments.js"):
+        for name in (
+            "app-selection-evidence-scorecard-2026.js",
+            "assets/preserve-field-guide-fragments.js",
+            "assets/preserve-field-guide-fragments-v2.js",
+        ):
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
 
         def serve(route):
@@ -650,14 +654,27 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(target + fragment)
                 expect(page.locator("html")).to_have_attribute("lang", destination)
                 expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", target)
-                expect(page.locator(f"section#{section}")).to_be_focused()
+                expect(page.locator(f"#{section}")).to_be_focused()
                 page.goto(source + "#" + other)
                 expect(select_language).to_have_attribute("href", filename)
 
     def test_language_switch_keeps_the_local_discovery_example_in_focus(self):
         self.check_language_switch_with_example(
-            "app-to-pilot-paths-2026", "discovery-scope-example", "pilot-acceptance-example"
+            "app-to-pilot-paths-2026", "discovery-scope-example", "pilot-acceptance-title"
         )
+
+    def test_language_switch_keeps_each_pilot_section_in_focus(self):
+        for section in (
+            "pilot-acceptance-example",
+            "pilot-unit-cost-example",
+            "pilot-absolute-stop",
+            "pilot-readiness-gap",
+            "pilot-privacy-title",
+        ):
+            with self.subTest(section=section):
+                self.check_language_switch_with_example(
+                    "app-to-pilot-paths-2026", section, "pilot-acceptance-title"
+                )
 
     def test_language_switch_keeps_the_local_quote_cost_example_in_focus(self):
         self.check_language_switch_with_example(
