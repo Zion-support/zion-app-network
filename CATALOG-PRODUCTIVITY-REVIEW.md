@@ -4,6 +4,8 @@ Release: **catalog-productivity-review-2026-10-11-v1**.
 
 [English](#en) · [Português](#pt) · [Español](#es) · [Français](#fr) · [Deutsch](#de)
 
+<div lang="en" markdown="block">
+
 <a id="en"></a>
 ## English
 
@@ -21,6 +23,10 @@ Six existing page families, thirty localized editions. Three local browser tools
 Use the [verification guide](https://ziontechgroup.com/apps/app-verification-guide.html), then a separately authorized pilot. [Free Discovery](https://ziontechgroup.com/en/discovery/) · [English homepage](https://ziontechgroup.com/en/).
 
 Do not paste secrets, private client data or confidential transcripts. These local tools do not upload inputs, connect accounts or send email. Copying occurs only when requested; manually check facts, recipients, owners and deadlines. Discovery is a separate scoping request, not a purchase or dispatch, and email inbox receipt is not guaranteed.
+
+</div>
+
+<div lang="pt-BR" markdown="block">
 
 <a id="pt"></a>
 ## Português
@@ -40,6 +46,10 @@ Use o [guia de verificação](https://ziontechgroup.com/pt/apps/app-verification
 
 Não cole segredos, dados privados de clientes ou transcrições confidenciais. As ferramentas locais não fazem upload, não conectam contas nem enviam e-mail. A cópia ocorre apenas quando solicitada; confira manualmente fatos, destinatários, responsáveis e prazos. O Discovery é uma solicitação separada de definição de escopo, não uma compra ou despacho, e não garante recebimento de e-mail na caixa de entrada.
 
+</div>
+
+<div lang="es" markdown="block">
+
 <a id="es"></a>
 ## Español
 
@@ -57,6 +67,10 @@ Seis familias de páginas existentes, treinta ediciones localizadas. Tres herram
 Use la [guía de verificación](https://ziontechgroup.com/es/apps/app-verification-guide.html) antes de un piloto autorizado por separado. [Discovery gratuito](https://ziontechgroup.com/es/discovery/) · [Inicio](https://ziontechgroup.com/es/).
 
 No pegue secretos, datos privados de clientes ni transcripciones confidenciales. Las herramientas locales no cargan datos, conectan cuentas ni envían correos. Solo se copia cuando se solicita; compruebe manualmente hechos, destinatarios, responsables y plazos. Discovery es una solicitud separada de alcance, no una compra ni una movilización, y no garantiza recepción de correo.
+
+</div>
+
+<div lang="fr" markdown="block">
 
 <a id="fr"></a>
 ## Français
@@ -76,6 +90,10 @@ Consultez le [guide de vérification](https://ziontechgroup.com/fr/apps/app-veri
 
 Ne collez ni secrets, ni données privées de clients, ni transcriptions confidentielles. Les outils locaux ne téléversent pas les données, ne connectent pas de comptes et n’envoient pas de courriels. La copie se fait uniquement sur demande ; vérifiez manuellement faits, destinataires, responsables et échéances. Discovery est une demande séparée de cadrage, pas un achat ni une mobilisation, et ne garantit pas la réception d’un courriel.
 
+</div>
+
+<div lang="de" markdown="block">
+
 <a id="de"></a>
 ## Deutsch
 
@@ -94,6 +112,8 @@ Nutzen Sie den [Prüfleitfaden](https://ziontechgroup.com/de/apps/app-verificati
 
 Fügen Sie keine Geheimnisse, privaten Kundendaten oder vertraulichen Mitschriften ein. Die lokalen Werkzeuge laden keine Eingaben hoch, verbinden keine Konten und senden keine E-Mails. Kopieren erfolgt nur auf Anfrage; prüfen Sie Fakten, Empfänger, Verantwortliche und Fristen manuell. Discovery ist eine separate Anfrage zur Umfangsklärung, kein Kauf oder Einsatzauftrag, und garantiert keinen Postfacheingang.
 
+</div>
+
 ## Catalog links and scoped evidence
 
 [Catalog navigation](https://ziontechgroup.com/zion-app-network/CATALOG-NAVIGATION.html) · [Coverage record](https://ziontechgroup.com/zion-app-network/TRANSLATIONS-STATUS.html) · [Operational planning tools](https://ziontechgroup.com/zion-app-network/CATALOG-OPERATIONAL-TOOLS.html).
@@ -109,6 +129,8 @@ Fügen Sie keine Geheimnisse, privaten Kundendaten oder vertraulichen Mitschrift
 
 Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](#workflow-pt) · [ES](#workflow-es) · [FR](#workflow-fr) · [DE](#workflow-de).
 
+<div lang="en" markdown="block">
+
 <a id="workflow-en"></a>
 ### English — from notes to a reviewed draft
 
@@ -120,6 +142,10 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 4. **Human review:** use the [App Verification Guide](https://ziontechgroup.com/apps/app-verification-guide.html). Check facts, recipient, date, privacy and authority before any separately approved action. Stop if a fact is ambiguous, a deadline is invented or approval is missing.
 
 **Measure, do not promise:** compare preparation time and factual corrections with your own baseline; record reviewer acceptance, not a guaranteed saving. Use only fictional or authorized sanitized data. Copy only when requested. [Return to the English homepage](https://ziontechgroup.com/en/) · [Full English catalog](#en).
+
+</div>
+
+<div lang="pt-BR" markdown="block">
 
 <a id="workflow-pt"></a>
 ### Português — das notas a um rascunho revisado
@@ -133,6 +159,10 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 
 **Meça, não prometa:** compare tempo de preparação e correções factuais com sua própria linha de base; registre a aceitação do revisor, não economia garantida. Use apenas dados fictícios ou anonimizados e autorizados. Copie somente quando solicitado. [Voltar à página inicial](https://ziontechgroup.com/) · [Catálogo em português](#pt).
 
+</div>
+
+<div lang="es" markdown="block">
+
 <a id="workflow-es"></a>
 ### Español — de las notas a un borrador revisado
 
@@ -144,6 +174,10 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 4. **Revisión humana:** use la [Guía de verificación](https://ziontechgroup.com/es/apps/app-verification-guide.html). Compruebe hechos, destinatario, fecha, privacidad y autoridad antes de una acción autorizada por separado. Deténgase ante una ambigüedad, un plazo inventado o falta de aprobación.
 
 **Mida, no prometa:** compare tiempo de preparación y correcciones factuales con su propia referencia; registre la aceptación del revisor, no un ahorro garantizado. Use únicamente datos ficticios o anonimizados y autorizados. Copie solo cuando se solicite. [Volver al inicio](https://ziontechgroup.com/es/) · [Catálogo en español](#es).
+
+</div>
+
+<div lang="fr" markdown="block">
 
 <a id="workflow-fr"></a>
 ### Français — des notes à un brouillon relu
@@ -157,6 +191,10 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 
 **Mesurez, ne promettez pas :** comparez temps de préparation et corrections factuelles à votre propre référence ; consignez l’acceptation du relecteur, pas une économie garantie. Utilisez uniquement des données fictives ou anonymisées et autorisées. Copiez seulement sur demande. [Retour à l’accueil](https://ziontechgroup.com/fr/) · [Catalogue en français](#fr).
 
+</div>
+
+<div lang="de" markdown="block">
+
 <a id="workflow-de"></a>
 ### Deutsch — von Notizen zum geprüften Entwurf
 
@@ -168,3 +206,6 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 4. **Menschliche Prüfung:** nutzen Sie den [Prüfleitfaden](https://ziontechgroup.com/de/apps/app-verification-guide.html). Prüfen Sie Fakten, Empfänger, Datum, Datenschutz und Befugnis vor einer gesondert genehmigten Handlung. Stoppen Sie bei Unklarheit, erfundener Frist oder fehlender Freigabe.
 
 **Messen statt versprechen:** vergleichen Sie Vorbereitungszeit und sachliche Korrekturen mit Ihrer eigenen Ausgangslage; dokumentieren Sie die Zustimmung des Prüfers, keine garantierte Ersparnis. Nutzen Sie nur erfundene oder anonymisierte und freigegebene Angaben. Kopieren Sie nur auf Anfrage. [Zur Startseite](https://ziontechgroup.com/de/) · [Deutscher Katalog](#de).
+
+</div>
+
