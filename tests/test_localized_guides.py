@@ -432,6 +432,15 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
         practice = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
         self.assertIn('<article id="{{ key }}" tabindex="-1"', practice)
+        reciprocal = "{% if key == 'sept26-data-observability' %}"
+        self.assertEqual(practice.count(reciprocal), 1)
+        actions = practice.split(reciprocal, 1)[1].split("</div>", 1)[0]
+        self.assertIn('cases-{{ locale }}.html#release" hreflang="{{ common.lang }}"', actions)
+        self.assertIn("{{ ui.migrationMidnight | escape }}", actions)
+        self.assertIn("{{ ui.back | escape }}", actions)
+        self.assertIn("{{ ui.next | escape }}", actions)
+        labels = json.loads((ROOT / "_data/practice_ui.json").read_text(encoding="utf-8"))
+        self.assertEqual(len({labels[locale]["migrationMidnight"] for locale in guides.LOCALES}), 5)
         terms = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
         self.assertEqual(terms["data"]["items"].count("sept26-data-observability"), 1)
         self.assertEqual(len(terms["data"]["items"]), 6)
@@ -443,6 +452,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(re.findall(r"\b\d+\b", case["result"][locale]), ["31", "30"])
                 workbook = (ROOT / f"practice/data-{locale}.html").read_text(encoding="utf-8")
                 self.assertIn(f"layout: practice\nlocale: {locale}\ntopic: data\n", workbook)
+                case_page = (ROOT / f"cases-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: work_cases\nlocale: {locale}\n", case_page)
 
 
     def test_stock_case_displays_existing_localized_availability_result(self):
