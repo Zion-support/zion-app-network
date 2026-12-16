@@ -4008,5 +4008,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a.get("tabindex") for a in example.find("div") if a.get("id") == "pilot-unit-cost-example"], ["-1"])
 
 
+    def test_project_finder_links_to_the_same_language_translated_collections(self):
+        layout = (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8")
+        link = '<a class="case-index" href="{{ base }}catalog-navigation{{ guide_suffix }}.html#{{ guide_section_id }}" hreflang="{{ ui.lang }}">{{ guide_section.title | escape }} →</a>'
+        self.assertEqual(layout.count(link), 1)
+        self.assertIn("site.data.guide-catalog-navigation.locales[code].sections | where: 'id', guide_section_id", layout)
+        self.assertIn('href="{{ base }}cases-{{ code }}.html"', layout)
+        directory = next(g for g in self.models if g["id"] == "catalog-navigation")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                tag = guides.UI[locale]["lang"]
+                section = f"translated-collections-{locale}"
+                model = next(s for s in directory["locales"][locale]["sections"] if s["id"] == section)
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                destination = (ROOT / f"catalog-navigation{suffix}.html").read_text(encoding="utf-8")
+                self.assertEqual(Page(destination).find("html")[0]["lang"], tag)
+                self.assertEqual(sum(a.get("id") == section for a in Page(destination).find("section")), 1)
+                self.assertIn(f'<h2 id="{section}-title">{guides.esc(model["title"])}</h2>', destination)
+
+
 if __name__=='__main__':
     unittest.main()
