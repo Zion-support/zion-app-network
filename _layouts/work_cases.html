@@ -65,6 +65,10 @@
 {% assign completion_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign completion_suffix = '' %}{% elsif c == 'pt' %}{% assign completion_suffix = '-pt-br' %}{% endif %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 <div class="card-links"><a href="{{ base }}field-service-completion-pack-2026{{ completion_suffix }}.html#representative-test" hreflang="{{ ui.lang }}">{{ story.pendingTestLabel[c] | escape }}</a> <a href="/{{ c }}/#field-report-case" hreflang="{{ ui.lang }}">{{ story.homepageReportLabel[c] | escape }}</a></div>
+{% elsif pair[0] == 'training' %}
+{% assign report_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign report_suffix = '' %}{% elsif c == 'pt' %}{% assign report_suffix = '-pt-br' %}{% endif %}
+<p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
+<div class="card-links"><a href="{{ base }}field-service-completion-pack-2026{{ report_suffix }}.html#report" hreflang="{{ ui.lang }}">{{ story.serialReportLabel[c] | escape }}</a></div>
 {% elsif pair[0] == 'dispatch' %}
 {% assign request_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign request_suffix = '' %}{% elsif c == 'pt' %}{% assign request_suffix = '-pt-br' %}{% endif %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
