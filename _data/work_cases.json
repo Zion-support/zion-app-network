@@ -585,6 +585,13 @@
       "es": "De 12 adaptadores hay 9 reservados. Quedan 3. Para entregar 4 hace falta otra fuente o una nueva fecha.",
       "fr": "Sur 12 adaptateurs, 9 sont réservés. Il en reste 3. Pour en livrer 4, cherchez une autre source ou revoyez la date.",
       "de": "Von 12 Adaptern sind 9 reserviert. Es bleiben 3. Für 4 Stück brauchen Sie eine andere Quelle oder einen neuen Termin."
+    },
+    "stockPracticeLabel": {
+      "en": "Practice calculating available stock",
+      "pt": "Pratique o cálculo de estoque disponível",
+      "es": "Practique el cálculo de existencias disponibles",
+      "fr": "S’entraîner à calculer le stock disponible",
+      "de": "Verfügbaren Bestand berechnen üben"
     }
   },
   "routine": {
