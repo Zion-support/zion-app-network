@@ -378,8 +378,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 parsed = Page(source)
                 self.assertEqual(len(parsed.find("table")), 1)
                 lang = guides.UI[locale]["lang"]
-                suffix = "" if locale == "en" else f"-{locale}"
-                guide_suffix = "-pt-br" if locale == "pt" else suffix
+                suffix = f"-{locale}"
+                guide_suffix = {"en": "", "pt": "-pt-br"}.get(locale, suffix)
                 prefix = f"/{locale}" if locale != "en" else ""
                 self.assertEqual(parsed.find("a"), [
                     {"href": prefix + "/logistics-ai-suite/", "hreflang": lang},
