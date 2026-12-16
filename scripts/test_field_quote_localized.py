@@ -268,13 +268,20 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 ]
                 target = expected + "#checklist-title"
                 assisted = expected + "#assisted-installation"
-                self.assertEqual(handoff_links, [assisted, target])
+                scope_change = expected + "#scope-change-title"
+                self.assertEqual(handoff_links, [scope_change, assisted, target])
+                card = (ROOT / filename).read_text(encoding="utf-8").split('id="quote-written-release"', 1)[1].split('</article>', 1)[0]
+                release = Tags()
+                release.feed(card)
+                self.assertEqual(release.link_attributes, [{"href": scope_change, "hreflang": lang}])
                 self.assertIn({"href": assisted, "hreflang": lang}, tags.link_attributes)
                 self.assertIn({"href": target, "hreflang": lang}, tags.link_attributes)
                 handoff = Tags()
                 handoff.feed((ROOT / expected).read_text(encoding="utf-8"))
                 self.assertEqual(handoff.html_lang, lang)
                 self.assertEqual(handoff.ids.count("checklist-title"), 1)
+                self.assertEqual(handoff.ids.count("scope-change-title"), 1)
+                self.assertEqual(handoff.ids.count("scope-change-message"), 1)
                 self.assertIn(BASE + filename, handoff.links)
 
 
