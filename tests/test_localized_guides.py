@@ -2543,7 +2543,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.ORIGIN + '/pt/#instalacao-unidade-fita',
                               [a['href'] for a in Page(main).find('a')])
 
-    def test_completion_report_distinguishes_asset_and_rental_accessory_return_paths(self):
+    def test_completion_report_distinguishes_serial_kit_and_split_custody_returns(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
@@ -2554,10 +2554,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 prefix = '/zion-app-network/' + filename + '#'
                 self.assertEqual([a for a in Page(section).find('a') if a['href'].startswith(prefix)],
                                  [{'href': prefix + path, 'hreflang': tag}
-                                  for path in ('verify-return', 'rental-kit')])
+                                  for path in ('verify-return', 'rental-kit', 'split-custody')])
                 guide = Page((ROOT / filename).read_text())
                 self.assertEqual(guide.find('html')[0]['lang'], tag)
-                self.assertTrue({'verify-return', 'rental-kit'} <= {a.get('id') for _, a in guide.tags})
+                self.assertNotIn(prefix, section.split('</pre>', 1)[0])
+                self.assertTrue({'verify-return', 'rental-kit', 'split-custody'}
+                                <= {a.get('id') for _, a in guide.tags})
+                self.assertEqual([s.get('tabindex') for s in guide.find('section')
+                                  if s.get('id') == 'split-custody'], ['-1'])
 
     def test_completion_report_links_to_local_unverified_equipment_destination(self):
         suffixes = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
