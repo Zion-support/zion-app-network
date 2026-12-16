@@ -72,6 +72,36 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_delay_simulator_and_handoff_round_trip_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        for asset in ("assets/network-guides.css", "assets/operations-cases.css",
+                      "assets/field-calculators.css", "assets/field-calculators.js"):
+            page.route(base + asset, lambda route, *, asset=asset: route.fulfill(path=ROOT / asset))
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                calculator_suffix = "" if locale == "en" else "-" + locale[:2]
+                calculator = f"app-network-batch67-sept27{calculator_suffix}.html"
+                handoff = f"field-visit-handoff-2026{suffix}.html"
+                for file in (calculator, handoff):
+                    page.route(base + file, lambda route, *, file=file: route.fulfill(path=ROOT / file))
+                calc_url = base + calculator + "#calculator"
+                page.goto(calc_url)
+                expect(page.locator("#calculator output")).to_contain_text("125")
+                page.locator('a[href$="#sample-handoff"]').press("Enter")
+                expect(page).to_have_url(base + handoff + "#sample-handoff")
+                reverse = page.locator('aside[aria-labelledby="sample-handoff"] a[href$="#calculator"]')
+                expect(reverse).to_have_attribute("hreflang", locale)
+                reverse.scroll_into_view_if_needed()
+                expect(reverse).to_be_in_viewport()
+                reverse.press("Enter")
+                expect(page).to_have_url(calc_url)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#v0")).to_be_in_viewport()
+                expect(page.locator("#v0")).to_have_value("120")
+                expect(page.locator("#calculator output")).to_contain_text("125")
+
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
