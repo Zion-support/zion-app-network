@@ -52,6 +52,13 @@
               "href": "/zion-app-network/app/network-field-service-showcase.html#service-intake",
               "language": "en",
               "linkLabel": "Open the field-service intake checklist"
+            },
+            {
+              "name": "Test how requests are routed",
+              "description": "Use a fictional test queue to check that complete requests reach a reviewer, incomplete requests stay pending, and repeat submissions do not create a second task.",
+              "href": "/zion-app-network/form-builder-planning-guide.html#practice",
+              "language": "en",
+              "linkLabel": "Open the Form Builder exercise"
             }
           ]
         },
@@ -217,6 +224,13 @@
               "href": "/zion-app-network/app/network-field-service-showcase-pt-br.html#service-intake",
               "language": "pt",
               "linkLabel": "Abrir o checklist de solicitação de serviço em campo"
+            },
+            {
+              "name": "Teste a triagem da solicitação",
+              "description": "Em uma fila de teste, confira se os pedidos completos chegam à revisão, se os incompletos ficam pendentes e se o reenvio não cria outra tarefa. Use apenas dados fictícios.",
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#practice",
+              "language": "pt",
+              "linkLabel": "Abrir o exercício do Form Builder"
             }
           ]
         },
@@ -386,6 +400,13 @@
               "href": "/zion-app-network/app/network-field-service-showcase-es.html#service-intake",
               "language": "es",
               "linkLabel": "Abrir la lista de comprobación de la solicitud de campo"
+            },
+            {
+              "name": "Pruebe cómo se derivan las solicitudes",
+              "description": "Use datos ficticios en una cola de pruebas. Compruebe que las solicitudes completas llegan a revisión, que las incompletas quedan pendientes y que reenviar la misma solicitud no crea otra tarea.",
+              "href": "/zion-app-network/form-builder-planning-guide-es.html#practice",
+              "language": "es",
+              "linkLabel": "Abrir el ejercicio de Form Builder"
             }
           ]
         },
@@ -551,6 +572,13 @@
               "href": "/zion-app-network/app/network-field-service-showcase-fr.html#service-intake",
               "language": "fr",
               "linkLabel": "Ouvrir la liste de préparation de l’intervention"
+            },
+            {
+              "name": "Testez l’orientation des demandes",
+              "description": "Dans une file de test, vérifiez avec des données fictives que les demandes complètes sont examinées, que les demandes incomplètes restent en attente et que les doublons ne créent pas de seconde tâche.",
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html#practice",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exercice Form Builder"
             }
           ]
         },
@@ -716,6 +744,13 @@
               "href": "/zion-app-network/app/network-field-service-showcase-de.html#service-intake",
               "language": "de",
               "linkLabel": "Checkliste für die Vor-Ort-Anfrage öffnen"
+            },
+            {
+              "name": "Testen Sie die Weiterleitung von Anfragen",
+              "description": "Prüfen Sie mit fiktiven Daten in einer Testwarteschlange, ob vollständige Anfragen zur Prüfung gelangen, unvollständige offen bleiben und beim erneuten Senden keine zweite Aufgabe entsteht.",
+              "href": "/zion-app-network/form-builder-planning-guide-de.html#practice",
+              "language": "de",
+              "linkLabel": "Übung zu Form Builder öffnen"
             }
           ]
         },
