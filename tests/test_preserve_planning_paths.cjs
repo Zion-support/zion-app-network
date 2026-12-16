@@ -7,12 +7,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
-const script = fs.readFileSync(path.join(root, 'assets/preserve-planning-paths.js'), 'utf8');
+const script = fs.readFileSync(path.join(root, 'assets/preserve-planning-paths-v2.js'), 'utf8');
 const suffixes = ['', '-pt-br', '-es', '-fr', '-de'];
 
 for (const suffix of suffixes) {
   test(`Preserve the three supported guide sections from ${suffix || 'English'}`, () => {
     const page = fs.readFileSync(path.join(root, `app/network-industry-planning${suffix}.html`), 'utf8');
+    assert.ok(page.includes('src="/zion-app-network/assets/preserve-planning-paths-v2.js"'));
+    assert.ok(!page.includes('src="/zion-app-network/assets/preserve-planning-paths.js"'));
     const nav = page.match(/<nav[^>]+data-preserve-planning-paths[^>]*>(.*?)<\/nav>/s)[1];
     const original = [...nav.matchAll(/<a href="([^"]+)"/g)].map((match) => match[1]);
     const getHrefs = () => links.map((link) => link.href);

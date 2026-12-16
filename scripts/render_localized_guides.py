@@ -70,7 +70,7 @@ def render(guide, locale, guides):
     # Keep crawlable page URLs unchanged; only the browser opts into this section.
     preserve_planning_paths = guide['id'] == 'industry-planning'
     language_nav_attrs = ' data-preserve-planning-paths' if preserve_planning_paths else ''
-    language_script = '<script defer src="/zion-app-network/assets/preserve-planning-paths.js"></script>' if preserve_planning_paths else ''
+    language_script = '<script defer src="/zion-app-network/assets/preserve-planning-paths-v2.js"></script>' if preserve_planning_paths else ''
     if guide['id'] == 'asset-return-verification':
         language_nav_attrs = ' data-preserve-return-guide'
         language_script = '<script defer src="/zion-app-network/assets/preserve-return-guide.js"></script>'
