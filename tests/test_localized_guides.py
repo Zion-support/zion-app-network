@@ -2159,6 +2159,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 block = html.split('id="pedido"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual(Page(block).find('a'), [
                     {'href': checklist + '#before-closure', 'hreflang': lang},
+                    {'class': 'request-purchase-lot-example',
+                     'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-purchase-lot',
+                     'hreflang': lang},
                 ])
                 self.assertEqual([a for a in page.find('a') if a['href'] == checklist], [{'href': checklist}])
                 destination = Page((ROOT / checklist).read_text())
@@ -3456,6 +3459,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(lot).find("a"), [
                     {"href": f"/{locale}/warranty-lens/#task-example", "hreflang": lang},
                     {"class": "purchase-lot-support-example", "href": return_href, "hreflang": lang},
+                    {"class": "purchase-lot-field-request",
+                     "href": f"field-documentation-readiness{equipment_suffix}.html#pedido-titulo",
+                     "hreflang": lang},
                 ])
 
     def test_q4_edge_deployment_opens_the_local_station_latency_case(self):
