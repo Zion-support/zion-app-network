@@ -62,6 +62,11 @@ class StartHereBrowserTests(unittest.TestCase):
             support_suffix = "-pt" if locale == "pt-BR" else suffix
             name = f"app-network-ai-customer-support-2026{support_suffix}.html"
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
+        for locale in LOCALES:
+            code = "pt" if locale == "pt-BR" else locale
+            suffix = "" if code == "en" else f"-{code}"
+            name = f"app-network-ai-data-analytics-2026{suffix}.html"
+            tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
         tracked[ORIGIN + GUIDE_ROOT + "support-review.css"] = ROOT / "support-review.css"
         tracked[ORIGIN + GUIDE_ROOT] = ROOT / "index.html"
         for code in ("pt", "es", "fr", "de"):
@@ -81,9 +86,20 @@ class StartHereBrowserTests(unittest.TestCase):
             if path is not None:
                 content_type = {".js": "text/javascript", ".css": "text/css"}.get(path.suffix, "text/html")
                 route.fulfill(path=path, content_type=content_type + "; charset=utf-8")
+            elif route.request.url in analytics_discovery:
+                lang = analytics_discovery[route.request.url]
+                # A local landing marker, not the live questionnaire.
+                route.fulfill(
+                    content_type="text/html; charset=utf-8",
+                    body=f'<html lang="{lang}"><body><main id="dq">Discovery</main></body></html>',
+                )
             else:
                 route.abort()
 
+        analytics_discovery = {
+            ORIGIN + ("/discovery/" if locale == "pt-BR" else f"/{locale}/discovery/"): locale
+            for locale in LOCALES
+        }
         context.route("**/*", serve)
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
@@ -697,6 +713,26 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("h2#pedido-titulo")).to_be_focused()
                 expect(page.locator("section#pedido .mail-example")).to_have_count(1)
+
+    def test_analytics_discovery_button_opens_the_local_questionnaire(self):
+        page = self.page
+        for locale in LOCALES:
+            with self.subTest(locale=locale):
+                code = "pt" if locale == "pt-BR" else locale
+                suffix = "" if code == "en" else f"-{code}"
+                source = ORIGIN + GUIDE_ROOT + f"app-network-ai-data-analytics-2026{suffix}.html"
+                href = "/discovery/#dq" if locale == "pt-BR" else f"/{locale}/discovery/#dq"
+                self.assertEqual(page.goto(source).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("main section .card")).to_have_count(6)
+                button = page.locator(".disc a.cta.green")
+                expect(button).to_have_count(1)
+                expect(button).to_have_attribute("href", href)
+                expect(button).to_have_attribute("hreflang", locale)
+                button.press("Enter")
+                expect(page).to_have_url(ORIGIN + href)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#dq")).to_be_visible()
 
     def test_discovery_links_focus_the_same_language_worked_example(self):
         page = self.page
