@@ -383,6 +383,13 @@
       "es": "El informe anterior muestra 31 visitas y el nuevo, 30. Una visita a medianoche cambió de fecha. Alinea los husos horarios antes de aprobarlo.",
       "fr": "L’ancien rapport compte 31 visites et le nouveau 30. Une visite à minuit a changé de date. Harmonisez les fuseaux horaires avant validation.",
       "de": "Der alte Bericht zeigt 31 Besuche, der neue 30. Ein Besuch um Mitternacht ist auf einen anderen Tag gerutscht. Gleichen Sie vor der Freigabe die Zeitzonen ab."
+    },
+    "reportCutoffLabel": {
+      "en": "Practice checking reporting cut-off times",
+      "pt": "Pratique a conferência dos horários de corte",
+      "es": "Practica la comprobación de horarios de corte",
+      "fr": "S’entraîner à vérifier les heures de clôture",
+      "de": "Stichtagszeiten in Berichten prüfen üben"
     }
   },
   "expenses": {
