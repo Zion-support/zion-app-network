@@ -1962,6 +1962,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertRegex(footer, r'href="' + re.escape(return_url) + r'" hreflang="[^"]+">[^<]+</a>')
                 self.assertEqual(len(Page(footer).find('a')), 5)
 
+    def test_agriculture_and_telecom_open_the_local_network_home(self):
+        data = json.loads((ROOT / '_data/agriculture111.json').read_text(encoding='utf-8'))
+        agriculture = {r['key']: r for r in data['locales']}
+        template = (ROOT / '_includes/agriculture111.html').read_text(encoding='utf-8')
+        self.assertEqual(template.count('<a href="{{ r.networkHome }}"{% if r.key != "en" %} hreflang="{{ r.lang }}"{% endif %}>{{ c.labels[3] | escape }}</a>'), 1)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                suffix = '' if locale == 'en' else '-' + locale
+                target = '/zion-app-network/' + ('' if locale == 'en' else f'home-{locale}.html')
+                target_file = 'index.html' if locale == 'en' else f'home-{locale}.html'
+                dest = Page((ROOT / target_file).read_text(encoding='utf-8'))
+                self.assertEqual(dest.find('html')[0]['lang'], lang)
+                self.assertEqual(agriculture[locale]['networkHome'], target)
+                self.assertEqual(agriculture[locale]['lang'], lang)
+                source = (ROOT / f'app-network-batch112-oct07{suffix}.html').read_text(encoding='utf-8')
+                header = source.split('<header>', 1)[1].split('</header>', 1)[0]
+                home_links = [a for a in Page(header).find('a')
+                              if a.get('href') == '/zion-app-network/' or a.get('href', '').startswith('/zion-app-network/home-')]
+                expected = {'href': target}
+                if locale != 'en':
+                    expected['hreflang'] = lang
+                self.assertEqual(home_links, [expected])
+
     def test_operations_evidence_apps_link_opens_the_full_local_catalog(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
