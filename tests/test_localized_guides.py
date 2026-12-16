@@ -2888,7 +2888,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 4)
+                self.assertEqual(len(links), 5)
                 self.assertIn('roi-calculator/', links[0]['href'])
                 self.assertTrue(links[1]['href'].endswith('/plans/'))
                 self.assertEqual(links[2], {'href': href, 'hreflang': guides.UI[locale]['lang']})
@@ -2896,6 +2896,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 labels.add(model['resources'][2]['linkLabel'])
                 finops = guides.ORIGIN + prefix + 'apps/finops-pilot-guide.html'
                 self.assertEqual(links[3], {'href': finops, 'hreflang': guides.UI[locale]['lang']})
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                unit_cost = f'{guides.ORIGIN}/zion-app-network/app-to-pilot-paths-2026{suffix}.html#pilot-unit-cost-example'
+                self.assertEqual(links[4], {'href': unit_cost, 'hreflang': guides.UI[locale]['lang']})
                 resource = model['resources'][3]
                 self.assertEqual(resource['language'], locale)
                 self.assertIn(resource['linkLabel'], section)
