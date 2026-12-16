@@ -3309,6 +3309,43 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertLess(section.index('Zion DevOps Automation'), section.index(destination))
                 self.assertLess(section.index(destination), section.index('Zion Agents'))
 
+    def test_voice_transcript_card_opens_the_local_bilingual_review(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
+        case = layout.split("{% elsif pair[0] == 'voice' %}", 1)[1].split("\n{% elsif", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", case)
+        voice = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["voice"]
+        words = {
+            "en": ("fifteen", "fifty"),
+            "pt": ("quinze", "cinquenta"),
+            "es": ("quince", "cincuenta"),
+            "fr": ("quinze", "cinquante"),
+            "de": ("fünfzehn", "fünfzig"),
+        }
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else f"-{locale}"
+                html = (ROOT / f"app-network-ai-voice-omnichannel-2026{suffix}.html").read_text(encoding="utf-8")
+                snippet = html.split('<div class="card"><h3>🗣️', 1)[1].split("</div>", 1)[0]
+                href = f"/zion-app-network/cases-{locale}.html#voice"
+                lang = guides.UI[locale]["lang"]
+                self.assertEqual([a["href"] for a in Page(snippet).find("a")], [
+                    "https://ziontechgroup.com/ai-voice-omnichannel/",
+                    "https://github.com/Zion-support/zion-ai-voice-omnichannel",
+                    href,
+                ])
+                self.assertEqual([a for a in Page(snippet).find("a") if a["href"] == href],
+                                 [{"href": href, "hreflang": lang}])
+                self.assertEqual(Page(html).find("html")[0]["lang"], lang)
+                self.assertEqual([a["href"] for a in Page(html).find("a")].count(href), 1)
+                self.assertEqual(html.count('<div class="card">'), 6)
+                target = (ROOT / f"cases-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: work_cases\nlocale: {locale}\n", target)
+                for quantity in words[locale]:
+                    self.assertIn(quantity, voice["result"][locale].lower())
+                self.assertEqual(len(voice["steps"]), 3)
+
+
     def test_q4_edge_deployment_opens_the_local_station_latency_case(self):
         q4 = next(g for g in self.models if g["id"] == "q4-showcase")
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
