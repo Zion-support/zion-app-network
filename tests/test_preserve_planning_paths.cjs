@@ -236,7 +236,7 @@ for (const locale of readerLocales) {
   test(`Reader ${locale} preserves example and project sections only`, () => {
     const page = fs.readFileSync(path.join(root, 'read', locale, readerSlug), 'utf8');
     assert.ok(page.includes(`layout: collection_reader\nlocale: ${locale}\nentry_key: batch48-sept26`));
-    assert.ok(readerLayout.includes('src="{{ base }}assets/preserve-reader-sections-v1.js"'));
+    assert.ok(readerLayout.includes('src="{{ base }}assets/preserve-reader-sections-v1.js?v=scroll-section-1"'));
     const nav = readerLayout.split(' data-preserve-reader-sections', 2)[1].split('</nav>', 1)[0];
     assert.ok(nav.includes('href="{{ base }}read/{{ c }}/{{ row.id }}.html"'));
     assert.ok(readerLayout.includes('<link rel="canonical" href="{{ url }}">'));
