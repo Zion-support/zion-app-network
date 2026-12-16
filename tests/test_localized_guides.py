@@ -4159,6 +4159,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "reliability" for a in guide.find("section")), 1)
 
 
+    def test_model_comparison_case_links_to_local_pilot_stop_example(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        section = layout.split("{% elsif pair[0] == 'models' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", section)
+        self.assertIn('app-to-pilot-paths-2026{{ pilot_suffix }}.html#pilot-acceptance-example" hreflang="{{ ui.lang }}"', section)
+        self.assertIn("{{ story.pilotAcceptanceLabel[c] | escape }}", section)
+        self.assertIn("assign pilot_suffix = '-pt-br'", section)
+        models = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["models"]
+        self.assertEqual(len(models["steps"]), 3)
+        self.assertEqual(set(models["pilotAcceptanceLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(models["pilotAcceptanceLabel"].values())), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for number in ("91", "94", "100"):
+                    self.assertRegex(models["result"][locale], rf"\b{number}\b")
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                page = Page((ROOT / f"app-to-pilot-paths-2026{suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                targets = [attrs for attrs in page.find("section") if attrs.get("id") == "pilot-acceptance-example"]
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0].get("tabindex"), "-1")
+
+
     def test_collection_index_opens_focusable_local_practice_topics(self):
         index = (ROOT / "_layouts/collection_index.html").read_text(encoding="utf-8")
         contents = index.split('<nav class="actions"', 1)[1].split("</nav>", 1)[0]
