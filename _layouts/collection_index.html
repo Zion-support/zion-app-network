@@ -97,5 +97,5 @@
 {% endfor %}
 </div></main>
 <footer><div class="wrap"><p>{{ page.notice | escape }}</p>
-<nav aria-label="{{ ui.related | escape }}"><a href="/zion-app-network/CATALOG-NAVIGATION.html">{{ page.legacy | escape }}</a><a href="{{ page.discovery }}">{{ ui.discovery | escape }}</a></nav></div></footer>
+<nav aria-label="{{ ui.related | escape }}">{% assign guide_suffix = page.locale | prepend: '-' %}{% if page.locale == 'en' %}{% assign guide_suffix = '' %}{% elsif page.locale == 'pt' %}{% assign guide_suffix = '-pt-br' %}{% endif %}<a href="/zion-app-network/catalog-navigation{{ guide_suffix }}.html#translated-collections-{{ page.locale }}" hreflang="{{ page.lang }}">{{ page.guide_collections | escape }}</a><a href="{{ page.discovery }}">{{ ui.discovery | escape }}</a></nav></div></footer>
 </body></html>
