@@ -3716,8 +3716,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 target_href = guides.route(energy, locale) + '#energy'
                 self.assertEqual([a for a in Page(source).find('a') if a['href'] == target_href],
                                  [{'href': target_href, 'hreflang': lang}])
-                self.assertEqual(len(Page(source).find('article')), 6)
+                cases_href = f'/zion-app-network/cases-{locale}.html#capacity'
+                self.assertEqual([a for a in Page(source).find('a') if a['href'] == cases_href],
+                                 [{'href': cases_href, 'hreflang': lang}])
+                self.assertEqual(len(Page(source).find('article')), 7)
                 self.assertEqual(len(Page(source).find('table')), 1)
+                case_layout = (ROOT / '_layouts/work_cases.html').read_text(encoding='utf-8')
+                self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', case_layout)
                 dest = guides.render(energy, locale, self.models)
                 self.assertEqual(Page(dest).find('html')[0]['lang'], lang)
                 target = dest.split('id="energy"', 1)[1].split('</section>', 1)[0]
