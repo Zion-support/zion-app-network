@@ -65,8 +65,13 @@
 
   function showTarget() {
     const target = document.getElementById(location.hash.slice(1));
-    const selected = target && target.matches('#projects article, details');
-    if (selected && target.hidden) reset();
+    // A shared project may not satisfy the same filters in another language.
+    // Drop the incompatible anchor, not the filters the visitor selected.
+    if (target && target.matches('#projects article') && target.hidden) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+      form.scrollIntoView();
+    }
+    const selected = target && !target.hidden && target.matches('#projects article, details');
     if (selected && target.matches('details')) target.open = true;
     if (selected) target.scrollIntoView();
     for (const link of document.querySelectorAll('.languages a')) {
