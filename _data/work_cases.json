@@ -238,6 +238,13 @@
       "es": "La versión B acierta 94 de 100 preguntas frente a 91 de la anterior. Ambas fallan en los mismos dos casos prioritarios. Destácalos en el informe.",
       "fr": "La version B réussit 94 tests sur 100 contre 91 auparavant. Les deux versions échouent sur les mêmes deux cas prioritaires. Signalez-les dans le bilan.",
       "de": "Version B löst 94 von 100 Aufgaben richtig, zuvor waren es 91. Beide Versionen scheitern an denselben zwei wichtigen Fällen. Heben Sie diese im Bericht hervor."
+    },
+    "pilotAcceptanceLabel": {
+      "en": "See when to keep a pilot on hold",
+      "pt": "Veja quando manter um piloto em espera",
+      "es": "Vea cuándo mantener un piloto en pausa",
+      "fr": "Voyez quand maintenir un pilote en pause",
+      "de": "Lesen Sie, wann ein Pilotversuch pausiert bleiben sollte"
     }
   },
   "review": {
