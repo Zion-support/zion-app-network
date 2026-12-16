@@ -715,6 +715,23 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("h2#pedido-titulo")).to_be_focused()
                 expect(page.locator("section#pedido .mail-example")).to_have_count(1)
 
+    def test_support_handoff_opens_the_local_voice_example(self):
+        page = self.page
+        for locale in LOCALES:
+            with self.subTest(locale=locale):
+                code = "pt" if locale == "pt-BR" else locale
+                suffix = "" if code == "en" else f"-{code}"
+                source = ORIGIN + GUIDE_ROOT + f"app-network-ai-customer-support-2026{suffix}.html"
+                target = f"app-network-ai-voice-omnichannel-2026{suffix}.html#transcript-review"
+                self.assertEqual(page.goto(source).status, 200)
+                link = page.locator("a.voice-handoff-example")
+                expect(link).to_have_attribute("href", target)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.press("Enter")
+                expect(page).to_have_url(ORIGIN + GUIDE_ROOT + target)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#transcript-review")).to_be_focused()
+
     def test_featured_discovery_button_opens_the_local_questionnaire(self):
         page = self.page
         for family in ("ai-data-analytics", "ai-voice-omnichannel"):
