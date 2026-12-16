@@ -305,6 +305,13 @@
       "es": "Dos importes iguales generan una alerta. Los recibos son distintos. Conserva ambos registros hasta verificar los pedidos.",
       "fr": "Deux montants identiques déclenchent une alerte. Les reçus sont différents. Conservez les deux écritures jusqu’à la vérification des commandes.",
       "de": "Zwei gleiche Beträge lösen eine Prüfung aus. Die Belegnummern unterscheiden sich. Behalten Sie beide Buchungen bis zur Prüfung der Bestellungen."
+    },
+    "receiptEvidenceLabel": {
+      "en": "See how to check evidence against its source",
+      "pt": "Veja como conferir a evidência na fonte",
+      "es": "Mira cómo comprobar la evidencia en su fuente",
+      "fr": "Voir comment vérifier une preuve à sa source",
+      "de": "Nachweise anhand der Quelle prüfen"
     }
   },
   "station": {

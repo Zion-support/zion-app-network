@@ -419,6 +419,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(store["steps"]), 3)
 
 
+    def test_disputed_receipts_case_opens_local_source_evidence(self):
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        review = cases["review"]
+        self.assertEqual(len(review["steps"]), 3)
+        self.assertEqual(set(review["receiptEvidenceLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(review["receiptEvidenceLabel"].values())), 5)
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        marker = "{% elsif pair[0] == 'review' %}"
+        self.assertEqual(layout.count(marker), 1)
+        block = layout.split(marker, 1)[1].split("{% elsif pair[0]", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", block)
+        self.assertIn("{{ story.receiptEvidenceLabel[c] | escape }}", block)
+        self.assertIn("assign evidence_suffix = '-pt-br'", block)
+        self.assertIn('app-network-batch80-oct05{{ evidence_suffix }}.html#documents" hreflang="{{ ui.lang }}"',
+                      block)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                self.assertTrue(review["result"][locale])
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                guide = Page((ROOT / f"app-network-batch80-oct05{suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(guide.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([a.get("tabindex") for a in guide.find("section") if a.get("id") == "documents"],
+                                 ["-1"])
+
+
     def test_report_migration_case_opens_local_cutoff_exercise(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         marker = "{% elsif pair[0] == 'release' %}"
