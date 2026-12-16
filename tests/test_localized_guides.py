@@ -4049,5 +4049,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(f'<h2 id="{section}-title">{guides.esc(model["title"])}</h2>', destination)
 
 
+    def test_inventory_quality_case_shows_example_and_local_serial_verification(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        self.assertIn("{% if pair[0] == 'quality' %}", layout)
+        self.assertIn("{{ story.result[c] | escape }}", layout)
+        self.assertIn('asset-return-verification-guide{{ return_suffix }}.html#verify-return" hreflang="{{ ui.lang }}"', layout)
+        self.assertIn("{{ story.verifyReturnLabel[c] | escape }}", layout)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        quality = cases["quality"]
+        self.assertEqual(len(quality["steps"]), 3)
+        self.assertEqual(set(quality["verifyReturnLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(quality["verifyReturnLabel"].values())), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                self.assertIn("007", quality["result"][locale])
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                page = Page((ROOT / f"asset-return-verification-guide{suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual(sum(a.get("id") == "verify-return" for a in page.find("section")), 1)
+
+
 if __name__=='__main__':
     unittest.main()
