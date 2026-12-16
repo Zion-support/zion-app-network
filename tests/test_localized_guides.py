@@ -424,16 +424,25 @@ class LocalizedGuideTests(unittest.TestCase):
         marker = "{% elsif pair[0] == 'store' %}"
         self.assertEqual(layout.count(marker), 1)
         branch = layout.split(marker, 1)[1].split("{% endif %}", 1)[0].strip()
-        self.assertEqual(branch, "<p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>")
+        self.assertEqual(branch.splitlines(), [
+            "<p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>",
+            '<div class="card-links"><a href="{{ base }}practice/shop-{{ c }}.html#batch44-sept26" '
+            'hreflang="{{ ui.lang }}">{{ story.stockPracticeLabel[c] | escape }}</a></div>',
+        ])
         self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
         self.assertIn('<a href="#main">↑ {{ ui.contents | escape }}</a>', layout)
         cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
         result = cases["store"]["result"]
+        labels = cases["store"]["stockPracticeLabel"]
+        self.assertEqual(set(labels), set(guides.LOCALES))
+        self.assertEqual(len(set(labels.values())), len(guides.LOCALES))
         self.assertEqual(set(result), set(guides.LOCALES))
         self.assertEqual(len(set(result.values())), len(guides.LOCALES))
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 self.assertEqual(re.findall(r"\b\d+\b", result[locale]), ["12", "9", "3", "4"])
+                workbook = (ROOT / f"practice/shop-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: practice\nlocale: {locale}\ntopic: shop\n", workbook)
 
 
     def test_support_cost_per_resolution_question_opens_local_pilot_unit_cost(self):
