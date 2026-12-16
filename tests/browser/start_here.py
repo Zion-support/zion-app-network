@@ -65,8 +65,9 @@ class StartHereBrowserTests(unittest.TestCase):
         for locale in LOCALES:
             code = "pt" if locale == "pt-BR" else locale
             suffix = "" if code == "en" else f"-{code}"
-            name = f"app-network-ai-data-analytics-2026{suffix}.html"
-            tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
+            for family in ("ai-data-analytics", "ai-voice-omnichannel"):
+                name = f"app-network-{family}-2026{suffix}.html"
+                tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
         tracked[ORIGIN + GUIDE_ROOT + "support-review.css"] = ROOT / "support-review.css"
         tracked[ORIGIN + GUIDE_ROOT] = ROOT / "index.html"
         for code in ("pt", "es", "fr", "de"):
@@ -714,25 +715,26 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("h2#pedido-titulo")).to_be_focused()
                 expect(page.locator("section#pedido .mail-example")).to_have_count(1)
 
-    def test_analytics_discovery_button_opens_the_local_questionnaire(self):
+    def test_featured_discovery_button_opens_the_local_questionnaire(self):
         page = self.page
-        for locale in LOCALES:
-            with self.subTest(locale=locale):
-                code = "pt" if locale == "pt-BR" else locale
-                suffix = "" if code == "en" else f"-{code}"
-                source = ORIGIN + GUIDE_ROOT + f"app-network-ai-data-analytics-2026{suffix}.html"
-                href = "/discovery/#dq" if locale == "pt-BR" else f"/{locale}/discovery/#dq"
-                self.assertEqual(page.goto(source).status, 200)
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("main section .card")).to_have_count(6)
-                button = page.locator(".disc a.cta.green")
-                expect(button).to_have_count(1)
-                expect(button).to_have_attribute("href", href)
-                expect(button).to_have_attribute("hreflang", locale)
-                button.press("Enter")
-                expect(page).to_have_url(ORIGIN + href)
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#dq")).to_be_visible()
+        for family in ("ai-data-analytics", "ai-voice-omnichannel"):
+            for locale in LOCALES:
+                with self.subTest(locale=locale, family=family):
+                    code = "pt" if locale == "pt-BR" else locale
+                    suffix = "" if code == "en" else f"-{code}"
+                    source = ORIGIN + GUIDE_ROOT + f"app-network-{family}-2026{suffix}.html"
+                    href = "/discovery/#dq" if locale == "pt-BR" else f"/{locale}/discovery/#dq"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("main section .card")).to_have_count(6)
+                    button = page.locator(".disc a.cta.green")
+                    expect(button).to_have_count(1)
+                    expect(button).to_have_attribute("href", href)
+                    expect(button).to_have_attribute("hreflang", locale)
+                    button.press("Enter")
+                    expect(page).to_have_url(ORIGIN + href)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#dq")).to_be_visible()
 
     def test_discovery_links_focus_the_same_language_worked_example(self):
         page = self.page
