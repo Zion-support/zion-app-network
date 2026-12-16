@@ -8,7 +8,7 @@
     "positive": "Há {d} a mais no registro. Procure lançamentos em duplicidade.",
     "negative": "Falta localizar {d}. Confira os comprovantes antes de registrar uma perda.",
     "error": "Use números inteiros de 0 a 99.999.",
-    "verify": "Conferir o número de série"
+    "verify": "Conferir os acessórios do kit de locação"
   },
   "en": {
     "title": "Reconcile equipment returns",
@@ -19,7 +19,7 @@
     "positive": "The records show {d} extra. Check for duplicate entries.",
     "negative": "Still unaccounted for · {d}. Check the receipts before recording a loss.",
     "error": "Enter whole numbers from 0 to 99,999.",
-    "verify": "Verify a serial number"
+    "verify": "Check the rental-kit accessories"
   },
   "es": {
     "title": "Control de devoluciones",
@@ -30,7 +30,7 @@
     "positive": "Sobran {d} en el registro. Busca entradas duplicadas.",
     "negative": "Faltan por localizar · {d}. Revisa los comprobantes antes de registrar una pérdida.",
     "error": "Usa números enteros de 0 a 99.999.",
-    "verify": "Verificar el número de serie"
+    "verify": "Comprobar los accesorios del equipo de alquiler"
   },
   "fr": {
     "title": "Vérifier les retours de matériel",
@@ -41,7 +41,7 @@
     "positive": "Le registre indique un excédent de {d}. Recherchez les doublons.",
     "negative": "Articles à localiser · {d}. Vérifiez les justificatifs avant de déclarer une perte.",
     "error": "Saisissez des nombres entiers de 0 à 99 999.",
-    "verify": "Vérifier un numéro de série"
+    "verify": "Contrôler les accessoires du kit de location"
   },
   "de": {
     "title": "Rückgaben abgleichen",
@@ -52,6 +52,6 @@
     "positive": "Im Register stehen {d} zu viel. Prüfen Sie die Einträge auf Duplikate.",
     "negative": "Noch zu klären · {d}. Prüfen Sie die Belege, bevor Sie einen Verlust melden.",
     "error": "Geben Sie ganze Zahlen von 0 bis 99.999 ein.",
-    "verify": "Seriennummer prüfen"
+    "verify": "Zubehör des Mietsets prüfen"
   }
 }
