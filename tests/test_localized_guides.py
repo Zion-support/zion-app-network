@@ -1109,7 +1109,7 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_operations_practice_returns_to_local_incident_evidence(self):
         topics = json.loads((ROOT / '_data/practice_topics.json').read_text())
-        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations', 'ai', 'costs'])
+        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations', 'ai', 'costs', 'services'])
         self.assertEqual(set(topics['operations']['guide']), set(guides.LOCALES))
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
         for locale, link in topics['operations']['guide'].items():
@@ -1141,6 +1141,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(html.count('<main class="wrap" id="main" tabindex="-1">'), 1)
                 self.assertEqual(html.count('id="scorecard-form"'), 1)
                 self.assertIn(f"locale: {locale}\ntopic: ai\n", (ROOT / f"practice/ai-{locale}.html").read_text())
+
+
+    def test_services_practice_opens_local_fictional_form_acceptance_cases(self):
+        topics = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
+        topic = topics["services"]
+        self.assertEqual(len(topic["items"]), 6)
+        links = topic["guide"]
+        self.assertEqual(set(links), set(guides.LOCALES))
+        self.assertEqual(len({link["label"] for link in links.values() if link["label"].strip()}), len(guides.LOCALES))
+        for locale, link in links.items():
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                path = f"form-builder-planning-guide{suffix}.html"
+                self.assertEqual(link["path"], path + "#starting-point")
+                html = (ROOT / path).read_text(encoding="utf-8")
+                self.assertEqual(Page(html).find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual(html.count('id="starting-point"'), 1)
+                scenario = html.split('id="starting-point"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(scenario.count('scope="row"'), 3)
+                self.assertEqual(scenario.count("R-01"), 2)
+                self.assertEqual(scenario.count("R-02"), 1)
+                self.assertFalse(Page(html).find("form"))
+                self.assertIn(f"locale: {locale}\ntopic: services\n",
+                              (ROOT / f"practice/services-{locale}.html").read_text(encoding="utf-8"))
 
 
     def test_costs_practice_opens_local_returns_simulator(self):
