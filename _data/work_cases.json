@@ -415,6 +415,13 @@
       "es": "Los gastos pasan de 600 a 720 con 10 y 12 visitas. Cada visita sigue costando 60. Muestra las visitas adicionales en el gráfico.",
       "fr": "Les frais passent de 600 à 720 pour 10 puis 12 visites. Le coût reste à 60 par visite. Indiquez les visites supplémentaires sur le graphique.",
       "de": "Die Reisekosten steigen von 600 auf 720 bei 10 bzw. 12 Einsätzen. Je Einsatz bleiben es 60. Zeigen Sie die zusätzlichen Einsätze im Diagramm."
+    },
+    "quoteEvidenceLabel": {
+      "en": "See what to verify before quoting field costs",
+      "pt": "Veja o que confirmar antes de cotar custos de campo",
+      "es": "Vea qué confirmar antes de cotizar los costes de campo",
+      "fr": "Voyez quoi confirmer avant de chiffrer une intervention",
+      "de": "Prüfen Sie, welche Kosten vor einem Einsatzangebot zu klären sind"
     }
   },
   "voice": {

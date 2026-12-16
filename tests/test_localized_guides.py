@@ -4319,6 +4319,31 @@ class LocalizedGuideTests(unittest.TestCase):
                                   if a.get("id") == "representative-test"], ["-1"])
 
 
+    def test_travel_expenses_case_opens_local_quote_cost_evidence(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        section = layout.split("{% elsif pair[0] == 'expenses' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", section)
+        self.assertIn('field-quote-readiness-2026{{ quote_suffix }}.html#quote-cost-evidence-example" hreflang="{{ ui.lang }}"', section)
+        self.assertIn("{{ story.quoteEvidenceLabel[c] | escape }}", section)
+        self.assertIn("assign quote_suffix = '-pt-br'", section)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 22)
+        case = cases["expenses"]
+        self.assertEqual(len(case["steps"]), 3)
+        self.assertEqual(set(case["quoteEvidenceLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(case["quoteEvidenceLabel"].values())), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for number in ("600", "720", "10", "12", "60"):
+                    self.assertRegex(case["result"][locale], rf"\b{number}\b")
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                path = ROOT / f"field-quote-readiness-2026{suffix}.html"
+                html = Page(path.read_text(encoding="utf-8"))
+                self.assertEqual(html.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([a.get("tabindex") for a in html.find("section")
+                                  if a.get("id") == "quote-cost-evidence-example"], ["-1"])
+
+
     def test_cloud_capacity_case_links_to_local_energy_baseline(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         section = layout.split("{% elsif pair[0] == 'capacity' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
