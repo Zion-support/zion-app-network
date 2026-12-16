@@ -4246,7 +4246,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 html = (ROOT / f"app-network-batch78-oct04{suffix}.html").read_text(encoding="utf-8")
                 self.assertEqual(Page(html).find("html")[0]["lang"], guides.UI[locale]["lang"])
-                self.assertEqual(html.count('id="energy-water"'), 1)
+                self.assertEqual([a for a in Page(html).find("section") if a.get("id") == "energy-water"],
+                                 [{"class": "section", "id": "energy-water", "tabindex": "-1",
+                                   "aria-labelledby": "energy-water-title"}])
+                guide = next(g for g in self.models if g["id"] == "people-energy")
+                self.assertEqual(html, guides.render(guide, locale, self.models))
 
 
     def test_model_comparison_case_links_to_local_pilot_stop_example(self):
