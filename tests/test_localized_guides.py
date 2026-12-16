@@ -419,6 +419,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(store["steps"]), 3)
 
 
+    def test_report_migration_case_opens_local_cutoff_exercise(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        marker = "{% elsif pair[0] == 'release' %}"
+        self.assertEqual(layout.count(marker), 1)
+        block = layout.split(marker, 1)[1].split("{% elsif", 1)[0].strip()
+        self.assertEqual(block.splitlines(), [
+            "<p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>",
+            '<div class="card-links"><a href="{{ base }}practice/data-{{ c }}.html#sept26-data-observability" '
+            'hreflang="{{ ui.lang }}">{{ story.reportCutoffLabel[c] | escape }}</a></div>',
+        ])
+        self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
+        practice = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
+        self.assertIn('<article id="{{ key }}" tabindex="-1"', practice)
+        terms = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
+        self.assertEqual(terms["data"]["items"].count("sept26-data-observability"), 1)
+        self.assertEqual(len(terms["data"]["items"]), 6)
+        case = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["release"]
+        self.assertEqual(set(case["reportCutoffLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(case["reportCutoffLabel"].values())), 5)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                self.assertEqual(re.findall(r"\b\d+\b", case["result"][locale]), ["31", "30"])
+                workbook = (ROOT / f"practice/data-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: practice\nlocale: {locale}\ntopic: data\n", workbook)
+
+
     def test_stock_case_displays_existing_localized_availability_result(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         marker = "{% elsif pair[0] == 'store' %}"
