@@ -3097,6 +3097,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 else:
                     self.assertEqual(return_nav, [])
 
+    def test_calculator_guide_explains_the_capacity_demo_growth_rates(self):
+        model = next(guide for guide in self.models if guide['id'] == 'calculator-planning')
+        expected_terms = {
+            'en': ('25% annual VM growth', 'storage at 30%', 'bandwidth at 20%', '98 VMs, 44 TB and 17 Gbit/s'),
+            'pt': ('25% de crescimento anual das máquinas virtuais', '30% ao armazenamento', '20% à banda', '98 máquinas, 44 TB e 17 Gbit/s'),
+            'es': ('25 % de crecimiento anual para las máquinas virtuales', '30 % al almacenamiento', '20 % al ancho de banda', '98 máquinas, 44 TB y 17 Gbit/s'),
+            'fr': ('25 % de croissance annuelle pour les machines virtuelles', '30 % au stockage', '20 % à la bande passante', '98 machines, 44 To et 17 Gbit/s'),
+            'de': ('25 % jährliches Wachstum für virtuelle Maschinen', '30 % für Speicher', '20 % für Bandbreite', '98 Maschinen, 44 TB und 17 Gbit/s'),
+        }
+        for locale, terms in expected_terms.items():
+            with self.subTest(locale=locale):
+                href = guides.ORIGIN + '/ai-capacity-planner/' + (f'{locale}/' if locale != 'en' else '')
+                rendered = guides.render(model, locale, self.models)
+                published = (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')
+                for page in (rendered, published):
+                    planning = page.split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
+                    cards = [card for card in planning.split('</article>') if f'href="{href}"' in card]
+                    self.assertEqual(len(cards), 1)
+                    for term in terms:
+                        self.assertIn(term, cards[0])
+
     def test_storage_maintenance_closing_cta_opens_the_local_questionnaire(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         overviews = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
