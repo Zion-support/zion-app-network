@@ -331,6 +331,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('href="#review-handoff"', html)
 
 
+    def test_release_causality_question_links_to_comparable_local_observations(self):
+        layout = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
+        scoped = layout.split("{% if key == 'spotlight' %}", 1)[1].split("</div>", 1)[0]
+        self.assertIn('app-network-batch57-sept27{{ change_suffix }}.html#controlled-change" hreflang="{{ common.lang }}"', scoped)
+        self.assertIn("{{ ui.compareChange | escape }}", scoped)
+        self.assertIn("assign change_suffix = '-pt-br'", scoped)
+        self.assertIn('{{ ui.back | escape }}', scoped)
+        self.assertIn('{{ ui.next | escape }}', scoped)
+        topics = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(topics["operations"]["items"]), 6)
+        self.assertEqual(topics["operations"]["items"].count("spotlight"), 1)
+        labels = json.loads((ROOT / "_data/practice_ui.json").read_text(encoding="utf-8"))
+        self.assertEqual(len({labels[locale]["compareChange"] for locale in guides.LOCALES}), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                target = (ROOT / f"app-network-batch57-sept27{suffix}.html").read_text(encoding="utf-8")
+                self.assertEqual(Page(target).find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual(target.count('id="controlled-change" tabindex="-1"'), 1)
+                self.assertIn("CH-07", target.split('id="controlled-change"', 1)[1].split("</section>", 1)[0])
+
+
     def test_controlled_change_compares_equivalent_observation_windows(self):
         guide = next(model for model in self.models if model["id"] == "reliability-sre")
         for locale in guides.LOCALES:

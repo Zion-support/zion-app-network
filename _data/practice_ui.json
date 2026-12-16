@@ -24,7 +24,8 @@
     "entrance": "",
     "discovery": "/en/discovery/#dq",
     "catalog": "/apps-network/",
-    "begin": "Start"
+    "begin": "Start",
+    "compareChange": "Compare before-and-after evidence"
   },
   "pt": {
     "heading": "Pratique por tema",
@@ -51,7 +52,8 @@
     "entrance": "home-pt.html",
     "discovery": "/discovery/#dq",
     "catalog": "/pt/apps-network/",
-    "begin": "Começar"
+    "begin": "Começar",
+    "compareChange": "Compare evidências de antes e depois"
   },
   "es": {
     "heading": "Practica por tema",
@@ -78,7 +80,8 @@
     "entrance": "home-es.html",
     "discovery": "/es/discovery/#dq",
     "catalog": "/es/apps-network/",
-    "begin": "Empezar"
+    "begin": "Empezar",
+    "compareChange": "Compare las evidencias de antes y después"
   },
   "fr": {
     "heading": "S’entraîner par thème",
@@ -105,7 +108,8 @@
     "entrance": "home-fr.html",
     "discovery": "/fr/discovery/#dq",
     "catalog": "/fr/apps-network/",
-    "begin": "Commencer"
+    "begin": "Commencer",
+    "compareChange": "Comparer les preuves avant et après"
   },
   "de": {
     "heading": "Nach Thema üben",
@@ -132,6 +136,7 @@
     "entrance": "home-de.html",
     "discovery": "/de/discovery/#dq",
     "catalog": "/de/apps-network/",
-    "begin": "Starten"
+    "begin": "Starten",
+    "compareChange": "Nachweise vor und nach der Änderung vergleichen"
   }
 }

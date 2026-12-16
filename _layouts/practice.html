@@ -89,6 +89,10 @@
 {% elsif row.guide %}
 <a href="{{ base }}{{ row.guide }}{{ calculator_suffix }}.html" hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>
 {% endif %}
+{% if key == 'spotlight' %}
+{% assign change_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign change_suffix = '' %}{% elsif locale == 'pt' %}{% assign change_suffix = '-pt-br' %}{% endif %}
+<a href="{{ base }}app-network-batch57-sept27{{ change_suffix }}.html#controlled-change" hreflang="{{ common.lang }}">{{ ui.compareChange | escape }}</a>
+{% endif %}
 <a href="{{ base }}collections-{{ locale }}.html#{{ key }}">{{ ui.back | escape }}</a>
 {% if following %}<a href="#{{ following }}">{{ ui.next | escape }} →</a>{% else %}
 <a href="#score" data-interactive hidden>{{ ui.finish | escape }} ↑</a>{% endif %}
