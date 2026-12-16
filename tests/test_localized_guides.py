@@ -3094,6 +3094,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([r['href'] for r in sections[-1]['resources']], [href])
                 self.assertEqual(sections[-1]['resources'][0]['language'], locale)
 
+    def test_field_decisions_prefers_portuguese_plans_when_available(self):
+        module = importlib.util.spec_from_file_location('visit', ROOT / 'scripts/render_field_visit.py')
+        visit = importlib.util.module_from_spec(module)
+        module.loader.exec_module(visit)
+        labels = {'en': 'Plans', 'pt': 'Planos', 'es': 'Planes en inglés',
+                  'fr': 'Offres en anglais', 'de': 'Angebote auf Englisch'}
+        for locale, label in labels.items():
+            with self.subTest(locale=locale):
+                href, lang = ('/plans/', 'pt-BR') if locale == 'pt' else ('/en/plans/', 'en')
+                source = ROOT / visit.route(locale).removeprefix('/zion-app-network/')
+                for html in (source.read_text(encoding='utf-8'), visit.render(locale)):
+                    footer = html.split('<footer>', 1)[1].split('</footer>', 1)[0]
+                    self.assertEqual([a for a in Page(footer).find('a') if a['href'].endswith('/plans/')],
+                                     [{'href': href, 'hreflang': lang}])
+                    self.assertIn(f'>{label}</a>', footer)
+
     def test_field_decisions_and_all_six_apps_preserve_language(self):
         module = importlib.util.spec_from_file_location('visit', ROOT / 'scripts/render_field_visit.py')
         visit = importlib.util.module_from_spec(module)

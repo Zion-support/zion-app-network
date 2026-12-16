@@ -118,7 +118,8 @@ def render(code, slug=None):
         content = f"""<section class="hero"><p class="eyebrow">{escape(c['scenario'])}</p>
 <h1>{escape(title)}</h1><p class="lead">{escape(description)}</p></section><div class="grid">{''.join(links)}</div>"""
     repo = slug or 'zion-app-network'
-    footer = link('/en/plans/', c['plans'], ' hreflang="en"') + link('https://github.com/Zion-support/' + repo, c['source'])
+    plans_path, plans_lang = ('/plans/', 'pt-BR') if code == 'pt' else ('/en/plans/', 'en')
+    footer = link(plans_path, c['plans'], f' hreflang="{plans_lang}"') + link('https://github.com/Zion-support/' + repo, c['source'])
     return f"""<!doctype html>
 <html lang="{ui['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} | Zion Tech Group</title><meta name="description" content="{escape(description)}">
