@@ -153,6 +153,13 @@
       "es": "Una hoja convierte 007 en 7. Importa los códigos como texto y revisa las etiquetas antes de unir las filas.",
       "fr": "Le tableur transforme 007 en 7. Importez les codes comme texte et vérifiez les étiquettes avant de fusionner les lignes.",
       "de": "Die Tabelle wandelt 007 in 7 um. Importieren Sie beide Nummern als Text und prüfen Sie die Etiketten, bevor Sie die Zeilen zusammenführen."
+    },
+    "verifyReturnLabel": {
+      "en": "Check a returned asset with a serial-number mismatch",
+      "pt": "Conferir um ativo devolvido com série divergente",
+      "es": "Verificar un activo devuelto con un número de serie discrepante",
+      "fr": "Vérifier un actif retourné dont le numéro de série ne correspond pas",
+      "de": "Zurückgegebenes Gerät mit abweichender Seriennummer prüfen"
     }
   },
   "capacity": {
