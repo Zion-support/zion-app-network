@@ -53,6 +53,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 "app-to-pilot-paths-2026",
                 "field-quote-readiness-2026",
                 "app-network-operations-evidence-checklist-2026",
+                "field-documentation-readiness",
                 *(name for name, _ in DISCOVERY_SOURCES.values()),
             ):
                 name = f"{filename}{suffix}.html"
@@ -680,6 +681,22 @@ class StartHereBrowserTests(unittest.TestCase):
         self.check_language_switch_with_example(
             "field-quote-readiness-2026", "quote-cost-evidence-example", "main"
         )
+
+    def test_missing_evidence_link_focuses_the_local_written_request_heading(self):
+        page = self.page
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                source = ORIGIN + GUIDE_ROOT + f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                filename = f"field-documentation-readiness{suffix}.html"
+                href = filename + "#pedido-titulo"
+                self.assertEqual(page.goto(source + "#acceptance-pending-example").status, 200)
+                link = page.locator(f'a[href="{href}"][hreflang="{locale}"]')
+                expect(link).to_have_count(1)
+                link.press("Enter")
+                expect(page).to_have_url(ORIGIN + GUIDE_ROOT + href)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("h2#pedido-titulo")).to_be_focused()
+                expect(page.locator("section#pedido .mail-example")).to_have_count(1)
 
     def test_discovery_links_focus_the_same_language_worked_example(self):
         page = self.page
