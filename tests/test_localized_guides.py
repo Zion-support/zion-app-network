@@ -3387,7 +3387,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h for h in target.find("h3") if h.get("id") == anchor],
                                  [{"id": anchor, "tabindex": "-1"}])
 
-    def test_support_handoff_opens_local_field_receipt_example(self):
+    def test_support_and_field_receipt_examples_link_back_to_each_other(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 suffix = "" if locale == "en" else f"-{locale}"
@@ -3405,8 +3405,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(
                     [a.get("href") for a in Page(html).find("a")].count(href), 1
                 )
-                field = Page(destination.read_text(encoding="utf-8"))
+                field_html = destination.read_text(encoding="utf-8")
+                field = Page(field_html)
                 self.assertEqual(field.find("html")[0]["lang"], lang)
+                field_example = field_html.split('<aside class="card" aria-labelledby="sample-handoff">', 1)[1]
+                field_example = field_example.split("</aside>", 1)[0]
+                reverse_href = f"{source.name}#support-handoff-worked-example"
+                self.assertEqual([a for a in Page(field_example).find("a") if a.get("href") == reverse_href], [
+                    {"class": "field-support-handoff-example", "href": reverse_href, "hreflang": lang},
+                ])
+                self.assertEqual([a.get("href") for a in field.find("a")].count(reverse_href), 1)
+                support = Page(html)
+                self.assertEqual(support.find("html")[0]["lang"], lang)
+                self.assertEqual(
+                    [h for h in support.find("h3") if h.get("id") == "support-handoff-worked-example"],
+                    [{"id": "support-handoff-worked-example", "tabindex": "-1"}],
+                )
                 self.assertEqual(
                     [h for h in field.find("h2") if h.get("id") == "sample-handoff"],
                     [{"id": "sample-handoff", "tabindex": "-1"}],
@@ -4470,9 +4484,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 delay_suffix = '' if locale == 'en' else '-' + locale
                 delay_file = f'app-network-batch67-sept27{delay_suffix}.html'
                 delay = delay_file + '#calculator'
+                support = f'app-network-ai-customer-support-2026{delay_suffix}.html#support-handoff-worked-example'
                 self.assertEqual(Page(sample).find('a'), [
                     {'href': delay, 'hreflang': lang},
-                    {'href': request, 'hreflang': lang}, {'href': href, 'hreflang': lang},
+                    {'href': request, 'hreflang': lang},
+                    {'class': 'field-support-handoff-example', 'href': support, 'hreflang': lang},
+                    {'href': href, 'hreflang': lang},
                 ])
                 delay_page = Page((ROOT / delay_file).read_text(encoding='utf-8'))
                 self.assertEqual(delay_page.find('html')[0]['lang'], lang)
