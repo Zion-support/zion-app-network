@@ -3953,5 +3953,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(f"{17 / 16:.2f}".replace(".", decimal), block)
 
 
+    def test_more_planning_opens_exact_local_cost_per_result_example(self):
+        planner = next(g for g in self.models if g["id"] == "calculator-planning")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                filename = f"app-to-pilot-paths-2026{suffix}.html"
+                route = f"{guides.ORIGIN}/zion-app-network/{filename}#pilot-unit-cost-example"
+                source = guides.render(planner, locale, self.models)
+                checked_in = (ROOT / guides.local_path(planner, locale)).read_text(encoding="utf-8")
+                self.assertEqual(checked_in, source)
+                more = source.split('id="more-planning"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(more).find("a") if "app-to-pilot-paths-2026" in a["href"]],
+                                 [{"href": route, "hreflang": lang}])
+                example = Page((ROOT / filename).read_text(encoding="utf-8"))
+                self.assertEqual(example.find("html")[0]["lang"], lang)
+                self.assertEqual([a.get("tabindex") for a in example.find("div") if a.get("id") == "pilot-unit-cost-example"], ["-1"])
+
+
 if __name__=='__main__':
     unittest.main()
