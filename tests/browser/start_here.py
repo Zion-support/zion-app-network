@@ -128,6 +128,49 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", other)
                 expect(planner).to_be_in_viewport()
 
+    def test_portuguese_home_simulator_shortcuts_reach_controls_in_a_small_viewport(self):
+        # Use the real tracked pages and assets, not a stub or a live submission.
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        home = ORIGIN + GUIDE_ROOT + "home-pt.html"
+        files = (
+            ("app-network-batch67-sept27-pt.html", "delay", "125"),
+            ("app-network-batch55-sept27-pt.html", "team", "2"),
+            ("app-network-batch73-oct03-pt.html", "stock", "19"),
+            ("app-network-batch59-sept27-pt.html", "line", "90%"),
+        )
+        for name in ("home-pt.html", *(entry[0] for entry in files)):
+            file = ROOT / name
+            page.route(ORIGIN + GUIDE_ROOT + name,
+                       lambda route, *, file=file: route.fulfill(path=file))
+        for name in ("network-home.css", "network-guides.css", "visit-window.js",
+                     "operations-cases.css", "field-calculators.css", "field-calculators.js"):
+            file = ROOT / "assets" / name
+            page.route(ORIGIN + GUIDE_ROOT + "assets/" + name,
+                       lambda route, *, file=file: route.fulfill(path=file))
+
+        for filename, model, initial in files:
+            with self.subTest(model=model):
+                page.goto(home + "#field-calculators")
+                viewport = page.evaluate("({width: innerWidth, height: innerHeight})")
+                self.assertEqual(viewport, {"width": 390, "height": 640})
+                link = page.locator(f'#field-calculators a[href="{GUIDE_ROOT}{filename}#calculator"]')
+                expect(link).to_have_count(1)
+                link.press("Enter")
+                expect(page).to_have_url(ORIGIN + GUIDE_ROOT + filename + "#calculator")
+                expect(page.locator("html")).to_have_attribute("lang", "pt-BR")
+                control = page.locator(f'#calculator [data-calculator="{model}"]')
+                first = control.locator("input").first
+                expect(first).to_be_in_viewport(ratio=1)
+                expect(control.locator("output strong")).to_contain_text(initial)
+                page.keyboard.press("Tab")
+                expect(first).to_be_focused()
+                if model == "delay":
+                    control.locator("#v1").fill("40")
+                    expect(control.locator("output strong")).to_contain_text("120")
+                    control.get_by_role("button").press("Enter")
+                    expect(control.locator("output strong")).to_contain_text(initial)
+
     def open_guide(self, locale):
         url = ORIGIN + GUIDES[locale]
         response = self.page.goto(url)
