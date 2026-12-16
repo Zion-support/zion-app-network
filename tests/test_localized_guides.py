@@ -279,6 +279,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 rendered = guides.render(model, locale, self.models)
                 self.assertIn(guides.comparison_table(table), rendered.split('id="reliability"', 1)[1].split('</section>', 1)[0])
 
+    def test_service_request_handoff_keeps_revised_quote_pending(self):
+        guide = next(model for model in self.models if model["id"] == "service-request")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                model = next(section for section in guide["locales"][locale]["sections"]
+                             if section["id"] == "review-handoff")
+                table = model["table"]
+                self.assertEqual(len(table["columns"]), 3)
+                self.assertEqual(len(table["rows"]), 2)
+                self.assertIn("V2", table["rows"][0][0])
+                self.assertIn("PO", table["rows"][0][1])
+                self.assertIn("V3", table["rows"][1][0])
+                self.assertIn("Zion", table["rows"][1][2])
+                html = guides.render(guide, locale, self.models)
+                self.assertEqual(html, (ROOT / guides.local_path(guide, locale)).read_text(encoding="utf-8"))
+                page = Page(html)
+                self.assertEqual([a for a in page.find("section") if a.get("id") == "review-handoff"],
+                                 [{"class": "section", "id": "review-handoff", "tabindex": "-1",
+                                   "aria-labelledby": "review-handoff-title"}])
+                source = html.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(guides.comparison_table(table), source)
+                self.assertEqual(len(Page(source).find("article")), 3)
+                self.assertIn('href="#review-handoff"', html)
+
+
     def test_controlled_change_compares_equivalent_observation_windows(self):
         guide = next(model for model in self.models if model["id"] == "reliability-sre")
         for locale in guides.LOCALES:

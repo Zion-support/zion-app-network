@@ -154,7 +154,27 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional example: do not treat a revised quote as approved",
+            "columns": [
+              "Version or record",
+              "What changed",
+              "What to do"
+            ],
+            "rows": [
+              [
+                "V2 · inspection",
+                "The client accepted the inspection in writing. The purchase order (PO) references V2.",
+                "Record the accepted scope and the matching PO. The inspection still needs Zion’s separate operational release."
+              ],
+              [
+                "V3 · return visit and part",
+                "A revised quote adds a return visit and replacement part. The client has not accepted V3 in writing.",
+                "Keep the additions on hold. Do not schedule the return or order the part until V3 is accepted in writing, the PO matches it, and Zion issues its separate release."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -326,7 +346,27 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html",
               "language": "pt"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemplo fictício: cotação revisada não é cotação aprovada",
+            "columns": [
+              "Versão ou registro",
+              "O que mudou",
+              "O que fazer"
+            ],
+            "rows": [
+              [
+                "V2 · inspeção",
+                "O cliente aceitou a inspeção por escrito. A ordem de compra (PO) indica V2.",
+                "Registre o escopo aceito e a PO correspondente. A inspeção ainda exige liberação operacional separada da Zion."
+              ],
+              [
+                "V3 · retorno e peça",
+                "A cotação revisada acrescenta uma visita de retorno e uma peça de reposição. O cliente ainda não aceitou a V3 por escrito.",
+                "Mantenha os acréscimos pendentes. Não agende o retorno nem compre a peça até haver aceite escrito da V3, PO correspondente e liberação operacional separada da Zion."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -502,7 +542,27 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html",
               "language": "es"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Ejemplo ficticio: una oferta revisada no equivale a una oferta aprobada",
+            "columns": [
+              "Versión o registro",
+              "Qué cambió",
+              "Qué hacer"
+            ],
+            "rows": [
+              [
+                "V2 · inspección",
+                "El cliente aceptó la inspección por escrito. La orden de compra (PO) indica V2.",
+                "Registre el alcance aceptado y la PO correspondiente. La inspección aún requiere una autorización operativa aparte de Zion."
+              ],
+              [
+                "V3 · segunda visita y repuesto",
+                "La oferta revisada añade una segunda visita y un repuesto. El cliente aún no ha aceptado la V3 por escrito.",
+                "No avance con los añadidos. No programe la visita ni compre el repuesto hasta tener aceptación escrita de V3, una PO que coincida y una autorización operativa aparte de Zion."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -674,7 +734,27 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html",
               "language": "fr"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemple fictif : un devis révisé n’est pas un devis accepté",
+            "columns": [
+              "Version ou pièce",
+              "Ce qui a changé",
+              "Action à prendre"
+            ],
+            "rows": [
+              [
+                "V2 · inspection",
+                "Le client a accepté l’inspection par écrit. Le bon de commande (PO) mentionne la V2.",
+                "Consignez le périmètre accepté et le bon de commande correspondant. L’inspection nécessite encore une autorisation opérationnelle distincte de Zion."
+              ],
+              [
+                "V3 · nouvelle visite et pièce",
+                "Le devis révisé ajoute une visite et une pièce de rechange. Le client n’a pas encore accepté la V3 par écrit.",
+                "Laissez les ajouts en attente. Ne planifiez pas la visite et ne commandez pas la pièce sans accord écrit sur la V3, bon de commande correspondant et autorisation opérationnelle distincte de Zion."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -846,7 +926,27 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html",
               "language": "de"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktives Beispiel: Ein überarbeitetes Angebot ist noch nicht freigegeben",
+            "columns": [
+              "Version oder Nachweis",
+              "Was sich geändert hat",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "V2 · Inspektion",
+                "Der Kunde hat die Inspektion schriftlich akzeptiert. Die Bestellung (PO) verweist auf V2.",
+                "Dokumentieren Sie den akzeptierten Umfang und die passende Bestellung. Die Inspektion braucht noch eine separate operative Freigabe von Zion."
+              ],
+              [
+                "V3 · weiterer Besuch und Ersatzteil",
+                "Das überarbeitete Angebot ergänzt einen weiteren Besuch und ein Ersatzteil. Der Kunde hat V3 noch nicht schriftlich akzeptiert.",
+                "Lassen Sie die Ergänzungen offen. Planen Sie den Besuch nicht und bestellen Sie das Teil nicht, bis V3 schriftlich akzeptiert wurde, die Bestellung dazu passt und Zion separat freigibt."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
