@@ -124,7 +124,11 @@
         },
         {
           "title": "Request a repeatable demonstration",
-          "body": "Specify the input sample, expected result and acceptance criteria. Record what the resource actually produces, including errors and assumptions, and compare it with an independently checked example."
+          "body": "Specify the input sample, expected result and acceptance criteria. Record what the resource actually produces, including errors and assumptions, and compare it with an independently checked example. To reproduce the fictional example, keep 50 virtual machines, set annual growth to 20%, and check the year 1 row.",
+          "link": {
+            "href": "/zion-app-network/lab/en/ai-capacity-planner.html",
+            "label": "Open the capacity simulator"
+          }
         },
         {
           "title": "Prepare the handoff",
@@ -254,7 +258,11 @@
         },
         {
           "title": "Peça uma demonstração repetível",
-          "body": "Especifique a amostra, o resultado esperado e os critérios de aceitação. Registre o que o recurso produz, incluindo erros e premissas, e compare com um exemplo conferido de forma independente."
+          "body": "Especifique a amostra, o resultado esperado e os critérios de aceitação. Registre o que o recurso produz, incluindo erros e premissas, e compare com um exemplo conferido de forma independente. Para reproduzir o exemplo fictício, mantenha 50 máquinas virtuais, ajuste o crescimento anual para 20% e confira a linha do ano 1.",
+          "link": {
+            "href": "/zion-app-network/lab/pt/ai-capacity-planner.html",
+            "label": "Abrir o simulador de capacidade"
+          }
         },
         {
           "title": "Prepare a passagem de informações",
@@ -384,7 +392,11 @@
         },
         {
           "title": "Pida una demostración repetible",
-          "body": "Especifique la muestra, el resultado esperado y los criterios de aceptación. Registre lo que produce el recurso, incluidos errores y supuestos, y compárelo con un ejemplo comprobado de manera independiente."
+          "body": "Especifique la muestra, el resultado esperado y los criterios de aceptación. Registre lo que produce el recurso, incluidos errores y supuestos, y compárelo con un ejemplo comprobado de manera independiente. Para reproducir el ejemplo ficticio, mantenga 50 máquinas virtuales, ajuste el crecimiento anual al 20 % y consulte la fila del año 1.",
+          "link": {
+            "href": "/zion-app-network/lab/es/ai-capacity-planner.html",
+            "label": "Abrir el simulador de capacidad"
+          }
         },
         {
           "title": "Prepare el traspaso de información",
@@ -514,7 +526,11 @@
         },
         {
           "title": "Demander une démonstration reproductible",
-          "body": "Précisez l’échantillon, le résultat attendu et les critères d’acceptation. Notez ce que produit la ressource, y compris erreurs et hypothèses, puis comparez avec un exemple vérifié indépendamment."
+          "body": "Précisez l’échantillon, le résultat attendu et les critères d’acceptation. Notez ce que produit la ressource, y compris erreurs et hypothèses, puis comparez avec un exemple vérifié indépendamment. Pour reproduire l’exemple fictif, gardez 50 machines virtuelles, réglez la croissance annuelle à 20 % et consultez la ligne de l’année 1.",
+          "link": {
+            "href": "/zion-app-network/lab/fr/ai-capacity-planner.html",
+            "label": "Ouvrir le simulateur de capacité"
+          }
         },
         {
           "title": "Préparer la transmission",
@@ -644,7 +660,11 @@
         },
         {
           "title": "Eine wiederholbare Vorführung anfordern",
-          "body": "Definieren Sie Beispieldaten, erwartetes Ergebnis und Abnahmekriterien. Dokumentieren Sie tatsächliche Ausgaben einschließlich Fehlern und Annahmen und vergleichen Sie sie mit einem unabhängig geprüften Beispiel."
+          "body": "Definieren Sie Beispieldaten, erwartetes Ergebnis und Abnahmekriterien. Dokumentieren Sie tatsächliche Ausgaben einschließlich Fehlern und Annahmen und vergleichen Sie sie mit einem unabhängig geprüften Beispiel. Für das fiktive Beispiel lassen Sie 50 virtuelle Maschinen als Ausgangswert stehen, stellen das jährliche Wachstum auf 20 % und prüfen die Zeile für Jahr 1.",
+          "link": {
+            "href": "/zion-app-network/lab/de/ai-capacity-planner.html",
+            "label": "Kapazitätssimulator öffnen"
+          }
         },
         {
           "title": "Die Übergabe vorbereiten",
