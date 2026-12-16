@@ -104,7 +104,7 @@
 </div>
 {% assign follow_up_guide = topic.guide[locale] %}
 {% if follow_up_guide %}<p><a href="{{ base }}{{ follow_up_guide.path | escape }}" hreflang="{{ common.lang }}">{{ follow_up_guide.label | escape }}</a></p>{% endif %}
-<nav id="topics" aria-label="{{ ui.choose | escape }}">
+<nav id="topics" tabindex="-1" aria-label="{{ ui.choose | escape }}">
 <h2>{{ ui.choose | escape }}</h2>
 {% for pair in topics %}{% assign slug = pair[0] %}{% assign other = pair[1] %}
 <a href="{{ base }}practice/{{ slug }}-{{ locale }}.html"{% if page.topic == slug %} aria-current="page"{% endif %}>{{ other.titles[locale] | escape }}</a>

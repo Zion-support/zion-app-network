@@ -4159,5 +4159,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "reliability" for a in guide.find("section")), 1)
 
 
+    def test_collection_index_opens_focusable_local_practice_topics(self):
+        index = (ROOT / "_layouts/collection_index.html").read_text(encoding="utf-8")
+        contents = index.split('<nav class="actions"', 1)[1].split("</nav>", 1)[0]
+        self.assertIn('href="/zion-app-network/practice/field-{{ page.locale }}.html#topics" hreflang="{{ page.lang }}">{{ quiz.heading | escape }}</a>', contents)
+        self.assertIn("projects-{{ page.locale }}.html", contents)
+        self.assertIn("{{ page.catalog }}#catalog-find", contents)
+        workbook = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
+        self.assertEqual([a for a in Page(workbook).find("nav") if a.get("id") == "topics"],
+                         [{"id": "topics", "tabindex": "-1", "aria-label": "{{ ui.choose | escape }}"}])
+        self.assertIn('href="{{ base }}collections-{{ locale }}.html"', workbook)
+        labels = json.loads((ROOT / "_data/practice_ui.json").read_text(encoding="utf-8"))
+        topics = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(topics), 10)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                self.assertTrue(labels[locale]["heading"])
+                for slug in topics:
+                    route = (ROOT / f"practice/{slug}-{locale}.html").read_text(encoding="utf-8")
+                    self.assertIn(f"locale: {locale}\n", route)
+                    self.assertIn(f"topic: {slug}\n", route)
+
+
 if __name__=='__main__':
     unittest.main()
