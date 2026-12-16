@@ -25,7 +25,8 @@
     "discovery": "/en/discovery/#dq",
     "catalog": "/apps-network/",
     "begin": "Start",
-    "compareChange": "Compare before-and-after evidence"
+    "compareChange": "Compare before-and-after evidence",
+    "compareCorrectResult": "Compare cost per correct result in an AI pilot"
   },
   "pt": {
     "heading": "Pratique por tema",
@@ -53,7 +54,8 @@
     "discovery": "/discovery/#dq",
     "catalog": "/pt/apps-network/",
     "begin": "Começar",
-    "compareChange": "Compare evidências de antes e depois"
+    "compareChange": "Compare evidências de antes e depois",
+    "compareCorrectResult": "Compare o custo por acerto em um piloto de IA"
   },
   "es": {
     "heading": "Practica por tema",
@@ -81,7 +83,8 @@
     "discovery": "/es/discovery/#dq",
     "catalog": "/es/apps-network/",
     "begin": "Empezar",
-    "compareChange": "Compare las evidencias de antes y después"
+    "compareChange": "Compare las evidencias de antes y después",
+    "compareCorrectResult": "Compare el coste por acierto en un piloto de IA"
   },
   "fr": {
     "heading": "S’entraîner par thème",
@@ -109,7 +112,8 @@
     "discovery": "/fr/discovery/#dq",
     "catalog": "/fr/apps-network/",
     "begin": "Commencer",
-    "compareChange": "Comparer les preuves avant et après"
+    "compareChange": "Comparer les preuves avant et après",
+    "compareCorrectResult": "Comparer le coût par résultat correct dans un pilote d’IA"
   },
   "de": {
     "heading": "Nach Thema üben",
@@ -137,6 +141,7 @@
     "discovery": "/de/discovery/#dq",
     "catalog": "/de/apps-network/",
     "begin": "Starten",
-    "compareChange": "Nachweise vor und nach der Änderung vergleichen"
+    "compareChange": "Nachweise vor und nach der Änderung vergleichen",
+    "compareCorrectResult": "Kosten je korrektem Ergebnis in einem KI-Piloten vergleichen"
   }
 }
