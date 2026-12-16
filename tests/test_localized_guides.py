@@ -2576,7 +2576,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destination, [{"href": f"/zion-app-network/{lifecycle}#equipment-destination-example",
                                                 "hreflang": lang}])
                 rental = next(a for a in links if a["href"].endswith("#rental-kit"))
-                self.assertEqual(links.index(destination[0]), links.index(rental) + 1)
+                custody = [{
+                    "href": f"/zion-app-network/asset-return-verification-guide{suffix}.html#split-custody",
+                    "hreflang": lang,
+                }]
+                self.assertEqual(links[links.index(rental) + 1:links.index(destination[0])], custody)
                 other = (ROOT / lifecycle).read_text(encoding="utf-8")
                 self.assertEqual(Page(other).find("html")[0]["lang"], lang)
                 section = other.split('id="equipment-destination-example"', 1)[1].split("</section>", 1)[0]
