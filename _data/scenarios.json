@@ -815,7 +815,18 @@
         "fr": "Prévision des stocks",
         "de": "Bestandsprognose"
       },
+      "compare": {
+        "slug": "inventory-forecast-ai",
+        "labels": {
+          "en": "Compare with the demand forecast update",
+          "pt": "Compare com a atualização da previsão de demanda",
+          "es": "Compara con la actualización de la previsión de demanda",
+          "fr": "Comparer avec la mise à jour des prévisions de demande",
+          "de": "Mit der Aktualisierung der Nachfrageprognose vergleichen"
+        }
+      },
       "links": [
+        "inventory-forecast-ai",
         "ai-pricing-optimizer",
         "ai-infrastructure-monitor",
         "ai-capacity-planner"
@@ -1019,6 +1030,16 @@
         "es": "Proyección de inventario",
         "fr": "Projection des stocks",
         "de": "Bestandsplanung"
+      },
+      "compare": {
+        "slug": "ai-inventory-forecaster",
+        "labels": {
+          "en": "Compare with the stock check",
+          "pt": "Compare com a conferência de estoque",
+          "es": "Compara con la comprobación de existencias",
+          "fr": "Comparer avec le contrôle des stocks",
+          "de": "Mit der Bestandsprüfung vergleichen"
+        }
       },
       "links": [
         "newsletter-growth-copilot",
