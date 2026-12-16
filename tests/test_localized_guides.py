@@ -1722,6 +1722,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 for anchor in ('rack-readiness-title', 'checklist-title'):
                     self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == anchor], [anchor])
 
+    def test_network_home_form_builder_card_opens_the_local_request_handoff(self):
+        data = json.loads((ROOT / '_data/network-home.json').read_text())
+        form = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        for language in data['languages']:
+            locale = language['code']
+            with self.subTest(locale=locale):
+                href = guides.route(form, locale) + '#request-to-completion'
+                self.assertEqual(data['routes'][locale]['form_builder_planning'], href)
+                html = (ROOT / language['file']).read_text(encoding='utf-8')
+                card = html.split('id="form-builder-planning"', 1)[1].split('</article>', 1)[0]
+                self.assertEqual(Page(card).find('a'), [{'href': href}])
+                target = (ROOT / guides.local_path(form, locale)).read_text(encoding='utf-8')
+                self.assertEqual(Page(target).find('html')[0]['lang'], language['lang'])
+                handoff = target.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(sum(a['href'].endswith('#report') for a in Page(handoff).find('a')), 1)
+
     def test_network_home_start_discovery_opens_the_local_questionnaire(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
         overview = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
