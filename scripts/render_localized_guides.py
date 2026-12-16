@@ -97,7 +97,7 @@ def render(guide, locale, guides):
                 attrs += f' aria-label="{esc(label + ": " + resource["name"])}"'
             cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
-        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('reliability-sre', 'controlled-change')} else ''
+        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('reliability-sre', 'controlled-change'), ('service-request', 'review-handoff')} else ''
         sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}<div class="grid">{"".join(cards)}</div></section>')
     def render_step(step):
         resource = step.get('link')
