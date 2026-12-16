@@ -269,9 +269,16 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 example = html.split('aria-labelledby="sample-handoff"', 1)[1].split("</aside>", 1)[0]
                 links = Tags()
                 links.feed(example)
-                self.assertEqual(links.links.count(dest + "#calculator"), 1)
-                self.assertEqual(links.link_attributes[0], {"href": dest + "#calculator", "hreflang": lang})
-                self.assertEqual(len(links.links), 3)
+                guide_suffix = "-pt-br" if lang == "pt-BR" else suffix
+                guidance = f"field-documentation-readiness{guide_suffix}.html#pedido-titulo"
+                support = f"app-network-ai-customer-support-2026{suffix}.html#support-handoff-worked-example"
+                lifecycle = f"equipment-lifecycle-decision-guide-2026{guide_suffix}.html#equipment-destination-example"
+                self.assertEqual(links.link_attributes, [
+                    {"href": dest + "#calculator", "hreflang": lang},
+                    {"href": guidance, "hreflang": lang},
+                    {"class": "field-support-handoff-example", "href": support, "hreflang": lang},
+                    {"href": lifecycle, "hreflang": lang},
+                ])
                 simulator = (ROOT / dest).read_text(encoding="utf-8")
                 target = Tags()
                 target.feed(simulator)
