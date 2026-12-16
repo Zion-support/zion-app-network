@@ -241,5 +241,37 @@ class DirectoryTests(unittest.TestCase):
         import copy
         page=copy.deepcopy(self.pages['en']);del page['services']
         html=self.render(page);self.assertNotIn('id="service-planning-title"',html);self.assertEqual(len(Document(html).attrs('main')),1)
+class ProjectFinderSearchLabelsTests(unittest.TestCase):
+    def test_warranty_lens_has_searchable_context_in_every_language(self):
+        from json import loads
+        def data(name):
+            return loads((ROOT / f'_data/{name}.json').read_text())
+
+        copy = data('finder_copy')
+        labels = data('project_search_labels')
+        self.assertEqual(set(labels), {'warranty-lens'})
+        template = Environment().from_string((ROOT / '_layouts/project_finder.html').read_text())
+        project_index = data('project_map')
+        projects = {slug: project_index[slug] for slug in ('warranty-lens', 'depot-stock-balancer')}
+        ui = data('guide-ui')
+        site = {'data': {'guide-ui': ui, 'project_map': projects, 'finder_copy': copy,
+                         'project_search_labels': labels, 'collection_index': [],
+                         'project_briefs': {'ui': {}}, 'field_calculators': {}}}
+        terms = {'en': 'warranty', 'pt': 'garantia', 'es': 'garantía',
+                 'fr': 'garantie', 'de': 'garantie'}
+        for code, term in terms.items():
+            with self.subTest(locale=code):
+                lang = ui[code]['lang']
+                html = template.render(site=site, page={'locale': code, 'lang': lang})
+                card = html.split('id="p-warranty-lens"', 1)[1].split('</article>', 1)[0]
+                link = Document(card).attrs('a')[0]
+                self.assertEqual((link['href'], link['hreflang']), (f'/{code}/warranty-lens/', lang))
+                self.assertIn('>Warranty Lens</a>', card)
+                text = labels['warranty-lens'][code]
+                self.assertIn(term, text.casefold())
+                searchable = f'<span class="original" lang="{lang}">{text}</span>'
+                self.assertIn(searchable, card)
+                self.assertEqual(html.count(searchable), 1)
+
 if __name__=='__main__': unittest.main(verbosity=2)
 

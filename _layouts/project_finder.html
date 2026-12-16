@@ -76,6 +76,8 @@
 <div class="item"><h2><a href="{{ url | escape }}" hreflang="{{ lang }}">{{ title | escape }}</a></h2>
 <span class="tag" lang="{{ lang }}">{{ lang | split: '-' | first | upcase }}</span></div>
 {% if original != '' %}<span class="original" lang="{{ lang }}">{{ original | escape }}</span>{% endif %}
+{% assign search_label = site.data.project_search_labels[slug][code] %}
+{% if search_label %}<span class="original" lang="{{ page.lang }}">{{ search_label | escape }}</span>{% endif %}
 <div class="context">
 {% if url contains '/zion-app-network/lab/' %}<a class="sample scenario" href="{{ url }}#task-example">{{ copy.scenarios | escape }}</a>
 {% elsif item.names or item.example or url contains '/zion-app-network/brief/' %}<a class="sample" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>{% endif %}
