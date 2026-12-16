@@ -625,6 +625,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(data["steps"]), 3)
 
 
+    def test_field_service_intake_opens_the_local_late_part_window_example(self):
+        model = next(g for g in self.models if g["id"] == "field-service")
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
+        case = layout.split("{% elsif pair[0] == 'window' %}", 1)[1].split("\n{% elsif", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", case)
+        data = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["window"]
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source = (ROOT / guides.local_path(model, locale)).read_text(encoding="utf-8")
+                intake = source.split('id="service-intake"', 1)[1].split("</section>", 1)[0]
+                decisions = source.split('id="field-resources"', 1)[1].split("</section>", 1)[0]
+                href = f"/zion-app-network/cases-{locale}.html#window"
+                self.assertEqual([a for a in Page(intake).find("a") if a["href"] == href],
+                                 [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
+                self.assertEqual([a["href"] for a in Page(source).find("a")].count(href), 1)
+                self.assertEqual(len(Page(decisions).find("article")), 6)
+                entry = (ROOT / f"cases-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: work_cases\nlocale: {locale}\n", entry)
+                for minutes in ("45", "15"):
+                    self.assertRegex(data["result"][locale], rf"\b{minutes}\b")
+                self.assertEqual(len(data["steps"]), 3)
+
+
     def test_asset_return_records_expected_and_observed_serials_separately(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
         labels = set()
@@ -944,6 +968,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([(a['href'], a['hreflang']) for a in links], [
                     (href + '#define-request', guides.UI[locale]['lang']),
                     (href + '#prepare-quote', guides.UI[locale]['lang']),
+                    (f'/zion-app-network/cases-{locale}.html#window', guides.UI[locale]['lang']),
                 ])
                 self.assertNotIn('aria-label', links[1])  # The link's visible label explains the destination.
                 target = guides.render(request, locale, self.models)

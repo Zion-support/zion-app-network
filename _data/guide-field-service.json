@@ -67,6 +67,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html#prepare-quote",
               "language": "en",
               "linkLabel": "Open the quote preparation section"
+            },
+            {
+              "name": "Recheck the visit window when parts arrive late",
+              "description": "Compare the time remaining before access closes with the full duration of the work. If the work no longer fits, record the shortfall and request a new window instead of treating the original visit as confirmed.",
+              "href": "/zion-app-network/cases-en.html#window",
+              "linkLabel": "Open the delayed spare part example",
+              "language": "en"
             }
           ]
         },
@@ -339,6 +346,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#prepare-quote",
               "language": "pt",
               "linkLabel": "Abrir a seção de preparação da cotação"
+            },
+            {
+              "name": "Reavalie a janela da visita se a peça atrasar",
+              "description": "Compare o tempo restante até o fechamento do local com a duração total do serviço. Se o trabalho não couber na janela, registre quanto tempo falta e solicite uma nova janela, sem dar a visita original por confirmada.",
+              "href": "/zion-app-network/cases-pt.html#window",
+              "linkLabel": "Abrir o exemplo de atraso de peça",
+              "language": "pt"
             }
           ]
         },
@@ -611,6 +625,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html#prepare-quote",
               "language": "es",
               "linkLabel": "Abrir la sección de preparación de la cotización"
+            },
+            {
+              "name": "Revise el horario de la visita si el repuesto se retrasa",
+              "description": "Compare el tiempo hasta el cierre del sitio con la duración total del trabajo. Si el servicio ya no cabe, indique cuánto tiempo falta y solicite otro horario sin dar por confirmada la visita original.",
+              "href": "/zion-app-network/cases-es.html#window",
+              "linkLabel": "Abrir el ejemplo del repuesto retrasado",
+              "language": "es"
             }
           ]
         },
@@ -883,6 +904,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html#prepare-quote",
               "language": "fr",
               "linkLabel": "Ouvrir la section de préparation du devis"
+            },
+            {
+              "name": "Revoir le créneau si la pièce de rechange arrive en retard",
+              "description": "Comparez le temps restant avant la fermeture du site à la durée totale de l’intervention. Si le créneau ne suffit plus, consignez le temps manquant et demandez un autre créneau sans considérer la visite initiale comme confirmée.",
+              "href": "/zion-app-network/cases-fr.html#window",
+              "linkLabel": "Ouvrir l’exemple du retard d’une pièce",
+              "language": "fr"
             }
           ]
         },
@@ -1155,6 +1183,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html#prepare-quote",
               "language": "de",
               "linkLabel": "Abschnitt zur Angebotsvorbereitung öffnen"
+            },
+            {
+              "name": "Einsatzfenster bei verspätetem Ersatzteil neu prüfen",
+              "description": "Vergleichen Sie die verbleibende Zutrittszeit mit der gesamten Arbeitsdauer. Reicht die Zeit nicht aus, notieren Sie die fehlenden Minuten und fragen Sie nach einem neuen Zeitfenster, statt den ursprünglichen Termin als bestätigt anzusehen.",
+              "href": "/zion-app-network/cases-de.html#window",
+              "linkLabel": "Beispiel zum verspäteten Ersatzteil öffnen",
+              "language": "de"
             }
           ]
         },
