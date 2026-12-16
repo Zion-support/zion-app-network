@@ -3118,6 +3118,31 @@ class LocalizedGuideTests(unittest.TestCase):
                     for term in terms:
                         self.assertIn(term, cards[0])
 
+    def test_form_planning_rehearsal_includes_the_duplicate_acceptance_case(self):
+        model = next(guide for guide in self.models if guide['id'] == 'form-builder-planning')
+        one_task = {
+            'en': 'only one task',
+            'pt': 'só deve haver uma tarefa',
+            'es': 'una sola tarea',
+            'fr': 'sans qu’une seconde tâche soit créée',
+            'de': 'nur eine Aufgabe',
+        }
+        for locale, proof in one_task.items():
+            with self.subTest(locale=locale):
+                local = model['locales'][locale]
+                acceptance = next(s for s in local['sections'] if s['id'] == 'starting-point')['table']
+                identifiers = [row[0].split(' · ')[0] for row in acceptance['rows']]
+                self.assertEqual(identifiers, ['R-01', 'R-02', 'R-01'])
+                rendered = guides.render(model, locale, self.models)
+                published = (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')
+                for html in (rendered, published):
+                    practice = html.split('id="practice"', 1)[1].split('</section>', 1)[0]
+                    steps, example = practice.split('<div class="example">', 1)
+                    self.assertEqual(re.findall(r'R-0[12]', steps), identifiers)
+                    self.assertIn(proof, example)
+                    self.assertIn('R-02', example)
+                    self.assertGreaterEqual(example.count('R-01'), 2)
+
     def test_storage_maintenance_closing_cta_opens_the_local_questionnaire(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         overviews = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
