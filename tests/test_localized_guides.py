@@ -1051,6 +1051,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 route = ROOT / f'practice/operations-{locale}.html'
                 self.assertIn(f'locale: {locale}\ntopic: operations\n', route.read_text())
 
+    def test_operations_practice_returns_to_local_incident_evidence(self):
+        topics = json.loads((ROOT / '_data/practice_topics.json').read_text())
+        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations'])
+        self.assertEqual(set(topics['operations']['guide']), set(guides.LOCALES))
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale, link in topics['operations']['guide'].items():
+            with self.subTest(locale=locale):
+                self.assertTrue(link['label'].strip())
+                self.assertEqual(link['path'], guides.local_path(sre, locale) + '#incident-evidence')
+                html = guides.render(sre, locale, self.models)
+                self.assertIn('id="incident-evidence"', html)
+                self.assertEqual(Page(html).find('html')[0]['lang'], guides.UI[locale]['lang'])
+        layout = (ROOT / '_layouts/practice.html').read_text()
+        self.assertIn('{% assign follow_up_guide = topic.guide[locale] %}', layout)
+        self.assertIn('{% if follow_up_guide %}<p><a href="{{ base }}{{ follow_up_guide.path | escape }}"'
+                      ' hreflang="{{ common.lang }}">{{ follow_up_guide.label | escape }}</a></p>{% endif %}', layout)
+
     def test_equipment_lifecycle_returns_to_local_directory_service_planning(self):
         layout = (ROOT / '_layouts/network_directory.html').read_text()
         self.assertIn('id="service-planning-title"', layout)
