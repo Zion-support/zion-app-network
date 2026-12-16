@@ -54,7 +54,11 @@
         },
         {
           "title": "Rehearse with a controlled scenario",
-          "body": "Walk through detection, communication, escalation and recovery using a tabletop exercise or isolated environment. Check each prerequisite and stop condition without changing production."
+          "body": "Walk through detection, communication, escalation and recovery using a tabletop exercise or isolated environment. Check each prerequisite and stop condition without changing production.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-en.html",
+            "label": "Try six outage investigation scenarios"
+          }
         },
         {
           "title": "Approve, record and revisit",
@@ -208,7 +212,11 @@
         },
         {
           "title": "Ensaie um cenário controlado",
-          "body": "Percorra detecção, comunicação, escalonamento e recuperação em uma simulação de mesa ou ambiente isolado. Confira cada requisito e condição de parada sem alterar a produção."
+          "body": "Percorra detecção, comunicação, escalonamento e recuperação em uma simulação de mesa ou ambiente isolado. Confira cada requisito e condição de parada sem alterar a produção.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-pt.html",
+            "label": "Praticar com seis cenários de interrupção"
+          }
         },
         {
           "title": "Aprove, registre e reavalie",
@@ -362,7 +370,11 @@
         },
         {
           "title": "Ensaye un escenario controlado",
-          "body": "Recorra detección, comunicación, escalado y recuperación mediante un ejercicio de mesa o un entorno aislado. Compruebe cada requisito y condición de parada sin modificar producción."
+          "body": "Recorra detección, comunicación, escalado y recuperación mediante un ejercicio de mesa o un entorno aislado. Compruebe cada requisito y condición de parada sin modificar producción.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-es.html",
+            "label": "Practicar con seis escenarios de interrupción"
+          }
         },
         {
           "title": "Apruebe, registre y vuelva a evaluar",
@@ -516,7 +528,11 @@
         },
         {
           "title": "Répéter un scénario contrôlé",
-          "body": "Parcourez détection, communication, escalade et rétablissement lors d’un exercice sur table ou dans un environnement isolé. Vérifiez les prérequis et conditions d’arrêt sans modifier la production."
+          "body": "Parcourez détection, communication, escalade et rétablissement lors d’un exercice sur table ou dans un environnement isolé. Vérifiez les prérequis et conditions d’arrêt sans modifier la production.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-fr.html",
+            "label": "S’exercer sur six scénarios de panne"
+          }
         },
         {
           "title": "Approuver, consigner et réexaminer",
@@ -670,7 +686,11 @@
         },
         {
           "title": "Ein kontrolliertes Szenario proben",
-          "body": "Gehen Sie Erkennung, Kommunikation, Eskalation und Wiederherstellung in einer Plansimulation oder isolierten Umgebung durch. Prüfen Sie Voraussetzungen und Abbruchkriterien, ohne den Produktivbetrieb zu verändern."
+          "body": "Gehen Sie Erkennung, Kommunikation, Eskalation und Wiederherstellung in einer Plansimulation oder isolierten Umgebung durch. Prüfen Sie Voraussetzungen und Abbruchkriterien, ohne den Produktivbetrieb zu verändern.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-de.html",
+            "label": "Sechs Ausfallszenarien durchspielen"
+          }
         },
         {
           "title": "Freigeben, dokumentieren und erneut prüfen",
