@@ -3680,5 +3680,39 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(s.get("id") == "criterion-4" for s in Page(scorecard).find("select")), 1)
 
 
+    def test_practice_collection_links_use_existing_localized_destinations(self):
+        layout = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
+        read_branch = 'href="{{ base }}read/{{ locale }}/{{ key }}.html"'
+        guide_branch = 'href="{{ base }}{{ row.guide }}{{ calculator_suffix }}.html"'
+        localized_link = ' hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>'
+        self.assertIn('{% elsif site.data.reading_notes[key] %}\n<a ' + read_branch + localized_link, layout)
+        self.assertIn('{% elsif row.guide %}\n<a ' + guide_branch + localized_link, layout)
+        self.assertIn('href="{{ base }}collections-{{ locale }}.html#{{ key }}"', layout)
+        self.assertIn('{{ calculator_suffix }}.html#calculator', layout)
+        rows = json.loads((ROOT / "_data/collection_index.json").read_text(encoding="utf-8"))
+        notes = json.loads((ROOT / "_data/reading_notes.json").read_text(encoding="utf-8"))
+        topics = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
+        keys = [key for bucket in topics.values() for key in bucket["items"]]
+        self.assertCountEqual(keys, [row["id"] for row in rows])
+        self.assertEqual(len(keys), 60)
+        for row in rows:
+            key = row["id"]
+            for locale in ("en", "pt", "es", "fr", "de"):
+                with self.subTest(key=key, locale=locale):
+                    suffix = "" if locale == "en" else "-" + locale
+                    if row.get("calculator"):
+                        continue
+                    if key in notes:
+                        dest = ROOT / f"read/{locale}/{key}.html"
+                        text = dest.read_text(encoding="utf-8")
+                        self.assertTrue(notes[key][locale])
+                        self.assertIn(f"locale: {locale}\n", text)
+                        self.assertIn(f"entry_key: {key}\n", text)
+                    else:
+                        dest = ROOT / f'{row["guide"]}{suffix}.html'
+                        text = dest.read_text(encoding="utf-8")
+                        self.assertEqual(Page(text).find("html")[0]["lang"], guides.UI[locale]["lang"])
+
+
 if __name__=='__main__':
     unittest.main()
