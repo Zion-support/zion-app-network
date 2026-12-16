@@ -1766,6 +1766,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 handoff = target.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual(sum(a['href'].endswith('#report') for a in Page(handoff).find('a')), 1)
 
+    def test_recent_clusters_open_the_local_agriculture_and_telecom_guides(self):
+        agriculture = json.loads((ROOT / '_data/agriculture111.json').read_text(encoding='utf-8'))
+        agriculture_routes = {item['key']: item for item in agriculture['locales']}
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source_suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                target_suffix = '' if locale == 'en' else '-' + locale
+                source = ROOT / f'app-network-q4-2026-recent-clusters{source_suffix}.html'
+                page = Page(source.read_text(encoding='utf-8'))
+                lang = guides.UI[locale]['lang']
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                telecom = f'app-network-batch112-oct07{target_suffix}.html'
+                farming = f'app-network-batch111-oct07{target_suffix}.html'
+                self.assertEqual(agriculture_routes[locale]['hub'], '/zion-app-network/' + farming)
+                self.assertEqual(agriculture_routes[locale]['lang'], lang)
+                self.assertIn(f'locale: {locale}', (ROOT / farming).read_text(encoding='utf-8'))
+                self.assertEqual(Page((ROOT / telecom).read_text(encoding='utf-8')).find('html')[0]['lang'], lang)
+                links = [a for a in page.find('a') if any(f'app-network-batch{n}-oct07' in a['href'] for n in (111, 112))]
+                targets = [telecom] * 3 + [farming]
+                self.assertEqual([a['href'] for a in links],
+                                 [f'{guides.ORIGIN}/zion-app-network/{filename}' for filename in targets])
+                if locale != 'en':
+                    self.assertEqual([a['hreflang'] for a in links], [lang] * 4)
+
     def test_network_home_start_discovery_opens_the_local_questionnaire(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
         overview = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
