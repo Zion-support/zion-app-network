@@ -375,7 +375,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.count('id="logistics-shift-handoff" tabindex="-1"'), 1)
                 source = target.split('id="logistics-shift-handoff"', 1)[1].split("</section>", 1)[0]
                 self.assertIn("L-204", source)
-                self.assertEqual(len(Page(source).find("table")), 1)
+                parsed = Page(source)
+                self.assertEqual(len(parsed.find("table")), 1)
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else f"-{locale}"
+                guide_suffix = "-pt-br" if locale == "pt" else suffix
+                prefix = f"/{locale}" if locale != "en" else ""
+                self.assertEqual(parsed.find("a"), [
+                    {"href": prefix + "/logistics-ai-suite/", "hreflang": lang},
+                    {"href": f"/zion-app-network/form-builder-planning-guide{guide_suffix}.html", "hreflang": lang},
+                    {"href": f"/zion-app-network/practice/field{suffix}.html#batch74-oct04", "hreflang": lang},
+                ])
+                workbook = (ROOT / f"practice/field{suffix}.html").read_text(encoding="utf-8")
+                self.assertIn(f"locale: {locale}", workbook)
+                self.assertIn("topic: field", workbook)
+                self.assertIn('<article id="{{ key }}" tabindex="-1"', layout)
 
 
     def test_support_cost_per_resolution_question_opens_local_pilot_unit_cost(self):
