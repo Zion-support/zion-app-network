@@ -36,6 +36,13 @@
       "es": "El borrador dice «sustituido». El informe firmado del lector S7 dice «limpio, falta repetir la prueba». Mantén abierto el caso y asigna la prueba al equipo local.",
       "fr": "Le brouillon indique « remplacé ». Le rapport signé du lecteur S7 indique « nettoyé, nouveau test en attente ». Gardez le ticket ouvert et confiez le test à l’équipe locale.",
       "de": "Im Entwurf steht „ersetzt“. Im unterschriebenen Bericht für Scanner S7 steht „gereinigt, Nachtest offen“. Lassen Sie das Ticket offen und beauftragen Sie das Team vor Ort mit dem Test."
+    },
+    "pendingTestLabel": {
+      "en": "See how to record a test that is still pending",
+      "pt": "Veja como registrar um teste que ainda está pendente",
+      "es": "Vea cómo registrar una prueba que sigue pendiente",
+      "fr": "Voyez comment consigner un test encore en attente",
+      "de": "Lesen Sie, wie ein noch ausstehender Test dokumentiert wird"
     }
   },
   "dispatch": {
