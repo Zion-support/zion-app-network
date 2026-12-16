@@ -83,7 +83,7 @@
             },
             {
               "name": "Plan infrastructure growth",
-              "description": "Starting with 50 VMs, 20 TB and 10 Gbit/s at 25% growth, year three needs about 98 VMs, 44 TB and 17 Gbit/s.",
+              "description": "In this fictional example, start with 50 VMs, 20 TB of storage and 10 Gbit/s of bandwidth. Enter 25% annual VM growth; the planner compounds storage at 30% and bandwidth at 20%. After three years: about 98 VMs, 44 TB and 17 Gbit/s.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "en"
@@ -262,7 +262,7 @@
             },
             {
               "name": "Planeje o crescimento da infraestrutura",
-              "description": "Partindo de 50 máquinas virtuais, 20 TB e 10 Gbit/s, com crescimento de 25%, o terceiro ano exige cerca de 98 máquinas, 44 TB e 17 Gbit/s.",
+              "description": "Neste exemplo fictício, comece com 50 máquinas virtuais, 20 TB de armazenamento e 10 Gbit/s de banda. Informe 25% de crescimento anual das máquinas virtuais; a calculadora aplica taxas anuais de 30% ao armazenamento e 20% à banda. Com crescimento composto, são cerca de 98 máquinas, 44 TB e 17 Gbit/s após três anos.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/pt/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "pt"
@@ -441,7 +441,7 @@
             },
             {
               "name": "Planifica el crecimiento de la infraestructura",
-              "description": "Con 50 máquinas virtuales, 20 TB, 10 Gbit/s y un crecimiento del 25 %, el tercer año requiere unas 98 máquinas, 44 TB y 17 Gbit/s.",
+              "description": "En este ejemplo ficticio, parte de 50 máquinas virtuales, 20 TB de almacenamiento y 10 Gbit/s de ancho de banda. Introduce un 25 % de crecimiento anual para las máquinas virtuales; la calculadora aplica un 30 % al almacenamiento y un 20 % al ancho de banda. Con crecimiento compuesto, al cabo de tres años se necesitan unas 98 máquinas, 44 TB y 17 Gbit/s.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/es/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "es"
@@ -620,7 +620,7 @@
             },
             {
               "name": "Planifier la capacité informatique",
-              "description": "Avec 50 machines virtuelles, 20 To, 10 Gbit/s et 25 % de croissance, il faut environ 98 machines, 44 To et 17 Gbit/s la troisième année.",
+              "description": "Dans cet exemple fictif, partez de 50 machines virtuelles, 20 To de stockage et 10 Gbit/s de bande passante. Saisissez 25 % de croissance annuelle pour les machines virtuelles ; le calculateur applique 30 % au stockage et 20 % à la bande passante. En croissance composée, cela donne environ 98 machines, 44 To et 17 Gbit/s après trois ans.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/fr/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "fr"
@@ -799,7 +799,7 @@
             },
             {
               "name": "IT-Kapazität planen",
-              "description": "Bei 50 virtuellen Maschinen, 20 TB, 10 Gbit/s und 25 % Wachstum ergibt sich für Jahr drei ein Bedarf von rund 98 Maschinen, 44 TB und 17 Gbit/s.",
+              "description": "Dieses fiktive Beispiel beginnt mit 50 virtuellen Maschinen, 20 TB Speicher und 10 Gbit/s Bandbreite. Geben Sie 25 % jährliches Wachstum für virtuelle Maschinen ein. Der Rechner setzt 30 % für Speicher und 20 % für Bandbreite an. Da das Wachstum jeweils auf dem Vorjahr aufbaut, ergibt das nach drei Jahren rund 98 Maschinen, 44 TB und 17 Gbit/s.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/de/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "de"
