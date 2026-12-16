@@ -327,7 +327,13 @@ class LocalizedGuideTests(unittest.TestCase):
                                    "aria-labelledby": "review-handoff-title"}])
                 source = html.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
                 self.assertIn(guides.comparison_table(table), source)
-                self.assertEqual(len(Page(source).find("article")), 3)
+                self.assertEqual(len(Page(source).find("article")), 4)
+                href = f"{guides.ORIGIN}/zion-app-network/cases-{locale}.html#dispatch"
+                self.assertEqual([a for a in Page(source).find("a") if a["href"].endswith("#dispatch")],
+                                 [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
+                self.assertEqual([a["href"] for a in page.find("a")].count(href), 1)
+                self.assertEqual(model["resources"][-1]["href"], href)
+                self.assertTrue(model["resources"][-1]["linkLabel"].strip())
                 self.assertIn('href="#review-handoff"', html)
 
 
