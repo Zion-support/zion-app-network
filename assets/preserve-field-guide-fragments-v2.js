@@ -23,10 +23,16 @@
     }
   }
 
-  const allowed = new Set(sectionId === 'discovery-scope-example' ? [
-    '#discovery-scope-example', '#pilot-acceptance-example', '#pilot-unit-cost-example',
-    '#pilot-absolute-stop', '#pilot-readiness-gap', '#pilot-privacy-title',
-  ] : ['#' + sectionId]);
+  const additionalSections = {
+    'discovery-scope-example': [
+      'pilot-acceptance-example', 'pilot-unit-cost-example',
+      'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title',
+    ],
+    'equipment-destination-example': [
+      'equipment-availability-example', 'equipment-purchase-lot',
+    ],
+  };
+  const allowed = new Set([sectionId, ...(additionalSections[sectionId] || [])].map(id => '#' + id));
   function syncLanguageLinks() {
     const { hash } = window.location;
     const section = allowed.has(hash) && document.getElementById(hash.slice(1)) ? hash : '';
