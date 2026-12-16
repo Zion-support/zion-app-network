@@ -3756,5 +3756,28 @@ class LocalizedGuideTests(unittest.TestCase):
             self.assertTrue(all(guides.UI[locale][key] for key in ("contents", "example", "resources")))
 
 
+    def test_completion_pack_distinguishes_idle_check_from_load_acceptance(self):
+        locales = {
+            "en": ("", "not run", "acceptance pending"),
+            "pt": ("-pt-br", "não executado", "aceite pendente"),
+            "es": ("-es", "no realizada", "aceptación pendiente"),
+            "fr": ("-fr", "non effectué", "validation en attente"),
+            "de": ("-de", "nicht durchgeführt", "Abnahme bleibt offen"),
+        }
+        for locale, (suffix, missing, pending) in locales.items():
+            with self.subTest(locale=locale):
+                text = (ROOT / f"field-service-completion-pack-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(text)
+                self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([a for a in page.find("section") if a.get("id") == "representative-test"],
+                                 [{"class": "card", "id": "representative-test", "tabindex": "-1", "aria-labelledby": "representative-test-title"}])
+                example = text.split('id="representative-test"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(sum(a.get("id") == "representative-test-title" for a in Page(example).find("h2")), 1)
+                self.assertEqual(len(Page(example).find("li")), 2)
+                self.assertIn(missing, example)
+                self.assertIn(pending, example)
+                self.assertEqual(sum(a.get("id") == "report" for a in page.find("section")), 1)
+
+
 if __name__=='__main__':
     unittest.main()
