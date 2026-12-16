@@ -34,9 +34,10 @@
 <p class="scope">Estimates stay in this browser. Confirm the scope and purchase order separately before dispatching a team or ordering parts.</p>
 <p class="scope"><a href="/zion-app-network/practice/costs-en.html#batch73-oct03" hreflang="en">Return to the practice question</a></p>
 <details class="answer"><summary>Delivery takes five days and usage is three units a day. How much stock covers the wait?</summary><p>Fifteen units before any safety buffer.</p></details>
-<section class="workbench" id="returns" aria-labelledby="returns-title">
+<section class="workbench" id="returns" tabindex="-1" aria-labelledby="returns-title">
 <div class="sample"><h2 id="returns-title">Reconcile equipment returns</h2><p>A booth received ten items. Eight came back to the depot and two were transferred to another booth with a receipt. All ten are accounted for, but only eight came back into stock. Change the number of transfers to one to see what needs checking.</p>
-<p><a href="/zion-app-network/asset-return-verification-guide.html#rental-kit">Check the rental-kit accessories</a></p></div>
+<p><a href="/zion-app-network/asset-return-verification-guide.html#rental-kit" hreflang="en">Check the rental-kit accessories</a></p>
+<p>A balanced count records the location of the items, not whether they are ready to reuse. Check condition and any missing accessories separately.</p></div>
 <div class="controls" hidden data-calculator="returns">
 <h2>Change the figures</h2><div class="values"><label>Items sent<input type="number" id="r0" inputmode="numeric" required min="0" max="99999" step="1" value="10"></label><label>Returned to depot<input type="number" id="r1" inputmode="numeric" required min="0" max="99999" step="1" value="8"></label><label>Verified transfers<input type="number" id="r2" inputmode="numeric" required min="0" max="99999" step="1" value="2"></label></div>
 <div class="reading"><output for="r0 r1 r2" aria-label="Result" data-metric="Items accounted for · {n}" data-zero="All items are accounted for. Inspect their condition before reuse." data-positive="The records show {d} extra. Check for duplicate entries." data-negative="Still unaccounted for · {d}. Check the receipts before recording a loss." data-error="Enter whole numbers from 0 to 99,999." aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
