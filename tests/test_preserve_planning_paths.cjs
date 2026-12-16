@@ -224,3 +224,79 @@ test('Return guide enhancement exits without touching non-opted-in pages', () =>
     window: { addEventListener() { assert.fail('unexpected handler'); } },
   });
 });
+
+
+const readerScript = fs.readFileSync(path.join(root, 'assets/preserve-reader-sections-v1.js'), 'utf8');
+const readerLayout = fs.readFileSync(path.join(root, '_layouts/collection_reader.html'), 'utf8');
+const readerLocales = ['en', 'pt', 'es', 'fr', 'de'];
+const readerSlug = 'batch48-sept26.html';
+const readerHref = (locale) => '/zion-app-network/read/' + locale + '/' + readerSlug;
+
+for (const locale of readerLocales) {
+  test(`Reader ${locale} preserves example and project sections only`, () => {
+    const page = fs.readFileSync(path.join(root, 'read', locale, readerSlug), 'utf8');
+    assert.ok(page.includes(`layout: collection_reader\nlocale: ${locale}\nentry_key: batch48-sept26`));
+    assert.ok(readerLayout.includes('src="{{ base }}assets/preserve-reader-sections-v1.js"'));
+    const nav = readerLayout.split(' data-preserve-reader-sections', 2)[1].split('</nav>', 1)[0];
+    assert.ok(nav.includes('href="{{ base }}read/{{ c }}/{{ row.id }}.html"'));
+    assert.ok(readerLayout.includes('<link rel="canonical" href="{{ url }}">'));
+    const valid = new Set(['example', 'projects']);
+    for (const id of valid) assert.ok(readerLayout.includes(`id="${id}" tabindex="-1"`));
+    const makeLink = (href) => ({
+      href,
+      getAttribute(name) { assert.equal(name, 'href'); return this.href; },
+      setAttribute(name, next) { assert.equal(name, 'href'); this.href = next; },
+    });
+    const links = readerLocales.map((code) => makeLink(readerHref(code)));
+    const extras = [
+      makeLink('https://example.org' + readerHref('en')),
+      makeLink(readerHref('fr') + '?other=1'),
+      makeLink(readerHref('es') + '#existing'),
+      makeLink('/zion-app-network/read/pt/batch51-sept26.html'),
+    ];
+    const untouched = extras.map((link) => link.href);
+    const handlers = new Map();
+    const window = {
+      location: { hash: '#example', pathname: readerHref(locale), search: '?private=1' },
+      addEventListener(name, fn) { handlers.set(name, fn); },
+    };
+    vm.runInNewContext(readerScript, {
+      window,
+      document: {
+        querySelector(query) {
+          assert.equal(query, 'nav[data-preserve-reader-sections]');
+          return { querySelectorAll(query) {
+            assert.equal(query, 'a[hreflang][href]');
+            return [...links, ...extras];
+          } };
+        },
+        getElementById(id) { return valid.has(id) ? {} : null; },
+      },
+    });
+    const check = (expected) => {
+      assert.deepEqual(links.map((link) => link.href), readerLocales.map((code) => readerHref(code) + expected));
+      assert.deepEqual(extras.map((link) => link.href), untouched);
+    };
+    check('#example');
+    handlers.get('pageshow')();
+    check('#example');
+    window.location.hash = '#projects';
+    handlers.get('hashchange')();
+    check('#projects');
+    valid.delete('projects');
+    handlers.get('pageshow')();
+    check('');
+    for (const hash of ['', '#main', '#example-title', '#%65xample', '#projects-more']) {
+      window.location.hash = hash;
+      handlers.get('hashchange')();
+      check('');
+    }
+  });
+}
+
+test('Reader enhancement exits without touching unrelated routes', () => {
+  vm.runInNewContext(readerScript, {
+    document: { querySelector() { return {}; } },
+    window: { location: { pathname: '/pt/discovery/' }, addEventListener() { assert.fail('unexpected handler'); } },
+  });
+});

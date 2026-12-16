@@ -24,6 +24,7 @@
 <meta property="og:title" content="{{ title | escape }}"><meta property="og:description" content="{{ note | escape }}"><meta property="og:url" content="{{ url }}">
 <link rel="stylesheet" href="{{ base }}assets/network-guides.css">
 <link rel="stylesheet" href="{{ base }}assets/collection-reader.css">
+<script defer src="{{ base }}assets/preserve-reader-sections-v1.js"></script>
 </head><body>
 <a class="skip" href="#main">{{ ui.skip | escape }}</a>
 <header><div class="wrap top"><a class="brand" href="/{{ code }}/">Zion Tech Group</a>
@@ -31,7 +32,7 @@
 <a href="{{ base }}collections-{{ code }}.html#{{ row.id }}">{{ labels.ui.back | escape }}</a>
 <a href="{% unless code == 'en' %}/{{ code }}{% endunless %}/apps-network/">{{ ui.catalog | escape }}</a>
 <a href="{% unless code == 'pt' %}/{{ code }}{% endunless %}/discovery/#dq">{{ ui.discovery | escape }}</a></nav></div>
-<nav class="wrap languages" aria-label="{{ ui.languages | escape }}">
+<nav class="wrap languages" data-preserve-reader-sections aria-label="{{ ui.languages | escape }}">
 {% for c in codes %}{% assign language = site.data.guide-ui[c] %}
 <a href="{{ base }}read/{{ c }}/{{ row.id }}.html" lang="{{ language.lang }}" hreflang="{{ language.lang }}"{% if c == code %} aria-current="page"{% endif %}>{{ language.name }}</a>
 {% endfor %}</nav></header>
