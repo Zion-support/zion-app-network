@@ -2346,6 +2346,31 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(hrefs.count(directory), 1)
                     self.assertNotIn(guides_page, hrefs)
 
+    def test_quote_readiness_shows_how_to_handle_conflicting_deadlines(self):
+        copy = {
+            'en': ('Tuesday', 'Wednesday', 'time zone', 'internal target'),
+            'pt': ('terça-feira', 'quarta-feira', 'fuso horário', 'meta interna'),
+            'es': ('martes', 'miércoles', 'zona horaria', 'meta interna'),
+            'fr': ('mardi', 'mercredi', 'fuseau horaire', 'objectif interne'),
+            'de': ('Dienstag', 'Mittwoch', 'Zeitzone', 'internes Ziel'),
+        }
+        for locale, (earlier, later, timezone, internal_target) in copy.items():
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                page = (ROOT / f'field-quote-readiness-2026{suffix}.html').read_text(encoding='utf-8')
+                self.assertEqual(Page(page).find('html')[0]['lang'], guides.UI[locale]['lang'])
+                target = '<section class="card" aria-labelledby="quote-deadline-conflict-title">'
+                self.assertEqual(page.count(target), 1)
+                self.assertLess(page.index('id="quote-volume-estimate-title"'), page.index(target))
+                self.assertLess(page.index(target), page.index('id="calculate"'))
+                text = page.split(target, 1)[1].split('</section>', 1)[0]
+                example = Page(text)
+                self.assertEqual(example.find('h2'), [{'id': 'quote-deadline-conflict-title'}])
+                self.assertEqual(len(example.find('p')), 2)
+                self.assertEqual(example.find('a') + example.find('input') + example.find('button'), [])
+                for phrase in (earlier, later, timezone, internal_target):
+                    self.assertIn(phrase, text)
+
     def test_quote_evidence_separates_estimated_volume_from_written_minimum(self):
         copy = {
             'en': ('an estimate is not a minimum order', 'confirmed in writing'),
