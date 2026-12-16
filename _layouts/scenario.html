@@ -53,7 +53,7 @@
 </div>
 <section class="lab-more"><h2>{{ t.more | escape }}</h2>
 <nav>{% for id in row.links %}{% assign other = lab.projects[id] %}
-<a href="{{ base }}lab/{{ c }}/{{ id }}.html">{{ other.titles[c] | escape }} →</a>{% endfor %}</nav>
+<a href="{{ base }}lab/{{ c }}/{{ id }}.html{% if row.compare.slug == id %}#task-example{% endif %}">{% if row.compare.slug == id %}{{ row.compare.labels[c] | escape }}{% else %}{{ other.titles[c] | escape }}{% endif %} →</a>{% endfor %}</nav>
 </section></main>
 <footer><div class="wrap"><nav>
 <a href="{{ base }}projects-{{ c }}.html#p-{{ slug }}">{{ finder.title | escape }}</a>
