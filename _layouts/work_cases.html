@@ -45,6 +45,10 @@
 {% assign return_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign return_suffix = '' %}{% elsif c == 'pt' %}{% assign return_suffix = '-pt-br' %}{% endif %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 <div class="card-links"><a href="{{ base }}asset-return-verification-guide{{ return_suffix }}.html#verify-return" hreflang="{{ ui.lang }}">{{ story.verifyReturnLabel[c] | escape }}</a></div>
+{% elsif pair[0] == 'restore' %}
+{% assign recovery_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign recovery_suffix = '' %}{% elsif c == 'pt' %}{% assign recovery_suffix = '-pt-br' %}{% endif %}
+<p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
+<div class="card-links"><a href="{{ base }}app-network-batch77-oct04{{ recovery_suffix }}.html#reliability" hreflang="{{ ui.lang }}">{{ story.recoveryEvidenceLabel[c] | escape }}</a></div>
 {% endif %}
 <div class="card-links"><a href="#main">↑ {{ ui.contents | escape }}</a></div>
 </section>{% endfor %}

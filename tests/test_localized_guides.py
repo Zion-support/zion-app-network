@@ -4139,5 +4139,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "verify-return" for a in page.find("section")), 1)
 
 
+    def test_recovery_drill_distinguishes_restart_from_complete_restoration(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        self.assertIn("{% elsif pair[0] == 'restore' %}", layout)
+        self.assertIn('app-network-batch77-oct04{{ recovery_suffix }}.html#reliability" hreflang="{{ ui.lang }}"', layout)
+        self.assertIn("{{ story.recoveryEvidenceLabel[c] | escape }}", layout)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        restore = cases["restore"]
+        self.assertEqual(len(restore["steps"]), 3)
+        self.assertEqual(set(restore["recoveryEvidenceLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(restore["recoveryEvidenceLabel"].values())), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                for number in ("20", "8", "500"):
+                    self.assertRegex(restore["result"][locale], rf"\b{number}\b")
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                guide = Page((ROOT / f"app-network-batch77-oct04{suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(guide.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual(sum(a.get("id") == "reliability" for a in guide.find("section")), 1)
+
+
 if __name__=='__main__':
     unittest.main()
