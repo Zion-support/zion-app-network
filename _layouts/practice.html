@@ -93,6 +93,10 @@
 {% assign change_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign change_suffix = '' %}{% elsif locale == 'pt' %}{% assign change_suffix = '-pt-br' %}{% endif %}
 <a href="{{ base }}app-network-batch57-sept27{{ change_suffix }}.html#controlled-change" hreflang="{{ common.lang }}">{{ ui.compareChange | escape }}</a>
 {% endif %}
+{% if key == 'sept25-batch31' %}
+{% assign unit_cost_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign unit_cost_suffix = '' %}{% elsif locale == 'pt' %}{% assign unit_cost_suffix = '-pt-br' %}{% endif %}
+<a href="{{ base }}app-to-pilot-paths-2026{{ unit_cost_suffix }}.html#pilot-unit-cost-example" hreflang="{{ common.lang }}">{{ ui.compareCorrectResult | escape }}</a>
+{% endif %}
 <a href="{{ base }}collections-{{ locale }}.html#{{ key }}">{{ ui.back | escape }}</a>
 {% if following %}<a href="#{{ following }}">{{ ui.next | escape }} →</a>{% else %}
 <a href="#score" data-interactive hidden>{{ ui.finish | escape }} ↑</a>{% endif %}
