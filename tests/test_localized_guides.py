@@ -1718,6 +1718,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 for anchor in ('rack-readiness-title', 'checklist-title'):
                     self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == anchor], [anchor])
 
+    def test_network_home_start_discovery_opens_the_local_questionnaire(self):
+        data = json.loads((ROOT / '_data/network-home.json').read_text())
+        overview = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
+                    'fr': '/fr/discovery/', 'de': '/de/discovery/'}
+        for language in data['languages']:
+            locale = language['code']
+            with self.subTest(locale=locale):
+                page = (ROOT / language['file']).read_text()
+                hero = page.split('id="network-start-here"', 1)[1].split('</section>', 1)[0]
+                banner = page.split('class="section discovery-banner"', 1)[1].split('</section>', 1)[0]
+                for block in (hero, banner):
+                    discovery = [a['href'] for a in Page(block).find('a') if '/discovery/' in a['href']]
+                    self.assertEqual(discovery, [overview[locale] + '#dq'])
+                header = page.split('<header', 1)[1].split('</header>', 1)[0]
+                discovery = [a['href'] for a in Page(header).find('a') if '/discovery/' in a['href']]
+                self.assertEqual(discovery, [overview[locale]])
+
     def test_network_entrance_names_the_general_app_verification_guide(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
         expected = {
