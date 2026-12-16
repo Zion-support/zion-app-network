@@ -4307,6 +4307,34 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertEqual(Page(text).find("html")[0]["lang"], guides.UI[locale]["lang"])
 
 
+    def test_supplier_delivery_reader_links_to_local_delay_without_replacing_calculator(self):
+        key = "batch67-sept27"
+        notes = json.loads((ROOT / "_data/reading_notes.json").read_text(encoding="utf-8"))[key]
+        rows = json.loads((ROOT / "_data/collection_index.json").read_text(encoding="utf-8"))
+        row = next(item for item in rows if item["id"] == key)
+        self.assertEqual(row["calculator"], "delay")
+        self.assertEqual(len(row["projects"]), 8)
+        self.assertEqual(row["next"], "batch73-oct03")
+        self.assertEqual(next(item["id"] for item in rows if item["next"] == key), "sept25-revops")
+        layout = (ROOT / "_layouts/collection_reader.html").read_text(encoding="utf-8")
+        marker = "{% if row.id == 'batch67-sept27' %}"
+        self.assertEqual(layout.count(marker), 1)
+        block = layout.split(marker, 1)[1].split("{% endcapture %}", 1)[1].split("{% endif %}", 1)[0]
+        self.assertIn('app-network-batch67-sept27{{ delay_suffix }}.html#v0" hreflang="{{ ui.lang }}"', block)
+        self.assertIn("{{ labels.ui.button | escape }} · {{ labels.delay.label | escape }}", block)
+        self.assertIn('practice/{{ problem.topic }}-{{ code }}.html#{{ row.id }}', layout)
+        self.assertEqual(set(notes), set(guides.LOCALES))
+        self.assertEqual(len(set(notes.values())), 5)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source = (ROOT / f"read/{locale}/{key}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: collection_reader\nlocale: {locale}\nentry_key: {key}\n", source)
+                suffix = "" if locale == "en" else "-" + locale
+                calc = Page((ROOT / f"app-network-{key}{suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(calc.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([tag for tag, attrs in calc.tags if attrs.get("id") == "v0"], ["input"])
+
+
     def test_collection_reader_contents_links_have_unique_focusable_targets(self):
         layout = (ROOT / "_layouts/collection_reader.html").read_text(encoding="utf-8")
         self.assertIn('class="guide-contents" aria-label="{{ ui.contents | escape }}"', layout)

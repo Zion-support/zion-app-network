@@ -48,6 +48,10 @@
 <h2 id="example-title">{{ example.question | escape }}</h2></div><div><p>{{ example.answer | escape }}</p>
 {% assign problem = site.data.practice_cases[row.id] %}
 <a href="{{ base }}practice/{{ problem.topic }}-{{ code }}.html#{{ row.id }}">{{ site.data.practice_ui[code].open | escape }} →</a>
+{% if row.id == 'batch67-sept27' %}
+{% capture delay_suffix %}{% unless code == 'en' %}-{{ code }}{% endunless %}{% endcapture %}
+<p><a href="{{ base }}app-network-batch67-sept27{{ delay_suffix }}.html#v0" hreflang="{{ ui.lang }}">{{ labels.ui.button | escape }} · {{ labels.delay.label | escape }}</a></p>
+{% endif %}
 {% for pair in site.data.sectors %}{% assign sector = pair[1] %}{% if sector.key == row.id %}
 <p><a href="{{ base }}{{ sector.paths[code] }}">{{ sector.title[code] | escape }}</a></p>
 {% endif %}{% endfor %}</div></section>
