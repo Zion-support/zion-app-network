@@ -376,5 +376,12 @@
     "es": "Compara períodos de igual duración y registra las horas de funcionamiento. Una semana laboral más corta puede explicar parte del ahorro.",
     "fr": "Comparez des périodes de même durée et relevez les heures de fonctionnement. Une semaine plus courte peut expliquer une partie du gain.",
     "de": "Vergleichen Sie gleich lange Zeiträume und erfassen Sie Betriebsstunden. Eine kürzere Arbeitswoche kann einen Teil der Einsparung erklären."
+  },
+  "batch67-sept27": {
+    "en": "Record the expected delivery time and the confirmed site-access window separately. If the part will arrive after the visit starts, only begin work that is already authorized and does not need it. Name the owner and the time of the next update.",
+    "pt": "Registre separadamente a previsão de entrega e a janela de acesso confirmada. Se a peça chegar depois do início da visita, só comece atividades já autorizadas que não dependam dela. Defina o responsável e o horário da próxima atualização.",
+    "es": "Anota por separado la hora prevista de entrega y la franja de acceso confirmada. Si la pieza llega después del inicio de la visita, empieza solo las tareas ya autorizadas que no la necesiten. Indica quién informará y cuándo.",
+    "fr": "Notez séparément l’heure de livraison prévue et le créneau d’accès confirmé. Si la pièce arrive après le début de la visite, ne commencez que les travaux déjà autorisés qui n’en dépendent pas. Désignez le responsable et fixez l’heure de la prochaine mise à jour.",
+    "de": "Halten Sie die voraussichtliche Lieferzeit und das bestätigte Zutrittsfenster getrennt fest. Kommt das Teil erst nach Beginn des Termins, starten Sie nur bereits freigegebene Arbeiten, die ohne das Teil möglich sind. Legen Sie die zuständige Person und den Zeitpunkt der nächsten Meldung fest."
   }
 }
