@@ -164,7 +164,7 @@ test('Does not handle an unapproved field guide section', () => {
   });
 });
 
-const returnGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-return-guide.js'), 'utf8');
+const returnGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-return-guide-v2.js'), 'utf8');
 
 for (const suffix of suffixes) {
   test(`Return guide language links retain only known sections from ${suffix || 'English'}`, () => {
@@ -172,8 +172,8 @@ for (const suffix of suffixes) {
     const nav = page.match(/<nav[^>]+data-preserve-return-guide[^>]*>(.*?)<\/nav>/s)[1];
     const original = [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
     assert.deepEqual(original, suffixes.map((s) => `/zion-app-network/asset-return-verification-guide${s}.html`));
-    assert.ok(page.includes('src="/zion-app-network/assets/preserve-return-guide.js"'));
-    const validSections = new Set(['rental-kit', 'verify-return']);
+    assert.ok(page.includes('src="/zion-app-network/assets/preserve-return-guide-v2.js"'));
+    const validSections = new Set(['rental-kit', 'verify-return', 'split-custody']);
     assert.ok([...validSections].every((section) => page.includes(`id="${section}"`)));
     const makeLink = (href) => ({
       href,
@@ -210,7 +210,15 @@ for (const suffix of suffixes) {
     validSections.delete('verify-return');
     handlers.get('pageshow')();
     check('');
-    for (const hash of ['', '#main', '#practice', '#rental-kit-other', '#%72ental-kit']) {
+    window.location.hash = '#split-custody';
+    handlers.get('hashchange')();
+    check('#split-custody');
+    handlers.get('pageshow')();
+    check('#split-custody');
+    validSections.delete('split-custody');
+    handlers.get('pageshow')();
+    check('');
+    for (const hash of ['', '#main', '#practice', '#rental-kit-other', '#split-custody-extra', '#%72ental-kit']) {
       window.location.hash = hash;
       handlers.get('hashchange')();
       check('');
