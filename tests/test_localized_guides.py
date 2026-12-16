@@ -974,7 +974,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), block)
                 page = Page(block)
                 self.assertEqual(page.find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 2)
-                self.assertEqual(len(page.find('a')), 4)
+                expected = [resource[key] for resource in documents['resources'][:2]
+                            for key in ('href', 'source')]
+                case_href = f'/zion-app-network/cases-{locale}.html#review'
+                self.assertEqual([a['href'] for a in page.find('a')], expected + [case_href])
+                self.assertEqual(page.find('a')[-1], {
+                    'href': case_href, 'hreflang': guides.UI[locale]['lang'],
+                })
         self.assertEqual(len(captions), len(guides.LOCALES))
 
     def test_legal_ops_separates_signature_status_from_version_evidence(self):
