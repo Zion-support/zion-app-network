@@ -3420,6 +3420,26 @@ class LocalizedGuideTests(unittest.TestCase):
                     target_href = guides.route(target, locale)
                     self.assertEqual([a['href'] for a in Page(related).find('a')].count(target_href), 1)
 
+    def test_govtech_document_example_keeps_receipt_separate_from_approval(self):
+        model = next(g for g in self.models if g["id"] == "govtech")
+        captions = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source = next(s for s in model["locales"][locale]["sections"] if s["id"] == "services")
+                table = source["table"]
+                captions.add(table["caption"])
+                self.assertEqual([r[0] for r in table["rows"]], ["GV-01", "GV-02"])
+                self.assertTrue(all(len(r) == 3 and all(v.strip() for v in r) for r in table["rows"]))
+                html = guides.render(model, locale, self.models)
+                section = html.split('id="services"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(len(Page(section).find("table")), 1)
+                self.assertIn(guides.comparison_table(table), section)
+                self.assertEqual(len(re.findall(r'<th scope="row">', section)), 2)
+                self.assertIn("#starting-point", section)
+                self.assertFalse(Page(section).find("form"))
+        self.assertEqual(len(captions), len(guides.LOCALES))
+
+
     def test_govtech_services_link_to_localized_intake_planning(self):
         guide = next(g for g in self.models if g['id'] == 'govtech')
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
