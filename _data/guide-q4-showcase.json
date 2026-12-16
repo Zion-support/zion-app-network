@@ -212,6 +212,13 @@
               "language": "en"
             },
             {
+              "name": "Check whether an edge model keeps up with the readings",
+              "description": "In this fictional case, readings arrive every 60 seconds but each computation takes 75. Compare the accumulated delay before choosing a deployment model.",
+              "href": "/zion-app-network/cases-en.html#station",
+              "linkLabel": "Open the remote weather station example",
+              "language": "en"
+            },
+            {
               "name": "Zion DevOps Automation",
               "href": "https://ziontechgroup.com/zion-devops-automation/",
               "description": "Map build, release and operating tasks to their owners, approval points and rollback plans. Evaluate a workflow before enabling it in a shared environment.",
@@ -555,6 +562,13 @@
               "href": "https://ziontechgroup.com/ai-edge-deployer/",
               "description": "Página de referência para implantação na borda. Levante compatibilidade dos dispositivos, versão do modelo, verificações de aceitação e requisitos de reversão antes de acordar um teste de implantação.",
               "language": "en"
+            },
+            {
+              "name": "Confira se o modelo de borda acompanha as leituras",
+              "description": "Neste caso fictício, chega uma leitura a cada 60 segundos, mas cada cálculo leva 75. Confira o atraso acumulado antes de escolher o modelo para implantação.",
+              "href": "/zion-app-network/cases-pt.html#station",
+              "linkLabel": "Abrir o exemplo da estação meteorológica remota",
+              "language": "pt"
             },
             {
               "name": "Zion DevOps Automation",
@@ -902,6 +916,13 @@
               "language": "en"
             },
             {
+              "name": "Compruebe si el modelo local procesa las lecturas a tiempo",
+              "description": "En este caso ficticio llega una lectura cada 60 segundos, pero cada cálculo tarda 75. Compruebe el retraso acumulado antes de elegir el modelo que se va a desplegar.",
+              "href": "/zion-app-network/cases-es.html#station",
+              "linkLabel": "Abrir el ejemplo de la estación meteorológica remota",
+              "language": "es"
+            },
+            {
               "name": "Zion DevOps Automation",
               "href": "https://ziontechgroup.com/zion-devops-automation/",
               "description": "Relacione las tareas de compilación, publicación y operación con sus responsables, aprobaciones y planes de reversión. Evalúe el flujo antes de activarlo en un entorno compartido.",
@@ -1247,6 +1268,13 @@
               "language": "en"
             },
             {
+              "name": "Vérifier si le modèle en périphérie suit le rythme des relevés",
+              "description": "Dans ce cas fictif, un relevé arrive toutes les 60 secondes, mais chaque calcul en prend 75. Vérifiez le retard cumulé avant de choisir le modèle à déployer.",
+              "href": "/zion-app-network/cases-fr.html#station",
+              "linkLabel": "Ouvrir l’exemple de la station météo isolée",
+              "language": "fr"
+            },
+            {
               "name": "Zion DevOps Automation",
               "href": "https://ziontechgroup.com/zion-devops-automation/",
               "description": "Associez les tâches de compilation, de publication et d’exploitation à leurs responsables, validations et plans de retour arrière. Évaluez le processus avant de l’activer dans un environnement partagé.",
@@ -1590,6 +1618,13 @@
               "href": "https://ziontechgroup.com/ai-edge-deployer/",
               "description": "Referenz zur Planung einer Edge-Bereitstellung. Erfassen Sie Gerätekompatibilität, Modellversion, Abnahmeprüfungen und Rücksetzanforderungen, bevor Sie einen Bereitstellungstest vereinbaren.",
               "language": "en"
+            },
+            {
+              "name": "Prüfen, ob das Edge-Modell mit den Messwerten Schritt hält",
+              "description": "In diesem fiktiven Fall kommt alle 60 Sekunden ein Messwert, die Berechnung dauert aber jeweils 75 Sekunden. Prüfen Sie den entstehenden Rückstand, bevor Sie das Modell für den Einsatz wählen.",
+              "href": "/zion-app-network/cases-de.html#station",
+              "linkLabel": "Beispiel der entfernten Wetterstation öffnen",
+              "language": "de"
             },
             {
               "name": "Zion DevOps Automation",
