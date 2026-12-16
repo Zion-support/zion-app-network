@@ -1579,6 +1579,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 related = f'field-documentation-readiness{suffix}.html'
                 block = page.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
                 self.assertEqual(Page(block).find('a'), [
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#representative-test', 'hreflang': lang},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#departure-example-title', 'hreflang': lang},
                     {'href': f'app-network-start-here-2026{suffix}.html#operational-evidence-step', 'hreflang': lang},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
@@ -1994,6 +1995,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
                 self.assertEqual(Page(closure).find('a'), [
+                    {'href': report_name + '#representative-test', 'hreflang': lang},
                     {'href': report_name + '#departure-example-title', 'hreflang': lang},
                     {'href': f'app-network-start-here-2026{suffix}.html#operational-evidence-step', 'hreflang': lang},
                     {'href': report_name + '#report', 'hreflang': lang},
@@ -3754,6 +3756,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == f"{name}-title" for a in page.find("h2")), 1)
         for locale in ("en", "pt", "es", "fr", "de"):
             self.assertTrue(all(guides.UI[locale][key] for key in ("contents", "example", "resources")))
+
+
+    def test_evidence_criterion_links_directly_to_the_local_representative_test(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                checklist = (ROOT / f"app-network-operations-evidence-checklist-2026{suffix}.html").read_text(encoding="utf-8")
+                name = f"field-service-completion-pack-2026{suffix}.html"
+                rule = checklist.split('id="before-closure"', 1)[1].split("<ul><li>", 1)[1].split("</li>", 1)[0]
+                self.assertEqual(Page(rule).find("a"), [{"href": name + "#representative-test", "hreflang": lang}])
+                opened = Page((ROOT / name).read_text(encoding="utf-8"))
+                self.assertEqual(opened.find("html")[0]["lang"], lang)
+                self.assertEqual(sum(a.get("id") == "representative-test" and a.get("tabindex") == "-1"
+                                     for a in opened.find("section")), 1)
 
 
     def test_completion_pack_distinguishes_idle_check_from_load_acceptance(self):
