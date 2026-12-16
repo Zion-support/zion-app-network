@@ -3333,13 +3333,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 snippet = html.split('<div class="card"><h3 id="transcript-review" tabindex="-1">🗣️', 1)[1].split("</div>", 1)[0]
                 href = f"/zion-app-network/cases-{locale}.html#voice"
                 lang = guides.UI[locale]["lang"]
-                self.assertEqual([a["href"] for a in Page(snippet).find("a")], [
+                support = f"app-network-ai-customer-support-2026{suffix}.html"
+                support_checklist = f"{support}#support-handoff"
+                support_example = f"{support}#support-handoff-worked-example"
+                links = Page(snippet).find("a")
+                self.assertEqual([a["href"] for a in links], [
                     "https://ziontechgroup.com/ai-voice-omnichannel/",
                     "https://github.com/Zion-support/zion-ai-voice-omnichannel",
                     href,
+                    support_checklist,
+                    support_example,
                 ])
-                self.assertEqual([a for a in Page(snippet).find("a") if a["href"] == href],
-                                 [{"href": href, "hreflang": lang}])
+                self.assertEqual(links[2:], [
+                    {"href": href, "hreflang": lang},
+                    {"class": "support-handoff-return", "href": support_checklist, "hreflang": lang},
+                    {"class": "support-handoff-example-link", "href": support_example, "hreflang": lang},
+                ])
+                support_page = Page((ROOT / support).read_text(encoding="utf-8"))
+                self.assertEqual(support_page.find("html")[0]["lang"], lang)
+                self.assertEqual([h for h in support_page.find("h3") if h.get("id") == "support-handoff-worked-example"],
+                                 [{"id": "support-handoff-worked-example", "tabindex": "-1"}])
                 self.assertEqual(Page(html).find("html")[0]["lang"], lang)
                 self.assertEqual([a["href"] for a in Page(html).find("a")].count(href), 1)
                 self.assertEqual([h for h in Page(html).find("h3") if h.get("id") == "transcript-review"],
@@ -3351,6 +3364,28 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn(quantity, voice["result"][locale].lower())
                 self.assertEqual(len(voice["steps"]), 3)
 
+
+    def test_network_home_opens_the_local_worked_support_handoff(self):
+        anchor = "support-handoff-worked-example"
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                home = "index.html" if locale == "en" else f"home-{locale}.html"
+                suffix = "" if locale == "en" else f"-{locale}"
+                handoff_suffix = "-pt-br" if locale == "pt" else suffix
+                html = (ROOT / home).read_text(encoding="utf-8")
+                card = html.split('id="field-visit-handoff-2026"', 1)[1].split("</article>", 1)[0]
+                support = f"app-network-ai-customer-support-2026{suffix}.html"
+                language = guides.UI[locale]["lang"]
+                self.assertEqual(Page(card).find("a"), [
+                    {"href": f"/zion-app-network/field-visit-handoff-2026{handoff_suffix}.html#scope-change-example"},
+                    {"class": "support-handoff-home-example",
+                     "href": f"/zion-app-network/{support}#{anchor}", "hreflang": language},
+                ])
+                self.assertEqual(html.count('class="support-handoff-home-example"'), 1)
+                target = Page((ROOT / support).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], language)
+                self.assertEqual([h for h in target.find("h3") if h.get("id") == anchor],
+                                 [{"id": anchor, "tabindex": "-1"}])
 
     def test_q4_edge_deployment_opens_the_local_station_latency_case(self):
         q4 = next(g for g in self.models if g["id"] == "q4-showcase")
