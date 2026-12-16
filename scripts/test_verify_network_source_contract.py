@@ -22,11 +22,12 @@ def html(family,i):
     if family=='evidence':
         overview='/discovery/' if mod.LANGS[i]=='pt-BR' else mod.localized_discovery(i)
         links+=f'<a href="{overview}">Discovery nav</a><a href="{overview}#dq">Discovery body</a>'
-    elif mod.LANGS[i]=='pt-BR':
-        labels=('Discovery nav','Discovery body','Discovery pilot')
-        links+=''.join(f'<a href="/discovery/">{label}</a>' for label in labels)
     else:
-        links+=f'<a href="{mod.localized_discovery(i)}">Discovery</a>'
+        overview='/discovery/' if mod.LANGS[i]=='pt-BR' else mod.localized_discovery(i)
+        links+=f'<a href="{overview}">Discovery nav</a>'
+        if mod.LANGS[i] in {'en','pt-BR'}:
+            links+=f'<a href="{overview}">Discovery pilot</a>'
+        links+=f'<a href="{overview}#dq">Discovery action</a>'
     if family=='ops' and mod.LANGS[i]=='pt-BR':
         links+='<a href="/zion-app-network/home-pt.html">Network nav</a><a href="/zion-app-network/home-pt.html">Explore network</a>'
     if family=='ops' and mod.LANGS[i] in ('es','fr','de'):
@@ -133,16 +134,32 @@ class SourceContractTests(TestCase):
                     try: self.assertTrue(any('canonical Discovery overview and its #dq questionnaire' in e for e in mod.verify(root)))
                     finally: td.cleanup()
 
-    def test_portuguese_operations_hub_rejects_alias_in_any_link(self):
-        for label in ('Discovery nav', 'Discovery body', 'Discovery pilot'):
-            with self.subTest(label=label):
-                def mutate(family,i,filename,body):
-                    if family=='ops' and mod.LANGS[i]=='pt-BR':
-                        return body.replace(f'href="/discovery/">{label}', f'href="/pt/discovery/">{label}')
-                    return body
-                td,root=self.fixture(mutate)
-                try: self.assertTrue(any('all 3 links must link directly to the canonical Discovery' in e for e in mod.verify(root)))
-                finally: td.cleanup()
+    def test_operations_hub_rejects_alias_wrong_locale_and_wrong_fragment(self):
+        for index,lang in enumerate(mod.LANGS):
+            overview='/discovery/' if lang=='pt-BR' else mod.localized_discovery(index)
+            wrong_locale='/fr/discovery/' if lang=='en' else '/en/discovery/'
+            cases=[
+                ('Discovery nav','',wrong_locale),
+                ('Discovery action','#dq',overview),
+                ('Discovery action','#dq',overview+'#other'),
+                ('Discovery action','#dq',wrong_locale+'#dq'),
+            ]
+            if lang=='pt-BR':
+                cases += [
+                    ('Discovery nav','','/pt/discovery/'),
+                    ('Discovery pilot','','/pt/discovery/'),
+                    ('Discovery action','#dq','/pt/discovery/#dq'),
+                ]
+            for label,fragment,replacement in cases:
+                with self.subTest(lang=lang,label=label,replacement=replacement):
+                    def mutate(family,i,filename,body):
+                        if family=='ops' and i==index:
+                            return body.replace(f'href="{overview}{fragment}">{label}',
+                                                f'href="{replacement}">{label}')
+                        return body
+                    td,root=self.fixture(mutate)
+                    try: self.assertTrue(any('and one #dq action' in e for e in mod.verify(root)))
+                    finally: td.cleanup()
 
     def test_portuguese_operations_hub_rejects_english_network_in_either_link(self):
         for label in ('Network nav', 'Explore network'):
