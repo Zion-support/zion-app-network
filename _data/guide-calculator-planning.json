@@ -138,6 +138,13 @@
               "href": "https://ziontechgroup.com/apps/finops-pilot-guide.html",
               "language": "en",
               "linkLabel": "Open the FinOps pilot guide"
+            },
+            {
+              "name": "Compare cost per correct result",
+              "description": "For the same 20 requests, compare the costs and the correct results separately. A lower total cost can still mean a higher cost per correct result.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026.html#pilot-unit-cost-example",
+              "language": "en",
+              "linkLabel": "Open the worked cost-per-result example"
             }
           ],
           "table": {
@@ -317,6 +324,13 @@
               "href": "https://ziontechgroup.com/pt/apps/finops-pilot-guide.html",
               "language": "pt",
               "linkLabel": "Abrir o guia de piloto FinOps"
+            },
+            {
+              "name": "Compare o custo por acerto",
+              "description": "Para os mesmos 20 pedidos, compare os custos e os acertos separadamente. Um custo total menor ainda pode significar um custo maior por acerto.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-unit-cost-example",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de custo por acerto"
             }
           ],
           "table": {
@@ -496,6 +510,13 @@
               "href": "https://ziontechgroup.com/es/apps/finops-pilot-guide.html",
               "language": "es",
               "linkLabel": "Abrir la guía del piloto FinOps"
+            },
+            {
+              "name": "Compare el coste por acierto",
+              "description": "Para las mismas 20 solicitudes, compare por separado los costes y los aciertos. Un coste total menor aún puede implicar un coste mayor por acierto.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-unit-cost-example",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de coste por acierto"
             }
           ],
           "table": {
@@ -675,6 +696,13 @@
               "href": "https://ziontechgroup.com/fr/apps/finops-pilot-guide.html",
               "language": "fr",
               "linkLabel": "Ouvrir le guide du pilote FinOps"
+            },
+            {
+              "name": "Comparez le coût par résultat correct",
+              "description": "Pour les mêmes 20 demandes, comparez séparément les coûts et les résultats corrects. Un coût total inférieur peut encore se traduire par un coût plus élevé par résultat correct.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-unit-cost-example",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de coût par résultat correct"
             }
           ],
           "table": {
@@ -854,6 +882,13 @@
               "href": "https://ziontechgroup.com/de/apps/finops-pilot-guide.html",
               "language": "de",
               "linkLabel": "FinOps-Pilotleitfaden öffnen"
+            },
+            {
+              "name": "Vergleichen Sie die Kosten pro richtigem Ergebnis",
+              "description": "Vergleichen Sie für dieselben 20 Anfragen Kosten und richtige Ergebnisse getrennt. Geringere Gesamtkosten können dennoch höhere Kosten pro richtigem Ergebnis bedeuten.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-unit-cost-example",
+              "language": "de",
+              "linkLabel": "Beispiel zu Kosten pro richtigem Ergebnis öffnen"
             }
           ],
           "table": {

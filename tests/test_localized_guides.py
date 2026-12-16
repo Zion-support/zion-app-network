@@ -2888,7 +2888,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 4)
+                self.assertEqual(len(links), 5)
                 self.assertIn('roi-calculator/', links[0]['href'])
                 self.assertTrue(links[1]['href'].endswith('/plans/'))
                 self.assertEqual(links[2], {'href': href, 'hreflang': guides.UI[locale]['lang']})
@@ -2896,6 +2896,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 labels.add(model['resources'][2]['linkLabel'])
                 finops = guides.ORIGIN + prefix + 'apps/finops-pilot-guide.html'
                 self.assertEqual(links[3], {'href': finops, 'hreflang': guides.UI[locale]['lang']})
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                unit_cost = f'{guides.ORIGIN}/zion-app-network/app-to-pilot-paths-2026{suffix}.html#pilot-unit-cost-example'
+                self.assertEqual(links[4], {'href': unit_cost, 'hreflang': guides.UI[locale]['lang']})
                 resource = model['resources'][3]
                 self.assertEqual(resource['language'], locale)
                 self.assertIn(resource['linkLabel'], section)
@@ -3951,6 +3954,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 decimal = "." if locale == "en" else ","
                 self.assertIn(f"{18 / 18:.2f}".replace(".", decimal), block)
                 self.assertIn(f"{17 / 16:.2f}".replace(".", decimal), block)
+
+
+    def test_more_planning_opens_exact_local_cost_per_result_example(self):
+        planner = next(g for g in self.models if g["id"] == "calculator-planning")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                filename = f"app-to-pilot-paths-2026{suffix}.html"
+                route = f"{guides.ORIGIN}/zion-app-network/{filename}#pilot-unit-cost-example"
+                source = guides.render(planner, locale, self.models)
+                checked_in = (ROOT / guides.local_path(planner, locale)).read_text(encoding="utf-8")
+                self.assertEqual(checked_in, source)
+                more = source.split('id="more-planning"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(more).find("a") if "app-to-pilot-paths-2026" in a["href"]],
+                                 [{"href": route, "hreflang": lang}])
+                example = Page((ROOT / filename).read_text(encoding="utf-8"))
+                self.assertEqual(example.find("html")[0]["lang"], lang)
+                self.assertEqual([a.get("tabindex") for a in example.find("div") if a.get("id") == "pilot-unit-cost-example"], ["-1"])
 
 
 if __name__=='__main__':
