@@ -4,6 +4,7 @@ name: Start Here browser QA
   pull_request:
     paths:
       - 'app-network-start-here-2026*.html'
+      - 'app-network-ai-data-analytics-2026*.html'
       - 'app-network-operations-evidence-checklist-2026*.html'
       - 'app-selection-evidence-scorecard-2026*.html'
       - 'app-selection-evidence-scorecard-2026.js'
@@ -17,6 +18,7 @@ name: Start Here browser QA
     branches: [main]
     paths:
       - 'app-network-start-here-2026*.html'
+      - 'app-network-ai-data-analytics-2026*.html'
       - 'app-network-operations-evidence-checklist-2026*.html'
       - 'app-selection-evidence-scorecard-2026*.html'
       - 'app-selection-evidence-scorecard-2026.js'
