@@ -2797,13 +2797,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 worksheet = (ROOT / f'field-quote-readiness-2026{suffix}.html').read_text()
                 example = worksheet.split('id="quote-cost-evidence-example"', 1)[1].split('</section>', 1)[0]
                 target = guides.route(request, locale) + '#prepare-quote'
+                planner_file = 'index.html' if locale == 'en' else f'home-{locale}.html'
+                planner_path = '' if locale == 'en' else planner_file
+                itinerary = f'/zion-app-network/{planner_path}#visit-window'
                 self.assertEqual(Page(example).find('a'), [
                     {'href': target, 'hreflang': guides.UI[locale]['lang']},
                     {'href': f'field-visit-handoff-2026{suffix}.html#assisted-installation',
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': itinerary, 'hreflang': guides.UI[locale]['lang']},
                 ])
+                planner = Page((ROOT / planner_file).read_text(encoding='utf-8'))
+                self.assertEqual(planner.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([tag for tag, attrs in planner.tags if attrs.get('id') == 'visit-window'],
+                                 ['section'])
                 lifecycle = Page((ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8'))
                 self.assertEqual(lifecycle.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual(sum(s.get('id') == 'equipment-availability-example' for s in lifecycle.find('section')), 1)
