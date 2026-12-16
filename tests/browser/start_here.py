@@ -72,6 +72,51 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_finder_locale_switch_keeps_homepage_search_link_at_390px(self):
+        script = ROOT / "assets/project-finder.js"
+        layout = (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8")
+        asset = "/zion-app-network/assets/project-finder.js?v=search-anchor-1"
+        self.assertIn('assets/project-finder.js?v=search-anchor-1', layout)
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        page.route(ORIGIN + asset, lambda route: route.fulfill(path=script, content_type="text/javascript"))
+        for lang in LOCALES:
+            code = lang[:2]
+            links = "".join(f'<a hreflang="{other}" href="{base}projects-{other[:2]}.html">{other}</a>'
+                            for other in LOCALES)
+            source = f"""<!doctype html><html lang="{lang}"><head>
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <script defer src="{asset}"></script>
+                </head><body><nav class="languages">{links}</nav>
+                <div style="height: 750px">Intro</div>
+                <div id="search" hidden><input type="search" id="find" aria-label="Find">
+                <input type="checkbox" id="local"><input type="checkbox" id="samples">
+                <input type="checkbox" id="labs"><input type="checkbox" id="briefs">
+                <button type="button">Clear</button><output data-label="Projects" data-none="None"></output></div>
+                <div id="projects"><article id="p-example"><h2><a hreflang="{lang}" href="/app/">Lab</a></h2>
+                <a class="scenario" href="/lab/">Scenario</a><a class="previous"></a><a class="next"></a></article>
+                <article id="p-no-lab"><h2><a hreflang="{lang}" href="/other/">Other</a></h2>
+                <a class="previous"></a><a class="next"></a></article></div>
+                <div style="height: 900px"></div><a class="back" href="#search">Back</a></body></html>"""
+            page.route(base + f"projects-{code}.html?labs=1",
+                       lambda route, *, source=source: route.fulfill(body=source, content_type="text/html; charset=utf-8"))
+        page.goto(base + "projects-pt.html?labs=1#search")
+        expect(page.locator("#find")).to_be_in_viewport()
+        page.locator("#find").fill("unique search text")
+        for lang in ("en", "es", "fr", "de", "pt-BR"):
+            with self.subTest(locale=lang):
+                dest = base + f"projects-{lang[:2]}.html?labs=1#search"
+                link = page.locator(f'.languages a[hreflang="{lang}"]')
+                expect(link).to_have_attribute("href", dest)
+                link.press("Enter")
+                expect(page).to_have_url(dest)
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator("#find")).to_be_in_viewport()
+                expect(page.locator("#find")).to_have_value("")
+                expect(page.locator("#labs")).to_be_checked()
+                expect(page.locator("output")).to_contain_text("1 / 2")
+
     def test_delay_simulator_and_handoff_round_trip_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

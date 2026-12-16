@@ -72,7 +72,8 @@
       history.replaceState(history.state, '', location.pathname + location.search);
       if (reveal) form.scrollIntoView();
     }
-    const selected = target && !target.hidden && target.matches('#projects article, details');
+    // A homepage link can open the filter controls directly; keep that jump on language change.
+    const selected = target && !target.hidden && target.matches('#search, #projects article, details');
     if (reveal && selected) {
       if (target.matches('details')) target.open = true;
       target.scrollIntoView();

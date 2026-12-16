@@ -21,6 +21,8 @@ function finder(locale, { query = '', hash = cardAnchor } = {}) {
   const reset = { addEventListener(name, fn) { events.set('reset:' + name, fn); } };
   const output = { dataset: { label: 'Projects', none: 'None' } };
   const form = {
+    id: 'search',
+    matches(sel) { return sel.split(',').map(v => v.trim()).includes('#search'); },
     querySelector(sel) {
       if (sel === '#find') return term;
       if (sel === 'button') return reset;
@@ -55,7 +57,7 @@ function finder(locale, { query = '', hash = cardAnchor } = {}) {
     matches(sel) { return sel.includes('details'); }, scrollIntoView() { scrolled++; } };
   const document = {
     documentElement: { lang: locales[locale] },
-    getElementById(id) { return [...cards, help].find(card => card.id === id); },
+    getElementById(id) { return [form, ...cards, help].find(card => card.id === id); },
     querySelector(sel) { return sel === '#search' ? form : { addEventListener() {} }; },
     querySelectorAll(sel) { return sel === '#projects article' ? cards : languageLinks; },
   };
@@ -114,4 +116,20 @@ test('real fragment navigation still scrolls and opens shared examples', () => {
   assert.ok(p.languageLinks.every(a => a.hash === '#examples'));
   p.historyShow();
   assert.ok(p.languageLinks.every(a => a.hash === '#examples'));
+});
+
+test('the homepage search fragment survives across all locales without sharing the search term', () => {
+  for (const locale of Object.keys(locales)) {
+    const p = finder(locale, { query: '?labs=1', hash: '#search' });
+    assert.ok(p.languageLinks.every(a => a.hash === '#search' && a.search === '?labs=1'));
+    assert.ok(p.scrolled() > 0);
+    const before = p.scrolled();
+    p.term.value = 'inventory';
+    p.input(p.term);
+    assert.ok(p.languageLinks.every(a => a.hash === '#search' && a.search === '?labs=1'));
+    assert.equal(p.scrolled(), before);
+    assert.equal(p.focusCalls(), 0);
+    p.navigateHash('#unrecognized');
+    assert.ok(p.languageLinks.every(a => a.hash === ''));
+  }
 });
