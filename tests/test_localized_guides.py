@@ -937,6 +937,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(html.count(f'href="{overview}#dq">{label}</a>'), 2)
                 self.assertEqual(html.count(f'href="{overview}#dq">{label} →</a>'), 1)
 
+    def test_start_here_discovery_card_offers_local_scope_example_alongside_form_link(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                form = ("" if locale == "pt" else "/" + locale) + "/discovery/#dq"
+                name = f"app-to-pilot-paths-2026{suffix}.html"
+                page = (ROOT / f"app-network-start-here-2026{suffix}.html").read_text(encoding="utf-8")
+                flow = page.split('data-start-here-release=', 1)[1].split("</article>", 1)[0]
+                self.assertEqual(Page(flow).find("a"), [
+                    {"href": form},
+                    {"href": "/zion-app-network/" + name + "#discovery-scope-example", "hreflang": lang},
+                ])
+                target = Page((ROOT / name).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], lang)
+                self.assertEqual([a.get("tabindex") for a in target.find("section")
+                                  if a.get("id") == "discovery-scope-example"], ["-1"])
+
+
     def test_consolidated_showcase_opens_the_full_local_app_catalog(self):
         suffixes = {'en': '', 'pt-BR': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for lang, suffix in suffixes.items():
