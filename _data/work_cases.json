@@ -776,6 +776,13 @@
       "es": "Cuatro de cinco informes omiten el número de serie. Muestra un informe completo y revisa el campo en cinco nuevos informes.",
       "fr": "Quatre rapports sur cinq omettent le numéro de série. Montrez un rapport complet puis contrôlez ce champ dans cinq nouveaux rapports.",
       "de": "Vier von fünf Berichten enthalten keine Seriennummer. Zeigen Sie ein vollständiges Beispiel und prüfen Sie das Feld in fünf neuen Berichten."
+    },
+    "serialReportLabel": {
+      "en": "Open the report template with the equipment serial number field",
+      "pt": "Abra o modelo de laudo com o campo de número de série",
+      "es": "Abre la plantilla de informe con el campo del número de serie",
+      "fr": "Ouvrir le modèle de rapport avec le champ du numéro de série",
+      "de": "Berichtsvorlage mit Feld für die Seriennummer öffnen"
     }
   },
   "crew": {

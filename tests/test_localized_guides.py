@@ -4654,6 +4654,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "verify-return" for a in page.find("section")), 1)
 
 
+    def test_team_training_case_opens_the_local_serial_number_report_field(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        block = layout.split("{% elsif pair[0] == 'training' %}", 1)[1].split("\n{% elsif", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", block)
+        self.assertIn("{{ story.serialReportLabel[c] | escape }}", block)
+        self.assertIn('field-service-completion-pack-2026{{ report_suffix }}.html#report" hreflang="{{ ui.lang }}"', block)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        training = cases["training"]
+        self.assertEqual(len(training["steps"]), 3)
+        self.assertEqual(set(training["serialReportLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(training["serialReportLabel"].values())), len(guides.LOCALES))
+        self.assertIn("Quatro de cinco", training["result"]["pt"])
+        fields = {"en":["","Equipment model and serial number (if permitted):","Permitted site identifier:"],"pt":["-pt-br","Modelo e número de série do equipamento (se permitido):","Identificador permitido do local:"],"es":["-es","Modelo y número de serie del equipo (si está permitido):","Identificador permitido del sitio:"],"fr":["-fr","Modèle et numéro de série de l’équipement (si autorisé) :","Identifiant autorisé du site :"],"de":["-de","Gerätemodell und Seriennummer (falls zulässig):","Zulässige Standortkennung:"]}
+        for locale, (suffix, label, previous) in fields.items():
+            with self.subTest(locale=locale):
+                html = (ROOT / f"field-service-completion-pack-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(html)
+                self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([s.get("tabindex") for s in page.find("section")
+                                  if s.get("id") == "report"], ["-1"])
+                sample = html.split('<pre aria-labelledby="report-title">', 1)[1].split("</pre>", 1)[0]
+                self.assertEqual(sample.splitlines().count(label), 1)
+                self.assertIn(previous + "\n" + label + "\n", sample)
+
     def test_urgent_visit_without_address_opens_local_approval_guide(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         block = layout.split("{% elsif pair[0] == 'dispatch' %}", 1)[1].split("\n{% elsif", 1)[0]
