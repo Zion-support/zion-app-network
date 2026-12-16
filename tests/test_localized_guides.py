@@ -4323,6 +4323,15 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn('app-network-batch67-sept27{{ delay_suffix }}.html#v0" hreflang="{{ ui.lang }}"', block)
         self.assertIn("{{ labels.ui.button | escape }} · {{ labels.delay.label | escape }}", block)
         self.assertIn('practice/{{ problem.topic }}-{{ code }}.html#{{ row.id }}', layout)
+        practice = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
+        marker = "{% if key == 'batch67-sept27' and site.data.reading_notes[key] %}"
+        self.assertEqual(practice.count(marker), 1)
+        read_back = 'read/{{ locale }}/{{ key }}.html#example" hreflang="{{ common.lang }}" data-practice-collection'
+        self.assertIn(read_back, practice.split(marker, 1)[1].split("{% endif %}", 1)[0])
+        old_calculator = practice.index('{{ calculator_suffix }}.html#calculator" hreflang="{{ common.lang }}"')
+        self.assertLess(old_calculator, practice.index(marker))
+        self.assertLess(practice.index(read_back), practice.index('{{ ui.back | escape }}', practice.index(marker)))
+        self.assertIn('<section class="exercise" id="example" tabindex="-1"', layout)
         self.assertEqual(set(notes), set(guides.LOCALES))
         self.assertEqual(len(set(notes.values())), 5)
         for locale in guides.LOCALES:
