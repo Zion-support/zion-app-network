@@ -46,18 +46,21 @@ def render(data: dict, language: dict) -> str:
     canonical = ORIGIN + language["path"]
     finder = json.loads((ROOT / "_data/finder_copy.json").read_text())[code]["title"]
 
-    def link(route: str, label: str, css_class: str = "") -> str:
+    def link(route: str, label: str, css_class: str = "", hreflang: str = "") -> str:
         class_attr = f' class="{esc(css_class)}"' if css_class else ""
-        return f'<a{class_attr} href="{esc(routes[route])}">{esc(label)}</a>'
+        lang_attr = f' hreflang="{esc(hreflang)}"' if hreflang else ""
+        return f'<a{class_attr} href="{esc(routes[route])}"{lang_attr}>{esc(label)}</a>'
 
     def resource_card(item: dict) -> str:
         heading_id = item.get("heading_id", item["id"] + "-heading")
+        example = item.get("related_example")
+        related = link(example["route"], example["label"], "support-handoff-home-example", language["lang"]) if example else ""
         return (
             f'<article class="card resource-card" id="{esc(item["id"])}" '
             f'aria-labelledby="{esc(heading_id)}">'
             f'<h3 id="{esc(heading_id)}">{esc(item["title"])}</h3>'
             f'<p>{esc(item["description"])}</p>'
-            f'<div class="card-links">{link(item["route"], item["label"])}</div></article>'
+            f'<div class="card-links">{link(item["route"], item["label"])}{related}</div></article>'
         )
 
     alternates = "\n".join(

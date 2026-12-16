@@ -111,7 +111,8 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03.html#calculator",
       "sim_line": "/zion-app-network/app-network-batch59-sept27.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026.html#support-handoff-worked-example"
     },
     "pt": {
       "home": "/pt/",
@@ -161,7 +162,8 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-pt.html#calculator",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-handoff-worked-example"
     },
     "es": {
       "home": "/es/",
@@ -211,7 +213,8 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-es.html#calculator",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-es.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-handoff-worked-example"
     },
     "fr": {
       "home": "/fr/",
@@ -261,7 +264,8 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-fr.html#calculator",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-fr.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-handoff-worked-example"
     },
     "de": {
       "home": "/de/",
@@ -311,7 +315,8 @@
       "sim_stock": "/zion-app-network/app-network-batch73-oct03-de.html#calculator",
       "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-de.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-handoff-worked-example"
     }
   },
   "locales": {
@@ -485,7 +490,11 @@
           "route": "scope_change",
           "title": "Field visit handoff",
           "description": "Review the agreed scope, access window, technician and parts. Use a fictional extra-outlet request to document a scope change, obtain a revised quote and reconcile written client approval, the matching PO and Zion's operational release.",
-          "label": "Review the scope-change example"
+          "label": "Review the scope-change example",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "See what support can pass to purchasing"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -819,7 +828,11 @@
           "route": "scope_change",
           "title": "Passagem de visita técnica",
           "description": "Confira escopo, janela de acesso, técnico e peças. Use o pedido fictício de um ponto de rede extra para registrar a mudança, obter uma cotação revisada e conciliar o aceite escrito do cliente, o PO correspondente e a liberação operacional da Zion.",
-          "label": "Veja o exemplo de mudança de escopo"
+          "label": "Veja o exemplo de mudança de escopo",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "Veja o que o suporte pode repassar a Compras"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -1153,7 +1166,11 @@
           "route": "scope_change",
           "title": "Traspaso de visita técnica",
           "description": "Revise el alcance, la ventana de acceso, el técnico y las piezas. Use una solicitud ficticia de una toma adicional para documentar el cambio, obtener un presupuesto revisado y conciliar la aceptación escrita del cliente, el PO y la autorización operativa de Zion.",
-          "label": "Vea el ejemplo de cambio de alcance"
+          "label": "Vea el ejemplo de cambio de alcance",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "Vea qué puede comunicar Soporte a Compras"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -1487,7 +1504,11 @@
           "route": "scope_change",
           "title": "Préparation d’une visite technique",
           "description": "Vérifiez le périmètre, le créneau d'accès, le technicien et les pièces. Une demande fictive de prise supplémentaire montre comment consigner le changement, obtenir un devis révisé et rapprocher l'accord écrit du client, le PO et l'autorisation opérationnelle de Zion.",
-          "label": "Voir l'exemple de changement de périmètre"
+          "label": "Voir l'exemple de changement de périmètre",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "Voir ce que l’assistance peut transmettre aux achats"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -1821,7 +1842,11 @@
           "route": "scope_change",
           "title": "Übergabe eines Technikereinsatzes",
           "description": "Prüfen Sie Umfang, Zugangsfenster, Techniker und Ersatzteile. Eine fiktive Zusatzanfrage für eine Netzwerkdose zeigt, wie Sie die Änderung dokumentieren, ein neues Angebot einholen und Kundenzustimmung, passende PO und operative Zion-Freigabe abgleichen.",
-          "label": "Beispiel zur Umfangsänderung ansehen"
+          "label": "Beispiel zur Umfangsänderung ansehen",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "Sehen, was der Support an den Einkauf weitergeben kann"
+          }
         },
         {
           "id": "field-service-completion-pack",
