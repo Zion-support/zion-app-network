@@ -38,6 +38,13 @@
               "source": "https://github.com/Zion-support/property-valuation-ai"
             },
             {
+              "name": "Compare indoor floor areas before valuing a listing",
+              "description": "Two ads can quote the same area while measuring different spaces. Verify whether the advertised figure includes a terrace and compare like-for-like indoor areas before using price per square metre.",
+              "href": "/zion-app-network/cases-en.html#property",
+              "linkLabel": "Open the comparable listings example",
+              "language": "en"
+            },
+            {
               "name": "Lease Abstraction AI",
               "href": "https://ziontechgroup.com/lease-abstraction-ai/",
               "description": "Plan a sample extraction of lease clauses, dates, rents and obligations. Check every extracted item against the source lease before using it.",
@@ -189,6 +196,13 @@
               "description": "Revise imóveis comparáveis, datas de mercado e características do imóvel em um teste de avaliação. Registre as premissas e peça ao responsável que confira a estimativa.",
               "language": "en",
               "source": "https://github.com/Zion-support/property-valuation-ai"
+            },
+            {
+              "name": "Compare áreas internas antes de avaliar um imóvel",
+              "description": "Dois anúncios podem informar a mesma metragem contando espaços diferentes. Confira se a área anunciada inclui terraço e compare áreas internas equivalentes antes de usar o preço por metro quadrado.",
+              "href": "/zion-app-network/cases-pt.html#property",
+              "linkLabel": "Abrir o exemplo de imóveis comparáveis",
+              "language": "pt"
             },
             {
               "name": "Lease Abstraction AI",
@@ -344,6 +358,13 @@
               "source": "https://github.com/Zion-support/property-valuation-ai"
             },
             {
+              "name": "Compare las superficies interiores antes de valorar un inmueble",
+              "description": "Dos anuncios pueden indicar la misma superficie contando espacios distintos. Compruebe si la cifra incluye una terraza y compare superficies interiores equivalentes antes de usar el precio por metro cuadrado.",
+              "href": "/zion-app-network/cases-es.html#property",
+              "linkLabel": "Abrir el ejemplo de inmuebles comparables",
+              "language": "es"
+            },
+            {
               "name": "Lease Abstraction AI",
               "href": "https://ziontechgroup.com/lease-abstraction-ai/",
               "description": "Planifique una extracción de muestra de cláusulas, fechas, rentas y obligaciones del arrendamiento. Compruebe cada dato en el contrato original antes de utilizarlo.",
@@ -497,6 +518,13 @@
               "source": "https://github.com/Zion-support/property-valuation-ai"
             },
             {
+              "name": "Comparer les surfaces intérieures avant d’estimer un bien",
+              "description": "Deux annonces peuvent afficher la même surface tout en comptant des espaces différents. Vérifiez si la surface annoncée inclut une terrasse et comparez des surfaces intérieures équivalentes avant d’utiliser le prix au mètre carré.",
+              "href": "/zion-app-network/cases-fr.html#property",
+              "linkLabel": "Ouvrir l’exemple des annonces comparables",
+              "language": "fr"
+            },
+            {
               "name": "Lease Abstraction AI",
               "href": "https://ziontechgroup.com/lease-abstraction-ai/",
               "description": "Préparez un essai d’extraction des clauses, dates, loyers et obligations d’un bail. Vérifiez chaque élément dans le contrat source avant de l’utiliser.",
@@ -648,6 +676,13 @@
               "description": "Prüfen Sie Vergleichsobjekte, Marktstichtage und Objektdaten für einen Bewertungstest. Halten Sie Annahmen fest und lassen Sie die Schätzung von der verantwortlichen Person prüfen.",
               "language": "en",
               "source": "https://github.com/Zion-support/property-valuation-ai"
+            },
+            {
+              "name": "Innenflächen vor der Immobilienbewertung vergleichen",
+              "description": "Zwei Inserate können dieselbe Fläche nennen, aber unterschiedliche Räume einrechnen. Prüfen Sie, ob die angegebene Fläche eine Terrasse umfasst, und vergleichen Sie gleichartig ermittelte Innenflächen, bevor Sie den Quadratmeterpreis verwenden.",
+              "href": "/zion-app-network/cases-de.html#property",
+              "linkLabel": "Beispiel vergleichbarer Immobilien öffnen",
+              "language": "de"
             },
             {
               "name": "Lease Abstraction AI",
