@@ -4036,10 +4036,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a["href"] == "#split-custody" for a in page.find("a")), 1)
                 block = html.split('id="split-custody"', 1)[1].split("</section>", 1)[0]
                 self.assertIn(guides.comparison_table(table), block)
-                self.assertEqual(Page(block).find("a"), [{
-                    "href": guides.route(model, locale) + "#verify-return",
-                    "hreflang": guides.UI[locale]["lang"],
-                }])
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                report_path = f"field-service-completion-pack-2026{suffix}.html"
+                language = guides.UI[locale]["lang"]
+                self.assertEqual(Page(block).find("a"), [
+                    {"href": guides.route(model, locale) + "#verify-return", "hreflang": language},
+                    {"href": f"/zion-app-network/{report_path}#report", "hreflang": language},
+                ])
+                report = Page((ROOT / report_path).read_text(encoding="utf-8"))
+                self.assertEqual(report.find("html")[0]["lang"], language)
+                self.assertEqual([s.get("tabindex") for s in report.find("section")
+                                  if s.get("id") == "report"], ["-1"])
                 self.assertFalse(Page(block).find("form") or Page(block).find("input"))
 
     def test_calculator_guide_explains_the_capacity_demo_growth_rates(self):
