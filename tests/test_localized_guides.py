@@ -4688,6 +4688,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 sample = html.split('<pre aria-labelledby="report-title">', 1)[1].split("</pre>", 1)[0]
                 self.assertEqual(sample.splitlines().count(label), 1)
                 self.assertIn(previous + "\n" + label + "\n", sample)
+                section = html.split('id="report"', 1)[1].split("</section>", 1)[0]
+                before, after = section.split("</pre>", 1)
+                href = f"cases-{locale}.html#training"
+                self.assertNotIn(href, before)
+                self.assertEqual(Page(after).find("a")[0], {
+                    "href": href, "hreflang": guides.UI[locale]["lang"],
+                })
+                self.assertEqual(sum(a.get("href") == href for a in page.find("a")), 1)
+                self.assertTrue((ROOT / f"cases-{locale}.html").is_file())
 
     def test_urgent_visit_without_address_opens_local_approval_guide(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
