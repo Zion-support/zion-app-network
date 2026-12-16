@@ -3885,5 +3885,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "rental-kit" for a in target.find("section")), 1)
 
 
+    def test_line_availability_simulator_opens_local_incident_evidence(self):
+        spec = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
+        renderer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(renderer)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                path = renderer.path("line", locale).removeprefix(renderer.BASE)
+                page = (ROOT / path).read_text(encoding="utf-8")
+                sample = page.split('<div class="sample">', 1)[1].split("</div>", 1)[0]
+                expected = renderer.line_evidence(locale)
+                self.assertIn(expected, renderer.render("line", locale))
+                self.assertNotIn(expected, renderer.render("delay", locale))
+                self.assertEqual(sample.count(expected), 1)
+                self.assertIn("50", expected)
+                self.assertIn("SLA", expected)
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                target = f"app-network-batch57-sept27{suffix}.html"
+                self.assertEqual(Page(sample).find("a"), [
+                    {"href": renderer.BASE + target + "#incident-evidence", "hreflang": lang},
+                ])
+                evidence = Page((ROOT / target).read_text(encoding="utf-8"))
+                self.assertEqual(evidence.find("html")[0]["lang"], lang)
+                self.assertEqual(sum(a.get("id") == "incident-evidence" for a in evidence.find("section")), 1)
+                self.assertEqual([a["value"] for a in Page(page).find("input") if a.get("id") in ("v0", "v1")],
+                                 ["500", "450"])
+
+
 if __name__=='__main__':
     unittest.main()

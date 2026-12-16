@@ -67,6 +67,22 @@ def return_check(code):
 <button type="button">{escape(ui['reset'])}</button></div></div></section>"""
 
 
+LINE_EVIDENCE = {
+    "en": ("", "If two tickets describe the same 50-minute stoppage, count those minutes only once. This exercise measures line availability, not compliance with an SLA.", "Review how to document incident times."),
+    "pt": ("-pt-br", "Se dois chamados registrarem a mesma parada de 50 minutos, conte esses minutos uma única vez. Este exercício mede a disponibilidade da linha, não o cumprimento de um SLA.", "Veja como documentar os horários de um incidente."),
+    "es": ("-es", "Si dos tickets registran la misma parada de 50 minutos, cuenta esos minutos una sola vez. Este ejercicio mide la disponibilidad de la línea, no el cumplimiento de un SLA.", "Consulta cómo documentar los tiempos de un incidente."),
+    "fr": ("-fr", "Si deux tickets décrivent le même arrêt de 50 minutes, ne comptez ces minutes qu’une seule fois. Cet exercice mesure la disponibilité de la ligne, pas le respect d’un SLA.", "Voyez comment consigner les horaires d’un incident."),
+    "de": ("-de", "Wenn zwei Tickets denselben 50-minütigen Stillstand erfassen, zählen Sie diese Minuten nur einmal. Die Übung misst die Anlagenverfügbarkeit, nicht die Einhaltung eines SLA.", "Lesen Sie, wie Sie die Zeiten eines Vorfalls dokumentieren."),
+}
+
+
+def line_evidence(code):
+    suffix, note, label = LINE_EVIDENCE[code]
+    url = f"{BASE}app-network-batch57-sept27{suffix}.html#incident-evidence"
+    metadata = f' hreflang="{GUIDE[code]["lang"]}"'
+    return f"<p>{escape(note)} {anchor(url, label, metadata)}</p>"
+
+
 def render(model, code):
     row, lang = ROWS[model], GUIDE[code]['lang']
     text = COPY[code]
@@ -132,7 +148,7 @@ def render(model, code):
 <section class="hero"><p class="eyebrow">{escape(row['titles'][code])}</p>
 <h1>{title}</h1><p class="lead">{intro}</p></section>
 <section class="workbench" id="calculator" aria-label="{escape(ui['title'])}">
-<div class="sample"><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p></div>
+<div class="sample"><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p>{line_evidence(code) if model == 'line' else ''}</div>
 <div class="controls" hidden data-calculator="{model}">
 <h2>{escape(ui['try'])}</h2>
 <div class="values">{''.join(inputs)}</div>
