@@ -16,6 +16,15 @@ FIELDS = {
     'line': [(500, 1, 1440), (450, 0, 1440)],
 }
 
+PRACTICE_TOPICS = {"delay":"field","team":"field","stock":"costs","line":"operations"}
+PRACTICE_BACK = {
+    'en': 'Return to the practice question',
+    'pt': 'Voltar à pergunta do exercício',
+    'es': 'Volver a la pregunta del ejercicio',
+    'fr': 'Revenir à la question de l’exercice',
+    'de': 'Zurück zur Übungsfrage',
+}
+
 
 def load(name):
     return json.loads((ROOT / '_data' / (name + '.json')).read_text())
@@ -92,6 +101,7 @@ def render(model, code):
     home = BASE + ('' if code == 'en' else 'home-' + code + '.html')
     index = f'{BASE}collections-{code}.html#{row["id"]}'
     exercise = row['practice'][code]
+    exercise_url = f'{BASE}practice/{PRACTICE_TOPICS[model]}-{code}.html#{row["id"]}'
     more = 'batch50-sept26' if model == 'line' else 'batch91-oct05'
     other = next(r for r in INDEX if r['id'] == more)
     related = BASE + other['guide'] + ('' if code == 'en' else '-' + code) + '.html'
@@ -127,6 +137,7 @@ def render(model, code):
 <div class="reading"><output for="{controls}" aria-label="{escape(ui['result'])}" {messages} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
 <button type="button">{escape(ui['reset'])}</button></div></div></section>
 <p class="scope">{escape(ui['scope'])}</p>
+<p class="scope">{anchor(exercise_url, PRACTICE_BACK[code], f' hreflang="{lang}"')}</p>
 <details class="answer"><summary>{escape(exercise['question'])}</summary><p>{escape(exercise['answer'])}</p></details>
 {returns}<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>
 <ul class="grid resources">{chr(10).join(tools)}</ul></section>
