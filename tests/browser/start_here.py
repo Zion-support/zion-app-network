@@ -83,6 +83,63 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_reader_locale_switch_preserves_direct_and_scrolled_sections_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        asset = "assets/preserve-reader-sections-v1.js"
+        ref = asset + "?v=scroll-section-1"
+        layout = (ROOT / "_layouts/collection_reader.html").read_text(encoding="utf-8")
+        self.assertIn(ref, layout)
+        page.route(root + ref,
+                   lambda route: route.fulfill(path=ROOT / asset, content_type="text/javascript"))
+        urls = {locale: root + f"read/{locale[:2]}/guide-batch91-showcase.html" for locale in LOCALES}
+        nav = "".join(f'<a hreflang="{locale}" href="{url.removeprefix(ORIGIN)}">{locale}</a>'
+                      for locale, url in urls.items())
+        for language, url in urls.items():
+            markup = f"""<!doctype html><html lang="{language}"><head>
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <script defer src="{root}{ref}"></script></head>
+                <body><header><nav data-preserve-reader-sections>{nav}</nav></header>
+                <main><div style="min-height: 700px"><h1>Reader heading</h1>
+                <a href="#example">Example</a> <a href="#projects">Projects</a></div>
+                <section id="example" tabindex="-1" style="min-height: 680px">
+                <h2>Example ({language})</h2></section>
+                <section id="projects" tabindex="-1" style="min-height: 680px">
+                <h2>Projects ({language})</h2><a href="#projects">Project card</a></section>
+                </main><footer style="min-height: 690px">Footer</footer></body></html>"""
+            page.route(lambda candidate, *, expected=url: candidate.split("?", 1)[0] == expected,
+                       lambda route, *, html=markup: route.fulfill(body=html, content_type="text/html"))
+
+        pt, es = urls["pt-BR"], urls["es"]
+        selector = page.locator('[data-preserve-reader-sections] a[hreflang="es"]')
+        for section in ("example", "projects"):
+            for manual in (False, True):
+                with self.subTest(section=section, manual=manual):
+                    page.goto(pt + ("" if manual else "#" + section))
+                    if manual:
+                        page.locator("#" + section).scroll_into_view_if_needed()
+                        expect(page).to_have_url(pt)
+                        # Returning to the top does not forget the reading section.
+                        expect(selector).to_have_attribute("href", es.removeprefix(ORIGIN) + "#" + section)
+                        page.keyboard.press("Control+Home")
+                    expect(selector).to_have_attribute("href", es.removeprefix(ORIGIN) + "#" + section)
+                    selector.press("Enter")
+                    expect(page).to_have_url(es + "#" + section)
+                    expect(page.locator("html")).to_have_attribute("lang", "es")
+                    target = page.locator("#" + section)
+                    expect(target).to_be_focused()
+                    expect(target.get_by_role("heading")).to_be_in_viewport()
+        page.goto(pt + "#not-a-section")
+        expect(selector).to_have_attribute("href", es.removeprefix(ORIGIN))
+        selector.press("Enter")
+        expect(page).to_have_url(es)
+        page.goto(pt + "?local-demo=1#projects")
+        for locale, target in urls.items():
+            expect(page.locator(f'[data-preserve-reader-sections] a[hreflang="{locale}"]')).to_have_attribute(
+                "href", target.removeprefix(ORIGIN) + "#projects"
+            )
+
     def test_visit_quote_extra_time_opens_local_calculator_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
