@@ -280,6 +280,61 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(handoff)).to_be_focused()
 
 
+    def test_equipment_guide_language_switch_keeps_each_worked_example_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        asset = "assets/preserve-field-guide-fragments-v2.js"
+        version = asset + "?v=equipment-cases-1"
+        page.route(base + version, lambda route: route.fulfill(
+            path=ROOT / asset, content_type="text/javascript"
+        ))
+        urls = {
+            locale: f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for locale, (suffix, _) in LOCALES.items()
+        }
+        for filename in urls.values():
+            page.route(base + filename, lambda route, *, path=ROOT / filename:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        sections = ("equipment-availability-example", "equipment-purchase-lot", "equipment-destination-example")
+        locales = list(urls)
+        for index, locale in enumerate(locales):
+            other = locales[(index + 1) % len(locales)]
+            for section in sections:
+                with self.subTest(locale=locale, target=other, section=section):
+                    fragment = "#" + section
+                    self.assertEqual(page.goto(base + urls[locale] + fragment).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    link = page.locator(f'nav[data-field-guide-fragment] a[lang="{other}"]')
+                    expect(link).to_have_attribute("href", urls[other] + fragment)
+                    link.press("Enter")
+                    expect(page).to_have_url(base + urls[other] + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", other)
+                    expect(page.locator(fragment)).to_be_focused()
+            with self.subTest(locale=locale, section="unknown"):
+                # A same-document hashchange must clear the last case and keep
+                # the regular link when the fragment isn't shared by the guides.
+                page.goto(base + urls[other] + "#not-a-shared-example")
+                fallback = page.locator(f'nav[data-field-guide-fragment] a[lang="{locale}"]')
+                expect(fallback).to_have_attribute("href", urls[locale])
+                fallback.press("Enter")
+                expect(page).to_have_url(base + urls[locale])
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+
+        # Without JavaScript the original human-readable language links work.
+        context = self.browser.new_context(java_script_enabled=False)
+        self.addCleanup(context.close)
+        no_script = context.new_page()
+        for filename in (urls["pt-BR"], urls["en"]):
+            no_script.route(base + filename, lambda route, *, path=ROOT / filename:
+                            route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        no_script.route("**/*.js?*", lambda route: route.abort())
+        self.assertEqual(no_script.goto(base + urls["pt-BR"] + "#equipment-purchase-lot").status, 200)
+        fallback = no_script.locator('nav[data-field-guide-fragment] a[lang="en"]')
+        expect(fallback).to_have_attribute("href", urls["en"])
+        fallback.press("Enter")
+        expect(no_script).to_have_url(base + urls["en"])
+
     def test_reader_locale_switch_preserves_direct_and_scrolled_sections_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
