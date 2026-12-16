@@ -97,6 +97,9 @@
 {% assign unit_cost_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign unit_cost_suffix = '' %}{% elsif locale == 'pt' %}{% assign unit_cost_suffix = '-pt-br' %}{% endif %}
 <a href="{{ base }}app-to-pilot-paths-2026{{ unit_cost_suffix }}.html#pilot-unit-cost-example" hreflang="{{ common.lang }}">{{ ui.compareCorrectResult | escape }}</a>
 {% endif %}
+{% if key == 'batch44-sept26' %}
+<a href="{{ base }}cases-{{ locale }}.html#store" hreflang="{{ common.lang }}">{{ ui.stockReservations | escape }}</a>
+{% endif %}
 {% if key == 'batch74-oct04' %}
 {% assign role_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign role_suffix = '' %}{% elsif locale == 'pt' %}{% assign role_suffix = '-pt-br' %}{% endif %}
 <a href="{{ base }}app/network-industry-planning{{ role_suffix }}.html#logistics-shift-handoff" hreflang="{{ common.lang }}">{{ ui.handoffOwner | escape }}</a>

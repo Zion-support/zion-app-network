@@ -392,6 +392,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('<article id="{{ key }}" tabindex="-1"', layout)
 
 
+    def test_shop_stock_exercise_opens_local_reservations_case(self):
+        practice = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
+        scoped = practice.split("{% if key == 'batch44-sept26' %}", 1)[1].split("</div>", 1)[0]
+        expected = 'cases-{{ locale }}.html#store" hreflang="{{ common.lang }}"'
+        self.assertEqual(practice.count(expected), 1)
+        self.assertIn(expected, scoped.split("{% endif %}", 1)[0])
+        self.assertIn("{{ ui.stockReservations | escape }}", scoped)
+        self.assertIn("{{ ui.back | escape }}", scoped)
+        self.assertIn("{{ ui.next | escape }}", scoped)
+        topic = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))["shop"]
+        labels = json.loads((ROOT / "_data/practice_ui.json").read_text(encoding="utf-8"))
+        store = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["store"]
+        self.assertEqual(len(topic["items"]), 6)
+        self.assertEqual(topic["items"].count("batch44-sept26"), 1)
+        self.assertEqual(len({labels[locale]["stockReservations"] for locale in guides.LOCALES}), 5)
+        case_layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', case_layout)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                workbook = (ROOT / f"practice/shop-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: practice\nlocale: {locale}\ntopic: shop\n", workbook)
+                target = (ROOT / f"cases-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: work_cases\nlocale: {locale}\n", target)
+                self.assertIn("12", store["result"][locale])
+                self.assertEqual(len(store["steps"]), 3)
+
+
     def test_support_cost_per_resolution_question_opens_local_pilot_unit_cost(self):
         layout = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
         scoped = layout.split("{% if key == 'sept25-batch31' %}", 1)[1].split("</div>", 1)[0]
