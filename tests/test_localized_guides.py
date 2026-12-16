@@ -4229,6 +4229,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "reliability" for a in guide.find("section")), 1)
 
 
+    def test_shift_coverage_calculator_returns_to_local_two_site_case(self):
+        spec = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
+        renderer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(renderer)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                path = renderer.path("team", locale).removeprefix("/zion-app-network/")
+                target = (ROOT / path).read_text(encoding="utf-8")
+                self.assertEqual(target, renderer.render("team", locale))
+                sample = target.split('<div class="sample">', 1)[1].split("</div>", 1)[0]
+                self.assertEqual(Page(sample).find("a"),
+                                 [{"href": f"/zion-app-network/cases-{locale}.html#crew",
+                                   "hreflang": guides.UI[locale]["lang"]}])
+                self.assertIn(renderer.team_coverage_context(locale), sample)
+                self.assertEqual(len(Page(sample).find("p")), 2)
+                self.assertEqual(Page(target).find("form"), [])
+                layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+                self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
+
+
     def test_crew_case_opens_the_first_field_of_local_shift_calculator(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         card = layout.split("{% elsif pair[0] == 'crew' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
