@@ -1912,6 +1912,30 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'class': 'btn', 'href': overview + '#dq'},
                 ])
 
+    def test_recent_clusters_keep_directory_and_home_links_in_the_readers_language(self):
+        root = f'{guides.ORIGIN}/zion-app-network/'
+        layout = (ROOT / '_layouts/network_directory.html').read_text(encoding='utf-8')
+        self.assertIn('<html lang="{{ c.lang | escape }}">', layout)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                source = ROOT / f'app-network-q4-2026-recent-clusters{suffix}.html'
+                page = Page(source.read_text(encoding='utf-8'))
+                lang = guides.UI[locale]['lang']
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                directory, home = f'directory-{locale}.html', f'home-{locale}.html'
+                links = [a for a in page.find('a') if a.get('href') in (root, root + directory, root + home)]
+                if locale == 'en':
+                    self.assertEqual([a['href'] for a in links], [root] * 3)
+                else:
+                    self.assertEqual([a['href'] for a in links], [root + directory, root + home, root + home])
+                    self.assertEqual([a['hreflang'] for a in links], [lang] * 3)
+                    directory_source = (ROOT / directory).read_text(encoding='utf-8')
+                    self.assertTrue(directory_source.startswith(
+                        f'---\nlayout: network_directory\nlocale: {locale}\nlang: {lang}\n'))
+                    home_source = (ROOT / home).read_text(encoding='utf-8')
+                    self.assertEqual(Page(home_source).find('html')[0]['lang'], lang)
+
     def test_agriculture_and_telecom_return_to_their_local_q4_sections(self):
         agriculture = json.loads((ROOT / '_data/agriculture111.json').read_text(encoding='utf-8'))
         routes = {item['key']: item for item in agriculture['locales']}
