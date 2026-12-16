@@ -1912,6 +1912,32 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'class': 'btn', 'href': overview + '#dq'},
                 ])
 
+    def test_agriculture_and_telecom_return_to_their_local_q4_sections(self):
+        agriculture = json.loads((ROOT / '_data/agriculture111.json').read_text(encoding='utf-8'))
+        routes = {item['key']: item for item in agriculture['locales']}
+        template = (ROOT / '_includes/agriculture111.html').read_text(encoding='utf-8')
+        self.assertEqual(template.count('<li><a href="{{ r.q4 }}" hreflang="{{ r.lang }}">{{ c.q4Label | escape }}</a></li>'), 1)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                index_suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                guide_suffix = '' if locale == 'en' else '-' + locale
+                index_file = f'app-network-q4-2026-recent-clusters{index_suffix}.html'
+                index = Page((ROOT / index_file).read_text(encoding='utf-8'))
+                self.assertEqual(index.find('html')[0]['lang'], lang)
+                for section in ('agriculture-heading', 'telecom-heading'):
+                    self.assertEqual([h for h in index.find('h2') if h.get('id') == section], [{'id': section}])
+                    self.assertEqual(len([s for s in index.find('section') if s.get('aria-labelledby') == section]), 1)
+                self.assertEqual(routes[locale]['q4'], f'/zion-app-network/{index_file}#agriculture-heading')
+                self.assertTrue(agriculture['pages'][locale]['q4Label'].strip())
+                telecom = (ROOT / f'app-network-batch112-oct07{guide_suffix}.html').read_text(encoding='utf-8')
+                footer = telecom.split('<footer>', 1)[1].split('</footer>', 1)[0]
+                return_url = f'{index_file}#telecom-heading'
+                links = [a for a in Page(footer).find('a') if 'recent-clusters' in a.get('href', '')]
+                self.assertEqual(links, [{'href': return_url, 'hreflang': lang}])
+                self.assertRegex(footer, r'href="' + re.escape(return_url) + r'" hreflang="[^"]+">[^<]+</a>')
+                self.assertEqual(len(Page(footer).find('a')), 5)
+
     def test_operations_evidence_apps_link_opens_the_full_local_catalog(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
