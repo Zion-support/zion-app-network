@@ -79,7 +79,7 @@
 {% assign search_label = site.data.project_search_labels[slug][code] %}
 {% if search_label %}<span class="original" lang="{{ page.lang }}">{{ search_label | escape }}</span>{% endif %}
 <div class="context">
-{% if url contains '/zion-app-network/lab/' %}<a class="sample scenario" href="{{ url }}#task-example">{{ copy.scenarios | escape }}</a>
+{% if url contains '/zion-app-network/lab/' %}<a class="sample scenario" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>
 {% elsif item.names or item.example or url contains '/zion-app-network/brief/' %}<a class="sample" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>{% endif %}
 {% for idx in item.groups %}{% assign group = groups[idx] %}<a href="{{ base }}collections-{{ code }}.html#{{ group.id }}">{{ group.titles[code] | escape }}</a>{% endfor %}
 </div>
