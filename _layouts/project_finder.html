@@ -32,7 +32,11 @@
 <main class="wrap" id="main" tabindex="-1">
 <div class="finder-head">
 <div><h1>{{ copy.title | escape }}</h1><p class="lead">{{ copy.intro | escape }}</p>
-<a class="case-index" href="{{ base }}cases-{{ code }}.html">{{ site.data.project_briefs.ui[code].paths | escape }} →</a></div>
+<a class="case-index" href="{{ base }}cases-{{ code }}.html">{{ site.data.project_briefs.ui[code].paths | escape }} →</a>
+{% assign guide_section_id = 'translated-collections-' | append: code %}
+{% assign guide_section = site.data.guide-catalog-navigation.locales[code].sections | where: 'id', guide_section_id | first %}
+{% assign guide_suffix = code | prepend: '-' %}{% if code == 'en' %}{% assign guide_suffix = '' %}{% elsif code == 'pt' %}{% assign guide_suffix = '-pt-br' %}{% endif %}
+<p><a class="case-index" href="{{ base }}catalog-navigation{{ guide_suffix }}.html#{{ guide_section_id }}" hreflang="{{ ui.lang }}">{{ guide_section.title | escape }} →</a></p></div>
 <aside aria-labelledby="examples"><h2 id="examples">{{ copy.cases | escape }}</h2>
 {% for story in copy.cards %}{% assign path = site.data.finder_copy.paths[forloop.index0] %}
 <details id="case-{{ forloop.index }}"><summary>{{ story[0] | escape }}</summary>
