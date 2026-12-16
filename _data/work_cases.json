@@ -869,6 +869,13 @@
       "es": "El servicio vuelve en 20 minutos, pero faltan 8 de 500 registros. Anota ambos resultados y concilia los ocho registros antes de cerrar la prueba.",
       "fr": "Le service revient en 20 minutes, mais il manque 8 fiches sur 500. Notez les deux résultats et vérifiez les huit fiches avant de clore l’exercice.",
       "de": "Der Dienst läuft nach 20 Minuten wieder, aber 8 von 500 Datensätzen fehlen. Halten Sie beides fest und klären Sie die acht Fälle vor Abschluss des Tests."
+    },
+    "recoveryEvidenceLabel": {
+      "en": "Review the infrastructure guide for recovery evidence",
+      "pt": "Revisar o guia de infraestrutura para preparar as evidências da recuperação",
+      "es": "Revisar la guía de infraestructura para preparar las evidencias de recuperación",
+      "fr": "Consulter le guide d’infrastructure pour préparer les preuves de restauration",
+      "de": "Infrastrukturleitfaden für Wiederherstellungsnachweise ansehen"
     }
   }
 }
