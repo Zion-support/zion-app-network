@@ -1872,14 +1872,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(cards), 1)
                 self.assertEqual([link['href'] for link in Page(cards[0]).find('a')],
                                  [first_win, ('/' if locale == 'pt' else f'/{locale}/') + 'automation-pilot-planner/',
-                                  scorecard, route])
-                self.assertEqual([link['href'] for link in Page(home).find('a')].count(route), 1)
+                                  scorecard, route, f'/zion-app-network/{filename}#pilot-unit-cost-example'])
+                home_links = [link['href'] for link in Page(home).find('a')]
+                self.assertEqual(home_links.count(route), 1)
+                self.assertEqual(home_links.count(f'/zion-app-network/{filename}#pilot-unit-cost-example'), 1)
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], language['lang'])
                 sections = [section for section in target.find('section')
                             if section.get('id') == 'pilot-acceptance-example']
                 self.assertEqual(len(sections), 1)
                 self.assertEqual(sections[0].get('tabindex'), '-1')
+                comparison = [a for a in target.find('div') if a.get('id') == 'pilot-unit-cost-example']
+                self.assertEqual([a.get('tabindex') for a in comparison], ['-1'])
 
     def test_network_entrance_links_to_localized_industry_planning(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
