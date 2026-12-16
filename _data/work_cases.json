@@ -868,6 +868,13 @@
       "es": "A 60 unidades por hora, una parada de 20 minutos reduce en 20 unidades la capacidad prevista. Revisa el plazo antes de liberar el siguiente lote.",
       "fr": "À 60 unités par heure, un arrêt de 20 minutes réduit la capacité prévue de 20 unités. Revoyez le délai avant de lancer le lot suivant.",
       "de": "Bei 60 Stück pro Stunde sinkt die geplante Kapazität durch 20 Minuten Stillstand um 20 Stück. Prüfen Sie den Liefertermin vor der nächsten Charge."
+    },
+    "lineAvailabilityLabel": {
+      "en": "See how line downtime affects availability",
+      "pt": "Veja como o tempo de parada afeta a disponibilidade da linha",
+      "es": "Consulta cómo la parada afecta a la disponibilidad de la línea",
+      "fr": "Voir l’effet du temps d’arrêt sur la disponibilité de la ligne",
+      "de": "Erfahren, wie Stillstand die Verfügbarkeit der Linie beeinflusst"
     }
   },
   "window": {
