@@ -83,6 +83,48 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_second_technician_handoff_opens_local_shift_calculator_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for asset in ("operations-cases.css", "field-calculators.css", "field-calculators.js"):
+            asset_path = f"assets/{asset}"
+            asset_type = "text/javascript" if asset.endswith(".js") else "text/css"
+            page.route(ORIGIN + GUIDE_ROOT + asset_path, lambda route, *,
+                       path=ROOT / asset_path, mime=asset_type:
+                       route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
+
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                source = f"field-visit-handoff-2026{suffix}.html"
+                calculator_suffix = "-pt" if locale == "pt-BR" else suffix
+                target = f"app-network-batch55-sept27{calculator_suffix}.html"
+                source_url = ORIGIN + GUIDE_ROOT + source
+                target_url = ORIGIN + GUIDE_ROOT + target
+                for url, name in ((source_url, source), (target_url, target)):
+                    page.route(url, lambda route, *, path=ROOT / name:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                self.assertEqual(page.goto(source_url + "#assisted-installation").status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                section = page.locator('section[aria-labelledby="assisted-installation"]')
+                expect(section.locator('a[href$="#quote-cost-evidence-example"]')).to_have_count(1)
+                link = section.locator(f'a[href="{target}#calculator"]')
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.scroll_into_view_if_needed()
+                expect(link).to_be_in_viewport()
+                link.press("Enter")
+                expect(page).to_have_url(target_url + "#calculator")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                calculator = page.locator("#calculator")
+                expect(calculator.locator(".sample h2")).to_be_in_viewport()
+                expect(calculator.locator("[data-calculator=team]")).to_be_visible()
+                expect(calculator.locator("input")).to_have_count(3)
+                unavailable = calculator.locator("#v2")
+                expect(unavailable).to_have_value("2")
+                expect(calculator.locator("output strong")).to_contain_text("2")
+                unavailable.fill("1")
+                expect(calculator.locator("output strong")).to_contain_text("3")
+
     def test_field_handoff_opens_local_scanner_evidence_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
