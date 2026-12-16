@@ -361,6 +361,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / target).read_text())
 
+    def test_operations_hub_discovery_action_opens_the_local_questionnaire(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                prefix = '' if locale == 'pt' else f'/{locale}'
+                overview = (ROOT / f'app-network-operations-reliability-2026{suffix}.html').read_text(encoding='utf-8')
+                before_actions, actions = overview.split('<div class="actions">', 1)
+                actions = actions.split('</div>', 1)[0]
+                hrefs = [a['href'] for a in Page(actions).find('a') if '/discovery/' in a['href']]
+                self.assertEqual(hrefs, [f'{guides.ORIGIN}{prefix}/discovery/#dq'])
+                self.assertTrue(any(a['href'] == f'{guides.ORIGIN}{prefix}/discovery/' for a in Page(before_actions).find('a')))
+
     def test_operations_hub_sla_card_opens_the_local_closure_evidence(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
