@@ -4768,7 +4768,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 guide = Page((ROOT / f"app-network-batch77-oct04{suffix}.html").read_text(encoding="utf-8"))
                 self.assertEqual(guide.find("html")[0]["lang"], guides.UI[locale]["lang"])
-                self.assertEqual(sum(a.get("id") == "reliability" for a in guide.find("section")), 1)
+                self.assertEqual([s.get("tabindex") for s in guide.find("section")
+                                  if s.get("id") == "reliability"], ["-1"])
+                source = (ROOT / f"app-network-batch77-oct04{suffix}.html").read_text(encoding="utf-8")
+                section = source.split('id="reliability"', 1)[1].split("</section>", 1)[0]
+                href = f"/zion-app-network/cases-{locale}.html#restore"
+                self.assertEqual([a for a in Page(section).find("a") if a["href"] == href],
+                                 [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
+                self.assertEqual(sum(a["href"] == href for a in guide.find("a")), 1)
+                self.assertTrue((ROOT / f"cases-{locale}.html").is_file())
 
 
     def test_shift_coverage_calculator_returns_to_local_two_site_case(self):
