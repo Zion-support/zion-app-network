@@ -601,6 +601,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destinations[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="define-request"', guides.render(service_request, locale, self.models))
 
+    def test_property_valuation_links_to_the_comparable_indoor_area_case(self):
+        model = next(g for g in self.models if g["id"] == "real-estate")
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
+        case = layout.split("{% elsif pair[0] == 'property' %}", 1)[1].split("\n{% elsif", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", case)
+        data = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["property"]
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                source = (ROOT / guides.local_path(model, locale)).read_text(encoding="utf-8")
+                block = source.split('id="property-resources"', 1)[1].split("</section>", 1)[0]
+                href = f"/zion-app-network/cases-{locale}.html#property"
+                self.assertEqual([a for a in Page(block).find("a") if a["href"] == href],
+                                 [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
+                self.assertEqual([a["href"] for a in Page(source).find("a")].count(href), 1)
+                self.assertLess(block.index("Property Valuation AI"), block.index(href))
+                self.assertLess(block.index(href), block.index("Lease Abstraction AI"))
+                entry = (ROOT / f"cases-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: work_cases\nlocale: {locale}\n", entry)
+                for measure in ("90", "15", "75"):
+                    self.assertRegex(data["result"][locale], rf"\b{measure}\b")
+                self.assertEqual(len(data["steps"]), 3)
+
+
     def test_asset_return_records_expected_and_observed_serials_separately(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
         labels = set()
