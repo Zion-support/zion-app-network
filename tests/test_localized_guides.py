@@ -1109,7 +1109,7 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_operations_practice_returns_to_local_incident_evidence(self):
         topics = json.loads((ROOT / '_data/practice_topics.json').read_text())
-        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations'])
+        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations', 'ai'])
         self.assertEqual(set(topics['operations']['guide']), set(guides.LOCALES))
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
         for locale, link in topics['operations']['guide'].items():
@@ -1123,6 +1123,25 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn('{% assign follow_up_guide = topic.guide[locale] %}', layout)
         self.assertIn('{% if follow_up_guide %}<p><a href="{{ base }}{{ follow_up_guide.path | escape }}"'
                       ' hreflang="{{ common.lang }}">{{ follow_up_guide.label | escape }}</a></p>{% endif %}', layout)
+
+    def test_ai_practice_opens_local_readiness_scorecard(self):
+        topics = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(topics["ai"]["items"]), 6)
+        links = topics["ai"]["guide"]
+        self.assertEqual(set(links), set(guides.LOCALES))
+        self.assertEqual(len({link["label"] for link in links.values() if link["label"].strip()}), len(guides.LOCALES))
+        for locale, link in links.items():
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                file = f"app-selection-evidence-scorecard-2026{suffix}.html"
+                self.assertEqual(link["path"], file + "#main")
+                html = (ROOT / file).read_text(encoding="utf-8")
+                page = Page(html)
+                self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual(html.count('<main class="wrap" id="main" tabindex="-1">'), 1)
+                self.assertEqual(html.count('id="scorecard-form"'), 1)
+                self.assertIn(f"locale: {locale}\ntopic: ai\n", (ROOT / f"practice/ai-{locale}.html").read_text())
+
 
     def test_equipment_lifecycle_opens_the_free_local_discovery_questionnaire(self):
         locales = {
