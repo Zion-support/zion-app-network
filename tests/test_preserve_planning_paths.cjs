@@ -85,8 +85,9 @@ test('Does not register handlers without the opted-in guide section', () => {
 });
 
 const fieldGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments.js'), 'utf8');
-const pilotGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments-v2.js'), 'utf8');
+const multiSectionGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments-v2.js'), 'utf8');
 const pilotSections = ['discovery-scope-example', 'pilot-acceptance-example', 'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title'];
+const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot'];
 const fieldGuideCases = [
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
@@ -104,13 +105,17 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.deepEqual(original.map((href) => href.split('/').pop()), suffixes.map((s) => `${family}${s}.html`));
       assert.ok(original.every((href) => !href.includes('#')));
       const isPilot = family === 'app-to-pilot-paths-2026';
-      const scriptName = isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments.js';
+      const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
+      const scriptName = isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
+        : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments.js';
       assert.ok(page.includes(`src="/zion-app-network/assets/${scriptName}" defer`));
-      const available = new Set(isPilot ? pilotSections : [section]);
+      const sections = isEquipment ? equipmentSections : isPilot ? pilotSections : [section];
+      const available = new Set(sections);
       for (const id of available) {
-        assert.equal((page.match(new RegExp(`id="${id}" tabindex="-1"`, 'g')) || []).length, 1);
+        const targets = page.match(new RegExp(`<[a-z][^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
+        assert.equal(targets.length, 1, `unique target: ${id}`);
+        assert.match(targets[0], /\stabindex="-1"(?=\s|>)/, `focusable target: ${id}`);
       }
-      assert.ok(page.includes(`id="${section}" tabindex="-1"`));
       const makeLink = (href) => ({
         href,
         getAttribute(name) { assert.equal(name, 'href'); return this.href; },
@@ -131,7 +136,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         location: { hash: '#' + section, origin, href: `${origin}/zion-app-network/${file}#${section}` },
         addEventListener(name, fn) { handlers.set(name, fn); },
       };
-      vm.runInNewContext(isPilot ? pilotGuideScript : fieldGuideScript, {
+      vm.runInNewContext(isPilot || isEquipment ? multiSectionGuideScript : fieldGuideScript, {
         URL, window,
         document: {
           querySelector(sel) {
@@ -157,15 +162,16 @@ for (const [family, section, unknown] of fieldGuideCases) {
       window.location.hash = '#' + section;
       handlers.get('hashchange')();
       assert.deepEqual(getHrefs(), anchored);
-      if (isPilot) {
-        for (const id of pilotSections) {
+      if (isPilot || isEquipment) {
+        for (const id of sections) {
           window.location.hash = '#' + id;
           handlers.get('hashchange')();
           handlers.get('pageshow')();
           assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
         }
-        window.location.hash = '#pilot-absolute-stop';
-        available.delete('pilot-absolute-stop');
+        const missing = isEquipment ? 'equipment-purchase-lot' : 'pilot-absolute-stop';
+        window.location.hash = '#' + missing;
+        available.delete(missing);
         handlers.get('pageshow')();
         assert.deepEqual(getHrefs(), original);
       }

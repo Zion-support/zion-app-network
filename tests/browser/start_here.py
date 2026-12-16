@@ -238,7 +238,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertIn(qty, case.inner_text())
                 expect(page.locator("#equipment-availability-example")).to_have_count(1)
                 expect(page.locator("#equipment-destination-example")).to_have_count(1)
-                expect(case.get_by_role("link")).to_have_count(2)
+                expect(case.get_by_role("link")).to_have_count(3)
+                expect(case.locator("a.purchase-lot-field-request")).to_have_count(1)
                 link = case.locator(f'a[href="/{locale[:2]}/warranty-lens/#task-example"]')
                 expect(link).to_have_count(1)
                 expect(link).to_have_attribute("hreflang", locale)
@@ -279,6 +280,37 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator(handoff)).to_be_focused()
 
+
+    def test_field_evidence_request_and_equipment_lot_round_trip_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                field = f"field-documentation-readiness{suffix}.html"
+                equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                for filename in (field, equipment):
+                    page.route(base + filename, lambda route, *, asset=ROOT / filename:
+                               route.fulfill(path=asset, content_type="text/html; charset=utf-8"))
+                field_fragment = "#pedido-titulo"
+                lot_fragment = "#equipment-purchase-lot"
+                self.assertEqual(page.goto(base + field + field_fragment).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                forward = page.locator("#pedido a.request-purchase-lot-example")
+                expect(forward).to_have_count(1)
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.press("Enter")
+                expect(page).to_have_url(base + equipment + lot_fragment)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(lot_fragment)).to_be_focused()
+                expect(page.locator(lot_fragment + " .purchase-lot-supplier-reply")).to_be_visible()
+                back = page.locator(lot_fragment + " a.purchase-lot-field-request")
+                expect(back).to_have_count(1)
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(base + field + field_fragment)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(field_fragment)).to_be_focused()
 
     def test_equipment_guide_language_switch_keeps_each_worked_example_at_390px(self):
         page = self.page
