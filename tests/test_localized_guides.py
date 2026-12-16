@@ -1109,7 +1109,7 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_operations_practice_returns_to_local_incident_evidence(self):
         topics = json.loads((ROOT / '_data/practice_topics.json').read_text())
-        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations', 'ai', 'costs'])
+        self.assertEqual([slug for slug, topic in topics.items() if 'guide' in topic], ['operations', 'ai', 'costs', 'services'])
         self.assertEqual(set(topics['operations']['guide']), set(guides.LOCALES))
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
         for locale, link in topics['operations']['guide'].items():
