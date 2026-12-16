@@ -113,6 +113,12 @@
               "href": "/zion-app-network/app-network-batch57-sept27.html#controlled-change",
               "language": "en",
               "linkLabel": "Open the controlled change guide"
+            },
+            {
+              "name": "Check the missing records before closing",
+              "description": "In the linked fictional case, the service restarts in 20 minutes, but 8 of 500 records are missing. Reconcile the records before claiming full recovery.",
+              "href": "/zion-app-network/cases-en.html#restore",
+              "linkLabel": "Open the recovery drill"
             }
           ]
         }
@@ -247,6 +253,12 @@
               "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#controlled-change",
               "language": "pt",
               "linkLabel": "Abrir o guia de mudanças controladas"
+            },
+            {
+              "name": "Confira os registros que faltam antes de encerrar",
+              "description": "No caso fictício, o serviço volta em 20 minutos, mas faltam 8 de 500 registros. Reconcilie esses registros antes de declarar a recuperação completa.",
+              "href": "/zion-app-network/cases-pt.html#restore",
+              "linkLabel": "Abrir o exercício de recuperação"
             }
           ]
         }
@@ -381,6 +393,12 @@
               "href": "/zion-app-network/app-network-batch57-sept27-es.html#controlled-change",
               "language": "es",
               "linkLabel": "Abrir la guía de cambios controlados"
+            },
+            {
+              "name": "Comprueba los registros que faltan antes de cerrar",
+              "description": "En el caso ficticio, el servicio vuelve en 20 minutos, pero faltan 8 de 500 registros. Concilia esos registros antes de declarar la recuperación completa.",
+              "href": "/zion-app-network/cases-es.html#restore",
+              "linkLabel": "Abrir el ejercicio de recuperación"
             }
           ]
         }
@@ -515,6 +533,12 @@
               "href": "/zion-app-network/app-network-batch57-sept27-fr.html#controlled-change",
               "language": "fr",
               "linkLabel": "Ouvrir le guide des changements contrôlés"
+            },
+            {
+              "name": "Vérifier les enregistrements manquants avant de clôturer",
+              "description": "Dans ce cas fictif, le service redémarre en 20 minutes, mais il manque 8 enregistrements sur 500. Rapprochez-les avant de déclarer la restauration complète.",
+              "href": "/zion-app-network/cases-fr.html#restore",
+              "linkLabel": "Ouvrir l’exercice de restauration"
             }
           ]
         }
@@ -649,6 +673,12 @@
               "href": "/zion-app-network/app-network-batch57-sept27-de.html#controlled-change",
               "language": "de",
               "linkLabel": "Leitfaden für kontrollierte Änderungen öffnen"
+            },
+            {
+              "name": "Fehlende Datensätze vor dem Abschluss abgleichen",
+              "description": "Im fiktiven Fall läuft der Dienst nach 20 Minuten wieder, aber 8 von 500 Datensätzen fehlen. Gleichen Sie diese ab, bevor Sie die Wiederherstellung als vollständig melden.",
+              "href": "/zion-app-network/cases-de.html#restore",
+              "linkLabel": "Übung zur Wiederherstellung öffnen"
             }
           ]
         }
