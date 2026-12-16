@@ -11,7 +11,7 @@ const script = fs.readFileSync(path.join(root, 'assets/preserve-planning-paths.j
 const suffixes = ['', '-pt-br', '-es', '-fr', '-de'];
 
 for (const suffix of suffixes) {
-  test(`Preserve the two supported guide sections from ${suffix || 'English'}`, () => {
+  test(`Preserve the three supported guide sections from ${suffix || 'English'}`, () => {
     const page = fs.readFileSync(path.join(root, `app/network-industry-planning${suffix}.html`), 'utf8');
     const nav = page.match(/<nav[^>]+data-preserve-planning-paths[^>]*>(.*?)<\/nav>/s)[1];
     const original = [...nav.matchAll(/<a href="([^"]+)"/g)].map((match) => match[1]);
@@ -28,7 +28,8 @@ for (const suffix of suffixes) {
       location: { hash: '#planning-paths' },
       addEventListener(name, handler) { handlers.set(name, handler); },
     };
-    const available = new Set(['planning-paths', 'browse-collections']);
+    assert.equal((page.match(/id="logistics-shift-handoff" tabindex="-1"/g) || []).length, 1);
+    const available = new Set(['planning-paths', 'browse-collections', 'logistics-shift-handoff']);
     vm.runInNewContext(script, {
       window,
       document: {
@@ -53,7 +54,17 @@ for (const suffix of suffixes) {
     handlers.get('pageshow')();
     assert.deepEqual(getHrefs(), original);
     available.add('browse-collections');
-    for (const hash of ['#practice', '#planning-paths-extra', '#browse-collections-extra', '#x%20y', '']) {
+    window.location.hash = '#logistics-shift-handoff';
+    handlers.get('hashchange')();
+    const handoff = original.map((href) => href + '#logistics-shift-handoff');
+    assert.deepEqual(getHrefs(), handoff);
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), handoff);
+    available.delete('logistics-shift-handoff');
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), original);
+    available.add('logistics-shift-handoff');
+    for (const hash of ['#practice', '#planning-paths-extra', '#browse-collections-extra', '#logistics-shift-handoff-extra', '#%6cogistics-shift-handoff', '#x%20y', '']) {
       window.location.hash = hash;
       handlers.get('hashchange')();
       assert.deepEqual(getHrefs(), original);
