@@ -3714,5 +3714,23 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertEqual(Page(text).find("html")[0]["lang"], guides.UI[locale]["lang"])
 
 
+    def test_collection_reader_contents_links_have_unique_focusable_targets(self):
+        layout = (ROOT / "_layouts/collection_reader.html").read_text(encoding="utf-8")
+        self.assertIn('class="guide-contents" aria-label="{{ ui.contents | escape }}"', layout)
+        page = Page(layout)
+        contents = layout.split('class="guide-contents"', 1)[1].split("</nav>", 1)[0]
+        self.assertEqual([a["href"] for a in Page(contents).find("a")], ["#example", "#projects"])
+        for name, label in (("example", "example"), ("projects", "resources")):
+            with self.subTest(name=name):
+                self.assertIn(f'>{{{{ ui.{label} | escape }}}}</a>', contents)
+                targets = [attrs for _, attrs in page.tags if attrs.get("id") == name]
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0]["tabindex"], "-1")
+                self.assertEqual(targets[0]["aria-labelledby"], f"{name}-title")
+                self.assertEqual(sum(a.get("id") == f"{name}-title" for a in page.find("h2")), 1)
+        for locale in ("en", "pt", "es", "fr", "de"):
+            self.assertTrue(all(guides.UI[locale][key] for key in ("contents", "example", "resources")))
+
+
 if __name__=='__main__':
     unittest.main()
