@@ -89,6 +89,13 @@
       "es": "«Visita urgente» no indica dirección. Clasifica la solicitud, pide la ubicación y espera la aprobación por escrito antes de programarla.",
       "fr": "« Intervention urgente » arrive sans adresse. Classez la demande, demandez le lieu et attendez l’accord écrit avant de planifier la visite.",
       "de": "Bei „Dringender Einsatz“ fehlt die Adresse. Erfassen Sie die Anfrage, erfragen Sie den Ort und warten Sie vor der Planung auf die schriftliche Freigabe."
+    },
+    "visitApprovalLabel": {
+      "en": "See what must be approved before scheduling",
+      "pt": "Confira o que deve ser aprovado antes de agendar",
+      "es": "Consulta qué debe aprobarse antes de programar la visita",
+      "fr": "Voir ce qui doit être validé avant la planification",
+      "de": "Erforderliche Freigaben vor der Terminplanung prüfen"
     }
   },
   "agents": {

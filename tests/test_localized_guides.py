@@ -4654,6 +4654,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "verify-return" for a in page.find("section")), 1)
 
 
+    def test_urgent_visit_without_address_opens_local_approval_guide(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        block = layout.split("{% elsif pair[0] == 'dispatch' %}", 1)[1].split("\n{% elsif", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", block)
+        self.assertIn("{{ story.visitApprovalLabel[c] | escape }}", block)
+        self.assertIn('datacenter-service-request-guide-2026{{ request_suffix }}.html#review-handoff" hreflang="{{ ui.lang }}"', block)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        dispatch = cases["dispatch"]
+        self.assertEqual(len(dispatch["steps"]), 3)
+        self.assertEqual(set(dispatch["visitApprovalLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(dispatch["visitApprovalLabel"].values())), len(guides.LOCALES))
+        self.assertIn("sem endereço", dispatch["result"]["pt"])
+        self.assertIn("aprovação por escrito", dispatch["result"]["pt"])
+        target = next(g for g in self.models if g["id"] == "service-request")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                self.assertTrue(dispatch["result"][locale].strip())
+                guide = Page((ROOT / guides.local_path(target, locale)).read_text(encoding="utf-8"))
+                self.assertEqual(guide.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([s.get("tabindex") for s in guide.find("section")
+                                  if s.get("id") == "review-handoff"], ["-1"])
+
     def test_recovery_drill_distinguishes_restart_from_complete_restoration(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         self.assertIn("{% elsif pair[0] == 'restore' %}", layout)
