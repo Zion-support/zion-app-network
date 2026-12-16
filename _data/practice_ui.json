@@ -27,7 +27,8 @@
     "begin": "Start",
     "compareChange": "Compare before-and-after evidence",
     "compareCorrectResult": "Compare cost per correct result in an AI pilot",
-    "handoffOwner": "Follow who owns the next handoff check"
+    "handoffOwner": "Follow who owns the next handoff check",
+    "stockReservations": "See how reservations affect available stock"
   },
   "pt": {
     "heading": "Pratique por tema",
@@ -57,7 +58,8 @@
     "begin": "Começar",
     "compareChange": "Compare evidências de antes e depois",
     "compareCorrectResult": "Compare o custo por acerto em um piloto de IA",
-    "handoffOwner": "Veja quem assume a próxima checagem na passagem de turno"
+    "handoffOwner": "Veja quem assume a próxima checagem na passagem de turno",
+    "stockReservations": "Veja como as reservas afetam o estoque disponível"
   },
   "es": {
     "heading": "Practica por tema",
@@ -87,7 +89,8 @@
     "begin": "Empezar",
     "compareChange": "Compare las evidencias de antes y después",
     "compareCorrectResult": "Compare el coste por acierto en un piloto de IA",
-    "handoffOwner": "Vea quién se hace cargo de la siguiente comprobación en el relevo"
+    "handoffOwner": "Vea quién se hace cargo de la siguiente comprobación en el relevo",
+    "stockReservations": "Vea cómo afectan las reservas a las existencias disponibles"
   },
   "fr": {
     "heading": "S’entraîner par thème",
@@ -117,7 +120,8 @@
     "begin": "Commencer",
     "compareChange": "Comparer les preuves avant et après",
     "compareCorrectResult": "Comparer le coût par résultat correct dans un pilote d’IA",
-    "handoffOwner": "Voir qui prend en charge la prochaine vérification lors du relais"
+    "handoffOwner": "Voir qui prend en charge la prochaine vérification lors du relais",
+    "stockReservations": "Voir comment les réservations réduisent le stock disponible"
   },
   "de": {
     "heading": "Nach Thema üben",
@@ -147,6 +151,7 @@
     "begin": "Starten",
     "compareChange": "Nachweise vor und nach der Änderung vergleichen",
     "compareCorrectResult": "Kosten je korrektem Ergebnis in einem KI-Piloten vergleichen",
-    "handoffOwner": "Zuständigkeit für die nächste Prüfung bei der Schichtübergabe ansehen"
+    "handoffOwner": "Zuständigkeit für die nächste Prüfung bei der Schichtübergabe ansehen",
+    "stockReservations": "Prüfen, wie Reservierungen den verfügbaren Bestand verändern"
   }
 }

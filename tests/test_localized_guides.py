@@ -392,6 +392,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('<article id="{{ key }}" tabindex="-1"', layout)
 
 
+    def test_shop_stock_exercise_opens_local_reservations_case(self):
+        practice = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
+        scoped = practice.split("{% if key == 'batch44-sept26' %}", 1)[1].split("</div>", 1)[0]
+        expected = 'cases-{{ locale }}.html#store" hreflang="{{ common.lang }}"'
+        self.assertEqual(practice.count(expected), 1)
+        self.assertIn(expected, scoped.split("{% endif %}", 1)[0])
+        self.assertIn("{{ ui.stockReservations | escape }}", scoped)
+        self.assertIn("{{ ui.back | escape }}", scoped)
+        self.assertIn("{{ ui.next | escape }}", scoped)
+        topic = json.loads((ROOT / "_data/practice_topics.json").read_text(encoding="utf-8"))["shop"]
+        labels = json.loads((ROOT / "_data/practice_ui.json").read_text(encoding="utf-8"))
+        store = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["store"]
+        self.assertEqual(len(topic["items"]), 6)
+        self.assertEqual(topic["items"].count("batch44-sept26"), 1)
+        self.assertEqual(len({labels[locale]["stockReservations"] for locale in guides.LOCALES}), 5)
+        case_layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', case_layout)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                workbook = (ROOT / f"practice/shop-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: practice\nlocale: {locale}\ntopic: shop\n", workbook)
+                target = (ROOT / f"cases-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: work_cases\nlocale: {locale}\n", target)
+                self.assertIn("12", store["result"][locale])
+                self.assertEqual(len(store["steps"]), 3)
+
+
     def test_support_cost_per_resolution_question_opens_local_pilot_unit_cost(self):
         layout = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
         scoped = layout.split("{% if key == 'sept25-batch31' %}", 1)[1].split("</div>", 1)[0]
@@ -1804,10 +1831,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 destination = f'app-network-batch40-sept25{suffix}.html'
                 href = destination + '#more-planning'
                 scorecard = f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html#criterion-4'
+                support_suffix = '-pt' if locale == 'pt' else suffix
+                support_name = f'app-network-ai-customer-support-2026{support_suffix}.html'
                 self.assertEqual(Page(example).find('a'), [
                     {'href': href, 'hreflang': lang},
                     {'href': scorecard, 'hreflang': lang},
+                    {'href': support_name + '#steps', 'hreflang': lang},
                 ])
+                support = (ROOT / support_name).read_text(encoding='utf-8')
+                self.assertEqual(Page(support).find('html')[0]['lang'], lang)
+                steps = 'id="steps" tabindex="-1"'
+                self.assertEqual(support.count(steps), 1)
+                support_steps = support.split(steps, 1)[1].split('</section>', 1)[0]
+                back_link = {'href': source_name + '#pilot-acceptance-example', 'hreflang': lang}
+                self.assertEqual(Page(support_steps).find('a').count(back_link), 1)
                 self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
                 target = Page((ROOT / destination).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
