@@ -3097,6 +3097,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 else:
                     self.assertEqual(return_nav, [])
 
+    def test_storage_maintenance_closing_cta_opens_the_local_questionnaire(self):
+        model = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        overviews = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
+                     'fr': '/fr/discovery/', 'de': '/de/discovery/'}
+        self.assertEqual([g['id'] for g in self.models if g.get('directDiscoveryCta')],
+                         ['storage-maintenance'])
+        for locale, overview in overviews.items():
+            with self.subTest(locale=locale):
+                rendered = guides.render(model, locale, self.models)
+                published = (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')
+                for html in (rendered, published):
+                    closing = html.split('<section class="section discovery"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a['href'] for a in Page(closing).find('a') if a.get('class') == 'button'],
+                                     [overview + '#dq'])
+                    for shell in ('header', 'footer'):
+                        outer = html.split(f'<{shell}>', 1)[1].split(f'</{shell}>', 1)[0]
+                        self.assertEqual([a['href'] for a in Page(outer).find('a') if '/discovery/' in a['href']],
+                                         [overview])
+                    brief = html.split('id="maintenance-brief"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a['href'] for a in Page(brief).find('a') if '/discovery/' in a['href']],
+                                     [guides.ORIGIN + overview + '#dq'])
+
     def test_shared_navigation_and_crosslinks_keep_the_selected_language(self):
         for model in self.models:
             for locale in guides.LOCALES:
@@ -3119,7 +3141,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     start = guides.render(model, locale, self.models).split('id="starting-point"', 1)[1].split('</section>', 1)[0]
                     contextual = [a for a in Page(start).find('a') if a['href'] == discovery_path]
                     self.assertEqual(len(contextual), 1)
-                self.assertEqual(sum(a['href'] == discovery_path for a in anchors) - len(contextual), 3)
+                shared_overview_links = 2 if model['id'] == 'storage-maintenance' else 3
+                self.assertEqual(sum(a['href'] == discovery_path for a in anchors) - len(contextual), shared_overview_links)
                 if locale == 'en':
                     self.assertNotIn('/discovery/',hrefs)
                 if english_discovery:

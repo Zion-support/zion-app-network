@@ -63,6 +63,8 @@ def render(guide, locale, guides):
     prefix = '/' if locale == 'en' else '/' + locale + '/'
     catalog_path = prefix + ('apps-network/' if guide['id'] == 'catalog-navigation' or guide.get('fullCatalog', False) else 'apps/')
     discovery_path = c.get('discoveryPath', '/' + locale + '/discovery/')
+    discovery_cta_path = (urlparse(discovery_path)._replace(fragment='dq').geturl()
+                          if guide.get('directDiscoveryCta') else discovery_path)
     home = '/' + locale + '/'
     canonical = ORIGIN + route(guide, locale)
     # Keep crawlable page URLs unchanged; only the browser opts into this section.
@@ -128,7 +130,7 @@ def render(guide, locale, guides):
 {''.join(sections)}
 <section class="section" id="practice" aria-labelledby="practice-title"><h2 id="practice-title">{esc(u['steps'])}</h2><ol class="steps">{steps}</ol><div class="example"><p class="eyebrow">{esc(u['example'])}</p><h3>{esc(c['example']['title'])}</h3><p>{esc(c['example']['body'])}</p></div><aside class="scope" aria-labelledby="scope-title"><h2 id="scope-title">{esc(u['scope'])}</h2><p>{esc(c['scope'])}</p></aside></section>
 <section class="section" aria-labelledby="related-title"><h2 id="related-title">{esc(u['related'])}</h2><p class="section-intro">{esc(u['relatedText'])}</p><nav class="related" aria-label="{esc(u['related'])}">{related}</nav>{legacy}</section>
-<section class="section discovery" aria-labelledby="discovery-title"><h2 id="discovery-title">{esc(u['discovery'])}</h2><p>{esc(u['discoveryText'])}</p><div class="actions">{link(discovery_path,u['discovery'],' class="button"')}{link(catalog_path,u['catalog'])}</div></section>
+<section class="section discovery" aria-labelledby="discovery-title"><h2 id="discovery-title">{esc(u['discovery'])}</h2><p>{esc(u['discoveryText'])}</p><div class="actions">{link(discovery_cta_path,u['discovery'],' class="button"')}{link(catalog_path,u['catalog'])}</div></section>
 </main><footer><div class="wrap"><p>{esc(u['footer'])}</p><nav aria-label="{esc(u['catalog'])}">{navigation}{link('https://github.com/Zion-support/zion-app-network',u['source'])}</nav><p>Zion Tech Group</p></div></footer></body></html>
 '''
 
