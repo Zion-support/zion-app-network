@@ -1443,7 +1443,7 @@ class LocalizedGuideTests(unittest.TestCase):
         names = {'en': 'On this page', 'pt': 'Nesta página', 'es': 'En esta página',
                  'fr': 'Sur cette page', 'de': 'Auf dieser Seite'}
         targets = ('discovery-scope-example', 'pilot-acceptance-example',
-                   'pilot-readiness-gap', 'pilot-privacy-title')
+                   'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title')
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
                 html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
@@ -1459,6 +1459,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertLess(html.index('id="pilot-contents"'), html.index('id="' + targets[0] + '"'))
                 for target in targets:
                     self.assertEqual([a.get('tabindex') for _, a in page.tags if a.get('id') == target], ['-1'])
+
+    def test_perfect_pilot_accuracy_does_not_override_the_transfer_stop_rule(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                html = (ROOT / f"app-to-pilot-paths-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(html)
+                self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([item for item in page.find("section") if item.get("id") == "pilot-absolute-stop"],
+                                 [{"class": "card", "id": "pilot-absolute-stop", "tabindex": "-1",
+                                   "aria-labelledby": "pilot-absolute-stop-title"}])
+                sample = html.split('id="pilot-absolute-stop"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(len(re.findall(r"\b20\b", sample)), 2)
+                self.assertRegex(sample, r"\b1\b")
+                self.assertEqual(Page(sample).find("a"), [{"href": "#pilot-privacy-title"}])
+                self.assertEqual([a.get("tabindex") for a in page.find("h2") if a.get("id") == "pilot-privacy-title"], ["-1"])
+                self.assertLess(html.index('id="pilot-absolute-stop"'), html.index('id="pilot-readiness-gap"'))
+
 
     def test_pilot_planner_directory_opens_the_questionnaire_in_each_section_language(self):
         html = (ROOT / "pilot-planner-languages.html").read_text(encoding="utf-8")
