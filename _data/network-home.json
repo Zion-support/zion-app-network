@@ -75,6 +75,7 @@
       "finops_guide": "/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026.html",
@@ -124,6 +125,7 @@
       "finops_guide": "/pt/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-pt-br.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-pt-br.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-pt-br.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html",
@@ -173,6 +175,7 @@
       "finops_guide": "/es/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-es.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-es.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-es.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html",
@@ -222,6 +225,7 @@
       "finops_guide": "/fr/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-fr.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-fr.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-fr.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html",
@@ -271,6 +275,7 @@
       "finops_guide": "/de/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-de.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-de.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-de.html",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html",
@@ -402,6 +407,10 @@
             {
               "route": "pilot_stop_example",
               "label": "See when to stop a pilot"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Compare cost per correct result"
             }
           ]
         },
@@ -732,6 +741,10 @@
             {
               "route": "pilot_stop_example",
               "label": "Veja quando interromper um piloto"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Comparar o custo por acerto"
             }
           ]
         },
@@ -1062,6 +1075,10 @@
             {
               "route": "pilot_stop_example",
               "label": "Vea cuándo detener un piloto"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Comparar el coste por acierto"
             }
           ]
         },
@@ -1392,6 +1409,10 @@
             {
               "route": "pilot_stop_example",
               "label": "Voir quand arrêter un pilote"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Comparer le coût par résultat correct"
             }
           ]
         },
@@ -1722,6 +1743,10 @@
             {
               "route": "pilot_stop_example",
               "label": "Beispiel: Wann den Pilotversuch stoppen?"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Kosten pro richtigem Ergebnis vergleichen"
             }
           ]
         },
