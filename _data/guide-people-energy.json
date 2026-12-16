@@ -171,6 +171,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase.html#energy",
               "description": "If the meter and measurement boundaries match but one day is missing, compare the three-day example. It shows how to record coverage without treating the missing reading as zero.",
               "linkLabel": "Read the missing-reading example"
+            },
+            {
+              "name": "Energy per completed cloud job",
+              "href": "/zion-app-network/cases-en.html#capacity",
+              "description": "If a workload completes fewer jobs, total energy can fall even as energy per finished job rises. Compare jobs with equivalent scope and check the completed count.",
+              "linkLabel": "Return to the cloud energy example"
             }
           ],
           "table": {
@@ -360,6 +366,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase-pt-br.html#energy",
               "description": "Se o medidor e o perímetro forem os mesmos, mas faltar um dia, veja o exemplo de três dias. Ele mostra como registrar a cobertura sem tratar a leitura ausente como zero.",
               "linkLabel": "Ver o exemplo de leitura ausente"
+            },
+            {
+              "name": "Energia por tarefa concluída na nuvem",
+              "href": "/zion-app-network/cases-pt.html#capacity",
+              "description": "Se a carga termina menos tarefas, o total de energia pode cair mesmo com aumento por tarefa concluída. Compare tarefas de escopo equivalente e confira quantas terminaram.",
+              "linkLabel": "Voltar ao exemplo de energia em nuvem"
             }
           ],
           "table": {
@@ -549,6 +561,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase-es.html#energy",
               "description": "Si se mantienen el contador y el perímetro de medición, pero falta un día, consulte el ejemplo de tres días. Muestra cómo registrar la cobertura sin contar la lectura ausente como cero.",
               "linkLabel": "Ver el ejemplo de lectura ausente"
+            },
+            {
+              "name": "Energía por tarea completada en la nube",
+              "href": "/zion-app-network/cases-es.html#capacity",
+              "description": "Si se terminan menos tareas, el consumo total puede bajar aunque aumente el consumo por tarea completada. Compare tareas de alcance equivalente y compruebe cuántas terminaron.",
+              "linkLabel": "Volver al ejemplo de energía en la nube"
             }
           ],
           "table": {
@@ -738,6 +756,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase-fr.html#energy",
               "description": "Si le compteur et le périmètre de mesure restent identiques mais qu’une journée manque, consultez l’exemple sur trois jours. Il montre comment consigner la couverture sans compter le relevé manquant comme zéro.",
               "linkLabel": "Voir l’exemple de relevé manquant"
+            },
+            {
+              "name": "Énergie par tâche terminée dans le cloud",
+              "href": "/zion-app-network/cases-fr.html#capacity",
+              "description": "Un lot peut consommer moins d’énergie au total tout en consommant plus par tâche terminée. Comparez des tâches de périmètre équivalent et contrôlez le nombre de tâches terminées.",
+              "linkLabel": "Revenir à l’exemple d’énergie dans le cloud"
             }
           ],
           "table": {
@@ -927,6 +951,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase-de.html#energy",
               "description": "Wenn Zähler und Messgrenzen gleich bleiben, aber ein Tag fehlt, hilft das Drei-Tage-Beispiel. Es zeigt, wie Sie die Datenabdeckung festhalten, ohne den fehlenden Messwert als null zu zählen.",
               "linkLabel": "Beispiel für einen fehlenden Messwert lesen"
+            },
+            {
+              "name": "Energie je abgeschlossener Cloud-Aufgabe",
+              "href": "/zion-app-network/cases-de.html#capacity",
+              "description": "Wenn weniger Aufgaben abgeschlossen werden, kann der Gesamtverbrauch sinken und der Verbrauch je Aufgabe trotzdem steigen. Vergleichen Sie Aufgaben mit gleichem Umfang und prüfen Sie die Anzahl der abgeschlossenen Aufgaben.",
+              "linkLabel": "Zum Beispiel für Cloud-Energie zurückkehren"
             }
           ],
           "table": {
