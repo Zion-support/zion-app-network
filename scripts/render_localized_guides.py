@@ -73,7 +73,7 @@ def render(guide, locale, guides):
     language_script = '<script defer src="/zion-app-network/assets/preserve-planning-paths-v2.js"></script>' if preserve_planning_paths else ''
     if guide['id'] == 'asset-return-verification':
         language_nav_attrs = ' data-preserve-return-guide'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-return-guide.js"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-return-guide-v2.js"></script>'
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
     languages = ''.join(link(route(guide,l), UI[l]['name'], f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"' + (' aria-current="page"' if l == locale else '')) for l in LOCALES)
     navigation = link(home,u['home']) + link(catalog_path,u['catalog']) + link('/zion-app-network/directory-'+locale+'.html',u['directory']) + link(discovery_path,u['discovery'])
@@ -97,7 +97,7 @@ def render(guide, locale, guides):
                 attrs += f' aria-label="{esc(label + ": " + resource["name"])}"'
             cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
-        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('reliability-sre', 'controlled-change'), ('service-request', 'review-handoff'), ('storage-maintenance', 'client-review'), ('legal-ops', 'documents'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability')} else ''
+        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('reliability-sre', 'controlled-change'), ('service-request', 'review-handoff'), ('storage-maintenance', 'client-review'), ('legal-ops', 'documents'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody')} else ''
         sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}<div class="grid">{"".join(cards)}</div></section>')
     def render_step(step):
         resource = step.get('link')

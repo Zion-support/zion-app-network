@@ -3996,16 +3996,43 @@ class LocalizedGuideTests(unittest.TestCase):
                 if model['id'] == 'industry-planning':
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-planning-paths-v2.js'}])
                 elif model['id'] == 'asset-return-verification':
-                    self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide.js'}])
+                    self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide-v2.js'}])
                 else:
                     self.assertEqual(scripts, [])
                 return_nav = [nav for nav in p.find('nav') if 'data-preserve-return-guide' in nav]
                 if model['id'] == 'asset-return-verification':
                     self.assertEqual(len(return_nav), 1)
                     self.assertEqual(return_nav[0].get('class'), 'wrap languages')
-                    self.assertTrue({'rental-kit', 'verify-return'} <= set(ids))
+                    self.assertTrue({'rental-kit', 'verify-return', 'split-custody'} <= set(ids))
                 else:
                     self.assertEqual(return_nav, [])
+
+    def test_split_custody_requires_independent_receipts_before_order_closure(self):
+        model = next(g for g in self.models if g["id"] == "asset-return-verification")
+        self.assertIn("'#split-custody'", (ROOT / "assets/preserve-return-guide-v2.js").read_text())
+        self.assertTrue((ROOT / "assets/preserve-return-guide.js").is_file())
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                sections = model["locales"][locale]["sections"]
+                self.assertEqual([s["id"] for s in sections],
+                                 ["verify-return", "rental-kit", "split-custody"])
+                table = sections[-1]["table"]
+                self.assertEqual(len(table["columns"]), 3)
+                self.assertEqual(len(table["rows"]), 3)
+                self.assertIn("RA-01", table["rows"][0][1])
+                self.assertNotIn("RA-01", table["rows"][1][1])
+                html = guides.render(model, locale, self.models)
+                page = Page(html)
+                self.assertEqual([s.get("tabindex") for s in page.find("section")
+                                  if s.get("id") == "split-custody"], ["-1"])
+                self.assertEqual(sum(a["href"] == "#split-custody" for a in page.find("a")), 1)
+                block = html.split('id="split-custody"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(guides.comparison_table(table), block)
+                self.assertEqual(Page(block).find("a"), [{
+                    "href": guides.route(model, locale) + "#verify-return",
+                    "hreflang": guides.UI[locale]["lang"],
+                }])
+                self.assertFalse(Page(block).find("form") or Page(block).find("input"))
 
     def test_calculator_guide_explains_the_capacity_demo_growth_rates(self):
         model = next(guide for guide in self.models if guide['id'] == 'calculator-planning')

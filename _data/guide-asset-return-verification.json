@@ -125,6 +125,44 @@
               "linkLabel": "Return to the repair, rental and purchase comparison"
             }
           ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Split custody: close each item on its own evidence",
+          "intro": "Fictional example: one return order covers two items carried separately. Match each receipt to its item; a pickup arrangement does not prove receipt.",
+          "table": {
+            "caption": "Two items, two independent receipts",
+            "columns": [
+              "Return line",
+              "Evidence available",
+              "Status to record"
+            ],
+            "rows": [
+              [
+                "Item A",
+                "Receipt RA-01 identifies item A and confirms it was received by the authorized recipient.",
+                "Close item A only."
+              ],
+              [
+                "Item B",
+                "Pickup was arranged. No receipt confirms delivery to the authorized recipient.",
+                "Keep item B open. Ask for its own receipt once received."
+              ],
+              [
+                "Return order",
+                "The receipt for A does not cover B.",
+                "Keep the order open until B has its own verified evidence."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Check how to document the evidence",
+              "description": "Keep using the existing evidence workflow; do not copy the receipt for one item to the other.",
+              "href": "/zion-app-network/asset-return-verification-guide.html#verify-return",
+              "linkLabel": "Review the evidence steps"
+            }
+          ]
         }
       ],
       "steps": [
@@ -266,6 +304,44 @@
               "description": "Antes de reservar uma próxima locação, confirme por escrito o equipamento compatível, as datas e quem ficará responsável pela devolução.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
               "linkLabel": "Voltar à comparação entre reparo, locação e compra"
+            }
+          ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Custódia dividida: encerre cada item com sua própria evidência",
+          "intro": "Exemplo fictício: uma ordem de devolução cobre dois itens transportados separadamente. Confira a qual item pertence cada recibo; combinar a retirada não comprova o recebimento.",
+          "table": {
+            "caption": "Dois itens, dois comprovantes independentes",
+            "columns": [
+              "Linha da devolução",
+              "Evidência disponível",
+              "Status a registrar"
+            ],
+            "rows": [
+              [
+                "Item A",
+                "O recibo RA-01 identifica o item A e confirma o recebimento pelo destinatário autorizado.",
+                "Encerre apenas o item A."
+              ],
+              [
+                "Item B",
+                "A retirada foi combinada. Nenhum recibo comprova a entrega ao destinatário autorizado.",
+                "Mantenha o item B em aberto. Peça o recibo próprio quando o item for recebido."
+              ],
+              [
+                "Ordem de devolução",
+                "O recibo de A não cobre B.",
+                "Mantenha a ordem em aberto até verificar a evidência própria de B."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Confira como documentar as evidências",
+              "description": "Use o fluxo de evidências existente. Não reutilize o recibo de um item para o outro.",
+              "href": "/zion-app-network/asset-return-verification-guide-pt-br.html#verify-return",
+              "linkLabel": "Revisar as etapas de comprovação"
             }
           ]
         }
@@ -411,6 +487,44 @@
               "linkLabel": "Volver a la comparación entre reparación, alquiler y compra"
             }
           ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Custodia separada: cierra cada artículo con su propia evidencia",
+          "intro": "Ejemplo ficticio: una orden de devolución incluye dos artículos que se transportan por separado. Vincula cada recibo con su artículo; acordar la recogida no demuestra la recepción.",
+          "table": {
+            "caption": "Dos artículos, dos comprobantes independientes",
+            "columns": [
+              "Línea de devolución",
+              "Evidencia disponible",
+              "Estado que se debe registrar"
+            ],
+            "rows": [
+              [
+                "Artículo A",
+                "El recibo RA-01 identifica el artículo A y confirma que lo recibió el destinatario autorizado.",
+                "Cierra solo la línea del artículo A."
+              ],
+              [
+                "Artículo B",
+                "Se acordó la recogida. Ningún recibo confirma la entrega al destinatario autorizado.",
+                "Deja abierta la línea B. Solicita su propio recibo cuando se confirme la recepción."
+              ],
+              [
+                "Orden de devolución",
+                "El recibo de A no cubre B.",
+                "Mantén abierta la orden hasta verificar el comprobante propio de B."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Consulta cómo documentar la evidencia",
+              "description": "Usa el proceso de verificación existente; no reutilices el recibo de un artículo para el otro.",
+              "href": "/zion-app-network/asset-return-verification-guide-es.html#verify-return",
+              "linkLabel": "Revisar los pasos de verificación"
+            }
+          ]
         }
       ],
       "steps": [
@@ -554,6 +668,44 @@
               "linkLabel": "Revenir à la comparaison entre réparation, location et achat"
             }
           ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Garde séparée : clôturer chaque article sur son propre justificatif",
+          "intro": "Exemple fictif : un ordre de retour couvre deux articles transportés séparément. Rattachez chaque reçu à son article ; convenir d’un enlèvement ne prouve pas la réception.",
+          "table": {
+            "caption": "Deux articles, deux justificatifs indépendants",
+            "columns": [
+              "Ligne de retour",
+              "Justificatif disponible",
+              "Statut à consigner"
+            ],
+            "rows": [
+              [
+                "Article A",
+                "Le reçu RA-01 identifie l’article A et confirme sa réception par le destinataire autorisé.",
+                "Clôturez uniquement la ligne A."
+              ],
+              [
+                "Article B",
+                "L’enlèvement a été convenu. Aucun reçu ne confirme la livraison au destinataire autorisé.",
+                "Laissez la ligne B ouverte. Demandez son propre reçu après réception."
+              ],
+              [
+                "Ordre de retour",
+                "Le reçu de A ne couvre pas B.",
+                "Laissez l’ordre ouvert jusqu’à la vérification du justificatif propre à B."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Consulter les étapes de vérification",
+              "description": "Utilisez le processus de vérification existant. N’attribuez pas le reçu d’un article à l’autre.",
+              "href": "/zion-app-network/asset-return-verification-guide-fr.html#verify-return",
+              "linkLabel": "Revoir les étapes de vérification"
+            }
+          ]
         }
       ],
       "steps": [
@@ -695,6 +847,44 @@
               "description": "Bestätigen Sie vor einer weiteren Reservierung schriftlich das kompatible Gerät, die Termine und die Zuständigkeit für die Rückgabe.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
               "linkLabel": "Zum Vergleich von Reparatur, Miete und Kauf zurückkehren"
+            }
+          ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Getrennte Übergaben: jede Position nur mit eigenem Nachweis abschließen",
+          "intro": "Fiktives Beispiel: Ein Rückgabeauftrag umfasst zwei Gegenstände, die getrennt transportiert werden. Ordnen Sie jeden Beleg dem richtigen Gegenstand zu. Eine vereinbarte Abholung belegt keinen Empfang.",
+          "table": {
+            "caption": "Zwei Gegenstände, zwei unabhängige Empfangsbelege",
+            "columns": [
+              "Rückgabeposition",
+              "Verfügbarer Nachweis",
+              "Zu erfassender Status"
+            ],
+            "rows": [
+              [
+                "Position A",
+                "Empfangsbeleg RA-01 bezeichnet Position A und bestätigt deren Erhalt durch die berechtigte Empfangsstelle.",
+                "Schließen Sie nur Position A ab."
+              ],
+              [
+                "Position B",
+                "Die Abholung wurde vereinbart. Kein Beleg bestätigt die Zustellung an die berechtigte Empfangsstelle.",
+                "Lassen Sie Position B offen. Fordern Sie nach dem Empfang einen eigenen Beleg an."
+              ],
+              [
+                "Rückgabeauftrag",
+                "Der Beleg für A deckt B nicht ab.",
+                "Lassen Sie den Auftrag offen, bis der eigene Empfangsnachweis für B geprüft ist."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Schritte zur Nachweisprüfung ansehen",
+              "description": "Nutzen Sie den bestehenden Prüfablauf. Verwenden Sie den Beleg einer Position nicht für die andere.",
+              "href": "/zion-app-network/asset-return-verification-guide-de.html#verify-return",
+              "linkLabel": "Schritte zur Nachweisprüfung öffnen"
             }
           ]
         }
