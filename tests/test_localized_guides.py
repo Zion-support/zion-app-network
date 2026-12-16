@@ -2043,7 +2043,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 destination = Page((ROOT / related).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
                 self.assertEqual([h for h in destination.find('h2') if h.get('id') == 'pedido-titulo'],
-                                 [{'id': 'pedido-titulo'}])
+                                 [{'id': 'pedido-titulo', 'tabindex': '-1'}])
 
     def test_pending_acceptance_opens_the_local_field_departure_example(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
