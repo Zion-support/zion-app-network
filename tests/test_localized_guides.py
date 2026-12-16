@@ -2045,6 +2045,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_completion_report_returns_to_the_local_request_handoff(self):
+        form = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                filename = f'field-service-completion-pack-2026{suffix}.html'
+                html = (ROOT / filename).read_text(encoding='utf-8')
+                self.assertEqual(Page(html).find('html')[0]['lang'], lang)
+                report = html.split('id="report"', 1)[1].split('</section>', 1)[0]
+                href = guides.route(form, locale) + '#request-to-completion'
+                scoped = [a for a in Page(report).find('a') if 'form-builder-planning-guide' in a['href']]
+                self.assertEqual(scoped, [{'href': href, 'hreflang': lang}])
+                self.assertEqual([a for a in Page(html).find('a')
+                                  if 'form-builder-planning-guide' in a['href']], scoped)
+                published = (ROOT / guides.local_path(form, locale)).read_text(encoding='utf-8')
+                for target in (guides.render(form, locale, self.models), published):
+                    page = Page(target)
+                    self.assertEqual(page.find('html')[0]['lang'], lang)
+                    self.assertEqual([s['id'] for s in page.find('section')
+                                      if s.get('id') == 'request-to-completion'], ['request-to-completion'])
+                    handoff = target.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
+                    back = '/zion-app-network/' + filename + '#report'
+                    self.assertEqual([a for a in Page(handoff).find('a') if a['href'] == back],
+                                     [{'href': back, 'hreflang': lang}])
+
     def test_field_completion_step_opens_local_datacenter_review(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         request = next(g for g in self.models if g['id'] == 'service-request')
