@@ -3475,5 +3475,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(f' · {footer}</footer>', source)
 
 
+    def test_scorecard_stop_rule_opens_the_localized_pilot_acceptance_example(self):
+        suffixes = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
+        base = "https://ziontechgroup.com/zion-app-network/"
+        for lang, suffix in suffixes.items():
+            with self.subTest(locale=lang):
+                scorecard = (ROOT / f"app-selection-evidence-scorecard-2026{suffix}.html").read_text(encoding="utf-8")
+                guide_name = f"app-to-pilot-paths-2026{suffix}.html"
+                target = Page((ROOT / guide_name).read_text(encoding="utf-8"))
+                href = f"{base}{guide_name}#pilot-acceptance-example"
+                fragment = scorecard.split('<label for="criterion-4">', 1)[1].split("</div>", 1)[0]
+                self.assertIn('id="criterion-4-example"', fragment)
+                self.assertEqual(Page(fragment).find("a"), [{"href": href, "hreflang": lang}])
+                self.assertEqual(Page(scorecard).find("html")[0]["lang"], lang)
+                self.assertEqual(target.find("html")[0]["lang"], lang)
+                self.assertEqual(sum(s.get("id") == "pilot-acceptance-example" for s in target.find("section")), 1)
+
+
 if __name__=='__main__':
     unittest.main()
