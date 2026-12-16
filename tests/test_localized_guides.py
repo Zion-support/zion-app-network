@@ -647,7 +647,10 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_industry_language_switch_links_have_fragment_free_no_script_fallback(self):
         industry = next(g for g in self.models if g['id'] == 'industry-planning')
-        self.assertTrue((ROOT / 'assets/preserve-planning-paths.js').is_file())
+        current = ROOT / 'assets/preserve-planning-paths-v2.js'
+        legacy = ROOT / 'assets/preserve-planning-paths.js'
+        self.assertEqual(current.read_bytes(), legacy.read_bytes())
+        self.assertIn('#logistics-shift-handoff', current.read_text(encoding='utf-8'))
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 rendered = guides.render(industry, locale, self.models)
@@ -3903,7 +3906,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertFalse(p.find('form') or p.find('iframe'))
                 scripts = [s for s in p.find('script') if s.get('type') != 'application/ld+json']
                 if model['id'] == 'industry-planning':
-                    self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-planning-paths.js'}])
+                    self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-planning-paths-v2.js'}])
                 elif model['id'] == 'asset-return-verification':
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide.js'}])
                 else:
