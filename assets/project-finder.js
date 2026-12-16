@@ -61,19 +61,22 @@
     term.value = '';
     briefs.checked = labs.checked = samples.checked = local.checked = false;
     filter();
+    showTarget(false);
   }
 
-  function showTarget() {
+  function showTarget(reveal = true) {
     const target = document.getElementById(location.hash.slice(1));
     // A shared project may not satisfy the same filters in another language.
     // Drop the incompatible anchor, not the filters the visitor selected.
     if (target && target.matches('#projects article') && target.hidden) {
       history.replaceState(history.state, '', location.pathname + location.search);
-      form.scrollIntoView();
+      if (reveal) form.scrollIntoView();
     }
     const selected = target && !target.hidden && target.matches('#projects article, details');
-    if (selected && target.matches('details')) target.open = true;
-    if (selected) target.scrollIntoView();
+    if (reveal && selected) {
+      if (target.matches('details')) target.open = true;
+      target.scrollIntoView();
+    }
     for (const link of document.querySelectorAll('.languages a')) {
       link.hash = selected ? target.id : '';
     }
@@ -86,6 +89,8 @@
     if (event.target === briefs && briefs.checked) labs.checked = false;
     if (event.target === labs && labs.checked) briefs.checked = false;
     filter();
+    // Updating a filter must not leave a hidden card selected or scroll away from the controls.
+    showTarget(false);
   });
   form.querySelector('button').addEventListener('click', () => { reset(); term.focus(); });
   const back = document.querySelector('.back');
@@ -103,7 +108,7 @@
     form.scrollIntoView();
     term.focus({preventScroll: true});
   });
-  window.addEventListener('hashchange', showTarget);
+  window.addEventListener('hashchange', () => showTarget());
   window.addEventListener('pageshow', () => { filter(); showTarget(); });
   form.hidden = false;
   filter();
