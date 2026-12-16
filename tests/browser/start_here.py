@@ -72,6 +72,27 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_govtech_document_review_table_fits_the_mobile_viewport(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        style = ROOT / "assets/network-guides.css"
+        page.route(ORIGIN + GUIDE_ROOT + "assets/network-guides.css",
+                   lambda route: route.fulfill(path=style))
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                name = f"app-network-batch79-oct05{suffix}.html"
+                url = ORIGIN + GUIDE_ROOT + name
+                page.route(url, lambda route, *, name=name: route.fulfill(path=ROOT / name))
+                page.goto(url)
+                page.locator('nav a[href="#services"]').press("Enter")
+                expect(page).to_have_url(url + "#services")
+                table = page.locator("#services table")
+                expect(table.locator('th[scope="row"]')).to_have_text(["GV-01", "GV-02"])
+                expect(table.locator("caption")).to_be_in_viewport()
+                self.assertTrue(table.evaluate("(el) => { const r = el.getBoundingClientRect(); "
+                                               "return r.left >= 0 && r.right <= innerWidth; }"))
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+
     def test_quote_release_opens_the_scope_change_example_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
