@@ -3257,23 +3257,23 @@
   "practice": {
    "en": {
     "question": "Both systems have 500 rows. Did the migration work?",
-    "answer": "Compare unique IDs and totals to detect missing or repeated records."
+    "answer": "Compare unique IDs and totals to detect missing or repeated records. In a fictional sample the source has R-01, R-02 and R-03; the destination has R-01, R-02 and R-02. Both have three rows, but R-03 is missing and R-02 is duplicated."
    },
    "pt": {
     "question": "Ambos os sistemas têm 500 linhas. A migração funcionou?",
-    "answer": "Compare identificadores únicos e totais para detectar omissões ou duplicações."
+    "answer": "Compare identificadores únicos e totais para detectar omissões ou duplicações. Em uma amostra fictícia, a origem tem R-01, R-02 e R-03; o destino tem R-01, R-02 e R-02. Os dois lados têm três linhas, mas falta R-03 e R-02 aparece duas vezes."
    },
    "es": {
     "question": "Ambos sistemas tienen 500 filas. ¿Funcionó la migración?",
-    "answer": "Compara identificadores únicos y totales para detectar ausencias o duplicados."
+    "answer": "Compara identificadores únicos y totales para detectar ausencias o duplicados. En una muestra ficticia, el origen tiene R-01, R-02 y R-03; el destino tiene R-01, R-02 y R-02. Ambos tienen tres filas, pero falta R-03 y R-02 está duplicado."
    },
    "fr": {
     "question": "Les deux systèmes ont 500 lignes. La migration est-elle réussie ?",
-    "answer": "Comparez les identifiants uniques et les totaux pour repérer les oublis ou doublons."
+    "answer": "Comparez les identifiants uniques et les totaux pour repérer les oublis ou doublons. Dans un échantillon fictif, la source contient R-01, R-02 et R-03 ; la destination contient R-01, R-02 et R-02. Les deux ont trois lignes, mais R-03 manque et R-02 est en double."
    },
    "de": {
     "question": "Beide Systeme enthalten 500 Zeilen. War die Migration erfolgreich?",
-    "answer": "Prüfen Sie eindeutige IDs und Summen auf Lücken und Duplikate."
+    "answer": "Prüfen Sie eindeutige IDs und Summen auf Lücken und Duplikate. In einer fiktiven Stichprobe enthält die Quelle R-01, R-02 und R-03; das Ziel enthält R-01, R-02 und R-02. Beide haben drei Zeilen, aber R-03 fehlt und R-02 ist doppelt vorhanden."
    }
   },
   "next": "batch51-sept26",
