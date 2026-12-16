@@ -1933,6 +1933,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(example).find('a'), [
                     {'href': href, 'hreflang': lang},
                     {'href': scorecard, 'hreflang': lang},
+                    {'href': f'/zion-app-network/cases-{locale}.html#models', 'hreflang': lang},
                     {'href': support_name + '#steps', 'hreflang': lang},
                 ])
                 support = (ROOT / support_name).read_text(encoding='utf-8')
@@ -4970,6 +4971,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 targets = [attrs for attrs in page.find("section") if attrs.get("id") == "pilot-acceptance-example"]
                 self.assertEqual(len(targets), 1)
                 self.assertEqual(targets[0].get("tabindex"), "-1")
+                source = (ROOT / f"app-to-pilot-paths-2026{suffix}.html").read_text(encoding="utf-8")
+                example = source.split('id="pilot-acceptance-example"', 1)[1].split("</section>", 1)[0]
+                link = {"href": f"/zion-app-network/cases-{locale}.html#models", "hreflang": guides.UI[locale]["lang"]}
+                self.assertEqual([a for a in Page(example).find("a") if a["href"].endswith("#models")], [link])
+                self.assertEqual(Page(source).find("a").count(link), 1)
+                case_entry = (ROOT / f"cases-{locale}.html").read_text(encoding="utf-8")
+                self.assertIn(f"layout: work_cases\nlocale: {locale}\n", case_entry)
 
 
     def test_collection_index_opens_focusable_local_practice_topics(self):
