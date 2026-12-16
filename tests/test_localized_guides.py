@@ -3490,6 +3490,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(scorecard).find("html")[0]["lang"], lang)
                 self.assertEqual(target.find("html")[0]["lang"], lang)
                 self.assertEqual(sum(s.get("id") == "pilot-acceptance-example" for s in target.find("section")), 1)
+                example = (ROOT / guide_name).read_text(encoding="utf-8").split('id="pilot-acceptance-example"', 1)[1].split("</section>", 1)[0]
+                reverse = f"/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html#criterion-4"
+                self.assertEqual([a for a in Page(example).find("a") if a["href"].endswith("#criterion-4")],
+                                 [{"href": reverse, "hreflang": lang}])
+                self.assertEqual(sum(s.get("id") == "criterion-4" for s in Page(scorecard).find("select")), 1)
 
 
 if __name__=='__main__':
