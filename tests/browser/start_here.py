@@ -164,6 +164,11 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(first).to_be_in_viewport(ratio=1)
                 expect(control.locator("output strong")).to_contain_text(initial)
                 page.keyboard.press("Tab")
+                if model == "line":
+                    # The worked example deliberately puts incident evidence before the inputs.
+                    evidence = page.locator('#calculator .sample a[href$="#incident-evidence"]')
+                    expect(evidence).to_be_focused()
+                    page.keyboard.press("Tab")
                 expect(first).to_be_focused()
                 if model == "delay":
                     control.locator("#v1").fill("40")
