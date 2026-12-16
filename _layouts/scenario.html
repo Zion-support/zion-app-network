@@ -47,7 +47,7 @@
 <thead><tr><th scope="col">{{ t.year | escape }}</th>{% for label in copy.metrics %}<th scope="col">{{ label | escape }}</th>{% endfor %}</tr></thead>
 <tbody></tbody></table>{% endif %}
 </form>
-<aside id="task-example" tabindex="-1"><h2>{{ ui.example | escape }}</h2><p>{{ copy.example | escape }}</p>
+<aside id="task-example" tabindex="-1"><h2>{{ ui.example | escape }}</h2><p>{{ row.example[c] | default: copy.example | escape }}</p>
 <h2>{{ t.method | escape }}</h2><p>{{ copy.method | escape }}</p>
 <p class="local">{{ t.privacy | escape }}</p></aside>
 </div>
