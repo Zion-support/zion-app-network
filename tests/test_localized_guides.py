@@ -601,7 +601,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['href'] for a in links[:5]], [
                     guides.ORIGIN + '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html',
                     guides.ORIGIN + '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#checklist-title',
-                    guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html',
+                    guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#report',
                     guides.ORIGIN + '/zion-app-network/field-documentation-readiness' + suffix + '.html#report-handoff-example',
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#departure-example-title',
                 ])
@@ -2507,6 +2507,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('https://ziontechgroup.com/pt/#instalacao-unidade-fita',
                               [a['href'] for a in Page(example).find('a')])
 
+    def test_field_workflow_report_card_opens_the_local_copyable_template(self):
+        field = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        labels = {
+            'en': 'Open the copyable report template',
+            'pt': 'Abrir o modelo copiável do relatório',
+            'es': 'Abrir la plantilla de informe para copiar',
+            'fr': 'Ouvrir le modèle de compte rendu à copier',
+            'de': 'Kopierbare Berichtsvorlage öffnen',
+        }
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                filename = f'field-service-completion-pack-2026{suffix}.html'
+                base = f'{guides.ORIGIN}/zion-app-network/{filename}'
+                rendered = guides.render(field, locale, self.models)
+                published = (ROOT / guides.local_path(field, locale)).read_text(encoding='utf-8')
+                for html in (rendered, published):
+                    workflow = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                    links = [a for a in Page(workflow).find('a') if a['href'].startswith(base)]
+                    self.assertEqual(links, [
+                        {'href': base + '#report', 'hreflang': lang},
+                        {'href': base + '#departure-example-title', 'hreflang': lang},
+                    ])
+                    self.assertIn(f'>{labels[locale]}</a>', workflow)
+                target = (ROOT / filename).read_text(encoding='utf-8')
+                self.assertEqual(Page(target).find('html')[0]['lang'], lang)
+                report = target.split('id="report"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(report).find('pre'), [{'aria-labelledby': 'report-title'}])
+
     def test_field_workflow_opens_local_departure_and_acceptance_example(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -2518,7 +2548,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 workflow = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
                 direct = [a for a in Page(workflow).find('a') if a['href'] == href]
                 self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
-                self.assertIn(href.split('#', 1)[0], [a['href'] for a in Page(workflow).find('a')])
+                self.assertIn(href.split('#', 1)[0] + '#report', [a['href'] for a in Page(workflow).find('a')])
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual([h['id'] for h in target.find('h3') if h.get('id') == 'departure-example-title'], ['departure-example-title'])
 
