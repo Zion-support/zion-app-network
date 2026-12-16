@@ -1039,6 +1039,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == anchor],
                                  [anchor])
 
+    def test_sre_rehearsal_opens_local_operations_practice(self):
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(sre, locale, self.models)
+                practice = html.split('id="practice"', 1)[1].split('</section>', 1)[0]
+                target = f'/zion-app-network/practice/operations-{locale}.html'
+                links = [a for a in Page(practice).find('a') if a['href'].startswith('/zion-app-network/practice/')]
+                self.assertEqual(links, [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                route = ROOT / f'practice/operations-{locale}.html'
+                self.assertIn(f'locale: {locale}\ntopic: operations\n', route.read_text())
+
     def test_equipment_lifecycle_returns_to_local_directory_service_planning(self):
         layout = (ROOT / '_layouts/network_directory.html').read_text()
         self.assertIn('id="service-planning-title"', layout)
