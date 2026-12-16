@@ -766,6 +766,13 @@
       "es": "Dos sedes necesitan un técnico a las 9. Solo uno de tres tiene acceso a ambas. Resérvalo para la sede restringida y confirma el acceso para la otra visita.",
       "fr": "Deux sites demandent un technicien à 9 h. Un seul des trois accède aux deux. Réservez-le au site restreint et vérifiez l’accès pour l’autre visite.",
       "de": "Zwei Standorte brauchen um 9 Uhr Hilfe. Nur eine von drei Fachkräften hat Zugang zu beiden. Planen Sie diese für den gesperrten Bereich ein und prüfen Sie den Zugang am anderen Standort."
+    },
+    "shiftCalculatorLabel": {
+      "en": "Try the shift coverage calculator",
+      "pt": "Teste o simulador de cobertura do turno",
+      "es": "Pruebe el simulador de cobertura del turno",
+      "fr": "Essayez le simulateur de couverture du service",
+      "de": "Rechner zur Schichtabdeckung testen"
     }
   },
   "line": {
