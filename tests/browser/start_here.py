@@ -83,6 +83,39 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_field_handoff_opens_local_scanner_evidence_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                source = f"field-visit-handoff-2026{suffix}.html"
+                target = f"field-service-completion-pack-2026{suffix}.html"
+                start = ORIGIN + GUIDE_ROOT + source
+                destination = ORIGIN + GUIDE_ROOT + target
+                for url, filename in ((start, source), (destination, target)):
+                    page.route(url, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                self.assertEqual(page.goto(start + "#checklist-title").status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("input[data-gate]")).to_have_count(12)
+                section = "scanner-incident-handoff"
+                link = page.locator(f'section[aria-labelledby="checklist-title"] a[href="{target}#{section}"]')
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.scroll_into_view_if_needed()
+                expect(link).to_be_in_viewport()
+                link.press("Enter")
+                expect(page).to_have_url(destination + "#" + section)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                example = page.locator("#" + section)
+                expect(example).to_be_focused()
+                expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
+                for count in ("20", "17", "3"):
+                    self.assertIn(count, example.inner_text())
+                expect(example.locator("li")).to_have_count(2)
+                expect(page.locator("#report")).to_have_count(1)
+                expect(page.locator("#representative-test")).to_have_count(1)
+
     def test_equipment_quote_lot_example_reaches_the_local_warranty_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
