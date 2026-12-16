@@ -64,6 +64,9 @@
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 {% elsif pair[0] == 'voice' %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
+{% capture voice_suffix %}{% unless c == 'en' %}-{{ c }}{% endunless %}{% endcapture %}
+{% capture voice_return_label %}{% case c %}{% when 'pt' %}Voltar à vitrine de voz{% when 'es' %}Volver a la colección de voz{% when 'fr' %}Revenir à la vitrine des applications vocales{% when 'de' %}Zurück zur Übersicht der Sprachanwendungen{% else %}Return to the voice app showcase{% endcase %}{% endcapture %}
+<div class="card-links"><a href="{{ base }}app-network-ai-voice-omnichannel-2026{{ voice_suffix }}.html#voice-transcription" hreflang="{{ ui.lang }}">{{ voice_return_label | escape }}</a></div>
 {% elsif pair[0] == 'capacity' %}
 {% assign energy_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign energy_suffix = '' %}{% elsif c == 'pt' %}{% assign energy_suffix = '-pt-br' %}{% endif %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>

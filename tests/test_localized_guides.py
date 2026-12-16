@@ -3314,6 +3314,13 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
         case = layout.split("{% elsif pair[0] == 'voice' %}", 1)[1].split("\n{% elsif", 1)[0]
         self.assertIn("{{ story.result[c] | escape }}", case)
+        self.assertIn("unless c == 'en' %}-{{ c }}", case)
+        self.assertIn('app-network-ai-voice-omnichannel-2026{{ voice_suffix }}.html#voice-transcription', case)
+        self.assertIn('hreflang="{{ ui.lang }}"', case)
+        for label in ("Voltar à vitrine de voz", "Volver a la colección de voz",
+                      "Revenir à la vitrine des applications vocales",
+                      "Zurück zur Übersicht der Sprachanwendungen", "Return to the voice app showcase"):
+            self.assertIn(label, case)
         voice = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["voice"]
         words = {
             "en": ("fifteen", "fifty"),
@@ -3326,7 +3333,9 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 suffix = "" if locale == "en" else f"-{locale}"
                 html = (ROOT / f"app-network-ai-voice-omnichannel-2026{suffix}.html").read_text(encoding="utf-8")
-                snippet = html.split('<div class="card"><h3>🗣️', 1)[1].split("</div>", 1)[0]
+                heading = '<h3 id="voice-transcription" tabindex="-1">🗣️'
+                self.assertEqual(html.count('id="voice-transcription"'), 1)
+                snippet = html.split(heading, 1)[1].split("</div>", 1)[0]
                 href = f"/zion-app-network/cases-{locale}.html#voice"
                 lang = guides.UI[locale]["lang"]
                 self.assertEqual([a["href"] for a in Page(snippet).find("a")], [
