@@ -2155,9 +2155,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = Page(source.split(start, 1)[1].split('</section>', 1)[0])
                 target = f'field-quote-readiness-2026{suffix}.html'
                 quote = f'{guides.ORIGIN}/zion-app-network/{target}'
+                coverage_suffix = '' if locale == 'en' else '-' + locale
+                calculator = f'app-network-batch55-sept27{coverage_suffix}.html'
                 self.assertEqual(section.find('a'), [{
                     'href': quote + '#quote-cost-evidence-example', 'hreflang': lang,
-                }])
+                }, {'href': calculator + '#calculator', 'hreflang': lang}])
+                coverage = Page((ROOT / calculator).read_text(encoding='utf-8'))
+                self.assertEqual(coverage.find('html')[0]['lang'], lang)
+                self.assertEqual([attrs.get('id') for _, attrs in coverage.tags
+                                  if attrs.get('id') == 'calculator'], ['calculator'])
                 destination = Page((ROOT / target).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
                 self.assertEqual([s['id'] for s in destination.find('section')
@@ -2918,7 +2924,12 @@ class LocalizedGuideTests(unittest.TestCase):
                                   if attrs.get('id') == 'assisted-installation'], ['h2'])
                 example = target.split('aria-labelledby="assisted-installation"', 1)[1].split('</section>', 1)[0]
                 return_href = f'{guides.ORIGIN}/zion-app-network/{worksheet}#quote-cost-evidence-example'
-                self.assertEqual(Page(example).find('a'), [{'href': return_href, 'hreflang': lang}])
+                coverage_suffix = '' if locale == 'en' else '-' + locale
+                coverage = f'app-network-batch55-sept27{coverage_suffix}.html#calculator'
+                self.assertEqual(Page(example).find('a'), [
+                    {'href': return_href, 'hreflang': lang},
+                    {'href': coverage, 'hreflang': lang},
+                ])
 
     def test_catalog_replaces_retired_agent_article_with_local_pilot_privacy_checklist(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
