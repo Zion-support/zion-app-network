@@ -26,7 +26,8 @@
     "catalog": "/apps-network/",
     "begin": "Start",
     "compareChange": "Compare before-and-after evidence",
-    "compareCorrectResult": "Compare cost per correct result in an AI pilot"
+    "compareCorrectResult": "Compare cost per correct result in an AI pilot",
+    "handoffOwner": "Follow who owns the next handoff check"
   },
   "pt": {
     "heading": "Pratique por tema",
@@ -55,7 +56,8 @@
     "catalog": "/pt/apps-network/",
     "begin": "Começar",
     "compareChange": "Compare evidências de antes e depois",
-    "compareCorrectResult": "Compare o custo por acerto em um piloto de IA"
+    "compareCorrectResult": "Compare o custo por acerto em um piloto de IA",
+    "handoffOwner": "Veja quem assume a próxima checagem na passagem de turno"
   },
   "es": {
     "heading": "Practica por tema",
@@ -84,7 +86,8 @@
     "catalog": "/es/apps-network/",
     "begin": "Empezar",
     "compareChange": "Compare las evidencias de antes y después",
-    "compareCorrectResult": "Compare el coste por acierto en un piloto de IA"
+    "compareCorrectResult": "Compare el coste por acierto en un piloto de IA",
+    "handoffOwner": "Vea quién se hace cargo de la siguiente comprobación en el relevo"
   },
   "fr": {
     "heading": "S’entraîner par thème",
@@ -113,7 +116,8 @@
     "catalog": "/fr/apps-network/",
     "begin": "Commencer",
     "compareChange": "Comparer les preuves avant et après",
-    "compareCorrectResult": "Comparer le coût par résultat correct dans un pilote d’IA"
+    "compareCorrectResult": "Comparer le coût par résultat correct dans un pilote d’IA",
+    "handoffOwner": "Voir qui prend en charge la prochaine vérification lors du relais"
   },
   "de": {
     "heading": "Nach Thema üben",
@@ -142,6 +146,7 @@
     "catalog": "/de/apps-network/",
     "begin": "Starten",
     "compareChange": "Nachweise vor und nach der Änderung vergleichen",
-    "compareCorrectResult": "Kosten je korrektem Ergebnis in einem KI-Piloten vergleichen"
+    "compareCorrectResult": "Kosten je korrektem Ergebnis in einem KI-Piloten vergleichen",
+    "handoffOwner": "Zuständigkeit für die nächste Prüfung bei der Schichtübergabe ansehen"
   }
 }
