@@ -65,6 +65,10 @@
 {% assign completion_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign completion_suffix = '' %}{% elsif c == 'pt' %}{% assign completion_suffix = '-pt-br' %}{% endif %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 <div class="card-links"><a href="{{ base }}field-service-completion-pack-2026{{ completion_suffix }}.html#representative-test" hreflang="{{ ui.lang }}">{{ story.pendingTestLabel[c] | escape }}</a> <a href="/{{ c }}/#field-report-case" hreflang="{{ ui.lang }}">{{ story.homepageReportLabel[c] | escape }}</a></div>
+{% elsif pair[0] == 'review' %}
+{% assign evidence_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign evidence_suffix = '' %}{% elsif c == 'pt' %}{% assign evidence_suffix = '-pt-br' %}{% endif %}
+<p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
+<div class="card-links"><a href="{{ base }}app-network-batch80-oct05{{ evidence_suffix }}.html#documents" hreflang="{{ ui.lang }}">{{ story.receiptEvidenceLabel[c] | escape }}</a></div>
 {% elsif pair[0] == 'release' %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 <div class="card-links"><a href="{{ base }}practice/data-{{ c }}.html#sept26-data-observability" hreflang="{{ ui.lang }}">{{ story.reportCutoffLabel[c] | escape }}</a></div>
