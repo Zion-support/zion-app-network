@@ -937,6 +937,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(html.count(f'href="{overview}#dq">{label}</a>'), 2)
                 self.assertEqual(html.count(f'href="{overview}#dq">{label} →</a>'), 1)
 
+    def test_consolidated_showcase_opens_the_full_local_app_catalog(self):
+        suffixes = {'en': '', 'pt-BR': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for lang, suffix in suffixes.items():
+            with self.subTest(locale=lang):
+                filename = f'app-network-consolidated-2026-10-23{suffix}.html'
+                page = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                prefix = '' if lang == 'en' else '/pt' if lang == 'pt-BR' else f'/{lang}'
+                hrefs = [a['href'] for a in page.find('a')]
+                self.assertEqual(hrefs.count(f'{guides.ORIGIN}{prefix}/apps-network/'), 3 if lang == 'pt-BR' else 1)
+                self.assertNotIn(f'{guides.ORIGIN}{prefix}/apps/', hrefs)
+
     def test_consolidated_showcase_homepage_links_keep_the_language(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
