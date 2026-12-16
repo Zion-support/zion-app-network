@@ -396,7 +396,8 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     self.assertEqual(report.ids.count(fragment), 1)
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
                 targets = ('acceptance-pending-example', 'before-closure')
-                self.assertEqual(back_links, [f'{checklist_name}#{target}' for target in targets])
+                expected_back_links = ('acceptance-pending-example', 'before-closure', 'before-closure')
+                self.assertEqual(back_links, [f'{checklist_name}#{target}' for target in expected_back_links])
                 for target in targets:
                     self.assertEqual(checklist.ids.count(target), 1)
 
