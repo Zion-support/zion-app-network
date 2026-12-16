@@ -111,6 +111,12 @@
               "description": "Use AI Form Builder’s planning guide to separate quantities issued and returned, record the evidence and assign the missing item to a reviewer.",
               "href": "/zion-app-network/form-builder-planning-guide.html#return-intake",
               "linkLabel": "Open the rental return form example"
+            },
+            {
+              "name": "Reconcile return quantities",
+              "description": "Use a separate fictional example to compare items sent out, returns to the warehouse, and documented transfers.",
+              "href": "/zion-app-network/app-network-batch73-oct03.html#returns",
+              "linkLabel": "Open the returns calculator"
             }
           ]
         }
@@ -242,6 +248,12 @@
               "description": "Use o guia do AI Form Builder para separar as quantidades retiradas e devolvidas, registrar a evidência e atribuir a pendência a um responsável.",
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#return-intake",
               "linkLabel": "Abrir o exemplo de ficha de devolução"
+            },
+            {
+              "name": "Concilie as quantidades da devolução",
+              "description": "Use outro exemplo fictício para comparar os itens enviados, as devoluções ao depósito e as transferências comprovadas.",
+              "href": "/zion-app-network/app-network-batch73-oct03-pt.html#returns",
+              "linkLabel": "Abrir o simulador de devoluções"
             }
           ]
         }
@@ -373,6 +385,12 @@
               "description": "Usa la guía de AI Form Builder para separar las cantidades entregadas y devueltas, registrar la evidencia y asignar la incidencia a una persona responsable.",
               "href": "/zion-app-network/form-builder-planning-guide-es.html#return-intake",
               "linkLabel": "Abrir el ejemplo de ficha de devolución"
+            },
+            {
+              "name": "Cuadra las cantidades de la devolución",
+              "description": "Usa otro ejemplo ficticio para comparar los artículos enviados, las devoluciones al almacén y los traslados documentados.",
+              "href": "/zion-app-network/app-network-batch73-oct03-es.html#returns",
+              "linkLabel": "Abrir el simulador de devoluciones"
             }
           ]
         }
@@ -504,6 +522,12 @@
               "description": "Le guide d’AI Form Builder explique comment distinguer les quantités remises et rendues, consigner le justificatif et attribuer le suivi du câble manquant.",
               "href": "/zion-app-network/form-builder-planning-guide-fr.html#return-intake",
               "linkLabel": "Ouvrir l’exemple de fiche de retour"
+            },
+            {
+              "name": "Rapprocher les quantités retournées",
+              "description": "À partir d’un autre exemple fictif, comparez les articles expédiés, ceux revenus à l’entrepôt et les transferts justifiés.",
+              "href": "/zion-app-network/app-network-batch73-oct03-fr.html#returns",
+              "linkLabel": "Ouvrir le simulateur de retours"
             }
           ]
         }
@@ -635,6 +659,12 @@
               "description": "Mit dem Leitfaden zum AI Form Builder können Sie Ausgabe- und Rückgabemengen getrennt erfassen, Belege zuordnen und eine zuständige Person für das fehlende Kabel festlegen.",
               "href": "/zion-app-network/form-builder-planning-guide-de.html#return-intake",
               "linkLabel": "Beispiel für das Rückgabeformular öffnen"
+            },
+            {
+              "name": "Rückgabemengen abgleichen",
+              "description": "Vergleichen Sie in einem weiteren fiktiven Beispiel die ausgegebenen Artikel, die Rückgaben ins Lager und die belegten Umlagerungen.",
+              "href": "/zion-app-network/app-network-batch73-oct03-de.html#returns",
+              "linkLabel": "Rückgaberechner öffnen"
             }
           ]
         }
