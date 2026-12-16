@@ -949,6 +949,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(hrefs.count(f'{guides.ORIGIN}{prefix}/apps-network/'), 3 if lang == 'pt-BR' else 1)
                 self.assertNotIn(f'{guides.ORIGIN}{prefix}/apps/', hrefs)
 
+    def test_collection_index_footer_opens_translated_guide_collections(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        layout = (ROOT / '_layouts/collection_index.html').read_text(encoding='utf-8')
+        self.assertNotIn('CATALOG-NAVIGATION.html', layout)
+        self.assertIn('catalog-navigation{{ guide_suffix }}.html#translated-collections-{{ page.locale }}', layout)
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                index = (ROOT / f'collections-{locale}.html').read_text(encoding='utf-8')
+                self.assertRegex(index, r'(?m)^guide_collections: .+$')
+                target = Page((ROOT / f'catalog-navigation{suffix}.html').read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(sum(s.get('id') == f'translated-collections-{locale}' for s in target.find('section')), 1)
+
     def test_consolidated_showcase_homepage_links_keep_the_language(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
