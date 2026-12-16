@@ -221,6 +221,13 @@
               "description": "If one job is complete and another awaits a shutdown window, record each separately and give the open ticket a named owner.",
               "language": "en",
               "linkLabel": "Open the two-ticket example"
+            },
+            {
+              "name": "Field service practice",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-en.html",
+              "description": "Work through six fictional cases on access, evidence and when to escalate.",
+              "language": "en",
+              "linkLabel": "Try six field decisions"
             }
           ]
         },
@@ -562,6 +569,13 @@
               "description": "Se uma tarefa terminou e a outra aguarda janela de desligamento, registre cada situação no chamado correspondente e indique o responsável pela pendência.",
               "language": "pt",
               "linkLabel": "Abrir o exemplo de dois chamados"
+            },
+            {
+              "name": "Simulador de atendimento em campo",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-pt.html",
+              "description": "Pratique decisões sobre acesso, evidências e quando escalar em seis casos fictícios.",
+              "language": "pt",
+              "linkLabel": "Praticar seis decisões de campo"
             }
           ]
         },
@@ -902,6 +916,13 @@
               "description": "Si un trabajo ha terminado y otro espera una ventana de apagado, registre los estados por separado e identifique a la persona responsable de lo pendiente.",
               "language": "es",
               "linkLabel": "Abrir el ejemplo de dos incidencias"
+            },
+            {
+              "name": "Simulador de visitas técnicas",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-es.html",
+              "description": "Practique decisiones sobre acceso, evidencias y cuándo escalar en seis casos ficticios.",
+              "language": "es",
+              "linkLabel": "Practicar seis decisiones de campo"
             }
           ]
         },
@@ -1242,6 +1263,13 @@
               "description": "Si un travail est terminé et qu’un autre attend un créneau d’arrêt, consignez chaque état dans son dossier et nommez un responsable pour le point en attente.",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple de deux interventions"
+            },
+            {
+              "name": "Simulateur d’interventions sur le terrain",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-fr.html",
+              "description": "Entraînez-vous à décider des accès, des preuves à recueillir et des situations à faire remonter dans six cas fictifs.",
+              "language": "fr",
+              "linkLabel": "Tester six décisions sur le terrain"
             }
           ]
         },
@@ -1582,6 +1610,13 @@
               "description": "Ist ein Auftrag abgeschlossen und wartet der andere auf ein Abschaltfenster, dokumentieren Sie beide Zustände getrennt und benennen Sie eine zuständige Person für den offenen Auftrag.",
               "language": "de",
               "linkLabel": "Beispiel mit zwei Aufträgen öffnen"
+            },
+            {
+              "name": "Übung für Vor-Ort-Einsätze",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-de.html",
+              "description": "Üben Sie anhand von sechs fiktiven Fällen, wie Sie über Zugang, Nachweise und Eskalation entscheiden.",
+              "language": "de",
+              "linkLabel": "Sechs Entscheidungen für Vor-Ort-Einsätze üben"
             }
           ]
         },
