@@ -1474,8 +1474,18 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'{guides.ORIGIN}{questionnaire_prefix}/discovery/#dq',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'/zion-app-network/app-network-start-here-2026{suffix}.html#main',
+                     'hreflang': guides.UI[locale]['lang']},
                 ])
                 self.assertEqual(card.find('form') + card.find('input'), [])
+                destination = (ROOT / f'app-network-start-here-2026{suffix}.html').read_text(encoding='utf-8')
+                start = Page(destination)
+                self.assertEqual(start.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([main for main in start.find('main') if main.get('id') == 'main'],
+                                 [{'class': 'wrap', 'id': 'main', 'tabindex': '-1'}])
+                first = destination.split('data-start-here-release=', 1)[1].split('</article>', 1)[0]
+                original = f'/zion-app-network/app-to-pilot-paths-2026{suffix}.html#discovery-scope-example'
+                self.assertEqual([a['href'] for a in Page(first).find('a')].count(original), 1)
 
     def test_discovery_scope_example_can_continue_to_the_existing_locale_questionnaire(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
