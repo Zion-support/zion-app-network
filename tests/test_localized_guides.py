@@ -2191,6 +2191,28 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(hrefs.count(directory), 1)
                     self.assertNotIn(guides_page, hrefs)
 
+    def test_quote_evidence_separates_estimated_volume_from_written_minimum(self):
+        copy = {
+            'en': ('an estimate is not a minimum order', 'confirmed in writing'),
+            'pt': ('estimativa não é pedido mínimo', 'confirmado por escrito'),
+            'es': ('una estimación no es un pedido mínimo', 'confirmado por escrito'),
+            'fr': ('une estimation ne fixe pas un minimum de commande', 'confirmé par écrit'),
+            'de': ('Eine Schätzung ist keine Mindestabnahme', 'schriftlich bestätigten Mindestmenge'),
+        }
+        for locale, (distinction, confirmation) in copy.items():
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                page = (ROOT / f'field-quote-readiness-2026{suffix}.html').read_text(encoding='utf-8')
+                evidence = page.split('id="quote-cost-evidence-example"', 1)[1].split('</section>', 1)[0]
+                article = evidence.split('<article aria-labelledby="quote-volume-estimate-title">', 1)[1].split('</article>', 1)[0]
+                self.assertEqual(Page(page).find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual(Page(article).find('h3'), [{'id': 'quote-volume-estimate-title'}])
+                self.assertEqual(len(Page(article).find('p')), 1)
+                self.assertEqual(Page(article).find('a') + Page(article).find('input') + Page(article).find('button'), [])
+                self.assertIn('12 ', article)
+                self.assertIn(distinction, article)
+                self.assertIn(confirmation, article)
+
     def test_quote_cost_example_returns_to_matching_datacenter_preparation(self):
         request = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
