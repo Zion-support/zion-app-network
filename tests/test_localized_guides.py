@@ -2093,6 +2093,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_completion_report_opens_the_local_scope_change_template(self):
+        suffixes = {'en': '', 'pt-BR': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for lang, suffix in suffixes.items():
+            with self.subTest(locale=lang):
+                name = f'field-service-completion-pack-2026{suffix}.html'
+                html = (ROOT / name).read_text(encoding='utf-8')
+                report = html.split('id="report"', 1)[1].split('</section>', 1)[0]
+                target_name = f'field-visit-handoff-2026{suffix}.html'
+                href = f'/zion-app-network/{target_name}#scope-change-message'
+                links = [a for a in Page(report).find('a') if a['href'].endswith('#scope-change-message')]
+                self.assertEqual(links, [{'href': href, 'hreflang': lang}])
+                target = (ROOT / target_name).read_text(encoding='utf-8')
+                self.assertEqual(Page(target).find('html')[0]['lang'], lang)
+                self.assertEqual([tag for tag, attrs in Page(target).tags if attrs.get('id') == 'scope-change-message'], ['h3'])
+                template = target.split('id="scope-change-message"', 1)[1].split('</section>', 1)[0]
+                self.assertIn({'href': f'{name}#report', 'hreflang': lang}, Page(template).find('a'))
+
     def test_completion_report_returns_to_the_local_request_handoff(self):
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
