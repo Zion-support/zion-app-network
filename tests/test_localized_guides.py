@@ -3970,9 +3970,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 sample = source.split('<aside class="card" aria-labelledby="sample-handoff">', 1)[1].split('</aside>', 1)[0]
                 self.assertEqual(source.count(f'href="{href}"'), 1)
                 request = f'field-documentation-readiness{suffix}.html#pedido-titulo'
+                delay_suffix = '' if locale == 'en' else '-' + locale
+                delay_file = f'app-network-batch67-sept27{delay_suffix}.html'
+                delay = delay_file + '#calculator'
                 self.assertEqual(Page(sample).find('a'), [
+                    {'href': delay, 'hreflang': lang},
                     {'href': request, 'hreflang': lang}, {'href': href, 'hreflang': lang},
                 ])
+                delay_page = Page((ROOT / delay_file).read_text(encoding='utf-8'))
+                self.assertEqual(delay_page.find('html')[0]['lang'], lang)
+                self.assertEqual([a['id'] for a in delay_page.find('section')
+                                  if a.get('id') == 'calculator'], ['calculator'])
                 target = Page((ROOT / target_name).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual(sum(section.get('id') == 'equipment-destination-example'
