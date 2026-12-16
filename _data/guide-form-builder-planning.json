@@ -206,12 +206,12 @@
         },
         {
           "title": "Check the handoff",
-          "body": "Test a valid submission, an incomplete request and a submission that should be escalated."
+          "body": "In a test queue, try the three acceptance cases: a complete R-01, an incomplete R-02 and the same R-01 submitted again."
         }
       ],
       "example": {
         "title": "Example: equipment request",
-        "body": "Use a fictional laptop request to check that complete submissions reach IT and incomplete ones get clear feedback."
+        "body": "In this fictional laptop example, complete R-01 creates one draft for IT review. R-02 is missing a required field, so it stays pending with a clear request for that information. Resend the same R-01: the reviewer should see the repeat, but only one task should exist for R-01."
       }
     },
     "pt": {
@@ -413,12 +413,12 @@
         },
         {
           "title": "Teste o encaminhamento",
-          "body": "Teste um envio válido, um pedido incompleto e um pedido que precise ser escalado."
+          "body": "Na fila de teste, verifique os três casos de aceite: R-01 completo, R-02 incompleto e o mesmo R-01 enviado de novo."
         }
       ],
       "example": {
         "title": "Exemplo: solicitação de equipamento",
-        "body": "Use um pedido fictício de notebook para verificar se solicitações completas chegam à TI e se pedidos incompletos recebem instruções claras."
+        "body": "Neste exemplo fictício de solicitação de notebook, o R-01 completo cria um rascunho para revisão pela TI. No R-02, falta um campo obrigatório: a solicitação fica pendente e indica o dado que falta. Envie o mesmo R-01 de novo: quem revisa deve ver a repetição, mas só deve haver uma tarefa para o R-01."
       }
     },
     "es": {
@@ -620,12 +620,12 @@
         },
         {
           "title": "Prueba la derivación",
-          "body": "Prueba un envío válido, una solicitud incompleta y un caso que deba escalarse."
+          "body": "En la cola de pruebas, comprueba los tres casos de aceptación: R-01 completo, R-02 incompleto y el mismo R-01 enviado otra vez."
         }
       ],
       "example": {
         "title": "Ejemplo: solicitud de equipo",
-        "body": "Utiliza una solicitud ficticia de un portátil para comprobar que los casos completos llegan a TI y que los incompletos reciben indicaciones claras."
+        "body": "En este ejemplo ficticio de solicitud de un portátil, el R-01 completo crea un borrador para que lo revise TI. Al R-02 le falta un campo obligatorio, así que queda pendiente e indica qué dato falta. Envía de nuevo el mismo R-01: quien revisa debe ver la repetición, pero debe haber una sola tarea para el R-01."
       }
     },
     "fr": {
@@ -827,12 +827,12 @@
         },
         {
           "title": "Tester la transmission",
-          "body": "Testez une demande valide, une demande incomplète et un cas qui doit être transmis à un niveau supérieur."
+          "body": "Dans la file de test, vérifiez les trois cas de validation : R-01 complet, R-02 incomplet et le même R-01 soumis une deuxième fois."
         }
       ],
       "example": {
         "title": "Exemple de demande de matériel",
-        "body": "Utilisez une demande fictive d’ordinateur portable pour vérifier que les dossiers complets arrivent au service informatique et que les autres reçoivent des instructions claires."
+        "body": "Dans cet exemple fictif de demande d’ordinateur portable, le dossier complet R-01 crée un brouillon à vérifier par le service informatique. Un champ obligatoire manque dans R-02 : la demande reste en attente et le champ à renseigner est indiqué. Soumettez à nouveau le même R-01 : la personne chargée de la revue doit voir le doublon, sans qu’une seconde tâche soit créée pour R-01."
       }
     },
     "de": {
@@ -1034,12 +1034,12 @@
         },
         {
           "title": "Übergabe testen",
-          "body": "Testen Sie eine vollständige Anfrage, eine unvollständige Anfrage und einen Fall, der eskaliert werden muss."
+          "body": "Prüfen Sie in der Testwarteschlange die drei Abnahmefälle: eine vollständige Anfrage R-01, eine unvollständige Anfrage R-02 und dieselbe Anfrage R-01 erneut."
         }
       ],
       "example": {
         "title": "Beispiel für eine Geräteanfrage",
-        "body": "Prüfen Sie mit einer fiktiven Notebook-Anfrage, ob vollständige Vorgänge bei der IT landen und fehlende Angaben verständlich zurückgemeldet werden."
+        "body": "In diesem fiktiven Notebook-Beispiel entsteht aus der vollständigen Anfrage R-01 ein Entwurf für die IT-Prüfung. Bei R-02 fehlt eine Pflichtangabe: Die Anfrage bleibt offen und weist auf die fehlende Angabe hin. Senden Sie dieselbe Anfrage R-01 erneut. Die prüfende Person soll die Wiederholung sehen, aber für R-01 darf es nur eine Aufgabe geben."
       }
     }
   }
