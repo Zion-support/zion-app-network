@@ -3399,7 +3399,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 example = example.split("</div>", 1)[0]
                 lang = guides.UI[locale]["lang"]
                 href = f"{destination.name}#sample-handoff"
+                equipment = f"equipment-lifecycle-decision-guide-2026{field_suffix}.html"
                 self.assertEqual(Page(example).find("a"), [
+                    {"class": "support-purchase-lot-example",
+                     "href": f"{equipment}#equipment-purchase-lot", "hreflang": lang},
                     {"class": "support-field-receipt-example", "href": href, "hreflang": lang},
                 ])
                 self.assertEqual(
@@ -3425,6 +3428,35 @@ class LocalizedGuideTests(unittest.TestCase):
                     [h for h in field.find("h2") if h.get("id") == "sample-handoff"],
                     [{"id": "sample-handoff", "tabindex": "-1"}],
                 )
+
+    def test_support_purchase_lot_example_stays_local_and_returns_to_support(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else f"-{locale}"
+                equipment_suffix = "-pt-br" if locale == "pt" else suffix
+                source = f"app-network-ai-customer-support-2026{suffix}.html"
+                target = f"equipment-lifecycle-decision-guide-2026{equipment_suffix}.html"
+                support_html = (ROOT / source).read_text(encoding="utf-8")
+                support = Page(support_html)
+                self.assertEqual(support.find("html")[0]["lang"], lang)
+                self.assertEqual(support_html.count(f"{target}#equipment-purchase-lot"), 1)
+                self.assertIn(
+                    {"id": "support-handoff-worked-example", "tabindex": "-1"}, support.find("h3")
+                )
+                equipment_html = (ROOT / target).read_text(encoding="utf-8")
+                equipment_page = Page(equipment_html)
+                self.assertEqual(equipment_page.find("html")[0]["lang"], lang)
+                wrapper = '<section class="panel" id="equipment-purchase-lot" '
+                self.assertEqual(equipment_html.count(wrapper), 1)
+                lot = equipment_html.split(wrapper, 1)[1].split("</section>", 1)[0]
+                self.assertIn('tabindex="-1"', lot.split(">", 1)[0])
+                return_href = f"{source}#support-handoff-worked-example"
+                self.assertEqual(equipment_html.count(return_href), 1)
+                self.assertEqual(Page(lot).find("a"), [
+                    {"href": f"/{locale}/warranty-lens/#task-example", "hreflang": lang},
+                    {"class": "purchase-lot-support-example", "href": return_href, "hreflang": lang},
+                ])
 
     def test_q4_edge_deployment_opens_the_local_station_latency_case(self):
         q4 = next(g for g in self.models if g["id"] == "q4-showcase")

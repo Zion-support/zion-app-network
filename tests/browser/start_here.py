@@ -238,13 +238,47 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertIn(qty, case.inner_text())
                 expect(page.locator("#equipment-availability-example")).to_have_count(1)
                 expect(page.locator("#equipment-destination-example")).to_have_count(1)
-                link = case.get_by_role("link")
+                expect(case.get_by_role("link")).to_have_count(2)
+                link = case.locator(f'a[href="/{locale[:2]}/warranty-lens/#task-example"]')
                 expect(link).to_have_count(1)
                 expect(link).to_have_attribute("hreflang", locale)
                 link.scroll_into_view_if_needed()
                 expect(link).to_be_in_viewport()
                 link.press("Enter")
                 expect(page).to_have_url(target + "#task-example")
+
+    def test_support_purchase_lot_round_trip_by_keyboard_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                support_suffix = "-pt" if locale == "pt-BR" else suffix
+                support = ORIGIN + GUIDE_ROOT + f"app-network-ai-customer-support-2026{support_suffix}.html"
+                filename = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                equipment = ORIGIN + GUIDE_ROOT + filename
+                page.route(equipment, lambda route, *, path=ROOT / filename:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                handoff = "#support-handoff-worked-example"
+                example = "#equipment-purchase-lot"
+                self.assertEqual(page.goto(support + handoff).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                forward = page.locator(".support-purchase-lot-example")
+                expect(forward).to_have_count(1)
+                expect(forward).to_have_attribute("hreflang", locale)
+                expect(forward).to_be_visible()
+                forward.press("Enter")
+                expect(page).to_have_url(equipment + example)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(example)).to_be_focused()
+                back = page.locator(example + " .purchase-lot-support-example")
+                expect(back).to_have_count(1)
+                expect(back).to_have_attribute("hreflang", locale)
+                expect(back).to_be_visible()
+                back.press("Enter")
+                expect(page).to_have_url(support + handoff)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(handoff)).to_be_focused()
+
 
     def test_reader_locale_switch_preserves_direct_and_scrolled_sections_at_390px(self):
         page = self.page
