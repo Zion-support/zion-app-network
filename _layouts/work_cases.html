@@ -57,6 +57,10 @@
 {% assign energy_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign energy_suffix = '' %}{% elsif c == 'pt' %}{% assign energy_suffix = '-pt-br' %}{% endif %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 <div class="card-links"><a href="{{ base }}app-network-batch78-oct04{{ energy_suffix }}.html#energy-water" hreflang="{{ ui.lang }}">{{ story.energyBaselineLabel[c] | escape }}</a></div>
+{% elsif pair[0] == 'crew' %}
+{% capture team_suffix %}{% unless c == 'en' %}-{{ c }}{% endunless %}{% endcapture %}
+<p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
+<div class="card-links"><a href="{{ base }}app-network-batch55-sept27{{ team_suffix }}.html#v0" hreflang="{{ ui.lang }}">{{ story.shiftCalculatorLabel[c] | escape }}</a></div>
 {% endif %}
 <div class="card-links"><a href="#main">↑ {{ ui.contents | escape }}</a></div>
 </section>{% endfor %}

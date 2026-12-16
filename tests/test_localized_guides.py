@@ -4229,6 +4229,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get("id") == "reliability" for a in guide.find("section")), 1)
 
 
+    def test_crew_case_opens_the_first_field_of_local_shift_calculator(self):
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        card = layout.split("{% elsif pair[0] == 'crew' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", card)
+        self.assertIn('{% unless c == \'en\' %}-{{ c }}{% endunless %}', card)
+        self.assertIn('app-network-batch55-sept27{{ team_suffix }}.html#v0" hreflang="{{ ui.lang }}"', card)
+        cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 22)
+        crew = cases["crew"]
+        self.assertEqual(len(crew["steps"]), 3)
+        self.assertEqual(set(crew["shiftCalculatorLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(crew["shiftCalculatorLabel"].values())), len(guides.LOCALES))
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-" + locale
+                source = (ROOT / f"app-network-batch55-sept27{suffix}.html").read_text(encoding="utf-8")
+                html = Page(source)
+                self.assertEqual(html.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual(html.find("form"), [])
+                calculator = source.split('data-calculator="team">', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a["id"] for a in Page(calculator).find("input")], ["v0", "v1", "v2"])
+
+
     def test_cloud_capacity_case_links_to_local_energy_baseline(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
         section = layout.split("{% elsif pair[0] == 'capacity' %}", 1)[1].split("{% endif %}\n<div", 1)[0]
