@@ -279,6 +279,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 rendered = guides.render(model, locale, self.models)
                 self.assertIn(guides.comparison_table(table), rendered.split('id="reliability"', 1)[1].split('</section>', 1)[0])
 
+    def test_controlled_change_compares_equivalent_observation_windows(self):
+        guide = next(model for model in self.models if model["id"] == "reliability-sre")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                model = next(section for section in guide["locales"][locale]["sections"]
+                             if section["id"] == "controlled-change")
+                table = model["table"]
+                self.assertIn("CH-07", table["caption"])
+                self.assertEqual(len(table["rows"]), 2)
+                self.assertRegex(table["rows"][0][1], r"\b200\b")
+                self.assertRegex(table["rows"][0][1], r"\b15\b")
+                self.assertRegex(table["rows"][1][1], r"\b20\b")
+                self.assertRegex(table["rows"][1][1], r"\b2\b")
+                html = guides.render(guide, locale, self.models)
+                self.assertEqual(html, (ROOT / guides.local_path(guide, locale)).read_text(encoding="utf-8"))
+                page = Page(html)
+                self.assertEqual([a for a in page.find("section") if a.get("id") == "controlled-change"],
+                                 [{"class": "section", "id": "controlled-change", "tabindex": "-1",
+                                   "aria-labelledby": "controlled-change-title"}])
+                source = html.split('id="controlled-change"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(guides.comparison_table(table), source)
+                self.assertEqual(len(Page(source).find("article")), 4)
+                self.assertIn('href="#controlled-change"', html)
+
+
     def test_restore_evidence_routes_to_the_local_controlled_change_review(self):
         restore = next(g for g in self.models if g['id'] == 'infrastructure')
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')

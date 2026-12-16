@@ -151,7 +151,27 @@
               "language": "en",
               "linkLabel": "Read the restore test example"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional change CH-07: a green dashboard is not a valid comparison",
+            "columns": [
+              "Evidence",
+              "Observation",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Before the change",
+                "2 errors in 200 requests (1%) over 15 minutes.",
+                "The reviewer agrees to use the same request type and a full 15-minute window."
+              ],
+              [
+                "After the change",
+                "0 errors in 20 requests over 2 minutes.",
+                "Keep the decision pending: a shorter sample is not comparable. Record both samples and review a complete window before expanding the change."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -309,7 +329,27 @@
               "language": "pt",
               "linkLabel": "Ver o exemplo de teste de restauração"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Mudança fictícia CH-07: painel verde não torna a comparação válida",
+            "columns": [
+              "Evidência",
+              "Observação",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "Antes da mudança",
+                "2 erros em 200 solicitações (1%) em 15 minutos.",
+                "O revisor combina usar o mesmo tipo de solicitação e uma janela completa de 15 minutos."
+              ],
+              [
+                "Depois da mudança",
+                "0 erros em 20 solicitações em 2 minutos.",
+                "Mantenha a decisão pendente: a amostra mais curta não é comparável. Registre as duas amostras e revise uma janela completa antes de ampliar a mudança."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -467,7 +507,27 @@
               "language": "es",
               "linkLabel": "Ver el ejemplo de prueba de restauración"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Cambio ficticio CH-07: un panel en verde no valida la comparación",
+            "columns": [
+              "Evidencia",
+              "Observación",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "Antes del cambio",
+                "2 errores en 200 solicitudes (1 %) en 15 minutos.",
+                "El revisor acuerda usar el mismo tipo de solicitud y una ventana completa de 15 minutos."
+              ],
+              [
+                "Después del cambio",
+                "0 errores en 20 solicitudes en 2 minutos.",
+                "Deje la decisión pendiente: la muestra más breve no es comparable. Registre ambas muestras y revise una ventana completa antes de ampliar el cambio."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -625,7 +685,27 @@
               "language": "fr",
               "linkLabel": "Voir l’exemple de test de restauration"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Changement fictif CH-07 : un tableau vert ne valide pas la comparaison",
+            "columns": [
+              "Élément probant",
+              "Observation",
+              "Décision"
+            ],
+            "rows": [
+              [
+                "Avant le changement",
+                "2 erreurs sur 200 requêtes (1 %) en 15 minutes.",
+                "La personne chargée de la revue retient le même type de requête et une fenêtre complète de 15 minutes."
+              ],
+              [
+                "Après le changement",
+                "0 erreur sur 20 requêtes en 2 minutes.",
+                "Laissez la décision en suspens : l’échantillon plus court n’est pas comparable. Consignez les deux échantillons et examinez une fenêtre complète avant d’étendre le changement."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -783,7 +863,27 @@
               "language": "de",
               "linkLabel": "Beispiel zum Wiederherstellungstest öffnen"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktive Änderung CH-07: Ein grünes Dashboard macht den Vergleich nicht gültig",
+            "columns": [
+              "Nachweis",
+              "Beobachtung",
+              "Entscheidung"
+            ],
+            "rows": [
+              [
+                "Vor der Änderung",
+                "2 Fehler bei 200 Anfragen (1 %) in 15 Minuten.",
+                "Die prüfende Person vereinbart denselben Anfragetyp und ein vollständiges Zeitfenster von 15 Minuten."
+              ],
+              [
+                "Nach der Änderung",
+                "0 Fehler bei 20 Anfragen in 2 Minuten.",
+                "Lassen Sie die Entscheidung offen: Die kürzere Stichprobe ist nicht vergleichbar. Halten Sie beide Stichproben fest und prüfen Sie ein vollständiges Zeitfenster, bevor Sie die Änderung ausweiten."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
