@@ -130,7 +130,27 @@
               "language": "en",
               "linkLabel": "Open request-to-completion planning"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional example ST-12: match the acceptance record to the tested scope",
+            "columns": [
+              "Record",
+              "What it establishes",
+              "What stays open"
+            ],
+            "rows": [
+              [
+                "Technician report",
+                "Two storage volumes were in scope. A read test was recorded for volume A; volume B was not accessible.",
+                "Do not report both volumes as verified. Record why the test for B was not run, who owns it, and the next review."
+              ],
+              [
+                "Written client response",
+                "The authorized client representative accepts only the documented test for volume A.",
+                "Record the limited acceptance exactly as written. Keep B and the overall closure pending; do not use acceptance of A to close the full scope."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -270,7 +290,27 @@
               "language": "pt",
               "linkLabel": "Abrir o planejamento da solicitação à conclusão"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemplo fictício ST-12: confira se o aceite corresponde ao escopo testado",
+            "columns": [
+              "Registro",
+              "O que comprova",
+              "O que fica pendente"
+            ],
+            "rows": [
+              [
+                "Relatório do técnico",
+                "O escopo inclui dois volumes de armazenamento. Há teste de leitura registrado para o volume A; não houve acesso ao volume B.",
+                "Não registre os dois volumes como verificados. Anote por que B não foi testado, quem responde pela pendência e quando será a próxima revisão."
+              ],
+              [
+                "Resposta escrita do cliente",
+                "O representante autorizado aceita somente o teste documentado para o volume A.",
+                "Registre o aceite parcial exatamente como foi dado. Mantenha B e o encerramento geral pendentes; não use o aceite de A para encerrar todo o escopo."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -410,7 +450,27 @@
               "language": "es",
               "linkLabel": "Abrir la planificación de la solicitud a la finalización"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Ejemplo ficticio ST-12: ajuste la aceptación al alcance comprobado",
+            "columns": [
+              "Registro",
+              "Qué demuestra",
+              "Qué queda pendiente"
+            ],
+            "rows": [
+              [
+                "Informe técnico",
+                "El alcance incluía dos volúmenes de almacenamiento. Se registró una prueba de lectura para el volumen A; no se pudo acceder a B.",
+                "No dé por verificados ambos volúmenes. Registre por qué no se probó B, quién se encarga y cuándo se revisará de nuevo."
+              ],
+              [
+                "Respuesta escrita del cliente",
+                "El representante autorizado acepta solo la prueba documentada del volumen A.",
+                "Registre la aceptación parcial tal y como se dio. Mantenga B y el cierre general pendientes; no utilice la aceptación de A para cerrar todo el alcance."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -550,7 +610,27 @@
               "language": "fr",
               "linkLabel": "Ouvrir le parcours de la demande à la clôture"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemple fictif ST-12 : faire correspondre l’acceptation au périmètre testé",
+            "columns": [
+              "Pièce",
+              "Ce qu’elle établit",
+              "Ce qui reste ouvert"
+            ],
+            "rows": [
+              [
+                "Rapport du technicien",
+                "Deux volumes de stockage font partie du périmètre. Un test de lecture est documenté pour le volume A ; le volume B n’était pas accessible.",
+                "Ne déclarez pas les deux volumes vérifiés. Consignez pourquoi B n’a pas été testé, qui s’en charge et quand aura lieu la prochaine revue."
+              ],
+              [
+                "Réponse écrite du client",
+                "Le représentant autorisé accepte uniquement le test documenté pour le volume A.",
+                "Consignez l’acceptation partielle telle qu’elle a été donnée. Laissez B et la clôture globale en suspens ; n’utilisez pas l’acceptation de A pour clore tout le périmètre."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -690,7 +770,27 @@
               "language": "de",
               "linkLabel": "Planung von der Anfrage zum Abschluss öffnen"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktives Beispiel ST-12: Abnahme und geprüften Umfang abgleichen",
+            "columns": [
+              "Nachweis",
+              "Was er belegt",
+              "Was offen bleibt"
+            ],
+            "rows": [
+              [
+                "Technikerbericht",
+                "Zwei Speichervolumes waren im Umfang enthalten. Für Volume A ist ein Lesetest dokumentiert; Volume B war nicht zugänglich.",
+                "Melden Sie nicht beide Volumes als geprüft. Dokumentieren Sie, warum B nicht geprüft wurde, wer zuständig ist und wann erneut geprüft wird."
+              ],
+              [
+                "Schriftliche Kundenantwort",
+                "Die autorisierte Vertretung akzeptiert nur den dokumentierten Test für Volume A.",
+                "Halten Sie die Teilabnahme wie bestätigt fest. Lassen Sie B und den gesamten Abschluss offen; die Abnahme von A schließt nicht den gesamten Umfang ab."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
