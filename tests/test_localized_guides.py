@@ -279,6 +279,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 rendered = guides.render(model, locale, self.models)
                 self.assertIn(guides.comparison_table(table), rendered.split('id="reliability"', 1)[1].split('</section>', 1)[0])
 
+    def test_storage_acceptance_matches_only_the_verified_scope(self):
+        guide = next(model for model in self.models if model["id"] == "storage-maintenance")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                model = next(section for section in guide["locales"][locale]["sections"]
+                             if section["id"] == "client-review")
+                table = model["table"]
+                self.assertEqual(len(table["columns"]), 3)
+                self.assertEqual(len(table["rows"]), 2)
+                self.assertIn("ST-12", table["caption"])
+                for letter in ("A", "B"):
+                    self.assertRegex(table["rows"][0][1], rf"\b{letter}\b")
+                self.assertRegex(table["rows"][1][1], r"\bA\b")
+                self.assertNotRegex(table["rows"][1][1], r"\bB\b")
+                self.assertRegex(table["rows"][1][2], r"\bB\b")
+                html = guides.render(guide, locale, self.models)
+                self.assertEqual(html, (ROOT / guides.local_path(guide, locale)).read_text(encoding="utf-8"))
+                page = Page(html)
+                self.assertEqual([a for a in page.find("section") if a.get("id") == "client-review"],
+                                 [{"class": "section", "id": "client-review", "tabindex": "-1",
+                                   "aria-labelledby": "client-review-title"}])
+                source = html.split('id="client-review"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(guides.comparison_table(table), source)
+                self.assertEqual(len(Page(source).find("article")), 2)
+                self.assertIn('href="#client-review"', html)
+
+
     def test_service_request_handoff_keeps_revised_quote_pending(self):
         guide = next(model for model in self.models if model["id"] == "service-request")
         for locale in guides.LOCALES:
