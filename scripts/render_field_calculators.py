@@ -83,6 +83,21 @@ def line_evidence(code):
     return f"<p>{escape(note)} {anchor(url, label, metadata)}</p>"
 
 
+DELAY_HANDOFF = {
+    "en": ("", "Review how to confirm receipt and the maintenance window"),
+    "pt": ("-pt-br", "Veja como confirmar o recebimento e a janela de manutenção"),
+    "es": ("-es", "Vea cómo confirmar la recepción y la ventana de mantenimiento"),
+    "fr": ("-fr", "Vérifier la réception et le créneau de maintenance"),
+    "de": ("-de", "Prüfen, wie Anlieferung und Wartungsfenster bestätigt werden"),
+}
+
+
+def delay_handoff(code):
+    suffix, label = DELAY_HANDOFF[code]
+    url = f"{BASE}field-visit-handoff-2026{suffix}.html#sample-handoff"
+    return anchor(url, label, f' hreflang="{GUIDE[code]["lang"]}"')
+
+
 def render(model, code):
     row, lang = ROWS[model], GUIDE[code]['lang']
     text = COPY[code]
@@ -159,7 +174,7 @@ def render(model, code):
 <details class="answer"><summary>{escape(exercise['question'])}</summary><p>{escape(exercise['answer'])}</p></details>
 {returns}<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>
 <ul class="grid resources">{chr(10).join(tools)}</ul></section>
-<section class="section"><h2>{escape(guide['related'])}</h2><nav class="related">{shortcut}{anchor(related,other['titles'][code])}{anchor(home+'#field-calculators',ui['title'])}{anchor(index,ui['back'])}</nav></section>
+<section class="section"><h2>{escape(guide['related'])}</h2><nav class="related">{delay_handoff(code) if model == 'delay' else ''}{shortcut}{anchor(related,other['titles'][code])}{anchor(home+'#field-calculators',ui['title'])}{anchor(index,ui['back'])}</nav></section>
 </main><footer><div class="wrap"><p>{escape(ui['back'])}</p>
 <nav data-collection-index aria-label="{escape(ui['back'])}">{''.join(indices)}</nav>
 <nav>{anchor(BASE+'directory-'+code+'.html',guide['directory'])}{anchor(GITHUB+'zion-app-network',guide['source'])}</nav></div></footer>

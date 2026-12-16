@@ -3885,6 +3885,35 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertTrue(Page(calculator).find('input'))
                     self.assertTrue(Page(calculator).find('output'))
 
+    def test_delivery_delay_simulator_opens_the_local_site_handoff_example(self):
+        module = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
+        renderer = importlib.util.module_from_spec(module)
+        module.loader.exec_module(renderer)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                dest = f"field-visit-handoff-2026{suffix}.html"
+                target = Page((ROOT / dest).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], lang)
+                self.assertEqual(len([h for h in target.find("h2") if h.get("id") == "sample-handoff"]), 1)
+                for model in ("delay", "team", "stock", "line"):
+                    filename = renderer.path(model, locale).removeprefix(renderer.BASE)
+                    page = (ROOT / filename).read_text(encoding="utf-8")
+                    nav = page.split('<nav class="related">', 1)[1].split('</nav>', 1)[0]
+                    links = Page(nav).find('a')
+                    handoff = [a for a in links if a.get('href', '').endswith('#sample-handoff')]
+                    if model == "delay":
+                        expected = {"href": renderer.BASE + dest + "#sample-handoff", "hreflang": lang}
+                        self.assertEqual(handoff, [expected])
+                        self.assertEqual(links[0], expected)
+                        self.assertEqual(len(links), 5)
+                        self.assertGreater(page.index(nav), page.index('id="calculator"'))
+                    else:
+                        self.assertEqual(handoff, [])
+                        self.assertEqual(len(links), 4)
+
+
     def test_rental_return_simulator_distinguishes_counting_from_reuse(self):
         module = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
         renderer = importlib.util.module_from_spec(module)
