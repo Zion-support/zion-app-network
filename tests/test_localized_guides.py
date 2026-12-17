@@ -260,6 +260,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 evidence = Page((ROOT / target).read_text())
                 self.assertEqual(evidence.find("html")[0]["lang"], tag)
                 self.assertEqual([x.get("tabindex") for x in evidence.find("h3") if x.get("id") == "acceptance-pending-example"], ["-1"])
+                self.assertEqual([x.get("tabindex") for x in page.find("h2")
+                                  if x.get("id") == "customer-case-acceptance-title"], ["-1"])
+                self.assertEqual([x for x in evidence.find("a") if "data-customer-acceptance-return" in x],
+                                 [{"href": f"{stem}{suffix}.html#customer-case-acceptance-title",
+                                   "hreflang": tag, "data-customer-acceptance-return": None}])
 
     def test_localization_hub_routes_to_matching_published_directory_languages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
@@ -2325,6 +2330,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'field-service-completion-pack-2026{suffix}.html#representative-test', 'hreflang': lang},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#departure-example-title', 'hreflang': lang},
                     {'href': f'app-network-start-here-2026{suffix}.html#operational-evidence-step', 'hreflang': lang},
+                    {'href': 'app-network-customer-success-suite-2026' + ('-pt' if lang == 'pt-BR' else suffix)
+                             + '.html#customer-case-acceptance-title',
+                     'hreflang': lang, 'data-customer-acceptance-return': None},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
                     {'href': f'{related}#pedido-titulo', 'hreflang': lang},
                 ])
@@ -2884,6 +2892,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': report_name + '#representative-test', 'hreflang': lang},
                     {'href': report_name + '#departure-example-title', 'hreflang': lang},
                     {'href': f'app-network-start-here-2026{suffix}.html#operational-evidence-step', 'hreflang': lang},
+                    {'href': 'app-network-customer-success-suite-2026' + ('-pt' if lang == 'pt-BR' else suffix)
+                             + '.html#customer-case-acceptance-title',
+                     'hreflang': lang, 'data-customer-acceptance-return': None},
                     {'href': report_name + '#report', 'hreflang': lang},
                     {'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': lang},
                 ])
