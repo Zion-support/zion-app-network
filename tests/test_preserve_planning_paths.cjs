@@ -98,6 +98,7 @@ const fieldGuideCases = [
   ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-title'],
   ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
   ['app-network-ai-voice-omnichannel-2026', 'transcript-review', '#support-handoff'],
+  ['field-documentation-readiness', 'report-handoff-example', '#pedido-titulo'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
@@ -115,7 +116,9 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isPilot = family === 'app-to-pilot-paths-2026';
       const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
       const isSre = family === 'app-network-batch57-sept27';
-      const scriptName = isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-transcript-review'
+      const isFieldDoc = family === 'field-documentation-readiness';
+      const scriptName = isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-report-handoff'
+        : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-transcript-review'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=scope-change-fragments';
@@ -123,7 +126,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
         .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
       assert.equal(helpers.length, 1);
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
-      const sections = isVoice ? ['transcript-review']
+      const sections = isFieldDoc ? ['report-handoff-example']
+        : isVoice ? ['transcript-review']
         : isSre ? ['controlled-change', 'incident-evidence']
         : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
@@ -185,7 +189,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
           handlers.get('pageshow')();
           assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
         }
-        const missing = isVoice ? 'transcript-review'
+        const missing = isFieldDoc ? 'report-handoff-example'
+          : isVoice ? 'transcript-review'
           : isSre ? 'incident-evidence'
           : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
         window.location.hash = '#' + missing;
