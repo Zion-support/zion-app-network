@@ -99,6 +99,7 @@ const fieldGuideCases = [
   ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
   ['app-network-ai-voice-omnichannel-2026', 'transcript-review', '#support-handoff'],
   ['field-documentation-readiness', 'report-handoff-example', '#pedido-titulo'],
+  ['app-network-batch80-oct05', 'documents', '#practice'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
@@ -117,7 +118,9 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
       const isSre = family === 'app-network-batch57-sept27';
       const isFieldDoc = family === 'field-documentation-readiness';
-      const scriptName = isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-report-handoff'
+      const isLegal = family === 'app-network-batch80-oct05';
+      const scriptName = isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
+        : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-report-handoff'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-transcript-review'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
@@ -126,7 +129,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
         .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
       assert.equal(helpers.length, 1);
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
-      const sections = isFieldDoc ? ['report-handoff-example']
+      const sections = isLegal ? ['documents', 'review-status']
+        : isFieldDoc ? ['report-handoff-example']
         : isVoice ? ['transcript-review']
         : isSre ? ['controlled-change', 'incident-evidence']
         : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
@@ -189,7 +193,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
           handlers.get('pageshow')();
           assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
         }
-        const missing = isFieldDoc ? 'report-handoff-example'
+        const missing = isLegal ? 'review-status'
+          : isFieldDoc ? 'report-handoff-example'
           : isVoice ? 'transcript-review'
           : isSre ? 'incident-evidence'
           : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
