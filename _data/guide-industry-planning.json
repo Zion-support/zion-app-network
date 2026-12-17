@@ -86,7 +86,11 @@
               "description": "Plan the fields for a reference, evidence status, owner and next review time before connecting any systems.",
               "href": "/zion-app-network/form-builder-planning-guide.html",
               "language": "en",
-              "linkLabel": "Open the form planning guide"
+              "linkLabel": "Open the form planning guide",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+                "label": "Adapt the written evidence request template"
+              }
             },
             {
               "name": "Practice assigning ownership",
@@ -207,7 +211,11 @@
               "description": "Planeje os campos de referência, situação da evidência, responsável e próxima checagem antes de conectar sistemas.",
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html",
               "language": "pt",
-              "linkLabel": "Abra o guia de planejamento do formulário"
+              "linkLabel": "Abra o guia de planejamento do formulário",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+                "label": "Adapte o modelo de pedido escrito de evidência"
+              }
             },
             {
               "name": "Pratique a definição de responsável",
@@ -328,7 +336,11 @@
               "description": "Planifique los campos de referencia, estado de la evidencia, responsable y próxima revisión antes de conectar sistemas.",
               "href": "/zion-app-network/form-builder-planning-guide-es.html",
               "language": "es",
-              "linkLabel": "Abra la guía de planificación del formulario"
+              "linkLabel": "Abra la guía de planificación del formulario",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+                "label": "Adapte el modelo de solicitud escrita de evidencias"
+              }
             },
             {
               "name": "Practique la asignación de responsabilidad",
@@ -449,7 +461,11 @@
               "description": "Prévoyez les champs de référence, de statut des preuves, de responsable et de prochain contrôle avant de connecter des systèmes.",
               "href": "/zion-app-network/form-builder-planning-guide-fr.html",
               "language": "fr",
-              "linkLabel": "Ouvrir le guide de préparation du formulaire"
+              "linkLabel": "Ouvrir le guide de préparation du formulaire",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+                "label": "Adapter le modèle de demande écrite de justificatif"
+              }
             },
             {
               "name": "Entraînez-vous à désigner un responsable",
@@ -570,7 +586,11 @@
               "description": "Planen Sie Felder für Referenz, Nachweisstatus, Zuständigkeit und nächsten Prüftermin, bevor Sie Systeme verbinden.",
               "href": "/zion-app-network/form-builder-planning-guide-de.html",
               "language": "de",
-              "linkLabel": "Leitfaden zur Formularplanung öffnen"
+              "linkLabel": "Leitfaden zur Formularplanung öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+                "label": "Vorlage für die schriftliche Nachweisanfrage anpassen"
+              }
             },
             {
               "name": "Zuständigkeit zuweisen üben",

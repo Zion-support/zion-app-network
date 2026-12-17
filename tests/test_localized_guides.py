@@ -567,8 +567,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(parsed.find("a"), [
                     {"href": prefix + "/logistics-ai-suite/", "hreflang": lang},
                     {"href": f"/zion-app-network/form-builder-planning-guide{guide_suffix}.html", "hreflang": lang},
+                    {"href": f"/zion-app-network/field-documentation-readiness{guide_suffix}.html#pedido-titulo",
+                     "hreflang": lang},
                     {"href": f"/zion-app-network/practice/field{suffix}.html#batch74-oct04", "hreflang": lang},
                 ])
+                requested = (ROOT / f"field-documentation-readiness{guide_suffix}.html").read_text(encoding="utf-8")
+                outgoing = Page(requested)
+                self.assertEqual(outgoing.find("html")[0]["lang"], lang)
+                self.assertEqual([h.get("tabindex") for h in outgoing.find("h2") if h.get("id") == "pedido-titulo"],
+                                 ["-1"])
                 workbook = (ROOT / f"practice/field{suffix}.html").read_text(encoding="utf-8")
                 self.assertIn(f"locale: {locale}", workbook)
                 self.assertIn("topic: field", workbook)
