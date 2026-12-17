@@ -297,7 +297,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#equipment-availability-title")).to_be_in_viewport()
 
-    def test_second_technician_handoff_opens_local_shift_calculator_at_390px(self):
+    def test_second_technician_handoff_and_local_shift_calculator_round_trip_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
         for asset in ("operations-cases.css", "field-calculators.css", "field-calculators.js"):
@@ -338,6 +338,14 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(calculator.locator("output strong")).to_contain_text("2")
                 unavailable.fill("1")
                 expect(calculator.locator("output strong")).to_contain_text("3")
+                back = page.locator(f'main a[href="{GUIDE_ROOT + source}#assisted-installation"]')
+                expect(back).to_have_count(1)
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(source_url + "#assisted-installation")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#assisted-installation")).to_be_focused()
+                expect(page.locator("#assisted-installation")).to_be_in_viewport()
 
     def test_field_handoff_opens_local_scanner_evidence_at_390px(self):
         page = self.page

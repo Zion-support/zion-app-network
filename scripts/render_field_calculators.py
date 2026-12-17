@@ -129,6 +129,23 @@ def team_coverage_context(code):
     return f"<p>{escape(note)} {anchor(url, label, metadata)}</p>"
 
 
+
+TEAM_VISIT_RETURN = {
+    "en": ("", "Back to the visit example with a second technician"),
+    "pt": ("-pt-br", "Voltar ao exemplo de visita com um segundo técnico"),
+    "es": ("-es", "Volver al ejemplo de visita con un segundo técnico"),
+    "fr": ("-fr", "Revenir à l’exemple de visite avec un deuxième technicien"),
+    "de": ("-de", "Zurück zum Beispiel mit einer zweiten Fachkraft"),
+}
+
+
+def team_visit_return(code):
+    suffix, label = TEAM_VISIT_RETURN[code]
+    url = f"{BASE}field-visit-handoff-2026{suffix}.html#assisted-installation"
+    metadata = f' hreflang="{GUIDE[code]["lang"]}"'
+    return f'\n<p class="scope">{anchor(url, label, metadata)}</p>'
+
+
 def render(model, code):
     line_example_attrs = ' id="line-worked-example" tabindex="-1" role="group" aria-label="' + escape(GUIDE[code]['example']) + '"' if model == 'line' else ''
     row, lang = ROWS[model], GUIDE[code]['lang']
@@ -201,7 +218,7 @@ def render(model, code):
 <div class="values">{''.join(inputs)}</div>
 <div class="reading"><output for="{controls}" aria-label="{escape(ui['result'])}" {messages} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
 <button type="button">{escape(ui['reset'])}</button></div></div></section>
-<p class="scope">{escape(ui['scope'])}</p>
+<p class="scope">{escape(ui['scope'])}</p>{team_visit_return(code) if model == 'team' else ''}
 <p class="scope">{anchor(exercise_url, PRACTICE_BACK[code], f' hreflang="{lang}"')}</p>
 <details class="answer"><summary>{escape(exercise['question'])}</summary><p>{escape(exercise['answer'])}</p></details>
 {returns}<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>
