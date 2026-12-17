@@ -4767,11 +4767,12 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-planning-paths-v2.js'}])
                 elif model['id'] == 'asset-return-verification':
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide-v2.js'}])
-                elif model['id'] in {'storage-maintenance', 'reliability-sre', 'service-request'}:
+                elif model['id'] in {'storage-maintenance', 'reliability-sre', 'service-request', 'legal-ops'}:
                     fragment, version = {
                         'storage-maintenance': ('client-review', 'storage-review'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
                         'service-request': ('review-handoff', 'service-request'),
+                        'legal-ops': ('documents', 'legal-review-sections'),
                     }[model['id']]
                     self.assertEqual(scripts, [
                         {'defer': None, 'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=' + version}
@@ -4779,6 +4780,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([n['data-field-guide-fragment'] for n in p.find('nav')
                                       if 'data-field-guide-fragment' in n], [fragment])
                     self.assertIn(fragment, ids)
+                    if model['id'] == 'legal-ops':
+                        self.assertEqual([a.get('tabindex') for a in p.find('section')
+                                          if a.get('id') in {'documents', 'review-status'}], ['-1', '-1'])
                 else:
                     self.assertEqual(scripts, [])
                 return_nav = [nav for nav in p.find('nav') if 'data-preserve-return-guide' in nav]
