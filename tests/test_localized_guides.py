@@ -3250,6 +3250,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example',
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': itinerary, 'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#report',
+                     'hreflang': guides.UI[locale]['lang']},
                 ])
                 planner = Page((ROOT / planner_file).read_text(encoding='utf-8'))
                 self.assertEqual(planner.find('html')[0]['lang'], guides.UI[locale]['lang'])
