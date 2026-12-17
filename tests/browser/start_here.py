@@ -828,6 +828,37 @@ class StartHereBrowserTests(unittest.TestCase):
         expect(page.locator('nav[data-field-guide-fragment] a[hreflang="pt-BR"]')).to_have_attribute(
             "href", "field-service-completion-pack-2026-pt-br.html")
 
+    def test_home_datacenter_shortcuts_focus_the_planner_and_quote_card(self):
+        page = self.page
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    base = ORIGIN + GUIDE_ROOT + ("" if not suffix else f"home-{locale[:2]}.html")
+                    self.assertEqual(page.goto(base).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    card = page.locator(".path-card").filter(
+                        has=page.locator('a[href="#visit-window"]')
+                    )
+                    expect(card).to_have_count(1)
+                    for fragment, next_item in (
+                        ("visit-window", "#visit-duration"),
+                        ("field-quote-readiness-2026", ".card-links a:first-child"),
+                    ):
+                        jump = card.locator(f'a[href="#{fragment}"]')
+                        expect(jump).to_have_count(1)
+                        jump.press("Enter")
+                        target = page.locator(f"#{fragment}")
+                        expect(page).to_have_url(base + "#" + fragment)
+                        expect(target).to_be_focused()
+                        expect(target.locator("h2, h3").first).to_be_in_viewport()
+                        page.keyboard.press("Tab")
+                        expect(target.locator(next_item)).to_be_focused()
+                    planner = page.locator("#visit-window")
+                    expect(planner.locator("output")).to_have_attribute("data-state", "spare")
+                    planner.locator('a[href="#field-quote-readiness-2026"]').press("Enter")
+                    expect(page.locator("#field-quote-readiness-2026")).to_be_focused()
+
     def test_visit_window_mobile_and_locale_navigation(self):
         page = self.page
         homes = {
