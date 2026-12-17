@@ -688,6 +688,33 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#" + fragment)).to_be_focused()
 
+    def test_planning_cost_example_can_return_to_focused_local_planning_tools(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for suffix, _ in LOCALES.values():
+            filename = f"app-network-batch40-sept25{suffix}.html"
+            page.route(root + filename, lambda route, *, name=filename: route.fulfill(path=ROOT / name))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    tools = f"app-network-batch40-sept25{suffix}.html"
+                    pilot = f"app-to-pilot-paths-2026{suffix}.html"
+                    page.goto(root + tools + "#more-planning")
+                    source = page.locator(f'#more-planning a[href$="{pilot}#pilot-unit-cost-example"]')
+                    expect(source).to_have_attribute("hreflang", locale)
+                    source.press("Enter")
+                    expect(page).to_have_url(root + pilot + "#pilot-unit-cost-example")
+                    expect(page.locator("#pilot-unit-cost-example")).to_be_focused()
+                    back = page.locator(f'#pilot-unit-cost-example a[href="{tools}#more-planning"]')
+                    expect(back).to_have_attribute("hreflang", locale)
+                    back.scroll_into_view_if_needed()
+                    expect(back).to_be_in_viewport()
+                    back.press("Enter")
+                    expect(page).to_have_url(root + tools + "#more-planning")
+                    expect(page.locator("#more-planning")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+
     def test_network_home_opens_the_local_load_test_example_at_both_viewports(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

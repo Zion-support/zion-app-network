@@ -2014,11 +2014,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 support_suffix = '-pt' if locale == 'pt' else suffix
                 support_name = f'app-network-ai-customer-support-2026{support_suffix}.html'
                 self.assertEqual(Page(example).find('a'), [
-                    {'href': href, 'hreflang': lang},
                     {'href': scorecard, 'hreflang': lang},
                     {'href': f'/zion-app-network/cases-{locale}.html#models', 'hreflang': lang},
                     {'href': support_name + '#steps', 'hreflang': lang},
+                    {'href': href, 'hreflang': lang},
                 ])
+                cost_example = source.split('id="pilot-unit-cost-example"', 1)[1].split('</div>', 1)[0]
+                self.assertEqual(Page(cost_example).find('a')[-1], {'href': href, 'hreflang': lang})
                 support = (ROOT / support_name).read_text(encoding='utf-8')
                 self.assertEqual(Page(support).find('html')[0]['lang'], lang)
                 steps = 'id="steps" tabindex="-1"'
@@ -2029,8 +2031,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
                 target = Page((ROOT / destination).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
-                self.assertEqual([tag for tag, attrs in target.tags
-                                  if attrs.get('id') == 'more-planning'], ['section'])
+                self.assertEqual([attrs.get('tabindex') for attrs in target.find('section')
+                                  if attrs.get('id') == 'more-planning'], ['-1'])
                 back = f'{guides.ORIGIN}/zion-app-network/{source_name}#pilot-acceptance-example'
                 self.assertIn(back, [a['href'] for a in target.find('a')])
 
