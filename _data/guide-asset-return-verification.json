@@ -166,7 +166,11 @@
               "name": "Record the receipt and the remaining exception",
               "description": "In the existing completion report, record the receipt reference for A and the person responsible for checking B. Leave B and the order open.",
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
-              "linkLabel": "Return to the completion report"
+              "linkLabel": "Return to the completion report",
+              "relatedLink": {
+                "href": "/zion-app-network/datacenter-service-request-guide-2026.html#review-handoff",
+                "label": "See what to record for a physical server move"
+              }
             }
           ]
         }
@@ -353,7 +357,11 @@
               "name": "Registre o recibo e a pendência separadamente",
               "description": "No laudo de conclusão existente, registre a referência do recibo de A e quem vai conferir B. Mantenha B e a ordem em aberto.",
               "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
-              "linkLabel": "Voltar ao modelo de laudo"
+              "linkLabel": "Voltar ao modelo de laudo",
+              "relatedLink": {
+                "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#review-handoff",
+                "label": "Veja o que registrar numa mudança física de servidor"
+              }
             }
           ]
         }
@@ -540,7 +548,11 @@
               "name": "Registra el recibo y lo que queda pendiente",
               "description": "En el informe de finalización existente, registra la referencia del recibo de A y quién comprobará B. Deja abiertos B y la orden.",
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
-              "linkLabel": "Volver al informe de finalización"
+              "linkLabel": "Volver al informe de finalización",
+              "relatedLink": {
+                "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#review-handoff",
+                "label": "Vea qué registrar en un traslado físico de servidor"
+              }
             }
           ]
         }
@@ -727,7 +739,11 @@
               "name": "Consigner le reçu et le point en attente séparément",
               "description": "Dans le compte rendu existant, consignez la référence du reçu de A et la personne chargée de vérifier B. Laissez B et l’ordre ouverts.",
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
-              "linkLabel": "Revenir au compte rendu de fin d’intervention"
+              "linkLabel": "Revenir au compte rendu de fin d’intervention",
+              "relatedLink": {
+                "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#review-handoff",
+                "label": "Voir quoi consigner lors du déplacement physique d’un serveur"
+              }
             }
           ]
         }
@@ -914,7 +930,11 @@
               "name": "Empfangsbeleg und offene Position getrennt erfassen",
               "description": "Halten Sie im bestehenden Abschlussbericht die Belegreferenz für A fest und wer B prüft. Lassen Sie B und den Auftrag offen.",
               "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
-              "linkLabel": "Zum Abschlussbericht zurückkehren"
+              "linkLabel": "Zum Abschlussbericht zurückkehren",
+              "relatedLink": {
+                "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#review-handoff",
+                "label": "Nachlesen, was bei einem physischen Serverumzug zu dokumentieren ist"
+              }
             }
           ]
         }

@@ -4417,7 +4417,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(block).find("a"), [
                     {"href": guides.route(model, locale) + "#verify-return", "hreflang": language},
                     {"href": f"/zion-app-network/{report_path}#report", "hreflang": language},
+                    {"href": f"/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#review-handoff",
+                     "hreflang": language},
                 ])
+                move = next(g for g in self.models if g["id"] == "service-request")
+                move_block = guides.render(move, locale, self.models).split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(move_block).find("a") if a["href"].endswith("#split-custody")],
+                                 [{"href": guides.route(model, locale) + "#split-custody", "hreflang": language}])
                 report = Page((ROOT / report_path).read_text(encoding="utf-8"))
                 self.assertEqual(report.find("html")[0]["lang"], language)
                 self.assertEqual([s.get("tabindex") for s in report.find("section")
