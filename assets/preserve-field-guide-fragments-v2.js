@@ -2,6 +2,7 @@
   'use strict';
 
   const fragmentByGuide = new Map([
+    ['before-closure', /^app-network-operations-evidence-checklist-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['metric-coverage', /^app-network-ai-data-analytics-2026(?:-pt|-es|-fr|-de)?\.html$/],
     ['documents', /^app-network-batch80-oct05(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['report-handoff-example', /^field-documentation-readiness(?:-pt-br|-es|-fr|-de)?\.html$/],

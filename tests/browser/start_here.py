@@ -1086,6 +1086,32 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(root + f"app-network-operations-evidence-checklist-2026{next_suffix}.html#before-work")
                 expect(page.locator("#before-work")).to_be_focused()
 
+    def test_operations_closure_stays_focused_when_switching_languages_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=before-closure",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        langs = list(LOCALES)
+        for lang, to in zip(langs, langs[1:] + langs[:1]):
+            with self.subTest(current=lang, destination=to):
+                current = f"app-network-operations-evidence-checklist-2026{LOCALES[lang][0]}.html"
+                target = f"app-network-operations-evidence-checklist-2026{LOCALES[to][0]}.html"
+                page.goto("about:blank")
+                self.assertEqual(page.goto(root + current + "#before-closure").status, 200)
+                expect(page.locator("#before-closure")).to_be_focused()
+                expect(page.locator("#before-closure")).to_be_in_viewport()
+                link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{to}"]')
+                expect(link).to_have_attribute("href", target + "#before-closure")
+                link.press("Enter")
+                expect(page).to_have_url(root + target + "#before-closure")
+                expect(page.locator("html")).to_have_attribute("lang", to)
+                expect(page.locator("#before-closure")).to_be_focused()
+                page.goto(root + target + "#before-work")
+                other = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{lang}"]')
+                expect(other).to_have_attribute("href", current)
+
     def test_delay_simulator_and_handoff_round_trip_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
