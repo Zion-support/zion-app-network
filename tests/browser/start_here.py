@@ -62,6 +62,8 @@ class StartHereBrowserTests(unittest.TestCase):
             support_suffix = "-pt" if locale == "pt-BR" else suffix
             name = f"app-network-ai-customer-support-2026{support_suffix}.html"
             tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
+            success = f"app-network-customer-success-suite-2026{support_suffix}.html"
+            tracked[ORIGIN + GUIDE_ROOT + success] = ROOT / success
         for locale in LOCALES:
             code = "pt" if locale == "pt-BR" else locale
             suffix = "" if code == "en" else f"-{code}"
@@ -424,6 +426,34 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(link).to_be_in_viewport()
                 link.press("Enter")
                 expect(page).to_have_url(target + "#task-example")
+
+    def test_customer_acceptance_returns_to_the_local_success_section_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                success_suffix = "-pt" if locale == "pt-BR" else suffix
+                origin = root + f"app-network-customer-success-suite-2026{success_suffix}.html"
+                checklist = root + f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                source = "#customer-case-acceptance-title"
+                example = "#acceptance-pending-example"
+                self.assertEqual(page.goto(origin + source).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                forward = page.locator("[data-customer-acceptance-guide]")
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.press("Enter")
+                expect(page).to_have_url(checklist + example)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(example)).to_be_focused()
+                expect(page.locator(example)).to_be_in_viewport()
+                back = page.locator("[data-customer-acceptance-return]")
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(origin + source)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(source)).to_be_focused()
+                expect(page.locator(source)).to_be_in_viewport()
 
     def test_support_purchase_lot_round_trip_by_keyboard_at_390px(self):
         page = self.page
