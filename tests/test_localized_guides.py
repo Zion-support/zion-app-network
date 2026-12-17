@@ -29,6 +29,21 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_completion_report_and_partial_verification_example_link_both_ways(self):
+        for suffix, locale in (('', 'en'), ('-pt-br', 'pt-BR'), ('-es', 'es'), ('-fr', 'fr'), ('-de', 'de')):
+            with self.subTest(locale=locale):
+                name = f'field-service-completion-pack-2026{suffix}.html'
+                source = (ROOT / name).read_text(encoding='utf-8')
+                report, example = [source.split(f'<section {prefix}', 1)[1].split('</section>', 1)[0]
+                                   for prefix in ('id="report"', 'class="card" id="partial-verification"')]
+                self.assertIn({'href': '#partial-verification'}, Page(report).find('a'))
+                self.assertEqual(Page(example).find('a'), [{'href': '#report'}])
+                self.assertEqual(len(Page(example).find('li')), 3)
+                self.assertIn('tabindex="-1" aria-labelledby="partial-verification-title"', example)
+                self.assertIn('preserve-field-guide-fragments-v2.js?v=completion-partial', source)
+                self.assertIn('2 ', example)
+                self.assertIn('3 ', example)
+
     def test_a_to_z_showcases_keep_directory_links_in_the_current_language(self):
         generator_spec = importlib.util.spec_from_file_location(
             'directory_az', ROOT / 'scripts/render_master_directory_az_link.py'
