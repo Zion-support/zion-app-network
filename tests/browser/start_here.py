@@ -125,6 +125,13 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(root + destination)
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", root + destination)
+                back = page.locator(f'main a[href="{root + source}"][hreflang="{locale}"]')
+                expect(back).to_have_count(1)
+                back.focus()
+                expect(back).to_be_focused()
+                back.press("Enter")
+                expect(page).to_have_url(root + source)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
 
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
