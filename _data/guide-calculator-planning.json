@@ -116,6 +116,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
+            "label": "Return to operational planning tools in the catalog"
+          },
           "title": "Related planning resources",
           "intro": "Compare the estimate with another scenario or review implementation options.",
           "resources": [
@@ -306,6 +310,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
+            "label": "Voltar às ferramentas de planejamento operacional no catálogo"
+          },
           "title": "Outros recursos de planejamento",
           "intro": "Compare a estimativa com outro cenário ou consulte as opções de implantação.",
           "resources": [
@@ -496,6 +504,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
+            "label": "Volver a las herramientas de planificación operativa del catálogo"
+          },
           "title": "Otros recursos de planificación",
           "intro": "Contrasta la estimación con otro escenario o consulta las opciones de implantación.",
           "resources": [
@@ -686,6 +698,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
+            "label": "Revenir aux outils de planification opérationnelle du catalogue"
+          },
           "title": "Autres ressources de planification",
           "intro": "Comparez votre estimation à un autre scénario ou consultez les options de mise en œuvre.",
           "resources": [
@@ -876,6 +892,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
+            "label": "Zurück zu den Werkzeugen für die Betriebsplanung im Katalog"
+          },
           "title": "Weitere Planungshilfen",
           "intro": "Vergleichen Sie die Schätzung mit einem weiteren Szenario oder prüfen Sie die Möglichkeiten zur Umsetzung.",
           "resources": [

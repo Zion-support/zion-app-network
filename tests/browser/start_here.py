@@ -228,6 +228,36 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#prepare-quote")).to_be_focused()
                 expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
 
+    def test_monthly_cost_comparison_returns_to_local_catalog_lane_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                catalog = f"catalog-navigation{suffix}.html"
+                tools = f"app-network-batch40-sept25{suffix}.html"
+                for filename in (catalog, tools):
+                    page.route(root + filename, lambda route, *, source=ROOT / filename:
+                               route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+                lane = "#operational-planning-" + locale.split("-")[0]
+                example = "#more-planning"
+                self.assertEqual(page.goto(root + catalog + lane).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(lane)).to_be_focused()
+                forward = page.locator(f'{lane} a[href$="{tools}{example}"]')
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.press("Enter")
+                expect(page).to_have_url(root + tools + example)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(example)).to_be_focused()
+                back = page.locator(f'{example} [data-guide-section-return]')
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(root + catalog + lane)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(lane)).to_be_focused()
+                expect(page.locator(lane + "-title")).to_be_in_viewport()
+
     def test_datacenter_language_switch_retains_intake_quote_or_handoff_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
