@@ -323,7 +323,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn('aria-labelledby="equipment-destination-title"', block)
                 self.assertIn('<h2 id="equipment-destination-title">', block)
                 paragraphs = re.findall(r'<p>(.*?)</p>', block)
-                self.assertEqual(len(paragraphs), 5)
+                self.assertEqual(len(paragraphs), 6)
                 for paragraph in paragraphs[:2]:
                     self.assertIn("EX-004", paragraph)
                     self.assertIn("EX-B07", paragraph)
@@ -342,10 +342,16 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(verification_link.link_attributes, [
                     {"href": verification_name + "#verify-return", "hreflang": lang},
                 ])
+                custody_link = Tags()
+                custody_link.feed(paragraphs[5])
+                self.assertEqual(custody_link.link_attributes, [
+                    {"href": verification_name + "#split-custody", "hreflang": lang},
+                ])
                 verification = Tags()
                 verification.feed((ROOT / verification_name).read_text(encoding="utf-8"))
                 self.assertEqual(verification.html_lang, lang)
                 self.assertEqual(verification.ids.count("verify-return"), 1)
+                self.assertEqual(verification.ids.count("split-custody"), 1)
                 target = Tags()
                 target.feed((ROOT / href.split("#", 1)[0]).read_text(encoding="utf-8"))
                 self.assertEqual(target.html_lang, lang)
