@@ -388,17 +388,33 @@ class LocalizedGuideTests(unittest.TestCase):
             ('fr', '-fr', '-fr'), ('de', '-de', '-de'),
         ):
             with self.subTest(locale=lang):
-                source = (ROOT / f'app-network-batch99-oct08{showcase_suffix}.html').read_text()
+                showcase = f'app-network-batch99-oct08{showcase_suffix}.html'
+                source = (ROOT / showcase).read_text()
+                launch = Page(source)
+                self.assertEqual(launch.find('html')[0]['lang'], lang)
+                self.assertIn({'rel': 'canonical', 'href': guides.ORIGIN + '/zion-app-network/' + showcase},
+                              launch.find('link'))
                 guide_file = f'asset-return-verification-guide{guide_suffix}.html'
                 expected = f'/zion-app-network/{guide_file}#verify-return'
                 cards = [part for part in source.splitlines() if 'https://ziontechgroup.com/stockout-predictor/' in part]
                 self.assertEqual(len(cards), 1)
                 self.assertIn('https://github.com/Zion-support/stockout-predictor', cards[0])
+                self.assertTrue(cards[0].startswith('<div class="card" id="stock-availability-card" tabindex="-1">'))
+                self.assertEqual(source.count('id="stock-availability-card"'), 1)
                 self.assertIn(f'<a href="{expected}" hreflang="{lang}">{labels[lang]}</a>', cards[0])
                 self.assertEqual(source.count(expected), 1)
                 destination = Page((ROOT / guide_file).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
-                self.assertEqual(sum(s.get('id') == 'verify-return' for s in destination.find('section')), 1)
+                target = [s for s in destination.find('section') if s.get('id') == 'verify-return']
+                self.assertEqual([s.get('tabindex') for s in target], ['-1'])
+                model = next(g for g in self.models if g['id'] == 'asset-return-verification')
+                locale = 'pt' if lang == 'pt-BR' else lang
+                output = guides.render(model, locale, self.models)
+                section = output.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(section).find('a') if 'data-guide-section-return' in a],
+                                 [{'href': f'/zion-app-network/{showcase}#stock-availability-card',
+                                   'hreflang': lang, 'data-guide-section-return': None}])
+                self.assertEqual(output, (ROOT / guide_file).read_text())
 
     def test_all_maintained_families_have_complete_distinct_translations(self):
         self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','calculator-planning','green-education','infrastructure','industry-planning','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification','form-builder-planning','mining-planning', 'storage-maintenance'})
@@ -844,11 +860,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = html.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(guides.comparison_table(table), section)
                 self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
-                links = Page(section).find('a')
+                return_link, *links = Page(section).find('a')
                 self.assertEqual(len(links), 4)
                 suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
                 name = f'field-documentation-readiness{suffix}.html'
                 lang = guides.UI[locale]['lang']
+                self.assertEqual(return_link, {'href': verify['returnLink']['href'], 'hreflang': lang,
+                                               'data-guide-section-return': None})
                 self.assertEqual(links[3], {'href': f'/zion-app-network/{name}#pedido-titulo', 'hreflang': lang})
                 target = Page((ROOT / name).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
