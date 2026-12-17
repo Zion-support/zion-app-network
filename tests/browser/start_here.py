@@ -105,6 +105,40 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_datacenter_move_and_asset_custody_have_local_keyboard_round_trips(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for viewport in ((390, 640), (1366, 768)):
+            page.set_viewport_size(dict(zip(("width", "height"), viewport)))
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(viewport=viewport, locale=locale):
+                    move_path = f"datacenter-service-request-guide-2026{suffix}.html"
+                    asset_path = f"asset-return-verification-guide{suffix}.html"
+                    move, asset = root + move_path, root + asset_path
+                    for url, filename in ((move, move_path), (asset, asset_path)):
+                        page.route(url, lambda route, *, path=ROOT / filename:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(move + "#review-handoff").status, 200)
+                    for url, fragment, destination, target in (
+                        (move, "review-handoff", asset, "split-custody"),
+                        (asset, "split-custody", move, "review-handoff"),
+                    ):
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        section = page.locator(f"section#{fragment}")
+                        a = section.locator(f'a[href="{GUIDE_ROOT}{destination.removeprefix(root)}#{target}"]')
+                        expect(a).to_have_count(1)
+                        expect(a).to_have_attribute("hreflang", locale)
+                        card = a.locator("xpath=ancestor::article")
+                        original = card.locator('a[href*="field-service-completion-pack"]')
+                        expect(original).to_have_count(1)
+                        original.press("Tab")
+                        expect(a).to_be_focused()
+                        expect(a).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(destination + "#" + target)
+                        expect(page.locator(f"section#{target}")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+
     def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
