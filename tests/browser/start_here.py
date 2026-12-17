@@ -1714,6 +1714,39 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#representative-test")).to_be_focused()
                 expect(page.locator("#representative-test")).to_be_in_viewport()
 
+    def test_operations_examples_language_links_preserve_context_at_390px(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        anchor = "#operations-worked-examples"
+        hubs = {lang: f"app-network-operations-reliability-2026{suffix}.html"
+                for lang, (suffix, _) in LOCALES.items()}
+        for hub in hubs.values():
+            page.route(root + hub, lambda route, *, path=hub: route.fulfill(
+                path=ROOT / path, content_type="text/html; charset=utf-8"))
+        page.goto(root + "home-pt.html#operations-reliability-2026")
+        page.locator(f'#operations-reliability-2026 a[href="{GUIDE_ROOT}{hubs["pt-BR"]}"]').press("Enter")
+        chain = ("pt-BR", "en", "es", "fr", "de", "pt-BR")
+        for source, destination in zip(chain, chain[1:]):
+            with self.subTest(source=source, destination=destination):
+                region = page.locator(anchor)
+                selector = region.locator(".operations-example-languages")
+                expect(selector.locator('[aria-current="page"]')).to_have_attribute("lang", source)
+                expect(selector.get_by_role("link")).to_have_count(4)
+                for lang, hub in hubs.items():
+                    if lang != source:
+                        expect(selector.locator(f'a[hreflang="{lang}"]')).to_have_attribute("href", hub + anchor)
+                expect(page.locator(f'main > p a[hreflang="{destination}"]')).to_have_attribute(
+                    "href", hubs[destination])
+                selector.locator(f'a[hreflang="{destination}"]').press("Enter")
+                expect(page).to_have_url(root + hubs[destination] + anchor)
+                expect(page.locator("html")).to_have_attribute("lang", destination)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + hubs[destination])
+                expect(region).to_be_focused()
+                expect(region.locator("h2")).to_be_in_viewport()
+                region.press("Tab")
+                expect(region.locator("ul a").first).to_be_focused()
+
     def test_operations_hub_curates_three_existing_examples_at_390px(self):
         import json
         from liquid import Environment
