@@ -129,10 +129,14 @@
             },
             {
               "name": "Keep the request connected to the report",
-              "description": "Use the planning guide to carry the approved scope and unresolved questions into the eventual handoff.",
+              "description": "Use the planning guide to carry the approved scope and unresolved questions into the eventual handoff. If the agreed test passed but the client has not replied, record the result and leave acceptance pending.",
               "href": "/zion-app-network/form-builder-planning-guide.html#request-to-completion",
               "language": "en",
-              "linkLabel": "Open request-to-completion planning"
+              "linkLabel": "Open request-to-completion planning",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#acceptance-pending-example",
+                "label": "See how to record pending acceptance"
+              }
             }
           ],
           "table": {
@@ -293,10 +297,14 @@
             },
             {
               "name": "Conecte a solicitação ao relatório",
-              "description": "Use o guia de planejamento para levar o escopo aprovado e as questões não resolvidas até a passagem de serviço.",
+              "description": "Use o guia de planejamento para levar o escopo aprovado e as questões não resolvidas até a passagem de serviço. Se o teste combinado passou e o cliente ainda não respondeu, registre o resultado e mantenha o aceite pendente.",
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#request-to-completion",
               "language": "pt",
-              "linkLabel": "Abrir o planejamento da solicitação à conclusão"
+              "linkLabel": "Abrir o planejamento da solicitação à conclusão",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#acceptance-pending-example",
+                "label": "Veja como registrar o aceite pendente"
+              }
             }
           ],
           "table": {
@@ -457,10 +465,14 @@
             },
             {
               "name": "Conecte la solicitud con el informe",
-              "description": "Use la guía de planificación para trasladar el alcance aprobado y las preguntas pendientes al traspaso del servicio.",
+              "description": "Use la guía de planificación para trasladar el alcance aprobado y las preguntas pendientes al traspaso del servicio. Si la prueba acordada se superó y el cliente aún no ha respondido, registre el resultado y deje la aceptación pendiente.",
               "href": "/zion-app-network/form-builder-planning-guide-es.html#request-to-completion",
               "language": "es",
-              "linkLabel": "Abrir la planificación de la solicitud a la finalización"
+              "linkLabel": "Abrir la planificación de la solicitud a la finalización",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#acceptance-pending-example",
+                "label": "Consulte cómo registrar la aceptación pendiente"
+              }
             }
           ],
           "table": {
@@ -621,10 +633,14 @@
             },
             {
               "name": "Relier la demande au rapport",
-              "description": "Utilisez le guide de préparation pour transmettre le périmètre approuvé et les questions non résolues lors de la passation.",
+              "description": "Utilisez le guide de préparation pour transmettre le périmètre approuvé et les questions non résolues lors de la passation. Si le test convenu a réussi et que le client n’a pas encore répondu, consignez le résultat et laissez l’acceptation en attente.",
               "href": "/zion-app-network/form-builder-planning-guide-fr.html#request-to-completion",
               "language": "fr",
-              "linkLabel": "Ouvrir le parcours de la demande à la clôture"
+              "linkLabel": "Ouvrir le parcours de la demande à la clôture",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#acceptance-pending-example",
+                "label": "Voir comment consigner une acceptation en attente"
+              }
             }
           ],
           "table": {
@@ -785,10 +801,14 @@
             },
             {
               "name": "Anfrage und Bericht verbinden",
-              "description": "Übernehmen Sie mit dem Planungsleitfaden den freigegebenen Umfang und offene Fragen in die spätere Übergabe.",
+              "description": "Übernehmen Sie mit dem Planungsleitfaden den freigegebenen Umfang und offene Fragen in die spätere Übergabe. Wenn der vereinbarte Test bestanden ist, aber der Kunde noch nicht geantwortet hat, dokumentieren Sie das Ergebnis und lassen Sie die Abnahme offen.",
               "href": "/zion-app-network/form-builder-planning-guide-de.html#request-to-completion",
               "language": "de",
-              "linkLabel": "Planung von der Anfrage zum Abschluss öffnen"
+              "linkLabel": "Planung von der Anfrage zum Abschluss öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#acceptance-pending-example",
+                "label": "Beispiel für die Dokumentation einer ausstehenden Abnahme"
+              }
             }
           ],
           "table": {

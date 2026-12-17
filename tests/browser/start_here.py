@@ -1165,6 +1165,26 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#equipment-purchase-lot")).to_be_in_viewport()
 
+    def test_storage_review_opens_the_local_pending_acceptance_case_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                storage = f"storage-maintenance-briefing-2026{suffix}.html"
+                checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                page.route(base + storage, lambda route, *, path=ROOT / storage:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                self.assertEqual(page.goto(base + storage + "#client-review").status, 200)
+                rel = f"{GUIDE_ROOT}{checklist}#acceptance-pending-example"
+                link = page.locator(f'#client-review a[href="{rel}"]')
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.press("Enter")
+                expect(page).to_have_url(base + checklist + "#acceptance-pending-example")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#acceptance-pending-example")).to_be_focused()
+
     def test_storage_client_review_links_to_local_load_evidence_and_back_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

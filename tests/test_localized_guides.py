@@ -480,6 +480,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 example_href = f"/zion-app-network/field-service-completion-pack-2026{suffix}.html#representative-test"
                 self.assertEqual([a for a in Page(source).find("a") if a.get("href") == example_href],
                                  [{"href": example_href, "hreflang": guides.UI[locale]["lang"]}])
+                target_name = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                acceptance_href = f"/zion-app-network/{target_name}#acceptance-pending-example"
+                self.assertEqual([a for a in Page(source).find("a") if a.get("href") == acceptance_href],
+                                 [{"href": acceptance_href, "hreflang": guides.UI[locale]["lang"]}])
+                target = Page((ROOT / target_name).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([h for h in target.find("h3") if h.get("id") == "acceptance-pending-example"],
+                                 [{"id": "acceptance-pending-example", "tabindex": "-1"}])
                 self.assertIn('href="#client-review"', html)
 
 
