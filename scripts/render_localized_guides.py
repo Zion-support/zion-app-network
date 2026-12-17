@@ -135,6 +135,7 @@ def render(guide, locale, guides):
         return f'<li><h3>{esc(step["title"])}</h3><p>{esc(step["body"])}</p>{action}</li>'
 
     steps = ''.join(render_step(step) for step in c['steps'])
+    practice_focus = ' tabindex="-1"' if guide['id'] == 'form-builder-planning' else ''
     # A staged family can link outward without rewriting every existing guide.
     related_ids = set(guide.get('relatedGuideIds', []))
     related = ''.join(link(route(g,locale),g['locales'][locale]['title']) for g in guides if g['id'] != guide['id'] and (g.get('showInRelatedGuides', True) or g['id'] in related_ids))
@@ -157,7 +158,7 @@ def render(guide, locale, guides):
 <main class="wrap" id="main" tabindex="-1"><section class="hero" aria-labelledby="page-title"><p class="eyebrow">{esc(u['guide'])}</p><h1 id="page-title">{esc(c['title'])}</h1><p class="lead">{esc(c['intro'])}</p></section>
 <div class="guide-contents"><p>{esc(u['contents'])}</p><nav aria-label="{esc(u['contents'])}">{toc}<a href="#practice">{esc(u['steps'])}</a></nav></div>
 {''.join(sections)}
-<section class="section" id="practice" aria-labelledby="practice-title"><h2 id="practice-title">{esc(u['steps'])}</h2><ol class="steps">{steps}</ol><div class="example"><p class="eyebrow">{esc(u['example'])}</p><h3>{esc(c['example']['title'])}</h3><p>{esc(c['example']['body'])}</p></div><aside class="scope" aria-labelledby="scope-title"><h2 id="scope-title">{esc(u['scope'])}</h2><p>{esc(c['scope'])}</p></aside></section>
+<section class="section" id="practice"{practice_focus} aria-labelledby="practice-title"><h2 id="practice-title">{esc(u['steps'])}</h2><ol class="steps">{steps}</ol><div class="example"><p class="eyebrow">{esc(u['example'])}</p><h3>{esc(c['example']['title'])}</h3><p>{esc(c['example']['body'])}</p></div><aside class="scope" aria-labelledby="scope-title"><h2 id="scope-title">{esc(u['scope'])}</h2><p>{esc(c['scope'])}</p></aside></section>
 <section class="section" aria-labelledby="related-title"><h2 id="related-title">{esc(u['related'])}</h2><p class="section-intro">{esc(u['relatedText'])}</p><nav class="related" aria-label="{esc(u['related'])}">{related}</nav>{legacy}</section>
 <section class="section discovery" aria-labelledby="discovery-title"><h2 id="discovery-title">{esc(u['discovery'])}</h2><p>{esc(u['discoveryText'])}</p><div class="actions">{link(discovery_cta_path,u['discovery'],' class="button"')}{link(catalog_path,u['catalog'])}</div></section>
 </main><footer><div class="wrap"><p>{esc(u['footer'])}</p><nav aria-label="{esc(u['catalog'])}">{navigation}{link('https://github.com/Zion-support/zion-app-network',u['source'])}</nav><p>Zion Tech Group</p></div></footer></body></html>

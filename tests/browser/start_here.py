@@ -127,6 +127,15 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(root + pilot + "#pilot-privacy-title")
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#pilot-privacy-title")).to_be_focused()
+                back = page.locator(f'a[href="{GUIDE_ROOT}{form}#practice"]')
+                expect(back).to_have_count(1)
+                expect(back).to_have_attribute("hreflang", locale)
+                page.locator("a[data-pilot-data-criterion]").press("Tab")
+                expect(back).to_be_focused()
+                page.keyboard.press("Enter")
+                expect(page).to_have_url(root + form + "#practice")
+                expect(page.locator("#practice")).to_be_focused()
+
 
     def test_form_acceptance_table_opens_with_keyboard_and_lists_the_quantity_change(self):
         page = self.page
