@@ -2404,10 +2404,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/knowledge-gap-finder/",
      "name": "Knowledge Gap Finder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/knowledge-gap-finder/pt/",
+     "name": "Lacunas na base de conhecimento",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/knowledge-gap-finder/es/",
+     "name": "Brechas en la base de conocimiento",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/knowledge-gap-finder/fr/",
+     "name": "Lacunes de la base de connaissances",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/knowledge-gap-finder/de/",
+     "name": "Lücken in der Wissensdatenbank",
+     "lang": "de"
     }
    },
    {
@@ -10216,10 +10236,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/knowledge-gap-finder/",
      "name": "Knowledge Gap Finder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/knowledge-gap-finder/pt/",
+     "name": "Lacunas na base de conhecimento",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/knowledge-gap-finder/es/",
+     "name": "Brechas en la base de conocimiento",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/knowledge-gap-finder/fr/",
+     "name": "Lacunes de la base de connaissances",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/knowledge-gap-finder/de/",
+     "name": "Lücken in der Wissensdatenbank",
+     "lang": "de"
     }
    },
    {
