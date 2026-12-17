@@ -213,7 +213,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#report",
               "linkLabel": "Open the completion report",
               "description": "Record completed work, exceptions, test results and separate customer acceptance.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#partial-verification",
+                "label": "See the partial completion example"
+              }
             },
             {
               "name": "Record two tickets from one site visit",
@@ -561,7 +565,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "linkLabel": "Abrir o relatório de conclusão",
               "description": "Registre trabalho concluído, exceções, resultados dos testes e o aceite separado do cliente.",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#partial-verification",
+                "label": "Ver o exemplo de conclusão parcial"
+              }
             },
             {
               "name": "Registre dois chamados da mesma visita",
@@ -908,7 +916,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "linkLabel": "Abrir el informe de finalización",
               "description": "Registre trabajo completado, excepciones, resultados de pruebas y aceptación separada del cliente.",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#partial-verification",
+                "label": "Ver el ejemplo de avance parcial"
+              }
             },
             {
               "name": "Registre dos incidencias de una misma visita",
@@ -1255,7 +1267,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "linkLabel": "Ouvrir le compte rendu de réalisation",
               "description": "Consignez travaux réalisés, exceptions, résultats des tests et acceptation distincte du client.",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#partial-verification",
+                "label": "Voir l’exemple de réalisation partielle"
+              }
             },
             {
               "name": "Consigner deux interventions réalisées lors d’une visite",
@@ -1602,7 +1618,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "linkLabel": "Abschlussbericht öffnen",
               "description": "Erfassen Sie erledigte Arbeiten, Ausnahmen, Testergebnisse und die getrennte Kundenabnahme.",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#partial-verification",
+                "label": "Beispiel für teilweise erledigte Arbeiten ansehen"
+              }
             },
             {
               "name": "Zwei Aufträge aus einem Vor-Ort-Termin erfassen",

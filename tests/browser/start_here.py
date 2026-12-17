@@ -105,6 +105,28 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_catalog_field_report_card_opens_partial_verification_with_mobile_keyboard(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            catalog = f"catalog-navigation{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for name in (catalog, report):
+                page.route(root + name, lambda route, *, path=ROOT / name:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(root + catalog + f"#field-ticket-{code}").status, 200)
+                link = page.locator(f'#field-ticket-{code} a[href="{root + report}#partial-verification"]')
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.press("Enter")
+                expect(page).to_have_url(root + report + "#partial-verification")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#partial-verification")).to_be_focused()
+                expect(page.locator("#partial-verification-title")).to_be_in_viewport()
+
     def test_a_to_z_showcases_open_the_local_directory_on_mobile_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
