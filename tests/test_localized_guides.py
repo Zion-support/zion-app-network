@@ -2284,9 +2284,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]['lang']
                 checklist = f'field-visit-handoff-2026{suffix}.html'
                 page = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
-                before = Page(page.split('<div class="card"><h2>', 1)[1].split('</div>', 1)[0])
+                before = Page(page.split('<div class="card"><h2 id="before-work" tabindex="-1">', 1)[1]
+                              .split('</div>', 1)[0])
                 self.assertEqual(len(before.find('li')), 4)
-                self.assertEqual(before.find('a'), [{'href': f'{checklist}#checklist-title', 'hreflang': lang}])
+                self.assertEqual(before.find('a'), [
+                    {'href': f'{checklist}#checklist-title', 'hreflang': lang},
+                    {'href': f'/zion-app-network/directory-{locale}.html#service-planning-title', 'hreflang': lang},
+                ])
                 handoff = Page((ROOT / checklist).read_text())
                 self.assertEqual(handoff.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('id') for h in handoff.find('h2')].count('checklist-title'), 1)
