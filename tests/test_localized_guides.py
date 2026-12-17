@@ -2503,6 +2503,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(coverage.find('html')[0]['lang'], lang)
                 self.assertEqual([attrs.get('id') for _, attrs in coverage.tags
                                   if attrs.get('id') == 'calculator'], ['calculator'])
+                route = f'/zion-app-network/field-visit-handoff-2026{suffix}.html#assisted-installation'
+                self.assertEqual([a for a in coverage.find('a') if a.get('href') == route],
+                                 [{'href': route, 'hreflang': lang}])
+                self.assertIn({'id': 'assisted-installation', 'tabindex': '-1'}, Page(source).find('h2'))
                 destination = Page((ROOT / target).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
                 self.assertEqual([s['id'] for s in destination.find('section')
