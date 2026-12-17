@@ -4937,6 +4937,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"class": "storage-client-review",
                      "href": f"storage-maintenance-briefing-2026{suffix}.html#client-review",
                      "hreflang": guides.UI[locale]["lang"]},
+                    {"class": "representative-test-report-case",
+                     "href": f"/zion-app-network/cases-{locale}.html#reports",
+                     "hreflang": guides.UI[locale]["lang"]},
                 ])
                 target = Page((ROOT / checklist).read_text(encoding="utf-8"))
                 self.assertEqual(target.find("html")[0]["lang"], guides.UI[locale]["lang"])
