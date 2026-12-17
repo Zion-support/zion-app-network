@@ -2050,6 +2050,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([tag for tag, attrs in target.tags if attrs.get('id') == 'pilot-privacy-title'],
                                  ['h2'])
+                self.assertEqual([a for a in target.find('h2') if a.get('id') == 'pilot-privacy-title'],
+                                 [{'id': 'pilot-privacy-title', 'tabindex': '-1'}])
+                labels = [a for a in Page(source).find('label') if a.get('for') == 'criterion-2']
+                controls = [a for a in Page(source).find('select') if a.get('id') == 'criterion-2']
+                self.assertEqual(labels, [{'for': 'criterion-2'}])
+                self.assertEqual(controls, [{'required': None, 'id': 'criterion-2', 'name': 'criterion-2'}])
 
     def test_app_to_pilot_has_a_localized_keyboard_section_index(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -2302,6 +2308,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(card.find('a'), [
                     {'href': f'{prefix}ai-governance-checklist/',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'app-selection-evidence-scorecard-2026{suffix}.html#criterion-2',
+                     'hreflang': guides.UI[locale]['lang'], 'data-pilot-data-criterion': None},
                 ])
                 self.assertEqual(len(card.find('li')), 3)
                 self.assertEqual(card.find('form') + card.find('input'), [])

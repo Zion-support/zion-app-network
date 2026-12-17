@@ -699,6 +699,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(access).to_have_value("15")
                 expect(total).to_contain_text("110")
 
+    def test_pilot_privacy_guidance_opens_local_data_and_access_criterion_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                scorecard = f"app-selection-evidence-scorecard-2026{suffix}.html"
+                score_url = root + scorecard
+                privacy_url = root + f"app-to-pilot-paths-2026{suffix}.html#pilot-privacy-title"
+                page.route(score_url, lambda route, *, source=ROOT / scorecard:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+                self.assertEqual(page.goto(score_url).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                forward = page.locator('#scorecard-pilot-example a[href$="#pilot-privacy-title"]')
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.press("Enter")
+                expect(page).to_have_url(privacy_url)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#pilot-privacy-title")).to_be_focused()
+                back = page.locator('[aria-labelledby="pilot-privacy-title"] [data-pilot-data-criterion]')
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(score_url + "#criterion-2")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                criterion = page.locator("select#criterion-2")
+                expect(criterion).to_be_focused()
+                expect(criterion).to_be_in_viewport()
+                expect(criterion).to_be_enabled()
+
     def test_pilot_and_ticket_review_round_trip_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
