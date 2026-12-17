@@ -107,6 +107,30 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_reporting_sections_open_the_local_roi_calculator_with_mobile_keyboard(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        resources = ORIGIN + GUIDE_ROOT + "reporting-resources.html"
+        page.route(resources, lambda route: route.fulfill(
+            path=ROOT / "reporting-resources.html", content_type="text/html; charset=utf-8"))
+        for locale in LOCALES:
+            code = locale[:2]
+            calculator = ORIGIN + "/roi-calculator/" + (code + "/" if code != "en" else "")
+            # A local destination marker; the public calculators are verified separately.
+            page.route(calculator, lambda route, *, lang=locale: route.fulfill(
+                content_type="text/html; charset=utf-8",
+                body=f'<html lang="{lang}"><main>ROI</main></html>'))
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(resources + "#" + code).status, 200)
+                link = page.locator(f'section#{code} a[hreflang="{locale}"]')
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("href", calculator)
+                link.focus()
+                expect(link).to_be_focused()
+                expect(link).to_be_in_viewport()
+                page.keyboard.press("Enter")
+                expect(page).to_have_url(calculator)
+
     def test_completion_report_and_local_planned_access_example_round_trip_with_mobile_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

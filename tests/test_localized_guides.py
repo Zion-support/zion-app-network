@@ -29,6 +29,19 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_reporting_sections_open_the_same_language_roi_calculator(self):
+        page = (ROOT / 'reporting-resources.html').read_text(encoding='utf-8')
+        base = 'https://ziontechgroup.com/roi-calculator/'
+        for code, lang, label in [["en","en","Open the ROI Calculator"],["pt","pt-BR","Abrir a calculadora de ROI"],["es","es","Abrir la calculadora de ROI"],["fr","fr","Ouvrir le calculateur de retour sur investissement"],["de","de","ROI-Rechner öffnen"]]:
+            with self.subTest(locale=code):
+                section = page.split(f'<section id="{code}" lang="{lang}">', 1)[1].split('</section>', 1)[0]
+                destination = base if code == 'en' else base + code + '/'
+                links = Page(section).find('a')
+                self.assertEqual([a for a in links if a.get('href', '').startswith(base)],
+                                 [{'href': destination, 'hreflang': lang}])
+                self.assertIn(f'>{label}</a>', section)
+                self.assertEqual(len(links), 3)
+
     def test_completion_report_returns_to_the_local_directory_service_planning_section(self):
         for locale, suffix, lang in (('en', '', 'en'), ('pt', '-pt-br', 'pt-BR'), ('es', '-es', 'es'),
                                      ('fr', '-fr', 'fr'), ('de', '-de', 'de')):
