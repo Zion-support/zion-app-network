@@ -1893,8 +1893,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([attrs['id'] for _, attrs in target.tags if attrs.get('id') == 'rental-kit'],
                                  ['rental-kit'])
-                self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == 'rental-kit'],
-                                 ['rental-kit'])
+                self.assertEqual([s for s in target.find('section') if s.get('id') == 'rental-kit'],
+                                 [{'class': 'section', 'id': 'rental-kit', 'tabindex': '-1',
+                                   'aria-labelledby': 'rental-kit-title'}])
                 page = Page(html)
                 self.assertEqual(page.find('html')[0]['lang'], lang)
                 self.assertTrue(any(s.get('id') == 'equipment-destination-example' for s in page.find('section')))
