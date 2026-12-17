@@ -153,6 +153,11 @@
                 "Keep item B open. Ask for its own receipt once received."
               ],
               [
+                "Later update for item B",
+                "Tracking says “delivered to reception”, but does not identify item B or the authorized recipient.",
+                "Keep the tracking event as transport evidence. Ask for a receipt naming B and the authorized recipient; leave B open until it is verified."
+              ],
+              [
                 "Return order",
                 "The receipt for A does not cover B.",
                 "Keep the order open until B has its own verified evidence."
@@ -164,7 +169,11 @@
               "name": "Check how to document the evidence",
               "description": "Keep using the existing evidence workflow; do not copy the receipt for one item to the other.",
               "href": "/zion-app-network/asset-return-verification-guide.html#verify-return",
-              "linkLabel": "Review the evidence steps"
+              "linkLabel": "Review the evidence steps",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+                "label": "Use the written request for missing evidence"
+              }
             },
             {
               "name": "Record the receipt and the remaining exception",
@@ -354,6 +363,11 @@
                 "Mantenha o item B em aberto. Peça o recibo próprio quando o item for recebido."
               ],
               [
+                "Atualização posterior do item B",
+                "O rastreio indica “entregue na recepção”, mas não identifica o item B nem quem estava autorizado a recebê-lo.",
+                "Guarde o rastreio como evidência do transporte. Peça um comprovante que identifique B e o destinatário autorizado; mantenha B em aberto até conferir."
+              ],
+              [
                 "Ordem de devolução",
                 "O recibo de A não cobre B.",
                 "Mantenha a ordem em aberto até verificar a evidência própria de B."
@@ -365,7 +379,11 @@
               "name": "Confira como documentar as evidências",
               "description": "Use o fluxo de evidências existente. Não reutilize o recibo de um item para o outro.",
               "href": "/zion-app-network/asset-return-verification-guide-pt-br.html#verify-return",
-              "linkLabel": "Revisar as etapas de comprovação"
+              "linkLabel": "Revisar as etapas de comprovação",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+                "label": "Usar o modelo de pedido escrito de evidência"
+              }
             },
             {
               "name": "Registre o recibo e a pendência separadamente",
@@ -555,6 +573,11 @@
                 "Deja abierta la línea B. Solicita su propio recibo cuando se confirme la recepción."
               ],
               [
+                "Actualización posterior del artículo B",
+                "El seguimiento indica «entregado en recepción», pero no identifica el artículo B ni a la persona autorizada para recibirlo.",
+                "Conserva el seguimiento como prueba de transporte. Pide un comprobante que identifique B y a la persona autorizada; deja B abierto hasta verificarlo."
+              ],
+              [
                 "Orden de devolución",
                 "El recibo de A no cubre B.",
                 "Mantén abierta la orden hasta verificar el comprobante propio de B."
@@ -566,7 +589,11 @@
               "name": "Consulta cómo documentar la evidencia",
               "description": "Usa el proceso de verificación existente; no reutilices el recibo de un artículo para el otro.",
               "href": "/zion-app-network/asset-return-verification-guide-es.html#verify-return",
-              "linkLabel": "Revisar los pasos de verificación"
+              "linkLabel": "Revisar los pasos de verificación",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+                "label": "Usar el modelo de solicitud escrita de evidencia"
+              }
             },
             {
               "name": "Registra el recibo y lo que queda pendiente",
@@ -756,6 +783,11 @@
                 "Laissez la ligne B ouverte. Demandez son propre reçu après réception."
               ],
               [
+                "Mise à jour ultérieure pour l’article B",
+                "Le suivi indique « livré à l’accueil », mais n’identifie ni l’article B ni la personne habilitée à le recevoir.",
+                "Conservez le suivi comme preuve de transport. Demandez un récépissé identifiant B et la personne habilitée ; laissez B en attente jusqu’à vérification."
+              ],
+              [
                 "Ordre de retour",
                 "Le reçu de A ne couvre pas B.",
                 "Laissez l’ordre ouvert jusqu’à la vérification du justificatif propre à B."
@@ -767,7 +799,11 @@
               "name": "Consulter les étapes de vérification",
               "description": "Utilisez le processus de vérification existant. N’attribuez pas le reçu d’un article à l’autre.",
               "href": "/zion-app-network/asset-return-verification-guide-fr.html#verify-return",
-              "linkLabel": "Revoir les étapes de vérification"
+              "linkLabel": "Revoir les étapes de vérification",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+                "label": "Utiliser le modèle de demande écrite de justificatif"
+              }
             },
             {
               "name": "Consigner le reçu et le point en attente séparément",
@@ -957,6 +993,11 @@
                 "Lassen Sie Position B offen. Fordern Sie nach dem Empfang einen eigenen Beleg an."
               ],
               [
+                "Spätere Meldung zu Artikel B",
+                "Laut Sendungsverfolgung „am Empfang zugestellt“. Weder Artikel B noch die empfangsberechtigte Person ist genannt.",
+                "Bewahren Sie die Meldung als Transportnachweis auf. Fordern Sie einen Beleg an, der B und die empfangsberechtigte Person ausweist. Lassen Sie B bis zur Prüfung offen."
+              ],
+              [
                 "Rückgabeauftrag",
                 "Der Beleg für A deckt B nicht ab.",
                 "Lassen Sie den Auftrag offen, bis der eigene Empfangsnachweis für B geprüft ist."
@@ -968,7 +1009,11 @@
               "name": "Schritte zur Nachweisprüfung ansehen",
               "description": "Nutzen Sie den bestehenden Prüfablauf. Verwenden Sie den Beleg einer Position nicht für die andere.",
               "href": "/zion-app-network/asset-return-verification-guide-de.html#verify-return",
-              "linkLabel": "Schritte zur Nachweisprüfung öffnen"
+              "linkLabel": "Schritte zur Nachweisprüfung öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+                "label": "Vorlage für die schriftliche Nachweisanfrage nutzen"
+              }
             },
             {
               "name": "Empfangsbeleg und offene Position getrennt erfassen",
