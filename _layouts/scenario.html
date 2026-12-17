@@ -49,6 +49,7 @@
 </form>
 <aside id="task-example" tabindex="-1"><h2>{{ ui.example | escape }}</h2><p>{{ row.example[c] | default: copy.example | escape }}</p>
 <h2>{{ t.method | escape }}</h2><p>{{ copy.method | escape }}</p>
+{% if row.stockPractice[c] %}<p><a href="{{ base }}practice/shop-{{ c }}.html#batch44-sept26" hreflang="{{ ui.lang | escape }}">{{ row.stockPractice[c] | escape }}</a></p>{% endif %}
 <p class="local">{{ t.privacy | escape }}</p></aside>
 </div>
 <section class="lab-more"><h2>{{ t.more | escape }}</h2>

@@ -815,6 +815,13 @@
         "fr": "Prévision des stocks",
         "de": "Bestandsprognose"
       },
+      "stockPractice": {
+        "en": "Try the stock reservation exercise",
+        "pt": "Pratique como as reservas afetam o estoque disponível",
+        "es": "Practica cómo afectan las reservas a las existencias disponibles",
+        "fr": "Exercez-vous à calculer le stock disponible après réservation",
+        "de": "Üben, wie Reservierungen den verfügbaren Bestand verändern"
+      },
       "compare": {
         "slug": "inventory-forecast-ai",
         "labels": {
