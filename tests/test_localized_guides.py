@@ -4298,6 +4298,12 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-planning-paths-v2.js'}])
                 elif model['id'] == 'asset-return-verification':
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide-v2.js'}])
+                elif model['id'] == 'storage-maintenance':
+                    self.assertEqual(scripts, [
+                        {'defer': None, 'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-review'}
+                    ])
+                    self.assertEqual([n['data-field-guide-fragment'] for n in p.find('nav')
+                                      if 'data-field-guide-fragment' in n], ['client-review'])
                 else:
                     self.assertEqual(scripts, [])
                 return_nav = [nav for nav in p.find('nav') if 'data-preserve-return-guide' in nav]
@@ -4809,6 +4815,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
                 self.assertEqual([a for a in page.find("section") if a.get("id") == "representative-test"],
                                  [{"class": "card", "id": "representative-test", "tabindex": "-1", "aria-labelledby": "representative-test-title"}])
+                self.assertEqual([n['data-field-guide-fragment'] for n in page.find('nav')
+                                  if 'data-field-guide-fragment' in n], ['representative-test'])
+                self.assertIn({'defer': None,
+                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-review'},
+                              page.find("script"))
                 example = text.split('id="representative-test"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual(sum(a.get("id") == "representative-test-title" for a in Page(example).find("h2")), 1)
                 self.assertEqual(len(Page(example).find("li")), 2)

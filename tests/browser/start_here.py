@@ -688,6 +688,54 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#" + fragment)).to_be_focused()
 
+    def test_storage_and_completion_language_switch_retain_both_worked_sections(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=storage-review",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for suffix, _ in LOCALES.values():
+            for stem in ("storage-maintenance-briefing-2026", "field-service-completion-pack-2026"):
+                name = f"{stem}{suffix}.html"
+                page.route(root + name, lambda route, *, name=name: route.fulfill(path=ROOT / name))
+        langs = list(LOCALES)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, destination in zip(langs, langs[1:] + langs[:1]):
+                with self.subTest(width=width, locale=locale, destination=destination):
+                    suffix, target_suffix = LOCALES[locale][0], LOCALES[destination][0]
+                    storage = root + f"storage-maintenance-briefing-2026{suffix}.html"
+                    nested = root + f"field-service-completion-pack-2026{suffix}.html"
+                    translated = root + f"field-service-completion-pack-2026{target_suffix}.html"
+                    return_url = root + f"storage-maintenance-briefing-2026{target_suffix}.html"
+                    page.goto(storage + "#client-review")
+                    page.locator('#client-review a[href$="#representative-test"]').press("Enter")
+                    expect(page).to_have_url(nested + "#representative-test")
+                    expect(page.locator("#representative-test")).to_be_focused()
+                    language = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]')
+                    expect(language).to_have_attribute("href", translated.split("/")[-1] + "#representative-test")
+                    language.press("Enter")
+                    expect(page).to_have_url(translated + "#representative-test")
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator("#representative-test")).to_be_focused()
+                    page.locator("#representative-test a.storage-client-review").press("Enter")
+                    expect(page).to_have_url(return_url + "#client-review")
+                    expect(page.locator("#client-review")).to_be_focused()
+                    original_language = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{locale}"]')
+                    expect(original_language).to_have_attribute(
+                        "href", GUIDE_ROOT + storage.split("/")[-1] + "#client-review")
+                    original_language.press("Enter")
+                    expect(page).to_have_url(storage + "#client-review")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#client-review")).to_be_focused()
+                    expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", storage)
+        page.goto(root + "storage-maintenance-briefing-2026-pt-br.html#practice")
+        expect(page.locator('nav[data-field-guide-fragment] a[hreflang="en"]')).to_have_attribute(
+            "href", GUIDE_ROOT + "storage-maintenance-briefing-2026.html")
+        page.goto(root + "field-service-completion-pack-2026.html#report")
+        expect(page.locator('nav[data-field-guide-fragment] a[hreflang="pt-BR"]')).to_have_attribute(
+            "href", "field-service-completion-pack-2026-pt-br.html")
+
     def test_visit_window_mobile_and_locale_navigation(self):
         page = self.page
         homes = {
