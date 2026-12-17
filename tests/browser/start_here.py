@@ -204,6 +204,33 @@ class StartHereBrowserTests(unittest.TestCase):
                     "href", score_url
                 )
 
+    def test_logistics_handoff_opens_local_written_evidence_request_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                handoff = f"app/network-industry-planning{suffix}.html"
+                request = f"field-documentation-readiness{suffix}.html"
+                for filename in (handoff, request):
+                    page.route(root + filename, lambda route, *, source=ROOT / filename:
+                               route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+                self.assertEqual(page.goto(root + handoff + "#logistics-shift-handoff").status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                section = page.locator("#logistics-shift-handoff")
+                expect(section).to_be_focused()
+                original = section.locator(f'a[href$="form-builder-planning-guide{suffix}.html"]')
+                written = section.locator(f'a[href="{GUIDE_ROOT}{request}#pedido-titulo"]')
+                expect(original).to_have_count(1)
+                expect(written).to_have_attribute("hreflang", locale)
+                original.press("Tab")
+                expect(written).to_be_focused()
+                page.keyboard.press("Enter")
+                expect(page).to_have_url(root + request + "#pedido-titulo")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#pedido-titulo")).to_be_focused()
+                expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+
     def test_second_ticket_opens_the_local_follow_up_preparation_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
