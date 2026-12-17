@@ -2361,6 +2361,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'app-selection-evidence-scorecard-2026{suffix}.html#criterion-2',
                      'hreflang': guides.UI[locale]['lang'], 'data-pilot-data-criterion': None},
+                    {'href': f'/zion-app-network/form-builder-planning-guide{suffix}.html#practice',
+                     'hreflang': guides.UI[locale]['lang']},
                 ])
                 self.assertEqual(len(card.find('li')), 3)
                 self.assertEqual(card.find('form') + card.find('input'), [])
@@ -4899,6 +4901,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]['lang']
                 published = (ROOT / guides.local_path(guide, locale)).read_text(encoding='utf-8')
                 rehearsal = published.split('id="practice"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('tabindex="-1"', rehearsal.split('>', 1)[0])
                 self.assertEqual(Page(rehearsal).find('a'),
                                  [{'href': '/zion-app-network/' + filename + '#pilot-privacy-title', 'hreflang': lang}])
                 target = Page((ROOT / filename).read_text(encoding='utf-8'))
