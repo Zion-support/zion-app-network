@@ -2258,6 +2258,49 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(home)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
 
+    def test_diagnostic_rework_companion_preserves_example_and_opens_local_pilot_cost(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        anchor = "#diagnostic-rework-example"
+        hub = "app-network-operations-reliability-2026-pt-br.html"
+        scope = {
+            lang: ("app-network-operations-diagnostic-2026" + ("" if lang == "en" else f"-{lang[:2]}") + ".html",
+                   f"app-to-pilot-paths-2026{suffix}.html")
+            for lang, (suffix, _) in LOCALES.items()
+        }
+        for path in (hub, *(item[0] for item in scope.values())):
+            page.route(root + path, lambda route, *, path=path: route.fulfill(
+                path=ROOT / path, content_type="text/html; charset=utf-8"))
+        page.goto(root + hub)
+        page.locator(f'a[href="{scope["pt-BR"][0]}#diagnostic-baseline-title"]').press("Enter")
+        page.locator("[data-diagnostic-rework-shortcut]").press("Enter")
+        expect(page).to_have_url(root + scope["pt-BR"][0] + anchor)
+        chain = ("pt-BR", "en", "es", "fr", "de", "pt-BR")
+        for source, destination in zip(chain, chain[1:]):
+            with self.subTest(source=source, destination=destination):
+                region = page.locator(anchor)
+                expect(region).to_be_focused()
+                expect(region.locator("h2")).to_be_in_viewport()
+                for figure in ("20", "22", "15", "23"):
+                    expect(region.locator("[data-diagnostic-rework-case]")).to_contain_text(figure)
+                cost_path = ("/" if source == "en" else f"/{source[:2]}/") + "roi-calc/"
+                expect(region.locator("[data-diagnostic-rework-cost]")).to_have_attribute("href", cost_path)
+                expect(region.locator("[data-diagnostic-rework-pilot]")).to_have_attribute(
+                    "href", GUIDE_ROOT + scope[source][1] + "#pilot-unit-cost-example")
+                languages = region.locator(".diagnostic-rework-languages")
+                expect(languages.get_by_role("link")).to_have_count(4)
+                alternate = languages.locator(f'a[hreflang="{destination}"]')
+                expect(alternate).to_have_attribute("href", scope[destination][0] + anchor)
+                alternate.press("Enter")
+                expect(page).to_have_url(root + scope[destination][0] + anchor)
+                expect(page.locator("html")).to_have_attribute("lang", destination)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + scope[destination][0])
+        page.locator(anchor + " [data-diagnostic-rework-pilot]").press("Enter")
+        expect(page).to_have_url(root + scope["pt-BR"][1] + "#pilot-unit-cost-example")
+        expect(page.locator("#pilot-unit-cost-example")).to_be_focused()
+        expect(page.locator("#pilot-unit-cost-title")).to_be_in_viewport()
+
     def test_diagnostic_footer_labels_source_language_and_returns_to_local_operations_card(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
