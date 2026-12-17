@@ -1439,6 +1439,46 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
 
+    def test_dashboard_example_checks_duplicate_and_missing_records_then_opens_metric_coverage(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        names = ("guide-ui", "scenarios", "finder_copy", "field_calculators", "project_map", "collection_index")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/scenario.html").read_text(encoding="utf-8"))
+        for lang in LOCALES:
+            with self.subTest(lang=lang):
+                code = lang[:2]
+                lab = f"lab/{code}/zion-insight-dashboard.html"
+                sibling = f"lab/{code}/ai-governance-dashboard.html"
+                guide = "app-network-ai-data-analytics-2026" + ("" if code == "en" else "-" + code) + ".html"
+                for path in (lab, sibling):
+                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                    rendered = layout.render(page=meta, site={"data": data})
+                    page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                        body=body, content_type="text/html; charset=utf-8"))
+                href = GUIDE_ROOT + guide + "#metric-coverage"
+                selector = f'#task-example a[href="{href}"]'
+                page.goto(root + sibling + "#task-example")
+                expect(page.locator(selector)).to_have_count(0)
+                page.goto(root + lab + "#task-example")
+                part = page.locator("#task-example")
+                expect(part).to_contain_text("A, B, B")
+                expect(part).not_to_contain_text("A, B, B, C")
+                link = page.locator(selector)
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", lang)
+                link.press("Enter")
+                expect(page).to_have_url(root + guide + "#metric-coverage")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                expect(page.locator("#metric-coverage")).to_be_focused()
+                expect(page.locator("#metric-coverage")).to_be_in_viewport()
+
     def test_stock_check_and_local_stock_reservation_exercise_round_trip_at_390px(self):
         import json
         from liquid import Environment
