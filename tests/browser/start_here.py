@@ -1439,7 +1439,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
 
-    def test_stock_check_opens_the_local_stock_reservation_exercise_at_390px(self):
+    def test_stock_check_and_local_stock_reservation_exercise_round_trip_at_390px(self):
         import json
         from liquid import Environment
         import yaml
@@ -1478,6 +1478,21 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + shop)
                 expect(page.locator("#batch44-sept26")).to_be_focused()
                 expect(page.locator("#question-batch44-sept26")).to_be_in_viewport()
+                workshop = page.locator("#batch44-sept26")
+                label = data["practice_ui"][code]["stockCheckReturn"]
+                note = data["practice_ui"][code]["stockCheckNote"]
+                self.assertTrue(label and note)
+                expect(workshop.get_by_text(note, exact=True)).to_have_count(1)
+                back = workshop.get_by_role("link", name=label, exact=True)
+                expect(back).to_have_attribute("href", GUIDE_ROOT + lab + "#task-example")
+                expect(back).to_have_attribute("hreflang", lang)
+                expect(page.get_by_role("link", name=label, exact=True)).to_have_count(1)
+                back.press("Enter")
+                expect(page).to_have_url(root + lab + "#task-example")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + lab)
+                expect(page.locator("#task-example")).to_be_focused()
+                expect(page.locator("#task-example h2")).to_be_in_viewport()
 
     def test_spare_part_status_report_opens_the_local_visit_release_rule(self):
         import json

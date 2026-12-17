@@ -80,6 +80,7 @@
 <li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>{% if label %}{{ label | escape }}{% endif %}<span lang="{{ dest.lang }}"{% if label %} class="original"{% endif %}>{{ dest.name | escape }}</span></span><small>{{ dest.lang | split: '-' | first | upcase }}</small></a></li>
 {% endfor %}
 </ul></details>
+{% if key == 'batch44-sept26' %}<p>{{ ui.stockCheckNote | escape }}</p>{% endif %}
 <div class="case-links">
 {% if row.calculator %}
 {% assign calculator = calculator_fields[row.calculator] %}
@@ -105,6 +106,7 @@
 {% endif %}
 {% if key == 'batch44-sept26' %}
 <a href="{{ base }}cases-{{ locale }}.html#store" hreflang="{{ common.lang }}">{{ ui.stockReservations | escape }}</a>
+<a href="{{ base }}lab/{{ locale }}/ai-inventory-forecaster.html#task-example" hreflang="{{ common.lang }}">{{ ui.stockCheckReturn | escape }}</a>
 {% endif %}
 {% if key == 'batch74-oct04' %}
 {% assign role_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign role_suffix = '' %}{% elsif locale == 'pt' %}{% assign role_suffix = '-pt-br' %}{% endif %}
