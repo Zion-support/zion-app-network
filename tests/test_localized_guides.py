@@ -1748,6 +1748,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 path = f"form-builder-planning-guide{suffix}.html"
                 self.assertEqual(link["path"], path + "#starting-point")
+                self.assertIn({"en":"four","pt":"quatro","es":"cuatro","fr":"quatre","de":"vier"}[locale], link["label"].lower())
                 html = (ROOT / path).read_text(encoding="utf-8")
                 self.assertEqual(Page(html).find("html")[0]["lang"], guides.UI[locale]["lang"])
                 self.assertEqual(html.count('id="starting-point"'), 1)
