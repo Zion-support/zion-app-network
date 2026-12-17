@@ -1664,6 +1664,56 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#before-work")).to_be_focused()
                 expect(page.locator("#before-work")).to_be_in_viewport()
 
+    def test_vision_sample_opens_the_local_representative_test(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/project_brief.html").read_text(encoding="utf-8"))
+        example_text = {
+            "en": ("twelve unflagged parts", "does not establish a miss rate"),
+            "pt-BR": ("doze peças não sinalizadas", "não mede a taxa"),
+            "es": ("doce piezas sin marcar", "no permite calcular"),
+            "fr": ("douze pièces non signalées", "ne suffit pas pour mesurer"),
+            "de": ("zwölf nicht markierten Teilen", "nicht bestimmen"),
+        }
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                code = lang[:2]
+                brief = f"brief/{code}/quality-vision-inspector.html"
+                neighbor = f"brief/{code}/production-schedule-ai.html"
+                guide = f"field-service-completion-pack-2026{suffix}.html"
+                for path in (brief, neighbor):
+                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                    rendered = layout.render(page=meta, site={"data": data})
+                    page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                        body=body, content_type="text/html; charset=utf-8"))
+                page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+                href = GUIDE_ROOT + guide + "#representative-test"
+                selector = f'#task-example a[href="{href}"]'
+                page.goto(root + neighbor + "#task-example")
+                expect(page.locator(selector)).to_have_count(0)
+                page.goto(root + brief + "#task-example")
+                link = page.locator(selector)
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", lang)
+                expect(link).not_to_have_text("")
+                for part in example_text[lang]:
+                    expect(link.locator("..")).to_contain_text(part)
+                link.press("Enter")
+                expect(page).to_have_url(root + guide + "#representative-test")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                expect(page.locator("#representative-test")).to_be_focused()
+                expect(page.locator("#representative-test")).to_be_in_viewport()
+
     def test_legacy_catalog_resource_link_has_focus_and_opens_the_current_locale_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
