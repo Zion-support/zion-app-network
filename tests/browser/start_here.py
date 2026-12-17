@@ -204,6 +204,30 @@ class StartHereBrowserTests(unittest.TestCase):
                     "href", score_url
                 )
 
+    def test_second_ticket_opens_the_local_follow_up_preparation_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                report = f"field-service-completion-pack-2026{suffix}.html"
+                preparation = f"datacenter-service-request-guide-2026{suffix}.html"
+                for filename in (report, preparation):
+                    page.route(root + filename, lambda route, *, source=ROOT / filename:
+                               route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+                anchor = "#dois-chamados" if locale == "pt-BR" else "#two-tickets"
+                self.assertEqual(page.goto(root + report + anchor).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(anchor)).to_be_focused()
+                region = page.locator(f'section[aria-labelledby="{anchor[1:]}"]')
+                lead = region.locator("[data-follow-up-visit]")
+                expect(lead).to_have_attribute("hreflang", locale)
+                lead.press("Enter")
+                expect(page).to_have_url(root + preparation + "#prepare-quote")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#prepare-quote")).to_be_focused()
+                expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
+
     def test_datacenter_language_switch_retains_intake_quote_or_handoff_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
