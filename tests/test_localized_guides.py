@@ -3559,16 +3559,24 @@ class LocalizedGuideTests(unittest.TestCase):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 href = guides.ORIGIN + guides.route(planning, locale) + '#more-planning'
-                section = guides.render(catalog, locale, self.models).split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                catalog_html = guides.render(catalog, locale, self.models)
+                key = f'operational-planning-{locale}'
+                section = catalog_html.split(f'id="{key}"', 1)[1].split('</section>', 1)[0]
                 links = Page(section).find('a')
                 direct = [a for a in links if a['href'] == href]
-                self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
+                lang = guides.UI[locale]['lang']
+                self.assertEqual([a['hreflang'] for a in direct], [lang])
+                self.assertEqual([s.get('tabindex') for s in Page(catalog_html).find('section') if s.get('id') == key],
+                                 ['-1'])
                 manual = [a for a in links if a['href'].endswith('/roi-calc/')]
                 self.assertEqual(len(manual), 1)
                 self.assertLess(links.index(manual[0]), links.index(direct[0]))
                 costs = next(s for s in planning['locales'][locale]['sections'] if s['id'] == 'more-planning')
                 target = guides.render(planning, locale, self.models).split('id="more-planning"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(guides.comparison_table(costs['table']), target)
+                self.assertEqual([a for a in Page(target).find('a') if 'data-guide-section-return' in a],
+                                 [{'href': guides.route(catalog, locale) + '#' + key,
+                                   'hreflang': lang, 'data-guide-section-return': None}])
 
     def test_operational_planning_opens_local_shift_guidance(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
@@ -4129,7 +4137,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = guides.ORIGIN + prefix + 'apps/operational-planning-tools.html#worked-example'
                 html = guides.render(guide, locale, self.models)
                 section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
-                links = Page(section).find('a')
+                return_link, *links = Page(section).find('a')
+                self.assertIn('data-guide-section-return', return_link)
                 self.assertEqual(len(links), 5)
                 self.assertIn('roi-calculator/', links[0]['href'])
                 self.assertTrue(links[1]['href'].endswith('/plans/'))
