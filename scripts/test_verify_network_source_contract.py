@@ -61,7 +61,12 @@ class SourceContractTests(TestCase):
             path=mod.diagnostic_baseline(lang).split('/')[-1].split('#',1)[0]
             route=mod.FAMILIES['ops'][index][1]
             return_link=f'<a href="{route}#{mod.OPERATIONS_EVIDENCE_ANCHOR}" hreflang="{lang}">Return to evidence</a>'
-            (root/path).write_text(f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2>{return_link}</html>',
+            prefix=mod.catalog_prefix(lang)
+            dest_home='/zion-app-network/'+('' if not prefix else f'home-{prefix.lstrip("/")}.html')
+            tool=f'<a href="{prefix}/roi-calc/" hreflang="{lang}">Cost tool</a>'
+            home=f'<a href="{dest_home}" hreflang="{lang}">App Network home</a>'
+            baseline='<a href="#diagnostic-baseline-title">Review the baseline</a>'
+            (root/path).write_text(f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2>{baseline}{tool}{return_link}{home}</html>',
                                    encoding='utf-8')
         return td,root
     def test_operations_rejects_wrong_diagnostic_locale_and_missing_fragment(self):
@@ -104,6 +109,19 @@ class SourceContractTests(TestCase):
                                             for e in mod.verify(root)))
                     finally:
                         td.cleanup()
+
+    def test_diagnostic_rejects_english_home_and_dead_link_on_localized_guide(self):
+        td,root=self.fixture()
+        try:
+            page=root/'app-network-operations-diagnostic-2026-pt.html'
+            body=page.read_text(encoding='utf-8')
+            page.write_text(body.replace('/zion-app-network/home-pt.html','/zion-app-network/')
+                            .replace('</html>','<a href="/ops-diagnostic-sprint/">Live</a></html>'), encoding='utf-8')
+            errors=mod.verify(root)
+            self.assertTrue(any('same-language cost tool and App Network home' in e for e in errors))
+            self.assertTrue(any('unavailable diagnostic app or source URL' in e for e in errors))
+        finally:
+            td.cleanup()
 
     def test_valid_family_passes(self):
         td,root=self.fixture()

@@ -188,6 +188,24 @@ def verify(root:Path):
                                  if 'app-network-operations-reliability-2026' in urlsplit(href).path]
                     if returns != [(expected+'#'+OPERATIONS_EVIDENCE_ANCHOR,LANGS[i])] or len(all_returns)!=1:
                         errors.append(f'{path}: expected one same-language return to SLA and service evidence')
+                    lang=LANGS[i]
+                    prefix=catalog_prefix(lang)
+                    home='/zion-app-network/'+('' if not prefix else f'home-{prefix.lstrip("/")}.html')
+                    tool=prefix+'/roi-calc/'
+                    scoped_paths={'/zion-app-network/', tool} | {
+                        '/zion-app-network/home-'+catalog_prefix(loc).lstrip('/')+'.html'
+                        for loc in LANGS if catalog_prefix(loc)
+                    } | {catalog_prefix(loc)+'/roi-calc/' for loc in LANGS}
+                    actual=[(urlsplit(href).path, language) for href,_,language,_ in destination.localized_links
+                            if urlsplit(href).path in scoped_paths]
+                    all_paths=[urlsplit(href).path for href in destination.links if urlsplit(href).path in scoped_paths]
+                    if actual!=[(tool,lang),(home,lang)] or all_paths!=[tool,home]:
+                        errors.append(f'{path}: expected one same-language cost tool and App Network home')
+                    broken={'/ops-diagnostic-sprint/','/Zion-support/zion-ops-diagnostic-sprint'}
+                    if any(urlsplit(href).path in broken for href in destination.links):
+                        errors.append(f'{path}: do not reintroduce the unavailable diagnostic app or source URL')
+                    if destination.links.count('#diagnostic-baseline-title')!=1:
+                        errors.append(f'{path}: expected one link to the on-page diagnostic baseline')
             if family=='ops' and LANGS[i] in OPERATIONS_NETWORK_LINKS:
                 locale,want=OPERATIONS_NETWORK_LINKS[LANGS[i]]
                 network_root=SITE+'/zion-app-network/'
