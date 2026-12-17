@@ -2212,6 +2212,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 backlink = source.name + '#acceptance-pending-example'
                 self.assertIn(backlink, [a['href'] for a in target.find('a')])
 
+    def test_datacenter_locale_switch_preserves_only_supported_focus_targets(self):
+        request = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                rendered = Page(guides.render(request, locale, self.models))
+                self.assertEqual([a.get('data-field-guide-fragment') for a in rendered.find('nav')
+                                  if 'data-field-guide-fragment' in a], ['review-handoff'])
+                self.assertIn({'defer': None,
+                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request'},
+                              rendered.find('script'))
+                sections = [a for a in rendered.find('section') if a.get('id') in
+                            {'define-request', 'prepare-quote', 'review-handoff'}]
+                self.assertEqual([a.get('id') for a in sections],
+                                 ['define-request', 'prepare-quote', 'review-handoff'])
+                self.assertTrue(all(a.get('tabindex') == '-1' for a in sections))
+
+
     def test_site_photo_restriction_round_trips_to_the_local_completion_report(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):

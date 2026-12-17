@@ -105,6 +105,40 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_datacenter_language_switch_retains_intake_quote_or_handoff_at_390px(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=service-request",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for suffix, _ in LOCALES.values():
+            name = f"datacenter-service-request-guide-2026{suffix}.html"
+            page.route(root + name, lambda route, *, path=ROOT / name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        page.set_viewport_size({"width": 390, "height": 640})
+        languages = list(LOCALES)
+        for locale, destination in zip(languages, languages[1:] + languages[:1]):
+            suffix, target_suffix = LOCALES[locale][0], LOCALES[destination][0]
+            source = f"datacenter-service-request-guide-2026{suffix}.html"
+            target = f"datacenter-service-request-guide-2026{target_suffix}.html"
+            for section in ("define-request", "prepare-quote", "review-handoff"):
+                with self.subTest(locale=locale, destination=destination, section=section):
+                    page.goto("about:blank")
+                    anchor = "#" + section
+                    self.assertEqual(page.goto(root + source + anchor).status, 200)
+                    expect(page.locator(anchor)).to_be_focused()
+                    link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]')
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + target + anchor)
+                    link.press("Enter")
+                    expect(page).to_have_url(root + target + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+                    expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", root + target)
+        page.goto(root + "datacenter-service-request-guide-2026-pt-br.html#practice")
+        expect(page.locator('nav[data-field-guide-fragment] a[hreflang="en"]')).to_have_attribute(
+            "href", GUIDE_ROOT + "datacenter-service-request-guide-2026.html")
+
     def test_datacenter_move_and_asset_custody_have_local_keyboard_round_trips(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
