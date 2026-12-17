@@ -1,3 +1,4 @@
+from html import escape
 from pathlib import Path
 
 BASE = 'https://ziontechgroup.com/zion-app-network'
@@ -12,92 +13,92 @@ LANGS = [('en', CANON), ('pt-BR', L['pt']), ('es', L['es']), ('fr', L['fr']), ('
 
 BODY = {
     'en': {
-        'title': 'AI Sales & Lead-Gen Specialist — Find Your Best Leads — Zion Tech Group',
-        'description': 'Free AI Sales & Lead-Gen Specialist hub: scan your email history for qualified leads by location, enrich them, and turn them into booked work — no cold call needed.',
-        'h1': '🤖 AI Sales & Lead-Gen Specialist',
-        'pitch': 'Free, always-online lead generation: find every lead we\'ve already worked with — in your area, in your language — and turn them into booked work. Scan all labels (oldest to newest) for service requests and technician inquiries, enrich contacts, and hand off to CRM, outreach, and the agent marketplace. For FE\'s & technicians — top priority.',
+        'title': "Triage field-service leads by hand | Zion Tech Group",
+        'description': "Practice triaging fictional field-service requests. Spot duplicate emails, record missing details, and try scoring sample leads in Lead Score Copilot.",
+        'h1': "Triage field-service leads by hand",
+        'pitch': "Use a fictional email thread to practice what to review first. This guide does not read your inbox, send messages, or write to a CRM.",
         'cards': [
-            ('📧 Email-Thread Lead Scanner', 'Scans all labels (inbox + folders, oldest to newest) for service requests and technician inquiries — ranked by commercial value.'),
-            ('📦 Lead Enrichment', 'Adds contact + buying signals: location, company, prior-work history, pricing range — ready for CRM.'),
-            ('🧾 CRM Write-Back Draft', 'Drafts a HubSpot contact record (name, email, lead source, score) for Commercial review — no manual entry.'),
-            ('💬 Outreach Draft (personalised)', 'Writes a personalised cold-email draft (commercial@ziontechgroup.com c/c) + a follow-up reminder schedule.'),
-            ('📊 Lead Scoring & Quota', 'Ranks leads by commercial value; hides internal markup — shows only the client-facing price range for outreach.'),
-            ('🔁 Discovery Handoff', 'Leads → agent marketplace (Batch 117) + implementation vault (Batch 121) + vertical trust (Batch 122).'),
+            ("📧 Review the thread", "Check whether two messages describe the same request before counting them as separate leads."),
+            ("📍 Confirm the site", "Record the address and service window if known. Leave missing details pending."),
+            ("🧾 Write a review note", "Record the original thread, what is confirmed, and who should check what is missing."),
+            ("💬 Plan a follow-up", "Write a specific question for the original thread. This page does not send it."),
+            ("📊 Compare sample leads", "Open Lead Score Copilot and enter fictional scenarios to compare their relative priority."),
+            ("🔁 Keep approvals separate", "A priority score is not a booking. Confirm the scope and obtain written approval, the applicable purchase order, and separate operational authorization before arranging a visit."),
         ],
         'discovery_h2': '🧭 Free Discovery — always online, always free',
-        'discovery_p': 'Find every lead we\'ve already worked with — in your area — and turn them into booked work, without a single cold call. Your ranked lead list + enriched contacts + outreach draft are generated instantly and emailed to you and our commercial team (commercial@ziontechgroup.com).',
+        'discovery_p': "Use the separate, free Discovery questionnaire to describe what you need.",
         'discovery_cta1': 'Start Free Discovery',
         'discovery_cta2': 'Browse the App Network',
     },
     'pt': {
-        'title': 'Especialista de Vendas e Geração de Leads com IA — Encontre seus Melhores Leads — Zion Tech Group',
-        'description': 'Hub gratuito de Especialista de Vendas e Geração de Leads com IA: varra o histórico de e-mails em busca de leads qualificados por localização, enriquece-os e transforma-os em trabalhos contratados — sem necessidade de chamado frio.',
-        'h1': '🤖 Especialista de Vendas e Geração de Leads com IA',
-        'pitch': 'Geração de leads sempre online: encontre todos os leads com quem já trabalhamos — na sua área, em seu idioma — e transforme-os em trabalhos contratados. Varra todas as etiquetas (mais antigas para as mais novas) em busca de solicitações de serviço e inquiry de técnicos, enriquece contatos e encaminha para CRM, outreach e marketplace de agentes. Para FE\'s & técnicos — prioridade.',
+        'title': "Triagem manual de leads de serviços de campo | Zion Tech Group",
+        'description': "Pratique a triagem de chamados fictícios: identifique e-mails duplicados, registre dados pendentes e simule a pontuação no Lead Score Copilot.",
+        'h1': "Triagem manual de leads de serviços de campo",
+        'pitch': "Use uma conversa fictícia por e-mail para praticar o que revisar primeiro. Este guia não acessa sua caixa de entrada, não envia mensagens e não grava dados no CRM.",
         'cards': [
-            ('📧 Escanear Leads por Thread de E-mail', 'Varre todas as etiquetas (inbox + pastas, mais antigas para as mais novas) em busca de solicitações de serviço e inquiry de técnicos — classificados por valor comercial.'),
-            ('📦 Enriquecimento de Leads', 'Adiciona contato + sinais de compra: localização, empresa, histórico de trabalho anterior, faixa de preço — pronto para CRM.'),
-            ('🧾 Rascunho de Escrita de CRM', 'Rascunha um registro de contato HubSpot (nome, e-mail, fonte do lead, pontuação) para revisão da equipe comercial — sem entrada manual.'),
-            ('💬 Rascunho de Outreach (personalizado)', 'Redige um rascunho de e-mail de vendas personalizado (commercial@ziontechgroup.com c/c) + um programa de lembretes de retorno.'),
-            ('📊 Classificação e Cotas de Leads', 'Classifica leads por valor comercial; esconde a margem interna — mostra apenas a faixa de preço para o cliente na proposta.'),
-            ('🔁 Mão de Obra de Descoberta', 'Leads → marketplace de agentes (Lote 117) + vault de implantação (Lote 121) + confiança vertical (Lote 122).'),
+            ("📧 Revise a conversa", "Confira se duas mensagens descrevem o mesmo chamado antes de contar duas oportunidades."),
+            ("📍 Confirme o local", "Registre o endereço e a janela de atendimento, se conhecidos. Deixe as informações que faltam como pendentes."),
+            ("🧾 Faça uma nota de triagem", "Anote a conversa original, o que foi confirmado e quem deve verificar o que falta."),
+            ("💬 Prepare uma pergunta de retorno", "Escreva uma pergunta objetiva para o fio original. Esta página não a envia."),
+            ("📊 Compare leads fictícios", "Abra o Lead Score Copilot e insira cenários fictícios para comparar suas prioridades."),
+            ("🔁 Separe triagem e aprovação", "Uma pontuação não agenda visita. Confirme o escopo e obtenha aprovação por escrito o pedido de compra aplicável e a liberação operacional separada antes de organizar o atendimento."),
         ],
         'discovery_h2': '🧭 Descoberta Gratuita — sempre online, sempre gratuita',
-        'discovery_p': 'Encontre todos os leads com quem já trabalhamos — na sua área, em seu idioma — e transforme-os em trabalhos contratados, sem um único chamado frio. Sua lista de leads classificada + contatos enriquecidos + rascunho de outreach são gerados instantaneamente e enviados por e-mail para você e nossa equipe comercial (commercial@ziontechgroup.com).',
+        'discovery_p': "Use o questionário gratuito e separado do Discovery para descrever sua necessidade.",
         'discovery_cta1': 'Iniciar Descoberta Gratuita',
         'discovery_cta2': 'Navegar pela Rede de Aplicativos',
     },
     'es': {
-        'title': 'Especialista de Ventas y Generación de Leads con IA — Encuentra tus Mejores Leads — Zion Tech Group',
-        'description': 'Hub gratuito de Especialista de Ventas y Generación de Leads con IA: escanee el historial de correo electrónico en busca de leads calificados por ubicación, enriquezca los contactos y conviértalos en trabajos contratados — sin necesidad de llamadas frías.',
-        'h1': '🤖 Especialista de Ventas y Generación de Leads con IA',
-        'pitch': 'Generación de leads siempre online: encuentre todos los leads con los que ya trabajamos — en su área, en su idioma — y conviértalos en trabajos contratados. Escanee todas las etiquetas (de las más antiguas a las más nuevas) en busca de solicitudes de servicio y consultas de técnicos, enriquezca contactos y reenvíe al CRM, al outreach y al marketplace de agentes. Para FE\'s y técnicos — prioridad.',
+        'title': "Clasificación manual de oportunidades de servicio en campo | Zion Tech Group",
+        'description': "Practique con solicitudes de servicio ficticias: detecte correos duplicados, registre datos pendientes y pruebe la puntuación en Lead Score Copilot.",
+        'h1': "Clasificación manual de oportunidades de servicio en campo",
+        'pitch': "Use un hilo de correo ficticio para practicar qué revisar primero. Esta guía no lee su bandeja de entrada, no envía mensajes ni registra datos en el CRM.",
         'cards': [
-            ('📧 Escáner de Threads de Correo', 'Escanee todas las etiquetas (bandeja de entrada + carpetas, más antiguas primero) en busca de solicitudes de servicio y consultas de técnicos — clasificados por valor comercial.'),
-            ('📦 Enriquecimiento de Leads', 'Agrega contacto + señales de compra: ubicación, empresa, historial de trabajo anterior, rango de precios — listo para CRM.'),
-            ('🧾 Borrador de Escritura de CRM', 'Redacta un registro de contacto HubSpot (nombre, e-mail, fuente del lead, puntuación) para revisión del equipo comercial — sin entrada manual.'),
-            ('💬 Borrador de Outreach (personalizado)', 'Redacta un borrador de correo de ventas personalizado (commercial@ziontechgroup.com c/c) + un programa de recordatorios de seguimiento.'),
-            ('📊 Clasificación y Cotas de Leads', 'Clasifica los leads por valor comercial; oculta la margen interna — muestra solo el rango de precio para el cliente en la propuesta.'),
-            ('🔁 Mano de Obra de Descubrimiento', 'Leads → marketplace de agentes (Lote 117) + vault de implementación (Lote 121) + confianza vertical (Lote 122).'),
+            ("📧 Revise el hilo", "Compruebe si dos mensajes describen la misma solicitud antes de contar dos oportunidades."),
+            ("📍 Confirme el lugar", "Anote la dirección y el horario de atención si se conocen. Deje los datos que faltan como pendientes."),
+            ("🧾 Prepare una nota de revisión", "Anote el hilo original, lo que se ha confirmado y quién debe verificar los datos pendientes."),
+            ("💬 Prepare una pregunta de seguimiento", "Escriba una pregunta concreta para el hilo original. Esta página no la envía."),
+            ("📊 Compare oportunidades ficticias", "Abra Lead Score Copilot e introduzca escenarios ficticios para comparar sus prioridades."),
+            ("🔁 Separe la revisión de la aprobación", "Una puntuación no programa una visita. Confirme el alcance y obtenga la aprobación por escrito, la orden de compra aplicable y una autorización operativa independiente antes de organizarla."),
         ],
         'discovery_h2': '🧭 Descubrimiento Gratuito — siempre en línea, siempre gratuito',
-        'discovery_p': 'Encuentre todos los leads con los que ya trabajamos — en su área, en su idioma — y conviértalos en trabajos contratados, sin una sola llamada fría. Su lista de leads clasificada + contactos enriquecidos + borrador de outreach se generan instantáneamente y se envían por correo a usted y a nuestro equipo comercial (commercial@ziontechgroup.com).',
+        'discovery_p': "Use el cuestionario gratuito e independiente de Discovery para describir lo que necesita.",
         'discovery_cta1': 'Comenzar Descubrimiento Gratuito',
         'discovery_cta2': 'Explorar la Red de Aplicaciones',
     },
     'fr': {
-        'title': 'Specialiste des Ventes et des Leads IA — Trouvez vos Meilleurs Leads — Zion Tech Group',
-        'description': 'Hub gratuit de spécialiste commercial et génération de leads IA : analysez l\'historique des e-mails pour trouver des leads qualifiés par localisation, enrichissez-les et transformez-les en travaux confirmés — sans appel téléphonique.',
-        'h1': '🤖 Spécialiste des Ventes et des Leads IA',
-        'pitch': 'Génération de leads toujours en ligne : trouvez tous les leads avec lesquels nous avons déjà travaillé — dans votre région, dans votre langue — et transformez-les en travaux confirmés. Analysez toutes les étiquettes (de la plus ancienne à la plus récente) en recherche de demandes de service et de nouvelles d\'techniciens, enrichissez les contacts et orientez vers le CRM, l\'outreach et le marketplace d\'agents. Pour FE\'s et techniciens — priorité.',
+        'title': "Tri manuel des demandes d’intervention sur site | Zion Tech Group",
+        'description': "Entraînez-vous sur des demandes fictives : repérez les courriels en double, notez les informations manquantes et essayez Lead Score Copilot.",
+        'h1': "Tri manuel des demandes d’intervention sur site",
+        'pitch': "Utilisez un fil de courriels fictif pour décider quoi examiner en premier. Ce guide n’accède pas à votre messagerie, n’envoie aucun message et n’écrit rien dans un CRM.",
         'cards': [
-            ('📧 Analyseur de Threads de E-mail', 'Analyse toutes les étiquettes (boîte de réception + dossiers, plus anciennes d\'abord) en recherche de demandes de service et de nouvelles de techniciens — classés par valeur commerciale.'),
-            ('📦 Enrichissement de Leads', 'Ajoute le contact + les indications d\'achat : localisation, entreprise, historique de travaux antérieurs, gamme de prix — prêt pour le CRM.'),
-            ('🧾 Brouillon d\'Écriture du CRM', 'Rédige un enregistrement de contact HubSpot (nom, e-mail, source du lead, score) pour révision du commercial — sans saisie manuelle.'),
-            ('💬 Brouillon d\'Outreach (personnalisé)', 'Rédige un brouillon d\'e-mail commercial personnalisé (commercial@ziontechgroup.com c/c) + un programme de rappels de retour.'),
-            ('📊 Classement et Plafonds de Leads', 'Classe les leads par valeur commerciale ; cache la marge interne — affiche seulement la gamme de prix pour le client dans la proposition.'),
-            ('🔁 Main d\'œuvre de Découverte', 'Leads → marketplace d\'agents (Lot 117) + vault d\'implémentation (Lot 121) + confiance verticale (Lot 122).'),
+            ("📧 Examinez le fil", "Vérifiez si deux messages décrivent la même demande avant de compter deux opportunités."),
+            ("📍 Confirmez le lieu", "Notez l’adresse et le créneau d’intervention s’ils sont connus. Indiquez les informations qui restent à confirmer."),
+            ("🧾 Rédigez une note de tri", "Indiquez le fil d’origine, les faits confirmés et la personne chargée de vérifier les informations manquantes."),
+            ("💬 Préparez une question de suivi", "Rédigez une question précise pour le fil d’origine. Cette page ne l’envoie pas."),
+            ("📊 Comparez des demandes fictives", "Ouvrez Lead Score Copilot et saisissez des scénarios fictifs pour comparer leur priorité."),
+            ("🔁 Distinguez le tri de l’autorisation", "Un score ne réserve pas de visite. Confirmez le périmètre et obtenez l’accord écrit , le bon de commande applicable et une autorisation opérationnelle distincte avant d’organiser l’intervention."),
         ],
         'discovery_h2': '🧭 Découverte Gratuite — toujours en ligne, toujours gratuite',
-        'discovery_p': 'Trouvez tous les leads avec lesquels nous avons déjà travaillé — dans votre région, dans votre langue — et transformez-les en travaux confirmés, sans un seul appel téléphonique. Votre liste de leads classés + contacts étoilés + brouillon d\'outreach sont générés instantanément et envoyés par e-mail à vous et à notre équipe commerciale (commercial@ziontechgroup.com).',
+        'discovery_p': "Le questionnaire Discovery, distinct et gratuit, vous permet de décrire votre besoin.",
         'discovery_cta1': 'Commencer la Découverte Gratuite',
         'discovery_cta2': 'Parcourir le Réseau d\'Applications',
     },
     'de': {
-        'title': 'KI-Handel & Leads-Spezialist — Finden Sie Ihre Besten Leads — Zion Tech Group',
-        'description': 'Kostenloser KI-Handel & Leads-Spezialist-Hub: durchsuchen Sie Ihre E-Mail-Geschichte nach qualifizierten Leads nach Standort, bereichern Sie diese und verwandeln Sie sie in gebuchte Arbeit — ohne Cold-Call.',
-        'h1': '🤖 KI-Handel & Leads-Spezialist',
-        'pitch': 'Immer online geführte Lead-Generierung: finden Sie alle Leads, mit denen wir bereits gearbeitet haben — in Ihrer Region, in Ihrer Sprache — und verwandeln Sie sie in gebuchte Arbeit. Durchsuchen Sie alle Labels (e-Mail-Posteingang + Ordner, älteste zuerst) nach Servicenotrufen und Technikeranfragen, bereichern Sie Kontakte und leiten Sie weiter zum CRM, zum Outbound und zum Agentenmarktplatz. Für FE\'s und Techniker — Priorität.',
+        'title': "Vor-Ort-Serviceanfragen manuell priorisieren | Zion Tech Group",
+        'description': "Üben Sie mit fiktiven Serviceanfragen: doppelte E-Mails erkennen, offene Angaben erfassen und Beispiele in Lead Score Copilot bewerten.",
+        'h1': "Vor-Ort-Serviceanfragen manuell priorisieren",
+        'pitch': "Nutzen Sie einen fiktiven E-Mail-Verlauf, um die Reihenfolge der Prüfung zu üben. Dieser Leitfaden liest keine E-Mails, versendet keine Nachrichten und schreibt nichts ins CRM.",
         'cards': [
-            ('📧 E-Mail-Thread-Led-Scanner', 'Durchsucht alle Labels (Posteingang + Ordner, ältest zuerst) nach Servicenotrufen und Technikern — nach kommerzieller Wertigkeit sortiert.'),
-            ('📦 Leads-Anreicherung', 'Fügt Kontakt + Kaufimpulse hinzu: Standort, Firma, Vorlahauflists, Preisspanne — einsatzbereit für CRM.'),
-            ('🧾 CRM-Schreibvorgang (Entwurf)', 'Erstellt einen HubSpot-Kontoeintrag (Name, E-Mail, Lead-Quelle, Score) für die Prüfung durch den Vertrieb — ohne manuelle Eingabe.'),
-            ('💬 Outbound-Brust Entwurf', 'Schreibt einen personalisierten Cold-Email-Entwurf (commercial@ziontechgroup.com c/c) + ein Erinnerungsprogramm.'),
-            ('📊 Leads-Ranking & Quoten', 'Sortiert Leads nach kommerzieller Wertigkeit; blendet die internen Markierungsrisiken aus — zeigt nur den Preissektor für das Kundenangebot.'),
-            ('🔁 Entdeckungs-Handoff', 'Leads → Agenten-Marktplatz (Zahl 117) + Implementierungshaller (Zahl 121) + vertikale Anweisung (Zahl 122).'),
+            ("📧 E-Mail-Verlauf prüfen", "Prüfen Sie, ob zwei Nachrichten dieselbe Anfrage betreffen, bevor Sie zwei Verkaufschancen erfassen."),
+            ("📍 Einsatzort bestätigen", "Erfassen Sie Adresse und Einsatzfenster, sofern sie bekannt sind. Kennzeichnen Sie fehlende Angaben als offen."),
+            ("🧾 Prüfnote erstellen", "Halten Sie den ursprünglichen Verlauf, die bestätigten Angaben und die Zuständigkeit für offene Punkte fest."),
+            ("💬 Rückfrage vorbereiten", "Formulieren Sie eine konkrete Frage für den ursprünglichen Verlauf. Die Seite sendet sie nicht."),
+            ("📊 Fiktive Anfragen vergleichen", "Öffnen Sie Lead Score Copilot und geben Sie fiktive Fälle ein, um ihre Priorität zu vergleichen."),
+            ("🔁 Prüfung und Freigabe trennen", "Eine Bewertung bucht keinen Einsatz. Klären Sie den Umfang und holen Sie die schriftliche Zustimmung sowie die erforderliche Bestellung und eine separate operative Freigabe ein, bevor Sie den Einsatz organisieren."),
         ],
         'discovery_h2': '🧭 Kostenloser Entdeckung — immer online, immer kostenlos',
-        'discovery_p': 'Finden Sie alle Leads, mit denen wir bereits gearbeitet haben — in Ihrer Region, in Ihrer Sprache — und verwandeln Sie sie in gebuchte Arbeit, ohne einen einzigen Cold-Call. Ihre klassifizierten Leads + angereicherte Kontakte + Outbound-Entwurf werden augenblicklich generiert und per E-Mail an Sie und unser Vertriebsteam (commercial@ziontechgroup.com) gesendet.',
+        'discovery_p': "Beschreiben Sie Ihren Bedarf im separaten, kostenlosen Discovery-Fragebogen.",
         'discovery_cta1': 'Kostenlosen Entdeckung starten',
         'discovery_cta2': 'App-Netzwerk durchsuchen',
     },
@@ -108,7 +109,7 @@ TRIAGE = {
         "en",
         "Language",
         "Email-thread lead review",
-        "Lead enrichment and CRM review",
+        "Priorities, follow-up and approvals",
         "Review the fictional triage example",
         "Fictional example: one urgent request, not two leads",
         "The same urgent request for an on-site technician appears in two emails in the same thread. The site address is missing. An older inquiry has no new request.",
@@ -119,7 +120,7 @@ TRIAGE = {
         "pt-BR",
         "Idioma",
         "Análise de leads em conversas por e-mail",
-        "Complementação de dados e revisão no CRM",
+        "Prioridade, retorno e aprovações",
         "Ver o exemplo fictício de triagem",
         "Exemplo fictício: um chamado urgente, não dois leads",
         "O mesmo pedido urgente de um técnico presencial aparece em dois e-mails da mesma conversa. Falta o endereço do local. Uma consulta antiga não tem novo pedido.",
@@ -130,7 +131,7 @@ TRIAGE = {
         "es",
         "Idioma",
         "Revisión de oportunidades en hilos de correo",
-        "Enriquecimiento de datos y revisión en el CRM",
+        "Prioridad, seguimiento y aprobaciones",
         "Ver el ejemplo ficticio de clasificación",
         "Ejemplo ficticio: una solicitud urgente, no dos oportunidades",
         "La misma solicitud urgente de un técnico presencial aparece en dos correos del mismo hilo. Falta la dirección del lugar de intervención. Una consulta anterior no incluye una solicitud nueva.",
@@ -141,7 +142,7 @@ TRIAGE = {
         "fr",
         "Langue",
         "Examen des pistes dans les fils de courriels",
-        "Enrichissement des données et revue dans le CRM",
+        "Priorité, suivi et autorisations",
         "Voir l’exemple fictif de tri",
         "Exemple fictif : une demande urgente, pas deux pistes",
         "La même demande urgente de technicien sur site figure dans deux courriels du même fil. L’adresse du site manque. Une ancienne prise de contact ne comporte pas de nouvelle demande.",
@@ -152,7 +153,7 @@ TRIAGE = {
         "de",
         "Sprache",
         "Verkaufschancen in E-Mail-Verläufen prüfen",
-        "Daten ergänzen und im CRM prüfen",
+        "Prioritäten, Rückfragen und Freigaben",
         "Fiktives Beispiel zur Ersteinstufung ansehen",
         "Fiktives Beispiel: eine dringende Anfrage, nicht zwei Verkaufschancen",
         "Dieselbe dringende Anfrage für einen Vor-Ort-Techniker steht in zwei E-Mails desselben Verlaufs. Die Einsatzadresse fehlt. Aus einer älteren Anfrage ist kein neuer Bedarf hervorgegangen.",
@@ -178,6 +179,8 @@ CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#
 def assemble(lang):
     url_map = {'en': CANON, 'pt': L['pt'], 'es': L['es'], 'fr': L['fr'], 'de': L['de']}
     body = BODY[lang]
+    description = escape(body['description'], quote=True)
+    page_title = escape(body['title'], quote=True)
     locale, nav_label, first, second, jump, title, story, decision, cta = TRIAGE[lang]
     names = ('English', 'Português', 'Español', 'Français', 'Deutsch')
     language_links = ' · '.join(switch_link(tag, url, name, locale) for (tag, url), name in zip(LANGS, names))
@@ -199,11 +202,11 @@ def assemble(lang):
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{body['title']}</title>
-  <meta name="description" content="[{body['description']}] — Zion Tech Group · Part of the Zion AI App Network" />
+  <title>{page_title}</title>
+  <meta name="description" content="{description}" />
   <link rel="canonical" href="{url_map[lang]}" />
-  <meta property="og:title" content="[{body['title']}]" />
-  <meta property="og:description" content="[{body['description']}]" />
+  <meta property="og:title" content="{page_title}" />
+  <meta property="og:description" content="{description}" />
   <meta property="og:url" content="{url_map[lang]}" />
   {al}
   <style>__CSS__</style>
@@ -212,7 +215,7 @@ def assemble(lang):
   {langbar}
   <header>
     <h1>{body['h1']}</h1>
-    <p>{body['pitch']}</p>
+    <p id="manual-triage-scope">{body['pitch']}</p>
   </header>
   <main>
     <p><a href="#lead-triage-example">{jump}</a></p>
