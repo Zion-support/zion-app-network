@@ -4842,7 +4842,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                  ["verify-return", "rental-kit", "split-custody"])
                 table = sections[-1]["table"]
                 self.assertEqual(len(table["columns"]), 3)
-                self.assertEqual(len(table["rows"]), 3)
+                self.assertEqual(len(table["rows"]), 4)
                 self.assertIn("RA-01", table["rows"][0][1])
                 self.assertNotIn("RA-01", table["rows"][1][1])
                 html = guides.render(model, locale, self.models)
@@ -4857,6 +4857,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 language = guides.UI[locale]["lang"]
                 self.assertEqual(Page(block).find("a"), [
                     {"href": guides.route(model, locale) + "#verify-return", "hreflang": language},
+                    {"href": f"/zion-app-network/field-documentation-readiness{suffix}.html#pedido-titulo", "hreflang": language},
                     {"href": f"/zion-app-network/{report_path}#report", "hreflang": language},
                     {"href": f"/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#review-handoff",
                      "hreflang": language},
