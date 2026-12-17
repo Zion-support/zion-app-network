@@ -606,7 +606,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(case.get_by_role("heading", level=3)).to_be_visible()
                 for minutes in ("120", "110", "140", "45"):
                     self.assertIn(minutes, case.inner_text())
-                link = case.get_by_role("link")
+                link = case.locator(f'a[href="{GUIDE_ROOT}{home}#visit-window"]')
                 expect(link).to_have_count(1)
                 expect(link).to_have_attribute("hreflang", locale)
                 link.scroll_into_view_if_needed()
