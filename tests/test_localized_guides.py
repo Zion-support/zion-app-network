@@ -2264,6 +2264,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 self.assertEqual(Page(outline).find('form') + Page(outline).find('input'), [])
 
+    def test_pilot_stop_example_returns_to_local_energy_and_education_decision(self):
+        for locale, suffix, lang in (('en', '', 'en'), ('pt', '-pt-br', 'pt-BR'),
+                                     ('es', '-es', 'es'), ('fr', '-fr', 'fr'), ('de', '-de', 'de')):
+            with self.subTest(locale=locale):
+                decision_name = f'app/network-green-energy-education-showcase{suffix}.html'
+                pilot_name = f'app-to-pilot-paths-2026{suffix}.html'
+                decision = (ROOT / decision_name).read_text(encoding='utf-8')
+                pilot = (ROOT / pilot_name).read_text(encoding='utf-8')
+                back = f'/zion-app-network/{decision_name}#pilot-decision'
+                outgoing = f'/zion-app-network/{pilot_name}#pilot-acceptance-example'
+                self.assertEqual([s for s in Page(decision).find('section') if s.get('id') == 'pilot-decision'],
+                                 [{'class': 'section', 'id': 'pilot-decision', 'tabindex': '-1',
+                                   'aria-labelledby': 'pilot-decision-title'}])
+                decision_links = Page(decision.split('id="pilot-decision"', 1)[1].split('</section>', 1)[0]).find('a')
+                self.assertEqual([(a['href'], a['hreflang']) for a in decision_links], [(outgoing, lang)])
+                pilot_links = Page(pilot.split('id="pilot-acceptance-example"', 1)[1].split('</section>', 1)[0]).find('a')
+                self.assertEqual([a for a in pilot_links if a['href'] == back], [{'href': back, 'hreflang': lang}])
+
     def test_stopped_pilot_opens_local_cost_comparison(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
@@ -2280,6 +2298,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(example).find('a'), [
                     {'href': scorecard, 'hreflang': lang},
                     {'href': f'/zion-app-network/cases-{locale}.html#models', 'hreflang': lang},
+                    {'href': f'/zion-app-network/app/network-green-energy-education-showcase{suffix}.html#pilot-decision', 'hreflang': lang},
                     {'href': support_name + '#steps', 'hreflang': lang},
                     {'href': href, 'hreflang': lang},
                 ])
