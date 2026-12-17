@@ -61,6 +61,28 @@ class LocalizedGuideTests(unittest.TestCase):
                                      {(tag, tag): url for tag, url in routes.items()})
                     self.assertEqual([a["lang"] for a in switch if a.get("aria-current") == "page"], [lang])
 
+    def test_sales_leadgen_replaces_unavailable_destinations_with_local_triage(self):
+        generator_spec = importlib.util.spec_from_file_location('leadgen', ROOT / 'gen_leadgen.py')
+        leadgen = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(leadgen)
+        for code in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-' + code
+                name = f'app-network-sales-leadgen-2026{suffix}.html'
+                source = (ROOT / name).read_text(encoding='utf-8')
+                self.assertEqual(source, leadgen.assemble(code))
+                page = Page(source)
+                locale = 'pt-BR' if code == 'pt' else code
+                sections = [a for a in page.find('section') if a.get('id') == 'lead-triage-example']
+                self.assertEqual(sections, [{'class': 'card', 'id': 'lead-triage-example',
+                                             'tabindex': '-1', 'aria-labelledby': 'lead-triage-title'}])
+                self.assertIn({'id': 'lead-triage-title'}, page.find('h2'))
+                self.assertIn({'href': '#lead-triage-example'}, page.find('a'))
+                score = 'https://ziontechgroup.com/lead-score-copilot/' + (code + '/' if suffix else '')
+                self.assertIn({'href': score, 'hreflang': locale}, page.find('a'))
+                self.assertNotIn('https://ziontechgroup.com/sales-leadgen/', source)
+                self.assertNotIn('https://github.com/Zion-support/zion-sales-leadgen', source)
+
     def test_featured_showcases_open_the_same_language_free_discovery(self):
         families = ("governance-trust", "saas-optimization", "operations-diagnostic")
         suffixes = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}

@@ -65,7 +65,7 @@ class StartHereBrowserTests(unittest.TestCase):
         for locale in LOCALES:
             code = "pt" if locale == "pt-BR" else locale
             suffix = "" if code == "en" else f"-{code}"
-            for family in ("ai-data-analytics", "ai-voice-omnichannel"):
+            for family in ("ai-data-analytics", "ai-voice-omnichannel", "sales-leadgen"):
                 name = f"app-network-{family}-2026{suffix}.html"
                 tracked[ORIGIN + GUIDE_ROOT + name] = ROOT / name
         tracked[ORIGIN + GUIDE_ROOT + "support-review.css"] = ROOT / "support-review.css"
@@ -104,6 +104,25 @@ class StartHereBrowserTests(unittest.TestCase):
         context.route("**/*", serve)
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
+
+    def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale in LOCALES:
+            code = "pt" if locale == "pt-BR" else locale
+            suffix = "" if code == "en" else f"-{code}"
+            url = ORIGIN + GUIDE_ROOT + f"app-network-sales-leadgen-2026{suffix}.html"
+            anchor = "#lead-triage-example"
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(url).status, 200)
+                page.locator(f'main a[href="{anchor}"]').press("Enter")
+                expect(page).to_have_url(url + anchor)
+                expect(page.locator(anchor)).to_be_focused()
+                expect(page.locator(anchor)).to_be_in_viewport()
+                score_url = ORIGIN + "/lead-score-copilot/" + (code + "/" if suffix else "")
+                expect(page.locator(f'{anchor} a[hreflang="{locale}"]')).to_have_attribute(
+                    "href", score_url
+                )
 
     def test_datacenter_language_switch_retains_intake_quote_or_handoff_at_390px(self):
         page = self.page
