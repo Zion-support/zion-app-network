@@ -86,6 +86,9 @@ def render(guide, locale, guides):
     if guide['id'] == 'reliability-sre':
         language_nav_attrs = ' data-field-guide-fragment="controlled-change"'
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=incident-evidence"></script>'
+    if guide['id'] == 'catalog-navigation':
+        language_nav_attrs = ' data-preserve-catalog-resource-path'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js"></script>'
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
     languages = ''.join(link(route(guide,l), UI[l]['name'], f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"' + (' aria-current="page"' if l == locale else '')) for l in LOCALES)
     navigation = link(home,u['home']) + link(catalog_path,u['catalog']) + link('/zion-app-network/directory-'+locale+'.html',u['directory']) + link(discovery_path,u['discovery'])

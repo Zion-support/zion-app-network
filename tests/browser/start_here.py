@@ -1439,6 +1439,47 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
 
+    def test_catalog_resource_section_stays_in_focus_and_opens_the_local_collection_at_390px(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        helper = "assets/preserve-catalog-resource-path.js"
+        page.route(root + helper, lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        collection = "CATALOG-PRODUCTIVITY-REVIEW.html"
+        # Pages renders the tracked Markdown to .html. Serve its authored HTML
+        # headings in the offline browser rather than requiring a generated file.
+        collection_source = (ROOT / "CATALOG-PRODUCTIVITY-REVIEW.md").read_text(encoding="utf-8")
+        page.route(root + collection, lambda route: route.fulfill(
+            body=collection_source, content_type="text/html; charset=utf-8"))
+        for suffix, _ in LOCALES.values():
+            name = f"catalog-navigation{suffix}.html"
+            page.route(root + name, lambda route, *, path=ROOT / name: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        langs = list(LOCALES)
+        for current, dest in zip(langs, langs[1:] + langs[:1]):
+            with self.subTest(current=current, destination=dest):
+                source = f"catalog-navigation{LOCALES[current][0]}.html"
+                target = f"catalog-navigation{LOCALES[dest][0]}.html"
+                page.goto("about:blank")
+                page.goto(root + source + "#resource-path-" + current[:2])
+                expect(page.locator("#resource-path-" + current[:2])).to_be_focused()
+                language = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{dest}"]')
+                expect(language).to_have_attribute("href", GUIDE_ROOT + target + "#resource-path-" + dest[:2])
+                language.press("Enter")
+                expect(page).to_have_url(root + target + "#resource-path-" + dest[:2])
+                expect(page.locator("html")).to_have_attribute("lang", dest)
+                section = page.locator("#resource-path-" + dest[:2])
+                expect(section).to_be_focused()
+                page.goto(root + target + "#source-records-" + dest[:2])
+                other_language = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{current}"]')
+                expect(other_language).to_have_attribute("href", GUIDE_ROOT + source)
+                page.goto(root + target + "#resource-path-" + dest[:2])
+                card = section.locator(f'a[href="{root}{collection}#workflow-{dest[:2]}"]')
+                expect(card).to_have_attribute("hreflang", dest)
+                card.press("Enter")
+                expect(page).to_have_url(root + collection + "#workflow-" + dest[:2])
+                expect(page.locator("#workflow-" + dest[:2])).to_be_in_viewport()
+
     def test_split_custody_carrier_scan_opens_the_local_written_evidence_request(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
