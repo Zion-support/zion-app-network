@@ -30,6 +30,7 @@
   const additionalSections = {
     'review-handoff': ['define-request', 'prepare-quote'],
     'representative-test': ['partial-verification'],
+    'sample-handoff': ['rack-access-evidence'],
     'discovery-scope-example': [
       'pilot-acceptance-example', 'pilot-unit-cost-example',
       'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title',

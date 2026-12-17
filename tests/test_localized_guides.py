@@ -2290,7 +2290,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]['lang']
                 checklist = f'field-visit-handoff-2026{suffix}.html'
                 page = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
-                before = Page(page.split('<h2 id="before-work" tabindex="-1">', 1)[1].split('</div>', 1)[0])
+                before = Page(page.split('<div class="card"><h2 id="before-work" tabindex="-1">', 1)[1]
+                              .split('</div>', 1)[0])
                 self.assertEqual(len(before.find('li')), 4)
                 self.assertEqual(before.find('a'), [
                     {'href': f'{checklist}#checklist-title', 'hreflang': lang},
@@ -2533,6 +2534,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
                 self.assertEqual([s['id'] for s in destination.find('section')
                                   if s.get('id') == 'define-request'], ['define-request'])
+
+    def test_rack_access_example_leads_to_the_local_before_work_evidence(self):
+        for locale, suffix, lang in (('en', '', 'en'), ('pt', '-pt-br', 'pt-BR'), ('es', '-es', 'es'),
+                                     ('fr', '-fr', 'fr'), ('de', '-de', 'de')):
+            with self.subTest(locale=locale):
+                source = (ROOT / f'field-visit-handoff-2026{suffix}.html').read_text(encoding='utf-8')
+                region = source.split('<section class="card" id="rack-access-evidence"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('tabindex="-1" aria-labelledby="rack-access-evidence-title"', region)
+                self.assertEqual(Page(region).find('h2'), [{'id': 'rack-access-evidence-title'}])
+                dest = f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                self.assertEqual(Page(region).find('a'), [{'href': dest + '#before-work', 'hreflang': lang}])
+                guide = Page((ROOT / dest).read_text(encoding='utf-8'))
+                self.assertEqual(guide.find('html')[0]['lang'], lang)
+                self.assertIn({'id': 'before-work', 'tabindex': '-1'}, guide.find('h2'))
+                self.assertIn('/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=rack-access-example',
+                              [script.get('src') for script in Page(source).find('script')])
 
     def test_rack_readiness_example_keeps_four_local_evidence_and_owner_pairs(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
