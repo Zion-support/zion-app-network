@@ -19,7 +19,7 @@
           "title": "Choose a starting point",
           "intro": "Choose one request type. Identify who reviews each submission and what evidence shows it reached the correct queue.",
           "table": {
-            "caption": "Fictional acceptance test: three cases before connecting a live queue",
+            "caption": "Fictional acceptance test: four cases before connecting a live queue",
             "columns": [
               "Synthetic case",
               "Expected evidence",
@@ -40,6 +40,11 @@
                 "R-01 · Same request repeated",
                 "The reviewer can see the repeat and there is still just one work item.",
                 "It opens a second task."
+              ],
+              [
+                "R-01 · Quantity changed from 1 to 2 laptops",
+                "Keep the original draft and both versions. Ask the requester to confirm the quantity before updating the existing task.",
+                "It overwrites the original, creates a second task or proceeds without confirmation."
               ]
             ]
           },
@@ -210,12 +215,12 @@
         },
         {
           "title": "Check the handoff",
-          "body": "In a test queue, try the three acceptance cases: a complete R-01, an incomplete R-02 and the same R-01 submitted again."
+          "body": "In the test queue, check four cases: complete R-01, incomplete R-02, an identical repeat of R-01, and R-01 with a changed quantity."
         }
       ],
       "example": {
         "title": "Example: equipment request",
-        "body": "In this fictional laptop example, complete R-01 creates one draft for IT review. R-02 is missing a required field, so it stays pending with a clear request for that information. Resend the same R-01: the reviewer should see the repeat, but only one task should exist for R-01."
+        "body": "In this fictional laptop example, complete R-01 creates one draft for IT review. R-02 is missing a required field, so it stays pending with a clear request for that information. Resend the same R-01: the reviewer should see the repeat, but only one task should exist for R-01. If R-01 changes from 1 to 2 laptops, keep the original draft and both versions visible to the reviewer. Ask the requester to confirm the quantity before updating the same task; do not release it for fulfillment."
       }
     },
     "pt": {
@@ -230,7 +235,7 @@
           "title": "Escolha um ponto de partida",
           "intro": "Escolha um tipo de solicitação. Identifique quem revisa cada envio e como comprovar que ele chegou à fila correta.",
           "table": {
-            "caption": "Teste de aceite fictício: três casos antes de conectar uma fila real",
+            "caption": "Teste de aceite fictício: quatro casos antes de conectar uma fila real",
             "columns": [
               "Caso fictício",
               "Evidência esperada",
@@ -251,6 +256,11 @@
                 "R-01 · Mesma solicitação repetida",
                 "Quem revisa vê a repetição; continua existindo só uma tarefa.",
                 "É criada uma segunda tarefa."
+              ],
+              [
+                "R-01 · Quantidade mudou de 1 para 2 notebooks",
+                "Mantenha o rascunho original e as duas versões. Peça a quem fez a solicitação que confirme a quantidade antes de atualizar a tarefa existente.",
+                "O rascunho original é sobrescrito, surge outra tarefa ou o pedido segue sem confirmação."
               ]
             ]
           },
@@ -421,12 +431,12 @@
         },
         {
           "title": "Teste o encaminhamento",
-          "body": "Na fila de teste, verifique os três casos de aceite: R-01 completo, R-02 incompleto e o mesmo R-01 enviado de novo."
+          "body": "Na fila de teste, verifique quatro casos: R-01 completo, R-02 incompleto, repetição idêntica do R-01 e R-01 com quantidade alterada."
         }
       ],
       "example": {
         "title": "Exemplo: solicitação de equipamento",
-        "body": "Neste exemplo fictício de solicitação de notebook, o R-01 completo cria um rascunho para revisão pela TI. No R-02, falta um campo obrigatório: a solicitação fica pendente e indica o dado que falta. Envie o mesmo R-01 de novo: quem revisa deve ver a repetição, mas só deve haver uma tarefa para o R-01."
+        "body": "Neste exemplo fictício de solicitação de notebook, o R-01 completo cria um rascunho para revisão pela TI. No R-02, falta um campo obrigatório: a solicitação fica pendente e indica o dado que falta. Envie o mesmo R-01 de novo: quem revisa deve ver a repetição, mas só deve haver uma tarefa para o R-01. Se o R-01 mudar de 1 para 2 notebooks, mantenha o rascunho original e as duas versões visíveis para revisão. Peça a quem fez a solicitação que confirme a quantidade antes de atualizar a mesma tarefa; não libere o pedido para execução."
       }
     },
     "es": {
@@ -441,7 +451,7 @@
           "title": "Elige un punto de partida",
           "intro": "Elige un tipo de solicitud. Identifica quién revisa cada envío y cómo comprobar que llegó a la cola correcta.",
           "table": {
-            "caption": "Prueba de aceptación ficticia: tres casos antes de conectar una cola real",
+            "caption": "Prueba de aceptación ficticia: cuatro casos antes de conectar una cola real",
             "columns": [
               "Caso ficticio",
               "Evidencia esperada",
@@ -462,6 +472,11 @@
                 "R-01 · Misma solicitud repetida",
                 "Quien revisa ve la repetición y sigue habiendo una sola tarea.",
                 "Se abre una segunda tarea."
+              ],
+              [
+                "R-01 · La cantidad cambia de 1 a 2 portátiles",
+                "Conserva el borrador original y ambas versiones. Pide a quien hizo la solicitud que confirme la cantidad antes de actualizar la tarea existente.",
+                "Se sobrescribe el borrador original, se abre otra tarea o se tramita sin confirmación."
               ]
             ]
           },
@@ -632,12 +647,12 @@
         },
         {
           "title": "Prueba la derivación",
-          "body": "En la cola de pruebas, comprueba los tres casos de aceptación: R-01 completo, R-02 incompleto y el mismo R-01 enviado otra vez."
+          "body": "En la cola de pruebas, comprueba cuatro casos: R-01 completo, R-02 incompleto, repetición idéntica de R-01 y R-01 con un cambio de cantidad."
         }
       ],
       "example": {
         "title": "Ejemplo: solicitud de equipo",
-        "body": "En este ejemplo ficticio de solicitud de un portátil, el R-01 completo crea un borrador para que lo revise TI. Al R-02 le falta un campo obligatorio, así que queda pendiente e indica qué dato falta. Envía de nuevo el mismo R-01: quien revisa debe ver la repetición, pero debe haber una sola tarea para el R-01."
+        "body": "En este ejemplo ficticio de solicitud de un portátil, el R-01 completo crea un borrador para que lo revise TI. Al R-02 le falta un campo obligatorio, así que queda pendiente e indica qué dato falta. Envía de nuevo el mismo R-01: quien revisa debe ver la repetición, pero debe haber una sola tarea para el R-01. Si R-01 cambia de 1 a 2 portátiles, conserva el borrador original y deja ambas versiones visibles para la revisión. Pide a quien hizo la solicitud que confirme la cantidad antes de actualizar la misma tarea; no la autorices para su ejecución."
       }
     },
     "fr": {
@@ -652,7 +667,7 @@
           "title": "Choisir un point de départ",
           "intro": "Choisissez un type de demande. Identifiez qui examine chaque formulaire et comment vérifier qu’il arrive dans la bonne file.",
           "table": {
-            "caption": "Test d’acceptation fictif : trois cas avant de connecter une file réelle",
+            "caption": "Test d’acceptation fictif : quatre cas avant de connecter une file réelle",
             "columns": [
               "Cas fictif",
               "Preuve attendue",
@@ -673,6 +688,11 @@
                 "R-01 · Même demande reçue deux fois",
                 "La personne chargée de la revue voit le doublon et il n’existe toujours qu’une tâche.",
                 "Une seconde tâche est créée."
+              ],
+              [
+                "R-01 · La quantité passe de 1 à 2 ordinateurs portables",
+                "Conservez le brouillon initial et les deux versions. Demandez à la personne à l’origine de la demande de confirmer la quantité avant de mettre à jour la tâche existante.",
+                "Le brouillon initial est écrasé, une seconde tâche est créée ou la demande est transmise sans confirmation."
               ]
             ]
           },
@@ -843,12 +863,12 @@
         },
         {
           "title": "Tester la transmission",
-          "body": "Dans la file de test, vérifiez les trois cas de validation : R-01 complet, R-02 incomplet et le même R-01 soumis une deuxième fois."
+          "body": "Dans la file de test, vérifiez quatre cas : R-01 complet, R-02 incomplet, un doublon à l’identique de R-01 et R-01 avec une quantité modifiée."
         }
       ],
       "example": {
         "title": "Exemple de demande de matériel",
-        "body": "Dans cet exemple fictif de demande d’ordinateur portable, le dossier complet R-01 crée un brouillon à vérifier par le service informatique. Un champ obligatoire manque dans R-02 : la demande reste en attente et le champ à renseigner est indiqué. Soumettez à nouveau le même R-01 : la personne chargée de la revue doit voir le doublon, sans qu’une seconde tâche soit créée pour R-01."
+        "body": "Dans cet exemple fictif de demande d’ordinateur portable, le dossier complet R-01 crée un brouillon à vérifier par le service informatique. Un champ obligatoire manque dans R-02 : la demande reste en attente et le champ à renseigner est indiqué. Soumettez à nouveau le même R-01 : la personne chargée de la revue doit voir le doublon, sans qu’une seconde tâche soit créée pour R-01. Si R-01 passe de 1 à 2 ordinateurs portables, gardez le brouillon initial et les deux versions visibles pour la revue. Demandez à la personne à l’origine de la demande de confirmer la quantité avant de modifier la même tâche ; ne la transmettez pas pour exécution."
       }
     },
     "de": {
@@ -863,7 +883,7 @@
           "title": "Einen Einstieg wählen",
           "intro": "Wählen Sie eine Anfrageart. Legen Sie fest, wer jede Einreichung prüft und wie sich die korrekte Zuordnung nachweisen lässt.",
           "table": {
-            "caption": "Fiktiver Abnahmetest: drei Fälle vor Anbindung einer produktiven Warteschlange",
+            "caption": "Fiktiver Abnahmetest: vier Fälle vor Anbindung einer produktiven Warteschlange",
             "columns": [
               "Fiktiver Fall",
               "Erwarteter Nachweis",
@@ -884,6 +904,11 @@
                 "R-01 · Dieselbe Anfrage erneut",
                 "Die prüfende Person sieht die Wiederholung. Es bleibt bei einer Aufgabe.",
                 "Eine zweite Aufgabe entsteht."
+              ],
+              [
+                "R-01 · Menge von 1 auf 2 Notebooks geändert",
+                "Bewahren Sie den ursprünglichen Entwurf und beide Fassungen auf. Lassen Sie die anfragende Person die Menge bestätigen, bevor die bestehende Aufgabe aktualisiert wird.",
+                "Der ursprüngliche Entwurf wird überschrieben, eine zweite Aufgabe entsteht oder die Anfrage wird ohne Bestätigung weitergeleitet."
               ]
             ]
           },
@@ -1054,12 +1079,12 @@
         },
         {
           "title": "Übergabe testen",
-          "body": "Prüfen Sie in der Testwarteschlange die drei Abnahmefälle: eine vollständige Anfrage R-01, eine unvollständige Anfrage R-02 und dieselbe Anfrage R-01 erneut."
+          "body": "Prüfen Sie in der Testwarteschlange vier Fälle: R-01 vollständig, R-02 unvollständig, R-01 unverändert erneut und R-01 mit geänderter Menge."
         }
       ],
       "example": {
         "title": "Beispiel für eine Geräteanfrage",
-        "body": "In diesem fiktiven Notebook-Beispiel entsteht aus der vollständigen Anfrage R-01 ein Entwurf für die IT-Prüfung. Bei R-02 fehlt eine Pflichtangabe: Die Anfrage bleibt offen und weist auf die fehlende Angabe hin. Senden Sie dieselbe Anfrage R-01 erneut. Die prüfende Person soll die Wiederholung sehen, aber für R-01 darf es nur eine Aufgabe geben."
+        "body": "In diesem fiktiven Notebook-Beispiel entsteht aus der vollständigen Anfrage R-01 ein Entwurf für die IT-Prüfung. Bei R-02 fehlt eine Pflichtangabe: Die Anfrage bleibt offen und weist auf die fehlende Angabe hin. Senden Sie dieselbe Anfrage R-01 erneut. Die prüfende Person soll die Wiederholung sehen, aber für R-01 darf es nur eine Aufgabe geben. Wenn bei R-01 die Menge von 1 auf 2 Notebooks steigt, halten Sie den ursprünglichen Entwurf und beide Fassungen zur Prüfung bereit. Lassen Sie die anfragende Person die Menge bestätigen, bevor Sie dieselbe Aufgabe aktualisieren. Geben Sie den Auftrag nicht zur Ausführung frei."
       }
     }
   }

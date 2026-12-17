@@ -258,23 +258,23 @@
     ],
     "guide": {
       "en": {
-        "label": "Rehearse three form acceptance cases",
+        "label": "Rehearse four form acceptance cases",
         "path": "form-builder-planning-guide.html#starting-point"
       },
       "pt": {
-        "label": "Veja três casos para testar o aceite de um formulário",
+        "label": "Veja quatro casos para testar o aceite de um formulário",
         "path": "form-builder-planning-guide-pt-br.html#starting-point"
       },
       "es": {
-        "label": "Ensayar tres casos de aceptación del formulario",
+        "label": "Ensayar cuatro casos de aceptación del formulario",
         "path": "form-builder-planning-guide-es.html#starting-point"
       },
       "fr": {
-        "label": "Tester trois cas de validation d’un formulaire",
+        "label": "Tester quatre cas de validation d’un formulaire",
         "path": "form-builder-planning-guide-fr.html#starting-point"
       },
       "de": {
-        "label": "Drei Abnahmefälle für ein Formular testen",
+        "label": "Vier Abnahmefälle für ein Formular testen",
         "path": "form-builder-planning-guide-de.html#starting-point"
       }
     }

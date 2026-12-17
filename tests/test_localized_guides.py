@@ -1625,20 +1625,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['aria-label'] for a in page.find('nav') if a.get('class') == 'lang'],
                                  [languages])
 
-    def test_form_planning_tests_complete_incomplete_and_duplicate_requests(self):
+    def test_form_planning_tests_complete_incomplete_identical_and_changed_requests(self):
         model = next(g for g in self.models if g['id'] == 'form-builder-planning')
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 source = model['locales'][locale]['sections'][0]
                 self.assertEqual(source['id'], 'starting-point')
                 table = source['table']
-                self.assertEqual([r[0].split(' · ')[0] for r in table['rows']], ['R-01', 'R-02', 'R-01'])
-                self.assertEqual(len({r[2] for r in table['rows']}), 3)
+                self.assertEqual([r[0].split(' · ')[0] for r in table['rows']], ['R-01', 'R-02', 'R-01', 'R-01'])
+                self.assertEqual(len({r[2] for r in table['rows']}), 4)
                 html = guides.render(model, locale, self.models)
                 section = html.split('id="starting-point"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(guides.comparison_table(table), section)
+                self.assertRegex(table['rows'][3][0], r'\b1\b.*\b2\b')
+                self.assertIn('tabindex="-1"', section.split('>', 1)[0])
                 page = Page(section)
-                self.assertEqual(page.find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 3)
+                self.assertEqual(page.find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 4)
                 self.assertEqual(page.find('input') + page.find('form'), [])
                 self.assertEqual(len(page.find('a')), 3)
 
@@ -1746,12 +1748,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 path = f"form-builder-planning-guide{suffix}.html"
                 self.assertEqual(link["path"], path + "#starting-point")
+                self.assertIn({"en":"four","pt":"quatro","es":"cuatro","fr":"quatre","de":"vier"}[locale], link["label"].lower())
                 html = (ROOT / path).read_text(encoding="utf-8")
                 self.assertEqual(Page(html).find("html")[0]["lang"], guides.UI[locale]["lang"])
                 self.assertEqual(html.count('id="starting-point"'), 1)
                 scenario = html.split('id="starting-point"', 1)[1].split("</section>", 1)[0]
-                self.assertEqual(scenario.count('scope="row"'), 3)
-                self.assertEqual(scenario.count("R-01"), 2)
+                self.assertEqual(scenario.count('scope="row"'), 4)
+                self.assertEqual(scenario.count("R-01"), 3)
                 self.assertEqual(scenario.count("R-02"), 1)
                 self.assertFalse(Page(html).find("form"))
                 self.assertIn(f"locale: {locale}\ntopic: services\n",
@@ -4902,7 +4905,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 local = model['locales'][locale]
                 acceptance = next(s for s in local['sections'] if s['id'] == 'starting-point')['table']
                 identifiers = [row[0].split(' · ')[0] for row in acceptance['rows']]
-                self.assertEqual(identifiers, ['R-01', 'R-02', 'R-01'])
+                self.assertEqual(identifiers, ['R-01', 'R-02', 'R-01', 'R-01'])
                 rendered = guides.render(model, locale, self.models)
                 published = (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')
                 for html in (rendered, published):
