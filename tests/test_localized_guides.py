@@ -1971,7 +1971,7 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'{guides.ORIGIN}{questionnaire_prefix}/discovery/#dq',
                      'hreflang': guides.UI[locale]['lang']},
-                    {'href': f'/zion-app-network/app-network-start-here-2026{suffix}.html#main',
+                    {'href': f'/zion-app-network/app-network-start-here-2026{suffix}.html#pilot-readiness-step',
                      'hreflang': guides.UI[locale]['lang']},
                 ])
                 self.assertEqual(card.find('form') + card.find('input'), [])
@@ -1980,6 +1980,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(start.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual([main for main in start.find('main') if main.get('id') == 'main'],
                                  [{'class': 'wrap', 'id': 'main', 'tabindex': '-1'}])
+                heading = 'id="pilot-readiness-step" tabindex="-1"'
+                self.assertEqual(destination.count(heading), 1)
+                readiness = destination.split(heading, 1)[1].split('</article>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(readiness).find('a')
+                                  if 'app-selection-evidence-scorecard-2026' in a['href']],
+                                 [f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html'])
                 first = destination.split('data-start-here-release=', 1)[1].split('</article>', 1)[0]
                 original = f'/zion-app-network/app-to-pilot-paths-2026{suffix}.html#discovery-scope-example'
                 self.assertEqual([a['href'] for a in Page(first).find('a')].count(original), 1)

@@ -1032,6 +1032,33 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#dq")).to_be_visible()
 
+    def test_discovery_preview_continues_to_the_local_readiness_step(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    home = root if locale == "en" else root + f"home-{locale[:2]}.html"
+                    page.goto(home + "#discovery-title")
+                    page.locator(".discovery-banner a.discovery-home-example").press("Enter")
+                    expect(page).to_have_url(root + f"app-to-pilot-paths-2026{suffix}.html#discovery-scope-example")
+                    example = page.locator("#discovery-scope-example")
+                    expect(example).to_be_focused()
+                    next_step = example.locator('a[href$="#pilot-readiness-step"]')
+                    expect(next_step).to_have_attribute("hreflang", locale)
+                    next_step.press("Enter")
+                    expect(page).to_have_url(root + f"app-network-start-here-2026{suffix}.html#pilot-readiness-step")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    heading = page.locator("h2#pilot-readiness-step")
+                    expect(heading).to_have_count(1)
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    card = page.locator("article").filter(has=heading)
+                    expect(card.locator('a[href*="app-selection-evidence-scorecard-2026"]')).to_have_attribute(
+                        "href", GUIDE_ROOT + f"app-selection-evidence-scorecard-2026{suffix}.html"
+                    )
+
     def test_home_discovery_preview_focuses_the_local_example_at_both_viewports(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
