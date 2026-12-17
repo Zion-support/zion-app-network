@@ -661,6 +661,33 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#equipment-purchase-lot")).to_be_in_viewport()
 
+    def test_storage_client_review_links_to_local_load_evidence_and_back_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                storage = f"storage-maintenance-briefing-2026{suffix}.html"
+                completion = f"field-service-completion-pack-2026{suffix}.html"
+                for name in (storage, completion):
+                    page.route(root + name, lambda route, *, name=name: route.fulfill(path=ROOT / name))
+                page.goto(root + storage + "#client-review")
+                outward = page.locator(f'#client-review a[href="{GUIDE_ROOT}{completion}#representative-test"]')
+                back = page.locator("#representative-test a.storage-client-review")
+                for link, filename, fragment in ((outward, completion, "representative-test"),
+                                                 (back, storage, "client-review")):
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.scroll_into_view_if_needed()
+                    expect(link).to_be_in_viewport()
+                    self.assertTrue(link.evaluate(
+                        "(el) => { const r = el.getBoundingClientRect(); "
+                        "return r.left >= 0 && r.right <= innerWidth; }"
+                    ))
+                    link.press("Enter")
+                    expect(page).to_have_url(root + filename + "#" + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#" + fragment)).to_be_focused()
+
     def test_visit_window_mobile_and_locale_navigation(self):
         page = self.page
         homes = {

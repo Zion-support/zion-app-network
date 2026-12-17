@@ -118,10 +118,14 @@
           "resources": [
             {
               "name": "Review the evidence for recovery",
-              "description": "Distinguish a recorded maintenance action from evidence that the agreed service or recovery check succeeded.",
+              "description": "Distinguish a recorded maintenance action from evidence that the agreed service or recovery check succeeded. Use the fictional example to distinguish an idle check from the agreed load test. Record the load test as not run if it was not performed, and leave client acceptance pending.",
               "href": "/zion-app-network/app-network-batch77-oct04.html#reliability",
               "language": "en",
-              "linkLabel": "Open the recovery evidence guide"
+              "linkLabel": "Open the recovery evidence guide",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026.html#representative-test",
+                "label": "Open the example of testing under load"
+              }
             },
             {
               "name": "Keep the request connected to the report",
@@ -278,10 +282,14 @@
           "resources": [
             {
               "name": "Revise as evidências de recuperação",
-              "description": "Distinga uma ação de manutenção registrada da evidência de que a verificação combinada do serviço ou da recuperação foi bem-sucedida.",
+              "description": "Distinga uma ação de manutenção registrada da evidência de que a verificação combinada do serviço ou da recuperação foi bem-sucedida. Use o exemplo fictício para distinguir uma verificação sem carga do teste sob carga acordado. Se o teste não foi executado, registre isso e mantenha o aceite do cliente pendente.",
               "href": "/zion-app-network/app-network-batch77-oct04-pt-br.html#reliability",
               "language": "pt",
-              "linkLabel": "Abrir o guia de evidências de recuperação"
+              "linkLabel": "Abrir o guia de evidências de recuperação",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test",
+                "label": "Abrir o exemplo de teste sob carga"
+              }
             },
             {
               "name": "Conecte a solicitação ao relatório",
@@ -438,10 +446,14 @@
           "resources": [
             {
               "name": "Revise las evidencias de recuperación",
-              "description": "Distinga una acción de mantenimiento registrada de la evidencia de que la comprobación acordada del servicio o de recuperación fue satisfactoria.",
+              "description": "Distinga una acción de mantenimiento registrada de la evidencia de que la comprobación acordada del servicio o de recuperación fue satisfactoria. Use el ejemplo ficticio para distinguir una comprobación sin carga de la prueba con carga acordada. Si no se realizó esa prueba, regístrelo y deje pendiente la aceptación del cliente.",
               "href": "/zion-app-network/app-network-batch77-oct04-es.html#reliability",
               "language": "es",
-              "linkLabel": "Abrir la guía de evidencias de recuperación"
+              "linkLabel": "Abrir la guía de evidencias de recuperación",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test",
+                "label": "Abrir el ejemplo de prueba con carga"
+              }
             },
             {
               "name": "Conecte la solicitud con el informe",
@@ -598,10 +610,14 @@
           "resources": [
             {
               "name": "Examiner les preuves de récupération",
-              "description": "Distinguez une action de maintenance consignée de la preuve que le contrôle convenu du service ou de la récupération a réussi.",
+              "description": "Distinguez une action de maintenance consignée de la preuve que le contrôle convenu du service ou de la récupération a réussi. Cet exemple fictif distingue un contrôle à vide de l’essai en charge convenu. Si cet essai n’a pas eu lieu, consignez-le et laissez la validation du client en attente.",
               "href": "/zion-app-network/app-network-batch77-oct04-fr.html#reliability",
               "language": "fr",
-              "linkLabel": "Ouvrir le guide des preuves de récupération"
+              "linkLabel": "Ouvrir le guide des preuves de récupération",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test",
+                "label": "Ouvrir l’exemple d’essai en charge"
+              }
             },
             {
               "name": "Relier la demande au rapport",
@@ -758,10 +774,14 @@
           "resources": [
             {
               "name": "Wiederherstellungsnachweise prüfen",
-              "description": "Unterscheiden Sie eine dokumentierte Wartungsmaßnahme vom Nachweis, dass die vereinbarte Service- oder Wiederherstellungsprüfung erfolgreich war.",
+              "description": "Unterscheiden Sie eine dokumentierte Wartungsmaßnahme vom Nachweis, dass die vereinbarte Service- oder Wiederherstellungsprüfung erfolgreich war. Das fiktive Beispiel trennt die Prüfung im Leerlauf vom vereinbarten Lasttest. Wenn der Lasttest nicht durchgeführt wurde, halten Sie das fest und lassen Sie die Kundenabnahme offen.",
               "href": "/zion-app-network/app-network-batch77-oct04-de.html#reliability",
               "language": "de",
-              "linkLabel": "Leitfaden zu Wiederherstellungsnachweisen öffnen"
+              "linkLabel": "Leitfaden zu Wiederherstellungsnachweisen öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test",
+                "label": "Beispiel für die Prüfung unter Last öffnen"
+              }
             },
             {
               "name": "Anfrage und Bericht verbinden",
