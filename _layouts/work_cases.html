@@ -41,7 +41,11 @@
 <ol>{% for step in story.steps %}{% assign id = step[0] %}{% assign guide = book.items[id] %}
 <li><a href="{{ base }}brief/{{ c }}/{{ id }}.html#task-example">{{ guide.titles[c] | escape }}</a>
 <p>{{ step[1][c] | escape }}</p></li>{% endfor %}</ol>
-{% if pair[0] == 'quality' %}
+{% if pair[0] == 'agents' %}
+{% assign quote_lot_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign quote_lot_suffix = '' %}{% elsif c == 'pt' %}{% assign quote_lot_suffix = '-pt-br' %}{% endif %}
+<p data-shared-queue-example>{{ story.result[c] | escape }}</p>
+<div class="card-links"><a data-shared-queue-quote href="{{ base }}equipment-lifecycle-decision-guide-2026{{ quote_lot_suffix }}.html#equipment-purchase-lot" hreflang="{{ ui.lang }}">{{ story.partialLotLabel[c] | escape }}</a></div>
+{% elsif pair[0] == 'quality' %}
 {% assign return_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign return_suffix = '' %}{% elsif c == 'pt' %}{% assign return_suffix = '-pt-br' %}{% endif %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 <div class="card-links"><a href="{{ base }}asset-return-verification-guide{{ return_suffix }}.html#verify-return" hreflang="{{ ui.lang }}">{{ story.verifyReturnLabel[c] | escape }}</a></div>
