@@ -114,7 +114,7 @@
     </section>
     {% if c.services %}
     <section aria-labelledby="service-planning-title">
-      <h2 id="service-planning-title">{{ c.services.heading | escape }}</h2>
+      <h2 id="service-planning-title" tabindex="-1">{{ c.services.heading | escape }}</h2>
       <p class="section-intro">{{ c.services.intro | escape }}</p>
       <div class="grid">
         {% for service in c.services.cards %}
