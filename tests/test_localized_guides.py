@@ -88,6 +88,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['content'] for a in page.find('meta')
                                   if a.get('property') == 'og:description'], [descriptions['description']])
                 self.assertIn('Lead Score Copilot', descriptions['description'])
+                manual_labels = {
+                    'en': "Open the Lead Score Copilot manual review guide",
+                    'pt': "Abrir o guia de avaliação manual do Lead Score Copilot",
+                    'es': "Abrir la guía de evaluación manual de Lead Score Copilot",
+                    'fr': "Ouvrir le guide d’évaluation manuelle de Lead Score Copilot",
+                    'de': "Leitfaden zur manuellen Prüfung in Lead Score Copilot öffnen",
+                }
+                self.assertIn(manual_labels[code], source)
                 limits = {
                     'en': 'does not read your inbox, send messages, or write to a CRM',
                     'pt': 'não acessa sua caixa de entrada, não envia mensagens e não grava dados no CRM',
