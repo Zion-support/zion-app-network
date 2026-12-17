@@ -30,6 +30,11 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
     def test_a_to_z_showcases_keep_directory_links_in_the_current_language(self):
+        generator_spec = importlib.util.spec_from_file_location(
+            'directory_az', ROOT / 'scripts/render_master_directory_az_link.py'
+        )
+        directory_az = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(directory_az)
         base = 'https://ziontechgroup.com/zion-app-network/app/'
         for code, locale in (('en', 'en'), ('pt', 'pt-BR'), ('es', 'es'), ('fr', 'fr'), ('de', 'de')):
             with self.subTest(locale=locale):
@@ -37,12 +42,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 source = f'network-complete-a-z-2026-showcase{suffix}.html'
                 destination = f'network-master-directory-2026{suffix}.html'
                 showcase = Page((ROOT / 'app' / source).read_text(encoding='utf-8'))
-                directory = Page((ROOT / 'app' / destination).read_text(encoding='utf-8'))
+                directory_source = (ROOT / 'app' / destination).read_text(encoding='utf-8')
+                directory = Page(directory_source)
                 self.assertEqual(showcase.find('html')[0]['lang'], locale)
                 self.assertEqual(directory.find('html')[0]['lang'], locale)
                 self.assertIn({'rel': 'canonical', 'href': base + destination}, directory.find('link'))
                 links = [a for a in showcase.find('a') if 'network-master-directory-2026' in a['href']]
                 self.assertEqual(links, [{'href': base + destination, 'hreflang': locale}] * 2)
+                back_links = [a for a in directory.find('a') if 'network-complete-a-z-2026-showcase' in a['href']]
+                self.assertEqual(back_links, [{'href': base + source, 'hreflang': locale}])
+                self.assertEqual(directory_az.render(directory_source, code), directory_source)
+                untouched = directory_az.GENERATED.sub('', directory_source)
+                self.assertEqual(directory_az.render(untouched, code), directory_source)
 
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
