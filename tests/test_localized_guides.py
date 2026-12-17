@@ -2381,6 +2381,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 discovery = [a['href'] for a in Page(header).find('a') if '/discovery/' in a['href']]
                 self.assertEqual(discovery, [overview[locale]])
 
+    def test_network_home_previews_a_local_discovery_scope_without_replacing_the_form(self):
+        data = json.loads((ROOT / '_data/network-home.json').read_text())
+        for language in data['languages']:
+            code, lang = language['code'], language['lang']
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-pt-br' if code == 'pt' else '-' + code
+                name = f'app-to-pilot-paths-2026{suffix}.html'
+                page = (ROOT / language['file']).read_text(encoding='utf-8')
+                banner = page.split('class="section discovery-banner"', 1)[1].split('</section>', 1)[0]
+                href = f'/zion-app-network/{name}#discovery-scope-example'
+                self.assertEqual(Page(banner).find('a'), [
+                    {'class': 'discovery-home-example', 'href': href, 'hreflang': lang},
+                    {'class': 'button', 'href': data['routes'][code]['discovery'] + '#dq'},
+                ])
+                self.assertEqual(page.count('class="discovery-home-example"'), 1)
+                target = Page((ROOT / name).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([x['tabindex'] for x in target.find('section')
+                                  if x.get('id') == 'discovery-scope-example'], ['-1'])
+
     def test_network_entrance_names_the_general_app_verification_guide(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
         expected = {
