@@ -916,11 +916,18 @@
       }
     },
     "result": {
-      "en": "The site closes at 17:00. A part arrives at 16:30 and the job takes 45 minutes. Report the 15-minute gap and request a new window.",
-      "pt": "O local fecha às 17h. A peça chega às 16h30 e o serviço leva 45 minutos. Informe que faltam 15 minutos e solicite outra janela.",
-      "es": "La sede cierra a las 17 h. El repuesto llega a las 16:30 y el trabajo dura 45 minutos. Informa de los 15 minutos que faltan y pide otro horario.",
-      "fr": "Le site ferme à 17 h. La pièce arrive à 16 h 30 et le travail dure 45 minutes. Signalez les 15 minutes manquantes et demandez un autre créneau.",
-      "de": "Der Standort schließt um 17 Uhr. Das Teil kommt um 16.30 Uhr, die Arbeit dauert 45 Minuten. Melden Sie die fehlenden 15 Minuten und bitten Sie um einen neuen Termin."
+      "en": "The site closes at 17:00. A part arrives at 16:30 and the job takes 45 minutes. Report the 15-minute gap and request a new window. Ask for written confirmation of the revised access and start/end times; keep the original visit unconfirmed.",
+      "pt": "O local fecha às 17h. A peça chega às 16h30 e o serviço leva 45 minutos. Informe que faltam 15 minutos e solicite outra janela. Peça confirmação por escrito das novas condições de acesso e dos horários de início e fim. Mantenha a visita original sem confirmação.",
+      "es": "La sede cierra a las 17 h. El repuesto llega a las 16:30 y el trabajo dura 45 minutos. Informa de los 15 minutos que faltan y pide otro horario. Pida confirmación escrita de las nuevas condiciones de acceso y de los horarios de inicio y fin. Mantenga la visita original sin confirmar.",
+      "fr": "Le site ferme à 17 h. La pièce arrive à 16 h 30 et le travail dure 45 minutes. Signalez les 15 minutes manquantes et demandez un autre créneau. Demandez une confirmation écrite des nouvelles conditions d’accès et des horaires de début et de fin. Laissez la visite initiale non confirmée.",
+      "de": "Der Standort schließt um 17 Uhr. Das Teil kommt um 16.30 Uhr, die Arbeit dauert 45 Minuten. Melden Sie die fehlenden 15 Minuten und bitten Sie um einen neuen Termin. Bitten Sie um eine schriftliche Bestätigung des neuen Zugangs sowie der Start- und Endzeit. Lassen Sie den ursprünglichen Einsatz unbestätigt."
+    },
+    "intakeReturnLabel": {
+      "en": "Return to the field service request checklist",
+      "pt": "Voltar à preparação da solicitação de serviço em campo",
+      "es": "Volver a la preparación de la solicitud de servicio en campo",
+      "fr": "Revenir à la préparation de la demande d’intervention",
+      "de": "Zurück zur Vorbereitung der Einsatzanfrage"
     }
   },
   "restore": {

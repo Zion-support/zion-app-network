@@ -66,6 +66,8 @@
 <div class="card-links"><a href="{{ base }}app/network-batch96-showcase{{ property_suffix }}.html#property-resources" hreflang="{{ ui.lang }}">{{ property_return_label | escape }}</a></div>
 {% elsif pair[0] == 'window' %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
+{% assign field_intake_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign field_intake_suffix = '' %}{% elsif c == 'pt' %}{% assign field_intake_suffix = '-pt-br' %}{% endif %}
+<div class="card-links"><a class="late-part-field-intake" href="{{ base }}app/network-field-service-showcase{{ field_intake_suffix }}.html#service-intake" hreflang="{{ ui.lang }}">{{ story.intakeReturnLabel[c] | escape }}</a></div>
 {% elsif pair[0] == 'voice' %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 {% capture voice_suffix %}{% unless c == 'en' %}-{{ c }}{% endunless %}{% endcapture %}
