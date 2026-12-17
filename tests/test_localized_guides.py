@@ -1612,7 +1612,14 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_equipment_lifecycle_returns_to_local_directory_service_planning(self):
         layout = (ROOT / '_layouts/network_directory.html').read_text()
-        self.assertIn('id="service-planning-title"', layout)
+        self.assertIn('id="service-planning-title" tabindex="-1"', layout)
+        service_catalogs = {
+            'en': ('/en/services/', 'en'),
+            'pt': ('/services/', 'pt-BR'),
+            'es': ('/es/services/', 'es'),
+            'fr': ('/fr/services/', 'fr'),
+            'de': ('/en/services/', 'en'),
+        }
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
@@ -1624,6 +1631,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a for a in Page(actions).find('a') if 'directory-' in a['href']],
                                  [{'href': directory + '#service-planning-title',
                                    'hreflang': tag, 'class': 'button alt'}])
+                service_url, service_lang = service_catalogs[locale]
+                links = [a for a in Page(actions).find('a') if a['href'].endswith('/services/')]
+                self.assertEqual(links, [{'href': service_url, 'hreflang': service_lang, 'class': 'button alt'}])
+                if locale == 'de':
+                    self.assertIn('(auf Englisch)', actions)
                 source = (ROOT / directory).read_text()
                 self.assertIn('lang: ' + tag + '\n', source)
                 self.assertIn('/zion-app-network/' + filename, source)
