@@ -81,6 +81,12 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-availability-example",
               "linkLabel": "Open the repair, rental and purchase example",
               "language": "en"
+            },
+            {
+              "name": "Confirm the calibration evidence for each instrument",
+              "description": "Fictional example: gauges A07 and B14 are the same model. The request specifies a calibration certificate from a laboratory accredited for the requested scope for A07 only. For B14, ask in writing which certificate is required and keep that item pending. The responsible technician must review the written requirement and the laboratory’s accredited scope before approving the quote details.",
+              "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+              "linkLabel": "Open the written request for missing evidence"
             }
           ]
         },
@@ -367,6 +373,12 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
               "linkLabel": "Abrir o exemplo de reparo, locação e compra",
               "language": "pt"
+            },
+            {
+              "name": "Confirme a evidência de calibração de cada instrumento",
+              "description": "Exemplo fictício: os manômetros A07 e B14 são do mesmo modelo. O pedido exige, só para o A07, um certificado de calibração emitido por um laboratório acreditado para o escopo solicitado. Para o B14, pergunte por escrito qual certificado é necessário e mantenha o item pendente. O responsável técnico deve conferir o requisito escrito e o escopo da acreditação do laboratório antes de aprovar as informações da cotação.",
+              "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+              "linkLabel": "Abra o modelo de pedido de evidência por escrito"
             }
           ]
         },
@@ -653,6 +665,12 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-availability-example",
               "linkLabel": "Abrir el ejemplo de reparación, alquiler y compra",
               "language": "es"
+            },
+            {
+              "name": "Confirme la evidencia de calibración de cada instrumento",
+              "description": "Ejemplo ficticio: los manómetros A07 y B14 son del mismo modelo. Solo para A07, la solicitud exige un certificado de calibración emitido por un laboratorio acreditado para el alcance solicitado. Para B14, pregunte por escrito qué certificado se requiere y deje el punto pendiente. El responsable técnico debe revisar el requisito escrito y el alcance de la acreditación del laboratorio antes de aprobar los detalles de la cotización.",
+              "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+              "linkLabel": "Abra el modelo de solicitud escrita de evidencia"
             }
           ]
         },
@@ -939,6 +957,12 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-availability-example",
               "linkLabel": "Ouvrir l’exemple de réparation, de location et d’achat",
               "language": "fr"
+            },
+            {
+              "name": "Confirmer la preuve d’étalonnage pour chaque instrument",
+              "description": "Exemple fictif : les manomètres A07 et B14 sont du même modèle. Pour A07 uniquement, la demande exige un certificat d’étalonnage délivré par un laboratoire accrédité pour le périmètre demandé. Pour B14, demandez par écrit quel certificat est requis et laissez ce point en suspens. Le responsable technique doit vérifier l’exigence écrite et le périmètre de l’accréditation du laboratoire avant de valider les éléments du devis.",
+              "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+              "linkLabel": "Ouvrir le modèle de demande écrite des preuves manquantes"
             }
           ]
         },
@@ -1225,6 +1249,12 @@
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
               "linkLabel": "Beispiel zu Reparatur, Miete und Kauf öffnen",
               "language": "de"
+            },
+            {
+              "name": "Den Kalibriernachweis für jedes Messgerät klären",
+              "description": "Fiktives Beispiel: Die Manometer A07 und B14 sind baugleich. Nur für A07 verlangt die Anfrage einen Kalibrierschein von einem Labor, das für den geforderten Umfang akkreditiert ist. Fragen Sie für B14 schriftlich nach dem benötigten Nachweis und lassen Sie den Punkt offen. Die technisch verantwortliche Person muss die schriftliche Anforderung und den Akkreditierungsumfang des Labors prüfen, bevor sie die Angebotsangaben freigibt.",
+              "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+              "linkLabel": "Vorlage für eine schriftliche Anforderung fehlender Nachweise öffnen"
             }
           ]
         },

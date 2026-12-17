@@ -1714,6 +1714,41 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#representative-test")).to_be_focused()
                 expect(page.locator("#representative-test")).to_be_in_viewport()
 
+    def test_calibration_intake_keeps_unspecified_instrument_evidence_pending_at_390px(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        wording = {
+            "en": ("responsible technician", "pending"),
+            "pt-BR": ("responsável técnico", "pendente"),
+            "es": ("responsable técnico", "pendiente"),
+            "fr": ("responsable technique", "en suspens"),
+            "de": ("technisch verantwortliche Person", "Punkt offen"),
+        }
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                hub = f"app-network-operations-reliability-2026{suffix}.html"
+                intake = f"app/network-field-service-showcase{suffix}.html"
+                evidence = f"field-documentation-readiness{suffix}.html"
+                for path in (hub, intake):
+                    page.route(root + path, lambda route, *, filename=path: route.fulfill(
+                        path=ROOT / filename, content_type="text/html; charset=utf-8"))
+                page.goto(root + hub)
+                page.locator(f'a[href="{intake}#service-intake"]').press("Enter")
+                expect(page).to_have_url(root + intake + "#service-intake")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                selector = f'a[href="{GUIDE_ROOT}{evidence}#pedido-titulo"]'
+                card = page.locator("#service-intake article").filter(has=page.locator(selector))
+                link = card.locator(selector)
+                expect(link).to_have_attribute("hreflang", lang)
+                for piece in ("A07", "B14", *wording[lang]):
+                    expect(card).to_contain_text(piece)
+                link.press("Enter")
+                expect(page).to_have_url(root + evidence + "#pedido-titulo")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator("#pedido-titulo")).to_be_focused()
+                expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+
     def test_recovery_evidence_language_switch_keeps_the_local_section_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
