@@ -303,6 +303,13 @@ class SharedQueueExampleTests(unittest.TestCase):
                 destination = (ROOT / target).read_text(encoding="utf-8")
                 self.assertIn(f'<html lang="{lang}">', destination)
                 self.assertIn('id="equipment-purchase-lot" tabindex="-1"', destination)
+                lot = destination.split('id="equipment-purchase-lot"', 1)[1].split("</section>", 1)[0]
+                back = [link for link in Document(lot).attrs("a")
+                        if link.get("class") == "purchase-lot-shared-queue"]
+                self.assertEqual(len(back), 1)
+                self.assertEqual(back[0]["href"], f"/zion-app-network/cases-{locale}.html#agents")
+                self.assertEqual(back[0]["hreflang"], lang)
+                self.assertIn('<section id="agents" class="card" tabindex="-1">', html)
 
 
 if __name__=='__main__': unittest.main(verbosity=2)
