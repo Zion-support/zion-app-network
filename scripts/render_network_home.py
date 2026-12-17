@@ -54,7 +54,10 @@ def render(data: dict, language: dict) -> str:
     def resource_card(item: dict) -> str:
         heading_id = item.get("heading_id", item["id"] + "-heading")
         example = item.get("related_example")
-        related = link(example["route"], example["label"], "support-handoff-home-example", language["lang"]) if example else ""
+        related = (
+            link(example["route"], example["label"], example.get("class", "support-handoff-home-example"), language["lang"])
+            if example else ""
+        )
         return (
             f'<article class="card resource-card" id="{esc(item["id"])}" '
             f'aria-labelledby="{esc(heading_id)}">'

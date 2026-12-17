@@ -3390,6 +3390,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h for h in target.find("h3") if h.get("id") == anchor],
                                  [{"id": anchor, "tabindex": "-1"}])
 
+    def test_network_home_opens_the_local_supplier_stock_reply(self):
+        anchor = "equipment-purchase-lot"
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                home = "index.html" if locale == "en" else f"home-{locale}.html"
+                suffix = {"en": "", "pt": "-pt-br"}.get(locale, f"-{locale}")
+                lang = guides.UI[locale]["lang"]
+                html = (ROOT / home).read_text(encoding="utf-8")
+                card = html.split('id="field-quote-readiness-2026"', 1)[1].split("</article>", 1)[0]
+                target = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                self.assertEqual(Page(card).find("a"), [
+                    {"href": f"/zion-app-network/field-quote-readiness-2026{suffix}.html"},
+                    {"class": "supplier-stock-home-example",
+                     "href": f"/zion-app-network/{target}#{anchor}", "hreflang": lang},
+                ])
+                self.assertEqual(html.count('class="supplier-stock-home-example"'), 1)
+                target_page = Page((ROOT / target).read_text(encoding="utf-8"))
+                self.assertEqual(target_page.find("html")[0]["lang"], lang)
+                self.assertEqual([section for section in target_page.find("section") if section.get("id") == anchor],
+                                 [{"class": "panel", "id": anchor, "tabindex": "-1",
+                                   "aria-labelledby": f"{anchor}-title"}])
+                links = [a for a in target_page.find("a") if a.get("class") == "purchase-lot-field-request"]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0]["hreflang"], lang)
+                name, frag = links[0]["href"].split("#", 1)
+                self.assertEqual(name, f"field-documentation-readiness{suffix}.html")
+                field_page = Page((ROOT / name).read_text(encoding="utf-8"))
+                self.assertEqual(field_page.find("html")[0]["lang"], lang)
+                self.assertTrue(any(h.get("id") == frag for h in field_page.find("h2") + field_page.find("h3")))
+
     def test_support_and_field_receipt_examples_link_back_to_each_other(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
