@@ -107,6 +107,27 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_form_rehearsal_opens_the_local_pilot_checklist_by_keyboard(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            form = f"form-builder-planning-guide{suffix}.html"
+            pilot = f"app-to-pilot-paths-2026{suffix}.html"
+            for filename in (form, pilot):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(root + form + "#practice").status, 200)
+                action = page.locator("#practice ol a")
+                expect(action).to_have_count(1)
+                expect(action).to_have_attribute("href", GUIDE_ROOT + pilot + "#pilot-privacy-title")
+                expect(action).to_have_attribute("hreflang", locale)
+                action.press("Enter")
+                expect(page).to_have_url(root + pilot + "#pilot-privacy-title")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#pilot-privacy-title")).to_be_focused()
+
     def test_form_acceptance_table_opens_with_keyboard_and_lists_the_quantity_change(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

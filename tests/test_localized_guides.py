@@ -4891,6 +4891,21 @@ class LocalizedGuideTests(unittest.TestCase):
                     for term in terms:
                         self.assertIn(term, cards[0])
 
+    def test_form_rehearsal_links_to_the_local_pilot_privacy_checklist(self):
+        guide = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        for locale, suffix in (('en', ''), ('pt', '-pt-br'), ('es', '-es'), ('fr', '-fr'), ('de', '-de')):
+            with self.subTest(locale=locale):
+                filename = f'app-to-pilot-paths-2026{suffix}.html'
+                lang = guides.UI[locale]['lang']
+                published = (ROOT / guides.local_path(guide, locale)).read_text(encoding='utf-8')
+                rehearsal = published.split('id="practice"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(rehearsal).find('a'),
+                                 [{'href': '/zion-app-network/' + filename + '#pilot-privacy-title', 'hreflang': lang}])
+                target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in target.find('h2') if h.get('id') == 'pilot-privacy-title'],
+                                 [{'id': 'pilot-privacy-title', 'tabindex': '-1'}])
+
     def test_form_planning_rehearsal_includes_the_duplicate_acceptance_case(self):
         model = next(guide for guide in self.models if guide['id'] == 'form-builder-planning')
         one_task = {
