@@ -80,7 +80,6 @@
 <li><a href="{{ dest.url | escape }}" hreflang="{{ dest.lang }}"><span>{% if label %}{{ label | escape }}{% endif %}<span lang="{{ dest.lang }}"{% if label %} class="original"{% endif %}>{{ dest.name | escape }}</span></span><small>{{ dest.lang | split: '-' | first | upcase }}</small></a></li>
 {% endfor %}
 </ul></details>
-{% if key == 'batch44-sept26' %}<p>{{ ui.stockCheckNote | escape }}</p>{% endif %}
 <div class="case-links">
 {% if row.calculator %}
 {% assign calculator = calculator_fields[row.calculator] %}
@@ -116,6 +115,7 @@
 {% if following %}<a href="#{{ following }}">{{ ui.next | escape }} →</a>{% else %}
 <a href="#score" data-interactive hidden>{{ ui.finish | escape }} ↑</a>{% endif %}
 </div>
+{% if key == 'batch44-sept26' %}<p>{{ ui.stockCheckNote | escape }}</p>{% endif %}
 </article>
 {% endfor %}
 </div>
