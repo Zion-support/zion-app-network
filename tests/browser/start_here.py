@@ -1731,7 +1731,7 @@ class StartHereBrowserTests(unittest.TestCase):
             with self.subTest(source=source, destination=destination):
                 region = page.locator(anchor)
                 selector = region.locator(".operations-example-languages")
-                expect(selector.locator('[aria-current="page"]')).to_have_attribute("lang", source)
+                expect(page.locator(f'main > p [aria-current="page"][lang="{source}"]')).to_have_count(1)
                 expect(selector.get_by_role("link")).to_have_count(4)
                 for lang, hub in hubs.items():
                     if lang != source:
