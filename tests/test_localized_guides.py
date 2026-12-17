@@ -55,7 +55,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([a["href"] for a in page.find("link") if a["rel"] == "canonical"], [routes[lang]])
                     self.assertEqual([a["content"] for a in page.find("meta") if a.get("property") == "og:url"], [routes[lang]])
                     self.assertEqual({a["hreflang"]: a["href"] for a in page.find("link") if a["rel"] == "alternate"}, routes)
-                    switch = [a for a in page.find("a") if "lang" in a]
+                    switch = [a for a in page.find("a") if "lang" in a and "#" not in a["href"]]
                     self.assertEqual(len(switch), len(routes))
                     self.assertEqual({(a["lang"], a["hreflang"]): a["href"] for a in switch},
                                      {(tag, tag): url for tag, url in routes.items()})
@@ -2180,6 +2180,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'class': 'request-purchase-lot-example',
                      'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-purchase-lot',
                      'hreflang': lang},
+                    {'class': 'field-documentation-directory-return',
+                     'href': f'/zion-app-network/directory-{locale}.html#field-documentation-card',
+                     'hreflang': lang},
                 ])
                 self.assertEqual([a for a in page.find('a') if a['href'] == checklist], [{'href': checklist}])
                 destination = Page((ROOT / checklist).read_text())
@@ -3391,14 +3394,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 support_checklist = f"{support}#support-handoff"
                 support_example = f"{support}#support-handoff-worked-example"
                 links = Page(snippet).find("a")
-                self.assertEqual([a["href"] for a in links], [
-                    "https://ziontechgroup.com/ai-voice-omnichannel/",
-                    "https://github.com/Zion-support/zion-ai-voice-omnichannel",
-                    href,
-                    support_checklist,
-                    support_example,
-                ])
-                self.assertEqual(links[2:], [
+                self.assertEqual([a["href"] for a in links], [href, support_checklist, support_example])
+                page_links = Page(html).find("a")
+                self.assertNotIn("https://ziontechgroup.com/ai-voice-omnichannel/", [a["href"] for a in page_links])
+                self.assertNotIn("https://github.com/Zion-support/zion-ai-voice-omnichannel", [a["href"] for a in page_links])
+                self.assertEqual([a for a in page_links if a.get("class") == "transcript-demo-entry"],
+                                 [{"class": "transcript-demo-entry", "href": "#transcript-review"}])
+                self.assertEqual(links, [
                     {"href": href, "hreflang": lang},
                     {"class": "support-handoff-return", "href": support_checklist, "hreflang": lang},
                     {"class": "support-handoff-example-link", "href": support_example, "hreflang": lang},
@@ -3532,7 +3534,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]["lang"]
                 href = f"{destination.name}#sample-handoff"
                 equipment = f"equipment-lifecycle-decision-guide-2026{field_suffix}.html"
-                self.assertEqual(Page(example).find("a"), [
+                anchored_switches = []
+                for alternate in ("en", "pt", "es", "fr", "de"):
+                    if alternate == locale:
+                        continue
+                    tag = guides.UI[alternate]["lang"]
+                    choice = "" if alternate == "en" else f"-{alternate}"
+                    anchored_switches.append({
+                        "href": f"app-network-ai-customer-support-2026{choice}.html#support-handoff-worked-example",
+                        "lang": tag, "hreflang": tag,
+                    })
+                self.assertEqual(Page(example).find("a"), anchored_switches + [
                     {"class": "support-purchase-lot-example",
                      "href": f"{equipment}#equipment-purchase-lot", "hreflang": lang},
                     {"class": "support-field-receipt-example", "href": href, "hreflang": lang},
@@ -3590,6 +3602,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"class": "purchase-lot-support-example", "href": return_href, "hreflang": lang},
                     {"class": "purchase-lot-field-request",
                      "href": f"field-documentation-readiness{equipment_suffix}.html#pedido-titulo",
+                     "hreflang": lang},
+                    {"class": "purchase-lot-shared-queue", "href": f"/zion-app-network/cases-{locale}.html#agents",
                      "hreflang": lang},
                 ])
 
@@ -4756,27 +4770,33 @@ class LocalizedGuideTests(unittest.TestCase):
     def test_data_analytics_showcase_navigation_labels_match_locale(self):
         expected = {
             'en': ('❓ Natural-Language Q&A Agent', '📤 Push Insights & Alerts',
-                   'Live app →', 'Repo', 'Part of the Zion AI App Network'),
+                   'Part of the Zion AI App Network'),
             'pt': ('❓ Perguntas em linguagem natural', '📤 Insights e alertas automáticos',
-                   'Abrir aplicativo →', 'Repositório', 'Parte da rede de aplicativos de IA da Zion'),
+                   'Parte da rede de aplicativos de IA da Zion'),
             'es': ('❓ Preguntas en lenguaje natural', '📤 Análisis y alertas automáticos',
-                   'Abrir aplicación →', 'Repositorio', 'Parte de la red de aplicaciones de IA de Zion'),
+                   'Parte de la red de aplicaciones de IA de Zion'),
             'fr': ('❓ Questions en langage naturel', '📤 Analyses et alertes automatiques',
-                   'Ouvrir l’application →', 'Dépôt GitHub', 'Fait partie du réseau d’applications d’IA de Zion'),
+                   'Fait partie du réseau d’applications d’IA de Zion'),
             'de': ('❓ Fragen in natürlicher Sprache', '📤 Automatische Analysen und Warnmeldungen',
-                   'App öffnen →', 'Repository', 'Teil des KI-App-Netzwerks von Zion'),
+                   'Teil des KI-App-Netzwerks von Zion'),
         }
         app = 'https://ziontechgroup.com/ai-data-analytics/'
         repo = 'https://github.com/Zion-support/zion-ai-data-analytics'
-        for locale, (first, second, app_label, repo_label, footer) in expected.items():
+        for locale, (first, second, footer) in expected.items():
             with self.subTest(locale=locale):
                 suffix = '' if locale == 'en' else '-' + locale
                 source = (ROOT / f'app-network-ai-data-analytics-2026{suffix}.html').read_text()
                 self.assertEqual(Page(source).find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual(source.count(f'<h2>{first}</h2>'), 1)
                 self.assertEqual(source.count(f'<h2>{second}</h2>'), 1)
-                self.assertEqual(source.count(f'<a href="{app}">{app_label}</a>'), 6)
-                self.assertEqual(source.count(f'<a href="{repo}">{repo_label}</a>'), 6)
+                links = Page(source).find("a")
+                self.assertNotIn(app, [a["href"] for a in links])
+                self.assertNotIn(repo, [a["href"] for a in links])
+                self.assertEqual([a for a in links if "data-analytics-example" in a],
+                                 [{"href": "#metric-coverage", "data-analytics-example": None}])
+                home = "/zion-app-network/" + ("" if locale == "en" else f"home-{locale}.html")
+                self.assertEqual([a for a in links if a.get("class") == "cta alt"],
+                                 [{"class": "cta alt", "href": home, "hreflang": guides.UI[locale]["lang"]}])
                 self.assertIn(f' · {footer}</footer>', source)
 
 
@@ -4936,6 +4956,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": checklist + "#before-closure", "hreflang": guides.UI[locale]["lang"]},
                     {"class": "storage-client-review",
                      "href": f"storage-maintenance-briefing-2026{suffix}.html#client-review",
+                     "hreflang": guides.UI[locale]["lang"]},
+                    {"class": "representative-test-report-case",
+                     "href": f"/zion-app-network/cases-{locale}.html#reports",
                      "hreflang": guides.UI[locale]["lang"]},
                 ])
                 target = Page((ROOT / checklist).read_text(encoding="utf-8"))
@@ -5136,10 +5159,10 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_inventory_quality_case_shows_example_and_local_serial_verification(self):
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
-        self.assertIn("{% if pair[0] == 'quality' %}", layout)
-        self.assertIn("{{ story.result[c] | escape }}", layout)
-        self.assertIn('asset-return-verification-guide{{ return_suffix }}.html#verify-return" hreflang="{{ ui.lang }}"', layout)
-        self.assertIn("{{ story.verifyReturnLabel[c] | escape }}", layout)
+        block = layout.split("{% elsif pair[0] == 'quality' %}", 1)[1].split("\n{% elsif", 1)[0]
+        self.assertIn("{{ story.result[c] | escape }}", block)
+        self.assertIn('asset-return-verification-guide{{ return_suffix }}.html#verify-return" hreflang="{{ ui.lang }}"', block)
+        self.assertIn("{{ story.verifyReturnLabel[c] | escape }}", block)
         cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
         quality = cases["quality"]
         self.assertEqual(len(quality["steps"]), 3)

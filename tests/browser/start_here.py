@@ -1341,6 +1341,42 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#transcript-review")).to_be_focused()
                 expect(page.locator("a.support-handoff-example-link")).to_have_attribute("hreflang", locale)
 
+    def test_report_review_round_trips_to_the_representative_test_at_390px(self):
+        import json
+        from liquid import Environment
+
+        layout = Environment().from_string((ROOT / "_layouts/work_cases.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("guide-ui", "project_briefs", "work_cases", "finder_copy")}}
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                code = locale[:2]
+                cases = ORIGIN + GUIDE_ROOT + f"cases-{code}.html"
+                filename = f"field-service-completion-pack-2026{suffix}.html"
+                guide = ORIGIN + GUIDE_ROOT + filename
+                html = layout.render(page={"locale": code}, site=site)
+                page.route(cases, lambda route, *, body=html:
+                           route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+                page.route(guide, lambda route, *, path=ROOT / filename:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                self.assertEqual(page.goto(cases + "#reports").status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#reports")).to_be_focused()
+                link = page.locator('#reports a[href$="#representative-test"]')
+                expect(link).to_have_attribute("hreflang", locale)
+                link.press("Enter")
+                expect(page).to_have_url(guide + "#representative-test")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#representative-test")).to_be_focused()
+                back = page.locator("a.representative-test-report-case")
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(cases + "#reports")
+                expect(page.locator("#reports")).to_be_focused()
+                expect(page.locator("#reports")).to_be_in_viewport()
+
     def test_directory_field_documentation_round_trip_at_390px(self):
         import json
         from liquid import Environment
