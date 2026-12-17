@@ -1439,6 +1439,46 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
 
+    def test_stock_check_opens_the_local_stock_reservation_exercise_at_390px(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        names = ("guide-ui", "scenarios", "finder_copy", "field_calculators", "project_map", "collection_index",
+                 "practice_ui", "practice_topics", "practice_cases", "practice_profiles", "project_topics", "reading_notes")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        env = Environment()
+        scenario = env.from_string((ROOT / "_layouts/scenario.html").read_text(encoding="utf-8"))
+        practice = env.from_string((ROOT / "_layouts/practice.html").read_text(encoding="utf-8"))
+        for lang in LOCALES:
+            with self.subTest(lang=lang):
+                code = lang[:2]
+                lab = f"lab/{code}/ai-inventory-forecaster.html"
+                other = f"lab/{code}/inventory-forecast-ai.html"
+                shop = f"practice/shop-{code}.html"
+                for path, layout in ((lab, scenario), (other, scenario), (shop, practice)):
+                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                    rendered = layout.render(page=meta, site={"data": data})
+                    page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                        body=body, content_type="text/html; charset=utf-8"))
+                selector = f'#task-example a[href="{GUIDE_ROOT}{shop}#batch44-sept26"]'
+                page.goto(root + other + "#task-example")
+                expect(page.locator(selector)).to_have_count(0)
+                page.goto(root + lab + "#task-example")
+                link = page.locator(selector)
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", lang)
+                expect(link).not_to_have_text("")
+                link.press("Enter")
+                expect(page).to_have_url(root + shop + "#batch44-sept26")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + shop)
+                expect(page.locator("#batch44-sept26")).to_be_focused()
+                expect(page.locator("#question-batch44-sept26")).to_be_in_viewport()
+
     def test_spare_part_status_report_opens_the_local_visit_release_rule(self):
         import json
         from liquid import Environment
