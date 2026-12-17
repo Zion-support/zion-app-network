@@ -871,6 +871,8 @@ class StartHereBrowserTests(unittest.TestCase):
         helper = "assets/preserve-field-guide-fragments-v2.js"
         page.route(root + helper + "?v=storage-review",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        page.route(root + helper + "?v=completion-partial",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for suffix, _ in LOCALES.values():
             for stem in ("storage-maintenance-briefing-2026", "field-service-completion-pack-2026"):
                 name = f"{stem}{suffix}.html"
@@ -906,6 +908,26 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#client-review")).to_be_focused()
                     expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", storage)
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, destination in zip(langs, langs[1:] + langs[:1]):
+            with self.subTest(locale=locale, destination=destination):
+                suffix = LOCALES[locale][0]
+                destination_suffix = LOCALES[destination][0]
+                source = root + f"field-service-completion-pack-2026{suffix}.html"
+                target = root + f"field-service-completion-pack-2026{destination_suffix}.html"
+                page.goto("about:blank")
+                page.goto(source + "#report")
+                page.locator('#report a[href="#partial-verification"]').press("Enter")
+                expect(page).to_have_url(source + "#partial-verification")
+                expect(page.locator("#partial-verification")).to_be_focused()
+                expect(page.locator("#partial-verification-title")).to_be_in_viewport()
+                page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]').press("Enter")
+                expect(page).to_have_url(target + "#partial-verification")
+                expect(page.locator("#partial-verification")).to_be_focused()
+                expect(page.locator("#partial-verification li")).to_have_count(3)
+                page.locator('#partial-verification a[href="#report"]').press("Enter")
+                expect(page).to_have_url(target + "#report")
+                expect(page.locator("#report")).to_be_focused()
         page.goto(root + "storage-maintenance-briefing-2026-pt-br.html#practice")
         expect(page.locator('nav[data-field-guide-fragment] a[hreflang="en"]')).to_have_attribute(
             "href", GUIDE_ROOT + "storage-maintenance-briefing-2026.html")
