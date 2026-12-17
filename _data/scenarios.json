@@ -1202,6 +1202,28 @@
     },
     "zion-insight-dashboard": {
       "model": "impact",
+      "coverageExample": {
+        "en": {
+          "text": "Fictional example: the source lists A, B, C and D, but the dashboard shows A, B, B and D. Both have four rows, yet only three of the four expected IDs match. Flag the incomplete coverage and ask the data owner to check the duplicate B and missing C before comparing the metric.",
+          "label": "Check how to report incomplete coverage"
+        },
+        "pt": {
+          "text": "Exemplo fictício: a fonte lista A, B, C e D, mas o painel mostra A, B, B e D. Os dois têm quatro linhas, mas só três dos quatro identificadores esperados conferem. Sinalize a cobertura incompleta e peça ao responsável pelos dados que confira o B duplicado e a ausência de C antes de comparar o indicador.",
+          "label": "Veja como informar cobertura incompleta"
+        },
+        "es": {
+          "text": "Ejemplo ficticio: la fuente lista A, B, C y D, pero el panel muestra A, B, B y D. Ambos tienen cuatro filas, pero solo coinciden tres de los cuatro identificadores esperados. Señala que la cobertura está incompleta y pide a la persona responsable de los datos que revise el B duplicado y la ausencia de C antes de comparar el indicador.",
+          "label": "Consulta cómo informar de una cobertura incompleta"
+        },
+        "fr": {
+          "text": "Exemple fictif : la source liste A, B, C et D, mais le tableau de bord affiche A, B, B et D. Les deux listes ont quatre lignes, mais seuls trois des quatre identifiants attendus correspondent. Signalez que la couverture est incomplète et demandez à la personne responsable des données de vérifier le doublon B et l’absence de C avant de comparer l’indicateur.",
+          "label": "Voir comment signaler une couverture incomplète"
+        },
+        "de": {
+          "text": "Fiktives Beispiel: Die Quelle enthält A, B, C und D, die Übersicht zeigt aber A, B, B und D. Beide Listen haben vier Zeilen, doch nur drei der vier erwarteten IDs stimmen überein. Kennzeichnen Sie die Abdeckung als unvollständig und bitten Sie die zuständige Person, das doppelte B und das fehlende C vor dem Vergleich der Kennzahl zu prüfen.",
+          "label": "Unvollständige Abdeckung richtig angeben"
+        }
+      },
       "task": {
         "en": "Time the verification of a dashboard value against its source.",
         "pt": "Meça a conferência de um indicador do painel com a fonte dos dados.",
