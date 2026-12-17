@@ -1446,8 +1446,11 @@ class StartHereBrowserTests(unittest.TestCase):
         helper = "assets/preserve-catalog-resource-path.js"
         page.route(root + helper, lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         collection = "CATALOG-PRODUCTIVITY-REVIEW.html"
+        # Pages renders the tracked Markdown to .html. Serve its authored HTML
+        # headings in the offline browser rather than requiring a generated file.
+        collection_source = (ROOT / "CATALOG-PRODUCTIVITY-REVIEW.md").read_text(encoding="utf-8")
         page.route(root + collection, lambda route: route.fulfill(
-            path=ROOT / collection, content_type="text/html; charset=utf-8"))
+            body=collection_source, content_type="text/html; charset=utf-8"))
         for suffix, _ in LOCALES.values():
             name = f"catalog-navigation{suffix}.html"
             page.route(root + name, lambda route, *, path=ROOT / name: route.fulfill(
