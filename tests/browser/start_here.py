@@ -1349,6 +1349,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     target_suffix = "" if target_code == "en" else f"-{target_code}"
                     source = f"app-network-ai-customer-support-2026{source_suffix}.html{anchor}"
                     target = f"app-network-ai-customer-support-2026{target_suffix}.html{anchor}"
+                    # Start a document navigation even when the prior transition landed here.
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(ORIGIN + GUIDE_ROOT + source).status, 200)
                     nav = page.locator("nav.support-example-language")
                     expect(nav.locator("a")).to_have_count(4)
