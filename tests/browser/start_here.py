@@ -105,6 +105,27 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_a_to_z_showcases_open_the_local_directory_on_mobile_keyboard(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale in LOCALES:
+            code = "pt" if locale == "pt-BR" else locale
+            suffix = "" if code == "en" else f"-{code}"
+            source = f"app/network-complete-a-z-2026-showcase{suffix}.html"
+            destination = f"app/network-master-directory-2026{suffix}.html"
+            for name in (source, destination):
+                page.route(root + name, lambda route, *, file=ROOT / name:
+                           route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(root + source).status, 200)
+                links = page.locator(f'a[href="{root + destination}"][hreflang="{locale}"]')
+                expect(links).to_have_count(2)
+                links.first.press("Enter")
+                expect(page).to_have_url(root + destination)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", root + destination)
+
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

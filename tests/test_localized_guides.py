@@ -29,6 +29,21 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_a_to_z_showcases_keep_directory_links_in_the_current_language(self):
+        base = 'https://ziontechgroup.com/zion-app-network/app/'
+        for code, locale in (('en', 'en'), ('pt', 'pt-BR'), ('es', 'es'), ('fr', 'fr'), ('de', 'de')):
+            with self.subTest(locale=locale):
+                suffix = '' if code == 'en' else '-' + code
+                source = f'network-complete-a-z-2026-showcase{suffix}.html'
+                destination = f'network-master-directory-2026{suffix}.html'
+                showcase = Page((ROOT / 'app' / source).read_text(encoding='utf-8'))
+                directory = Page((ROOT / 'app' / destination).read_text(encoding='utf-8'))
+                self.assertEqual(showcase.find('html')[0]['lang'], locale)
+                self.assertEqual(directory.find('html')[0]['lang'], locale)
+                self.assertIn({'rel': 'canonical', 'href': base + destination}, directory.find('link'))
+                links = [a for a in showcase.find('a') if 'network-master-directory-2026' in a['href']]
+                self.assertEqual(links, [{'href': base + destination, 'hreflang': locale}] * 2)
+
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
