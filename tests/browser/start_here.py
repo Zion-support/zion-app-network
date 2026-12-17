@@ -1492,7 +1492,9 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", lang)
                 expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + lab)
                 expect(page.locator("#task-example")).to_be_focused()
-                expect(page.locator("#task-example h2")).to_be_in_viewport()
+                title = data["guide-ui"][code]["example"]
+                heading = page.locator("#task-example").get_by_role("heading", name=title, exact=True)
+                expect(heading).to_be_in_viewport()
 
     def test_spare_part_status_report_opens_the_local_visit_release_rule(self):
         import json
