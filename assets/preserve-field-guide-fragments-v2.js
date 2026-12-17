@@ -36,7 +36,7 @@
     documents: ['review-status'],
     'controlled-change': ['incident-evidence'],
     'review-handoff': ['define-request', 'prepare-quote'],
-    'representative-test': ['partial-verification'],
+    'representative-test': ['partial-verification', 'departure-example-title'],
     'sample-handoff': [
       'rack-access-evidence', 'scope-change-example', 'scope-change-title', 'scope-change-message',
     ],
