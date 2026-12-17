@@ -2212,6 +2212,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 backlink = source.name + '#acceptance-pending-example'
                 self.assertIn(backlink, [a['href'] for a in target.find('a')])
 
+    def test_site_photo_restriction_round_trips_to_the_local_completion_report(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else f"-{locale}"
+                source = f"field-documentation-readiness{suffix}.html"
+                target = f"field-service-completion-pack-2026{suffix}.html"
+                guide = (ROOT / source).read_text(encoding="utf-8")
+                report = (ROOT / target).read_text(encoding="utf-8")
+                for page, ident in ((guide, "photo-restriction"), (report, "report")):
+                    parsed = Page(page)
+                    self.assertEqual(parsed.find("html")[0]["lang"], lang)
+                    self.assertEqual([a.get("tabindex") for a in parsed.find("section")
+                                      if a.get("id") == ident], ["-1"])
+                block = guide.split('id="photo-restriction"', 1)[1].split("</section>", 1)[0]
+                self.assertIn("P-04", block)
+                self.assertEqual(Page(block).find("a"), [
+                    {"class": "photo-restriction-report", "href": target + "#report", "hreflang": lang}
+                ])
+                report_block = report.split('id="report"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(report_block).find("a")
+                                  if a.get("class") == "report-photo-restriction"],
+                                 [{"class": "report-photo-restriction",
+                                   "href": source + "#photo-restriction", "hreflang": lang}])
+
+
     def test_written_evidence_request_returns_to_the_local_closeout_checks(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
