@@ -115,7 +115,10 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const scriptName = isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=scope-change-fragments';
-      assert.ok(page.includes(`src="/zion-app-network/assets/${scriptName}" defer`));
+      const helpers = [...page.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag)
+        .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
+      assert.equal(helpers.length, 1);
+      assert.match(helpers[0], /\sdefer(?=\s|>)/);
       const sections = isSre ? ['controlled-change', 'incident-evidence']
         : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
