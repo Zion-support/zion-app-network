@@ -2722,7 +2722,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(fragment, 'report')
                 page = Page((ROOT / language['file']).read_text())
                 references = [a['href'] for a in page.find('a') if 'field-service-completion-pack-2026' in a.get('href', '')]
-                self.assertEqual(references, [href, href])
+                self.assertEqual(references, [href, href, path + '#representative-test'])
                 target = Page((ROOT / path.removeprefix('/zion-app-network/')).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], language['lang'])
                 self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == fragment], [fragment])
@@ -3393,6 +3393,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find("html")[0]["lang"], language)
                 self.assertEqual([h for h in target.find("h3") if h.get("id") == anchor],
                                  [{"id": anchor, "tabindex": "-1"}])
+
+    def test_network_home_points_to_the_same_language_load_test_example(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                home = "index.html" if locale == "en" else f"home-{locale}.html"
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else f"-{locale}"
+                lang = guides.UI[locale]["lang"]
+                target = f"field-service-completion-pack-2026{suffix}.html"
+                html = (ROOT / home).read_text(encoding="utf-8")
+                card = html.split('id="field-service-completion-pack"', 1)[1].split("</article>", 1)[0]
+                self.assertEqual(Page(card).find("a"), [
+                    {"href": f"/zion-app-network/{target}#report"},
+                    {"class": "representative-test-home-example",
+                     "href": f"/zion-app-network/{target}#representative-test", "hreflang": lang},
+                ])
+                self.assertEqual(html.count('class="representative-test-home-example"'), 1)
+                goal = Page((ROOT / target).read_text(encoding="utf-8"))
+                self.assertEqual(goal.find("html")[0]["lang"], lang)
+                self.assertEqual([section for section in goal.find("section")
+                                  if section.get("id") == "representative-test"],
+                                 [{"class": "card", "id": "representative-test", "tabindex": "-1",
+                                   "aria-labelledby": "representative-test-title"}])
 
     def test_network_home_opens_the_local_supplier_stock_reply(self):
         anchor = "equipment-purchase-lot"

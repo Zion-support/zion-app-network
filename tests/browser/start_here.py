@@ -688,6 +688,37 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#" + fragment)).to_be_focused()
 
+    def test_network_home_opens_the_local_load_test_example_at_both_viewports(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            name = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + name, lambda route, *, name=name: route.fulfill(path=ROOT / name))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    home = root if locale == "en" else root + f"home-{locale[:2]}.html"
+                    page.goto(home + "#field-service-completion-pack")
+                    card = page.locator("#field-service-completion-pack")
+                    target = f"field-service-completion-pack-2026{suffix}.html"
+                    expect(card.get_by_role("link")).to_have_count(2)
+                    expect(card.locator('a[href$="#report"]')).to_have_attribute(
+                        "href", GUIDE_ROOT + target + "#report")
+                    link = card.locator("a.representative-test-home-example")
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.scroll_into_view_if_needed()
+                    expect(link).to_be_in_viewport()
+                    self.assertTrue(link.evaluate(
+                        "(el) => { const rect = el.getBoundingClientRect(); "
+                        "return rect.left >= 0 && rect.right <= innerWidth; }"
+                    ))
+                    link.press("Enter")
+                    expect(page).to_have_url(root + target + "#representative-test")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#representative-test")).to_be_focused()
+                    expect(page.locator("#representative-test-title")).to_be_in_viewport()
+
     def test_storage_and_completion_language_switch_retain_both_worked_sections(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
