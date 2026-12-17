@@ -636,6 +636,31 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.get_by_role("heading", level=1)).to_be_visible()
 
+    def test_network_home_opens_the_local_supplier_reply_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                home_url = root if locale == "en" else root + f"home-{locale[:2]}.html"
+                target = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                page.route(root + target, lambda route, *, target=target: route.fulfill(path=ROOT / target))
+                page.goto(home_url)
+                card = page.locator("#field-quote-readiness-2026")
+                link = card.locator("a.supplier-stock-home-example")
+                expect(card.get_by_role("link")).to_have_count(2)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.scroll_into_view_if_needed()
+                expect(link).to_be_in_viewport()
+                self.assertTrue(link.evaluate(
+                    "(el) => { const r = el.getBoundingClientRect(); "
+                    "return r.left >= 0 && r.right <= innerWidth; }"
+                ))
+                link.press("Enter")
+                expect(page).to_have_url(root + target + "#equipment-purchase-lot")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#equipment-purchase-lot")).to_be_in_viewport()
+
     def test_visit_window_mobile_and_locale_navigation(self):
         page = self.page
         homes = {

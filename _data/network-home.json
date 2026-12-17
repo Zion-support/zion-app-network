@@ -112,7 +112,8 @@
       "sim_line": "/zion-app-network/app-network-batch59-sept27.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026.html",
       "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example",
-      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026.html#support-handoff-worked-example"
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-purchase-lot"
     },
     "pt": {
       "home": "/pt/",
@@ -163,7 +164,8 @@
       "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html",
       "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example",
-      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-handoff-worked-example"
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-purchase-lot"
     },
     "es": {
       "home": "/es/",
@@ -214,7 +216,8 @@
       "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-es.html",
       "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example",
-      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-handoff-worked-example"
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-purchase-lot"
     },
     "fr": {
       "home": "/fr/",
@@ -265,7 +268,8 @@
       "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-fr.html",
       "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example",
-      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-handoff-worked-example"
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-purchase-lot"
     },
     "de": {
       "home": "/de/",
@@ -316,7 +320,8 @@
       "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-de.html",
       "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example",
-      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-handoff-worked-example"
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-purchase-lot"
     }
   },
   "locales": {
@@ -466,7 +471,12 @@
           "route": "field_quote",
           "title": "Field quote preparation",
           "description": "List supplier and labor costs, travel, freight, local taxes and import charges separately, with currency, validity and exclusions. Confirm the cost evidence before requesting a formal quote. Example: for existing CAT6 links, request per-link results, a technical report, the certifier model and calibration status, and a visual rack inspection. Quote installation, relocation or repair separately.",
-          "label": "Prepare the quote inputs"
+          "label": "Prepare the quote inputs",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "Four of six available? Copy the supplier reply",
+            "class": "supplier-stock-home-example"
+          }
         },
         {
           "id": "operations-reliability-2026",
@@ -804,7 +814,12 @@
           "route": "field_quote",
           "title": "Preparação de cotação de campo",
           "description": "Discrimine custos de fornecedor e mão de obra, viagens, frete, tributos locais e importação, com moeda, validade e exclusões. Confirme as evidências dos custos antes de solicitar a cotação formal. Exemplo: para enlaces CAT6 existentes, solicite resultados por enlace, laudo técnico, modelo e situação da calibração do certificador, além de inspeção visual do rack. Cote instalação, remanejamento ou reparo separadamente.",
-          "label": "Preparar os dados da cotação"
+          "label": "Preparar os dados da cotação",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "Quatro de seis disponíveis? Copie a resposta ao fornecedor",
+            "class": "supplier-stock-home-example"
+          }
         },
         {
           "id": "operations-reliability-2026",
@@ -1142,7 +1157,12 @@
           "route": "field_quote",
           "title": "Preparación de presupuesto de campo",
           "description": "Desglose los costos del proveedor y de mano de obra, viajes, transporte, impuestos locales e importación, con moneda, vigencia y exclusiones. Confirme las evidencias de costos antes de solicitar una cotización formal. Ejemplo: para enlaces CAT6 existentes, solicite resultados por enlace, informe técnico, modelo y estado de calibración del certificador, además de una inspección visual del rack. Presupueste instalación, reorganización o reparación por separado.",
-          "label": "Preparar los datos del presupuesto"
+          "label": "Preparar los datos del presupuesto",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "¿Hay cuatro de seis disponibles? Copia la respuesta al proveedor",
+            "class": "supplier-stock-home-example"
+          }
         },
         {
           "id": "operations-reliability-2026",
@@ -1480,7 +1500,12 @@
           "route": "field_quote",
           "title": "Préparation d’un devis d’intervention",
           "description": "Détaillez séparément les coûts du fournisseur et de main-d’œuvre, les déplacements, le transport, les taxes locales et les frais d’importation, avec devise, validité et exclusions. Vérifiez les justificatifs avant de demander un devis formel. Exemple : pour des liaisons CAT6 existantes, demandez les résultats par liaison, un rapport technique, le modèle et l’état d’étalonnage du testeur de certification, ainsi qu’une inspection visuelle de la baie. Chiffrez séparément toute installation, réorganisation ou réparation.",
-          "label": "Préparer les éléments du devis"
+          "label": "Préparer les éléments du devis",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "Quatre sur six disponibles ? Copiez la réponse au fournisseur",
+            "class": "supplier-stock-home-example"
+          }
         },
         {
           "id": "operations-reliability-2026",
@@ -1818,7 +1843,12 @@
           "route": "field_quote",
           "title": "Vorbereitung eines Serviceangebots",
           "description": "Führen Sie Lieferanten- und Arbeitskosten, Reisen, Fracht, lokale Steuern und Einfuhrkosten getrennt auf, einschließlich Währung, Gültigkeit und Ausschlüssen. Prüfen Sie die Kostennachweise, bevor Sie ein verbindliches Angebot anfordern. Beispiel: Fordern Sie für vorhandene CAT6-Strecken Einzelergebnisse, einen Prüfbericht, Modell und Kalibrierstatus des Zertifizierungsgeräts sowie eine Sichtprüfung des Racks an. Lassen Sie Installation, Umbauten oder Reparatur separat anbieten.",
-          "label": "Angebotsgrundlagen vorbereiten"
+          "label": "Angebotsgrundlagen vorbereiten",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "Vier von sechs verfügbar? Antwort an den Lieferanten kopieren",
+            "class": "supplier-stock-home-example"
+          }
         },
         {
           "id": "operations-reliability-2026",
