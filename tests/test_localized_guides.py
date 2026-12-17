@@ -82,6 +82,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn({'href': score, 'hreflang': locale}, page.find('a'))
                 self.assertNotIn('https://ziontechgroup.com/sales-leadgen/', source)
                 self.assertNotIn('https://github.com/Zion-support/zion-sales-leadgen', source)
+                self.assertIn({'id': 'manual-triage-scope'}, page.find('p'))
+                descriptions = {a['name']: a['content'] for a in page.find('meta')
+                                if a.get('name') == 'description'}
+                self.assertEqual([a['content'] for a in page.find('meta')
+                                  if a.get('property') == 'og:description'], [descriptions['description']])
+                self.assertIn('Lead Score Copilot', descriptions['description'])
+                limits = {
+                    'en': 'does not read your inbox, send messages, or write to a CRM',
+                    'pt': 'não acessa sua caixa de entrada, não envia mensagens e não grava dados no CRM',
+                    'es': 'no lee su bandeja de entrada, no envía mensajes ni registra datos en el CRM',
+                    'fr': 'n’accède pas à votre messagerie, n’envoie aucun message et n’écrit rien dans un CRM',
+                    'de': 'liest keine E-Mails, versendet keine Nachrichten und schreibt nichts ins CRM',
+                }
+                self.assertIn(limits[code], source)
+                self.assertNotIn('HubSpot', source)
+                self.assertNotIn('commercial@ziontechgroup.com', source)
+                self.assertEqual([a['href'] for a in page.find('a') if a.get('class') == 'cta green'],
+                                 ['https://ziontechgroup.com/discovery/'])
 
     def test_featured_showcases_open_the_same_language_free_discovery(self):
         families = ("governance-trust", "saas-optimization", "operations-diagnostic")
