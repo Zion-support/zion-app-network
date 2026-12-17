@@ -1260,7 +1260,34 @@
       "number": 60,
       "path": "line",
       "prev": "quality-vision-inspector",
-      "next": "production-schedule-ai"
+      "next": "production-schedule-ai",
+      "releaseHandoff": {
+        "en": {
+          "note": "Fictional example: both readings cover 15 minutes, but the line was stopped in the morning and running under load in the afternoon. Mark the comparison as inconclusive. Ask the equipment owner for a baseline from the same sensor under a comparable load; the readings alone do not confirm a fault.",
+          "label": "Open the pre-work evidence checklist",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#before-work"
+        },
+        "pt": {
+          "note": "Exemplo fictício: as duas leituras cobrem 15 minutos, mas a linha estava parada de manhã e operava sob carga à tarde. Registre a comparação como inconclusiva. Peça à pessoa responsável pelo equipamento uma referência do mesmo sensor em condição de carga comparável. As leituras, por si só, não confirmam falha.",
+          "label": "Abrir o checklist de evidências antes do trabalho",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#before-work"
+        },
+        "es": {
+          "note": "Ejemplo ficticio: ambas lecturas abarcan 15 minutos, pero la línea estaba parada por la mañana y funcionaba bajo carga por la tarde. Registra la comparación como no concluyente. Pide al responsable del equipo una referencia del mismo sensor con una carga comparable. Las lecturas por sí solas no confirman una avería.",
+          "label": "Abrir la lista de evidencias previas al trabajo",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#before-work"
+        },
+        "fr": {
+          "note": "Exemple fictif : les deux relevés couvrent 15 minutes, mais la ligne était à l’arrêt le matin et fonctionnait en charge l’après-midi. Notez que la comparaison ne permet pas de conclure. Demandez au responsable de l’équipement une mesure de référence du même capteur sous une charge comparable. Les relevés seuls ne confirment pas une panne.",
+          "label": "Ouvrir la liste des preuves à réunir avant l’intervention",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#before-work"
+        },
+        "de": {
+          "note": "Fiktives Beispiel: Beide Messungen umfassen 15 Minuten. Morgens stand die Anlage still, nachmittags lief sie unter Last. Halten Sie fest, dass der Vergleich keine eindeutige Aussage zulässt. Bitten Sie die für die Anlage verantwortliche Person um einen Referenzwert desselben Sensors bei vergleichbarer Last. Die Messwerte allein bestätigen keine Störung.",
+          "label": "Checkliste für Nachweise vor dem Einsatz öffnen",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#before-work"
+        }
+      }
     },
     "production-schedule-ai": {
       "titles": {
