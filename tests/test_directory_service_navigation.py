@@ -36,7 +36,10 @@ class DirectoryTests(unittest.TestCase):
             d=Document(self.render(page)); self.assertEqual(len(d.attrs('main')),1);self.assertEqual(len(d.attrs('h1')),1)
     def test_language_links_and_current_marker(self):
         for page in self.pages.values():
-            d=Document(self.render(page));links=[a for a in d.attrs('a') if 'hreflang' in a]
+            html = self.render(page)
+            language_bar = html.split('<nav class="langbar"', 1)[1].split('</nav>', 1)[0]
+            links = Document(language_bar).attrs('a')
+            self.assertEqual(len(links), 5)
             self.assertEqual({a['lang'] for a in links},{'en','pt-BR','es','fr','de'})
             self.assertTrue(all(a['lang']==a['hreflang'] for a in links))
             current=[a for a in links if a.get('aria-current')=='page'];self.assertEqual(len(current),1);self.assertEqual(current[0]['lang'],page['lang'])
