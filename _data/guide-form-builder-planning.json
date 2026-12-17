@@ -215,7 +215,11 @@
         },
         {
           "title": "Check the handoff",
-          "body": "In the test queue, check four cases: complete R-01, incomplete R-02, an identical repeat of R-01, and R-01 with a changed quantity."
+          "body": "In the test queue, check four cases: complete R-01, incomplete R-02, an identical repeat of R-01, and R-01 with a changed quantity. Before connecting a live queue, name the reviewer, keep the test evidence and agree when to stop.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-privacy-title",
+            "label": "Review the pilot privacy and acceptance checklist"
+          }
         }
       ],
       "example": {
@@ -431,7 +435,11 @@
         },
         {
           "title": "Teste o encaminhamento",
-          "body": "Na fila de teste, verifique quatro casos: R-01 completo, R-02 incompleto, repetição idêntica do R-01 e R-01 com quantidade alterada."
+          "body": "Na fila de teste, verifique quatro casos: R-01 completo, R-02 incompleto, repetição idêntica do R-01 e R-01 com quantidade alterada. Antes de conectar uma fila real, defina quem revisa, guarde as evidências do teste e combine quando interromper.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-privacy-title",
+            "label": "Conferir a checklist de privacidade e aceite do piloto"
+          }
         }
       ],
       "example": {
@@ -647,7 +655,11 @@
         },
         {
           "title": "Prueba la derivación",
-          "body": "En la cola de pruebas, comprueba cuatro casos: R-01 completo, R-02 incompleto, repetición idéntica de R-01 y R-01 con un cambio de cantidad."
+          "body": "En la cola de pruebas, comprueba cuatro casos: R-01 completo, R-02 incompleto, repetición idéntica de R-01 y R-01 con un cambio de cantidad. Antes de conectar una cola real, asigna a la persona revisora, conserva las evidencias de la prueba y acuerda cuándo detenerla.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-privacy-title",
+            "label": "Consultar la lista de privacidad y aceptación del piloto"
+          }
         }
       ],
       "example": {
@@ -863,7 +875,11 @@
         },
         {
           "title": "Tester la transmission",
-          "body": "Dans la file de test, vérifiez quatre cas : R-01 complet, R-02 incomplet, un doublon à l’identique de R-01 et R-01 avec une quantité modifiée."
+          "body": "Dans la file de test, vérifiez quatre cas : R-01 complet, R-02 incomplet, un doublon à l’identique de R-01 et R-01 avec une quantité modifiée. Avant de connecter une file réelle, désignez la personne chargée de la revue, gardez les preuves du test et convenez du moment où l’arrêter.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-privacy-title",
+            "label": "Consulter la liste de contrôle de confidentialité et de validation du pilote"
+          }
         }
       ],
       "example": {
@@ -1079,7 +1095,11 @@
         },
         {
           "title": "Übergabe testen",
-          "body": "Prüfen Sie in der Testwarteschlange vier Fälle: R-01 vollständig, R-02 unvollständig, R-01 unverändert erneut und R-01 mit geänderter Menge."
+          "body": "Prüfen Sie in der Testwarteschlange vier Fälle: R-01 vollständig, R-02 unvollständig, R-01 unverändert erneut und R-01 mit geänderter Menge. Benennen Sie vor der Anbindung einer produktiven Warteschlange die prüfende Person, bewahren Sie Testnachweise auf und vereinbaren Sie, wann der Test abgebrochen wird.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-privacy-title",
+            "label": "Checkliste zu Datenschutz und Pilotabnahme prüfen"
+          }
         }
       ],
       "example": {
