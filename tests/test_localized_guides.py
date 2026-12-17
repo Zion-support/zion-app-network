@@ -5074,10 +5074,12 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
                     {'href': href, 'hreflang': lang},
                     {'href': return_guide + '#verify-return', 'hreflang': lang},
+                    {'href': return_guide + '#split-custody', 'hreflang': lang},
                 ])
                 verification = (ROOT / return_guide).read_text(encoding='utf-8')
                 self.assertEqual(Page(verification).find('html')[0]['lang'], lang)
                 self.assertEqual(sum(s.get('id') == 'verify-return' for s in Page(verification).find('section')), 1)
+                self.assertEqual(sum(s.get('id') == 'split-custody' for s in Page(verification).find('section')), 1)
                 verification_example = verification.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
                 self.assertIn({'href': '/zion-app-network/' + source_name + '#equipment-destination-example',
                                'hreflang': lang}, Page(verification_example).find('a'))
