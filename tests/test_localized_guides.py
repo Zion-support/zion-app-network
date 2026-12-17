@@ -641,10 +641,19 @@ class LocalizedGuideTests(unittest.TestCase):
         self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
         case = layout.split("{% elsif pair[0] == 'window' %}", 1)[1].split("\n{% elsif", 1)[0]
         self.assertIn("{{ story.result[c] | escape }}", case)
+        self.assertIn('class="late-part-field-intake"', case)
+        self.assertIn('app/network-field-service-showcase{{ field_intake_suffix }}.html#service-intake" hreflang="{{ ui.lang }}"', case)
+        self.assertIn("assign field_intake_suffix = '-pt-br'", case)
+        self.assertIn("{{ story.intakeReturnLabel[c] | escape }}", case)
         data = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["window"]
+        self.assertEqual(set(data["intakeReturnLabel"]), set(guides.LOCALES))
+        self.assertEqual(len(set(data["intakeReturnLabel"].values())), len(guides.LOCALES))
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 source = (ROOT / guides.local_path(model, locale)).read_text(encoding="utf-8")
+                targets = [a for a in Page(source).find("section") if a.get("id") == "service-intake"]
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0].get("tabindex"), "-1")
                 intake = source.split('id="service-intake"', 1)[1].split("</section>", 1)[0]
                 decisions = source.split('id="field-resources"', 1)[1].split("</section>", 1)[0]
                 href = f"/zion-app-network/cases-{locale}.html#window"
