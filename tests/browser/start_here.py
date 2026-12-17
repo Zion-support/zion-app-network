@@ -1009,6 +1009,40 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#v0")).to_have_value("120")
                 expect(page.locator("#calculator output")).to_contain_text("125")
 
+    def test_govtech_inspection_keeps_the_field_report_example_in_focus_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(base + helper + "?v=field-report-handoff", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        locales = list(LOCALES)
+        for index, (locale, (suffix, _)) in enumerate(LOCALES.items()):
+            other = locales[(index + 1) % len(locales)]
+            target_suffix = LOCALES[other][0]
+            showcase = f"app-network-batch79-oct05{suffix}.html"
+            guide = f"field-documentation-readiness{suffix}.html"
+            destination = f"field-documentation-readiness{target_suffix}.html"
+            page.route(base + showcase, lambda route, *, path=ROOT / showcase:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            with self.subTest(locale=locale, target=other):
+                self.assertEqual(page.goto(base + showcase + "#operations").status, 200)
+                fragment = "#report-handoff-example"
+                case_link = page.locator(f'#operations a[href="{base}{guide}{fragment}"]')
+                expect(case_link).to_have_attribute("hreflang", locale)
+                case_link.press("Enter")
+                expect(page).to_have_url(base + guide + fragment)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(fragment)).to_be_focused()
+                lang_link = page.locator(f'nav.lang a[lang="{other}"]')
+                expect(lang_link).to_have_attribute("href", destination + fragment)
+                lang_link.press("Enter")
+                expect(page).to_have_url(base + destination + fragment)
+                expect(page.locator("html")).to_have_attribute("lang", other)
+                expect(page.locator(fragment)).to_be_focused()
+                page.goto(base + destination + "#pedido-titulo")
+                expect(page.locator(f'nav.lang a[lang="{locale}"]')).to_have_attribute("href", guide)
+
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
