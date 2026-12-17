@@ -108,10 +108,16 @@ def render(guide, locale, guides):
             nearby = link(related["href"], related["label"], f' hreflang="{esc(u["lang"])}"') if related else ""
             cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{nearby}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
-        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('service-request', 'review-handoff'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources')} else ''
+        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('service-request', 'review-handoff'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources')} else ''
         if guide['id'] == 'catalog-navigation' and section['id'] == f'resource-path-{locale}':
             focus = ' tabindex="-1"'
-        sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}<div class="grid">{"".join(cards)}</div></section>')
+        return_action = ''
+        if destination := section.get('returnLink'):
+            return_action = '<p>' + link(
+                destination['href'], destination['label'],
+                f' hreflang="{esc(u["lang"])}" data-guide-section-return',
+            ) + '</p>'
+        sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}{return_action}<div class="grid">{"".join(cards)}</div></section>')
     def render_step(step):
         resource = step.get('link')
         action = ''

@@ -16,6 +16,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08.html#stock-availability-card",
+            "label": "Return to the stock availability card"
+          },
           "title": "Hold mismatched returns for review",
           "intro": "Keep the device out of available stock while the assigned reviewer checks the return order and device identification. Record the reason for the hold and the reviewer’s decision.",
           "resources": [
@@ -207,6 +211,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08-pt.html#stock-availability-card",
+            "label": "Voltar ao cartão sobre disponibilidade de estoque"
+          },
           "title": "Mantenha devoluções divergentes em revisão",
           "intro": "Mantenha o equipamento indisponível enquanto o responsável confere a ordem de devolução e a identificação do ativo. Registre o motivo do bloqueio e a decisão tomada.",
           "resources": [
@@ -398,6 +406,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08-es.html#stock-availability-card",
+            "label": "Volver a la tarjeta sobre disponibilidad de existencias"
+          },
           "title": "Bloquea las devoluciones con discrepancias",
           "intro": "Mantén el equipo fuera del inventario disponible mientras la persona responsable verifica la orden de devolución y la identificación del activo. Documenta el motivo del bloqueo y su decisión.",
           "resources": [
@@ -589,6 +601,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08-fr.html#stock-availability-card",
+            "label": "Revenir à la fiche sur la disponibilité du stock"
+          },
           "title": "Bloquer les retours présentant un écart",
           "intro": "Gardez l’appareil hors du stock disponible pendant que le responsable vérifie l’ordre de retour et l’identité de l’actif. Consignez le motif du blocage et la décision prise.",
           "resources": [
@@ -780,6 +796,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08-de.html#stock-availability-card",
+            "label": "Zurück zur Karte zur Bestandsverfügbarkeit"
+          },
           "title": "Rückgaben bei Abweichungen sperren",
           "intro": "Halten Sie das Gerät aus dem verfügbaren Bestand heraus, während die zuständige Person den Rückgabeauftrag und die Geräteidentität prüft. Dokumentieren Sie den Grund der Sperre und die Entscheidung.",
           "resources": [

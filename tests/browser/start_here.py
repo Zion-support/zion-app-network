@@ -272,6 +272,39 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator(f"section#{target}")).to_be_focused()
                     expect(page.locator("html")).to_have_attribute("lang", locale)
 
+    def test_stock_availability_and_return_hold_round_trip_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                showcase_suffix = "-pt" if locale == "pt-BR" else suffix
+                showcase = f"app-network-batch99-oct08{showcase_suffix}.html"
+                guide = f"asset-return-verification-guide{suffix}.html"
+                for name in (showcase, guide):
+                    page.route(root + name, lambda route, *, path=ROOT / name:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                stock = "#stock-availability-card"
+                example = "#verify-return"
+                self.assertEqual(page.goto(root + showcase + stock).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                card = page.locator(stock)
+                forward = card.locator('a[href$="#verify-return"]')
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.press("Enter")
+                expect(page).to_have_url(root + guide + example)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                section = page.locator(example)
+                expect(section).to_be_focused()
+                expect(section.locator("h2")).to_be_in_viewport()
+                back = section.locator("[data-guide-section-return]")
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(root + showcase + stock)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(card).to_be_focused()
+                expect(card.locator("h3")).to_be_in_viewport()
+
     def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
