@@ -29,6 +29,21 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_completion_report_returns_to_the_local_directory_service_planning_section(self):
+        for locale, suffix, lang in (('en', '', 'en'), ('pt', '-pt-br', 'pt-BR'), ('es', '-es', 'es'),
+                                     ('fr', '-fr', 'fr'), ('de', '-de', 'de')):
+            with self.subTest(locale=locale):
+                filename = f'field-service-completion-pack-2026{suffix}.html'
+                page = (ROOT / filename).read_text(encoding='utf-8')
+                section = page.split('<section id="report"', 1)[1].split('</section>', 1)[0]
+                href = f'/zion-app-network/directory-{locale}.html#service-planning-title'
+                links = Page(section).find('a')
+                self.assertEqual([a for a in links if a.get('href') == href], [{'href': href, 'hreflang': lang}])
+                self.assertEqual(links[-1], {'href': href, 'hreflang': lang})
+                self.assertIn({'href': '#partial-verification'}, links)
+                directory = (ROOT / f'directory-{locale}.html').read_text(encoding='utf-8')
+                self.assertIn(f'/zion-app-network/{filename}#report', directory)
+
     def test_completion_report_links_to_the_local_planned_access_and_extra_wait_example(self):
         base = 'https://ziontechgroup.com/zion-app-network/'
         for suffix, locale in (('', 'en'), ('-pt-br', 'pt-BR'), ('-es', 'es'), ('-fr', 'fr'), ('-de', 'de')):

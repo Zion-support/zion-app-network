@@ -1530,6 +1530,56 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#reports")).to_be_focused()
                 expect(page.locator("#reports")).to_be_in_viewport()
 
+    def test_directory_and_completion_report_have_a_local_mobile_keyboard_round_trip(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                filename = f"directory-{locale[:2]}.html"
+                data = yaml.safe_load((ROOT / filename).read_text().split("---")[1])
+                directory_html = template.render(page=data, site=site)
+                directory = ORIGIN + GUIDE_ROOT + filename
+                report_name = f"field-service-completion-pack-2026{suffix}.html"
+                report = ORIGIN + GUIDE_ROOT + report_name
+                page.route(directory, lambda route, *, body=directory_html:
+                           route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+                page.route(report, lambda route, *, path=ROOT / report_name:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                self.assertEqual(page.goto(directory + "#service-planning-title").status, 200)
+                expect(page.locator("#service-planning-title")).to_be_focused()
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                planning = page.locator('section[aria-labelledby="service-planning-title"]')
+                planning.locator(f'a[href="{GUIDE_ROOT + report_name}#report"]').press("Enter")
+                expect(page).to_have_url(report + "#report")
+                expect(page.locator("#report")).to_be_focused()
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                back = page.locator(f'#report a[href="{GUIDE_ROOT + filename}#service-planning-title"]')
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(directory + "#service-planning-title")
+                expect(page.locator("#service-planning-title")).to_be_focused()
+                expect(page.locator("#service-planning-title")).to_be_in_viewport()
+
+                checklist_name = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                checklist = ORIGIN + GUIDE_ROOT + checklist_name
+                planning.locator(f'a[href="{GUIDE_ROOT + checklist_name}#before-work"]').press("Enter")
+                expect(page).to_have_url(checklist + "#before-work")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#before-work")).to_be_focused()
+                expect(page.locator("#before-work")).to_be_in_viewport()
+                back = page.locator(f'.card:has(#before-work) a[href="{GUIDE_ROOT + filename}#service-planning-title"]')
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(directory + "#service-planning-title")
+                expect(page.locator("#service-planning-title")).to_be_focused()
+
     def test_directory_field_documentation_round_trip_at_390px(self):
         import json
         from liquid import Environment
