@@ -29,6 +29,22 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_completion_report_links_to_the_local_planned_access_and_extra_wait_example(self):
+        base = 'https://ziontechgroup.com/zion-app-network/'
+        for suffix, locale in (('', 'en'), ('-pt-br', 'pt-BR'), ('-es', 'es'), ('-fr', 'fr'), ('-de', 'de')):
+            with self.subTest(locale=locale):
+                completion = (ROOT / f'field-service-completion-pack-2026{suffix}.html').read_text(encoding='utf-8')
+                target = f'field-quote-readiness-2026{suffix}.html'
+                section = completion.split('<section id="report"', 1)[1].split('</section>', 1)[0]
+                self.assertIn({'href': target + '#quote-fixed-and-extra', 'hreflang': locale},
+                              Page(section).find('a'))
+                self.assertEqual(section.count('#quote-fixed-and-extra'), 1)
+                self.assertIn({'href': '#partial-verification'}, Page(section).find('a'))
+                quote = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(quote.find('html')[0]['lang'], locale)
+                self.assertIn({'rel': 'canonical', 'href': base + target}, quote.find('link'))
+                self.assertTrue(any(a.get('id') == 'quote-fixed-and-extra' for a in quote.find('article')))
+
     def test_catalog_field_report_card_links_directly_to_partial_verification_in_the_same_language(self):
         base = 'https://ziontechgroup.com/zion-app-network/'
         for locale, suffix, lang in (('en', '', 'en'), ('pt', '-pt-br', 'pt-BR'), ('es', '-es', 'es'),

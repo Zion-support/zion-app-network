@@ -105,6 +105,26 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_completion_report_opens_local_planned_access_example_with_mobile_keyboard(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            report_name = f"field-service-completion-pack-2026{suffix}.html"
+            quote_name = f"field-quote-readiness-2026{suffix}.html"
+            for name in (report_name, quote_name):
+                page.route(root + name, lambda route, *, path=ROOT / name:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(root + report_name + "#report").status, 200)
+                link = page.locator(f'#report a[href="{quote_name}#quote-fixed-and-extra"]')
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                link.press("Enter")
+                expect(page).to_have_url(root + quote_name + "#quote-fixed-and-extra")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#quote-fixed-and-extra-title")).to_be_in_viewport()
+
     def test_catalog_field_report_card_opens_partial_verification_with_mobile_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
