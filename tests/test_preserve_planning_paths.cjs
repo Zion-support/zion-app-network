@@ -96,6 +96,7 @@ const fieldGuideCases = [
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
   ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-title'],
+  ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
@@ -110,10 +111,16 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.ok(original.every((href) => !href.includes('#')));
       const isPilot = family === 'app-to-pilot-paths-2026';
       const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
-      const scriptName = isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
+      const isSre = family === 'app-network-batch57-sept27';
+      const scriptName = isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
+        : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=scope-change-fragments';
-      assert.ok(page.includes(`src="/zion-app-network/assets/${scriptName}" defer`));
-      const sections = isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
+      const helpers = [...page.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag)
+        .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
+      assert.equal(helpers.length, 1);
+      assert.match(helpers[0], /\sdefer(?=\s|>)/);
+      const sections = isSre ? ['controlled-change', 'incident-evidence']
+        : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
       for (const id of available) {
         const targets = page.match(new RegExp(`<[a-z][^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
@@ -173,7 +180,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
           handlers.get('pageshow')();
           assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
         }
-        const missing = isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
+        const missing = isSre ? 'incident-evidence'
+          : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
         window.location.hash = '#' + missing;
         available.delete(missing);
         handlers.get('pageshow')();

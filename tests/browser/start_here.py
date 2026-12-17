@@ -1227,6 +1227,41 @@ class StartHereBrowserTests(unittest.TestCase):
         expect(page.locator('nav[data-field-guide-fragment] a[hreflang="pt-BR"]')).to_have_attribute(
             "href", "field-service-completion-pack-2026-pt-br.html")
 
+    def test_catalog_incident_evidence_preserves_keyboard_position_in_the_next_locale(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=incident-evidence", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
+        for suffix, _ in LOCALES.values():
+            for family in ("catalog-navigation", "app-network-batch57-sept27"):
+                name = f"{family}{suffix}.html"
+                page.route(root + name, lambda route, *, source=ROOT / name:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+        langs = list(LOCALES)
+        for locale, dest in zip(langs, langs[1:] + langs[:1]):
+            with self.subTest(locale=locale, translated=dest):
+                suffix, translated = LOCALES[locale][0], LOCALES[dest][0]
+                path = f"app-network-batch57-sept27{suffix}.html"
+                localized = f"app-network-batch57-sept27{translated}.html"
+                key = "operational-planning-" + locale.split("-")[0]
+                self.assertEqual(page.goto(root + f"catalog-navigation{suffix}.html#" + key).status, 200)
+                section = "#incident-evidence"
+                forward = page.locator(f'#{key} a[href$="{path}{section}"]')
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.press("Enter")
+                expect(page).to_have_url(root + path + section)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator(section)).to_be_focused()
+                switch = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{dest}"]')
+                expect(switch).to_have_attribute("href", GUIDE_ROOT + localized + section)
+                switch.press("Enter")
+                expect(page).to_have_url(root + localized + section)
+                expect(page.locator("html")).to_have_attribute("lang", dest)
+                expect(page.locator(section)).to_be_focused()
+                expect(page.locator(section + "-title")).to_be_in_viewport()
+
     def test_home_change_guide_switches_locale_without_losing_change_rules(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -1235,7 +1270,7 @@ class StartHereBrowserTests(unittest.TestCase):
             page.route(root + filename, lambda route, *, path=ROOT / filename:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=controlled-change", lambda route:
+        page.route(root + helper + "?v=incident-evidence", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
         locales = list(LOCALES)
         for width, height in ((390, 640), (1366, 768)):

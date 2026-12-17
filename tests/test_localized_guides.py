@@ -4751,7 +4751,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 elif model['id'] in {'storage-maintenance', 'reliability-sre', 'service-request'}:
                     fragment, version = {
                         'storage-maintenance': ('client-review', 'storage-review'),
-                        'reliability-sre': ('controlled-change', 'controlled-change'),
+                        'reliability-sre': ('controlled-change', 'incident-evidence'),
                         'service-request': ('review-handoff', 'service-request'),
                     }[model['id']]
                     self.assertEqual(scripts, [
