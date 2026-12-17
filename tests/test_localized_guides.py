@@ -4805,6 +4805,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-app-network/{report_path}#report", "hreflang": language},
                     {"href": f"/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#review-handoff",
                      "hreflang": language},
+                    {"href": f"/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-destination-example",
+                     "hreflang": language},
                 ])
                 move = next(g for g in self.models if g["id"] == "service-request")
                 move_block = guides.render(move, locale, self.models).split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
