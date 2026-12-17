@@ -59,6 +59,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(quote.find('html')[0]['lang'], locale)
                 self.assertIn({'rel': 'canonical', 'href': base + target}, quote.find('link'))
                 self.assertTrue(any(a.get('id') == 'quote-fixed-and-extra' for a in quote.find('article')))
+                example = (ROOT / target).read_text(encoding='utf-8').split('<article id="quote-fixed-and-extra"', 1)[1].split('</article>', 1)[0]
+                return_href = f'field-service-completion-pack-2026{suffix}.html#report'
+                self.assertEqual([a for a in Page(example).find('a') if a.get('href') == return_href],
+                                 [{'href': return_href, 'hreflang': locale}])
+                self.assertTrue(any(a.get('id') == 'report' and a.get('tabindex') == '-1'
+                                    for a in Page(completion).find('section')))
 
     def test_catalog_field_report_card_links_directly_to_partial_verification_in_the_same_language(self):
         base = 'https://ziontechgroup.com/zion-app-network/'
@@ -3294,6 +3300,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example',
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': itinerary, 'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#report',
+                     'hreflang': guides.UI[locale]['lang']},
                 ])
                 planner = Page((ROOT / planner_file).read_text(encoding='utf-8'))
                 self.assertEqual(planner.find('html')[0]['lang'], guides.UI[locale]['lang'])
