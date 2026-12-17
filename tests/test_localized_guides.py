@@ -3092,10 +3092,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 links = Page(sample).find('a')
                 section_id = f'resource-path-{locale}'
                 expected = guides.route(catalog, locale) + '#' + section_id
-                self.assertEqual(len(links), 2)
+                self.assertEqual(len(links), 3)
                 self.assertEqual(links[0], {'href': expected, 'hreflang': guides.UI[locale]['lang']})
-                self.assertTrue(links[1]['href'].endswith('CATALOG-MINING.md'))
-                self.assertEqual(links[1]['hreflang'], 'en')
+                suffix = '' if locale == 'en' else '-' + locale
+                filename = f'app-network-ai-data-analytics-2026{suffix}.html'
+                lang = guides.UI[locale]['lang']
+                self.assertEqual(links[1], {'href': '/zion-app-network/' + filename + '#metric-coverage', 'hreflang': lang})
+                self.assertTrue(links[2]['href'].endswith('CATALOG-MINING.md'))
+                self.assertEqual(links[2]['hreflang'], 'en')
+                analytics = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(analytics.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('tabindex') for h in analytics.find('h4') if h.get('id') == 'metric-coverage'], ['-1'])
+                self.assertEqual([a for a in analytics.find('a') if 'data-sample-coverage-guide' in a],
+                                 [{'href': guides.route(mining, locale) + '#sample-coverage',
+                                   'hreflang': lang, 'data-sample-coverage-guide': None}])
                 catalog_html = guides.render(catalog, locale, self.models)
                 section = catalog_html.split(f'id="{section_id}"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(guides.route(mining, locale) + '#sample-coverage',
