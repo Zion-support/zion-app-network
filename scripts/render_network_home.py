@@ -53,13 +53,16 @@ def render(data: dict, language: dict) -> str:
 
     def resource_card(item: dict) -> str:
         heading_id = item.get("heading_id", item["id"] + "-heading")
+        # The urgent datacenter path jumps directly to this card. Let the native
+        # fragment focus its named destination without adding a normal tab stop.
+        focus = ' tabindex="-1"' if item["id"] == "field-quote-readiness-2026" else ""
         example = item.get("related_example")
         related = (
             link(example["route"], example["label"], example.get("class", "support-handoff-home-example"), language["lang"])
             if example else ""
         )
         return (
-            f'<article class="card resource-card" id="{esc(item["id"])}" '
+            f'<article class="card resource-card" id="{esc(item["id"])}"{focus} '
             f'aria-labelledby="{esc(heading_id)}">'
             f'<h3 id="{esc(heading_id)}">{esc(item["title"])}</h3>'
             f'<p>{esc(item["description"])}</p>'
@@ -164,7 +167,7 @@ def render(data: dict, language: dict) -> str:
 <section class="section" id="app-network-start-here-2026" aria-labelledby="app-network-start-here-heading">
 <div class="section-heading"><p class="eyebrow">{esc(copy['paths_eyebrow'])}</p><h2 id="app-network-start-here-heading">{esc(copy['paths_title'])}</h2><p class="section-intro">{esc(copy['paths_intro'])}</p></div>
 <div class="path-grid">{paths}</div></section>
-<section class="section visit-planner" id="visit-window" aria-labelledby="visit-title">
+<section class="section visit-planner" id="visit-window" tabindex="-1" aria-labelledby="visit-title">
 <div class="section-heading"><p class="eyebrow">{esc(visit['nav'])}</p>
 <h2 id="visit-title">{esc(visit['title'])}</h2><p>{esc(visit['intro'])}</p></div>
 <p class="visit-example">{esc(visit['example'])}</p>
