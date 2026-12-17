@@ -602,6 +602,30 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(handoff)).to_be_focused()
 
 
+    def test_equipment_destination_reaches_split_custody_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            returns = f"asset-return-verification-guide{suffix}.html"
+            for filename in (equipment, returns):
+                page.route(base + filename, lambda route, *, path=ROOT / filename:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(base + equipment + "#equipment-destination-example").status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                source = page.locator("#equipment-destination-example")
+                link = source.locator(f'a[href="{returns}#split-custody"]')
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", locale)
+                expect(link).to_be_visible()
+                expect(source.locator(f'a[href="{returns}#verify-return"]')).to_have_count(1)
+                link.press("Enter")
+                expect(page).to_have_url(base + returns + "#split-custody")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#split-custody")).to_be_focused()
+
     def test_field_evidence_request_and_equipment_lot_round_trip_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
