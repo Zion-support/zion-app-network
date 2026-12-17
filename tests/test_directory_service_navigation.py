@@ -312,5 +312,26 @@ class SharedQueueExampleTests(unittest.TestCase):
                 self.assertIn('<section id="agents" class="card" tabindex="-1">', html)
 
 
+class StandaloneSupportAppLocaleTests(unittest.TestCase):
+    def test_knowledge_gap_finder_uses_the_published_language_route(self):
+        from test_project_finder import DATA, Links
+
+        template = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        refs = [project for row in DATA["collection_index"] for project in row["projects"]
+                if project.get("en", project.get("base"))["url"] == "/knowledge-gap-finder/"]
+        self.assertEqual(len(refs), 2)
+        self.assertEqual(refs[0], refs[1])
+        for locale, ui in DATA["guide-ui"].items():
+            with self.subTest(locale=locale):
+                source = (ROOT / f"projects-{locale}.html").read_text()
+                page = yaml.safe_load(source.split("---")[1])
+                html = template.render(site={"data": DATA}, page=page)
+                finder = Links(html)
+                suffix = "" if locale == "en" else f"{locale}/"
+                path = "/knowledge-gap-finder/" + suffix
+                self.assertEqual(finder.projects["p-knowledge-gap-finder"], (path, ui["lang"]))
+                self.assertEqual(refs[0][locale]["url"], path)
+
+
 if __name__=='__main__': unittest.main(verbosity=2)
 
