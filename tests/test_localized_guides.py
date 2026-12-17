@@ -2804,11 +2804,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 form_html = guides.render(form, locale, self.models)
                 handoff = form_html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
                 links = Page(handoff).find('a')
-                self.assertEqual(len(links), 3)
+                self.assertEqual(len(links), 4)
                 self.assertTrue(links[0]['href'].endswith('/ai-form-builder/'))
                 target = guides.route(intake, locale) + '#define-request'
                 self.assertEqual(links[1], {'href': target, 'hreflang': guides.UI[locale]['lang']})
                 self.assertTrue(links[2]['href'].endswith('#report'))
+                home = '/zion-app-network/' + ('' if locale == 'en' else f'home-{locale}.html')
+                self.assertEqual(links[3], {'href': home + '#form-builder-planning',
+                                             'hreflang': guides.UI[locale]['lang']})
                 self.assertIn('id="define-request"', guides.render(intake, locale, self.models))
 
     def test_form_builder_handoff_opens_the_local_completion_report_template(self):

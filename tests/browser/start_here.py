@@ -872,6 +872,44 @@ class StartHereBrowserTests(unittest.TestCase):
         page.locator('a[href="#practice"]').press("Enter")
         expect(switch).to_have_attribute("href", GUIDE_ROOT + "app-network-batch57-sept27-es.html")
 
+    def test_form_builder_guide_handoff_returns_to_the_local_home_card(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    homepage = "" if not suffix else f"home-{locale[:2]}.html"
+                    home_url = root + homepage + "#form-builder-planning"
+                    filename = f"form-builder-planning-guide{suffix}.html"
+                    guide = root + filename
+                    page.route(guide, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(home_url).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    card = page.locator("#form-builder-planning")
+                    forward = card.locator(f'a[href="{GUIDE_ROOT}{filename}#request-to-completion"]')
+                    expect(forward).to_have_count(1)
+                    forward.press("Enter")
+                    expect(page).to_have_url(guide + "#request-to-completion")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#request-to-completion")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(section.locator('a[href$="/ai-form-builder/"]')).to_have_count(1)
+                    report = section.locator('a[href*="field-service-completion-pack"][href$="#report"]')
+                    back = section.locator(f'a[href="{GUIDE_ROOT}{homepage}#form-builder-planning"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    report.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(home_url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(card).to_be_focused()
+
     def test_home_rollout_stop_example_opens_and_returns_from_local_change_rules(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

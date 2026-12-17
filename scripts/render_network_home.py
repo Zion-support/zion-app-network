@@ -56,7 +56,7 @@ def render(data: dict, language: dict) -> str:
         # These cards are direct fragment destinations. Focus the named target
         # without adding another stop to the normal Tab sequence.
         focus = ' tabindex="-1"' if item["id"] in {
-            "field-quote-readiness-2026", "operations-reliability-2026",
+            "field-quote-readiness-2026", "operations-reliability-2026", "form-builder-planning",
         } else ""
         example = item.get("related_example")
         related = (
