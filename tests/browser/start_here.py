@@ -872,6 +872,38 @@ class StartHereBrowserTests(unittest.TestCase):
         page.locator('a[href="#practice"]').press("Enter")
         expect(switch).to_have_attribute("href", GUIDE_ROOT + "app-network-batch57-sept27-es.html")
 
+    def test_analytics_and_mining_link_the_local_sample_coverage_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    suffix_analytics = "-pt" if locale == "pt-BR" else suffix
+                    analytics = root + f"app-network-ai-data-analytics-2026{suffix_analytics}.html"
+                    mining_file = f"mining-sample-planning-guide{suffix}.html"
+                    mining = root + mining_file
+                    page.route(mining, lambda route, *, path=ROOT / mining_file:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(analytics).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    link = page.locator("[data-sample-coverage-guide]")
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.press("Enter")
+                    expect(page).to_have_url(mining + "#sample-coverage")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#sample-coverage")
+                    expect(section).to_be_focused()
+                    expect(section).to_contain_text("4/6")
+                    back = section.locator('a[href$="#metric-coverage"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    back.press("Enter")
+                    expect(page).to_have_url(analytics + "#metric-coverage")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#metric-coverage")).to_be_focused()
+
     def test_diagnostic_uses_local_baseline_cost_tool_and_network(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

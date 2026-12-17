@@ -41,7 +41,11 @@
               "description": "Browse more planning and review resources in English from the catalogue section that links to this guide.",
               "href": "/zion-app-network/catalog-navigation.html#resource-path-en",
               "language": "en",
-              "linkLabel": "Return to the English resource collection"
+              "linkLabel": "Return to the English resource collection",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-data-analytics-2026.html#metric-coverage",
+                "label": "Return to the analytics coverage guidance"
+              }
             },
             {
               "name": "Historical mining app catalogue",
@@ -109,7 +113,11 @@
               "description": "Explore outros recursos de planejamento e revisão em português na seção do catálogo que leva a este guia.",
               "href": "/zion-app-network/catalog-navigation-pt-br.html#resource-path-pt",
               "language": "pt",
-              "linkLabel": "Voltar à coleção de recursos em português"
+              "linkLabel": "Voltar à coleção de recursos em português",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-data-analytics-2026-pt.html#metric-coverage",
+                "label": "Voltar à orientação sobre cobertura nos indicadores"
+              }
             },
             {
               "name": "Catálogo histórico de apps de mineração",
@@ -177,7 +185,11 @@
               "description": "Explore otros recursos de planificación y revisión en español en la sección del catálogo que enlaza a esta guía.",
               "href": "/zion-app-network/catalog-navigation-es.html#resource-path-es",
               "language": "es",
-              "linkLabel": "Volver a la colección de recursos en español"
+              "linkLabel": "Volver a la colección de recursos en español",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-data-analytics-2026-es.html#metric-coverage",
+                "label": "Volver a la guía de cobertura de indicadores"
+              }
             },
             {
               "name": "Catálogo histórico de aplicaciones mineras",
@@ -245,7 +257,11 @@
               "description": "Retrouvez d’autres ressources de préparation et de revue en français dans la section du catalogue qui renvoie à ce guide.",
               "href": "/zion-app-network/catalog-navigation-fr.html#resource-path-fr",
               "language": "fr",
-              "linkLabel": "Revenir à la collection de ressources en français"
+              "linkLabel": "Revenir à la collection de ressources en français",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-data-analytics-2026-fr.html#metric-coverage",
+                "label": "Revenir au guide sur la couverture des indicateurs"
+              }
             },
             {
               "name": "Catalogue historique des applications minières",
@@ -313,7 +329,11 @@
               "description": "In der Katalogrubrik, die zu diesem Leitfaden führt, finden Sie weitere Ressourcen zur Planung und Prüfung auf Deutsch.",
               "href": "/zion-app-network/catalog-navigation-de.html#resource-path-de",
               "language": "de",
-              "linkLabel": "Zur deutschsprachigen Ressourcensammlung zurück"
+              "linkLabel": "Zur deutschsprachigen Ressourcensammlung zurück",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-data-analytics-2026-de.html#metric-coverage",
+                "label": "Zur Prüfung der Kennzahlenabdeckung zurückkehren"
+              }
             },
             {
               "name": "Historischer Katalog für Bergbau-Apps",
