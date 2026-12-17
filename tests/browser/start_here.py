@@ -994,6 +994,42 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("h2#pedido-titulo")).to_be_focused()
                 expect(page.locator("section#pedido .mail-example")).to_have_count(1)
 
+    def test_support_guides_enter_the_named_ticket_tools_region_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        hub = root + "ticket-support.html"
+        page.route(hub, lambda route: route.fulfill(path=ROOT / "ticket-support.html"))
+        known = {"en": ("en", "Support tools"), "pt-BR": ("pt", "Ferramentas de suporte"),
+                 "es": ("es", "Herramientas de asistencia"), "fr": ("fr", "Outils d’assistance"),
+                 "de": ("de", "Supportwerkzeuge")}
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (code, name) in known.items():
+                with self.subTest(width=width, locale=locale):
+                    suffix = "" if code == "en" else f"-{code}"
+                    filename = f"app-network-ai-customer-support-2026{suffix}.html"
+                    source = root + filename
+                    page.goto(source)
+                    page.locator(f'a[href="{GUIDE_ROOT}ticket-support.html#{code}"]').press("Enter")
+                    expect(page).to_have_url(hub + "#" + code)
+                    section = page.locator(f"section#{code}")
+                    expect(section).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    toolkit = section.get_by_role("navigation", name=name, exact=True)
+                    expect(toolkit.get_by_role("link")).to_have_count(3)
+                    page.keyboard.press("Tab")
+                    first = section.locator("h2 a")
+                    expect(first).to_be_focused()
+                    expect(first).to_be_in_viewport()
+                    expect(first).to_have_attribute("href", GUIDE_ROOT + filename)
+                    next_code = "pt" if code == "en" else "en"
+                    page.locator(f'header nav a[href="#{next_code}"]').press("Enter")
+                    expect(page).to_have_url(hub + "#" + next_code)
+                    expect(page.locator(f"section#{next_code}")).to_be_focused()
+        page.goto(hub)
+        page.locator('a.skip[href="#main"]').press("Enter")
+        expect(page.locator("#main")).to_be_focused()
+
     def test_support_handoff_opens_the_local_voice_example(self):
         page = self.page
         for locale in LOCALES:

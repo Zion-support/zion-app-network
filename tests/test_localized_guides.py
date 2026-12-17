@@ -3400,6 +3400,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(voice["steps"]), 3)
 
 
+    def test_ticket_support_browser_targets_have_local_names_and_native_focus(self):
+        published = (ROOT / 'ticket-support.html').read_text(encoding='utf-8')
+        page = Page(published)
+        self.assertEqual(page.find('main'), [{'id': 'main', 'tabindex': '-1'}])
+        labels = {'en': 'Support tools', 'pt': 'Ferramentas de suporte',
+                  'es': 'Herramientas de asistencia', 'fr': 'Outils d’assistance',
+                  'de': 'Supportwerkzeuge'}
+        for code, label in labels.items():
+            with self.subTest(locale=code):
+                lang = guides.UI[code]['lang']
+                heading = f'ticket-review-{code}-title'
+                targets = [x for x in page.find('section') if x.get('id') == code]
+                self.assertEqual(targets, [{'lang': lang, 'id': code, 'tabindex': '-1',
+                                           'aria-labelledby': heading}])
+                inside = Page(published.split(f'id="{code}"', 1)[1].split('</section>', 1)[0])
+                self.assertEqual(inside.find('h2'), [{'id': heading}])
+                self.assertEqual(inside.find('nav'), [{'aria-label': label}])
+                suffix = '' if code == 'en' else '-' + code
+                filename = f'app-network-ai-customer-support-2026{suffix}.html'
+                guide_page = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(guide_page.find('html')[0]['lang'], lang)
+                self.assertEqual([a for a in inside.find('a') if a['href'].endswith(filename)],
+                                 [{'href': f'/zion-app-network/{filename}'}])
+                self.assertEqual([a for a in guide_page.find('a') if a['href'].endswith(f'ticket-support.html#{code}')],
+                                 [{'href': f'/zion-app-network/ticket-support.html#{code}'}])
+
     def test_network_home_opens_the_local_worked_support_handoff(self):
         anchor = "support-handoff-worked-example"
         for locale in guides.LOCALES:
