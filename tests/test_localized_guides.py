@@ -4150,7 +4150,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(catalog, locale, self.models)
                 section = html.split(f'id="field-ticket-{locale}"', 1)[1].split('</section>', 1)[0]
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 10)
+                self.assertEqual(len(links), 11)
+                self.assertEqual(len(Page(section).find('article')), 10)
                 self.assertIn('operations-evidence-checklist', links[2]['href'])
                 self.assertEqual(links[3], {'href': guides.route(field, locale) + '#service-workflow',
                                             'hreflang': guides.UI[locale]['lang']})
