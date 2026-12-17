@@ -105,7 +105,7 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
-    def test_completion_report_opens_local_planned_access_example_with_mobile_keyboard(self):
+    def test_completion_report_and_local_planned_access_example_round_trip_with_mobile_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
@@ -124,6 +124,14 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(root + quote_name + "#quote-fixed-and-extra")
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#quote-fixed-and-extra-title")).to_be_in_viewport()
+                return_link = page.locator(f'#quote-fixed-and-extra a[href="{report_name}#report"]')
+                expect(return_link).to_have_count(1)
+                expect(return_link).to_have_attribute("hreflang", locale)
+                return_link.press("Enter")
+                expect(page).to_have_url(root + report_name + "#report")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#report")).to_be_focused()
+                expect(page.locator("#report-title")).to_be_in_viewport()
 
     def test_catalog_field_report_card_opens_partial_verification_with_mobile_keyboard(self):
         page = self.page
