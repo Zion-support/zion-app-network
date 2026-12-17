@@ -994,10 +994,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = html.split('id="service-intake"', 1)[1].split('</section>', 1)[0]
                 links = Page(section).find('a')
                 href = guides.ORIGIN + guides.route(request, locale)
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                equipment = f'/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example'
                 self.assertEqual([(a['href'], a['hreflang']) for a in links], [
                     (href + '#define-request', guides.UI[locale]['lang']),
                     (href + '#prepare-quote', guides.UI[locale]['lang']),
                     (f'/zion-app-network/cases-{locale}.html#window', guides.UI[locale]['lang']),
+                    (equipment, guides.UI[locale]['lang']),
                 ])
                 self.assertNotIn('aria-label', links[1])  # The link's visible label explains the destination.
                 target = guides.render(request, locale, self.models)
