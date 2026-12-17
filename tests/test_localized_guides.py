@@ -110,7 +110,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(example).find('a'), [{'href': '#report'}])
                 self.assertEqual(len(Page(example).find('li')), 3)
                 self.assertIn('tabindex="-1" aria-labelledby="partial-verification-title"', example)
-                self.assertIn('preserve-field-guide-fragments-v2.js?v=completion-partial', source)
+                self.assertIn('preserve-field-guide-fragments-v2.js?v=completion-departure', source)
                 self.assertIn('2 ', example)
                 self.assertIn('3 ', example)
 
@@ -2446,6 +2446,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 anchors = [(tag, attrs) for tag, attrs in target.tags
                            if attrs.get('id') == 'departure-example-title']
                 self.assertEqual([tag for tag, _ in anchors], ['h3'])
+                self.assertEqual([attrs.get('tabindex') for _, attrs in anchors], ['-1'])
                 backlink = source.name + '#acceptance-pending-example'
                 self.assertIn(backlink, [a['href'] for a in target.find('a')])
 
@@ -5398,7 +5399,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([n['data-field-guide-fragment'] for n in page.find('nav')
                                   if 'data-field-guide-fragment' in n], ['representative-test'])
                 self.assertIn({'defer': None,
-                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=completion-partial'},
+                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=completion-departure'},
                               page.find("script"))
                 example = text.split('id="representative-test"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual(sum(a.get("id") == "representative-test-title" for a in Page(example).find("h2")), 1)

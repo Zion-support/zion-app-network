@@ -1439,13 +1439,45 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
 
+    def test_departure_is_not_acceptance_stays_focused_across_languages_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=completion-departure",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for suffix, _ in LOCALES.values():
+            filename = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+        langs = list(LOCALES)
+        anchor = "#departure-example-title"
+        for lang, dest in zip(langs, langs[1:] + langs[:1]):
+            with self.subTest(lang=lang, destination=dest):
+                suffix, target_suffix = LOCALES[lang][0], LOCALES[dest][0]
+                checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                source = f"field-service-completion-pack-2026{suffix}.html"
+                target = f"field-service-completion-pack-2026{target_suffix}.html"
+                page.goto("about:blank")
+                self.assertEqual(page.goto(root + checklist + "#before-closure").status, 200)
+                page.locator(f'a[href="{source}{anchor}"]').press("Enter")
+                expect(page).to_have_url(root + source + anchor)
+                expect(page.locator(anchor)).to_be_focused()
+                language = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{dest}"]')
+                expect(language).to_have_attribute("href", target + anchor)
+                language.press("Enter")
+                expect(page).to_have_url(root + target + anchor)
+                expect(page.locator("html")).to_have_attribute("lang", dest)
+                expect(page.locator(anchor)).to_be_focused()
+                expect(page.locator(anchor)).to_be_in_viewport()
+
     def test_storage_and_completion_language_switch_retain_both_worked_sections(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
         page.route(root + helper + "?v=storage-review",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
-        page.route(root + helper + "?v=completion-partial",
+        page.route(root + helper + "?v=completion-departure",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for suffix, _ in LOCALES.values():
             for stem in ("storage-maintenance-briefing-2026", "field-service-completion-pack-2026"):
