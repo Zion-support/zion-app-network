@@ -14,6 +14,7 @@
   {% endfor %}
   <link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/zion-app-network/directory-en.html">
   <link rel="icon" href="/zion-app-network/favicon.ico">
+  <script defer src="/zion-app-network/assets/preserve-directory-sections.js"></script>
   <style>
     :root{color-scheme:dark;--bg:#070b16;--panel:#0e1628;--line:#2a3654;--text:#f4f7ff;--muted:#9aa8c7;--accent:#22d3ee;--violet:#8b5cf6;--focus:#fde68a}
     *{box-sizing:border-box}
@@ -67,7 +68,7 @@
 <body>
   <a class="skip" href="#main">{{ c.nav[5] | escape }}</a>
   <header class="wrap">
-    <nav class="langbar" aria-label="{{ c.nav[4] | escape }}">
+    <nav class="langbar" data-directory-section-switch aria-label="{{ c.nav[4] | escape }}">
       {% for l in languages %}{% assign tag = l %}{% if l == 'pt' %}{% assign tag = 'pt-BR' %}{% endif %}
       <a lang="{{ tag }}" hreflang="{{ tag }}" href="/zion-app-network/directory-{{ l }}.html"{% if l == c.locale %} aria-current="page"{% endif %}>{{ names[forloop.index0] }}</a>
       {% endfor %}

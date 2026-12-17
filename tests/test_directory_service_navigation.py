@@ -43,6 +43,16 @@ class DirectoryTests(unittest.TestCase):
             self.assertEqual({a['lang'] for a in links},{'en','pt-BR','es','fr','de'})
             self.assertTrue(all(a['lang']==a['hreflang'] for a in links))
             current=[a for a in links if a.get('aria-current')=='page'];self.assertEqual(len(current),1);self.assertEqual(current[0]['lang'],page['lang'])
+    def test_only_focusable_explicit_directory_sections_are_shared(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                doc = Document(self.render(page))
+                self.assertEqual(doc.attrs('script'), [{'defer': None, 'src': '/zion-app-network/assets/preserve-directory-sections.js'}])
+                self.assertEqual(sum('data-directory-section-switch' in n for n in doc.attrs('nav')), 1)
+                headings = {n.get('id'): n.get('tabindex') for n in doc.attrs('h2') + doc.attrs('h3')}
+                for fragment in ('resource-paths-title', 'service-planning-title', 'field-documentation-card'):
+                    self.assertEqual(headings[fragment], '-1')
+
     def test_canonical_and_alternates_preserved(self):
         for page in self.pages.values():
             links=Document(self.render(page)).attrs('link')
