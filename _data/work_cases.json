@@ -130,11 +130,18 @@
       }
     },
     "result": {
-      "en": "Two agents read 12 devices and one reads 21. Check the inventory sheet before assigning work. A majority vote can repeat a transcription error.",
-      "pt": "Dois agentes leem 12 equipamentos e um lê 21. Confira o inventário antes de distribuir o trabalho. A maioria pode repetir um erro de digitação.",
-      "es": "Dos agentes leen 12 equipos y otro lee 21. Revisa el inventario antes de repartir el trabajo. La mayoría puede repetir un error de transcripción.",
-      "fr": "Deux agents lisent 12 appareils, un autre en lit 21. Vérifiez l’inventaire avant de répartir le travail. La majorité peut reproduire une erreur de saisie.",
-      "de": "Zwei Agenten zählen 12 Geräte, einer 21. Prüfen Sie vor der Zuteilung die Inventarliste. Auch die Mehrheit kann einen Tippfehler übernehmen."
+      "en": "Fictional example: Two agents report 12 devices from the same scan; a third reads 21. Two readings of one scan are not independent evidence. Hold only the disputed inventory line, assign a stockroom owner to confirm the count against the original register, and let unaffected jobs continue.",
+      "pt": "Exemplo fictício: dois agentes informam 12 equipamentos a partir da mesma digitalização; um terceiro lê 21. Duas leituras da mesma imagem não são evidências independentes. Mantenha em espera só o item em disputa, peça ao responsável pelo estoque que confirme a quantidade no registro original e siga com as tarefas não afetadas.",
+      "es": "Ejemplo ficticio: dos agentes informan de 12 equipos a partir de la misma imagen escaneada; un tercero lee 21. Dos lecturas de una misma imagen no son pruebas independientes. Deje en espera solo el artículo en disputa, pida a la persona responsable del almacén que confirme la cantidad en el registro original y continúe con las tareas no afectadas.",
+      "fr": "Exemple fictif : deux agents indiquent 12 appareils à partir de la même image numérisée ; un troisième en lit 21. Deux lectures d’une même image ne constituent pas des preuves indépendantes. Mettez en attente uniquement la ligne contestée, demandez au responsable du stock de vérifier la quantité dans le registre d’origine et poursuivez les tâches non concernées.",
+      "de": "Fiktives Beispiel: Zwei Agenten melden anhand desselben Scans 12 Geräte, ein dritter liest 21. Zwei Auswertungen desselben Scans sind keine unabhängigen Belege. Halten Sie nur die strittige Position zurück. Die Lagerverantwortlichen prüfen die Stückzahl im Originalverzeichnis; die übrigen Aufgaben laufen weiter."
+    },
+    "partialLotLabel": {
+      "en": "See how to report confirmed and pending quantities in a quote",
+      "pt": "Veja como separar quantidades confirmadas e pendentes numa cotação",
+      "es": "Vea cómo separar cantidades confirmadas y pendientes en una cotización",
+      "fr": "Voir comment distinguer dans un devis les quantités confirmées et en attente",
+      "de": "So trennen Sie bestätigte und offene Stückzahlen in einem Angebot"
     }
   },
   "quality": {

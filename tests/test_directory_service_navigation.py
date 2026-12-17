@@ -273,5 +273,37 @@ class ProjectFinderSearchLabelsTests(unittest.TestCase):
                 self.assertIn(searchable, card)
                 self.assertEqual(html.count(searchable), 1)
 
+class SharedQueueExampleTests(unittest.TestCase):
+    def test_case_renders_one_localized_example_and_focusable_equipment_link(self):
+        import json
+
+        layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        site = {"data": {
+            name: json.loads((ROOT / "_data" / f"{name}.json").read_text(encoding="utf-8"))
+            for name in ("guide-ui", "project_briefs", "work_cases", "finder_copy")
+        }}
+        story = site["data"]["work_cases"]["agents"]
+        template = Environment().from_string(layout)
+        locales = {"en": "", "pt": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
+        for locale, suffix in locales.items():
+            with self.subTest(locale=locale):
+                lang = site["data"]["guide-ui"][locale]["lang"]
+                html = template.render(page={"locale": locale}, site=site)
+                case = html.split('<section id="agents"', 1)[1].split("</section>", 1)[0]
+                self.assertIn("<p data-shared-queue-example>", case)
+                self.assertIn(story["result"][locale], case)
+                self.assertIn("12", case)
+                self.assertIn("21", case)
+                target = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                links = [a for a in Document(case).attrs("a") if "data-shared-queue-quote" in a]
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0]["hreflang"], lang)
+                self.assertEqual(links[0]["href"], "/zion-app-network/" + target + "#equipment-purchase-lot")
+                self.assertIn(story["partialLotLabel"][locale], case)
+                destination = (ROOT / target).read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{lang}">', destination)
+                self.assertIn('id="equipment-purchase-lot" tabindex="-1"', destination)
+
+
 if __name__=='__main__': unittest.main(verbosity=2)
 
