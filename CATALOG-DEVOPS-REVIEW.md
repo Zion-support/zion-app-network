@@ -1,8 +1,9 @@
 # SQL, planning and observability — five-language resource catalog
 
-Release: **devops-three-locales-2026-10-12-v1**. [English](#en) · [Português](#pt) · [Español](#es) · [Français](#fr) · [Deutsch](#de).
+Release: **devops-three-locales-2026-10-12-v1**. <a href="#en" lang="en">English</a> · <a href="#pt" lang="pt-BR">Português</a> · <a href="#es" lang="es">Español</a> · <a href="#fr" lang="fr">Français</a> · <a href="#de" lang="de">Deutsch</a>.
 
-<a id="en"></a>
+<div id="en" lang="en" tabindex="-1" markdown="block">
+
 ## English
 
 Three maintained resource families, fifteen website editions: two local browser tools and one planning-information page, not three verified operational AI integrations. Choose the language and verify capabilities before using fictional or authorized sanitized inputs.
@@ -17,7 +18,10 @@ Three maintained resource families, fifteen website editions: two local browser 
 
 [Verification guide](https://ziontechgroup.com/apps/app-verification-guide.html) · [English homepage](https://ziontechgroup.com/en/) · [Free Discovery](https://ziontechgroup.com/discovery/).
 
-<a id="pt"></a>
+</div>
+
+<div id="pt" lang="pt-BR" tabindex="-1" markdown="block">
+
 ## Português
 
 Três famílias de recursos mantidos, quinze edições no site: duas ferramentas locais e uma página de planejamento, não três integrações operacionais de IA verificadas. Escolha o idioma e confira as capacidades antes de usar dados fictícios ou anonimizados e autorizados.
@@ -30,9 +34,12 @@ Três famílias de recursos mantidos, quinze edições no site: duas ferramentas
 
 **Exemplo limitado:** confira o SQL fictício `SELECT DISTINCT name FROM demo;` e revise as cláusulas reconhecidas pessoalmente. Cinco controles marcados em vinte produzem 25%, um nível ilustrativo baseado só na autodeclaração, não maturidade auditada. Registre um responsável e data de revisão; reserva de técnico exige autorização escrita separada. Não cole SQL privado, credenciais ou registros de clientes. Nenhuma entrada é enviada, nenhum e-mail ou pedido é criado.
 
-[Guia de verificação](https://ziontechgroup.com/pt/apps/app-verification-guide.html) · [Página inicial](https://ziontechgroup.com/) · [Discovery gratuito](https://ziontechgroup.com/pt/discovery/).
+[Guia de verificação](https://ziontechgroup.com/pt/apps/app-verification-guide.html) · [Página inicial](https://ziontechgroup.com/pt/) · [Discovery gratuito](https://ziontechgroup.com/pt/discovery/).
 
-<a id="es"></a>
+</div>
+
+<div id="es" lang="es" tabindex="-1" markdown="block">
+
 ## Español
 
 Tres familias de recursos mantenidos, quince ediciones del sitio: dos herramientas locales y una página de planificación, no tres integraciones operativas de IA verificadas. Elija el idioma y revise las capacidades antes de usar datos ficticios o anonimizados y autorizados.
@@ -47,7 +54,10 @@ Tres familias de recursos mantenidos, quince ediciones del sitio: dos herramient
 
 [Guía de verificación](https://ziontechgroup.com/es/apps/app-verification-guide.html) · [Inicio](https://ziontechgroup.com/es/) · [Discovery gratuito](https://ziontechgroup.com/es/discovery/).
 
-<a id="fr"></a>
+</div>
+
+<div id="fr" lang="fr" tabindex="-1" markdown="block">
+
 ## Français
 
 Trois familles de ressources maintenues, quinze éditions du site : deux outils locaux et une page de préparation, pas trois intégrations IA opérationnelles vérifiées. Choisissez la langue et examinez les capacités avant d’utiliser des données fictives ou anonymisées et autorisées.
@@ -62,7 +72,10 @@ Trois familles de ressources maintenues, quinze éditions du site : deux outils 
 
 [Guide de vérification](https://ziontechgroup.com/fr/apps/app-verification-guide.html) · [Accueil](https://ziontechgroup.com/fr/) · [Discovery gratuit](https://ziontechgroup.com/fr/discovery/).
 
-<a id="de"></a>
+</div>
+
+<div id="de" lang="de" tabindex="-1" markdown="block">
+
 ## Deutsch
 
 Drei gepflegte Ressourcenfamilien, fünfzehn Website-Ausgaben: zwei lokale Werkzeuge und eine Planungsseite, keine drei geprüften operativen KI-Integrationen. Wählen Sie die Sprache und prüfen Sie Funktionen mit erfundenen oder anonymisierten und freigegebenen Angaben.
@@ -76,6 +89,8 @@ Drei gepflegte Ressourcenfamilien, fünfzehn Website-Ausgaben: zwei lokale Werkz
 **Begrenztes Beispiel:** prüfen Sie das erfundene SQL `SELECT DISTINCT name FROM demo;` und kontrollieren Sie erkannte Klauseln selbst. Fünf markierte Kontrollen von zwanzig ergeben 25 %, eine beispielhafte Stufe allein aus Selbstauskunft, keine geprüfte Reife. Dokumentieren Sie Verantwortlichen und Prüftermin; Technikerreservierungen erfordern gesonderte schriftliche Freigabe. Keine privaten SQL-Abfragen, Zugangsdaten oder Kundendaten einfügen. Es werden keine Eingaben hochgeladen, E-Mails versendet oder Bestellungen erstellt.
 
 [Prüfleitfaden](https://ziontechgroup.com/de/apps/app-verification-guide.html) · [Startseite](https://ziontechgroup.com/de/) · [Kostenlose Discovery](https://ziontechgroup.com/de/discovery/).
+
+</div>
 
 ## Source, navigation and evidence boundaries
 

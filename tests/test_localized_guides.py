@@ -4767,6 +4767,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(s.get('id') == 'controlled-change' for s in target.find('section')), 1)
 
 
+    def test_devops_catalog_locale_sections_keep_focus_and_local_home_links(self):
+        source = (ROOT / "CATALOG-DEVOPS-REVIEW.md").read_text(encoding="utf-8")
+        for code in ("en", "pt", "es", "fr", "de"):
+            with self.subTest(locale=code):
+                lang = guides.UI[code]["lang"]
+                markers = [a for a in Page(source).find("div") if a.get("id") == code]
+                self.assertEqual(markers, [
+                    {"id": code, "lang": lang, "tabindex": "-1", "markdown": "block"}
+                ])
+                self.assertEqual([a for a in Page(source).find("a") if a.get("href") == "#" + code],
+                                 [{"href": "#" + code, "lang": lang}])
+                section = source.split(f'<div id="{code}"', 1)[1].split("</div>", 1)[0]
+                self.assertIn(f"](https://ziontechgroup.com/{code}/)", section)
+                self.assertNotIn("](https://ziontechgroup.com/)", section)
+
+
     def test_data_analytics_showcase_navigation_labels_match_locale(self):
         expected = {
             'en': ('❓ Natural-Language Q&A Agent', '📤 Push Insights & Alerts',
