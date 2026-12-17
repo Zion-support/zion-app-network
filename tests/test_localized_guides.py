@@ -3293,9 +3293,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertLess(page.index(target), page.index('id="calculate"'))
                 text = page.split(target, 1)[1].split('</section>', 1)[0]
                 example = Page(text)
-                self.assertEqual(example.find('h2'), [{'id': 'quote-deadline-conflict-title'}])
-                self.assertEqual(len(example.find('p')), 2)
-                self.assertEqual(example.find('a') + example.find('input') + example.find('button'), [])
+                self.assertEqual(example.find('h2'), [{'id': 'quote-deadline-conflict-title', 'tabindex': '-1'}])
+                self.assertEqual(len(example.find('p')), 3)
+                self.assertEqual(example.find('a'), [{
+                    'href': f'app-network-batch80-oct05{suffix}.html#documents',
+                    'hreflang': guides.UI[locale]['lang'],
+                }])
+                self.assertEqual(example.find('input') + example.find('button'), [])
                 for phrase in (earlier, later, timezone, internal_target):
                     self.assertIn(phrase, text)
 
