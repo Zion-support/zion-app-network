@@ -1098,6 +1098,7 @@ class StartHereBrowserTests(unittest.TestCase):
             with self.subTest(current=lang, destination=to):
                 current = f"app-network-operations-evidence-checklist-2026{LOCALES[lang][0]}.html"
                 target = f"app-network-operations-evidence-checklist-2026{LOCALES[to][0]}.html"
+                page.goto("about:blank")
                 self.assertEqual(page.goto(root + current + "#before-closure").status, 200)
                 expect(page.locator("#before-closure")).to_be_focused()
                 expect(page.locator("#before-closure")).to_be_in_viewport()
