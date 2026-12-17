@@ -1462,6 +1462,10 @@ class StartHereBrowserTests(unittest.TestCase):
     def test_analytics_and_mining_link_the_local_sample_coverage_example(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=analytics-coverage", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        locale_order = list(LOCALES)
         for width, height in ((390, 640), (1366, 768)):
             page.set_viewport_size({"width": width, "height": height})
             for locale, (suffix, _) in LOCALES.items():
@@ -1495,6 +1499,17 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(analytics + "#metric-coverage")
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#metric-coverage")).to_be_focused()
+                    if width == 390:
+                        alternate = locale_order[(locale_order.index(locale) + 1) % len(locale_order)]
+                        translated_suffix = "-pt" if alternate == "pt-BR" else LOCALES[alternate][0]
+                        translated = root + f"app-network-ai-data-analytics-2026{translated_suffix}.html#metric-coverage"
+                        language = page.locator(f'nav.langbar a[lang="{alternate}"]')
+                        expect(language).to_have_attribute("href", translated)
+                        language.press("Enter")
+                        expect(page).to_have_url(translated)
+                        expect(page.locator("html")).to_have_attribute("lang", alternate)
+                        expect(page.locator("#metric-coverage")).to_be_focused()
+
 
     def test_diagnostic_uses_local_baseline_cost_tool_and_network(self):
         page = self.page
