@@ -1633,9 +1633,23 @@ class LocalizedGuideTests(unittest.TestCase):
                                    'hreflang': tag, 'class': 'button alt'}])
                 service_url, service_lang = service_catalogs[locale]
                 links = [a for a in Page(actions).find('a') if a['href'].endswith('/services/')]
-                self.assertEqual(links, [{'href': service_url, 'hreflang': service_lang, 'class': 'button alt'}])
                 if locale == 'de':
-                    self.assertIn('(auf Englisch)', actions)
+                    self.assertEqual(links, [])
+                    primary = 'app/network-field-service-showcase-de.html'
+                    local_links = [a for a in Page(actions).find('a') if a['href'].startswith(primary)]
+                    self.assertEqual(local_links, [
+                        {'href': primary + '#service-intake', 'hreflang': 'de', 'class': 'button alt'}
+                    ])
+                    target = Page((ROOT / primary).read_text())
+                    self.assertEqual(target.find('html')[0]['lang'], 'de')
+                    self.assertEqual([a.get('tabindex') for a in target.find('section')
+                                      if a.get('id') == 'service-intake'], ['-1'])
+                    footer = html.split('<footer class="notice">', 1)[1].split('</footer>', 1)[0]
+                    self.assertIn('Zion-Leistungsübersicht (auf Englisch)', footer)
+                    self.assertEqual([a for a in Page(footer).find('a') if a['href'].endswith('/services/')],
+                                     [{'href': service_url, 'hreflang': service_lang}])
+                else:
+                    self.assertEqual(links, [{'href': service_url, 'hreflang': service_lang, 'class': 'button alt'}])
                 source = (ROOT / directory).read_text()
                 self.assertIn('lang: ' + tag + '\n', source)
                 self.assertIn('/zion-app-network/' + filename, source)
