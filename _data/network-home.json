@@ -91,6 +91,7 @@
       "sla_calculator": "/sla-calculator/",
       "ai_governance": "/ai-governance-checklist/",
       "operational_planning": "/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25.html#planning-tools",
       "industry_planning": "/zion-app-network/app/network-industry-planning.html#planning-paths",
       "showcase": "/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide.html",
@@ -146,6 +147,7 @@
       "sla_calculator": "/pt/sla-calculator/",
       "ai_governance": "/pt/ai-governance-checklist/",
       "operational_planning": "/pt/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25-pt-br.html#planning-tools",
       "industry_planning": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
       "showcase": "/pt/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
@@ -201,6 +203,7 @@
       "sla_calculator": "/es/sla-calculator/",
       "ai_governance": "/es/ai-governance-checklist/",
       "operational_planning": "/es/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25-es.html#planning-tools",
       "industry_planning": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
       "showcase": "/es/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
@@ -256,6 +259,7 @@
       "sla_calculator": "/fr/sla-calculator/",
       "ai_governance": "/fr/ai-governance-checklist/",
       "operational_planning": "/fr/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25-fr.html#planning-tools",
       "industry_planning": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
       "showcase": "/fr/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
@@ -311,6 +315,7 @@
       "sla_calculator": "/de/sla-calculator/",
       "ai_governance": "/de/ai-governance-checklist/",
       "operational_planning": "/de/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25-de.html#planning-tools",
       "industry_planning": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
       "showcase": "/de/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
@@ -604,8 +609,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Operational planning tools",
-          "description": "Bring manual workload costs, SLA scenarios and AI governance checks into one planning path. The three tools work in your browser without uploading your inputs; their outputs support estimates and self-assessment.",
-          "label": "Open the collection"
+          "description": "Bring manual workload costs, SLA scenarios and AI governance checks into one planning path. The three tools work in your browser without uploading your inputs; their outputs support estimates and self-assessment. Fictional baseline: 30 requests a week at 12 minutes each take 6 hours. Record rework separately and measure a comparable week before claiming savings.",
+          "label": "Open the collection",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Estimate the cost of the manual workload",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -958,8 +968,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Ferramentas de planejamento operacional",
-          "description": "Reúna custos do trabalho manual, cenários de SLA e controles de governança de IA em um percurso de planejamento. As três ferramentas funcionam no navegador sem enviar suas entradas; os resultados apoiam estimativas e autoavaliação.",
-          "label": "Abrir a coleção"
+          "description": "Reúna custos do trabalho manual, cenários de SLA e controles de governança de IA em um percurso de planejamento. As três ferramentas funcionam no navegador sem enviar suas entradas; os resultados apoiam estimativas e autoavaliação. Base fictícia: 30 solicitações por semana, a 12 minutos cada, somam 6 horas. Registre o retrabalho à parte e meça uma semana comparável antes de afirmar que houve economia.",
+          "label": "Abrir a coleção",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Estime o custo do trabalho manual",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -1312,8 +1327,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Herramientas de planificación operativa",
-          "description": "Reúna costes del trabajo manual, escenarios de SLA y controles de gobernanza de IA en una ruta de planificación. Las tres herramientas funcionan en el navegador sin enviar sus datos; los resultados apoyan estimaciones y autoevaluación.",
-          "label": "Abrir la colección"
+          "description": "Reúna costes del trabajo manual, escenarios de SLA y controles de gobernanza de IA en una ruta de planificación. Las tres herramientas funcionan en el navegador sin enviar sus datos; los resultados apoyan estimaciones y autoevaluación. Referencia ficticia: 30 solicitudes por semana, a 12 minutos cada una, suman 6 horas. Registra el retrabajo por separado y mide una semana comparable antes de afirmar que hubo ahorro.",
+          "label": "Abrir la colección",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Estima el coste del trabajo manual",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -1666,8 +1686,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Outils de planification opérationnelle",
-          "description": "Réunissez coûts du travail manuel, scénarios SLA et contrôles de gouvernance IA dans un même parcours. Les trois outils fonctionnent dans le navigateur sans transmettre vos saisies ; les résultats servent à l’estimation et à l’autoévaluation.",
-          "label": "Ouvrir la collection"
+          "description": "Réunissez coûts du travail manuel, scénarios SLA et contrôles de gouvernance IA dans un même parcours. Les trois outils fonctionnent dans le navigateur sans transmettre vos saisies ; les résultats servent à l’estimation et à l’autoévaluation. Référence fictive : 30 demandes par semaine à 12 minutes chacune représentent 6 heures. Consignez les reprises séparément et mesurez une semaine comparable avant de conclure à des économies.",
+          "label": "Ouvrir la collection",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Estimer le coût du travail manuel",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -2020,8 +2045,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Werkzeuge für die operative Planung",
-          "description": "Verbinden Sie manuelle Arbeitskosten, SLA-Szenarien und KI-Governance-Kontrollen in einem Planungsablauf. Die drei Werkzeuge laufen im Browser, ohne Ihre Eingaben zu übertragen; die Ergebnisse dienen Schätzungen und der Selbsteinschätzung.",
-          "label": "Sammlung öffnen"
+          "description": "Verbinden Sie manuelle Arbeitskosten, SLA-Szenarien und KI-Governance-Kontrollen in einem Planungsablauf. Die drei Werkzeuge laufen im Browser, ohne Ihre Eingaben zu übertragen; die Ergebnisse dienen Schätzungen und der Selbsteinschätzung. Fiktive Ausgangslage: 30 Anfragen pro Woche mit je 12 Minuten Aufwand ergeben 6 Stunden. Erfassen Sie Nacharbeit separat und messen Sie eine vergleichbare Woche, bevor Sie Einsparungen angeben.",
+          "label": "Sammlung öffnen",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Kosten der manuellen Arbeit abschätzen",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",

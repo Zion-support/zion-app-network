@@ -872,6 +872,50 @@ class StartHereBrowserTests(unittest.TestCase):
         page.locator('a[href="#practice"]').press("Enter")
         expect(switch).to_have_attribute("href", GUIDE_ROOT + "app-network-batch57-sept27-es.html")
 
+    def test_manual_workload_home_example_opens_local_cost_tool_and_returns(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    homepage = "" if not suffix else f"home-{locale[:2]}.html"
+                    home_url = root + homepage + "#operational-planning-collection"
+                    filename = f"app-network-batch40-sept25{suffix}.html"
+                    guide = root + filename
+                    calc = ORIGIN + ("/" if locale == "en" else f"/{locale[:2]}/") + "roi-calc/"
+                    page.route(guide, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(home_url).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    card = page.locator("#operational-planning-collection")
+                    for number in ("30", "12", "6"):
+                        expect(card.locator("p")).to_contain_text(number)
+                    original = card.locator('.card-links a[href$="operational-planning-tools.html"]')
+                    example = card.locator(".manual-workload-home-example")
+                    expect(example).to_have_attribute("hreflang", locale)
+                    original.press("Tab")
+                    expect(example).to_be_focused()
+                    expect(example).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(guide + "#planning-tools")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    tools = page.locator("#planning-tools")
+                    expect(tools).to_be_focused()
+                    manual = tools.locator(f'a[href="{calc}"]')
+                    expect(manual).to_have_count(1)
+                    expect(manual).to_have_attribute("hreflang", locale)
+                    back = tools.locator(f'a[href="{GUIDE_ROOT}{homepage}#operational-planning-collection"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    manual.press("Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(home_url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(card).to_be_focused()
+
     def test_form_builder_guide_handoff_returns_to_the_local_home_card(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
