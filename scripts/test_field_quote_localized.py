@@ -466,9 +466,12 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 target = Tags()
                 target.feed((ROOT / guide_name).read_text(encoding="utf-8"))
                 self.assertEqual(target.html_lang, lang)
-                self.assertEqual(target.links.count(report_name + "#report"), 1)
+                href = report_name + "#report"
                 self.assertNotIn(report_name, target.links)
-                self.assertIn({"href": report_name + "#report", "hreflang": lang}, target.link_attributes)
+                self.assertEqual([link for link in target.link_attributes if link.get("href") == href], [
+                    {"class": "photo-restriction-report", "href": href, "hreflang": lang},
+                    {"href": href, "hreflang": lang},
+                ])
                 self.assertEqual(report.ids.count("report"), 1)
                 self.assertEqual(target.ids.count("report-handoff-example"), 1)
                 self.assertEqual(target.ids.count("pedido-titulo"), 1)
