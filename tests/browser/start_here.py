@@ -2420,6 +2420,52 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(directory + "#service-planning-title")
                 expect(page.locator("#service-planning-title")).to_be_focused()
 
+    def test_directory_section_language_links_keep_context_and_focus_at_390px(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for lang, (suffix, _) in LOCALES.items():
+            filename = f"directory-{lang[:2]}.html"
+            metadata = yaml.safe_load((ROOT / filename).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site=site)
+            page.route(root + filename, lambda route, *, body=rendered:
+                       route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + report, lambda route, *, name=report:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+
+        langs = ["pt-BR", "fr", "de", "en", "es"]
+        for lang, target in zip(langs, langs[1:] + langs[:1]):
+            with self.subTest(lang=lang, target=target):
+                source = f"directory-{lang[:2]}.html"
+                destination = f"directory-{target[:2]}.html"
+                report = f"field-service-completion-pack-2026{LOCALES[lang][0]}.html"
+                page.goto(root + report + "#report")
+                page.locator(f'#report a[href="{GUIDE_ROOT}{source}#service-planning-title"]').press("Enter")
+                expect(page.locator("#service-planning-title")).to_be_focused()
+                for fragment in ("service-planning-title", "resource-paths-title", "field-documentation-card"):
+                    if fragment != "service-planning-title":
+                        page.goto(root + source + "#" + fragment)
+                    group = page.locator(f'details[data-directory-section="{fragment}"]')
+                    summary = group.locator("summary")
+                    summary.press("Enter")
+                    expect(group).to_have_attribute("open", "")
+                    link = group.locator(f'a[hreflang="{target}"]')
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#" + fragment)
+                    link.press("Enter")
+                    expect(page).to_have_url(root + destination + "#" + fragment)
+                    expect(page.locator("#" + fragment)).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + destination)
+                expect(page.locator(f'nav.langbar a[hreflang="{lang}"]')).to_have_attribute("href", GUIDE_ROOT + source)
+
     def test_directory_field_documentation_round_trip_at_390px(self):
         import json
         from liquid import Environment
