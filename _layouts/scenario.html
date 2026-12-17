@@ -48,6 +48,8 @@
 <tbody></tbody></table>{% endif %}
 </form>
 <aside id="task-example" tabindex="-1"><h2>{{ ui.example | escape }}</h2><p>{{ row.example[c] | default: copy.example | escape }}</p>
+{% assign exit_example = row.exitExample[c] %}
+{% if exit_example %}<p>{{ exit_example.text | escape }} {% assign pilot_suffix = '' %}{% if c == 'pt' %}{% assign pilot_suffix = '-pt-br' %}{% elsif c != 'en' %}{% assign pilot_suffix = c | prepend: '-' %}{% endif %}<a href="{{ base }}app-to-pilot-paths-2026{{ pilot_suffix }}.html#pilot-acceptance-example" hreflang="{{ ui.lang | escape }}">{{ exit_example.label | escape }}</a></p>{% endif %}
 {% assign coverage = row.coverageExample[c] %}
 {% if coverage %}<p>{{ coverage.text | escape }} <a href="{{ base }}app-network-ai-data-analytics-2026{% unless c == 'en' %}-{{ c }}{% endunless %}.html#metric-coverage" hreflang="{{ ui.lang | escape }}">{{ coverage.label | escape }}</a></p>{% endif %}
 <h2>{{ t.method | escape }}</h2><p>{{ copy.method | escape }}</p>

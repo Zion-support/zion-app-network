@@ -712,6 +712,28 @@
       ]
     },
     "vendor-risk-scorecard": {
+      "exitExample": {
+        "en": {
+          "text": "Fictional exit test: the vendor exports a ticket to CSV, but its attachments are missing. Record the export as partial and ask the vendor to demonstrate restoring the ticket and its attachments in an approved test environment. Keep the exit check open until a reviewer verifies the restored copy; the weighted score does not close it.",
+          "label": "See how to define a pilot stop rule"
+        },
+        "pt": {
+          "text": "Teste fictício de saída: o fornecedor exporta um chamado em CSV, mas os anexos não vêm junto. Registre a exportação como parcial e peça uma demonstração de restauração do chamado e dos anexos em ambiente de teste aprovado. Mantenha a verificação de saída pendente até a revisão da cópia restaurada; a nota ponderada não encerra essa pendência.",
+          "label": "Veja como definir uma regra de parada para o piloto"
+        },
+        "es": {
+          "text": "Prueba ficticia de salida: el proveedor exporta una incidencia a CSV, pero faltan los adjuntos. Registra la exportación como parcial y pide una demostración de cómo restaurar la incidencia y sus adjuntos en un entorno de prueba autorizado. Mantén abierta la comprobación hasta que se revise la copia restaurada; la puntuación ponderada no la cierra.",
+          "label": "Consulta cómo definir una regla de parada para el piloto"
+        },
+        "fr": {
+          "text": "Test de réversibilité fictif : le fournisseur exporte un ticket au format CSV, mais les pièces jointes manquent. Notez que l’export est partiel et demandez une démonstration de la restauration du ticket et de ses pièces jointes dans un environnement de test approuvé. Gardez la vérification ouverte jusqu’à la revue de la copie restaurée : le score pondéré ne suffit pas.",
+          "label": "Voir comment définir une règle d’arrêt du pilote"
+        },
+        "de": {
+          "text": "Fiktiver Ausstiegstest: Der Anbieter exportiert ein Ticket als CSV, aber die Anhänge fehlen. Dokumentieren Sie den Export als unvollständig und bitten Sie darum, die Wiederherstellung des Tickets samt Anhängen in einer genehmigten Testumgebung vorzuführen. Halten Sie die Prüfung offen, bis die wiederhergestellte Kopie geprüft wurde. Die gewichtete Bewertung ersetzt diese Prüfung nicht.",
+          "label": "Lesen, wie Sie eine Stoppregel für den Pilotversuch festlegen"
+        }
+      },
       "titles": {
         "en": "Review vendor risk",
         "pt": "Avalie o risco de um fornecedor",

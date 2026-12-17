@@ -1439,6 +1439,44 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
 
+    def test_vendor_exit_example_opens_the_local_pilot_stop_rule(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        names = ("guide-ui", "scenarios", "finder_copy", "field_calculators", "project_map", "collection_index")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/scenario.html").read_text(encoding="utf-8"))
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                code = lang[:2]
+                lab = f"lab/{code}/vendor-risk-scorecard.html"
+                sibling = f"lab/{code}/audit-readiness-copilot.html"
+                guide = f"app-to-pilot-paths-2026{suffix}.html"
+                for path in (lab, sibling):
+                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                    rendered = layout.render(page=meta, site={"data": data})
+                    page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                        body=body, content_type="text/html; charset=utf-8"))
+                href = GUIDE_ROOT + guide + "#pilot-acceptance-example"
+                selector = f'#task-example a[href="{href}"]'
+                page.goto(root + sibling + "#task-example")
+                expect(page.locator(selector)).to_have_count(0)
+                page.goto(root + lab + "#task-example")
+                expect(page.locator("#task-example")).to_contain_text("CSV")
+                link = page.locator(selector)
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", lang)
+                link.press("Enter")
+                expect(page).to_have_url(root + guide + "#pilot-acceptance-example")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                expect(page.locator("#pilot-acceptance-example")).to_be_focused()
+                expect(page.locator("#pilot-acceptance-example")).to_be_in_viewport()
+
     def test_dashboard_example_checks_duplicate_and_missing_records_then_opens_metric_coverage(self):
         import json
         from liquid import Environment
