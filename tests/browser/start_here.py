@@ -1559,6 +1559,19 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#service-planning-title")).to_be_focused()
                 expect(page.locator("#service-planning-title")).to_be_in_viewport()
 
+                checklist_name = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                checklist = ORIGIN + GUIDE_ROOT + checklist_name
+                planning.locator(f'a[href="{GUIDE_ROOT + checklist_name}#before-work"]').press("Enter")
+                expect(page).to_have_url(checklist + "#before-work")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#before-work")).to_be_focused()
+                expect(page.locator("#before-work")).to_be_in_viewport()
+                back = page.locator(f'.card:has(#before-work) a[href="{GUIDE_ROOT + filename}#service-planning-title"]')
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(directory + "#service-planning-title")
+                expect(page.locator("#service-planning-title")).to_be_focused()
+
     def test_directory_field_documentation_round_trip_at_390px(self):
         import json
         from liquid import Environment

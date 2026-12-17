@@ -66,7 +66,7 @@ class DirectoryTests(unittest.TestCase):
                 name = 'field-documentation-readiness' + suffix + '.html'
                 href = '/zion-app-network/' + name
                 cards = page['services']['cards']
-                self.assertEqual(cards[2][3], '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html')
+                self.assertEqual(cards[2][3], '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html#before-work')
                 self.assertEqual(cards[3][3], href)
                 self.assertTrue(cards[4][3].endswith('#report'))
                 html = self.render(page)
@@ -124,12 +124,20 @@ class DirectoryTests(unittest.TestCase):
             with self.subTest(locale=loc):
                 suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
                 handoff = '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#checklist-title'
-                evidence = '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html'
+                evidence = '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html#before-work'
                 self.assertEqual(page['routes'][3], handoff)
                 self.assertEqual(page['services']['cards'][2][3], evidence)
                 links = [a['href'] for a in Document(self.render(page)).attrs('a')]
                 self.assertEqual(links.count(handoff), 1)
                 self.assertEqual(links.count(evidence), 1)
+                self.assertNotIn(evidence.split('#', 1)[0], links)
+                guide = Document((ROOT / evidence.split('/')[-1].split('#', 1)[0]).read_text())
+                self.assertEqual(guide.attrs('html')[0]['lang'], page['lang'])
+                heading = [h for h in guide.attrs('h2') if h.get('id') == 'before-work']
+                self.assertEqual(heading, [{'id': 'before-work', 'tabindex': '-1'}])
+                back = f'/zion-app-network/directory-{loc}.html#service-planning-title'
+                self.assertEqual([a for a in guide.attrs('a') if a.get('href') == back],
+                                 [{'href': back, 'hreflang': page['lang']}])
     def test_field_closeout_links_have_same_language_and_report_section(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
