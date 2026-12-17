@@ -352,6 +352,14 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(verification.html_lang, lang)
                 self.assertEqual(verification.ids.count("verify-return"), 1)
                 self.assertEqual(verification.ids.count("split-custody"), 1)
+                split_blocks = re.findall(r'<section class="section" id="split-custody".*?</section>', (ROOT / verification_name).read_text(encoding="utf-8"), re.S)
+                self.assertEqual(len(split_blocks), 1)
+                split = Tags()
+                split.feed(split_blocks[0])
+                back_link = f"/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-destination-example"
+                self.assertEqual([attrs for attrs in split.link_attributes if attrs.get("href") == back_link], [
+                    {"href": back_link, "hreflang": lang},
+                ])
                 target = Tags()
                 target.feed((ROOT / href.split("#", 1)[0]).read_text(encoding="utf-8"))
                 self.assertEqual(target.html_lang, lang)
