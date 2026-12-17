@@ -107,6 +107,34 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_energy_education_stop_rule_returns_to_local_decision_with_mobile_keyboard(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            decision = f"app/network-green-energy-education-showcase{suffix}.html"
+            example = f"app-to-pilot-paths-2026{suffix}.html"
+            for name in (decision, example):
+                page.route(root + name, lambda route, *, path=ROOT / name: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(root + decision + "#pilot-decision").status, 200)
+                expect(page.locator("#pilot-decision")).to_be_focused()
+                forward = page.locator(f'#pilot-decision a[href="{GUIDE_ROOT}{example}#pilot-acceptance-example"]')
+                expect(forward).to_have_attribute("hreflang", locale)
+                forward.press("Enter")
+                expect(page).to_have_url(root + example + "#pilot-acceptance-example")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#pilot-acceptance-example")).to_be_focused()
+                back = page.locator(f'#pilot-acceptance-example a[href="{GUIDE_ROOT}{decision}#pilot-decision"]')
+                expect(back).to_have_attribute("hreflang", locale)
+                page.locator('#pilot-acceptance-example a[href$="#models"]').press("Tab")
+                expect(back).to_be_focused()
+                page.keyboard.press("Enter")
+                expect(page).to_have_url(root + decision + "#pilot-decision")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#pilot-decision")).to_be_focused()
+
     def test_reporting_sections_open_the_local_roi_calculator_with_mobile_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
