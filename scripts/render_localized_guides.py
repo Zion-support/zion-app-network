@@ -89,6 +89,8 @@ def render(guide, locale, guides):
     if guide['id'] == 'catalog-navigation':
         language_nav_attrs = ' data-preserve-catalog-resource-path'
         language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js"></script>'
+    guide_style = ('<style>#reliability:focus{outline:2px solid var(--focus);outline-offset:4px}</style>'
+                   if guide['id'] == 'infrastructure' else '')
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
     languages = ''.join(link(route(guide,l), UI[l]['name'], f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"' + (' aria-current="page"' if l == locale else '')) for l in LOCALES)
     navigation = link(home,u['home']) + link(catalog_path,u['catalog']) + link('/zion-app-network/directory-'+locale+'.html',u['directory']) + link(discovery_path,u['discovery'])
@@ -129,7 +131,26 @@ def render(guide, locale, guides):
                 destination['href'], destination['label'],
                 f' hreflang="{esc(u["lang"])}" data-guide-section-return',
             ) + '</p>'
-        sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}{return_action}<div class="grid">{"".join(cards)}</div></section>')
+        section_languages = ''
+        if guide['id'] == 'infrastructure' and section['id'] == 'reliability':
+            language_label = {
+                'en': 'Read this recovery section in another language',
+                'pt': 'Leia esta seção de recuperação em outro idioma',
+                'es': 'Lee esta sección de recuperación en otro idioma',
+                'fr': 'Lire cette section sur la reprise dans une autre langue',
+                'de': 'Diesen Wiederherstellungsabschnitt in einer anderen Sprache lesen',
+            }[locale]
+            section_links = ''.join(
+                link(route(guide, l) + '#reliability', UI[l]['name'],
+                     f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"')
+                for l in LOCALES if l != locale
+            )
+            section_languages = (
+                f'\n<p id="recovery-section-languages-label"><strong>{esc(language_label)}</strong></p>'
+                f'\n<nav class="recovery-section-languages" aria-labelledby="recovery-section-languages-label">'
+                f'{section_links}</nav>\n'
+            )
+        sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2>{section_languages}<p class="section-intro">{esc(section["intro"])}</p>{table}{return_action}<div class="grid">{"".join(cards)}</div></section>')
     def render_step(step):
         resource = step.get('link')
         action = ''
@@ -154,7 +175,7 @@ def render(guide, locale, guides):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{ORIGIN+route(guide,'en')}">
 <meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['description'])}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css"><script type="application/ld+json">{structured}</script>{language_script}</head>
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css"><script type="application/ld+json">{structured}</script>{language_script}{guide_style}</head>
 <body data-guide-release="{RELEASE}" data-guide="{esc(guide['id'])}">
 <a class="skip" href="#main">{esc(u['skip'])}</a>
 <header><div class="wrap top"><a class="brand" href="{home}">Zion Tech Group<span>Apps Network</span></a><nav aria-label="{esc(u['catalog'])}">{navigation}</nav></div><nav class="wrap languages"{language_nav_attrs} aria-label="{esc(u['languages'])}">{languages}</nav></header>

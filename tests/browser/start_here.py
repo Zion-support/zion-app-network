@@ -1714,6 +1714,40 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#representative-test")).to_be_focused()
                 expect(page.locator("#representative-test")).to_be_in_viewport()
 
+    def test_recovery_evidence_language_switch_keeps_the_local_section_at_390px(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        pt_hub = "app-network-operations-reliability-2026-pt-br.html"
+        readers = {lang: f"app-network-batch77-oct04{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        for path in (*readers.values(), pt_hub):
+            page.route(root + path, lambda route, *, filename=path: route.fulfill(
+                path=ROOT / filename, content_type="text/html; charset=utf-8"))
+        page.goto(root + "home-pt.html#operations-reliability-2026")
+        page.locator(f'#operations-reliability-2026 a[href="{GUIDE_ROOT}{pt_hub}"]').press("Enter")
+        page.locator(f'a[href="{readers["pt-BR"]}#reliability"]').press("Enter")
+        expect(page).to_have_url(root + readers["pt-BR"] + "#reliability")
+        chain = ("pt-BR", "en", "es", "fr", "de", "pt-BR")
+        region = page.locator("#reliability")
+        for source, destination in zip(chain, chain[1:]):
+            with self.subTest(source=source, destination=destination):
+                local = region.locator(".recovery-section-languages")
+                expect(local.get_by_role("link")).to_have_count(4)
+                for lang, reader in readers.items():
+                    if lang != source:
+                        expect(local.locator(f'a[hreflang="{lang}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + reader + "#reliability")
+                expect(page.locator(f'header nav.languages a[hreflang="{destination}"]')).to_have_attribute(
+                    "href", GUIDE_ROOT + readers[destination])
+                local.locator(f'a[hreflang="{destination}"]').press("Enter")
+                expect(page).to_have_url(root + readers[destination] + "#reliability")
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + readers[destination])
+                expect(page.locator("html")).to_have_attribute("lang", destination)
+                expect(region).to_be_focused()
+                expect(region.locator("h2")).to_be_in_viewport()
+                expect(region.locator(f'a[href="{GUIDE_ROOT}cases-{destination[:2]}.html#restore"]')).to_be_visible()
+
     def test_operations_examples_language_links_preserve_context_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
