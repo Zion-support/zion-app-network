@@ -5854,10 +5854,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/ai-vendor-comparator/",
      "name": "AI Vendor Comparator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/ai-vendor-comparator/pt/",
+     "name": "Comparação de fornecedores de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/ai-vendor-comparator/es/",
+     "name": "Comparación de proveedores de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/ai-vendor-comparator/fr/",
+     "name": "Comparaison de fournisseurs d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/ai-vendor-comparator/de/",
+     "name": "KI-Anbieter vergleichen",
+     "lang": "de"
     }
    },
    {
