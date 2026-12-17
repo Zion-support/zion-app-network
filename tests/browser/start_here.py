@@ -1714,6 +1714,55 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#representative-test")).to_be_focused()
                 expect(page.locator("#representative-test")).to_be_in_viewport()
 
+    def test_operations_hub_curates_three_existing_examples_at_390px(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/project_brief.html").read_text(encoding="utf-8"))
+        for asset, mime in (("project-brief.css", "text/css"), ("case-links.js", "text/javascript")):
+            page.route(root + f"assets/{asset}", lambda route, *, name=asset, kind=mime: route.fulfill(
+                path=ROOT / f"assets/{name}", content_type=kind + "; charset=utf-8"))
+        examples = (
+            ("predictive-maintenance-ai", "#before-work"),
+            ("quality-vision-inspector", "#representative-test"),
+            ("ai-backup-recovery", "#before-closure"),
+        )
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                code = lang[:2]
+                home = root if code == "en" else root + f"home-{code}.html"
+                hub = f"app-network-operations-reliability-2026{suffix}.html"
+                page.route(root + hub, lambda route, *, path=hub: route.fulfill(
+                    path=ROOT / path, content_type="text/html; charset=utf-8"))
+                page.goto(home + "#operations-reliability-2026")
+                page.locator(f'#operations-reliability-2026 a[href="{GUIDE_ROOT}{hub}"]').press("Enter")
+                expect(page).to_have_url(root + hub)
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator("#operations-worked-examples li")).to_have_count(3)
+                for slug, handoff in examples:
+                    path = f"brief/{code}/{slug}.html"
+                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                    rendered = layout.render(page=meta, site={"data": data})
+                    page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                        body=body, content_type="text/html; charset=utf-8"))
+                    link = page.locator(f'#operations-worked-examples a[href="{GUIDE_ROOT}{path}#task-example"]')
+                    expect(link).to_have_attribute("hreflang", lang)
+                    link.focus()
+                    expect(link).to_be_focused()
+                    link.press("Enter")
+                    expect(page).to_have_url(root + path + "#task-example")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(f'#task-example a[href$="{handoff}"]')).to_be_in_viewport()
+                    page.go_back()
+                    expect(page).to_have_url(root + hub)
+
     def test_restore_data_gap_opens_the_local_closure_checklist(self):
         import json
         from liquid import Environment
