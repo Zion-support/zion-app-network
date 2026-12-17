@@ -1032,6 +1032,35 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#dq")).to_be_visible()
 
+    def test_home_discovery_preview_focuses_the_local_example_at_both_viewports(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    home = root if locale == "en" else root + f"home-{locale[:2]}.html"
+                    page.goto(home + "#discovery-title")
+                    banner = page.locator(".discovery-banner")
+                    preview = banner.locator("a.discovery-home-example")
+                    expect(preview).to_have_attribute("hreflang", locale)
+                    questionnaire = "/discovery/#dq" if locale == "pt-BR" else f"/{locale}/discovery/#dq"
+                    expect(banner.locator("a.button")).to_have_attribute("href", questionnaire)
+                    preview.scroll_into_view_if_needed()
+                    expect(preview).to_be_in_viewport()
+                    self.assertTrue(preview.evaluate(
+                        "(el) => { const rect = el.getBoundingClientRect(); "
+                        "return rect.left >= 0 && rect.right <= innerWidth; }"
+                    ))
+                    preview.press("Enter")
+                    expect(page).to_have_url(root + f"app-to-pilot-paths-2026{suffix}.html#discovery-scope-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#discovery-scope-example")
+                    expect(section).to_be_focused()
+                    expect(section.locator('a[href$="/discovery/#dq"]')).to_have_attribute(
+                        "href", ORIGIN + questionnaire
+                    )
+
     def test_discovery_links_focus_the_same_language_worked_example(self):
         page = self.page
         for locale, (suffix, _) in LOCALES.items():

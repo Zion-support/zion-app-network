@@ -114,7 +114,8 @@
       "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example",
       "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026.html#support-handoff-worked-example",
       "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-purchase-lot",
-      "representative_test": "/zion-app-network/field-service-completion-pack-2026.html#representative-test"
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026.html#discovery-scope-example"
     },
     "pt": {
       "home": "/pt/",
@@ -167,7 +168,8 @@
       "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example",
       "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-handoff-worked-example",
       "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-purchase-lot",
-      "representative_test": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test"
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#discovery-scope-example"
     },
     "es": {
       "home": "/es/",
@@ -220,7 +222,8 @@
       "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example",
       "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-handoff-worked-example",
       "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-purchase-lot",
-      "representative_test": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test"
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026-es.html#discovery-scope-example"
     },
     "fr": {
       "home": "/fr/",
@@ -273,7 +276,8 @@
       "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example",
       "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-handoff-worked-example",
       "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-purchase-lot",
-      "representative_test": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test"
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026-fr.html#discovery-scope-example"
     },
     "de": {
       "home": "/de/",
@@ -326,7 +330,8 @@
       "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example",
       "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-handoff-worked-example",
       "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-purchase-lot",
-      "representative_test": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test"
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026-de.html#discovery-scope-example"
     }
   },
   "locales": {
@@ -676,7 +681,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "See how to turn a process into a pilot"
     },
     "pt": {
       "meta_title": "Rede de Apps Zion — ferramentas e guias para sua próxima tarefa de TI",
@@ -1024,7 +1030,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "Veja como transformar um processo em um teste"
     },
     "es": {
       "meta_title": "Red de Apps Zion — herramientas y guías para su próxima tarea de TI",
@@ -1372,7 +1379,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "Vea cómo convertir un proceso en una prueba"
     },
     "fr": {
       "meta_title": "Réseau d’apps Zion — outils et guides pour votre prochaine tâche IT",
@@ -1720,7 +1728,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "Voir comment transformer un processus en test"
     },
     "de": {
       "meta_title": "Zion App-Netzwerk — Werkzeuge und Leitfäden für Ihre nächste IT-Aufgabe",
@@ -2068,7 +2077,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "So wird aus einem Prozess ein Test"
     }
   }
 }
