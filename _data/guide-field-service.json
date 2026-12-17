@@ -74,6 +74,13 @@
               "href": "/zion-app-network/cases-en.html#window",
               "linkLabel": "Open the delayed spare part example",
               "language": "en"
+            },
+            {
+              "name": "Check equipment availability before setting a visit date",
+              "description": "If equipment will not be ready on time, compare the time needed for repair with the delivery and return dates for a rental. Consider purchase only for a confirmed ongoing need.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-availability-example",
+              "linkLabel": "Open the repair, rental and purchase example",
+              "language": "en"
             }
           ]
         },
@@ -352,6 +359,13 @@
               "description": "Compare o tempo restante até o fechamento do local com a duração total do serviço. Se o trabalho não couber na janela, registre quanto tempo falta e solicite uma nova janela, sem dar a visita original por confirmada.",
               "href": "/zion-app-network/cases-pt.html#window",
               "linkLabel": "Abrir o exemplo de atraso de peça",
+              "language": "pt"
+            },
+            {
+              "name": "Confira a disponibilidade do equipamento antes de definir a visita",
+              "description": "Se o equipamento não estiver pronto a tempo, compare o prazo do reparo com as datas de entrega e devolução de uma locação. Considere a compra só se a necessidade contínua estiver confirmada.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
+              "linkLabel": "Abrir o exemplo de reparo, locação e compra",
               "language": "pt"
             }
           ]
@@ -632,6 +646,13 @@
               "href": "/zion-app-network/cases-es.html#window",
               "linkLabel": "Abrir el ejemplo del repuesto retrasado",
               "language": "es"
+            },
+            {
+              "name": "Compruebe la disponibilidad del equipo antes de fijar la visita",
+              "description": "Si el equipo no va a estar listo a tiempo, compare el plazo de reparación con las fechas de entrega y devolución de un alquiler. Considere la compra solo si se ha confirmado una necesidad continua.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-availability-example",
+              "linkLabel": "Abrir el ejemplo de reparación, alquiler y compra",
+              "language": "es"
             }
           ]
         },
@@ -911,6 +932,13 @@
               "href": "/zion-app-network/cases-fr.html#window",
               "linkLabel": "Ouvrir l’exemple du retard d’une pièce",
               "language": "fr"
+            },
+            {
+              "name": "Vérifier la disponibilité du matériel avant de fixer l’intervention",
+              "description": "Si le matériel ne sera pas prêt à temps, comparez le délai de réparation aux dates de livraison et de retour d’une location. N’envisagez l’achat que si un besoin durable est confirmé.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-availability-example",
+              "linkLabel": "Ouvrir l’exemple de réparation, de location et d’achat",
+              "language": "fr"
             }
           ]
         },
@@ -1189,6 +1217,13 @@
               "description": "Vergleichen Sie die verbleibende Zutrittszeit mit der gesamten Arbeitsdauer. Reicht die Zeit nicht aus, notieren Sie die fehlenden Minuten und fragen Sie nach einem neuen Zeitfenster, statt den ursprünglichen Termin als bestätigt anzusehen.",
               "href": "/zion-app-network/cases-de.html#window",
               "linkLabel": "Beispiel zum verspäteten Ersatzteil öffnen",
+              "language": "de"
+            },
+            {
+              "name": "Geräteverfügbarkeit vor der Terminplanung prüfen",
+              "description": "Wenn das Gerät nicht rechtzeitig bereitsteht, vergleichen Sie die Reparaturdauer mit Liefer- und Rückgabetermin einer Miete. Ziehen Sie einen Kauf nur bei bestätigtem dauerhaftem Bedarf in Betracht.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
+              "linkLabel": "Beispiel zu Reparatur, Miete und Kauf öffnen",
               "language": "de"
             }
           ]
