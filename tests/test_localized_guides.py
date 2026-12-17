@@ -5127,26 +5127,42 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_data_analytics_showcase_navigation_labels_match_locale(self):
         expected = {
-            'en': ('❓ Natural-Language Q&A Agent', '📤 Push Insights & Alerts',
-                   'Part of the Zion AI App Network'),
-            'pt': ('❓ Perguntas em linguagem natural', '📤 Insights e alertas automáticos',
-                   'Parte da rede de aplicativos de IA da Zion'),
-            'es': ('❓ Preguntas en lenguaje natural', '📤 Análisis y alertas automáticos',
-                   'Parte de la red de aplicaciones de IA de Zion'),
-            'fr': ('❓ Questions en langage naturel', '📤 Analyses et alertes automatiques',
-                   'Fait partie du réseau d’applications d’IA de Zion'),
-            'de': ('❓ Fragen in natürlicher Sprache', '📤 Automatische Analysen und Warnmeldungen',
-                   'Teil des KI-App-Netzwerks von Zion'),
+            'en': ("Data analytics and BI planning guide", "🤖 Plan data analytics and BI",
+                   "❓ Questions and indicators", "📋 Planning alerts and follow-up",
+                   "This guide does not connect to data sources, run queries, send alerts, or create tickets.",
+                   "Part of the Zion AI App Network"),
+            'pt': ("Guia de planejamento de análise de dados e BI", "🤖 Planeje a análise de dados e o BI",
+                   "❓ Perguntas e indicadores", "📋 Planejamento de alertas e próximos passos",
+                   "Este guia não se conecta a fontes de dados, não executa consultas, não envia alertas e não cria chamados.",
+                   "Parte da rede de aplicativos de IA da Zion"),
+            'es': ("Guía de planificación de analítica de datos y BI", "🤖 Planifique la analítica de datos y BI",
+                   "❓ Preguntas e indicadores", "📋 Planificación de alertas y seguimiento",
+                   "Esta guía no se conecta a fuentes de datos, no ejecuta consultas, no envía alertas ni crea incidencias.",
+                   "Parte de la red de aplicaciones de IA de Zion"),
+            'fr': ("Guide de planification de l’analyse de données et de la BI", "🤖 Planifier l’analyse de données et la BI",
+                   "❓ Questions et indicateurs", "📋 Planification des alertes et du suivi",
+                   "Ce guide ne se connecte pas à des sources de données, n’exécute aucune requête, n’envoie pas d’alertes et ne crée pas de tickets.",
+                   "Fait partie du réseau d’applications d’IA de Zion"),
+            'de': ("Leitfaden zur Planung von Datenanalyse und BI", "🤖 Datenanalyse und BI planen",
+                   "❓ Fragen und Kennzahlen", "📋 Warnmeldungen und Folgeschritte planen",
+                   "Dieser Leitfaden verbindet keine Datenquellen, führt keine Abfragen aus, versendet keine Warnmeldungen und legt keine Tickets an.",
+                   "Teil des KI-App-Netzwerks von Zion"),
         }
         app = 'https://ziontechgroup.com/ai-data-analytics/'
         repo = 'https://github.com/Zion-support/zion-ai-data-analytics'
-        for locale, (first, second, footer) in expected.items():
+        for locale, (title, heading, first, second, scope, footer) in expected.items():
             with self.subTest(locale=locale):
                 suffix = '' if locale == 'en' else '-' + locale
                 source = (ROOT / f'app-network-ai-data-analytics-2026{suffix}.html').read_text()
                 self.assertEqual(Page(source).find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual(source.count(f'<h2>{first}</h2>'), 1)
                 self.assertEqual(source.count(f'<h2>{second}</h2>'), 1)
+                self.assertIn(f'<title>{title} | Zion Tech Group</title>', source)
+                self.assertIn(f'<meta property="og:title" content="{title} | Zion Tech Group" />', source)
+                self.assertEqual(source.count(f'<h1>{heading}</h1>'), 1)
+                self.assertEqual(source.count(f'<p data-analytics-scope>{scope}</p>'), 1)
+                self.assertEqual(source.count('<div class="card"><h3>'), 6)
+                self.assertEqual(Page(source).find('form') + Page(source).find('input'), [])
                 links = Page(source).find("a")
                 self.assertNotIn(app, [a["href"] for a in links])
                 self.assertNotIn(repo, [a["href"] for a in links])
