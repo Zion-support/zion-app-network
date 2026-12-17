@@ -349,5 +349,23 @@ class StandaloneSupportAppLocaleTests(unittest.TestCase):
                 self.assertEqual(refs[0][locale]["url"], path)
 
 
+class VendorComparatorLocaleTests(unittest.TestCase):
+    def test_vendor_comparator_uses_the_published_language_route(self):
+        from test_project_finder import DATA, Links
+
+        entries = [item for row in DATA["collection_index"] for item in row["projects"]
+                   if (item.get("base") or item["en"])["url"] == "/ai-vendor-comparator/"]
+        self.assertEqual(len(entries), 1)
+        template = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        for locale, ui in DATA["guide-ui"].items():
+            with self.subTest(locale=locale):
+                front_matter = (ROOT / f"projects-{locale}.html").read_text().split("---")[1]
+                html = template.render(site={"data": DATA}, page=yaml.safe_load(front_matter))
+                finder = Links(html)
+                route = "/ai-vendor-comparator/" + ("" if locale == "en" else f"{locale}/")
+                self.assertEqual(finder.projects["p-ai-vendor-comparator"], (route, ui["lang"]))
+                self.assertEqual(entries[0][locale]["url"], route)
+
+
 if __name__=='__main__': unittest.main(verbosity=2)
 
