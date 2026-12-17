@@ -3,6 +3,7 @@
 
   const fragmentByGuide = new Map([
     ['client-review', /^storage-maintenance-briefing-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
+    ['controlled-change', /^app-network-batch57-sept27(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['representative-test', /^field-service-completion-pack-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['equipment-destination-example', /^equipment-lifecycle-decision-guide-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['sample-handoff', /^field-visit-handoff-2026(?:-pt-br|-es|-fr|-de)?\.html$/],

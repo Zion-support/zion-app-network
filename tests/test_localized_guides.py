@@ -4374,12 +4374,17 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-planning-paths-v2.js'}])
                 elif model['id'] == 'asset-return-verification':
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide-v2.js'}])
-                elif model['id'] == 'storage-maintenance':
+                elif model['id'] in {'storage-maintenance', 'reliability-sre'}:
+                    fragment, version = {
+                        'storage-maintenance': ('client-review', 'storage-review'),
+                        'reliability-sre': ('controlled-change', 'controlled-change'),
+                    }[model['id']]
                     self.assertEqual(scripts, [
-                        {'defer': None, 'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-review'}
+                        {'defer': None, 'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=' + version}
                     ])
                     self.assertEqual([n['data-field-guide-fragment'] for n in p.find('nav')
-                                      if 'data-field-guide-fragment' in n], ['client-review'])
+                                      if 'data-field-guide-fragment' in n], [fragment])
+                    self.assertIn(fragment, ids)
                 else:
                     self.assertEqual(scripts, [])
                 return_nav = [nav for nav in p.find('nav') if 'data-preserve-return-guide' in nav]
