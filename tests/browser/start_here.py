@@ -794,6 +794,9 @@ class StartHereBrowserTests(unittest.TestCase):
                     suffix, next_suffix = LOCALES[current][0], LOCALES[next_lang][0]
                     context = f"field-visit-handoff-2026{suffix}.html"
                     destination = f"field-visit-handoff-2026{next_suffix}.html"
+                    # Start each case as a document navigation, not a hash-only
+                    # navigation left over from the previous language switch.
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(root + context + fragment).status, 200)
                     expect(page.locator(fragment)).to_be_focused()
                     lang_link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{next_lang}"]')
