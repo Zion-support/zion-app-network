@@ -1068,6 +1068,36 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#dq")).to_be_visible()
 
+    def test_localized_field_cost_card_and_quote_titles_are_visible(self):
+        page = self.page
+        copy = {
+            "pt-BR": ("Prepare os custos do atendimento em campo", "Preparar a cotação de atendimento em campo",
+                      "acréscimo mínimo de 40%", "Preparação de cotação para atendimento em campo"),
+            "es": ("Prepare los costes del servicio en campo", "Preparar la cotización del servicio en campo",
+                   "recargo mínimo del 40%", "Preparación de Cotizaciones de Servicio de Campo"),
+            "fr": ("Évaluez les coûts de l’intervention sur site", "Préparer un devis d’intervention sur site",
+                   "majoration minimale de 40%", "Préparation des Devis d’Intervention sur Site"),
+            "de": ("Kosten für den Vor-Ort-Einsatz ermitteln", "Angebotsprüfung für Vor-Ort-IT-Service",
+                   "Mindestaufschlag von 40%", "Angebotsprüfung für Vor-Ort-IT-Service"),
+        }
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (heading, label, rate, quote_title) in copy.items():
+                with self.subTest(width=width, locale=locale):
+                    page.goto(ORIGIN + GUIDES[locale])
+                    card = page.locator("article.card.step").filter(
+                        has=page.get_by_role("heading", name=heading, exact=True)
+                    )
+                    expect(card).to_contain_text(rate)
+                    cta = card.get_by_role("link", name=label + " →", exact=True)
+                    cta.scroll_into_view_if_needed()
+                    expect(cta).to_be_in_viewport()
+                    cta.press("Enter")
+                    target = f"field-quote-readiness-2026{LOCALES[locale][0]}.html"
+                    expect(page).to_have_url(ORIGIN + GUIDE_ROOT + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.get_by_role("heading", level=1)).to_have_text(quote_title)
+
     def test_discovery_preview_continues_to_the_local_readiness_step(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
