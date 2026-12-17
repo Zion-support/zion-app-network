@@ -105,7 +105,11 @@ def render(guide, locale, guides):
             if label == u["open"]:
                 attrs += f' aria-label="{esc(label + ": " + resource["name"])}"'
             related = resource.get("relatedLink")
-            nearby = link(related["href"], related["label"], f' hreflang="{esc(u["lang"])}"') if related else ""
+            related_links = resource.get("relatedLinks", [related] if related else [])
+            nearby = "".join(
+                link(item["href"], item["label"], f' hreflang="{esc(u["lang"])}"')
+                for item in related_links
+            )
             cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{nearby}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
         focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources')} else ''

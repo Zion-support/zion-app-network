@@ -3697,10 +3697,16 @@ class LocalizedGuideTests(unittest.TestCase):
         case = layout.split("{% elsif pair[0] == 'voice' %}", 1)[1].split("\n{% elsif", 1)[0]
         self.assertIn("{{ story.result[c] | escape }}", case)
         self.assertIn('app-network-ai-voice-omnichannel-2026{{ voice_suffix }}.html#transcript-review" hreflang="{{ ui.lang }}"', case)
+        self.assertIn("{{ story.handoffNext[c] | escape }}", case)
+        self.assertIn('data-voice-case-handoff href="{{ base }}app-network-ai-customer-support-2026{{ voice_suffix }}.html#support-handoff-worked-example" hreflang="{{ ui.lang }}">{{ story.handoffNextLabel[c] | escape }}', case)
+        self.assertEqual(case.count('data-voice-case-handoff'), 1)
         self.assertIn("unless c == 'en'", case)
         for locale in ("pt", "es", "fr", "de"):
             self.assertIn(f"when '{locale}'", case)
         voice = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))["voice"]
+        for field in ("handoffNext", "handoffNextLabel"):
+            self.assertEqual(set(voice[field]), set(guides.LOCALES))
+            self.assertEqual(len({line.strip() for line in voice[field].values() if line.strip()}), len(guides.LOCALES))
         words = {
             "en": ("fifteen", "fifty"),
             "pt": ("quinze", "cinquenta"),
@@ -4798,6 +4804,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": guides.route(model, locale) + "#verify-return", "hreflang": language},
                     {"href": f"/zion-app-network/{report_path}#report", "hreflang": language},
                     {"href": f"/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#review-handoff",
+                     "hreflang": language},
+                    {"href": f"/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-destination-example",
                      "hreflang": language},
                 ])
                 move = next(g for g in self.models if g["id"] == "service-request")

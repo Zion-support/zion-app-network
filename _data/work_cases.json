@@ -496,6 +496,20 @@
       "es": "El técnico dijo «quince», pero la transcripción indica «cincuenta». Comprueba la lista de piezas antes de traducir.",
       "fr": "Le technicien a dit « quinze », la transcription indique « cinquante ». Vérifiez la quantité dans la liste des pièces avant de traduire.",
       "de": "Der Techniker sagte „fünfzehn“, im Text steht „fünfzig“. Prüfen Sie die Stückzahl vor der Übersetzung anhand der Teileliste."
+    },
+    "handoffNext": {
+      "en": "In the handoff, name who will check the parts list and when. If the quantity is still uncertain, mark it as pending rather than confirmed.",
+      "pt": "No repasse, informe quem vai conferir a lista de peças e quando. Se ainda houver dúvida sobre a quantidade, registre-a como pendente, não como confirmada.",
+      "es": "En el traspaso, indica quién revisará la lista de piezas y cuándo. Si la cantidad sigue siendo incierta, márcala como pendiente, no como confirmada.",
+      "fr": "Lors du transfert du ticket, indiquez qui vérifiera la liste des pièces et à quel moment. Si la quantité reste incertaine, signalez-la comme non confirmée.",
+      "de": "Halten Sie bei der Übergabe fest, wer die Teileliste wann prüft. Ist die Stückzahl noch unklar, kennzeichnen Sie sie als offen, nicht als bestätigt."
+    },
+    "handoffNextLabel": {
+      "en": "See an example of a support handoff with an open item",
+      "pt": "Veja um exemplo de repasse de chamado com uma pendência",
+      "es": "Consulta un ejemplo de traspaso de una incidencia con una tarea pendiente",
+      "fr": "Voir un exemple de transmission d’un ticket avec un point en suspens",
+      "de": "Beispiel für eine Ticketübergabe mit offenem Punkt ansehen"
     }
   },
   "media": {
