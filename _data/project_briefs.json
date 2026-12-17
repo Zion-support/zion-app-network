@@ -1461,7 +1461,34 @@
       "number": 66,
       "path": "restore",
       "prev": "incident-timeline-builder",
-      "next": "data-quality-watchdog"
+      "next": "data-quality-watchdog",
+      "releaseHandoff": {
+        "en": {
+          "note": "Another fictional example: the service goes down at 14:00 and is back at 14:12. The latest transaction verified in the restored copy is from 13:40. The data gap is 20 minutes, five more than the allowed 15. Record the restart and the data gap separately; keep recovery open until the missing interval is reconciled.",
+          "label": "Check what to record before closure",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#before-closure"
+        },
+        "pt": {
+          "note": "Outro exemplo fictício: o serviço cai às 14h e volta às 14h12. A última transação verificada na cópia restaurada é das 13h40. A lacuna de dados é de 20 minutos, cinco acima dos 15 permitidos. Registre o retorno do serviço e a lacuna separadamente. Mantenha a recuperação em aberto até reconciliar os registros do intervalo.",
+          "label": "Confira o que registrar antes do encerramento",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#before-closure"
+        },
+        "es": {
+          "note": "Otro ejemplo ficticio: el servicio cae a las 14:00 y vuelve a las 14:12. La última transacción verificada en la copia restaurada es de las 13:40. Faltan 20 minutos de datos, cinco más que los 15 permitidos. Registra por separado la vuelta del servicio y la pérdida de datos. Mantén la recuperación abierta hasta conciliar los registros de ese intervalo.",
+          "label": "Consulta qué registrar antes del cierre",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#before-closure"
+        },
+        "fr": {
+          "note": "Autre exemple fictif : le service tombe en panne à 14 h et revient à 14 h 12. La dernière transaction vérifiée dans la copie restaurée date de 13 h 40. Il manque 20 minutes de données, soit cinq de plus que les 15 autorisées. Consignez séparément la remise en service et les données manquantes. Ne clôturez pas la reprise avant d’avoir rapproché les enregistrements de cette période.",
+          "label": "Voir les éléments à consigner avant la clôture",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#before-closure"
+        },
+        "de": {
+          "note": "Weiteres fiktives Beispiel: Der Dienst fällt um 14:00 Uhr aus und läuft ab 14:12 Uhr wieder. Die jüngste in der wiederhergestellten Kopie geprüfte Transaktion stammt von 13:40 Uhr. Die Datenlücke beträgt 20 Minuten und überschreitet die zulässigen 15 Minuten um fünf Minuten. Erfassen Sie den Wiederanlauf und die Datenlücke getrennt. Schließen Sie die Wiederherstellung erst ab, wenn die Datensätze für diesen Zeitraum abgeglichen sind.",
+          "label": "Prüfen, was vor dem Abschluss zu dokumentieren ist",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#before-closure"
+        }
+      }
     },
     "data-quality-watchdog": {
       "titles": {

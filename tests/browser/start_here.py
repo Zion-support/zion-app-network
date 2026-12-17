@@ -1714,6 +1714,45 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#representative-test")).to_be_focused()
                 expect(page.locator("#representative-test")).to_be_in_viewport()
 
+    def test_restore_data_gap_opens_the_local_closure_checklist(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        env = Environment()
+        brief_layout = env.from_string((ROOT / "_layouts/project_brief.html").read_text(encoding="utf-8"))
+        case_layout = env.from_string((ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8"))
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                code = lang[:2]
+                entry = f"cases-{code}.html"
+                brief = f"brief/{code}/ai-backup-recovery.html"
+                guide = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                for path, layout in ((entry, case_layout), (brief, brief_layout)):
+                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                    rendered = layout.render(page=meta, site={"data": data})
+                    page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                        body=body, content_type="text/html; charset=utf-8"))
+                page.goto(root + entry + "#restore")
+                page.locator(f'#restore a[href^="{GUIDE_ROOT}{brief}"]').press("Enter")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + brief)
+                link = page.locator(f'#task-example a[href="{GUIDE_ROOT}{guide}#before-closure"]')
+                expect(link).to_have_attribute("hreflang", lang)
+                for value in ("14", "13", "20", "15"):
+                    expect(link.locator("..")).to_contain_text(value)
+                link.press("Enter")
+                expect(page).to_have_url(root + guide + "#before-closure")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator("#before-closure")).to_be_focused()
+                expect(page.locator("#before-closure")).to_be_in_viewport()
+
     def test_legacy_catalog_resource_link_has_focus_and_opens_the_current_locale_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
