@@ -2516,7 +2516,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 destination = Page((ROOT / checklist).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
                 self.assertEqual([h for h in destination.find('h2') if h.get('id') == 'before-closure'],
-                                 [{'id': 'before-closure'}])
+                                 [{'id': 'before-closure', 'tabindex': '-1'}])
 
     def test_tape_service_example_links_to_the_local_report(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
