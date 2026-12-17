@@ -5141,7 +5141,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([n['data-field-guide-fragment'] for n in page.find('nav')
                                   if 'data-field-guide-fragment' in n], ['representative-test'])
                 self.assertIn({'defer': None,
-                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-review'},
+                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=completion-partial'},
                               page.find("script"))
                 example = text.split('id="representative-test"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual(sum(a.get("id") == "representative-test-title" for a in Page(example).find("h2")), 1)
