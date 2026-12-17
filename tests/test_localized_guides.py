@@ -303,6 +303,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 source = html.split('id="client-review"', 1)[1].split("</section>", 1)[0]
                 self.assertIn(guides.comparison_table(table), source)
                 self.assertEqual(len(Page(source).find("article")), 2)
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                example_href = f"/zion-app-network/field-service-completion-pack-2026{suffix}.html#representative-test"
+                self.assertEqual([a for a in Page(source).find("a") if a.get("href") == example_href],
+                                 [{"href": example_href, "hreflang": guides.UI[locale]["lang"]}])
                 self.assertIn('href="#client-review"', html)
 
 
@@ -4813,6 +4817,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
                 self.assertEqual(Page(example).find("a"), [
                     {"href": checklist + "#before-closure", "hreflang": guides.UI[locale]["lang"]},
+                    {"class": "storage-client-review",
+                     "href": f"storage-maintenance-briefing-2026{suffix}.html#client-review",
+                     "hreflang": guides.UI[locale]["lang"]},
                 ])
                 target = Page((ROOT / checklist).read_text(encoding="utf-8"))
                 self.assertEqual(target.find("html")[0]["lang"], guides.UI[locale]["lang"])
