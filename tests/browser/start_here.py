@@ -625,6 +625,15 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(base + returns + "#split-custody")
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#split-custody")).to_be_focused()
+                target = GUIDE_ROOT + equipment + "#equipment-destination-example"
+                return_link = page.locator(f'#split-custody a[href="{target}"]')
+                expect(return_link).to_have_count(1)
+                expect(return_link).to_have_attribute("hreflang", locale)
+                expect(return_link).to_be_visible()
+                return_link.press("Enter")
+                expect(page).to_have_url(base + equipment + "#equipment-destination-example")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#equipment-destination-example")).to_be_focused()
 
     def test_field_evidence_request_and_equipment_lot_round_trip_at_390px(self):
         page = self.page
