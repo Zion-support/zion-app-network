@@ -14,7 +14,7 @@ LANGS = [('en', CANON), ('pt-BR', L['pt']), ('es', L['es']), ('fr', L['fr']), ('
 BODY = {
     'en': {
         'title': "Triage field-service leads by hand | Zion Tech Group",
-        'description': "Practice triaging fictional field-service requests. Spot duplicate emails, record missing details, and try scoring sample leads in Lead Score Copilot.",
+        'description': "Practice triaging fictional field-service requests. Spot duplicate emails, record missing details, and use Lead Score Copilot’s manual review guide.",
         'h1': "Triage field-service leads by hand",
         'pitch': "Use a fictional email thread to practice what to review first. This guide does not read your inbox, send messages, or write to a CRM.",
         'cards': [
@@ -22,7 +22,7 @@ BODY = {
             ("📍 Confirm the site", "Record the address and service window if known. Leave missing details pending."),
             ("🧾 Write a review note", "Record the original thread, what is confirmed, and who should check what is missing."),
             ("💬 Plan a follow-up", "Write a specific question for the original thread. This page does not send it."),
-            ("📊 Compare sample leads", "Open Lead Score Copilot and enter fictional scenarios to compare their relative priority."),
+            ("📊 Review fit and interest by hand", "Use the manual guide to review fit and interest separately. It has no scoring form."),
             ("🔁 Keep approvals separate", "A priority score is not a booking. Confirm the scope and obtain written approval, the applicable purchase order, and separate operational authorization before arranging a visit."),
         ],
         'discovery_h2': '🧭 Free Discovery — always online, always free',
@@ -32,7 +32,7 @@ BODY = {
     },
     'pt': {
         'title': "Triagem manual de leads de serviços de campo | Zion Tech Group",
-        'description': "Pratique a triagem de chamados fictícios: identifique e-mails duplicados, registre dados pendentes e simule a pontuação no Lead Score Copilot.",
+        'description': "Pratique a triagem de chamados fictícios: identifique e-mails duplicados, registre dados pendentes e consulte o guia de avaliação manual do Lead Score Copilot.",
         'h1': "Triagem manual de leads de serviços de campo",
         'pitch': "Use uma conversa fictícia por e-mail para praticar o que revisar primeiro. Este guia não acessa sua caixa de entrada, não envia mensagens e não grava dados no CRM.",
         'cards': [
@@ -40,7 +40,7 @@ BODY = {
             ("📍 Confirme o local", "Registre o endereço e a janela de atendimento, se conhecidos. Deixe as informações que faltam como pendentes."),
             ("🧾 Faça uma nota de triagem", "Anote a conversa original, o que foi confirmado e quem deve verificar o que falta."),
             ("💬 Prepare uma pergunta de retorno", "Escreva uma pergunta objetiva para o fio original. Esta página não a envia."),
-            ("📊 Compare leads fictícios", "Abra o Lead Score Copilot e insira cenários fictícios para comparar suas prioridades."),
+            ("📊 Avalie adequação e interesse manualmente", "Consulte o guia manual para avaliar adequação e interesse separadamente. Ele não tem formulário de pontuação."),
             ("🔁 Separe triagem e aprovação", "Uma pontuação não agenda visita. Confirme o escopo e obtenha aprovação por escrito o pedido de compra aplicável e a liberação operacional separada antes de organizar o atendimento."),
         ],
         'discovery_h2': '🧭 Descoberta Gratuita — sempre online, sempre gratuita',
@@ -50,7 +50,7 @@ BODY = {
     },
     'es': {
         'title': "Clasificación manual de oportunidades de servicio en campo | Zion Tech Group",
-        'description': "Practique con solicitudes de servicio ficticias: detecte correos duplicados, registre datos pendientes y pruebe la puntuación en Lead Score Copilot.",
+        'description': "Practique con solicitudes de servicio ficticias: detecte correos duplicados, registre datos pendientes y consulte la guía de evaluación manual de Lead Score Copilot.",
         'h1': "Clasificación manual de oportunidades de servicio en campo",
         'pitch': "Use un hilo de correo ficticio para practicar qué revisar primero. Esta guía no lee su bandeja de entrada, no envía mensajes ni registra datos en el CRM.",
         'cards': [
@@ -58,7 +58,7 @@ BODY = {
             ("📍 Confirme el lugar", "Anote la dirección y el horario de atención si se conocen. Deje los datos que faltan como pendientes."),
             ("🧾 Prepare una nota de revisión", "Anote el hilo original, lo que se ha confirmado y quién debe verificar los datos pendientes."),
             ("💬 Prepare una pregunta de seguimiento", "Escriba una pregunta concreta para el hilo original. Esta página no la envía."),
-            ("📊 Compare oportunidades ficticias", "Abra Lead Score Copilot e introduzca escenarios ficticios para comparar sus prioridades."),
+            ("📊 Evalúe la adecuación y el interés de forma manual", "Use la guía para revisar la adecuación y el interés por separado. No tiene un formulario de puntuación."),
             ("🔁 Separe la revisión de la aprobación", "Una puntuación no programa una visita. Confirme el alcance y obtenga la aprobación por escrito, la orden de compra aplicable y una autorización operativa independiente antes de organizarla."),
         ],
         'discovery_h2': '🧭 Descubrimiento Gratuito — siempre en línea, siempre gratuito',
@@ -68,7 +68,7 @@ BODY = {
     },
     'fr': {
         'title': "Tri manuel des demandes d’intervention sur site | Zion Tech Group",
-        'description': "Entraînez-vous sur des demandes fictives : repérez les courriels en double, notez les informations manquantes et essayez Lead Score Copilot.",
+        'description': "Entraînez-vous sur des demandes fictives : repérez les courriels en double, notez les informations manquantes et consultez le guide d’évaluation manuelle de Lead Score Copilot.",
         'h1': "Tri manuel des demandes d’intervention sur site",
         'pitch': "Utilisez un fil de courriels fictif pour décider quoi examiner en premier. Ce guide n’accède pas à votre messagerie, n’envoie aucun message et n’écrit rien dans un CRM.",
         'cards': [
@@ -76,7 +76,7 @@ BODY = {
             ("📍 Confirmez le lieu", "Notez l’adresse et le créneau d’intervention s’ils sont connus. Indiquez les informations qui restent à confirmer."),
             ("🧾 Rédigez une note de tri", "Indiquez le fil d’origine, les faits confirmés et la personne chargée de vérifier les informations manquantes."),
             ("💬 Préparez une question de suivi", "Rédigez une question précise pour le fil d’origine. Cette page ne l’envoie pas."),
-            ("📊 Comparez des demandes fictives", "Ouvrez Lead Score Copilot et saisissez des scénarios fictifs pour comparer leur priorité."),
+            ("📊 Évaluez manuellement la pertinence et l’intérêt", "Consultez le guide pour examiner séparément la pertinence et l’intérêt. Il ne comporte pas de formulaire de notation."),
             ("🔁 Distinguez le tri de l’autorisation", "Un score ne réserve pas de visite. Confirmez le périmètre et obtenez l’accord écrit , le bon de commande applicable et une autorisation opérationnelle distincte avant d’organiser l’intervention."),
         ],
         'discovery_h2': '🧭 Découverte Gratuite — toujours en ligne, toujours gratuite',
@@ -86,7 +86,7 @@ BODY = {
     },
     'de': {
         'title': "Vor-Ort-Serviceanfragen manuell priorisieren | Zion Tech Group",
-        'description': "Üben Sie mit fiktiven Serviceanfragen: doppelte E-Mails erkennen, offene Angaben erfassen und Beispiele in Lead Score Copilot bewerten.",
+        'description': "Üben Sie mit fiktiven Serviceanfragen: doppelte E-Mails erkennen, offene Angaben erfassen und den Leitfaden zur manuellen Prüfung in Lead Score Copilot nutzen.",
         'h1': "Vor-Ort-Serviceanfragen manuell priorisieren",
         'pitch': "Nutzen Sie einen fiktiven E-Mail-Verlauf, um die Reihenfolge der Prüfung zu üben. Dieser Leitfaden liest keine E-Mails, versendet keine Nachrichten und schreibt nichts ins CRM.",
         'cards': [
@@ -94,7 +94,7 @@ BODY = {
             ("📍 Einsatzort bestätigen", "Erfassen Sie Adresse und Einsatzfenster, sofern sie bekannt sind. Kennzeichnen Sie fehlende Angaben als offen."),
             ("🧾 Prüfnote erstellen", "Halten Sie den ursprünglichen Verlauf, die bestätigten Angaben und die Zuständigkeit für offene Punkte fest."),
             ("💬 Rückfrage vorbereiten", "Formulieren Sie eine konkrete Frage für den ursprünglichen Verlauf. Die Seite sendet sie nicht."),
-            ("📊 Fiktive Anfragen vergleichen", "Öffnen Sie Lead Score Copilot und geben Sie fiktive Fälle ein, um ihre Priorität zu vergleichen."),
+            ("📊 Eignung und Interesse manuell prüfen", "Nutzen Sie den Leitfaden, um Eignung und Interesse getrennt zu prüfen. Er enthält kein Bewertungsformular."),
             ("🔁 Prüfung und Freigabe trennen", "Eine Bewertung bucht keinen Einsatz. Klären Sie den Umfang und holen Sie die schriftliche Zustimmung sowie die erforderliche Bestellung und eine separate operative Freigabe ein, bevor Sie den Einsatz organisieren."),
         ],
         'discovery_h2': '🧭 Kostenloser Entdeckung — immer online, immer kostenlos',
@@ -114,7 +114,7 @@ TRIAGE = {
         "Fictional example: one urgent request, not two leads",
         "The same urgent request for an on-site technician appears in two emails in the same thread. The site address is missing. An older inquiry has no new request.",
         "Record one opportunity, not two. Prioritize it for review, keep the address pending, and ask for it in the original thread. Keep the old inquiry separate; do not treat it as active demand. No visit is booked.",
-        "Try scoring fictional leads in Lead Score Copilot",
+        "Open the Lead Score Copilot manual review guide",
     ),
     "pt": (
         "pt-BR",
@@ -125,7 +125,7 @@ TRIAGE = {
         "Exemplo fictício: um chamado urgente, não dois leads",
         "O mesmo pedido urgente de um técnico presencial aparece em dois e-mails da mesma conversa. Falta o endereço do local. Uma consulta antiga não tem novo pedido.",
         "Registre uma única oportunidade e priorize sua análise. Marque o endereço como pendente e peça a informação no fio original. Mantenha a consulta antiga separada, sem tratá-la como demanda ativa. Nenhuma visita foi agendada.",
-        "Simular a pontuação de leads fictícios no Lead Score Copilot",
+        "Abrir o guia de avaliação manual do Lead Score Copilot",
     ),
     "es": (
         "es",
@@ -136,7 +136,7 @@ TRIAGE = {
         "Ejemplo ficticio: una solicitud urgente, no dos oportunidades",
         "La misma solicitud urgente de un técnico presencial aparece en dos correos del mismo hilo. Falta la dirección del lugar de intervención. Una consulta anterior no incluye una solicitud nueva.",
         "Registre una sola oportunidad y dele prioridad en la revisión. Deje la dirección pendiente y solicítela en el hilo original. Mantenga la consulta anterior separada, sin tratarla como demanda activa. No se ha programado ninguna visita.",
-        "Probar la puntuación de oportunidades ficticias en Lead Score Copilot",
+        "Abrir la guía de evaluación manual de Lead Score Copilot",
     ),
     "fr": (
         "fr",
@@ -147,7 +147,7 @@ TRIAGE = {
         "Exemple fictif : une demande urgente, pas deux pistes",
         "La même demande urgente de technicien sur site figure dans deux courriels du même fil. L’adresse du site manque. Une ancienne prise de contact ne comporte pas de nouvelle demande.",
         "Enregistrez une seule opportunité et examinez-la en priorité. Indiquez que l’adresse reste à confirmer et demandez-la dans le fil d’origine. Gardez l’ancienne prise de contact à part, sans la considérer comme une demande active. Aucune visite n’est programmée.",
-        "Essayer de noter des pistes fictives dans Lead Score Copilot",
+        "Ouvrir le guide d’évaluation manuelle de Lead Score Copilot",
     ),
     "de": (
         "de",
@@ -158,7 +158,7 @@ TRIAGE = {
         "Fiktives Beispiel: eine dringende Anfrage, nicht zwei Verkaufschancen",
         "Dieselbe dringende Anfrage für einen Vor-Ort-Techniker steht in zwei E-Mails desselben Verlaufs. Die Einsatzadresse fehlt. Aus einer älteren Anfrage ist kein neuer Bedarf hervorgegangen.",
         "Erfassen Sie eine einzige Verkaufschance und prüfen Sie sie zuerst. Kennzeichnen Sie die Adresse als offen und fragen Sie im ursprünglichen E-Mail-Verlauf nach. Behandeln Sie die ältere Anfrage separat und werten Sie sie nicht als aktuellen Bedarf. Es wurde kein Besuch gebucht.",
-        "Fiktive Verkaufschancen im Lead Score Copilot bewerten",
+        "Leitfaden zur manuellen Prüfung in Lead Score Copilot öffnen",
     ),
 }
 
