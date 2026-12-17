@@ -88,7 +88,10 @@ const fieldGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-
 const multiSectionGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments-v2.js'), 'utf8');
 const pilotSections = ['discovery-scope-example', 'pilot-acceptance-example', 'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title'];
 const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot'];
-const handoffSections = ['sample-handoff', 'rack-access-evidence'];
+const handoffSections = [
+  'sample-handoff', 'rack-access-evidence', 'scope-change-example',
+  'scope-change-title', 'scope-change-message',
+];
 const fieldGuideCases = [
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
@@ -108,7 +111,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isPilot = family === 'app-to-pilot-paths-2026';
       const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
       const scriptName = isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
-        : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=rack-access-example';
+        : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=scope-change-fragments';
       assert.ok(page.includes(`src="/zion-app-network/assets/${scriptName}" defer`));
       const sections = isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
@@ -170,7 +173,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
           handlers.get('pageshow')();
           assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
         }
-        const missing = isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'rack-access-evidence';
+        const missing = isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
         window.location.hash = '#' + missing;
         available.delete(missing);
         handlers.get('pageshow')();

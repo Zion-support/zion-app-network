@@ -775,12 +775,41 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#labs")).to_be_checked()
                 expect(page.locator("output")).to_contain_text("1 / 2")
 
+    def test_scope_change_entry_and_written_template_keep_position_when_switching_language(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=scope-change-fragments",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for suffix, _ in LOCALES.values():
+            filename = f"field-visit-handoff-2026{suffix}.html"
+            page.route(root + filename, lambda route, *, source=ROOT / filename:
+                       route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+        langs = list(LOCALES)
+        for fragment in ("#scope-change-example", "#scope-change-title", "#scope-change-message"):
+            heading = "#scope-change-title" if fragment == "#scope-change-example" else fragment
+            for current, next_lang in zip(langs, langs[1:] + langs[:1]):
+                with self.subTest(fragment=fragment, current=current, next_lang=next_lang):
+                    suffix, next_suffix = LOCALES[current][0], LOCALES[next_lang][0]
+                    context = f"field-visit-handoff-2026{suffix}.html"
+                    destination = f"field-visit-handoff-2026{next_suffix}.html"
+                    self.assertEqual(page.goto(root + context + fragment).status, 200)
+                    expect(page.locator(fragment)).to_be_focused()
+                    lang_link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{next_lang}"]')
+                    expect(lang_link).to_have_attribute("href", root + destination + fragment)
+                    lang_link.press("Enter")
+                    expect(page).to_have_url(root + destination + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", next_lang)
+                    expect(page.locator(fragment)).to_be_focused()
+                    expect(page.locator(heading)).to_be_in_viewport()
+
     def test_rack_access_remains_selected_across_languages_and_reaches_the_local_checklist(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=rack-access-example",
+        page.route(root + helper + "?v=scope-change-fragments",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for suffix, _ in LOCALES.values():
             source = f"field-visit-handoff-2026{suffix}.html"

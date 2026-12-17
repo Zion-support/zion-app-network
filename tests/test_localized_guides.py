@@ -2578,7 +2578,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 guide = Page((ROOT / dest).read_text(encoding='utf-8'))
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
                 self.assertIn({'id': 'before-work', 'tabindex': '-1'}, guide.find('h2'))
-                self.assertIn('/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=rack-access-example',
+                self.assertIn('/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=scope-change-fragments',
                               [script.get('src') for script in Page(source).find('script')])
 
     def test_rack_readiness_example_keeps_four_local_evidence_and_owner_pairs(self):
@@ -3139,7 +3139,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links, [{'href': href, 'hreflang': lang}])
                 target = (ROOT / target_name).read_text(encoding='utf-8')
                 self.assertEqual(Page(target).find('html')[0]['lang'], lang)
-                self.assertEqual([tag for tag, attrs in Page(target).tags if attrs.get('id') == 'scope-change-message'], ['h3'])
+                focus_targets = {a.get('id'): (tag, a.get('tabindex')) for tag, a in Page(target).tags
+                                 if a.get('id') in {'scope-change-example', 'scope-change-title', 'scope-change-message'}}
+                self.assertEqual(focus_targets, {
+                    'scope-change-example': ('section', '-1'),
+                    'scope-change-title': ('h2', '-1'),
+                    'scope-change-message': ('h3', '-1'),
+                })
                 template = target.split('id="scope-change-message"', 1)[1].split('</section>', 1)[0]
                 self.assertIn({'href': f'{name}#report', 'hreflang': lang}, Page(template).find('a'))
 
