@@ -2258,6 +2258,41 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(home)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
 
+    def test_diagnostic_footer_labels_source_language_and_returns_to_local_operations_card(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        source_notice = {"en": "English", "pt-BR": "em inglês", "es": "en inglés",
+                         "fr": "en anglais", "de": "auf Englisch"}
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                code = lang[:2]
+                home = "" if code == "en" else f"home-{code}.html"
+                entry = root + home + "#operations-reliability-2026"
+                hub = f"app-network-operations-reliability-2026{suffix}.html"
+                diagnostic = "app-network-operations-diagnostic-2026" + ("" if code == "en" else f"-{code}") + ".html"
+                for file in (hub, diagnostic):
+                    page.route(root + file, lambda route, *, name=file: route.fulfill(
+                        path=ROOT / name, content_type="text/html; charset=utf-8"))
+                page.goto(entry)
+                page.locator(f'#operations-reliability-2026 a[href="{GUIDE_ROOT}{hub}"]').press("Enter")
+                page.locator(f'a[href="{diagnostic}#diagnostic-baseline-title"]').press("Enter")
+                expect(page).to_have_url(root + diagnostic + "#diagnostic-baseline-title")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                for filename in ("SPOTLIGHT-operations-diagnostic-2026.md", "APPS_INDEX-BATCH116-OPS.md"):
+                    source = page.locator(f'a[data-diagnostic-source][href$="/{filename}"]')
+                    expect(source).to_have_attribute("hreflang", "en")
+                    expect(source).to_contain_text(source_notice[lang])
+                    expect(source).not_to_have_text("Spotlight doc")
+                    expect(source).not_to_have_text("Batch rollup")
+                footer = page.locator("footer a[data-diagnostic-footer-network]")
+                expect(footer).to_have_attribute("hreflang", lang)
+                footer.press("Enter")
+                expect(page).to_have_url(entry)
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator("#operations-reliability-2026")).to_be_focused()
+                expect(page.locator("#operations-reliability-heading")).to_be_in_viewport()
+
     def test_manual_workload_home_example_opens_local_cost_tool_and_returns(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
