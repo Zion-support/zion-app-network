@@ -78,6 +78,7 @@
       "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness.html",
@@ -132,6 +133,7 @@
       "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-pt-br.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-pt-br.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27-pt-br.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-pt-br.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness-pt-br.html",
@@ -186,6 +188,7 @@
       "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-es.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-es.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27-es.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-es.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness-es.html",
@@ -240,6 +243,7 @@
       "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-fr.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-fr.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27-fr.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-fr.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness-fr.html",
@@ -294,6 +298,7 @@
       "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-de.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-de.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27-de.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-de.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness-de.html",
@@ -493,8 +498,13 @@
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Operations and reliability",
-          "description": "Connect maintenance planning, incident learning and service evidence in one practical guide.",
-          "label": "Explore the operations guide"
+          "description": "Connect maintenance planning, incident learning and service evidence in one practical guide. Fictional example: the agreed limit is 1 failure in 100 test requests. After the change, 3 of 100 comparable requests fail. Pause the rollout, follow the approved rollback plan and record a fresh test before resuming.",
+          "label": "Explore the operations guide",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Review the change-stop rules",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -842,8 +852,13 @@
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Operações e confiabilidade",
-          "description": "Conecte planejamento de manutenção, aprendizado com incidentes e evidências do serviço em um guia prático.",
-          "label": "Explorar o guia de operações"
+          "description": "Conecte planejamento de manutenção, aprendizado com incidentes e evidências do serviço em um guia prático. Exemplo fictício: o limite combinado é de 1 falha em 100 solicitações de teste. Após a mudança, 3 de 100 solicitações comparáveis falham. Pause a ampliação, siga o plano de reversão aprovado e registre um novo teste antes de retomar.",
+          "label": "Explorar o guia de operações",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Revise quando interromper a mudança",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -1191,8 +1206,13 @@
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Operaciones y fiabilidad",
-          "description": "Conecte planificación de mantenimiento, aprendizaje de incidentes y evidencias del servicio en una guía práctica.",
-          "label": "Explorar la guía de operaciones"
+          "description": "Conecte planificación de mantenimiento, aprendizaje de incidentes y evidencias del servicio en una guía práctica. Ejemplo ficticio: el límite acordado es 1 fallo en 100 solicitudes de prueba. Tras el cambio, fallan 3 de 100 solicitudes comparables. Detén la ampliación, sigue el plan de reversión aprobado y registra una nueva prueba antes de reanudarla.",
+          "label": "Explorar la guía de operaciones",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Revisa cuándo detener el cambio",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -1540,8 +1560,13 @@
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Opérations et fiabilité",
-          "description": "Reliez maintenance, enseignements tirés des incidents et preuves de service dans un guide pratique.",
-          "label": "Explorer le guide des opérations"
+          "description": "Reliez maintenance, enseignements tirés des incidents et preuves de service dans un guide pratique. Exemple fictif : la limite convenue est de 1 échec pour 100 requêtes de test. Après le changement, 3 requêtes comparables sur 100 échouent. Suspendez le déploiement, suivez le plan de retour arrière approuvé et consignez un nouvel essai avant de reprendre.",
+          "label": "Explorer le guide des opérations",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Vérifier quand interrompre le changement",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -1889,8 +1914,13 @@
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Betrieb und Zuverlässigkeit",
-          "description": "Verbinden Sie Wartungsplanung, Erkenntnisse aus Störungen und Servicenachweise in einem praktischen Leitfaden.",
-          "label": "Betriebsleitfaden entdecken"
+          "description": "Verbinden Sie Wartungsplanung, Erkenntnisse aus Störungen und Servicenachweise in einem praktischen Leitfaden. Fiktives Beispiel: Vereinbart ist höchstens 1 Fehler bei 100 Testanfragen. Nach der Änderung schlagen 3 von 100 vergleichbaren Anfragen fehl. Stoppen Sie die weitere Einführung, folgen Sie dem genehmigten Rücksetzplan und dokumentieren Sie vor der Fortsetzung einen neuen Test.",
+          "label": "Betriebsleitfaden entdecken",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Abbruchkriterien für die Änderung prüfen",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",

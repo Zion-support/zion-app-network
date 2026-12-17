@@ -53,9 +53,11 @@ def render(data: dict, language: dict) -> str:
 
     def resource_card(item: dict) -> str:
         heading_id = item.get("heading_id", item["id"] + "-heading")
-        # The urgent datacenter path jumps directly to this card. Let the native
-        # fragment focus its named destination without adding a normal tab stop.
-        focus = ' tabindex="-1"' if item["id"] == "field-quote-readiness-2026" else ""
+        # These cards are direct fragment destinations. Focus the named target
+        # without adding another stop to the normal Tab sequence.
+        focus = ' tabindex="-1"' if item["id"] in {
+            "field-quote-readiness-2026", "operations-reliability-2026",
+        } else ""
         example = item.get("related_example")
         related = (
             link(example["route"], example["label"], example.get("class", "support-handoff-home-example"), language["lang"])

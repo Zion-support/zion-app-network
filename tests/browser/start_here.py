@@ -828,6 +828,42 @@ class StartHereBrowserTests(unittest.TestCase):
         expect(page.locator('nav[data-field-guide-fragment] a[hreflang="pt-BR"]')).to_have_attribute(
             "href", "field-service-completion-pack-2026-pt-br.html")
 
+    def test_home_rollout_stop_example_opens_and_returns_from_local_change_rules(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    home = root + ("" if not suffix else f"home-{locale[:2]}.html")
+                    filename = f"app-network-batch57-sept27{suffix}.html"
+                    guide = root + filename
+                    page.route(guide, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    card = page.locator("#operations-reliability-2026")
+                    self.assertEqual(page.goto(home + "#operations-reliability-2026").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(card.locator("p")).to_contain_text("100")
+                    original = card.locator(".card-links a:first-child")
+                    to_guide = card.locator(".change-stop-home-example")
+                    expect(to_guide).to_have_attribute("hreflang", locale)
+                    original.press("Tab")
+                    expect(to_guide).to_be_focused()
+                    expect(to_guide).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(guide + "#controlled-change")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#controlled-change")
+                    expect(section).to_be_focused()
+                    expect(section.locator("caption")).to_contain_text("CH-07")
+                    return_link = section.locator('a[href$="#operations-reliability-2026"]')
+                    expect(return_link).to_have_count(1)
+                    expect(return_link).to_have_attribute("hreflang", locale)
+                    return_link.press("Enter")
+                    expect(page).to_have_url(home + "#operations-reliability-2026")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(card).to_be_focused()
+
     def test_home_datacenter_shortcuts_focus_the_planner_and_quote_card(self):
         page = self.page
         for width, height in ((390, 640), (1366, 768)):
