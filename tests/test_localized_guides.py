@@ -29,6 +29,26 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_catalog_field_report_card_links_directly_to_partial_verification_in_the_same_language(self):
+        base = 'https://ziontechgroup.com/zion-app-network/'
+        for locale, suffix, lang in (('en', '', 'en'), ('pt', '-pt-br', 'pt-BR'), ('es', '-es', 'es'),
+                                     ('fr', '-fr', 'fr'), ('de', '-de', 'de')):
+            with self.subTest(locale=locale):
+                catalog = (ROOT / f'catalog-navigation{suffix}.html').read_text(encoding='utf-8')
+                completion = f'field-service-completion-pack-2026{suffix}.html'
+                section = catalog.split(f'id="field-ticket-{locale}"', 1)[1].split('</section>', 1)[0]
+                cards = [card for card in section.split('</article>') if completion + '#report' in card]
+                self.assertEqual(len(cards), 1)
+                self.assertEqual(Page(cards[0]).find('a'), [
+                    {'href': base + completion + '#report', 'hreflang': lang},
+                    {'href': base + completion + '#partial-verification', 'hreflang': lang},
+                ])
+                self.assertEqual(section.count('#partial-verification'), 1)
+                target = Page((ROOT / completion).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertTrue(any(a.get('id') == 'partial-verification' and a.get('tabindex') == '-1'
+                                    for a in target.find('section')))
+
     def test_completion_report_and_partial_verification_example_link_both_ways(self):
         for suffix, locale in (('', 'en'), ('-pt-br', 'pt-BR'), ('-es', 'es'), ('-fr', 'fr'), ('-de', 'de')):
             with self.subTest(locale=locale):
