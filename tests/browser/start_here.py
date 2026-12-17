@@ -1335,6 +1335,32 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#transcript-review")).to_be_focused()
 
+    def test_support_worked_example_language_links_keep_focus(self):
+        page = self.page
+        anchor = "#support-handoff-worked-example"
+        for locale in LOCALES:
+            for target_locale in LOCALES:
+                if target_locale == locale:
+                    continue
+                with self.subTest(locale=locale, target_locale=target_locale):
+                    source_code = "pt" if locale == "pt-BR" else locale
+                    target_code = "pt" if target_locale == "pt-BR" else target_locale
+                    source_suffix = "" if source_code == "en" else f"-{source_code}"
+                    target_suffix = "" if target_code == "en" else f"-{target_code}"
+                    source = f"app-network-ai-customer-support-2026{source_suffix}.html{anchor}"
+                    target = f"app-network-ai-customer-support-2026{target_suffix}.html{anchor}"
+                    # Start a document navigation even when the prior transition landed here.
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(ORIGIN + GUIDE_ROOT + source).status, 200)
+                    nav = page.locator("nav.support-example-language")
+                    expect(nav.locator("a")).to_have_count(4)
+                    link = nav.locator(f'a[hreflang="{target_locale}"]')
+                    expect(link).to_have_attribute("href", target)
+                    link.press("Enter")
+                    expect(page).to_have_url(ORIGIN + GUIDE_ROOT + target)
+                    expect(page.locator("html")).to_have_attribute("lang", target_locale)
+                    expect(page.locator(anchor)).to_be_focused()
+
     def test_featured_discovery_button_opens_the_local_questionnaire(self):
         page = self.page
         for family in ("ai-data-analytics", "ai-voice-omnichannel"):
