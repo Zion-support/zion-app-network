@@ -828,6 +828,50 @@ class StartHereBrowserTests(unittest.TestCase):
         expect(page.locator('nav[data-field-guide-fragment] a[hreflang="pt-BR"]')).to_have_attribute(
             "href", "field-service-completion-pack-2026-pt-br.html")
 
+    def test_home_change_guide_switches_locale_without_losing_change_rules(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for suffix, _ in LOCALES.values():
+            filename = f"app-network-batch57-sept27{suffix}.html"
+            page.route(root + filename, lambda route, *, path=ROOT / filename:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=controlled-change", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
+        locales = list(LOCALES)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, dest in zip(locales, locales[1:] + locales[:1]):
+                with self.subTest(width=width, locale=lang, translated=dest):
+                    home = root + ("" if lang == "en" else f"home-{lang[:2]}.html")
+                    dest_home = root + ("" if dest == "en" else f"home-{dest[:2]}.html")
+                    filename = f"app-network-batch57-sept27{LOCALES[lang][0]}.html"
+                    translated = f"app-network-batch57-sept27{LOCALES[dest][0]}.html"
+                    # The prior round trip may already have returned to this URL.
+                    # Start a fresh document to observe a real HTTP response.
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(home + "#operations-reliability-2026").status, 200)
+                    page.locator(".change-stop-home-example").press("Enter")
+                    expect(page).to_have_url(root + filename + "#controlled-change")
+                    expect(page.locator("#controlled-change")).to_be_focused()
+                    switch = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{dest}"]')
+                    expect(switch).to_have_attribute("href", GUIDE_ROOT + translated + "#controlled-change")
+                    switch.press("Enter")
+                    expect(page).to_have_url(root + translated + "#controlled-change")
+                    expect(page.locator("html")).to_have_attribute("lang", dest)
+                    expect(page.locator("head link[rel=canonical]")).to_have_attribute("href", root + translated)
+                    expect(page.locator("#controlled-change")).to_be_focused()
+                    page.locator('#controlled-change a[href$="#operations-reliability-2026"]').press("Enter")
+                    expect(page).to_have_url(dest_home + "#operations-reliability-2026")
+                    expect(page.locator("#operations-reliability-2026")).to_be_focused()
+        page.goto(root + "app-network-batch57-sept27-pt-br.html#practice")
+        switch = page.locator('nav[data-field-guide-fragment] a[hreflang="es"]')
+        expect(switch).to_have_attribute("href", GUIDE_ROOT + "app-network-batch57-sept27-es.html")
+        page.locator('a[href="#controlled-change"]').press("Enter")
+        expect(switch).to_have_attribute("href", GUIDE_ROOT + "app-network-batch57-sept27-es.html#controlled-change")
+        page.locator('a[href="#practice"]').press("Enter")
+        expect(switch).to_have_attribute("href", GUIDE_ROOT + "app-network-batch57-sept27-es.html")
+
     def test_home_rollout_stop_example_opens_and_returns_from_local_change_rules(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
