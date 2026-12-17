@@ -3969,7 +3969,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 for href in (base + '#report', base + '#' + anchor, practice):
                     self.assertEqual([a['hreflang'] for a in links if a['href'] == href], [guides.UI[locale]['lang']])
                 target = Page((ROOT / filename).read_text())
-                self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == anchor], [anchor])
+                self.assertEqual([h for h in target.find('h2') if h.get('id') == anchor],
+                                 [{'id': anchor, 'tabindex': '-1'}])
                 source = (ROOT / filename).read_text()
                 example = source.split(f'<section aria-labelledby="{anchor}">', 1)[1].split('</section>', 1)[0]
                 href = f'catalog-navigation{suffix}.html#field-ticket-{locale}'
@@ -3977,6 +3978,19 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{'href': href, 'hreflang': guides.UI[locale]['lang']}])
                 self.assertIn('https://ziontechgroup.com/pt/#instalacao-unidade-fita',
                               [a['href'] for a in Page(example).find('a')])
+                lang = guides.UI[locale]['lang']
+                preparation = f'datacenter-service-request-guide-2026{suffix}.html'
+                example_links = Page(example).find('a')
+                self.assertEqual([a['href'] for a in example_links], [
+                    preparation + '#prepare-quote',
+                    'https://ziontechgroup.com/pt/#instalacao-unidade-fita', href,
+                ])
+                self.assertEqual(example_links[0], {'href': preparation + '#prepare-quote',
+                                                    'hreflang': lang, 'data-follow-up-visit': None})
+                guide = Page((ROOT / preparation).read_text())
+                self.assertEqual(guide.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in guide.find('section') if s.get('id') == 'prepare-quote'],
+                                 ['-1'])
 
     def test_field_workflow_report_card_opens_the_local_copyable_template(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
