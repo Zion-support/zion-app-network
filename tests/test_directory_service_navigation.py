@@ -43,15 +43,24 @@ class DirectoryTests(unittest.TestCase):
             self.assertEqual({a['lang'] for a in links},{'en','pt-BR','es','fr','de'})
             self.assertTrue(all(a['lang']==a['hreflang'] for a in links))
             current=[a for a in links if a.get('aria-current')=='page'];self.assertEqual(len(current),1);self.assertEqual(current[0]['lang'],page['lang'])
-    def test_only_focusable_explicit_directory_sections_are_shared(self):
-        for loc, page in self.pages.items():
-            with self.subTest(locale=loc):
-                doc = Document(self.render(page))
-                self.assertEqual(doc.attrs('script'), [{'defer': None, 'src': '/zion-app-network/assets/preserve-directory-sections.js'}])
-                self.assertEqual(sum('data-directory-section-switch' in n for n in doc.attrs('nav')), 1)
-                headings = {n.get('id'): n.get('tabindex') for n in doc.attrs('h2') + doc.attrs('h3')}
-                for fragment in ('resource-paths-title', 'service-planning-title', 'field-documentation-card'):
-                    self.assertEqual(headings[fragment], '-1')
+    def test_directory_section_switches_match_local_focusable_headings_without_scripts(self):
+        languages = {'en': 'en', 'pt': 'pt-BR', 'es': 'es', 'fr': 'fr', 'de': 'de'}
+        targets = ('resource-paths-title', 'service-planning-title', 'field-documentation-card')
+        for locale, page in self.pages.items():
+            with self.subTest(locale=locale):
+                html = self.render(page)
+                doc = Document(html)
+                self.assertEqual(doc.attrs('script'), [])
+                ids = {h.get('id'): h.get('tabindex') for h in doc.attrs('h2') + doc.attrs('h3')}
+                groups = [d for d in doc.attrs('details') if d.get('class') == 'section-languages']
+                self.assertEqual([g['data-directory-section'] for g in groups], list(targets))
+                for fragment in targets:
+                    self.assertEqual(ids[fragment], '-1')
+                    group = html.split(f'data-directory-section="{fragment}">', 1)[1].split('</details>', 1)[0]
+                    self.assertEqual(Document(group).attrs('a'), [
+                        {'lang': tag, 'hreflang': tag, 'href': f'/zion-app-network/directory-{code}.html#{fragment}'}
+                        for code, tag in languages.items() if code != locale
+                    ])
 
     def test_canonical_and_alternates_preserved(self):
         for page in self.pages.values():

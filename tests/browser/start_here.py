@@ -1479,7 +1479,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#metric-coverage")).to_be_focused()
                 expect(page.locator("#metric-coverage")).to_be_in_viewport()
 
-    def test_stock_check_opens_the_local_stock_reservation_exercise_at_390px(self):
+    def test_stock_check_and_local_stock_reservation_exercise_round_trip_at_390px(self):
         import json
         from liquid import Environment
         import yaml
@@ -1518,6 +1518,23 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + shop)
                 expect(page.locator("#batch44-sept26")).to_be_focused()
                 expect(page.locator("#question-batch44-sept26")).to_be_in_viewport()
+                workshop = page.locator("#batch44-sept26")
+                label = data["practice_ui"][code]["stockCheckReturn"]
+                note = data["practice_ui"][code]["stockCheckNote"]
+                self.assertTrue(label and note)
+                expect(workshop.get_by_text(note, exact=True)).to_have_count(1)
+                back = workshop.get_by_role("link", name=label, exact=True)
+                expect(back).to_have_attribute("href", GUIDE_ROOT + lab + "#task-example")
+                expect(back).to_have_attribute("hreflang", lang)
+                expect(page.get_by_role("link", name=label, exact=True)).to_have_count(1)
+                back.press("Enter")
+                expect(page).to_have_url(root + lab + "#task-example")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + lab)
+                expect(page.locator("#task-example")).to_be_focused()
+                title = data["guide-ui"][code]["example"]
+                heading = page.locator("#task-example").get_by_role("heading", name=title, exact=True)
+                expect(heading).to_be_in_viewport()
 
     def test_spare_part_status_report_opens_the_local_visit_release_rule(self):
         import json
@@ -2403,7 +2420,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(directory + "#service-planning-title")
                 expect(page.locator("#service-planning-title")).to_be_focused()
 
-    def test_directory_language_switch_retains_focused_resource_sections_at_390px(self):
+    def test_directory_section_language_links_keep_context_and_focus_at_390px(self):
         import json
         from liquid import Environment
         import yaml
@@ -2414,8 +2431,6 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
-        helper = "assets/preserve-directory-sections.js"
-        page.route(root + helper, lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for lang, (suffix, _) in LOCALES.items():
             filename = f"directory-{lang[:2]}.html"
             metadata = yaml.safe_load((ROOT / filename).read_text().split("---")[1])
@@ -2430,24 +2445,26 @@ class StartHereBrowserTests(unittest.TestCase):
         for lang, target in zip(langs, langs[1:] + langs[:1]):
             with self.subTest(lang=lang, target=target):
                 source = f"directory-{lang[:2]}.html"
-                filename = f"directory-{target[:2]}.html"
+                destination = f"directory-{target[:2]}.html"
                 report = f"field-service-completion-pack-2026{LOCALES[lang][0]}.html"
                 page.goto(root + report + "#report")
                 page.locator(f'#report a[href="{GUIDE_ROOT}{source}#service-planning-title"]').press("Enter")
                 expect(page.locator("#service-planning-title")).to_be_focused()
-                language = page.locator(f'nav[data-directory-section-switch] a[hreflang="{target}"]')
-                expect(language).to_have_attribute("href", GUIDE_ROOT + filename + "#service-planning-title")
-                language.press("Enter")
-                expect(page).to_have_url(root + filename + "#service-planning-title")
-                expect(page.locator("#service-planning-title")).to_be_focused()
-                expect(page.locator("html")).to_have_attribute("lang", target)
-
-                previous_language = page.locator(f'nav[data-directory-section-switch] a[hreflang="{lang}"]')
-                for section in ("resource-paths-title", "field-documentation-card"):
-                    page.goto(root + filename + "#" + section)
-                    expect(previous_language).to_have_attribute("href", GUIDE_ROOT + source + "#" + section)
-                page.goto(root + filename + "#method-title")
-                expect(previous_language).to_have_attribute("href", GUIDE_ROOT + source)
+                for fragment in ("service-planning-title", "resource-paths-title", "field-documentation-card"):
+                    if fragment != "service-planning-title":
+                        page.goto(root + source + "#" + fragment)
+                    group = page.locator(f'details[data-directory-section="{fragment}"]')
+                    summary = group.locator("summary")
+                    summary.press("Enter")
+                    expect(group).to_have_attribute("open", "")
+                    link = group.locator(f'a[hreflang="{target}"]')
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#" + fragment)
+                    link.press("Enter")
+                    expect(page).to_have_url(root + destination + "#" + fragment)
+                    expect(page.locator("#" + fragment)).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + destination)
+                expect(page.locator(f'nav.langbar a[hreflang="{lang}"]')).to_have_attribute("href", GUIDE_ROOT + source)
 
     def test_directory_field_documentation_round_trip_at_390px(self):
         import json

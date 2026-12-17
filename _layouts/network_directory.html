@@ -1,6 +1,16 @@
 {% assign c = page %}{% assign discovery_path = c.prefix | append: 'discovery/' %}{% if c.locale == 'en' %}{% assign discovery_path = '/en/discovery/' %}{% elsif c.locale == 'pt' %}{% assign discovery_path = '/discovery/' %}{% endif %}
 {% assign languages = 'en,pt,es,fr,de' | split: ',' %}
 {% assign names = 'English,Português,Español,Français,Deutsch' | split: ',' %}
+{% capture section_languages %}
+<details class="section-languages" data-directory-section="SECTION_FRAGMENT">
+  <summary>{{ c.nav[4] | escape }}</summary>
+  <ul>
+  {% for l in languages %}{% unless l == c.locale %}{% assign tag = l %}{% if l == 'pt' %}{% assign tag = 'pt-BR' %}{% endif %}
+    <li><a lang="{{ tag }}" hreflang="{{ tag }}" href="/zion-app-network/directory-{{ l }}.html#SECTION_FRAGMENT">{{ names[forloop.index0] }}</a></li>
+  {% endunless %}{% endfor %}
+  </ul>
+</details>
+{% endcapture %}
 <!doctype html>
 <html lang="{{ c.lang | escape }}">
 <head>
@@ -14,7 +24,6 @@
   {% endfor %}
   <link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/zion-app-network/directory-en.html">
   <link rel="icon" href="/zion-app-network/favicon.ico">
-  <script defer src="/zion-app-network/assets/preserve-directory-sections.js"></script>
   <style>
     :root{color-scheme:dark;--bg:#070b16;--panel:#0e1628;--line:#2a3654;--text:#f4f7ff;--muted:#9aa8c7;--accent:#22d3ee;--violet:#8b5cf6;--focus:#fde68a}
     *{box-sizing:border-box}
@@ -63,12 +72,16 @@
     #more-guides summary::marker{color:var(--accent)}
     #more-guides ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.4rem 1.2rem}
     #more-guides li a{display:block;min-height:44px;padding:.6rem 0}
+    .section-languages{margin:.6rem 0;color:var(--muted);font-size:.9rem}
+    .section-languages summary{cursor:pointer;min-height:44px;width:fit-content;padding:.55rem 0}
+    .section-languages ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.15rem .75rem}
+    .section-languages li a{display:inline-flex;align-items:center;min-height:44px}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">{{ c.nav[5] | escape }}</a>
   <header class="wrap">
-    <nav class="langbar" data-directory-section-switch aria-label="{{ c.nav[4] | escape }}">
+    <nav class="langbar" aria-label="{{ c.nav[4] | escape }}">
       {% for l in languages %}{% assign tag = l %}{% if l == 'pt' %}{% assign tag = 'pt-BR' %}{% endif %}
       <a lang="{{ tag }}" hreflang="{{ tag }}" href="/zion-app-network/directory-{{ l }}.html"{% if l == c.locale %} aria-current="page"{% endif %}>{{ names[forloop.index0] }}</a>
       {% endfor %}
@@ -95,6 +108,7 @@
     </section>
     <section aria-labelledby="resource-paths-title">
       <h2 id="resource-paths-title" tabindex="-1">{{ c.entry.resources_heading | escape }}</h2>
+      {{ section_languages | replace: 'SECTION_FRAGMENT', 'resource-paths-title' }}
       <p class="section-intro">{{ c.entry.resources_intro | escape }}</p>
       <div class="grid">
         {% assign routes = c.routes %}{% for card in c.cards %}
@@ -116,12 +130,14 @@
     {% if c.services %}
     <section aria-labelledby="service-planning-title">
       <h2 id="service-planning-title" tabindex="-1">{{ c.services.heading | escape }}</h2>
+      {{ section_languages | replace: 'SECTION_FRAGMENT', 'service-planning-title' }}
       <p class="section-intro">{{ c.services.intro | escape }}</p>
       <div class="grid">
         {% for service in c.services.cards %}
         {% assign is_field_documentation = false %}{% if service[3] contains '/field-documentation-readiness' %}{% assign is_field_documentation = true %}{% endif %}
         <article class="card"{% if is_field_documentation %} aria-labelledby="field-documentation-card"{% endif %}>
           <h3{% if is_field_documentation %} id="field-documentation-card" tabindex="-1"{% endif %}>{{ service[0] | escape }}</h3>
+          {% if is_field_documentation %}{{ section_languages | replace: 'SECTION_FRAGMENT', 'field-documentation-card' }}{% endif %}
           <p>{{ service[1] | escape }}</p>
           <a href="{{ service[3] | escape }}{% if is_field_documentation %}#pedido-titulo{% endif %}"{% if is_field_documentation %} class="field-documentation-card-link" hreflang="{{ c.lang | escape }}"{% endif %}>{{ service[2] | escape }}</a>
         </article>

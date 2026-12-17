@@ -29,6 +29,8 @@
     "compareCorrectResult": "Compare cost per correct result in an AI pilot",
     "handoffOwner": "Follow who owns the next handoff check",
     "stockReservations": "See how reservations affect available stock",
+    "stockCheckNote": "Keep incoming stock separate until it is received. If you time the stock check, record quantity discrepancies separately.",
+    "stockCheckReturn": "Return to the timed stock check",
     "migrationMidnight": "See how a midnight visit changes the report"
   },
   "pt": {
@@ -61,6 +63,8 @@
     "compareCorrectResult": "Compare o custo por acerto em um piloto de IA",
     "handoffOwner": "Veja quem assume a próxima checagem na passagem de turno",
     "stockReservations": "Veja como as reservas afetam o estoque disponível",
+    "stockCheckNote": "Separe as unidades ainda não recebidas. Se você cronometrar a conferência, registre à parte as divergências de quantidade.",
+    "stockCheckReturn": "Voltar ao exemplo de conferência cronometrada",
     "migrationMidnight": "Veja como uma visita à meia-noite muda o relatório"
   },
   "es": {
@@ -93,6 +97,8 @@
     "compareCorrectResult": "Compare el coste por acierto en un piloto de IA",
     "handoffOwner": "Vea quién se hace cargo de la siguiente comprobación en el relevo",
     "stockReservations": "Vea cómo afectan las reservas a las existencias disponibles",
+    "stockCheckNote": "Separa las unidades pendientes de recepción. Si cronometras la revisión, registra aparte las diferencias de cantidad.",
+    "stockCheckReturn": "Volver al ejemplo de revisión cronometrada",
     "migrationMidnight": "Mira cómo una visita a medianoche cambia el informe"
   },
   "fr": {
@@ -125,6 +131,8 @@
     "compareCorrectResult": "Comparer le coût par résultat correct dans un pilote d’IA",
     "handoffOwner": "Voir qui prend en charge la prochaine vérification lors du relais",
     "stockReservations": "Voir comment les réservations réduisent le stock disponible",
+    "stockCheckNote": "Mettez à part les unités qui n’ont pas encore été réceptionnées. Si vous chronométrez le contrôle, notez séparément les écarts de quantité.",
+    "stockCheckReturn": "Revenir au contrôle de stock chronométré",
     "migrationMidnight": "Voir comment une visite à minuit change le rapport"
   },
   "de": {
@@ -157,6 +165,8 @@
     "compareCorrectResult": "Kosten je korrektem Ergebnis in einem KI-Piloten vergleichen",
     "handoffOwner": "Zuständigkeit für die nächste Prüfung bei der Schichtübergabe ansehen",
     "stockReservations": "Prüfen, wie Reservierungen den verfügbaren Bestand verändern",
+    "stockCheckNote": "Erfassen Sie noch nicht eingegangene Einheiten getrennt. Wenn Sie die Prüfzeit messen, dokumentieren Sie Mengenabweichungen separat.",
+    "stockCheckReturn": "Zurück zum Beispiel mit gemessener Prüfzeit",
     "migrationMidnight": "Sehen, wie ein Besuch um Mitternacht den Bericht verändert"
   }
 }
