@@ -5647,6 +5647,18 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
                 self.assertEqual(sum(a["href"] == href for a in guide.find("a")), 1)
                 self.assertTrue((ROOT / f"cases-{locale}.html").is_file())
+                self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
+                analytics_suffix = "" if locale == "en" else "-" + locale
+                analytics = (ROOT / f"app-network-ai-data-analytics-2026{analytics_suffix}.html").read_text()
+                coverage = analytics.split('id="metric-coverage"', 1)[1].split("</div>", 1)[0]
+                coverage_links = Page(coverage).find("a")
+                self.assertEqual(len(coverage_links), 2)
+                self.assertIn("data-sample-coverage-guide", coverage_links[0])
+                self.assertEqual(coverage_links[1], {
+                    "href": href, "hreflang": guides.UI[locale]["lang"], "data-analytics-recovery-case": None,
+                })
+                for number in ("492", "500", "8"):
+                    self.assertRegex(coverage, rf"\b{number}\b")
 
 
     def test_shift_coverage_calculator_returns_to_local_two_site_case(self):
