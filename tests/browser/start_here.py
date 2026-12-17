@@ -107,6 +107,27 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_form_acceptance_table_opens_with_keyboard_and_lists_the_quantity_change(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        cases = {"en":"R-01 · Quantity changed from 1 to 2 laptops","pt":"R-01 · Quantidade mudou de 1 para 2 notebooks","es":"R-01 · La cantidad cambia de 1 a 2 portátiles","fr":"R-01 · La quantité passe de 1 à 2 ordinateurs portables","de":"R-01 · Menge von 1 auf 2 Notebooks geändert"}
+        for locale, (suffix, _) in LOCALES.items():
+            file = f"form-builder-planning-guide{suffix}.html"
+            page.route(root + file, lambda route, *, path=ROOT / file: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+            with self.subTest(locale=locale):
+                self.assertEqual(page.goto(root + file).status, 200)
+                page.locator('.guide-contents a[href="#starting-point"]').press("Enter")
+                expect(page).to_have_url(root + file + "#starting-point")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#starting-point")).to_be_focused()
+                rows = page.locator("#starting-point tbody tr")
+                expect(rows).to_have_count(4)
+                expect(rows.last.locator('th[scope="row"]')).to_have_text(cases[locale[:2]])
+                expect(rows.last.locator("td")).to_have_count(2)
+                expect(page.locator("#starting-point form")).to_have_count(0)
+
     def test_energy_education_stop_rule_returns_to_local_decision_with_mobile_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
