@@ -82,7 +82,7 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-review"></script>'
     if guide['id'] == 'reliability-sre':
         language_nav_attrs = ' data-field-guide-fragment="controlled-change"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=controlled-change"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=incident-evidence"></script>'
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
     languages = ''.join(link(route(guide,l), UI[l]['name'], f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"' + (' aria-current="page"' if l == locale else '')) for l in LOCALES)
     navigation = link(home,u['home']) + link(catalog_path,u['catalog']) + link('/zion-app-network/directory-'+locale+'.html',u['directory']) + link(discovery_path,u['discovery'])
@@ -108,7 +108,7 @@ def render(guide, locale, guides):
             nearby = link(related["href"], related["label"], f' hreflang="{esc(u["lang"])}"') if related else ""
             cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{nearby}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
-        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('service-request', 'review-handoff'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources')} else ''
+        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources')} else ''
         if guide['id'] == 'catalog-navigation' and section['id'] in {
             f'resource-path-{locale}', f'operational-planning-{locale}',
         }:

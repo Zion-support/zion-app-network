@@ -28,6 +28,7 @@
   }
 
   const additionalSections = {
+    'controlled-change': ['incident-evidence'],
     'review-handoff': ['define-request', 'prepare-quote'],
     'representative-test': ['partial-verification'],
     'sample-handoff': [
