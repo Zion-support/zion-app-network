@@ -3381,20 +3381,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['href'] for a in collection_links],
                                  [f'{origin}#{locale}', f'{origin}#workflow-{locale}'])
                 self.assertEqual([a['hreflang'] for a in collection_links], [guides.UI[locale]['lang']] * 2)
-                anchor = f'<a id="workflow-{locale}"></a>'
-                self.assertEqual(example.count(anchor), 1)
+                self.assertTrue(section.startswith(' tabindex="-1"'))
                 lang = guides.UI[locale]['lang']
                 wrapper = f'<div lang="{lang}" markdown="block">'
-                for target in (locale, f'workflow-{locale}'):
-                    fragment = f'<a id="{target}"></a>'
-                    self.assertEqual(example.count(fragment), 1)
-                    start, body = example.split(fragment, 1)
-                    self.assertTrue(start.endswith(wrapper + '\n\n'))
-                    inside = body.split('</div>', 1)[0]
-                    self.assertIn('\n##', inside)
-                    self.assertNotIn('<a id=', inside)
-                    if target.startswith('workflow'):
-                        self.assertEqual(len(re.findall(r'^\d+\. \*\*', inside, re.M)), 4)
+                directory_anchor = f'<a id="{locale}"></a>'
+                self.assertEqual(example.count(directory_anchor), 1)
+                start, body = example.split(directory_anchor, 1)
+                self.assertTrue(start.endswith(wrapper + '\n\n'))
+                self.assertIn('\n##', body.split('</div>', 1)[0])
+                workflow_prefix = f'<h3 id="workflow-{locale}" tabindex="-1">'
+                self.assertEqual(example.count(workflow_prefix), 1)
+                start, body = example.split(workflow_prefix, 1)
+                self.assertTrue(start.endswith(wrapper + '\n\n'))
+                inside = body.split('</div>', 1)[0]
+                self.assertNotIn('<a id=', inside)
+                self.assertEqual(len(re.findall(r'^\d+\. \*\*', inside, re.M)), 4)
+                self.assertEqual(Page(inside).find('a'), [
+                    {'href': guides.route(catalog, locale) + '#' + section_id, 'hreflang': lang},
+                ])
                 self.assertEqual(example.count(wrapper), 2)
 
     def test_catalog_replaces_retired_mining_guide_with_local_sample_review(self):
