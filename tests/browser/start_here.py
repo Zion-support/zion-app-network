@@ -1341,6 +1341,42 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#transcript-review")).to_be_focused()
                 expect(page.locator("a.support-handoff-example-link")).to_have_attribute("hreflang", locale)
 
+    def test_directory_field_documentation_round_trip_at_390px(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                code = locale[:2]
+                name = f"directory-{code}.html"
+                data = yaml.safe_load((ROOT / name).read_text().split("---")[1])
+                html = template.render(page=data, site=site)
+                directory = ORIGIN + GUIDE_ROOT + name
+                guide = ORIGIN + GUIDE_ROOT + f"field-documentation-readiness{suffix}.html"
+                page.route(directory, lambda route, *, body=html:
+                           route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+                self.assertEqual(page.goto(directory + "#field-documentation-card").status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#field-documentation-card")).to_be_focused()
+                link = page.locator("a.field-documentation-card-link")
+                expect(link).to_have_attribute("hreflang", locale)
+                link.press("Enter")
+                expect(page).to_have_url(guide + "#pedido-titulo")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#pedido-titulo")).to_be_focused()
+                back = page.locator("a.field-documentation-directory-return")
+                expect(back).to_have_attribute("hreflang", locale)
+                back.press("Enter")
+                expect(page).to_have_url(directory + "#field-documentation-card")
+                expect(page.locator("#field-documentation-card")).to_be_focused()
+                expect(page.locator("#field-documentation-card")).to_be_in_viewport()
+
     def test_support_handoff_opens_the_local_voice_example(self):
         page = self.page
         for locale in LOCALES:

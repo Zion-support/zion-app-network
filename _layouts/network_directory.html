@@ -118,10 +118,11 @@
       <p class="section-intro">{{ c.services.intro | escape }}</p>
       <div class="grid">
         {% for service in c.services.cards %}
-        <article class="card">
-          <h3>{{ service[0] | escape }}</h3>
+        {% assign is_field_documentation = false %}{% if service[3] contains '/field-documentation-readiness' %}{% assign is_field_documentation = true %}{% endif %}
+        <article class="card"{% if is_field_documentation %} aria-labelledby="field-documentation-card"{% endif %}>
+          <h3{% if is_field_documentation %} id="field-documentation-card" tabindex="-1"{% endif %}>{{ service[0] | escape }}</h3>
           <p>{{ service[1] | escape }}</p>
-          <a href="{{ service[3] | escape }}">{{ service[2] | escape }}</a>
+          <a href="{{ service[3] | escape }}{% if is_field_documentation %}#pedido-titulo{% endif %}"{% if is_field_documentation %} class="field-documentation-card-link" hreflang="{{ c.lang | escape }}"{% endif %}>{{ service[2] | escape }}</a>
         </article>
         {% endfor %}
       </div>
