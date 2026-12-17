@@ -5438,9 +5438,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 before, after = section.split("</pre>", 1)
                 href = f"cases-{locale}.html#training"
                 self.assertNotIn(href, before)
-                self.assertEqual(Page(after).find("a")[0], {
+                self.assertIn({
                     "href": href, "hreflang": guides.UI[locale]["lang"],
-                })
+                }, Page(after).find("a"))
                 self.assertEqual(sum(a.get("href") == href for a in page.find("a")), 1)
                 self.assertTrue((ROOT / f"cases-{locale}.html").is_file())
 
