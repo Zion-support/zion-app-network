@@ -3478,6 +3478,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.route(mining, locale) + '#sample-coverage',
                               [a['href'] for a in Page(section).find('a')])
 
+    def test_legacy_catalog_resource_anchors_link_to_the_current_locale_section(self):
+        base = "https://ziontechgroup.com/zion-app-network/"
+        source = (ROOT / "CATALOG-NAVIGATION.md").read_text(encoding="utf-8")
+        for locale, suffix, lang in (("en", "", "en"), ("pt", "-pt-br", "pt-BR"), ("es", "-es", "es"),
+                                     ("fr", "-fr", "fr"), ("de", "-de", "de")):
+            with self.subTest(locale=locale):
+                fragment = f"resource-path-{locale}"
+                name = f"catalog-navigation{suffix}.html"
+                expected = {"id": fragment, "lang": lang, "hreflang": lang, "href": base + name + "#" + fragment}
+                self.assertEqual([a for a in Page(source).find("a") if a.get("id") == fragment], [expected])
+                target = Page((ROOT / name).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], lang)
+                self.assertIn({"rel": "canonical", "href": base + name}, target.find("link"))
+                self.assertTrue(any(s.get("id") == fragment and s.get("tabindex") == "-1"
+                                    for s in target.find("section")))
+
     def test_catalog_opens_the_local_worked_productivity_example(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         example = (ROOT / 'CATALOG-PRODUCTIVITY-REVIEW.md').read_text(encoding='utf-8')

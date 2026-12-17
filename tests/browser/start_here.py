@@ -1439,6 +1439,33 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
 
+    def test_legacy_catalog_resource_link_has_focus_and_opens_the_current_locale_at_390px(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        legacy = "CATALOG-NAVIGATION.html"
+        source = (ROOT / "CATALOG-NAVIGATION.md").read_text(encoding="utf-8")
+        # Pages renders the historical Markdown; keep its literal links in the offline fixture.
+        page.route(root + legacy, lambda route: route.fulfill(
+            body=source, content_type="text/html; charset=utf-8"))
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                name = f"catalog-navigation{suffix}.html"
+                page.route(root + name, lambda route, *, file=ROOT / name: route.fulfill(
+                    path=file, content_type="text/html; charset=utf-8"))
+                fragment = f"resource-path-{lang[:2]}"
+                page.goto("about:blank")
+                page.goto(root + legacy + "#" + fragment)
+                link = page.locator(f"a#{fragment}")
+                expect(link).to_be_focused()
+                expect(link).to_have_attribute("lang", lang)
+                expect(link).to_have_attribute("hreflang", lang)
+                expect(link).to_have_attribute("href", root + name + "#" + fragment)
+                link.press("Enter")
+                expect(page).to_have_url(root + name + "#" + fragment)
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator(f"section#{fragment}")).to_be_focused()
+
     def test_catalog_resource_section_stays_in_focus_and_opens_the_local_collection_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
