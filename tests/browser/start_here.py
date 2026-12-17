@@ -1922,6 +1922,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#field-documentation-card")).to_be_focused()
                 expect(page.locator("#field-documentation-card")).to_be_in_viewport()
 
+    def test_voice_language_switch_keeps_only_the_transcript_example_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(base + helper + "?v=voice-transcript-review", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        urls = {
+            locale: base + "app-network-ai-voice-omnichannel-2026" + suffix + ".html"
+            for locale, suffix in (("en", ""), ("pt-BR", "-pt"), ("es", "-es"), ("fr", "-fr"), ("de", "-de"))
+        }
+        locales = list(urls)
+        fragment = "#transcript-review"
+        for index, locale in enumerate(locales):
+            other = locales[(index + 1) % len(locales)]
+            with self.subTest(locale=locale, target=other):
+                page.goto("about:blank")
+                self.assertEqual(page.goto(urls[locale] + fragment).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                nav = page.locator("nav.langbar")
+                for choice, url in urls.items():
+                    expect(nav.locator(f'a[lang="{choice}"]')).to_have_attribute("href", url + fragment)
+                nav.locator(f'a[lang="{other}"]').press("Enter")
+                expect(page).to_have_url(urls[other] + fragment)
+                expect(page.locator("html")).to_have_attribute("lang", other)
+                expect(page.locator(fragment)).to_be_focused()
+                page.goto(urls[other] + "#unknown")
+                expect(nav.locator(f'a[lang="{locale}"]')).to_have_attribute("href", urls[locale])
+
     def test_support_handoff_opens_the_local_voice_example(self):
         page = self.page
         for locale in LOCALES:

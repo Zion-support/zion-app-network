@@ -2,6 +2,7 @@
   'use strict';
 
   const fragmentByGuide = new Map([
+    ['transcript-review', /^app-network-ai-voice-omnichannel-2026(?:-pt|-es|-fr|-de)?\.html$/],
     ['review-handoff', /^datacenter-service-request-guide-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['client-review', /^storage-maintenance-briefing-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['controlled-change', /^app-network-batch57-sept27(?:-pt-br|-es|-fr|-de)?\.html$/],
