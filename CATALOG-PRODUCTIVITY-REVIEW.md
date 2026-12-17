@@ -131,8 +131,7 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 
 <div lang="en" markdown="block">
 
-<a id="workflow-en"></a>
-### English — from notes to a reviewed draft
+<h3 id="workflow-en" tabindex="-1">English — from notes to a reviewed draft</h3>
 
 **Fictional input:** “Decision: test one support checklist. Action: Alex reviews the checklist on Friday.” This is a manual sequence, not an automatic integration between apps.
 
@@ -143,12 +142,13 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 
 **Measure, do not promise:** compare preparation time and factual corrections with your own baseline; record reviewer acceptance, not a guaranteed saving. Use only fictional or authorized sanitized data. Copy only when requested. [Return to the English homepage](https://ziontechgroup.com/en/) · [Full English catalog](#en).
 
+<p><a href="/zion-app-network/catalog-navigation.html#resource-path-en" hreflang="en">Back to the catalog’s work and review resources</a></p>
+
 </div>
 
 <div lang="pt-BR" markdown="block">
 
-<a id="workflow-pt"></a>
-### Português — das notas a um rascunho revisado
+<h3 id="workflow-pt" tabindex="-1">Português — das notas a um rascunho revisado</h3>
 
 **Entrada fictícia:** “Decisão: testar um checklist de suporte. Ação: Alex revisa o checklist na sexta-feira.” A sequência é manual, não uma integração automática entre apps.
 
@@ -159,12 +159,13 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 
 **Meça, não prometa:** compare tempo de preparação e correções factuais com sua própria linha de base; registre a aceitação do revisor, não economia garantida. Use apenas dados fictícios ou anonimizados e autorizados. Copie somente quando solicitado. [Voltar à página inicial](https://ziontechgroup.com/) · [Catálogo em português](#pt).
 
+<p><a href="/zion-app-network/catalog-navigation-pt-br.html#resource-path-pt" hreflang="pt-BR">Voltar aos recursos de trabalho e revisão do catálogo</a></p>
+
 </div>
 
 <div lang="es" markdown="block">
 
-<a id="workflow-es"></a>
-### Español — de las notas a un borrador revisado
+<h3 id="workflow-es" tabindex="-1">Español — de las notas a un borrador revisado</h3>
 
 **Entrada ficticia:** “Decisión: probar una lista de soporte. Acción: Alex revisa la lista el viernes.” La secuencia es manual, no una integración automática entre aplicaciones.
 
@@ -175,12 +176,13 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 
 **Mida, no prometa:** compare tiempo de preparación y correcciones factuales con su propia referencia; registre la aceptación del revisor, no un ahorro garantizado. Use únicamente datos ficticios o anonimizados y autorizados. Copie solo cuando se solicite. [Volver al inicio](https://ziontechgroup.com/es/) · [Catálogo en español](#es).
 
+<p><a href="/zion-app-network/catalog-navigation-es.html#resource-path-es" hreflang="es">Volver a los recursos de trabajo y revisión del catálogo</a></p>
+
 </div>
 
 <div lang="fr" markdown="block">
 
-<a id="workflow-fr"></a>
-### Français — des notes à un brouillon relu
+<h3 id="workflow-fr" tabindex="-1">Français — des notes à un brouillon relu</h3>
 
 **Entrée fictive :** « Décision : tester une liste de contrôle du support. Action : Alex relit la liste vendredi. » La séquence est manuelle, pas une intégration automatique entre applications.
 
@@ -191,12 +193,13 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 
 **Mesurez, ne promettez pas :** comparez temps de préparation et corrections factuelles à votre propre référence ; consignez l’acceptation du relecteur, pas une économie garantie. Utilisez uniquement des données fictives ou anonymisées et autorisées. Copiez seulement sur demande. [Retour à l’accueil](https://ziontechgroup.com/fr/) · [Catalogue en français](#fr).
 
+<p><a href="/zion-app-network/catalog-navigation-fr.html#resource-path-fr" hreflang="fr">Revenir aux ressources de travail et de relecture du catalogue</a></p>
+
 </div>
 
 <div lang="de" markdown="block">
 
-<a id="workflow-de"></a>
-### Deutsch — von Notizen zum geprüften Entwurf
+<h3 id="workflow-de" tabindex="-1">Deutsch — von Notizen zum geprüften Entwurf</h3>
 
 **Erfundene Eingabe:** „Entscheidung: eine Support-Checkliste testen. Aufgabe: Alex prüft die Checkliste am Freitag.“ Dies ist eine manuelle Abfolge, keine automatische Integration zwischen Anwendungen.
 
@@ -206,6 +209,8 @@ Release: **productivity-workflow-2026-10-12-v1**. [EN](#workflow-en) · [PT-BR](
 4. **Menschliche Prüfung:** nutzen Sie den [Prüfleitfaden](https://ziontechgroup.com/de/apps/app-verification-guide.html). Prüfen Sie Fakten, Empfänger, Datum, Datenschutz und Befugnis vor einer gesondert genehmigten Handlung. Stoppen Sie bei Unklarheit, erfundener Frist oder fehlender Freigabe.
 
 **Messen statt versprechen:** vergleichen Sie Vorbereitungszeit und sachliche Korrekturen mit Ihrer eigenen Ausgangslage; dokumentieren Sie die Zustimmung des Prüfers, keine garantierte Ersparnis. Nutzen Sie nur erfundene oder anonymisierte und freigegebene Angaben. Kopieren Sie nur auf Anfrage. [Zur Startseite](https://ziontechgroup.com/de/) · [Deutscher Katalog](#de).
+
+<p><a href="/zion-app-network/catalog-navigation-de.html#resource-path-de" hreflang="de">Zurück zu den Arbeits- und Prüfressourcen im Katalog</a></p>
 
 </div>
 
