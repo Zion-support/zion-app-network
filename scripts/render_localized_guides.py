@@ -77,6 +77,9 @@ def render(guide, locale, guides):
     if guide['id'] == 'service-request':
         language_nav_attrs = ' data-field-guide-fragment="review-handoff"'
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request"></script>'
+    if guide['id'] == 'legal-ops':
+        language_nav_attrs = ' data-field-guide-fragment="documents"'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=legal-review-sections"></script>'
     if guide['id'] == 'storage-maintenance':
         language_nav_attrs = ' data-field-guide-fragment="client-review"'
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-review"></script>'
@@ -112,7 +115,7 @@ def render(guide, locale, guides):
             )
             cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{nearby}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
-        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'rental-kit'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources')} else ''
+        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('legal-ops', 'review-status'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'rental-kit'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources')} else ''
         if guide['id'] == 'catalog-navigation' and section['id'] in {
             f'resource-path-{locale}', f'operational-planning-{locale}',
         }:

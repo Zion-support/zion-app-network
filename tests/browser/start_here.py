@@ -1068,6 +1068,46 @@ class StartHereBrowserTests(unittest.TestCase):
                                                "return r.left >= 0 && r.right <= innerWidth; }"))
                 expect(page.locator("html")).to_have_attribute("lang", locale)
 
+    def test_legal_review_preserves_both_linked_examples_when_switching_language_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        base = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(base + helper + "?v=legal-review-sections", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        legal = {locale: f"app-network-batch80-oct05{suffix}.html" for locale, (suffix, _) in LOCALES.items()}
+        for filename in legal.values():
+            page.route(base + filename, lambda route, *, path=ROOT / filename:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        locales = list(LOCALES)
+        for index, (locale, (suffix, _)) in enumerate(LOCALES.items()):
+            other = locales[(index + 1) % len(locales)]
+            property_suffix = "-pt" if locale == "pt-BR" else suffix
+            property_name = f"app/network-batch96-showcase{property_suffix}.html"
+            page.route(base + property_name, lambda route, *, path=ROOT / property_name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            entries = (
+                (f"field-quote-readiness-2026{suffix}.html#quote-deadline-conflict-title",
+                 f"{legal[locale]}#documents", "documents"),
+                (property_name + "#property-resources",
+                 f"{base}{legal[locale]}#review-status", "review-status"),
+            )
+            for entry, href, anchor in entries:
+                with self.subTest(locale=locale, target=other, section=anchor):
+                    self.assertEqual(page.goto(base + entry).status, 200)
+                    link = page.locator(f'a[href="{href}"]')
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.press("Enter")
+                    expect(page).to_have_url(base + legal[locale] + "#" + anchor)
+                    expect(page.locator("#" + anchor)).to_be_focused()
+                    choice = page.locator(f'nav[data-field-guide-fragment] a[lang="{other}"]')
+                    translated = GUIDE_ROOT + legal[other] + "#" + anchor
+                    expect(choice).to_have_attribute("href", translated)
+                    choice.press("Enter")
+                    expect(page).to_have_url(ORIGIN + translated)
+                    expect(page.locator("html")).to_have_attribute("lang", other)
+                    expect(page.locator("#" + anchor)).to_be_focused()
+
     def test_conflicting_quote_deadlines_open_the_local_source_review_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

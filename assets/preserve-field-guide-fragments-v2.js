@@ -2,6 +2,7 @@
   'use strict';
 
   const fragmentByGuide = new Map([
+    ['documents', /^app-network-batch80-oct05(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['report-handoff-example', /^field-documentation-readiness(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['transcript-review', /^app-network-ai-voice-omnichannel-2026(?:-pt|-es|-fr|-de)?\.html$/],
     ['review-handoff', /^datacenter-service-request-guide-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
@@ -30,6 +31,7 @@
   }
 
   const additionalSections = {
+    documents: ['review-status'],
     'controlled-change': ['incident-evidence'],
     'review-handoff': ['define-request', 'prepare-quote'],
     'representative-test': ['partial-verification'],
