@@ -49,6 +49,8 @@
 <a class="eyebrow" href="{{ base }}cases-{{ c }}.html#{{ project.path }}">{{ labels.paths | escape }} ↗</a>
 <h2 id="case-title">{{ story.name[c] | escape }}</h2>
 <p class="result">{{ story.result[c] | escape }}</p>
+{% assign handoff = project.releaseHandoff[c] %}
+{% if handoff %}<p>{{ handoff.note | escape }} <a href="{{ handoff.href | escape }}" hreflang="{{ ui.lang | escape }}">{{ handoff.label | escape }}</a></p>{% endif %}
 <nav aria-label="{{ labels.pathTitle | escape }}"><ol class="sequence">
 {% for pair in story.steps %}{% assign id = pair[0] %}{% assign other = library.items[id] %}
 <li{% if id == slug %} class="here"{% endif %}>

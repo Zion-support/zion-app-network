@@ -1340,7 +1340,34 @@
       "number": 64,
       "path": "window",
       "prev": "ai-automated-booking",
-      "next": "incident-timeline-builder"
+      "next": "incident-timeline-builder",
+      "releaseHandoff": {
+        "en": {
+          "note": "An updated status report does not authorize a visit.",
+          "label": "Check what must be confirmed before release",
+          "href": "/zion-app-network/field-visit-handoff-2026.html#stop-title"
+        },
+        "pt": {
+          "note": "Atualizar o boletim não libera a visita.",
+          "label": "Confira o que precisa ser confirmado antes da liberação",
+          "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#stop-title"
+        },
+        "es": {
+          "note": "Actualizar el informe no autoriza la visita.",
+          "label": "Comprueba qué debe confirmarse antes de autorizarla",
+          "href": "/zion-app-network/field-visit-handoff-2026-es.html#stop-title"
+        },
+        "fr": {
+          "note": "Mettre à jour le compte rendu n’autorise pas l’intervention.",
+          "label": "Vérifiez les conditions à confirmer avant de donner le feu vert",
+          "href": "/zion-app-network/field-visit-handoff-2026-fr.html#stop-title"
+        },
+        "de": {
+          "note": "Ein aktualisierter Statusbericht ist keine Einsatzfreigabe.",
+          "label": "Prüfen Sie, was vor der Freigabe bestätigt sein muss",
+          "href": "/zion-app-network/field-visit-handoff-2026-de.html#stop-title"
+        }
+      }
     },
     "incident-timeline-builder": {
       "titles": {

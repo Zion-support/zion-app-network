@@ -1439,6 +1439,46 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
 
+    def test_spare_part_status_report_opens_the_local_visit_release_rule(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        page.set_viewport_size({"width": 390, "height": 640})
+        names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/project_brief.html").read_text(encoding="utf-8"))
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                code = lang[:2]
+                brief = f"brief/{code}/report-scheduler-ai.html"
+                other = f"brief/{code}/ai-automated-booking.html"
+                handoff = f"field-visit-handoff-2026{suffix}.html"
+                for path in (brief, other):
+                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                    rendered = layout.render(page=meta, site={"data": data})
+                    page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                        body=body, content_type="text/html; charset=utf-8"))
+                page.route(root + handoff, lambda route, *, name=handoff: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+                href = GUIDE_ROOT + handoff + "#stop-title"
+                selector = f'#task-example a[href="{href}"]'
+                page.goto(root + other + "#task-example")
+                expect(page.locator(selector)).to_have_count(0)
+                page.goto(root + brief + "#task-example")
+                link = page.locator(selector)
+                expect(link).to_have_count(1)
+                expect(link).to_have_attribute("hreflang", lang)
+                expect(link).not_to_have_text("")
+                link.press("Enter")
+                expect(page).to_have_url(root + handoff + "#stop-title")
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + handoff)
+                expect(page.locator("#stop-title")).to_be_in_viewport()
+
     def test_legacy_catalog_resource_link_has_focus_and_opens_the_current_locale_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
