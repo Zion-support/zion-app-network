@@ -847,6 +847,9 @@ class StartHereBrowserTests(unittest.TestCase):
                     dest_home = root + ("" if dest == "en" else f"home-{dest[:2]}.html")
                     filename = f"app-network-batch57-sept27{LOCALES[lang][0]}.html"
                     translated = f"app-network-batch57-sept27{LOCALES[dest][0]}.html"
+                    # The prior round trip may already have returned to this URL.
+                    # Start a fresh document to observe a real HTTP response.
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(home + "#operations-reliability-2026").status, 200)
                     page.locator(".change-stop-home-example").press("Enter")
                     expect(page).to_have_url(root + filename + "#controlled-change")
