@@ -1318,6 +1318,25 @@ class StartHereBrowserTests(unittest.TestCase):
         page.locator('a.skip[href="#main"]').press("Enter")
         expect(page.locator("#main")).to_be_focused()
 
+    def test_voice_guide_opens_the_example_instead_of_unavailable_apps(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        for locale in LOCALES:
+            with self.subTest(locale=locale):
+                code = "pt" if locale == "pt-BR" else locale
+                suffix = "" if code == "en" else f"-{code}"
+                source = ORIGIN + GUIDE_ROOT + f"app-network-ai-voice-omnichannel-2026{suffix}.html"
+                self.assertEqual(page.goto(source).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator('a[href="https://ziontechgroup.com/ai-voice-omnichannel/"]')).to_have_count(0)
+                expect(page.locator('a[href="https://github.com/Zion-support/zion-ai-voice-omnichannel"]')).to_have_count(0)
+                example = page.locator("a.transcript-demo-entry")
+                expect(example).to_have_attribute("href", "#transcript-review")
+                example.press("Enter")
+                expect(page).to_have_url(source + "#transcript-review")
+                expect(page.locator("#transcript-review")).to_be_focused()
+                expect(page.locator("a.support-handoff-example-link")).to_have_attribute("hreflang", locale)
+
     def test_support_handoff_opens_the_local_voice_example(self):
         page = self.page
         for locale in LOCALES:
