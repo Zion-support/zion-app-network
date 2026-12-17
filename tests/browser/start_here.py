@@ -696,6 +696,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#labs")).to_be_checked()
                 expect(page.locator("output")).to_contain_text("1 / 2")
 
+    def test_rack_access_remains_selected_across_languages_and_reaches_the_local_checklist(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=rack-access-example",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for suffix, _ in LOCALES.values():
+            source = f"field-visit-handoff-2026{suffix}.html"
+            page.route(root + source, lambda route, *, path=ROOT / source:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        langs = list(LOCALES)
+        anchor = "#rack-access-evidence"
+        for current, next_lang in zip(langs, langs[1:] + langs[:1]):
+            with self.subTest(current=current, next_lang=next_lang):
+                suffix, next_suffix = LOCALES[current][0], LOCALES[next_lang][0]
+                page.goto("about:blank")
+                page.goto(root + f"field-visit-handoff-2026{suffix}.html" + anchor)
+                expect(page.locator(anchor)).to_be_focused()
+                expect(page.locator("#rack-access-evidence-title")).to_be_in_viewport()
+                link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{next_lang}"]')
+                link.press("Enter")
+                expect(page).to_have_url(root + f"field-visit-handoff-2026{next_suffix}.html" + anchor)
+                expect(page.locator("html")).to_have_attribute("lang", next_lang)
+                expect(page.locator(anchor)).to_be_focused()
+                page.locator(f'{anchor} a[hreflang="{next_lang}"]').press("Enter")
+                expect(page).to_have_url(root + f"app-network-operations-evidence-checklist-2026{next_suffix}.html#before-work")
+                expect(page.locator("#before-work")).to_be_focused()
+
     def test_delay_simulator_and_handoff_round_trip_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
