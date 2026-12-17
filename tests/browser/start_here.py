@@ -872,6 +872,35 @@ class StartHereBrowserTests(unittest.TestCase):
         page.locator('a[href="#practice"]').press("Enter")
         expect(switch).to_have_attribute("href", GUIDE_ROOT + "app-network-batch57-sept27-es.html")
 
+    def test_diagnostic_uses_local_baseline_cost_tool_and_network(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale in LOCALES:
+                with self.subTest(width=width, locale=locale):
+                    code = locale[:2]
+                    prefix = "/" if code == "en" else f"/{code}/"
+                    filename = "app-network-operations-diagnostic-2026" + ("" if code == "en" else f"-{code}") + ".html"
+                    guide = root + filename
+                    home = root + ("" if code == "en" else f"home-{code}.html")
+                    page.route(guide, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("[data-diagnostic-availability]")).to_be_visible()
+                    expect(page.locator('a[href*="ops-diagnostic-sprint"]')).to_have_count(0)
+                    expect(page.locator("[data-diagnostic-cost-tool]")).to_have_attribute("href", prefix + "roi-calc/")
+                    expect(page.locator("[data-diagnostic-cost-tool]")).to_have_attribute("hreflang", locale)
+                    page.locator("[data-diagnostic-baseline]").press("Enter")
+                    expect(page).to_have_url(guide + "#diagnostic-baseline-title")
+                    expect(page.locator("#diagnostic-baseline-title")).to_be_focused()
+                    local_home = page.locator("[data-diagnostic-network]")
+                    expect(local_home).to_have_attribute("hreflang", locale)
+                    local_home.press("Enter")
+                    expect(page).to_have_url(home)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+
     def test_manual_workload_home_example_opens_local_cost_tool_and_returns(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

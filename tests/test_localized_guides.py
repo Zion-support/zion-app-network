@@ -163,7 +163,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 target_page = Page((ROOT / target).read_text())
                 self.assertEqual(target_page.find("html")[0]["lang"], lang)
                 self.assertEqual([s["tabindex"] for s in target_page.find("section") if s.get("id") == "pilot-acceptance-example"], ["-1"])
-                self.assertIn("https://ziontechgroup.com/ops-diagnostic-sprint/", [a["href"] for a in page.find("a")])
+                self.assertFalse([a for a in page.find("a") if "ops-diagnostic-sprint" in a["href"]])
+                prefix = "/" if lang == "en" else f"/{lang[:2]}/"
+                self.assertEqual([a for a in page.find("a") if "data-diagnostic-cost-tool" in a],
+                                 [{"href": prefix + "roi-calc/", "hreflang": lang, "data-diagnostic-cost-tool": None}])
+                home = "/zion-app-network/" + ("" if lang == "en" else f"home-{lang[:2]}.html")
+                self.assertEqual([a for a in page.find("a") if "data-diagnostic-network" in a],
+                                 [{"class": "cta alt", "href": home, "hreflang": lang, "data-diagnostic-network": None}])
                 self.assertNotIn("40%", html)
 
     def test_field_voice_locales_switch_and_link_to_the_handoff_example(self):
