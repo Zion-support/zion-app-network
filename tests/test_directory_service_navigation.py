@@ -36,7 +36,10 @@ class DirectoryTests(unittest.TestCase):
             d=Document(self.render(page)); self.assertEqual(len(d.attrs('main')),1);self.assertEqual(len(d.attrs('h1')),1)
     def test_language_links_and_current_marker(self):
         for page in self.pages.values():
-            d=Document(self.render(page));links=[a for a in d.attrs('a') if 'hreflang' in a]
+            html = self.render(page)
+            language_bar = html.split('<nav class="langbar"', 1)[1].split('</nav>', 1)[0]
+            links = Document(language_bar).attrs('a')
+            self.assertEqual(len(links), 5)
             self.assertEqual({a['lang'] for a in links},{'en','pt-BR','es','fr','de'})
             self.assertTrue(all(a['lang']==a['hreflang'] for a in links))
             current=[a for a in links if a.get('aria-current')=='page'];self.assertEqual(len(current),1);self.assertEqual(current[0]['lang'],page['lang'])
@@ -66,9 +69,22 @@ class DirectoryTests(unittest.TestCase):
                 self.assertEqual(cards[2][3], '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html')
                 self.assertEqual(cards[3][3], href)
                 self.assertTrue(cards[4][3].endswith('#report'))
-                links = [a.get('href') for a in Document(self.render(page)).attrs('a')]
-                self.assertEqual(links.count(href), 1)
-                self.assertEqual(Document((ROOT / name).read_text()).attrs('html')[0]['lang'], page['lang'])
+                html = self.render(page)
+                card = Document(html)
+                titles = [h for h in card.attrs('h3') if h.get('id') == 'field-documentation-card']
+                self.assertEqual(len(titles), 1)
+                self.assertEqual(titles[0]['tabindex'], '-1')
+                links = [a for a in card.attrs('a') if a.get('class') == 'field-documentation-card-link']
+                self.assertEqual(len(links), 1)
+                self.assertEqual((links[0]['href'], links[0]['hreflang']), (href + '#pedido-titulo', page['lang']))
+                guide = Document((ROOT / name).read_text())
+                self.assertEqual(guide.attrs('html')[0]['lang'], page['lang'])
+                title = next(h for h in guide.attrs('h2') if h.get('id') == 'pedido-titulo')
+                self.assertEqual(title['tabindex'], '-1')
+                back = [a for a in guide.attrs('a') if a.get('class') == 'field-documentation-directory-return']
+                self.assertEqual(len(back), 1)
+                self.assertEqual((back[0]['href'], back[0]['hreflang']),
+                                 (f'/zion-app-network/directory-{loc}.html#field-documentation-card', page['lang']))
         for index in (0, 1, 2):
             self.assertEqual(len({p['services']['cards'][3][index] for p in self.pages.values()}), 5)
 
