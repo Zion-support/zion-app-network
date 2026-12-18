@@ -5600,6 +5600,30 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertEqual(len(links), 4)
 
 
+    def test_stock_calculator_links_to_the_local_usable_spare_evidence(self):
+        module = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
+        renderer = importlib.util.module_from_spec(module)
+        module.loader.exec_module(renderer)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                target = f"storage-maintenance-briefing-2026{suffix}.html"
+                anchor = {"href": renderer.BASE + target + "#spare-readiness", "hreflang": lang}
+                for model in ("delay", "team", "stock", "line"):
+                    path = renderer.path(model, locale).removeprefix(renderer.BASE)
+                    page = (ROOT / path).read_text(encoding="utf-8")
+                    links = [a for a in Page(page).find("a") if a.get("href", "").endswith("#spare-readiness")]
+                    self.assertEqual(links, [anchor] if model == "stock" else [])
+                    if model == "stock":
+                        self.assertEqual(page, renderer.render(model, locale))
+                        self.assertGreater(page.index(anchor["href"]), page.index('id="calculator"'))
+                        landing = Page((ROOT / target).read_text(encoding="utf-8"))
+                        self.assertEqual(landing.find("html")[0]["lang"], lang)
+                        self.assertEqual([s["tabindex"] for s in landing.find("section")
+                                          if s.get("id") == "spare-readiness"], ["-1"])
+
+
     def test_rental_return_simulator_distinguishes_counting_from_reuse(self):
         module = importlib.util.spec_from_file_location("field_calculators", ROOT / "scripts/render_field_calculators.py")
         renderer = importlib.util.module_from_spec(module)
