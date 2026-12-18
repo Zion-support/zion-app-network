@@ -3053,6 +3053,45 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("h2#pedido-titulo")).to_be_focused()
                 expect(page.locator("section#pedido .mail-example")).to_have_count(1)
 
+    def test_support_tools_open_the_matching_preparation_and_review_catalog(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        index = "ticket-support.html"
+        page.route(root + index, lambda route: route.fulfill(
+            path=ROOT / index, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    code = locale[:2]
+                    source_suffix = "-pt" if code == "pt" else suffix
+                    support = f"app-network-ai-customer-support-2026{source_suffix}.html"
+                    catalog = f"catalog-navigation{suffix}.html"
+                    page.route(root + catalog, lambda route, *, path=ROOT / catalog:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(root + support).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    page.locator(f'a[href="{GUIDE_ROOT}{index}#{code}"]').press("Enter")
+                    expect(page).to_have_url(root + index + "#" + code)
+                    section = page.locator(f"section#{code}")
+                    expect(section).to_be_focused()
+                    expect(section).to_have_attribute("lang", locale)
+                    home = GUIDE_ROOT if code == "en" else f"{GUIDE_ROOT}home-{code}.html"
+                    section.locator(f'a[href="{home}"]').press("Tab")
+                    dest = f"{catalog}#resource-path-{code}"
+                    forward = section.locator(f'a[href="{GUIDE_ROOT}{dest}"]')
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + dest)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    review = page.locator(f"#resource-path-{code}")
+                    expect(review).to_be_focused()
+                    expect(review.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(review.locator(".card-links a").first).to_be_focused()
+
     def test_support_guides_enter_the_named_ticket_tools_region_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

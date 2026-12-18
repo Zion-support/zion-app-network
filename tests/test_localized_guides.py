@@ -3916,6 +3916,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(inside.find('nav'), [{'aria-label': label}])
                 suffix = '' if code == 'en' else '-' + code
                 filename = f'app-network-ai-customer-support-2026{suffix}.html'
+                catalog_suffix = "-pt-br" if code == "pt" else suffix
+                catalog_path = f"/zion-app-network/catalog-navigation{catalog_suffix}.html#resource-path-{code}"
+                self.assertEqual([a for a in inside.find("a") if "catalog-navigation" in a["href"]],
+                                 [{"href": catalog_path, "hreflang": lang}])
                 guide_page = Page((ROOT / filename).read_text(encoding='utf-8'))
                 self.assertEqual(guide_page.find('html')[0]['lang'], lang)
                 self.assertEqual([a for a in inside.find('a') if a['href'].endswith(filename)],
