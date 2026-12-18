@@ -16,7 +16,7 @@
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ root }}projects-en.html">
 <link rel="stylesheet" href="{{ base }}assets/network-guides.css">
 <link rel="stylesheet" href="{{ base }}assets/project-finder.css?v=search-focus-1">
-<script defer src="{{ base }}assets/project-finder.js?v=search-focus-1"></script>
+<script defer src="{{ base }}assets/project-finder.js?v=case-summary-anchor"></script>
 </head><body>
 <a class="skip" href="#main">{{ ui.skip | escape }}</a>
 <header>
@@ -39,7 +39,7 @@
 <p><a class="case-index" href="{{ base }}catalog-navigation{{ guide_suffix }}.html#{{ guide_section_id }}" hreflang="{{ ui.lang }}">{{ guide_section.title | escape }} →</a></p></div>
 <aside aria-labelledby="examples"><h2 id="examples">{{ copy.cases | escape }}</h2>
 {% for story in copy.cards %}{% assign path = site.data.finder_copy.paths[forloop.index0] %}
-<details id="case-{{ forloop.index }}"><summary>{{ story[0] | escape }}</summary>
+<details><summary id="case-{{ forloop.index }}" tabindex="0">{{ story[0] | escape }}</summary>
 <p>{{ story[1] | escape }}</p><ol>
 {% for id in path %}{% assign idx = forloop.index | plus: 1 %}
 <li><a href="{% unless code == 'en' and projects[id].root %}/{{ code }}{% endunless %}/{{ id }}/#task-example">{{ story[idx] | escape }}</a></li>
