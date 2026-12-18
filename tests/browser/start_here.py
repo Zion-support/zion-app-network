@@ -1202,7 +1202,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(base + destination + fragment)
                 expect(page.locator("html")).to_have_attribute("lang", other)
                 expect(page.locator(fragment)).to_be_focused()
-                page.goto(base + destination + "#pedido-titulo")
+                page.goto(base + destination + "#preparar")
                 expect(page.locator(f'nav.lang a[lang="{locale}"]')).to_have_attribute("href", guide)
 
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
