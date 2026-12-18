@@ -8,6 +8,23 @@
       "fr": "app-network-energy-utilities-fr.html",
       "de": "app-network-energy-utilities-de.html"
     },
+    "linkedExample": {
+      "anchor": "operating-hours",
+      "paths": {
+        "en": "app-network-batch78-oct04.html#energy-water",
+        "pt": "app-network-batch78-oct04-pt-br.html#energy-water",
+        "es": "app-network-batch78-oct04-es.html#energy-water",
+        "fr": "app-network-batch78-oct04-fr.html#energy-water",
+        "de": "app-network-batch78-oct04-de.html#energy-water"
+      },
+      "labels": {
+        "en": "Compare meter boundaries before reporting savings",
+        "pt": "Compare os limites de medição antes de apontar economia",
+        "es": "Compara el alcance de la medición antes de informar de un ahorro",
+        "fr": "Comparer les périmètres de comptage avant d’annoncer une économie",
+        "de": "Messgrenzen vergleichen, bevor Sie eine Einsparung melden"
+      }
+    },
     "links": [
       {
         "url": "/smart-grid-load-balancer/",

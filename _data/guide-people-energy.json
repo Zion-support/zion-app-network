@@ -128,6 +128,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities.html#operating-hours",
+            "label": "Compare energy use over different operating hours"
+          },
           "title": "Define an energy or water baseline",
           "intro": "Start with units, meter boundaries, dates and operating assumptions. Review evidence before considering any integration or equipment change.",
           "resources": [
@@ -329,6 +333,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities-pt-br.html#operating-hours",
+            "label": "Compare o consumo com horas de operação diferentes"
+          },
           "title": "Defina uma linha de base de energia ou água",
           "intro": "Comece com unidades, limites de medição, datas e hipóteses operacionais. Revise as evidências antes de considerar uma integração ou alteração de equipamentos.",
           "resources": [
@@ -530,6 +538,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities-es.html#operating-hours",
+            "label": "Compara el consumo con distintos tiempos de funcionamiento"
+          },
           "title": "Defina una referencia de energía o agua",
           "intro": "Empiece por unidades, límites de medición, fechas y supuestos operativos. Revise las pruebas antes de considerar una integración o un cambio en equipos.",
           "resources": [
@@ -731,6 +743,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities-fr.html#operating-hours",
+            "label": "Comparer la consommation avec des durées de fonctionnement différentes"
+          },
           "title": "Définir une référence énergétique ou hydrique",
           "intro": "Commencez par les unités, limites de comptage, dates et hypothèses d’exploitation. Examinez les preuves avant d’envisager une intégration ou une modification d’équipement.",
           "resources": [
@@ -932,6 +948,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities-de.html#operating-hours",
+            "label": "Energieverbrauch bei unterschiedlichen Betriebszeiten vergleichen"
+          },
           "title": "Einen Ausgangswert für Energie oder Wasser festlegen",
           "intro": "Beginnen Sie mit Einheiten, Messgrenzen, Daten und Betriebsannahmen. Prüfen Sie Nachweise, bevor Sie eine Integration oder Anlagenänderung erwägen.",
           "resources": [

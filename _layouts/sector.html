@@ -34,10 +34,12 @@
 <div class="hero"><p class="eyebrow">{{ ui.guide | escape }}</p>
 <h1>{{ guide.title[code] | escape }}</h1>
 <p class="lead">{{ guide.intro[code] | escape }}</p></div>
-<section class="example" aria-labelledby="proof-title">
+{% assign peer = guide.linkedExample %}
+<section class="example"{% if peer %} id="{{ peer.anchor | escape }}" tabindex="-1"{% endif %} aria-labelledby="proof-title">
 <h2 id="proof-title">{{ ui.example | escape }}</h2>
 <p>{{ guide.example[code] | escape }}</p>
 <p>{{ guide.review[code] | escape }}</p>
+{% if peer %}<p><a href="{{ base }}{{ peer.paths[code] | escape }}" hreflang="{{ ui.lang | escape }}" data-sector-linked-example>{{ peer.labels[code] | escape }}</a></p>{% endif %}
 <div class="actions">
 <a class="button" href="{{ base }}practice/{{ quiz.topic }}-{{ code }}.html#{{ guide.key }}">{{ copy.open | escape }} →</a>
 <a href="{{ base }}read/{{ code }}/{{ guide.key }}.html">{{ site.data.field_calculators[code].ui.read | escape }}</a>
