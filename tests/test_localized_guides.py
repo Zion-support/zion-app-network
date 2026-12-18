@@ -3534,6 +3534,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'/zion-app-network/catalog-navigation{suffix}.html#service-cost-planner-card',
+                     'hreflang': guides.UI[locale]['lang']},
                     {'href': itinerary, 'hreflang': guides.UI[locale]['lang']},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report',
                      'hreflang': guides.UI[locale]['lang']},
@@ -3810,7 +3812,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 source = 'https://github.com/Zion-support/quote-builder-ai'
                 lang = guides.UI[locale]['lang']
                 card = next(card for card in section.split('<article ') if f'href="{planner}"' in card)
-                actions = Page(card.split('</article>', 1)[0]).find('a')
+                anchored_card = Page('<article ' + card.split('</article>', 1)[0] + '</article>')
+                self.assertEqual(anchored_card.find('article'), [{
+                    'class': 'card', 'id': 'service-cost-planner-card', 'tabindex': '-1',
+                    'aria-labelledby': 'service-cost-planner-card-title',
+                }])
+                self.assertEqual(anchored_card.find('h3'), [{'id': 'service-cost-planner-card-title'}])
+                actions = anchored_card.find('a')
                 self.assertEqual([a['href'] for a in actions], [planner, target, source])
                 self.assertEqual([a['hreflang'] for a in actions[:2]], [lang, lang])
                 self.assertEqual(section.count(f'href="{target}"'), 1)

@@ -118,7 +118,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/field-quote-readiness-2026.html#quote-cost-evidence-example",
                 "label": "See the example: unknown costs are not zero"
-              }
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Plan who can cover a shift",
@@ -487,7 +488,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-cost-evidence-example",
                 "label": "Ver exemplo: custo não confirmado não é zero"
-              }
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Planeje quem pode cobrir cada turno",
@@ -855,7 +857,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-cost-evidence-example",
                 "label": "Ver el ejemplo: un coste no confirmado no es cero"
-              }
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Planifique quién puede cubrir cada turno",
@@ -1223,7 +1226,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-cost-evidence-example",
                 "label": "Voir l’exemple : un coût non confirmé n’est pas nul"
-              }
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Identifier qui peut assurer chaque créneau",
@@ -1591,7 +1595,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-cost-evidence-example",
                 "label": "Beispiel ansehen: Unbestätigte Kosten sind nicht null"
-              }
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Planen, wer eine Schicht abdecken kann",

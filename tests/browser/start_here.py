@@ -1801,6 +1801,56 @@ class StartHereBrowserTests(unittest.TestCase):
                     reverse = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{src}"]')
                     expect(reverse).to_have_attribute("href", GUIDE_ROOT + catalog[src])
 
+    def test_quote_cost_evidence_returns_to_the_localized_planner_card_after_language_switch(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        card_id = "#service-cost-planner-card"
+        example_id = "#quote-cost-evidence-example"
+        locales = list(LOCALES)
+        for lang, (suffix, _) in LOCALES.items():
+            name = f"catalog-navigation{suffix}.html"
+            page.route(root + name, lambda route, *, name=name: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+        for source, lang in zip(locales, locales[1:] + locales[:1]):
+            src_suffix = LOCALES[source][0]
+            suffix = LOCALES[lang][0]
+            src_catalog = f"catalog-navigation{src_suffix}.html"
+            catalog = f"catalog-navigation{suffix}.html"
+            quote = f"field-quote-readiness-2026{suffix}.html"
+            original_quote = f"field-quote-readiness-2026{src_suffix}.html"
+            code = lang[:2]
+            planner = ORIGIN + "/quote-builder-ai/" + (f"{code}/" if lang != "en" else "")
+            for width, height in ((390, 640), (1280, 800)):
+                with self.subTest(source=source, return_locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(
+                        root + src_catalog + f"#operational-planning-{source[:2]}").status, 200)
+                    page.locator(card_id).locator(f'a[href="{GUIDE_ROOT}{original_quote}{example_id}"]').press("Enter")
+                    expect(page).to_have_url(root + original_quote + example_id)
+                    expect(page.locator(example_id)).to_be_focused()
+                    language = page.locator(f'nav.lang a[hreflang="{lang}"]')
+                    expect(language).to_have_attribute("href", quote + example_id)
+                    language.press("Enter")
+                    expect(page).to_have_url(root + quote + example_id)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    example = page.locator(example_id)
+                    expect(example).to_be_focused()
+                    return_link = example.locator(f'a[href="{GUIDE_ROOT}{catalog}{card_id}"]')
+                    expect(return_link).to_have_count(1)
+                    expect(return_link).to_have_attribute("hreflang", lang)
+                    example.locator('a[href$="#equipment-availability-example"]').press("Tab")
+                    expect(return_link).to_be_focused()
+                    expect(return_link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + catalog + card_id)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    card = page.locator(card_id)
+                    expect(card).to_be_focused()
+                    expect(card.get_by_role("heading")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(card.locator(f'a[href="{planner}"]')).to_be_focused()
+
     def test_catalog_cost_planner_opens_local_cost_evidence_at_both_viewports(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
