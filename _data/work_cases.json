@@ -804,6 +804,13 @@
       "es": "Abre la plantilla de informe con el campo del número de serie",
       "fr": "Ouvrir le modèle de rapport avec le champ du numéro de série",
       "de": "Berichtsvorlage mit Feld für die Seriennummer öffnen"
+    },
+    "educationGuideLabel": {
+      "en": "Back to the teaching and learning guide",
+      "pt": "Voltar ao guia de ensino e aprendizagem",
+      "es": "Volver a la guía de enseñanza y aprendizaje",
+      "fr": "Revenir au guide d’enseignement et d’apprentissage",
+      "de": "Zurück zum Leitfaden für Lehren und Lernen"
     }
   },
   "crew": {
