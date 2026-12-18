@@ -5001,7 +5001,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide-v2.js'}])
                 elif model['id'] == 'catalog-navigation':
                     self.assertEqual(scripts, [
-                        {'defer': None, 'src': '/zion-app-network/assets/preserve-catalog-resource-path.js?v=start-here'},
+                        {'defer': None, 'src': '/zion-app-network/assets/preserve-catalog-resource-path.js?v=operational-planning'},
                     ])
                     self.assertEqual(sum('data-preserve-catalog-resource-path' in n for n in p.find('nav')), 1)
                     self.assertGreaterEqual(set(ids), {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'})

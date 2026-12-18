@@ -1763,6 +1763,44 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#acceptance-pending-example")).to_be_focused()
 
+    def test_catalog_operational_planning_stays_focused_when_switching_languages(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-catalog-resource-path.js"
+        page.route(root + helper + "?v=operational-planning",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        catalog = {loc: f"catalog-navigation{suffix}.html" for loc, (suffix, _) in LOCALES.items()}
+        for name in catalog.values():
+            page.route(root + name, lambda route, *, name=name: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+        locales = list(LOCALES)
+        for src, dest in zip(locales, locales[1:] + locales[:1]):
+            src_hash = "#operational-planning-" + src[:2]
+            dest_hash = "#operational-planning-" + dest[:2]
+            for width, height in ((390, 640), (1280, 800)):
+                with self.subTest(src=src, dest=dest, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + catalog[src]).status, 200)
+                    page.locator(f'.guide-contents a[href="{src_hash}"]').press("Enter")
+                    expect(page.locator(src_hash)).to_be_focused()
+                    language = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{dest}"]')
+                    expect(language).to_have_attribute("href", GUIDE_ROOT + catalog[dest] + dest_hash)
+                    language.press("Enter")
+                    expect(page).to_have_url(root + catalog[dest] + dest_hash)
+                    expect(page.locator("html")).to_have_attribute("lang", dest)
+                    section = page.locator(dest_hash)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + catalog[dest])
+                    page.keyboard.press("Tab")
+                    first = section.locator(".card-links a").first
+                    expect(first).to_be_focused()
+                    expect(first).to_have_attribute("hreflang", dest)
+                    page.goto(root + catalog[dest] + "#operational-planning-unlisted")
+                    reverse = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{src}"]')
+                    expect(reverse).to_have_attribute("href", GUIDE_ROOT + catalog[src])
+
     def test_catalog_cost_planner_opens_local_cost_evidence_at_both_viewports(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -2766,7 +2804,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         page.set_viewport_size({"width": 390, "height": 640})
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=start-here",
+        page.route(root + helper + "?v=operational-planning",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         collection = "CATALOG-PRODUCTIVITY-REVIEW.html"
         # Pages renders the tracked Markdown to .html. Serve its authored HTML
@@ -2847,7 +2885,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=start-here",
+        page.route(root + helper + "?v=operational-planning",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         names = {locale: f"catalog-navigation{suffix}.html"
                  for locale, (suffix, _) in LOCALES.items()}
@@ -4259,7 +4297,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=start-here", lambda route: route.fulfill(
+        page.route(root + helper + "?v=operational-planning", lambda route: route.fulfill(
             path=ROOT / helper, content_type="text/javascript"))
         catalogs = {}
         for locale, (suffix, _) in LOCALES.items():
