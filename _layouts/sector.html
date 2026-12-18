@@ -58,9 +58,9 @@
 {% for link in guide.links %}
 {% if link.profile %}
 <article class="card" id="{{ link.id }}">
-<h3 lang="en">{{ link.name | escape }}</h3>
-<p>{{ link.question[code] | escape }}</p>
-<div class="card-links"><a href="/{{ code }}/{{ link.profile }}/#task-example">{{ ui.example | escape }}</a></div>
+<h3 id="{{ link.id | escape }}-title" lang="en">{{ link.name | escape }}</h3>
+<p id="{{ link.id | escape }}-question">{{ link.question[code] | escape }}</p>
+<div class="card-links"><a href="/{{ code }}/{{ link.profile }}/#task-example" hreflang="{{ ui.lang | escape }}" aria-labelledby="{{ link.id | escape }}-example-label {{ link.id | escape }}-title" aria-describedby="{{ link.id | escape }}-question"><span id="{{ link.id | escape }}-example-label">{{ ui.example | escape }}</span></a></div>
 </article>
 {% else %}
 <article class="card"><h3>{% if code == 'en' %}{{ link.name | escape }}{% else %}{{ link.localized[code] | escape }}{% endif %}</h3>
