@@ -1413,6 +1413,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(actions[1]['hreflang'], guides.UI[locale]['lang'])
                 self.assertEqual(len(actions), 3)
 
+    def test_restore_access_review_records_exception_in_same_language(self):
+        model = next(g for g in self.models if g["id"] == "infrastructure")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                lang = guides.UI[locale]["lang"]
+                filename = f"field-service-completion-pack-2026{suffix}.html"
+                href = f"/zion-app-network/{filename}#report"
+                section = next(s for s in model["locales"][locale]["sections"] if s["id"] == "reliability")
+                example = [resource for resource in section["resources"] if resource["href"] == href]
+                self.assertEqual(len(example), 1)
+                self.assertIn("RT-14", example[0]["description"])
+                self.assertIn("200/200", example[0]["description"])
+                html = guides.render(model, locale, self.models)
+                reliability = html.split('id="reliability"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(reliability).find("a") if a["href"] == href],
+                                 [{"href": href, "hreflang": lang}])
+                report = Page((ROOT / filename).read_text(encoding="utf-8"))
+                self.assertEqual(report.find("html")[0]["lang"], lang)
+                self.assertEqual([s.get("tabindex") for s in report.find("section")
+                                  if s.get("id") == "report"], ["-1"])
+
     def test_calculator_recovery_targets_link_to_local_restore_evidence(self):
         planning = next(g for g in self.models if g['id'] == 'calculator-planning')
         infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
