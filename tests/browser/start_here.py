@@ -2126,7 +2126,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         page.set_viewport_size({"width": 390, "height": 640})
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=field-ticket",
+        page.route(root + helper + "?v=start-here",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         collection = "CATALOG-PRODUCTIVITY-REVIEW.html"
         # Pages renders the tracked Markdown to .html. Serve its authored HTML
@@ -2207,7 +2207,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=field-ticket",
+        page.route(root + helper + "?v=start-here",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         names = {locale: f"catalog-navigation{suffix}.html"
                  for locale, (suffix, _) in LOCALES.items()}
@@ -3439,6 +3439,59 @@ class StartHereBrowserTests(unittest.TestCase):
                 back.press("Enter")
                 expect(page).to_have_url(directory + "#service-planning-title")
                 expect(page.locator("#service-planning-title")).to_be_focused()
+
+    def test_directory_catalog_entry_keeps_starting_point_on_language_switch(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-catalog-resource-path.js"
+        page.route(root + helper + "?v=start-here", lambda route: route.fulfill(
+            path=ROOT / helper, content_type="text/javascript"))
+        catalogs = {}
+        for locale, (suffix, _) in LOCALES.items():
+            directory = f"directory-{locale[:2]}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html:
+                       route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+            catalog = f"catalog-navigation{suffix}.html"
+            catalogs[locale] = catalog
+            page.route(root + catalog, lambda route, *, file=ROOT / catalog:
+                       route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+
+        cycle = ["pt-BR", "es", "fr", "de", "en"]
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, other in zip(cycle, cycle[1:] + cycle[:1]):
+                with self.subTest(width=width, locale=locale, other=other):
+                    source = locale[:2]
+                    fragment = f"start-here-{source}"
+                    dest_fragment = f"start-here-{other[:2]}"
+                    self.assertEqual(page.goto(root + f"directory-{source}.html").status, 200)
+                    page.locator(f'footer a[href="{GUIDE_ROOT}{catalogs[locale]}#{fragment}"]').press("Enter")
+                    expect(page).to_have_url(root + catalogs[locale] + "#" + fragment)
+                    section = page.locator("#" + fragment)
+                    expect(section).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    page.keyboard.press("Tab")
+                    expect(section.locator(".card-links a").first).to_be_focused()
+                    chooser = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{other}"]')
+                    expect(chooser).to_have_attribute("href", GUIDE_ROOT + catalogs[other] + "#" + dest_fragment)
+                    chooser.press("Enter")
+                    expect(page).to_have_url(root + catalogs[other] + "#" + dest_fragment)
+                    dest = page.locator("#" + dest_fragment)
+                    expect(dest).to_be_focused()
+                    expect(dest.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(page.locator("html")).to_have_attribute("lang", other)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute(
+                        "href", root + catalogs[other]
+                    )
 
     def test_directory_more_guides_keeps_focus_through_locale_changes(self):
         import json
