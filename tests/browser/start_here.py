@@ -186,6 +186,59 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#pilot-decision")).to_be_focused()
 
+    def test_directory_supplier_coverage_opens_field_quote_in_the_same_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text())
+                for name in ("more_guides", "practice_ui", "sectors")}
+        hub = "supplier-coverage.html"
+        page.route(root + hub, lambda route: route.fulfill(path=ROOT / hub, content_type="text/html; charset=utf-8"))
+        for lang, (suffix, _) in LOCALES.items():
+            directory = f"directory-{lang[:2]}.html"
+            meta = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = template.render(page=meta, site={"data": data})
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            target = f"field-quote-readiness-2026{suffix}.html"
+            page.route(root + target, lambda route, *, name=target: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang, width=width):
+                    locale = lang[:2]
+                    entry = f'supplier-coverage.html#{locale}'
+                    target = f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + f"directory-{locale}.html#more-guides").status, 200)
+                    selector = f'a[href="{GUIDE_ROOT}{entry}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(selector))
+                    group.locator("summary").press("Enter")
+                    group.locator(selector).press("Enter")
+                    expect(page).to_have_url(root + entry)
+                    card = page.locator(f"section#{locale}")
+                    expect(card).to_have_attribute("lang", lang)
+                    expect(card).to_be_focused()
+                    expect(card.locator("h2")).to_be_in_viewport()
+                    expect(card.locator("[data-coverage-comparison]")).to_contain_text("500")
+                    expect(card.locator("[data-coverage-comparison]")).to_contain_text("620")
+                    link = card.locator("[data-coverage-field-quote]")
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    expect(link).to_have_attribute("hreflang", lang)
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + target)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + target)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#quote-cost-evidence-example")).to_be_focused()
+                    expect(page.locator("#quote-cost-evidence-title")).to_be_in_viewport()
+
     def test_directory_discovery_intro_opens_readiness_without_a_questionnaire(self):
         import json
         from liquid import Environment
