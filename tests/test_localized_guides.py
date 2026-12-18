@@ -4353,7 +4353,8 @@ class LocalizedGuideTests(unittest.TestCase):
         for code, suffix in suffixes.items():
             with self.subTest(locale=code):
                 lang = guides.UI[code]["lang"]
-                block = html.split(f'<section id="{code}" lang="{lang}">', 1)[1].split("</section>", 1)[0]
+                block = html.split(f'<section id="{code}" lang="{lang}" tabindex="-1" aria-labelledby="supplier-{code}-title">', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(Page(block).find("h2"), [{"id": f"supplier-{code}-title"}])
                 filename = f"field-quote-readiness-2026{suffix}.html"
                 href = f"/zion-app-network/{filename}#{anchor}"
                 self.assertEqual(len(Page(block).find("a")), 5)
