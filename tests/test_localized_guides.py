@@ -40,7 +40,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a for a in links if a.get('href', '').startswith(base)],
                                  [{'href': destination, 'hreflang': lang}])
                 self.assertIn(f'>{label}</a>', section)
-                self.assertEqual(len(links), 3)
+                discovery = 'https://ziontechgroup.com/' + ('' if code == 'en' else code + '/') + 'discovery/'
+                self.assertEqual(links, [
+                    {'href': destination, 'hreflang': lang},
+                    {'href': discovery},
+                ])
+                notes = [p for p in Page(section).find('p') if 'data-reporting-comparison-note' in p]
+                self.assertEqual(len(notes), 1)
+
+    def test_reporting_release_notes_link_to_existing_language_sections(self):
+        page = (ROOT / 'reporting-resources.html').read_text(encoding='utf-8')
+        notes = (ROOT / 'CATALOG-REPORTING-RESOURCES.md').read_text(encoding='utf-8')
+        base = 'https://ziontechgroup.com/zion-app-network/reporting-resources.html'
+        locales = ['en', 'pt', 'es', 'fr', 'de']
+        self.assertEqual([s.get('id') for s in Page(page).find('section')], locales)
+        self.assertEqual([a['href'] for a in Page(page).find('a') if a.get('href', '').startswith('#')],
+                         ['#' + code for code in locales])
+        self.assertEqual(re.findall(r'\]\(([^)]+)\)', notes),
+                         [base] + [base + '#' + code for code in locales])
+        for source in (page, notes):
+            self.assertNotIn('reporting-resource-guide.html', source)
 
     def test_completion_report_returns_to_the_local_directory_service_planning_section(self):
         for locale, suffix, lang in (('en', '', 'en'), ('pt', '-pt-br', 'pt-BR'), ('es', '-es', 'es'),
