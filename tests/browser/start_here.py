@@ -5984,5 +5984,46 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.get_by_role("heading", level=1)).to_be_visible()
 
 
+    def test_field_support_guide_opens_local_deadline_and_team_hour_tools(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-pt-br" if code == "pt" else "-" + code
+            support = f"app-network-sept26-support{suffix}.html"
+            field = f"app-network-sept26-support-field{suffix}.html"
+            for file in (support, field):
+                page.route(root + file, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for slug in ("service-sla-tracker", "field-workforce-analytics"):
+                tool = ORIGIN + f"/{slug}/" + ("" if code == "en" else f"{code}/")
+                # Only navigation is mocked here; the published tools are checked separately.
+                page.route(tool, lambda route, *, lang=locale: route.fulfill(
+                    body=f'<html lang="{lang}"><h1>Field tool fixture</h1></html>',
+                    content_type="text/html; charset=utf-8"))
+                for width, height in ((390, 640), (1366, 768)):
+                    for link_index in (0, 1):
+                        with self.subTest(locale=locale, slug=slug, width=width, link=link_index):
+                            page.set_viewport_size({"width": width, "height": height})
+                            page.goto("about:blank")
+                            self.assertEqual(page.goto(root + support).status, 200)
+                            entry = page.locator(f'a[href="{field}"]')
+                            expect(entry).to_have_count(1)
+                            entry.press("Enter")
+                            expect(page).to_have_url(root + field)
+                            expect(page.locator("html")).to_have_attribute("lang", locale)
+                            card = page.locator("main article.card").filter(
+                                has=page.locator(f'a[href="https://github.com/Zion-support/{slug}"]'))
+                            links = card.locator(f'a[href^="{ORIGIN}/{slug}/"]')
+                            expect(links).to_have_count(2)
+                            for link in links.all():
+                                expect(link).to_have_attribute("href", tool)
+                                expect(link).to_have_attribute("hreflang", locale)
+                            link = links.nth(link_index)
+                            link.press("Enter")
+                            expect(page).to_have_url(tool)
+                            expect(page.locator("html")).to_have_attribute("lang", locale)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
