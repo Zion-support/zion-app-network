@@ -3907,7 +3907,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(case).to_be_focused()
                     target = f"{GUIDE_ROOT}cases-{next_lang[:2]}.html"
                     locale = page.locator(f'.languages a[hreflang="{next_lang}"]')
-                    expect(locale).to_have_attribute("href", target + "#case-list")
+                    expect(locale).to_have_attribute("href", ORIGIN + target + "#case-list")
                     locale.press("Enter")
                     expect(page).to_have_url(ORIGIN + target + "#case-list")
                     expect(page.locator("html")).to_have_attribute("lang", next_lang)
