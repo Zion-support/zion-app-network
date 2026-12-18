@@ -8,7 +8,8 @@
       "year": "Year",
       "more": "Try another scenario",
       "method": "How the estimate works",
-      "source": "Original project"
+      "source": "Original project",
+      "finder_return": "Find this simulator in the catalog"
     },
     "pt": {
       "group": "Simuladores",
@@ -18,7 +19,8 @@
       "year": "Ano",
       "more": "Teste outro cenário",
       "method": "Como interpretar a estimativa",
-      "source": "Projeto original"
+      "source": "Projeto original",
+      "finder_return": "Encontre este simulador no catálogo"
     },
     "es": {
       "group": "Simuladores",
@@ -28,7 +30,8 @@
       "year": "Año",
       "more": "Prueba otro escenario",
       "method": "Cómo interpretar la estimación",
-      "source": "Proyecto original"
+      "source": "Proyecto original",
+      "finder_return": "Encuentra este simulador en el catálogo"
     },
     "fr": {
       "group": "Simulateurs",
@@ -38,7 +41,8 @@
       "year": "Année",
       "more": "Tester un autre scénario",
       "method": "Comment interpréter le résultat",
-      "source": "Projet d’origine"
+      "source": "Projet d’origine",
+      "finder_return": "Retrouver ce simulateur dans le catalogue"
     },
     "de": {
       "group": "Szenariorechner",
@@ -48,7 +52,8 @@
       "year": "Jahr",
       "more": "Weiteres Szenario testen",
       "method": "So lesen Sie das Ergebnis",
-      "source": "Ursprüngliches Projekt"
+      "source": "Ursprüngliches Projekt",
+      "finder_return": "Diesen Szenariorechner im Katalog finden"
     }
   },
   "models": {
