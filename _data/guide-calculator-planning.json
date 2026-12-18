@@ -34,7 +34,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/#operational-planning-collection",
                 "label": "Return to the weekly workload example"
-              }
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "IT staffing",
@@ -228,7 +229,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/home-pt.html#operational-planning-collection",
                 "label": "Voltar ao exemplo de carga semanal"
-              }
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "Dimensionamento da equipe de TI",
@@ -422,7 +424,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/home-es.html#operational-planning-collection",
                 "label": "Volver al ejemplo de carga semanal"
-              }
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "Dotación de personal de TI",
@@ -616,7 +619,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/home-fr.html#operational-planning-collection",
                 "label": "Revenir à l’exemple de charge hebdomadaire"
-              }
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "Effectifs informatiques",
@@ -810,7 +814,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/home-de.html#operational-planning-collection",
                 "label": "Zum Beispiel für den Wochenaufwand zurückkehren"
-              }
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "Personalbedarf in der IT",
