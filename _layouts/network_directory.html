@@ -103,6 +103,7 @@
       <p>{{ c.intro | escape }}</p>
       <div class="actions">
         <a class="button" href="{{ discovery_path | escape }}">{{ c.nav[1] | escape }}</a>
+        <a class="button secondary" href="#resource-paths-title">{{ c.entry.resources_heading | escape }}</a>
         {% if site.data.more_guides %}<a class="button secondary" href="#more-guides">{{ site.data.more_guides.heading[c.locale] | escape }}</a>{% endif %}
         <a class="button secondary" href="{{ c.entry.scorecard_route | escape }}">{{ c.entry.scorecard_label | escape }}</a>
       </div>
