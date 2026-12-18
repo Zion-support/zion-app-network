@@ -34,6 +34,7 @@
 
   const additionalSections = {
     documents: ['review-status'],
+    'report-handoff-example': ['pedido-titulo'],
     'controlled-change': ['incident-evidence'],
     'review-handoff': ['define-request', 'prepare-quote'],
     'representative-test': ['partial-verification', 'departure-example-title'],
