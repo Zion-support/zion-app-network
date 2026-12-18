@@ -4334,6 +4334,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual([h['id'] for h in target.find('h2') if h.get('id') == 'pedido-titulo'], ['pedido-titulo'])
 
+    def test_supplier_evidence_links_to_the_local_unconfirmed_cost_example(self):
+        html = (ROOT / "supplier-evidence.html").read_text(encoding="utf-8")
+        suffixes = {"en": "", "pt": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
+        anchor = "quote-cost-evidence-example"
+        for code, suffix in suffixes.items():
+            with self.subTest(locale=code):
+                lang = guides.UI[code]["lang"]
+                block = html.split(f'<section id="{code}" lang="{lang}">', 1)[1].split("</section>", 1)[0]
+                filename = f"field-quote-readiness-2026{suffix}.html"
+                href = f"/zion-app-network/{filename}#{anchor}"
+                self.assertEqual(len(Page(block).find("a")), 5)
+                self.assertEqual([a for a in Page(block).find("a") if a["href"].endswith("#" + anchor)],
+                                 [{"href": href, "hreflang": lang}])
+                target = Page((ROOT / filename).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], lang)
+                self.assertEqual([a.get("tabindex") for a in target.find("section") if a.get("id") == anchor], ["-1"])
+
     def test_datacenter_quote_example_separates_waiting_and_a_return_visit(self):
         model = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}

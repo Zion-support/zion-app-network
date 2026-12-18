@@ -4691,6 +4691,58 @@ class StartHereBrowserTests(unittest.TestCase):
                         "href", root + destination
                     )
 
+    def test_supplier_evidence_directory_opens_the_local_unconfirmed_cost_example(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        hub_path = GUIDE_ROOT + "supplier-evidence.html"
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page.route(ORIGIN + hub_path, lambda route: route.fulfill(
+            path=ROOT / "supplier-evidence.html", content_type="text/html; charset=utf-8"))
+        for lang, (suffix, _) in LOCALES.items():
+            code = lang[:2]
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            target_file = f"field-quote-readiness-2026{suffix}.html"
+            page.route(root + target_file, lambda route, *, name=target_file: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{hub_path}#{code}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(ORIGIN + hub_path + "#" + code)
+                    section = page.locator(f"section#{code}")
+                    expect(section).to_have_attribute("lang", lang)
+                    expect(section.locator("a")).to_have_count(5)
+                    target = GUIDE_ROOT + target_file + "#quote-cost-evidence-example"
+                    example = section.locator(f'a[href="{target}"]')
+                    expect(example).to_have_count(1)
+                    expect(example).to_have_attribute("hreflang", lang)
+                    label = example.inner_text()
+                    section.locator(f'[data-supplier-guidance-hub-link="{code}"] a').press("Tab")
+                    expect(example).to_be_focused()
+                    expect(example).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + target)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#quote-cost-evidence-example")).to_be_focused()
+                    heading = page.locator("#quote-cost-evidence-title")
+                    expect(heading).to_be_in_viewport()
+                    expect(heading).to_have_text(label)
+
     def test_directory_hero_opens_the_existing_task_choices_by_keyboard(self):
         import json
         from liquid import Environment
