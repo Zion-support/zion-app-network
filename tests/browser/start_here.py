@@ -4388,6 +4388,63 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(directory + "#service-planning-title")
                 expect(page.locator("#service-planning-title")).to_be_focused()
 
+    def test_construction_guide_returns_to_the_same_language_network_directory(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        env = Environment()
+        names = ("more_guides", "sectors", "practice_ui", "construction106")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text())
+        construction = env.from_string((ROOT / "_includes/construction106.html").read_text())
+        page.route(root + "construction106.css", lambda route: route.fulfill(
+            path=ROOT / "construction106.css", content_type="text/css"))
+        for lang in LOCALES:
+            code = lang[:2]
+            directory = f"directory-{code}.html"
+            guide_path = next(locale["hub"] for locale in data["construction106"]["locales"]
+                              if locale["key"] == code)
+            guide = guide_path.removeprefix(GUIDE_ROOT)
+            for name, template in ((directory, directory_layout), (guide, construction)):
+                meta = yaml.safe_load((ROOT / name).read_text(encoding="utf-8").split("---")[1])
+                rendered = template.render(page=meta, site={"data": data})
+                page.route(root + name, lambda route, *, rendered=rendered: route.fulfill(
+                    body=rendered, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1280, 800)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    target = f"{root}{directory}#more-guides"
+                    self.assertEqual(page.goto(target).status, 200)
+                    sections = page.locator("#more-guides")
+                    expect(sections).to_be_focused()
+                    entry = sections.locator(f'a[href="{guide_path}"]')
+                    group = sections.locator("details").filter(
+                        has=page.locator(f'a[href="{guide_path}"]'))
+                    group.locator("summary").press("Enter")
+                    expect(entry).to_be_visible()
+                    entry.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    expect(page.locator("header nav a[hreflang]")).to_have_count(5)
+                    expect(page.locator("main .grid article")).to_have_count(6)
+                    copy = data["construction106"]["pages"][code]
+                    directory_link = page.get_by_role("link", name=copy["labels"][3], exact=True)
+                    expect(directory_link).to_have_attribute("href", target.removeprefix(ORIGIN))
+                    expect(directory_link).to_have_attribute("hreflang", lang)
+                    page.get_by_role("link", name=copy["labels"][2], exact=True).press("Tab")
+                    expect(directory_link).to_be_focused()
+                    expect(directory_link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(sections).to_be_focused()
+                    expect(sections.get_by_role("heading", level=2)).to_be_in_viewport()
+
     def test_directory_catalog_entry_keeps_starting_point_on_language_switch(self):
         import json
         from liquid import Environment
