@@ -106,10 +106,10 @@
   back.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    history.replaceState(null, '', location.pathname + location.search);
-    showTarget();
-    form.scrollIntoView();
-    term.focus({preventScroll: true});
+    const search = new URL(location.href);
+    search.hash = form.id;
+    history.replaceState(history.state, '', search);
+    followFragment();
   });
   function followFragment() {
     const target = showTarget();
