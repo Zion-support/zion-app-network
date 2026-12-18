@@ -1279,10 +1279,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 expected = [resource[key] for resource in documents['resources'][:2]
                             for key in ('href', 'source')]
                 case_href = f'/zion-app-network/cases-{locale}.html#review'
-                self.assertEqual([a['href'] for a in page.find('a')], expected + [case_href])
-                self.assertEqual(page.find('a')[-1], {
-                    'href': case_href, 'hreflang': guides.UI[locale]['lang'],
-                })
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                filename = f'field-quote-readiness-2026{suffix}.html'
+                quote_href = f'/zion-app-network/{filename}#quote-deadline-conflict-title'
+                self.assertEqual([a['href'] for a in page.find('a')], expected + [case_href, quote_href])
+                self.assertEqual(page.find('a')[-2:], [
+                    {'href': case_href, 'hreflang': guides.UI[locale]['lang']},
+                    {'href': quote_href, 'hreflang': guides.UI[locale]['lang']},
+                ])
+                quote = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertIn({'id': 'quote-deadline-conflict-title', 'tabindex': '-1'}, quote.find('h2'))
         self.assertEqual(len(captions), len(guides.LOCALES))
 
     def test_legal_ops_separates_signature_status_from_version_evidence(self):
