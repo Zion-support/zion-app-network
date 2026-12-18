@@ -4559,6 +4559,63 @@ class StartHereBrowserTests(unittest.TestCase):
                     )
 
 
+    def test_shop_practice_language_switch_keeps_the_topic_menu_in_focus(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        asset = "assets/practice.js"
+        page.route(root + asset + "?v=topic-selector", lambda route: route.fulfill(
+            path=ROOT / asset, content_type="text/javascript"))
+        page.route(root + "assets/practice.css", lambda route: route.fulfill(
+            path=ROOT / "assets/practice.css", content_type="text/css"))
+        names = ("guide-ui", "field_calculators", "collection_index", "practice_ui",
+                 "practice_topics", "practice_cases", "practice_profiles", "project_topics", "reading_notes")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/practice.html").read_text(encoding="utf-8"))
+        for lang in LOCALES:
+            path = f"practice/shop-{lang[:2]}.html"
+            meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+            rendered = layout.render(page=meta, site={"data": data})
+            page.route(root + path, lambda route, *, rendered=rendered: route.fulfill(
+                body=rendered, content_type="text/html; charset=utf-8"))
+
+        languages = list(LOCALES)
+        for width, height in ((1280, 800), (390, 640)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, following in zip(languages, languages[1:] + languages[:1]):
+                with self.subTest(lang=lang, following=following, width=width):
+                    source = root + f"practice/shop-{lang[:2]}.html"
+                    target = root + f"practice/shop-{following[:2]}.html"
+                    page.goto("about:blank")
+                    page.goto(source)
+                    menu = page.locator("#topics")
+                    expect(page.locator(".languages").locator(f'a[hreflang="{following}"]')).to_have_attribute(
+                        "href", target)
+                    page.locator('.shortcuts a[href="#topics"]').press("Enter")
+                    expect(page).to_have_url(source + "#topics")
+                    expect(menu).to_be_focused()
+                    choice = page.locator(f'.languages a[hreflang="{following}"]')
+                    expect(choice).to_have_attribute("href", target + "#topics")
+                    choice.press("Enter")
+                    expect(page).to_have_url(target + "#topics")
+                    expect(page.locator("html")).to_have_attribute("lang", following)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", target)
+                    expect(menu).to_be_focused()
+                    expect(menu.locator("h2")).to_be_in_viewport()
+                    expect(menu.locator("h2")).to_have_text(data["practice_ui"][following[:2]]["choose"])
+                    expect(menu.locator("a")).to_have_count(10)
+                    expect(page.locator("#answered")).to_have_text("0")
+                    expect(page.locator("#points")).to_have_text("0")
+                    page.keyboard.press("Tab")
+                    expect(menu.locator("a").first).to_be_focused()
+                    page.locator('.shortcuts a.button[href="#batch63-sept27"]').press("Enter")
+                    expect(page.locator("#batch63-sept27")).to_be_focused()
+                    expect(page.locator(f'.languages a[hreflang="{lang}"]')).to_have_attribute(
+                        "href", source + "#batch63-sept27")
+
     def test_field_practice_opens_the_local_completion_report_by_keyboard(self):
         import json
         from liquid import Environment
