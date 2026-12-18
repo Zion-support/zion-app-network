@@ -341,6 +341,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s.get("tabindex") for s in target.find("section")
                                   if s.get("id") == "pilot-readiness-gap"], ["-1"])
 
+    def test_supplier_coverage_routes_to_the_local_field_quote_example(self):
+        html = (ROOT / "supplier-coverage.html").read_text(encoding="utf-8")
+        page = Page(html)
+        self.assertFalse(page.find("form"))
+        self.assertEqual([a.get("href") for a in page.find("a") if "supplier-quote-" in a.get("href", "")],
+                         ["/apps/supplier-quote-evidence-workbench.html"])
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = {"en": "", "pt": "-pt-br"}.get(locale, f"-{locale}")
+                guide = f"field-quote-readiness-2026{suffix}.html"
+                block = html.split(f'<section id="{locale}"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(f'lang="{lang}" class="card" tabindex="-1" '
+                              f'aria-labelledby="supplier-coverage-{locale}"', block)
+                self.assertIn('data-coverage-comparison', block)
+                self.assertIn('500', block)
+                self.assertIn('620', block)
+                self.assertEqual(Page(block).find("a")[0], {
+                    "href": f"/zion-app-network/{guide}#quote-cost-evidence-example",
+                    "hreflang": lang,
+                    "data-coverage-field-quote": None,
+                })
+                destination = Page((ROOT / guide).read_text(encoding="utf-8"))
+                self.assertEqual(destination.find("html")[0]["lang"], lang)
+                self.assertEqual([s.get("tabindex") for s in destination.find("section")
+                                  if s.get("id") == "quote-cost-evidence-example"], ["-1"])
+
     def test_localization_hub_routes_to_matching_published_directory_languages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-multilingual-localization-2026"
