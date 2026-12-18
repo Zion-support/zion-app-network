@@ -5390,5 +5390,67 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(target)
 
 
+    def test_campaign_concept_has_no_unavailable_launch_and_returns_to_local_directory(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        labels = {
+            "en": ("📋 Campaign planning and content", "Return to the app directory"),
+            "pt": ("📋 Planejamento de campanha e conteúdo", "Voltar ao diretório de apps"),
+            "es": ("📋 Planificación de campaña y contenido", "Volver al directorio de apps"),
+            "fr": ("📋 Planification de campagne et contenu", "Revenir au répertoire des applications"),
+            "de": ("📋 Kampagnen- und Inhaltsplanung", "Zum App-Verzeichnis zurückkehren"),
+        }
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else "-" + code
+            guide = f"app-network-ai-marketing-campaign-2026{suffix}.html"
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    destination = root + directory + "#more-guides"
+                    self.assertEqual(page.goto(destination).status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    expect(page.locator('link[rel="alternate"]')).to_have_count(5)
+                    expect(page.locator("main [data-campaign-concept]")).to_be_visible()
+                    expect(page.get_by_role("heading", name=labels[code][0], exact=True)).to_be_visible()
+                    expect(page.locator("section .card h3")).to_have_count(6)
+                    expect(page.locator("section .card a")).to_have_count(0)
+                    expect(page.locator('a[href$="/SPOTLIGHT-ai-marketing-campaign-2026.md"]')).to_have_attribute("hreflang", "en")
+                    expect(page.locator('a[href$="/APPS_INDEX-BATCH129-MARKETING.md"]')).to_have_attribute("hreflang", "en")
+                    back = page.get_by_role("link", name=labels[code][1], exact=True)
+                    expect(back).to_have_attribute("href", destination.removeprefix(ORIGIN))
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.locator(".disc a.cta.green").press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(destination)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#more-guides")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

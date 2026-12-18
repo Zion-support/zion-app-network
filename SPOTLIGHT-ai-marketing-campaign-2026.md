@@ -1,9 +1,9 @@
 # Spotlight Cluster — AI Marketing Campaign Agent — Batch 129
 
-**Status:** Published (5-language HTML) + repo (`zion-ai-marketing-campaign`).  
+**Status:** Concept documented in five languages. This page does not verify availability of a standalone campaign app.  
 **Owner:** ContentPublisher + Partnerships
 
-## Apps in this cluster (6)
+## Proposed roles (6)
 
 1. 📋 **Campaign Lead Agent** — takes a goal (product launch, lead gen, brand awareness) and plans the campaign across channels with a human approval gate.
 2. ✍️ **Content Generation Agent** — drafts blog posts, landing pages, social posts, and email copy in Zion's brand voice across the 5-language network.
@@ -12,10 +12,9 @@
 5. 📱 **Social Media Agent** — planning, copy generation, scheduling across LinkedIn, X, Instagram, with performance monitoring.
 6. 📊 **Competitive Monitoring Agent** — tracks rival launches, pricing, content; flags patterns in a weekly brief.
 
-## Discovery & pitch
+## Review before publishing
 
-- Free Discovery questionnaire → AI Marketing hub → your campaign: planned, drafted, translated, scheduled, approved → published.
-- Pitch: "We plan, draft, translate, and schedule your next campaign in your brand voice — across all channels, in all five languages, in days not weeks."
+Use a fictional brief to assign a reviewer and agree which drafts require approval before anyone publishes. The concept pages do not schedule or publish campaigns.
 
 ---
 
