@@ -10,9 +10,9 @@ Three maintained resource families, fifteen website editions: two local browser 
 
 | Resource | Actual capability | Entry |
 |---|---|---|
-| SQL Query Explainer | Local clause-pattern recognition and general hints; no database connection or query execution. | [Open](https://ziontechgroup.com/sql-query-explainer/) |
-| Technician Scheduling Preparation | Human-owned planning information; no routing, calendar integration, reservation or dispatch. | [Open](https://ziontechgroup.com/technician-scheduler-ai/) |
-| Agent Observability Scorecard | Twenty self-reported controls; no system inspection, agent instrumentation or live monitoring. | [Open](https://ziontechgroup.com/zion-agent-observability/) |
+| SQL Query Explainer | Local clause-pattern recognition and general hints; no database connection or query execution. | [Open the SQL explainer](https://ziontechgroup.com/sql-query-explainer/) |
+| Technician Scheduling Preparation | Human-owned planning information; no routing, calendar integration, reservation or dispatch. | [Open the scheduling guide](https://ziontechgroup.com/technician-scheduler-ai/) |
+| Agent Observability Scorecard | Twenty self-reported controls; no system inspection, agent instrumentation or live monitoring. | [Open the observability scorecard](https://ziontechgroup.com/zion-agent-observability/) |
 
 **Bounded example:** inspect fictional `SELECT DISTINCT name FROM demo;` and review recognized clauses yourself. Five checked controls out of twenty produce 25%, an illustrative level based only on self-report, not audited maturity. Record one human owner and review date; technician booking still requires separate written authorization. Do not paste private SQL, credentials or client records. No inputs are uploaded, no email is sent and no order is created.
 
@@ -28,9 +28,9 @@ Três famílias de recursos mantidos, quinze edições no site: duas ferramentas
 
 | Recurso | Capacidade real | Entrada |
 |---|---|---|
-| Explicador de consultas SQL | Reconhecimento local de padrões e dicas gerais; sem conexão com banco ou execução de consultas. | [Abrir](https://ziontechgroup.com/pt/sql-query-explainer/) |
-| Preparação da agenda de técnicos | Informação de planejamento com responsável humano; sem rotas, integração de calendário, reserva ou despacho. | [Abrir](https://ziontechgroup.com/pt/technician-scheduler-ai/) |
-| Checklist de observabilidade de agentes | Vinte controles autodeclarados; sem inspeção de sistemas, instrumentação de agentes ou monitoramento ativo. | [Abrir](https://ziontechgroup.com/pt/zion-agent-observability/) |
+| Explicador de consultas SQL | Reconhecimento local de padrões e dicas gerais; sem conexão com banco ou execução de consultas. | [Abrir o explicador de SQL](https://ziontechgroup.com/pt/sql-query-explainer/) |
+| Preparação da agenda de técnicos | Informação de planejamento com responsável humano; sem rotas, integração de calendário, reserva ou despacho. | [Abrir o guia de agenda](https://ziontechgroup.com/pt/technician-scheduler-ai/) |
+| Checklist de observabilidade de agentes | Vinte controles autodeclarados; sem inspeção de sistemas, instrumentação de agentes ou monitoramento ativo. | [Abrir o checklist de observabilidade](https://ziontechgroup.com/pt/zion-agent-observability/) |
 
 **Exemplo limitado:** confira o SQL fictício `SELECT DISTINCT name FROM demo;` e revise as cláusulas reconhecidas pessoalmente. Cinco controles marcados em vinte produzem 25%, um nível ilustrativo baseado só na autodeclaração, não maturidade auditada. Registre um responsável e data de revisão; reserva de técnico exige autorização escrita separada. Não cole SQL privado, credenciais ou registros de clientes. Nenhuma entrada é enviada, nenhum e-mail ou pedido é criado.
 
@@ -46,9 +46,9 @@ Tres familias de recursos mantenidos, quince ediciones del sitio: dos herramient
 
 | Recurso | Capacidad real | Entrada |
 |---|---|---|
-| Explicador de consultas SQL | Reconocimiento local de patrones y sugerencias generales; sin conexión a bases de datos ni ejecución de consultas. | [Abrir](https://ziontechgroup.com/es/sql-query-explainer/) |
-| Preparación de la agenda de técnicos | Información de planificación con responsable humano; sin rutas, integración de calendario, reserva ni movilización. | [Abrir](https://ziontechgroup.com/es/technician-scheduler-ai/) |
-| Lista de observabilidad de agentes | Veinte controles autodeclarados; sin inspección de sistemas, instrumentación de agentes ni supervisión activa. | [Abrir](https://ziontechgroup.com/es/zion-agent-observability/) |
+| Explicador de consultas SQL | Reconocimiento local de patrones y sugerencias generales; sin conexión a bases de datos ni ejecución de consultas. | [Abrir el explicador de SQL](https://ziontechgroup.com/es/sql-query-explainer/) |
+| Preparación de la agenda de técnicos | Información de planificación con responsable humano; sin rutas, integración de calendario, reserva ni movilización. | [Abrir la guía de planificación de visitas](https://ziontechgroup.com/es/technician-scheduler-ai/) |
+| Lista de observabilidad de agentes | Veinte controles autodeclarados; sin inspección de sistemas, instrumentación de agentes ni supervisión activa. | [Abrir la lista de observabilidad](https://ziontechgroup.com/es/zion-agent-observability/) |
 
 **Ejemplo limitado:** revise el SQL ficticio `SELECT DISTINCT name FROM demo;` y compruebe personalmente las cláusulas reconocidas. Cinco controles marcados de veinte producen 25%, un nivel ilustrativo basado solo en declaraciones, no madurez auditada. Registre un responsable y fecha de revisión; reservar técnicos exige autorización escrita separada. No pegue SQL privado, credenciales ni registros de clientes. No se cargan entradas ni se envían correos o crean pedidos.
 
@@ -64,9 +64,9 @@ Trois familles de ressources maintenues, quinze éditions du site : deux outils 
 
 | Ressource | Capacité réelle | Accès |
 |---|---|---|
-| Explication de requêtes SQL | Reconnaissance locale de motifs et conseils généraux ; aucune connexion à une base ni exécution de requête. | [Ouvrir](https://ziontechgroup.com/fr/sql-query-explainer/) |
-| Préparation du planning des techniciens | Informations sous responsabilité humaine ; aucun routage, calendrier connecté, réservation ou déplacement déclenché. | [Ouvrir](https://ziontechgroup.com/fr/technician-scheduler-ai/) |
-| Liste de contrôle de l’observabilité des agents | Vingt contrôles autodéclarés ; aucune inspection de système, instrumentation d’agent ou surveillance active. | [Ouvrir](https://ziontechgroup.com/fr/zion-agent-observability/) |
+| Explication de requêtes SQL | Reconnaissance locale de motifs et conseils généraux ; aucune connexion à une base ni exécution de requête. | [Ouvrir l’explicateur de requêtes SQL](https://ziontechgroup.com/fr/sql-query-explainer/) |
+| Préparation du planning des techniciens | Informations sous responsabilité humaine ; aucun routage, calendrier connecté, réservation ou déplacement déclenché. | [Ouvrir le guide de planification des visites](https://ziontechgroup.com/fr/technician-scheduler-ai/) |
+| Liste de contrôle de l’observabilité des agents | Vingt contrôles autodéclarés ; aucune inspection de système, instrumentation d’agent ou surveillance active. | [Ouvrir la grille d’observabilité](https://ziontechgroup.com/fr/zion-agent-observability/) |
 
 **Exemple limité :** examinez le SQL fictif `SELECT DISTINCT name FROM demo;` et vérifiez vous-même les clauses reconnues. Cinq contrôles cochés sur vingt donnent 25 %, un niveau indicatif fondé uniquement sur la déclaration, pas une maturité auditée. Consignez responsable et date de revue ; réserver un technicien exige une autorisation écrite séparée. Ne collez ni SQL privé, identifiants ni dossiers clients. Aucune saisie n’est téléversée, aucun courriel envoyé ou achat créé.
 
@@ -82,9 +82,9 @@ Drei gepflegte Ressourcenfamilien, fünfzehn Website-Ausgaben: zwei lokale Werkz
 
 | Ressource | Tatsächliche Funktion | Einstieg |
 |---|---|---|
-| SQL-Abfragen erklären | Lokale Mustererkennung und allgemeine Hinweise; keine Datenbankverbindung oder Abfrageausführung. | [Öffnen](https://ziontechgroup.com/de/sql-query-explainer/) |
-| Vorbereitung der Technikerplanung | Informationen unter menschlicher Verantwortung; keine Routenplanung, Kalenderverbindung, Reservierung oder Einsatzfreigabe. | [Öffnen](https://ziontechgroup.com/de/technician-scheduler-ai/) |
-| Checkliste zur Agentenbeobachtbarkeit | Zwanzig selbst angegebene Kontrollen; keine Systemprüfung, Agenteninstrumentierung oder aktive Überwachung. | [Öffnen](https://ziontechgroup.com/de/zion-agent-observability/) |
+| SQL-Abfragen erklären | Lokale Mustererkennung und allgemeine Hinweise; keine Datenbankverbindung oder Abfrageausführung. | [SQL-Erklärtool öffnen](https://ziontechgroup.com/de/sql-query-explainer/) |
+| Vorbereitung der Technikerplanung | Informationen unter menschlicher Verantwortung; keine Routenplanung, Kalenderverbindung, Reservierung oder Einsatzfreigabe. | [Leitfaden zur Terminplanung öffnen](https://ziontechgroup.com/de/technician-scheduler-ai/) |
+| Checkliste zur Agentenbeobachtbarkeit | Zwanzig selbst angegebene Kontrollen; keine Systemprüfung, Agenteninstrumentierung oder aktive Überwachung. | [Checkliste für Beobachtbarkeit öffnen](https://ziontechgroup.com/de/zion-agent-observability/) |
 
 **Begrenztes Beispiel:** prüfen Sie das erfundene SQL `SELECT DISTINCT name FROM demo;` und kontrollieren Sie erkannte Klauseln selbst. Fünf markierte Kontrollen von zwanzig ergeben 25 %, eine beispielhafte Stufe allein aus Selbstauskunft, keine geprüfte Reife. Dokumentieren Sie Verantwortlichen und Prüftermin; Technikerreservierungen erfordern gesonderte schriftliche Freigabe. Keine privaten SQL-Abfragen, Zugangsdaten oder Kundendaten einfügen. Es werden keine Eingaben hochgeladen, E-Mails versendet oder Bestellungen erstellt.
 

@@ -5330,6 +5330,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(f"](https://ziontechgroup.com/{code}/)", section)
                 self.assertNotIn("](https://ziontechgroup.com/)", section)
 
+                prefix = "" if code == "en" else code + "/"
+                destinations = [f"https://ziontechgroup.com/{prefix}{slug}/" for slug in (
+                    "sql-query-explainer", "technician-scheduler-ai", "zion-agent-observability")]
+                labels = {
+                    "en": ["Open the SQL explainer","Open the scheduling guide","Open the observability scorecard"],
+                    "pt": ["Abrir o explicador de SQL","Abrir o guia de agenda","Abrir o checklist de observabilidade"],
+                    "es": ["Abrir el explicador de SQL","Abrir la guía de planificación de visitas","Abrir la lista de observabilidad"],
+                    "fr": ["Ouvrir l’explicateur de requêtes SQL","Ouvrir le guide de planification des visites","Ouvrir la grille d’observabilité"],
+                    "de": ["SQL-Erklärtool öffnen","Leitfaden zur Terminplanung öffnen","Checkliste für Beobachtbarkeit öffnen"],
+                }[code]
+                table_links = re.findall(r"\| \[([^\]]+)\]\((https://[^)]+)\) \|", section)
+                self.assertEqual(table_links, list(zip(labels, destinations)))
+                self.assertEqual(len({label for label, _ in table_links}), 3)
+
 
     def test_data_analytics_showcase_navigation_labels_match_locale(self):
         expected = {
