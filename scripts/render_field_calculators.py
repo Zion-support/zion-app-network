@@ -208,6 +208,7 @@ def render(model, code):
     related = BASE + other['guide'] + ('' if code == 'en' else '-' + code) + '.html'
     returns = return_check(code) + '\n' if model == 'stock' else ''
     shortcut = anchor(path('stock',code)+'#returns', RETURNS[code]['title'])
+    calculator_focus = ' tabindex="-1"' if model == 'stock' else ''
     return f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -230,7 +231,7 @@ def render(model, code):
 <nav class="modes" aria-label="{escape(ui['title'])}">{links}</nav>
 <section class="hero"><p class="eyebrow">{escape(row['titles'][code])}</p>
 <h1>{title}</h1><p class="lead">{intro}</p></section>
-<section class="workbench" id="calculator" aria-label="{escape(ui['title'])}">
+<section class="workbench" id="calculator"{calculator_focus} aria-label="{escape(ui['title'])}">
 <div class="sample"{line_example_attrs}><h2>{escape(guide['example'])}</h2><p>{escape(case['example'])}</p>{line_evidence(code) + line_case_return(code) if model == 'line' else team_coverage_context(code) if model == 'team' else ''}</div>
 <div class="controls" hidden data-calculator="{model}">
 <h2>{escape(ui['try'])}</h2>

@@ -98,6 +98,11 @@
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
             "label": "Back to the equipment and scope checklist"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03.html#calculator",
+            "label": "Return to the stock calculator",
+            "note": "The calculator reopens with the sample values."
           }
         },
         {
@@ -301,6 +306,11 @@
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
             "label": "Voltar ao checklist de equipamento e escopo"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03-pt.html#calculator",
+            "label": "Voltar ao simulador de estoque",
+            "note": "O simulador reabre com os valores iniciais do exemplo."
           }
         },
         {
@@ -504,6 +514,11 @@
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
             "label": "Volver a la lista de verificación del equipo y el alcance"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03-es.html#calculator",
+            "label": "Volver al simulador de existencias",
+            "note": "El simulador se abre de nuevo con los valores iniciales del ejemplo."
           }
         },
         {
@@ -707,6 +722,11 @@
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
             "label": "Revenir à la liste de vérification du matériel et du périmètre"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03-fr.html#calculator",
+            "label": "Revenir au simulateur de stock",
+            "note": "Le simulateur s’ouvre avec les valeurs initiales de l’exemple."
           }
         },
         {
@@ -910,6 +930,11 @@
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
             "label": "Zur Checkliste für Geräte und Leistungsumfang zurück"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03-de.html#calculator",
+            "label": "Zurück zum Bestandsrechner",
+            "note": "Der Rechner öffnet sich wieder mit den Ausgangswerten des Beispiels."
           }
         },
         {
