@@ -4928,9 +4928,10 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([a.get('tabindex') for a in p.find('section')
                                       if a.get('id') in {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'}],
                                      ['-1', '-1', '-1'])
-                elif model['id'] in {'storage-maintenance', 'reliability-sre', 'service-request', 'legal-ops', 'form-builder-planning'}:
+                elif model['id'] in {'storage-maintenance', 'reliability-sre', 'service-request', 'legal-ops', 'form-builder-planning', 'people-energy'}:
                     fragment, version = {
                         'storage-maintenance': ('client-review', 'storage-review'),
+                        'people-energy': ('people-planning', 'people-planning'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
                         'service-request': ('review-handoff', 'service-request'),
                         'legal-ops': ('documents', 'legal-review-sections'),
