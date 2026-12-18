@@ -1570,6 +1570,58 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#acceptance-pending-example")).to_be_focused()
 
+    def test_people_planning_language_picker_keeps_the_local_section(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        asset = "preserve-field-guide-fragments-v2.js"
+        page.route(root + "assets/" + asset + "?v=people-planning",
+                   lambda route: route.fulfill(path=ROOT / "assets" / asset,
+                                               content_type="text/javascript"))
+        page.route(root + "assets/network-guides.css",
+                   lambda route: route.fulfill(path=ROOT / "assets/network-guides.css",
+                                               content_type="text/css"))
+        names = {}
+        for locale, (suffix, _) in LOCALES.items():
+            guide = f"app-network-batch78-oct04{suffix}.html"
+            catalog = f"catalog-navigation{suffix}.html"
+            names[locale] = (guide, catalog)
+            for name in (guide, catalog):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+
+        order = ["pt-BR", "es", "fr", "de", "en"]
+        for width, height in ((1366, 768), (390, 640)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, following in zip(order, order[1:] + order[:1]):
+                with self.subTest(locale=locale, next_locale=following, width=width):
+                    guide, catalog = names[locale]
+                    destination = names[following][0]
+                    page.goto("about:blank")
+                    page.goto(root + catalog + f"#operational-planning-{locale[:2]}")
+                    source = page.locator(f'a[href$="{guide}#people-planning"]')
+                    expect(source).to_have_count(1)
+                    source.press("Enter")
+                    expect(page).to_have_url(root + guide + "#people-planning")
+                    expect(page.locator("#people-planning")).to_be_focused()
+                    choice = page.locator(f'nav.languages a[lang="{following}"]')
+                    expect(choice).to_have_attribute("href", GUIDE_ROOT + destination + "#people-planning")
+                    choice.press("Enter")
+                    expect(page.locator("html")).to_have_attribute("lang", following)
+                    expect(page).to_have_url(root + destination + "#people-planning")
+                    section = page.locator("#people-planning")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href",
+                                                                                  root + destination)
+                    page.keyboard.press("Tab")
+                    expect(section.get_by_role("link").first).to_be_focused()
+                    reset = page.locator('.guide-contents a[href="#energy-water"]')
+                    reset.press("Enter")
+                    prior = page.locator(f'nav.languages a[lang="{locale}"]')
+                    expect(prior).to_have_attribute("href", GUIDE_ROOT + guide)
+                    prior.press("Enter")
+                    expect(page).to_have_url(root + guide)
+
     def test_storage_client_review_links_to_local_load_evidence_and_back_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
