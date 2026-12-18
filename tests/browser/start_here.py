@@ -1385,27 +1385,37 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", other)
                     expect(page.locator("#" + anchor)).to_be_focused()
 
-    def test_conflicting_quote_deadlines_open_the_local_source_review_at_390px(self):
+    def test_conflicting_quote_deadlines_and_local_source_review_round_trip(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         base = ORIGIN + GUIDE_ROOT
-        for locale, (suffix, _) in LOCALES.items():
-            with self.subTest(locale=locale):
-                quote = f"field-quote-readiness-2026{suffix}.html"
-                documents = f"app-network-batch80-oct05{suffix}.html"
-                page.route(base + documents, lambda route, *, path=ROOT / documents:
-                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
-                self.assertEqual(page.goto(base + quote + "#quote-deadline-conflict-title").status, 200)
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#quote-deadline-conflict-title")).to_be_focused()
-                example = page.locator('section[aria-labelledby="quote-deadline-conflict-title"]')
-                link = example.locator(f'a[href="{documents}#documents"]')
-                expect(link).to_have_count(1)
-                expect(link).to_have_attribute("hreflang", locale)
-                link.press("Enter")
-                expect(page).to_have_url(base + documents + "#documents")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#documents")).to_be_focused()
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(locale=locale, width=width):
+                    quote = f"field-quote-readiness-2026{suffix}.html"
+                    documents = f"app-network-batch80-oct05{suffix}.html"
+                    page.route(base + documents, lambda route, *, path=ROOT / documents:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    deadline = "#quote-deadline-conflict-title"
+                    self.assertEqual(page.goto(base + quote + deadline).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(deadline)).to_be_focused()
+                    example = page.locator('section[aria-labelledby="quote-deadline-conflict-title"]')
+                    link = example.locator(f'a[href="{documents}#documents"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.press("Enter")
+                    expect(page).to_have_url(base + documents + "#documents")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#documents")).to_be_focused()
+                    back = page.locator(f'#documents a[href="{GUIDE_ROOT}{quote}{deadline}"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    back.press("Enter")
+                    expect(page).to_have_url(base + quote + deadline)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(deadline)).to_be_focused()
+                    expect(page.locator(deadline)).to_be_in_viewport()
 
     def test_quote_release_opens_the_scope_change_example_at_390px(self):
         page = self.page
