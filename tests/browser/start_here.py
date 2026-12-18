@@ -1112,6 +1112,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 other = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{lang}"]')
                 expect(other).to_have_attribute("href", current)
 
+    def test_written_field_request_language_switch_keeps_the_template_in_view_at_390px(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=field-written-request",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        readers = {lang: f"field-documentation-readiness{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        page.goto(root + "app-network-operations-evidence-checklist-2026-pt-br.html#before-closure")
+        page.locator(f'a[href$="{readers["pt-BR"]}#pedido-titulo"]').press("Enter")
+        expect(page).to_have_url(root + readers["pt-BR"] + "#pedido-titulo")
+        chain = ("pt-BR", "en", "es", "fr", "de", "pt-BR")
+        for source, destination in zip(chain, chain[1:]):
+            with self.subTest(source=source, destination=destination):
+                expect(page.locator("#pedido-titulo")).to_be_focused()
+                expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+                for lang, filename in readers.items():
+                    link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{lang}"]')
+                    expect(link).to_have_attribute("href", filename + "#pedido-titulo")
+                page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]').press("Enter")
+                expect(page).to_have_url(root + readers[destination] + "#pedido-titulo")
+                expect(page.locator("html")).to_have_attribute("lang", destination)
+                expect(page.locator("link[rel=canonical]")).to_have_attribute("href", root + readers[destination])
+                expect(page.locator("#pedido-titulo")).to_be_focused()
+        page.goto(root + readers["pt-BR"] + "#preparar")
+        expect(page.locator('nav[data-field-guide-fragment] a[hreflang="en"]')).to_have_attribute(
+            "href", readers["en"])
+
     def test_delay_simulator_and_handoff_round_trip_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
@@ -1147,7 +1176,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         base = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(base + helper + "?v=field-report-handoff", lambda route:
+        page.route(base + helper + "?v=field-written-request", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         locales = list(LOCALES)
         for index, (locale, (suffix, _)) in enumerate(LOCALES.items()):
