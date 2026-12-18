@@ -15,7 +15,7 @@ function finder(locale, { query = '', hash = cardAnchor } = {}) {
   const history = { state: {}, replaceState(_, title, url) { location.href = new URL(url, location.href).href; } };
   const languageLinks = Object.keys(locales).map(code => new URL(prefix + 'projects-' + code + '.html'));
   const events = new Map(), windowEvents = new Map();
-  let scrolled = 0, focusCalls = 0, summaryFocusCalls = 0;
+  let scrolled = 0, focusCalls = 0, searchFocusCalls = 0, summaryFocusCalls = 0;
   const term = { value: '', focus() { focusCalls++; } };
   const controls = Object.fromEntries(['local', 'samples', 'labs', 'briefs'].map(id => [id, { id, checked: false }]));
   const reset = { addEventListener(name, fn) { events.set('reset:' + name, fn); } };
@@ -30,6 +30,10 @@ function finder(locale, { query = '', hash = cardAnchor } = {}) {
       return controls[sel.slice(1)];
     },
     scrollIntoView() { scrolled++; },
+    focus(options) {
+      assert.equal(options.preventScroll, true);
+      searchFocusCalls++;
+    },
     addEventListener(name, fn) { events.set(name, fn); },
   };
   const originLink = { href: 'https://ziontechgroup.com/', hash: '' };
@@ -81,6 +85,7 @@ function finder(locale, { query = '', hash = cardAnchor } = {}) {
     navigateHash(hash) { location.hash = hash; windowEvents.get('hashchange')(); },
     scrolled: () => scrolled,
     focusCalls: () => focusCalls,
+    searchFocusCalls: () => searchFocusCalls,
     summaryFocusCalls: () => summaryFocusCalls,
   };
 }
@@ -139,6 +144,7 @@ test('real fragment navigation still scrolls and opens shared examples', () => {
 test('the homepage search fragment survives across all locales without sharing the search term', () => {
   for (const locale of Object.keys(locales)) {
     const p = finder(locale, { query: '?labs=1', hash: '#search' });
+    assert.equal(p.searchFocusCalls(), 1);
     assert.ok(p.languageLinks.every(a => a.hash === '#search' && a.search === '?labs=1'));
     assert.ok(p.scrolled() > 0);
     const before = p.scrolled();
@@ -147,6 +153,7 @@ test('the homepage search fragment survives across all locales without sharing t
     assert.ok(p.languageLinks.every(a => a.hash === '#search' && a.search === '?labs=1'));
     assert.equal(p.scrolled(), before);
     assert.equal(p.focusCalls(), 0);
+    assert.equal(p.searchFocusCalls(), 1);
     p.navigateHash('#unrecognized');
     assert.ok(p.languageLinks.every(a => a.hash === ''));
   }
