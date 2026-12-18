@@ -1157,6 +1157,73 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(page.locator("#find")).to_be_focused()
 
+    def test_simulator_return_keeps_finder_in_the_local_simulators_at_mobile_and_desktop(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        slug = "ai-capacity-planner"
+        names = ("guide-ui", "scenarios", "finder_copy", "field_calculators", "project_map",
+                 "collection_index", "project_topics", "project_search_labels", "project_briefs",
+                 "guide-catalog-navigation")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        env = Environment()
+        finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
+        scenario_layout = env.from_string((ROOT / "_layouts/scenario.html").read_text(encoding="utf-8"))
+        for selector, asset, kind in (
+            ("project-finder.js?v=finder-search-return", "project-finder.js", "text/javascript"),
+            ("project-finder.css?v=search-focus-1", "project-finder.css", "text/css"),
+            ("scenario.js", "scenario.js", "text/javascript"),
+            ("scenario.css", "scenario.css", "text/css"),
+        ):
+            page.route(root + "assets/" + selector,
+                       lambda route, *, asset=asset, kind=kind: route.fulfill(
+                           path=ROOT / "assets" / asset, content_type=kind))
+
+        for lang in LOCALES:
+            code = lang[:2]
+            finder = f"projects-{code}.html"
+            lab = f"lab/{code}/{slug}.html"
+            for filename, layout in ((finder, finder_layout), (lab, scenario_layout)):
+                meta = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+                html = layout.render(page=meta, site={"data": data})
+                query = "?labs=1" if filename == finder else ""
+                page.route(root + filename + query, lambda route, *, html=html: route.fulfill(
+                    body=html, content_type="text/html; charset=utf-8"))
+            finder_url = root + finder + "?labs=1"
+            result = page.locator(f"#p-{slug}")
+            launch = result.locator(f'h2 a[href="{GUIDE_ROOT}{lab}"]')
+            label = data["scenarios"]["ui"][code]["finder_return"]
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    page.goto(finder_url + "#search")
+                    expect(page.locator("#search")).to_be_focused()
+                    expect(page.locator("#labs")).to_be_checked()
+                    expect(page.locator("#projects article:visible")).to_have_count(24)
+                    for region in ("header", "footer"):
+                        launch.press("Enter")
+                        expect(page).to_have_url(root + lab)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator("form .metrics strong").first).to_have_text("98")
+                        expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + lab)
+                        back = page.locator(region).get_by_role("link", name=label, exact=True)
+                        expect(back).to_have_count(1)
+                        expect(back).to_have_attribute("href", GUIDE_ROOT + finder + f"?labs=1#p-{slug}")
+                        back.press("Enter")
+                        expect(page).to_have_url(finder_url + f"#p-{slug}")
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator("#labs")).to_be_checked()
+                        expect(page.locator("#find")).to_have_value("")
+                        expect(page.locator("#projects article:visible")).to_have_count(24)
+                        expect(result).to_be_focused()
+                        expect(result.locator("h2")).to_be_in_viewport()
+                        page.keyboard.press("Tab")
+                        expect(launch).to_be_focused()
+
     def test_finder_homepage_example_opens_and_focuses_summary_across_languages(self):
         import json
         from liquid import Environment
