@@ -852,7 +852,34 @@
       "number": 38,
       "prev": "ai-email-classifier",
       "next": "ai-audio-transcriber",
-      "path": "voice"
+      "path": "voice",
+      "releaseHandoff": {
+        "en": {
+          "note": "A fluent product translation can still contain the wrong size, unit, or product code. Check those details against the original before publishing.",
+          "href": "/zion-app-network/practice/shop-en.html#batch66-sept27",
+          "label": "Practise reviewing a translated product page"
+        },
+        "pt": {
+          "note": "Mesmo com um texto fluente, a tradução pode trazer medida, unidade ou código de produto incorreto. Confira esses dados no original antes de publicar.",
+          "href": "/zion-app-network/practice/shop-pt.html#batch66-sept27",
+          "label": "Pratique a revisão de uma página de produto traduzida"
+        },
+        "es": {
+          "note": "Una traducción fluida puede contener una medida, unidad o código de producto incorrecto. Comprueba esos datos en el original antes de publicar.",
+          "href": "/zion-app-network/practice/shop-es.html#batch66-sept27",
+          "label": "Practica la revisión de una ficha de producto traducida"
+        },
+        "fr": {
+          "note": "Même fluide, la traduction d’une fiche peut comporter une dimension, une unité ou un code produit erroné. Vérifiez ces données dans l’original avant de publier.",
+          "href": "/zion-app-network/practice/shop-fr.html#batch66-sept27",
+          "label": "S’exercer à relire une fiche produit traduite"
+        },
+        "de": {
+          "note": "Auch eine flüssige Übersetzung kann falsche Maße, Einheiten oder Produktcodes enthalten. Prüfen Sie diese Angaben vor der Veröffentlichung am Original.",
+          "href": "/zion-app-network/practice/shop-de.html#batch66-sept27",
+          "label": "Eine übersetzte Produktseite prüfen"
+        }
+      }
     },
     "ai-audio-transcriber": {
       "titles": {
