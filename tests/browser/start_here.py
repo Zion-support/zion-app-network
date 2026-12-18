@@ -1980,6 +1980,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.goto(ORIGIN + ("/" if lang == "en" else f"/{code}/"))
                     page.get_by_role("link", name=link_text[lang], exact=True).press("Enter")
                     expect(page).to_have_url(root + f"brief/{code}/{summary_slug}.html#task-example")
+                    expect(page.locator("#task-example")).to_be_focused()
                     expect(page.locator("#task-example [aria-current=step]")).to_have_count(1)
                     expect(page.locator(f'#task-example a[href$="cases-{code}.html#reports"]')).to_have_count(1)
                     link = page.locator(selector)
@@ -1993,6 +1994,21 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.locator("#representative-test")).to_be_focused()
                     expect(page.locator("#representative-test-title")).to_be_in_viewport()
+                    section = page.locator("#representative-test")
+                    expect(section.locator(f'a[href$="cases-{code}.html#reports"]')).to_have_count(1)
+                    back = section.locator(
+                        f'a.representative-test-s7-summary[href="{GUIDE_ROOT}brief/{code}/{summary_slug}.html#task-example"]')
+                    expect(back).to_have_attribute("hreflang", lang)
+                    expect(back).to_contain_text("S7")
+                    self.activate_focused_link_with_tab(back, max_tabs=section.locator("a[href]").count())
+                    result = root + f"brief/{code}/{summary_slug}.html"
+                    expect(page).to_have_url(result + "#task-example")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", result)
+                    expect(page.locator("#task-example")).to_be_focused()
+                    expect(page.locator("#case-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(page.locator(f'#task-example a[href$="cases-{code}.html#reports"]')).to_be_focused()
 
     def test_calibration_intake_keeps_unspecified_instrument_evidence_pending_at_390px(self):
         page = self.page
