@@ -358,6 +358,40 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#prepare-quote")).to_be_focused()
                 expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
 
+    def test_catalog_reliability_examples_round_trip_with_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        target = "#operations-worked-examples"
+        for locale, (suffix, _) in LOCALES.items():
+            catalog = f"catalog-navigation{suffix}.html"
+            guide = f"app-network-operations-reliability-2026{suffix}.html"
+            for filename in (catalog, guide):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            lane = "#operational-planning-" + locale.split("-")[0]
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + catalog).status, 200)
+                    contents = page.locator(f'.guide-contents a[href="{lane}"]')
+                    contents.press("Enter")
+                    expect(page.locator(lane)).to_be_focused()
+                    forward = page.locator(f'{lane} a[href="{GUIDE_ROOT}{guide}{target}"]')
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    forward.press("Enter")
+                    expect(page).to_have_url(root + guide + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(target)).to_be_focused()
+                    expect(page.locator(target + "-title")).to_be_in_viewport()
+                    expect(page.locator(f'{target} ul a[href$="#task-example"]')).to_have_count(3)
+                    back = page.locator(f"{target} [data-operations-catalog-return]")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + catalog + lane)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(lane)).to_be_focused()
+                    expect(page.locator(lane + "-title")).to_be_in_viewport()
+
     def test_monthly_cost_comparison_returns_to_local_catalog_lane_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
