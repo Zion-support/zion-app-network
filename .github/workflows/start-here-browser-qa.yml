@@ -56,5 +56,10 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/start-here-qa"
           "$RUNNER_TEMP/start-here-qa/bin/python" -m pip install playwright==1.62.0 'PyYAML==6.0.3' 'python-liquid==2.3.6'
           "$RUNNER_TEMP/start-here-qa/bin/python" -m playwright install --with-deps chromium
+      - name: Exercise affected keyboard paths in isolation
+        run: |
+          "$RUNNER_TEMP/start-here-qa/bin/python" tests/browser/start_here.py \
+            StartHereBrowserTests.test_support_deadlines_open_local_incident_evidence_and_return_by_keyboard \
+            StartHereBrowserTests.test_planning_cost_example_can_return_to_focused_local_planning_tools
       - name: Exercise localized guides and Discovery focus in Chromium
         run: '"$RUNNER_TEMP/start-here-qa/bin/python" tests/browser/start_here.py'
