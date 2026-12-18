@@ -571,31 +571,51 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 handoff = Tags()
                 handoff.feed(handoff_text)
                 self.assertEqual(handoff.html_lang, lang)
-                links = [link for link in handoff.links if "datacenter-service-request-guide-2026" in link]
                 request_section = BASE + request_name + "#define-request"
-                self.assertEqual(links, [request_section])
+                quote_return = request_name + "#prepare-quote"
+                installation_return = request_name + "#rescheduled-installation"
+                links = [attrs for attrs in handoff.link_attributes
+                         if "datacenter-service-request-guide-2026" in attrs.get("href", "")]
+                self.assertEqual([attrs["href"] for attrs in links],
+                                 [request_section, quote_return, installation_return])
+                self.assertEqual([attrs["hreflang"] for attrs in links], [lang] * 3)
+
                 stop_rule = re.findall(r'<aside class="warning" aria-labelledby="stop-title">.*?</aside>', handoff_text, re.S)
                 self.assertEqual(len(stop_rule), 1)
                 self.assertIn(f'href="{request_section}" hreflang="{lang}"', stop_rule[0])
+                warning = Tags()
+                warning.feed(stop_rule[0])
+                self.assertEqual([href for href in warning.links if request_name in href], [request_section])
+                rack = Tags()
+                rack.feed(handoff_text.split('id="rack-site-readiness"', 1)[1].split("</section>", 1)[0])
+                self.assertEqual([href for href in rack.links if request_name in href],
+                                 [quote_return, installation_return])
+                self.assertEqual([attrs["href"] for attrs in rack.link_attributes
+                                  if "data-rack-quote-return" in attrs], [quote_return])
+
                 request_source = (ROOT / request_name).read_text(encoding="utf-8")
                 request = Tags()
                 request.feed(request_source)
                 self.assertEqual(request.html_lang, lang)
-                expected = BASE + handoff_name
                 self.assertEqual(request.ids.count("define-request"), 1)
-                destinations = {"prepare-quote": "#rack-readiness-title", "review-handoff": "#checklist-title"}
+                destinations = {
+                    "prepare-quote": BASE + handoff_name + "#rack-readiness-title",
+                    "rescheduled-installation": "/zion-app-network/" + handoff_name + "#rack-readiness-title",
+                    "review-handoff": BASE + handoff_name + "#checklist-title",
+                }
                 reciprocal = [href for href in request.links
-                              if href.split("#", 1)[0] == expected]
-                self.assertEqual(reciprocal, [expected + fragment for fragment in destinations.values()])
-                for section_id, fragment in destinations.items():
-                    anchored = expected + fragment
-                    self.assertEqual(handoff.ids.count(fragment[1:]), 1)
+                              if "field-visit-handoff-2026" in href]
+                self.assertEqual(reciprocal, list(destinations.values()))
+                for section_id, anchored in destinations.items():
+                    self.assertEqual(request.ids.count(section_id), 1)
+                    self.assertEqual(handoff.ids.count(anchored.split("#", 1)[1]), 1)
                     section = request_source.split(f'id="{section_id}"', 1)[1].split("</section>", 1)[0]
                     scoped = Tags()
                     scoped.feed(section)
-                    self.assertEqual([href for href in scoped.links if href.startswith(expected)], [anchored])
-                    self.assertEqual([link["hreflang"] for link in scoped.link_attributes
-                                      if link.get("href") == anchored], [lang])
+                    self.assertEqual([href for href in scoped.links if "field-visit-handoff-2026" in href],
+                                     [anchored])
+                    self.assertEqual([attrs["hreflang"] for attrs in scoped.link_attributes
+                                      if attrs.get("href") == anchored], [lang])
                 self.assertEqual(handoff.ids.count("checklist-title"), 1)
 
 
