@@ -5452,5 +5452,64 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
 
 
+    def test_roi_hub_opens_local_reporting_guide_without_old_institutional_links(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        hub = "roi-calculator-languages.html"
+        guide = "reporting-resources.html"
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for filename in (hub, guide):
+            page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+        for locale in LOCALES:
+            code = locale[:2]
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            calc_href = ORIGIN + "/roi-calculator/" + (code + "/" if code != "en" else "")
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{hub}#{code}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + hub + "#" + code)
+                    source = page.locator(f"section#{code}")
+                    expect(source).to_have_attribute("lang", locale)
+                    expect(source).to_be_focused()
+                    expect(source.locator("h2")).to_be_in_viewport()
+                    expect(page.locator('a[href*="reporting-resource-guide.html"]')).to_have_count(0)
+                    urls = source.locator("a").evaluate_all("(links) => links.map((link) => link.href)")
+                    self.assertEqual(urls, [calc_href, root + guide + "#" + code,
+                                            ORIGIN + ("/" if code == "en" else f"/{code}/") + "discovery/"])
+                    page.keyboard.press("Tab")
+                    expect(source.locator("a").nth(0)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    adjacent = source.locator("a").nth(1)
+                    expect(adjacent).to_be_focused()
+                    expect(adjacent).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#" + code)
+                    target = page.locator(f"section#{code}")
+                    expect(target).to_have_attribute("lang", locale)
+                    expect(target).to_be_focused()
+                    expect(target.locator("h2")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    calculator = target.locator(f'a[href="{calc_href}"]')
+                    expect(calculator).to_be_focused()
+                    expect(calculator).to_have_attribute("hreflang", locale)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

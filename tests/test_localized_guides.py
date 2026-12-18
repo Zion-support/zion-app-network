@@ -34,7 +34,8 @@ class LocalizedGuideTests(unittest.TestCase):
         base = 'https://ziontechgroup.com/roi-calculator/'
         for code, lang, label in [["en","en","Open the ROI Calculator"],["pt","pt-BR","Abrir a calculadora de ROI"],["es","es","Abrir la calculadora de ROI"],["fr","fr","Ouvrir le calculateur de retour sur investissement"],["de","de","ROI-Rechner öffnen"]]:
             with self.subTest(locale=code):
-                section = page.split(f'<section id="{code}" lang="{lang}">', 1)[1].split('</section>', 1)[0]
+                section = page.split(f'<section id="{code}" lang="{lang}" tabindex="-1" aria-labelledby="reporting-{code}-title">', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(section).find('h2'), [{'id': f'reporting-{code}-title'}])
                 destination = base if code == 'en' else base + code + '/'
                 links = Page(section).find('a')
                 self.assertEqual([a for a in links if a.get('href', '').startswith(base)],
