@@ -6025,5 +6025,73 @@ class StartHereBrowserTests(unittest.TestCase):
                             expect(page.locator("html")).to_have_attribute("lang", locale)
 
 
+    def test_field_completion_report_links_to_shared_time_and_local_team_hours(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-pt-br" if code == "pt" else "-" + code
+            directory = f"directory-{code}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            tool_url = ORIGIN + "/field-workforce-analytics/" + ("" if code == "en" else f"{code}/")
+            data = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = template.render(page=data, site=site)
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + report, lambda route, *, name=report: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            # The published app's UI language is checked separately without touching inputs.
+            page.route(tool_url, lambda route, *, lang=locale: route.fulfill(
+                body=f'<html lang="{lang}"><h1>Team hours fixture</h1></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#service-planning-title").status, 200)
+                    entry = page.locator(f'a[href="{GUIDE_ROOT}{report}#report"]')
+                    entry.press("Enter")
+                    expect(page).to_have_url(root + report + "#report")
+                    expect(page.locator("#report")).to_be_focused()
+
+                    def open_example():
+                        example = page.locator("#report [data-shared-time-example]")
+                        page.locator(f'#report a[href="{GUIDE_ROOT}{directory}#service-planning-title"]').press("Tab")
+                        expect(example).to_be_focused()
+                        expect(example).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + report + "#shared-ticket-time")
+                        worked = page.locator("section#shared-ticket-time")
+                        expect(worked).to_be_focused()
+                        expect(worked.get_by_role("heading")).to_be_in_viewport()
+                        expect(worked.locator("ol li")).to_have_count(3)
+                        return worked
+
+                    worked = open_example()
+                    tool = worked.locator("[data-shared-time-tool]")
+                    expect(tool).to_have_attribute("hreflang", locale)
+                    expect(tool).to_have_attribute("href", tool_url.removeprefix(ORIGIN))
+                    page.keyboard.press("Tab")
+                    expect(tool).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(worked.locator("[data-shared-time-report]")).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#report")
+                    expect(page.locator("#report")).to_be_focused()
+                    worked = open_example()
+                    page.keyboard.press("Tab")
+                    expect(worked.locator("[data-shared-time-tool]")).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(tool_url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
