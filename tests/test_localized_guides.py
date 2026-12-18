@@ -470,6 +470,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(source.count('id="stock-availability-card"'), 1)
                 self.assertIn(f'<a href="{expected}" hreflang="{lang}">{labels[lang]}</a>', cards[0])
                 self.assertEqual(source.count(expected), 1)
+                calculator_file = f'app-network-batch73-oct03{showcase_suffix}.html'
+                calculator_href = f'/zion-app-network/{calculator_file}#calculator'
+                self.assertEqual(Page(cards[0]).find('a')[-2:], [
+                    {'href': expected, 'hreflang': lang},
+                    {'href': calculator_href, 'hreflang': lang, 'data-usable-stock-calculator': None},
+                ])
+                self.assertEqual(source.count(calculator_href), 1)
+                calculator = Page((ROOT / calculator_file).read_text(encoding='utf-8'))
+                self.assertEqual(calculator.find('html')[0]['lang'], lang)
+                self.assertEqual([a.get('tabindex') for a in calculator.find('section')
+                                  if a.get('id') == 'calculator'], ['-1'])
                 destination = Page((ROOT / guide_file).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
                 target = [s for s in destination.find('section') if s.get('id') == 'verify-return']
