@@ -4921,7 +4921,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertGreaterEqual(set(ids), {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'})
                     self.assertEqual([a.get('tabindex') for a in p.find('section')
                                       if a.get('id') in {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'}],
-                                     ['-1', '-1'])
+                                     ['-1', '-1', '-1'])
                 elif model['id'] in {'storage-maintenance', 'reliability-sre', 'service-request', 'legal-ops', 'form-builder-planning'}:
                     fragment, version = {
                         'storage-maintenance': ('client-review', 'storage-review'),
