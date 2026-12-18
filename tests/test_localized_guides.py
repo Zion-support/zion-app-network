@@ -3797,6 +3797,27 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{'href': guides.route(catalog, locale) + '#' + key,
                                    'hreflang': lang, 'data-guide-section-return': None}])
 
+    def test_catalog_service_cost_planner_links_to_the_local_cost_evidence_example(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(catalog, locale, self.models)
+                section = html.split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                planner = 'https://ziontechgroup.com/quote-builder-ai/' + (locale + '/' if locale != 'en' else '')
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                guide = f'field-quote-readiness-2026{suffix}.html'
+                target = f'/zion-app-network/{guide}#quote-cost-evidence-example'
+                source = 'https://github.com/Zion-support/quote-builder-ai'
+                lang = guides.UI[locale]['lang']
+                card = next(card for card in section.split('<article ') if f'href="{planner}"' in card)
+                actions = Page(card.split('</article>', 1)[0]).find('a')
+                self.assertEqual([a['href'] for a in actions], [planner, target, source])
+                self.assertEqual([a['hreflang'] for a in actions[:2]], [lang, lang])
+                self.assertEqual(section.count(f'href="{target}"'), 1)
+                destination = (ROOT / guide).read_text()
+                self.assertIn(f'<html lang="{lang}">', destination)
+                self.assertIn('id="quote-cost-evidence-example" tabindex="-1"', destination)
+
     def test_operational_planning_opens_local_shift_guidance(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         people = next(g for g in self.models if g['id'] == 'people-energy')

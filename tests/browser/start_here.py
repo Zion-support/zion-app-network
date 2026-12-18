@@ -1763,6 +1763,47 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#acceptance-pending-example")).to_be_focused()
 
+    def test_catalog_cost_planner_opens_local_cost_evidence_at_both_viewports(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        heading = {
+            "en": "Fictional example: an unknown cost is not zero",
+            "pt-BR": "Exemplo fictício: custo desconhecido não é zero",
+            "es": "Ejemplo ficticio: un costo desconocido no es cero",
+            "fr": "Exemple fictif : un coût inconnu n’est pas nul",
+            "de": "Fiktives Beispiel: Unbekannte Kosten sind nicht null",
+        }
+        fragment = "#quote-cost-evidence-example"
+        for lang, (suffix, _) in LOCALES.items():
+            code = lang[:2]
+            catalog = f"catalog-navigation{suffix}.html"
+            target = f"field-quote-readiness-2026{suffix}.html"
+            page.route(root + catalog, lambda route, *, catalog=catalog: route.fulfill(
+                path=ROOT / catalog, content_type="text/html; charset=utf-8"))
+            planner = ORIGIN + "/quote-builder-ai/" + (f"{code}/" if lang != "en" else "")
+            for width, height in ((390, 640), (1280, 800)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    section = f"#operational-planning-{code}"
+                    self.assertEqual(page.goto(root + catalog + section).status, 200)
+                    path = page.locator(section)
+                    expect(path).to_be_focused()
+                    primary = path.locator(f'a[href="{planner}"]')
+                    expect(primary).to_have_count(1)
+                    link = path.locator(f'a[href="{GUIDE_ROOT}{target}{fragment}"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    primary.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + target + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    evidence = page.locator(fragment)
+                    expect(evidence).to_be_focused()
+                    expect(evidence.get_by_role("heading", name=heading[lang])).to_be_in_viewport()
+
     def test_people_planning_checks_qualified_shift_coverage_at_both_viewports(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
