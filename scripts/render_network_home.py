@@ -57,18 +57,29 @@ def render(data: dict, language: dict) -> str:
         # without adding another stop to the normal Tab sequence.
         focus = ' tabindex="-1"' if item["id"] in {
             "field-quote-readiness-2026", "operations-reliability-2026", "form-builder-planning",
-            "operational-planning-collection", "sla-planning-calculator",
+            "operational-planning-collection", "sla-planning-calculator", "communications-suite",
         } else ""
         example = item.get("related_example")
         related = (
             link(example["route"], example["label"], example.get("class", "support-handoff-home-example"), language["lang"])
             if example else ""
         )
+        comparison = item.get("comparison")
+        choice = ""
+        if comparison:
+            options = "".join(
+                f'<li><strong>{esc(name)}:</strong> {esc(criterion)}</li>'
+                for name, criterion in comparison["items"]
+            )
+            choice = (
+                f'<details><summary>{esc(comparison["summary"])}</summary>'
+                f'<ul>{options}</ul><p>{esc(comparison["example"])}</p></details>'
+            )
         return (
             f'<article class="card resource-card" id="{esc(item["id"])}"{focus} '
             f'aria-labelledby="{esc(heading_id)}">'
             f'<h3 id="{esc(heading_id)}">{esc(item["title"])}</h3>'
-            f'<p>{esc(item["description"])}</p>'
+            f'<p>{esc(item["description"])}</p>{choice}'
             f'<div class="card-links">{link(item["route"], item["label"])}{related}</div></article>'
         )
 

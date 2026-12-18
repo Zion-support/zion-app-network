@@ -3194,6 +3194,55 @@ class StartHereBrowserTests(unittest.TestCase):
                     planner.locator('a[href="#field-quote-readiness-2026"]').press("Enter")
                     expect(page.locator("#field-quote-readiness-2026")).to_be_focused()
 
+    def test_communications_comparison_is_local_and_keyboard_usable(self):
+        page = self.page
+        for asset in ("network-home.css", "network-guides.css"):
+            page.route(ORIGIN + GUIDE_ROOT + "assets/" + asset,
+                       lambda route, *, file=ROOT / "assets" / asset: route.fulfill(
+                           path=file, content_type="text/css"))
+        docs = (ROOT / "COMMUNICATIONS-DECISION-GUIDE.md").read_text(encoding="utf-8")
+        guide_routes = docs.split("## Guide routes", 1)[1].split("## ", 1)[0]
+        self.assertEqual(guide_routes.count("#communications-suite)"), len(LOCALES))
+        for locale in LOCALES:
+            code = locale[:2]
+            tail = "" if code == "en" else f"home-{code}.html"
+            home = ORIGIN + GUIDE_ROOT + tail
+            target = home + "#communications-suite"
+            file = ROOT / (tail or "index.html")
+            self.assertIn(f"]({target})", guide_routes)
+            page.route(home, lambda route, *, file=file: route.fulfill(
+                path=file, content_type="text/html; charset=utf-8"))
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(target).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    card = page.locator("#communications-suite")
+                    expect(card).to_be_focused()
+                    expect(card.locator("h3")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    summary = card.locator("summary")
+                    expect(summary).to_be_focused()
+                    page.keyboard.press("Enter")
+                    details = card.locator("details")
+                    expect(details).to_have_js_property("open", True)
+                    expect(details.locator("li")).to_have_count(4)
+                    for option in details.locator("li").all():
+                        expect(option).to_be_visible()
+                        expect(option.locator("strong")).to_be_visible()
+                    expect(details.locator("p")).to_contain_text("20")
+                    self.assertTrue(card.evaluate("(card) => card.scrollWidth <= card.clientWidth"))
+                    page.keyboard.press("Tab")
+                    more = card.get_by_role("link")
+                    suffix = "" if code == "en" else f"-{code}"
+                    expect(more).to_be_focused()
+                    expect(more).to_have_attribute("href", f"/apps/discovery-showcase{suffix}.html")
+                    page.keyboard.press("Shift+Tab")
+                    expect(summary).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(details).to_have_js_property("open", False)
+
     def test_institutional_sla_example_focuses_the_local_card(self):
         page = self.page
         # Match the five institutional CTA destinations and labels without
