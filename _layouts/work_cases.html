@@ -15,7 +15,7 @@
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ origin }}cases-en.html">
 <link rel="stylesheet" href="{{ base }}assets/network-guides.css">
 <link rel="stylesheet" href="{{ base }}assets/project-brief.css">
-<script defer src="{{ base }}assets/case-links.js"></script>
+<script defer src="{{ base }}assets/case-links.js?v=case-list"></script>
 </head><body>
 <a class="skip" href="#main">{{ ui.skip | escape }}</a>
 <header><div class="wrap top"><a class="brand" href="/{{ c }}/">Zion Tech Group</a>
@@ -30,7 +30,7 @@
 <main class="wrap" id="main" tabindex="-1">
 <div class="hero"><a class="eyebrow" href="{{ base }}projects-{{ c }}.html?briefs=1#search">{{ labels.guide | escape }} · {{ book.items.size }}</a>
 <h1>{{ labels.paths | escape }}</h1><p class="lead">{{ labels.intro | escape }}</p></div>
-<nav class="case-menu" aria-label="{{ ui.contents | escape }}">
+<nav id="case-list" class="case-menu" tabindex="-1" aria-label="{{ ui.contents | escape }}">
 {% for pair in cases %}<a href="#{{ pair[0] }}">{{ pair[1].name[c] | escape }}</a>{% endfor %}
 </nav>
 <div class="grid case-grid">
@@ -113,7 +113,7 @@
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
 <div class="card-links"><a href="{{ base }}practice/shop-{{ c }}.html#batch44-sept26" hreflang="{{ ui.lang }}">{{ story.stockPracticeLabel[c] | escape }}</a></div>
 {% endif %}
-<div class="card-links"><a href="#main">↑ {{ ui.contents | escape }}</a></div>
+<div class="card-links"><a href="#case-list"><span aria-hidden="true">↑</span> {{ labels.backToCases | escape }}</a></div>
 </section>{% endfor %}
 </div></main>
 <footer><div class="wrap"><a href="{{ base }}projects-{{ c }}.html?briefs=1#search">{{ labels.guide | escape }}</a></div></footer>

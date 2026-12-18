@@ -2,7 +2,7 @@
 (() => {
   function localizeLinks() {
     const section = document.getElementById(location.hash.slice(1));
-    const hash = section && section.matches('main section, #main') ? section.id : '';
+    const hash = section && section.matches('main section, #main, main nav#case-list.case-menu') ? section.id : '';
     for (const a of document.querySelectorAll('.languages a')) a.hash = hash;
   }
   localizeLinks();
