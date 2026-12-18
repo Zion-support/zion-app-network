@@ -146,6 +146,12 @@
               "language": "en"
             },
             {
+              "name": "Separate solar generation from on-site use",
+              "description": "On a fictional day, panels generated 50 kWh; the site exported 20 kWh and imported 80 kWh. With the same measurement boundary and time period, and no battery or other generator, 30 kWh of solar energy was used on site (50 − 20), and total site use was 110 kWh (30 + 80). The generation figure alone does not show bill savings; check the tariffs, export credits and a comparable baseline separately.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase.html#pilot-decision",
+              "linkLabel": "Review the pilot evidence before deciding"
+            },
+            {
               "name": "Energy Consumption Forecaster",
               "href": "https://ziontechgroup.com/energy-consumption-forecaster/",
               "source": "https://github.com/Zion-support/energy-consumption-forecaster",
@@ -339,6 +345,12 @@
               "source": "https://github.com/Zion-support/solar-roi-optimizer",
               "description": "Revise os dados de um cenário solar: restrições do local, consumo, hipóteses de geração, custos cotados, manutenção e financiamento. O retorno modelado depende das hipóteses; não é ganho comprovado nem recomendação de investimento.",
               "language": "en"
+            },
+            {
+              "name": "Separe geração solar de consumo no local",
+              "description": "Em um dia fictício, os painéis geraram 50 kWh; o local exportou 20 kWh e importou 80 kWh da rede. Com o mesmo perímetro e período de medição, sem bateria nem outro gerador, 30 kWh solares foram consumidos no local (50 − 20) e o consumo total foi de 110 kWh (30 + 80). A geração, sozinha, não mostra a economia na conta: confira separadamente as tarifas, os créditos de exportação e uma linha de base comparável.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-pt-br.html#pilot-decision",
+              "linkLabel": "Revisar as evidências antes de decidir sobre o piloto"
             },
             {
               "name": "Energy Consumption Forecaster",
@@ -536,6 +548,12 @@
               "language": "en"
             },
             {
+              "name": "Separa la generación solar del consumo local",
+              "description": "En un día ficticio, los paneles generaron 50 kWh; el emplazamiento vertió 20 kWh a la red y tomó 80 kWh de ella. Con el mismo perímetro y período de medición, sin batería ni otro generador, se autoconsumieron 30 kWh solares (50 − 20) y el consumo total fue de 110 kWh (30 + 80). La generación por sí sola no demuestra un ahorro en la factura: comprueba por separado las tarifas, la compensación por el vertido y una referencia comparable.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-es.html#pilot-decision",
+              "linkLabel": "Revisar las evidencias antes de decidir sobre el piloto"
+            },
+            {
               "name": "Energy Consumption Forecaster",
               "href": "https://ziontechgroup.com/energy-consumption-forecaster/",
               "source": "https://github.com/Zion-support/energy-consumption-forecaster",
@@ -731,6 +749,12 @@
               "language": "en"
             },
             {
+              "name": "Distinguez la production solaire de la consommation sur place",
+              "description": "Sur une journée fictive, les panneaux ont produit 50 kWh ; le site a injecté 20 kWh sur le réseau et en a prélevé 80 kWh. À périmètre et période de mesure identiques, sans batterie ni autre générateur, 30 kWh solaires ont été consommés sur place (50 − 20) et la consommation totale a atteint 110 kWh (30 + 80). La production seule ne prouve pas une économie sur la facture : vérifiez séparément les tarifs, la rémunération de l’injection et une référence comparable.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-fr.html#pilot-decision",
+              "linkLabel": "Examiner les preuves avant de décider de la suite du pilote"
+            },
+            {
               "name": "Energy Consumption Forecaster",
               "href": "https://ziontechgroup.com/energy-consumption-forecaster/",
               "source": "https://github.com/Zion-support/energy-consumption-forecaster",
@@ -924,6 +948,12 @@
               "source": "https://github.com/Zion-support/solar-roi-optimizer",
               "description": "Prüfen Sie die Eingaben eines Solarszenarios: Standortgrenzen, Verbrauch, Ertragsannahmen, Angebote, Wartung und Finanzierung. Eine modellierte Amortisation hängt von Annahmen ab und ist weder ein bestätigter Ertrag noch eine Anlageempfehlung.",
               "language": "en"
+            },
+            {
+              "name": "Solarerzeugung und Verbrauch vor Ort unterscheiden",
+              "description": "An einem fiktiven Tag erzeugten die Module 50 kWh; der Standort speiste 20 kWh ins Netz ein und bezog 80 kWh daraus. Bei gleicher Messgrenze und gleichem Zeitraum, ohne Speicher und weiteren Erzeuger, wurden 30 kWh Solarstrom vor Ort verbraucht (50 − 20); der Gesamtverbrauch betrug 110 kWh (30 + 80). Aus der Erzeugung allein lässt sich keine Ersparnis auf der Stromrechnung ableiten. Prüfen Sie Tarife, Einspeisevergütung und eine vergleichbare Ausgangsbasis getrennt.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-de.html#pilot-decision",
+              "linkLabel": "Nachweise prüfen, bevor Sie über den Pilot entscheiden"
             },
             {
               "name": "Energy Consumption Forecaster",
