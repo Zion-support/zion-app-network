@@ -13,7 +13,7 @@
   ]);
   const current = filenames.get(window.location.pathname.slice(directory.pathname.length));
   if (!current) return;
-  const sectionPrefixes = ['start-here', 'resource-path', 'field-ticket'];
+  const sectionPrefixes = ['start-here', 'resource-path', 'field-ticket', 'operational-planning'];
 
   const links = [];
   for (const link of nav.querySelectorAll('a[hreflang][href]')) {
