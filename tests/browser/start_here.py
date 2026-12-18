@@ -186,6 +186,66 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#pilot-decision")).to_be_focused()
 
+    def test_pilot_planning_directory_opens_the_manual_cost_calculator_in_the_same_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        guide_path = GUIDE_ROOT + "pilot-planner-languages.html"
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text())
+                for name in ("more_guides", "practice_ui", "sectors")}
+        page.route(ORIGIN + guide_path, lambda route: route.fulfill(
+            path=ROOT / "pilot-planner-languages.html", content_type="text/html; charset=utf-8"))
+        labels = {
+            "en": "Estimate manual workload costs",
+            "pt": "Estimar os custos do trabalho manual",
+            "es": "Estimar los costes del trabajo manual",
+            "fr": "Estimer le coût du travail manuel",
+            "de": "Kosten manueller Arbeit schätzen",
+        }
+        for locale in LOCALES:
+            code = locale[:2]
+            name = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / name).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site={"data": data})
+            directory = root + name
+            page.route(directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            path = ("" if code == "en" else f"/{code}") + "/roi-calc/"
+            calculator = ORIGIN + path
+            # Use a local marker for the institutional destination; verify the real calculator after deploy.
+            page.route(calculator, lambda route, *, lang=locale: route.fulfill(
+                content_type="text/html; charset=utf-8",
+                body=f'<html lang="{lang}"><main>Manual workload costs</main></html>'))
+            for width, height in ((390, 640), (1280, 800)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(directory + "#more-guides").status, 200)
+                    entry_path = guide_path + "#" + code
+                    group = page.locator("#more-guides details").filter(
+                        has=page.locator(f'a[href="{entry_path}"]'))
+                    group.locator("summary").press("Enter")
+                    entry = group.locator(f'a[href="{entry_path}"]')
+                    expect(entry).to_be_visible()
+                    entry.press("Enter")
+                    expect(page).to_have_url(ORIGIN + entry_path)
+                    section = page.locator(f"section#{code}")
+                    expect(section).to_have_attribute("lang", locale)
+                    expect(section.locator("a")).to_have_count(5)
+                    link = section.get_by_role("link", name=labels[code], exact=True)
+                    expect(link).to_have_attribute("href", path)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    expect(page.locator(f'a[href="{path}"]')).to_have_count(1)
+                    section.locator('a[href$="#pilot-acceptance-example"]').press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(calculator)
+
     def test_reporting_sections_open_the_local_roi_calculator_with_mobile_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
