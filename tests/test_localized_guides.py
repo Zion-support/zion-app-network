@@ -732,7 +732,8 @@ class LocalizedGuideTests(unittest.TestCase):
             'hreflang="{{ ui.lang }}">{{ story.stockPracticeLabel[c] | escape }}</a></div>',
         ])
         self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
-        self.assertIn('<a href="#main">↑ {{ ui.contents | escape }}</a>', layout)
+        self.assertIn('<nav id="case-list" class="case-menu" tabindex="-1"', layout)
+        self.assertIn('<a href="#case-list"><span aria-hidden="true">↑</span> {{ labels.backToCases | escape }}</a>', layout)
         cases = json.loads((ROOT / "_data/work_cases.json").read_text(encoding="utf-8"))
         result = cases["store"]["result"]
         labels = cases["store"]["stockPracticeLabel"]
