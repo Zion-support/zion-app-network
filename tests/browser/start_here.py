@@ -5511,5 +5511,74 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(calculator).to_have_attribute("hreflang", locale)
 
 
+    def test_subscription_renewal_example_replaces_dead_launches_and_opens_local_finops(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        expected_titles = {
+            "en": "Fictional example: four seats with no recorded use",
+            "pt": "Exemplo fictício: quatro licenças sem uso registrado",
+            "es": "Ejemplo ficticio: cuatro licencias sin uso registrado",
+            "fr": "Exemple fictif : quatre licences sans utilisation enregistrée",
+            "de": "Fiktives Beispiel: vier Lizenzen ohne erfasste Nutzung",
+        }
+        discovery = {"en":"https://ziontechgroup.com/en/discovery/","pt":"https://ziontechgroup.com/discovery/","es":"https://ziontechgroup.com/es/discovery/","fr":"https://ziontechgroup.com/fr/discovery/","de":"https://ziontechgroup.com/de/discovery/"}
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            guide = f"app-network-saas-optimization-2026{suffix}.html"
+            pilot_suffix = "" if code == "en" else "." + ("pt-br" if code == "pt" else code)
+            pilot = root + f"finops-pilot-path{pilot_suffix}.html"
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            # The actual downstream localized titles and URL are checked after Pages deploys.
+            page.route(pilot, lambda route, *, lang=locale: route.fulfill(
+                body=f'<html lang="{lang}"><main>FinOps</main></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    destination = root + directory + "#more-guides"
+                    self.assertEqual(page.goto(destination).status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    expect(page.locator('link[rel="alternate"]')).to_have_count(5)
+                    expect(page.locator('a[href*="/saas-optimization/"], a[href$="/zion-saas-optimization"]')).to_have_count(0)
+                    page.locator('header a[href="#saas-renewal-example"]').press("Enter")
+                    expect(page).to_have_url(root + guide + "#saas-renewal-example")
+                    example = page.locator("#saas-renewal-example")
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading", name=expected_titles[code], exact=True)).to_be_in_viewport()
+                    expect(example.locator("ol li")).to_have_count(3)
+                    expect(example.locator("li").nth(0)).to_contain_text("20")
+                    expect(example.locator("li").nth(2)).to_contain_text("18")
+                    expect(page.locator(".disc a.cta.alt")).to_have_attribute("href", destination.removeprefix(ORIGIN))
+                    expect(page.locator(".disc a.cta.green")).to_have_attribute("href", discovery[code])
+                    page.keyboard.press("Tab")
+                    onward = page.locator("[data-finops-pilot-guide]")
+                    expect(onward).to_be_focused()
+                    expect(onward).to_have_attribute("href", pilot.removeprefix(ORIGIN))
+                    expect(onward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(pilot)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

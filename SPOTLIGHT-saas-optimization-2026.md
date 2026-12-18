@@ -1,27 +1,12 @@
-# Spotlight Cluster — SaaS Optimization & ROI Calculator (Batch 119)
+# Software subscriptions and FinOps (Batch 119)
 
-**Status:** Published (5-language HTML) + repo (`zion-saas-optimization`).  
-**Owner:** SalesOps + Data.
+**Status:** Planning guide in five languages. This guide does not audit subscriptions or generate savings reports automatically.
 
-## Apps in this cluster (2)
+## Worked renewal review
 
-1. 💰 SaaS Optimization & ROI Calculator — license waster audit, cloud spend modeler, payback estimator.
-2. 📈 FinOps Cost Analytics — cost dashboards + report export (the data layer).
+Use the fictional example in the localized guide to separate seats with justified seasonal use from seats still needing owner and contract checks. Record estimated and realized reductions separately. A comparable renewal invoice, not an activity report, is the evidence for realized savings.
 
-## Discovery & pitch
+## Related resources
 
-- Free Discovery questionnaire → ROI calculator → your wasted-software-and-AI-cost report → paid optimization sprint.
-
-## Pricing & markup
-
-- ROI calculator: free, always online.
-- Optimization engagement: minimum 40% markup over all-in cost for Zion.
-- No order without client + PO.
-
-## Related clusters
-
-- app-network-diagnostic-sprint-2026 (bottleneck)
-- app-network-agent-marketplace-2026 (agent cost)
-
----
-**Batch rollup:** APPS_INDEX-BATCH119-FINOPS.md · **Interlinks:** INTERLINKS-saas-optimization-2026.md
+- Open the same-language FinOps pilot guide from the renewal guide.
+- Free Discovery is available for a software or cloud spending question.

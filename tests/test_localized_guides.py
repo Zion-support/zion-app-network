@@ -29,6 +29,17 @@ class LocalizedGuideTests(unittest.TestCase):
         cls.models=guides.load_guides()
         cls.original=json.loads((ROOT/'tests/fixtures/guide-original-destinations.json').read_text())
 
+    def test_subscription_renewal_generator_matches_five_published_files(self):
+        spec = importlib.util.spec_from_file_location("subscription_guide", ROOT / "gen_roi.py")
+        generator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(generator)
+        self.assertEqual(list(generator.PAGES), ["en", "pt", "es", "fr", "de"])
+        for code in generator.PAGES:
+            with self.subTest(code=code):
+                suffix = "" if code == "en" else "-" + code
+                name = f"app-network-saas-optimization-2026{suffix}.html"
+                self.assertEqual(generator.render(code), (ROOT / name).read_text(encoding="utf-8"))
+
     def test_reporting_sections_open_the_same_language_roi_calculator(self):
         page = (ROOT / 'reporting-resources.html').read_text(encoding='utf-8')
         base = 'https://ziontechgroup.com/roi-calculator/'
