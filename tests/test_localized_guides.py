@@ -2623,7 +2623,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([tag for tag, _ in anchors], ['h3'])
                 self.assertEqual([attrs.get('tabindex') for _, attrs in anchors], ['-1'])
                 backlink = source.name + '#acceptance-pending-example'
-                self.assertIn(backlink, [a['href'] for a in target.find('a')])
+                full_target = (ROOT / destination).read_text(encoding='utf-8')
+                card_marker = '<article class="card" aria-labelledby="departure-example-title">'
+                before_card, rest = full_target.split(card_marker, 1)
+                card, after_card = rest.split('</article>', 1)
+                self.assertEqual(Page(card).find('a'), [
+                    {'href': backlink, 'hreflang': lang, 'data-departure-acceptance-evidence': None},
+                ])
+                self.assertIn(backlink, [a['href'] for a in Page(before_card + after_card).find('a')])
 
     def test_datacenter_locale_switch_preserves_only_supported_focus_targets(self):
         request = next(g for g in self.models if g['id'] == 'service-request')
