@@ -68,6 +68,10 @@ class Briefs(unittest.TestCase):
             result = layout.render(site={'data': DATA}, page=page)
             self.assertIn(f'<html lang="{ui["lang"]}">', result)
             self.assertEqual(result.count('rel="alternate"'), 6)
+            self.assertIn('id="case-list" class="case-menu" tabindex="-1"', result)
+            self.assertEqual(result.count('href="#case-list"'), len(cases))
+            self.assertEqual(result.count(DATA['project_briefs']['ui'][code]['backToCases']), len(cases))
+            self.assertIn('class="skip" href="#main"', result)
             for key, case in cases.items():
                 self.assertIn(f'href="#{key}"', result)
                 self.assertIn(f'id="{key}"', result)

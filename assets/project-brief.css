@@ -25,6 +25,7 @@ footer nav{justify-content:space-between}
 .sequence a,.sequence strong,.case-index,.case-grid li a{display:flex;align-items:center;min-height:44px;padding:.45rem 0;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
 .sequence p,.case-grid li p{margin:0;color:var(--muted)}
 .case-menu{gap:.5rem;padding:0 0 2rem}
+#case-list:focus{outline:2px solid var(--focus);outline-offset:4px}
 .case-menu a{background:var(--panel);border-radius:.65rem;padding:.45rem .85rem;line-height:1.4;border:1px solid var(--line);text-decoration:none}
 .case-grid h2{font-size:1.35rem}
 .case-grid ol{padding-left:1.4rem;margin:.5rem 0}

@@ -3857,6 +3857,65 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(prop.locator('.card-links a').first).to_be_focused()
 
+    def test_case_list_return_targets_the_menu_and_preserves_it_across_languages(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "project_briefs", "work_cases", "finder_copy")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8"))
+        for asset, url, mime in (
+            ("project-brief.css", "project-brief.css", "text/css"),
+            ("case-links.js", "case-links.js?v=case-list", "text/javascript"),
+        ):
+            page.route(root + "assets/" + url, lambda route, *, asset=asset, mime=mime: route.fulfill(
+                path=ROOT / "assets" / asset, content_type=mime))
+        for lang in LOCALES:
+            code = lang[:2]
+            filename = f"cases-{code}.html"
+            meta = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+            html = layout.render(page=meta, site={"data": data})
+            page.route(root + filename, lambda route, *, html=html: route.fulfill(
+                body=html, content_type="text/html; charset=utf-8"))
+
+        languages = list(LOCALES)
+        for width, height in ((1280, 800), (390, 640)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, next_lang in zip(languages, languages[1:] + languages[:1]):
+                with self.subTest(lang=lang, next=next_lang, width=width):
+                    code = lang[:2]
+                    source = root + f"cases-{code}.html"
+                    page.goto("about:blank")
+                    page.goto(source)
+                    menu = page.locator("#case-list")
+                    case = menu.locator('a[href="#reports"]')
+                    expect(case).to_have_count(1)
+                    case.press("Enter")
+                    expect(page).to_have_url(source + "#reports")
+                    expect(page.locator("#reports")).to_be_focused()
+                    back = page.locator("#reports").get_by_role("link",
+                        name=data["project_briefs"]["ui"][code]["backToCases"], exact=True)
+                    expect(back).to_have_attribute("href", "#case-list")
+                    back.press("Enter")
+                    expect(page).to_have_url(source + "#case-list")
+                    expect(menu).to_be_focused()
+                    expect(case).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(case).to_be_focused()
+                    target = f"{GUIDE_ROOT}cases-{next_lang[:2]}.html"
+                    locale = page.locator(f'.languages a[hreflang="{next_lang}"]')
+                    expect(locale).to_have_attribute("href", ORIGIN + target + "#case-list")
+                    locale.press("Enter")
+                    expect(page).to_have_url(ORIGIN + target + "#case-list")
+                    expect(page.locator("html")).to_have_attribute("lang", next_lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", ORIGIN + target)
+                    expect(menu).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(case).to_be_focused()
+
     def test_education_guide_and_the_local_training_case_round_trip_by_keyboard(self):
         import json
         from liquid import Environment

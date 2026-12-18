@@ -8,6 +8,7 @@
       "evidence": "Save the sample, the result you expected and what you observed. If they differ, identify who will review the discrepancy before a pilot.",
       "paths": "Work through a case",
       "all": "Browse all cases",
+      "backToCases": "Back to case list",
       "intro": "Choose a situation and open a step to see a worked example. Each guide links to the other steps. The cases use fictional data.",
       "current": "Current step",
       "pathTitle": "Steps in this case"
@@ -20,6 +21,7 @@
       "evidence": "Guarde a amostra, o resultado esperado e o que você observou. Se houver diferença, defina quem vai examiná-la antes de iniciar um piloto.",
       "paths": "Roteiros por tarefa",
       "all": "Ver todos os roteiros",
+      "backToCases": "Voltar ao sumário de casos",
       "intro": "Escolha uma situação e abra uma etapa para ver o exemplo resolvido. Cada guia leva às outras etapas. Os casos usam dados fictícios.",
       "current": "Etapa atual",
       "pathTitle": "Etapas deste roteiro"
@@ -32,6 +34,7 @@
       "evidence": "Guarda la muestra, el resultado esperado y lo que observaste. Si difieren, indica quién revisará la diferencia antes de iniciar un piloto.",
       "paths": "Casos por tarea",
       "all": "Ver todos los casos",
+      "backToCases": "Volver al índice de casos",
       "intro": "Elige una situación y abre un paso para ver el ejemplo resuelto. Cada guía enlaza con los demás pasos. Los casos usan datos ficticios.",
       "current": "Paso actual",
       "pathTitle": "Pasos del caso"
@@ -44,6 +47,7 @@
       "evidence": "Conservez l’échantillon, le résultat attendu et le résultat observé. En cas d’écart, désignez la personne chargée de l’examiner avant le pilote.",
       "paths": "Parcours par tâche",
       "all": "Tous les parcours",
+      "backToCases": "Revenir au sommaire des parcours",
       "intro": "Choisissez une situation et ouvrez une étape pour voir un exemple résolu. Chaque guide donne accès aux autres étapes. Les données sont fictives.",
       "current": "Étape en cours",
       "pathTitle": "Étapes de ce parcours"
@@ -56,6 +60,7 @@
       "evidence": "Halten Sie das Beispiel, das erwartete und das beobachtete Ergebnis fest. Bestimmen Sie bei Abweichungen, wer diese vor dem Pilotversuch prüft.",
       "paths": "Praxisfälle nach Aufgabe",
       "all": "Alle Praxisfälle",
+      "backToCases": "Zurück zur Fallübersicht",
       "intro": "Wählen Sie einen Fall und öffnen Sie einen Schritt für ein Lösungsbeispiel. Jeder Leitfaden verlinkt die weiteren Schritte. Alle Daten sind fiktiv.",
       "current": "Aktueller Schritt",
       "pathTitle": "Schritte in diesem Fall"
