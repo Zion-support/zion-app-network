@@ -2309,6 +2309,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIsNotNone(block)
                 evidence_suffix = "." + lang.lower() if lang != "en" else ""
                 discovery_prefix = "" if lang == "pt-BR" else f"/{lang}"
+                calculator_prefix = "" if lang == "en" else f"/{lang[:2]}"
+                cost_href = f"{calculator_prefix}/roi-calc/"
                 target = f"app-to-pilot-paths-2026{suffix}.html"
                 href = f"/zion-app-network/{target}#pilot-acceptance-example"
                 links = Page(block[1]).find("a")
@@ -2317,8 +2319,10 @@ class LocalizedGuideTests(unittest.TestCase):
                     f"{discovery_prefix}/discovery/#dq",
                     f"/apps/field-service-evidence-guide{evidence_suffix}.html",
                     href,
+                    cost_href,
                 ])
-                self.assertEqual(links[-1].get("hreflang"), lang)
+                self.assertEqual([link.get("hreflang") for link in links[-2:]], [lang, lang])
+                self.assertEqual([link.get("href") for link in Page(html).find("a")].count(cost_href), 1)
                 destination = Page((ROOT / target).read_text(encoding="utf-8"))
                 self.assertEqual(destination.find("html")[0].get("lang"), lang)
                 self.assertEqual(
