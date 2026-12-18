@@ -772,14 +772,15 @@ class StartHereBrowserTests(unittest.TestCase):
             collection_suffix = "-pt" if lang == "pt-BR" else suffix
             names = (f"asset-return-verification-guide{suffix}.html",
                      f"app-network-batch99-oct08{collection_suffix}.html",
-                     f"app-network-batch73-oct03{collection_suffix}.html")
+                     f"app-network-batch73-oct03{collection_suffix}.html",
+                     f"equipment-lifecycle-decision-guide-2026{suffix}.html")
             filenames[lang] = names
             for name in names:
                 page.route(root + name, lambda route, *, name=name: route.fulfill(
                     path=ROOT / name, content_type="text/html; charset=utf-8"))
         for width, height in ((390, 640), (1366, 768)):
             page.set_viewport_size({"width": width, "height": height})
-            for lang, (guide, showcase, calculator) in filenames.items():
+            for lang, (guide, showcase, calculator, equipment) in filenames.items():
                 with self.subTest(lang=lang, width=width):
                     page.goto("about:blank")
                     self.assertEqual(page.goto(root + guide + "#verify-return").status, 200)
@@ -809,6 +810,21 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(output).to_have_attribute("data-state", "negative")
                     expect(output.locator("strong")).to_contain_text("19")
                     expect(output.locator("span")).to_have_text(output.get_attribute("data-negative").replace("{d}", "2"))
+                    for selector in ("#v0", "#v1", "#v2", "#v3", '[data-calculator="stock"] button',
+                                     'a[href$="#spare-readiness"]', '[data-stock-request-example]'):
+                        page.keyboard.press("Tab")
+                        expect(page.locator(selector)).to_be_focused()
+                    request = page.locator("[data-stock-request-example]")
+                    expect(request).to_have_attribute("hreflang", lang)
+                    expect(request).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-purchase-lot")
+                    expect(request).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-purchase-lot")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    case = page.locator("#equipment-purchase-lot")
+                    expect(case).to_be_focused()
+                    expect(case.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(case.locator(".purchase-lot-supplier-reply")).to_be_visible()
 
     def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
         page = self.page

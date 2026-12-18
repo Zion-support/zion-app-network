@@ -162,6 +162,23 @@ def stock_spare_readiness(code):
     return f'\n<p class="scope">{escape(note)} {anchor(url, label, metadata)}</p>'
 
 
+STOCK_REQUEST = {
+    "en": ("Record the confirmed quantity, evidence reference and who will verify the remainder. Do not order without written client approval and a purchase order.", "See how to ask about a partially confirmed batch"),
+    "pt": ("Registre a quantidade confirmada, a referência da evidência e quem vai verificar o saldo. Não encomende sem aprovação do cliente por escrito e ordem de compra.", "Veja como consultar o fornecedor quando só parte do lote está confirmada"),
+    "es": ("Registra la cantidad confirmada, la referencia de la evidencia y quién comprobará lo que falta. No hagas el pedido sin la aprobación escrita del cliente y la orden de compra.", "Consulta cómo pedir información sobre un lote confirmado solo en parte"),
+    "fr": ("Consignez la quantité confirmée, la référence du justificatif et la personne chargée de vérifier le reste. Ne commandez rien sans l’accord écrit du client et un bon de commande.", "Voyez comment demander des précisions sur un lot partiellement confirmé"),
+    "de": ("Dokumentieren Sie die bestätigte Menge, den Nachweis und die zuständige Person für die Prüfung der Restmenge. Bestellen Sie erst nach schriftlicher Kundenfreigabe und Vorliegen einer Bestellung des Kunden.", "Lesen Sie, wie Sie eine nur teilweise bestätigte Menge beim Lieferanten klären"),
+}
+
+
+def stock_request(code):
+    note, label = STOCK_REQUEST[code]
+    suffix = {"en": "", "pt": "-pt-br"}.get(code, f"-{code}")
+    url = f"{BASE}equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-purchase-lot"
+    metadata = f' hreflang="{GUIDE[code]["lang"]}" data-stock-request-example'
+    return f'\n<p class="scope">{escape(note)} {anchor(url, label, metadata)}</p>'
+
+
 def render(model, code):
     line_example_attrs = ' id="line-worked-example" tabindex="-1" role="group" aria-label="' + escape(GUIDE[code]['example']) + '"' if model == 'line' else ''
     row, lang = ROWS[model], GUIDE[code]['lang']
@@ -238,7 +255,7 @@ def render(model, code):
 <div class="values">{''.join(inputs)}</div>
 <div class="reading"><output for="{controls}" aria-label="{escape(ui['result'])}" {messages} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
 <button type="button">{escape(ui['reset'])}</button></div></div></section>
-<p class="scope">{escape(ui['scope'])}</p>{team_visit_return(code) if model == 'team' else ''}{stock_spare_readiness(code) if model == 'stock' else ''}
+<p class="scope">{escape(ui['scope'])}</p>{team_visit_return(code) if model == 'team' else ''}{stock_spare_readiness(code) + stock_request(code) if model == 'stock' else ''}
 <p class="scope">{anchor(exercise_url, PRACTICE_BACK[code], f' hreflang="{lang}"')}</p>
 <details class="answer"><summary>{escape(exercise['question'])}</summary><p>{escape(exercise['answer'])}</p></details>
 {returns}<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>

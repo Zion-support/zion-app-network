@@ -5819,12 +5819,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 target = f"storage-maintenance-briefing-2026{suffix}.html"
                 anchor = {"href": renderer.BASE + target + "#spare-readiness", "hreflang": lang}
+                equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+                request = {"href": renderer.BASE + equipment + "#equipment-purchase-lot",
+                           "hreflang": lang, "data-stock-request-example": None}
                 for model in ("delay", "team", "stock", "line"):
                     path = renderer.path(model, locale).removeprefix(renderer.BASE)
                     page = (ROOT / path).read_text(encoding="utf-8")
                     links = [a for a in Page(page).find("a") if a.get("href", "").endswith("#spare-readiness")]
                     self.assertEqual(links, [anchor] if model == "stock" else [])
+                    request_links = [a for a in Page(page).find("a") if "data-stock-request-example" in a]
+                    self.assertEqual(request_links, [request] if model == "stock" else [])
                     if model == "stock":
+                        self.assertEqual(page.count(request["href"]), 1)
+                        self.assertLess(page.index(anchor["href"]), page.index(request["href"]))
+                        request_page = Page((ROOT / equipment).read_text(encoding="utf-8"))
+                        self.assertEqual(request_page.find("html")[0]["lang"], lang)
+                        self.assertEqual([s.get("tabindex") for s in request_page.find("section")
+                                          if s.get("id") == "equipment-purchase-lot"], ["-1"])
                         self.assertEqual(page, renderer.render(model, locale))
                         self.assertIn('id="calculator" tabindex="-1"', page)
                         self.assertGreater(page.index(anchor["href"]), page.index('id="calculator"'))
