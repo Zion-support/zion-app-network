@@ -2714,6 +2714,45 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(card).to_be_focused()
 
+    def test_postponed_rack_installation_opens_local_exercise_with_keyboard_return(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    request = f"datacenter-service-request-guide-2026{suffix}.html"
+                    handoff = f"field-visit-handoff-2026{suffix}.html"
+                    for filename in (request, handoff):
+                        page.route(root + filename, lambda route, *, path=ROOT / filename:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(root + request + "#prepare-quote").status, 200)
+                    page.locator('#prepare-quote a[href$="#rack-readiness-title"]').press("Enter")
+                    expect(page).to_have_url(root + handoff + "#rack-readiness-title")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    heading = page.locator("#rack-readiness-title")
+                    expect(heading).to_be_focused()
+                    rack = page.locator("#rack-site-readiness")
+                    rack.locator('a[href$="/discovery/#dq"]').press("Tab")
+                    forward = rack.locator(f'a[href="{request}#rescheduled-installation"]')
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + request + "#rescheduled-installation")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    exercise = page.locator("#rescheduled-installation")
+                    expect(exercise).to_be_focused()
+                    expect(exercise.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(exercise.locator("tbody tr")).to_have_count(4)
+                    page.keyboard.press("Tab")
+                    back = exercise.locator("a[data-guide-section-return]")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#rack-readiness-title")
+                    expect(heading).to_be_focused()
+
     def test_datacenter_spare_readiness_round_trips_to_local_equipment_scope(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

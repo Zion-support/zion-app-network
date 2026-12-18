@@ -2740,9 +2740,10 @@ class LocalizedGuideTests(unittest.TestCase):
                     quote_path,
                     f'{guides.ORIGIN}/zion-app-network/{report_path}#report',
                     f'{guides.ORIGIN}{prefix}/discovery/#dq',
+                    f'datacenter-service-request-guide-2026{suffix}.html#rescheduled-installation',
                 ])
                 self.assertEqual([a['hreflang'] for a in section.find('a')],
-                                 [guides.UI[locale]['lang']] * 3)
+                                 [guides.UI[locale]['lang']] * 4)
                 self.assertEqual([a['href'] for a in section.find('a') if 'data-rack-quote-return' in a],
                                  [quote_path])
 
