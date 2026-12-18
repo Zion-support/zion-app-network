@@ -2245,7 +2245,8 @@ class LocalizedGuideTests(unittest.TestCase):
         names = {'en': 'On this page', 'pt': 'Nesta página', 'es': 'En esta página',
                  'fr': 'Sur cette page', 'de': 'Auf dieser Seite'}
         targets = ('discovery-scope-example', 'pilot-acceptance-example',
-                   'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title')
+                   'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap',
+                   'pilot-case-mix', 'pilot-privacy-title')
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
                 html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
