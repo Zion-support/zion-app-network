@@ -73,7 +73,7 @@ function finder(locale, { query = '', hash = cardAnchor } = {}) {
   const document = {
     documentElement: { lang: locales[locale] },
     getElementById(id) { return [form, ...cards, summary].find(card => card.id === id); },
-    querySelector(sel) { return sel === '#search' ? form : { addEventListener() {} }; },
+    querySelector(sel) { return sel === '#search' ? form : { addEventListener(name, fn) { events.set('back:' + name, fn); } }; },
     querySelectorAll(sel) { return sel === '#projects article' ? cards : languageLinks; },
   };
   const window = { addEventListener(name, fn) { windowEvents.set(name, fn); } };
@@ -81,6 +81,11 @@ function finder(locale, { query = '', hash = cardAnchor } = {}) {
   return { location, languageLinks, cards, controls, term, output, help,
     input(target) { events.get('input')({ target }); },
     reset() { events.get('reset:click')(); },
+    back(modifiers = {}) {
+      let prevented = false;
+      events.get('back:click')({...modifiers, preventDefault() { prevented = true; }});
+      return prevented;
+    },
     historyShow() { windowEvents.get('pageshow')(); },
     navigateHash(hash) { location.hash = hash; windowEvents.get('hashchange')(); },
     scrolled: () => scrolled,
@@ -156,5 +161,24 @@ test('the homepage search fragment survives across all locales without sharing t
     assert.equal(p.searchFocusCalls(), 1);
     p.navigateHash('#unrecognized');
     assert.ok(p.languageLinks.every(a => a.hash === ''));
+  }
+});
+
+test('returning from a result keeps the search landmark and only public filters in every locale', () => {
+  for (const locale of Object.keys(locales)) {
+    const p = finder(locale, {query: '?labs=1'});
+    p.term.value = 'inventory';
+    p.input(p.term);
+    const before = p.scrolled();
+    assert.equal(p.back({ctrlKey: true}), false);
+    assert.equal(p.location.hash, cardAnchor);
+    assert.equal(p.scrolled(), before);
+    assert.equal(p.back(), true);
+    assert.equal(p.location.hash, '#search');
+    assert.equal(p.location.search, '?labs=1');
+    assert.equal(p.term.value, 'inventory');
+    assert.equal(p.searchFocusCalls(), 1);
+    assert.equal(p.focusCalls(), 0);
+    assert.ok(p.languageLinks.every(a => a.hash === '#search' && a.search === '?labs=1'));
   }
 });

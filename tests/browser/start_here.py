@@ -1086,8 +1086,8 @@ class StartHereBrowserTests(unittest.TestCase):
     def test_finder_search_shortcut_retains_filters_and_keyboard_focus(self):
         script = ROOT / "assets/project-finder.js"
         layout = (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8")
-        asset = "/zion-app-network/assets/project-finder.js?v=case-summary-anchor"
-        self.assertIn('assets/project-finder.js?v=case-summary-anchor', layout)
+        asset = "/zion-app-network/assets/project-finder.js?v=finder-search-return"
+        self.assertIn('assets/project-finder.js?v=finder-search-return', layout)
         self.assertIn('id="search" hidden role="search" aria-label="{{ copy.title | escape }}" tabindex="-1"', layout)
         css = (ROOT / "assets/project-finder.css").read_text(encoding="utf-8")
         self.assertIn("#search:focus-visible", css)
@@ -1102,16 +1102,16 @@ class StartHereBrowserTests(unittest.TestCase):
                 <meta name="viewport" content="width=device-width, initial-scale=1">
                 <script defer src="{asset}"></script>
                 </head><body><nav class="languages">{links}</nav>
-                <div style="height: 750px">Intro</div>
+                <div id="main" tabindex="-1" style="height: 750px">Intro</div>
                 <div id="search" hidden role="search" aria-label="Find apps" tabindex="-1"><input type="search" id="find" aria-label="Find">
                 <input type="checkbox" id="local"><input type="checkbox" id="samples">
                 <input type="checkbox" id="labs"><input type="checkbox" id="briefs">
                 <button type="button">Clear</button><output data-label="Projects" data-none="None"></output></div>
-                <div id="projects"><article id="p-example"><h2><a hreflang="{lang}" href="/app/">Lab</a></h2>
+                <div id="projects" style="margin-top: 900px"><article id="p-example" tabindex="-1"><h2><a hreflang="{lang}" href="/app/">Lab</a></h2>
                 <a class="scenario" href="/lab/">Scenario</a><a class="previous"></a><a class="next"></a></article>
                 <article id="p-no-lab"><h2><a hreflang="{lang}" href="/other/">Other</a></h2>
                 <a class="previous"></a><a class="next"></a></article></div>
-                <div style="height: 900px"></div><a class="back" href="#search">Back</a></body></html>"""
+                <div style="height: 900px"></div><a class="back" href="#main">Back</a></body></html>"""
             page.route(base + f"projects-{code}.html?labs=1",
                        lambda route, *, source=source: route.fulfill(body=source, content_type="text/html; charset=utf-8"))
         for width, height in ((1280, 800), (390, 640)):
@@ -1143,6 +1143,19 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#p-no-lab")).to_be_hidden()
                     page.keyboard.press("Tab")
                     expect(page.locator("#find")).to_be_focused()
+                    page.locator("#find").fill("Lab")
+                    page.goto(dest.replace("#search", "#p-example"))
+                    expect(page.locator("#p-example")).to_be_focused()
+                    expect(page.locator(".back")).to_be_visible()
+                    page.locator(".back").press("Enter")
+                    expect(page).to_have_url(dest)
+                    expect(page.locator("#search")).to_be_focused()
+                    expect(page.locator("#find")).to_have_value("Lab")
+                    expect(page.locator("#labs")).to_be_checked()
+                    for href in page.locator(".languages a").all():
+                        self.assertTrue(href.get_attribute("href").endswith("?labs=1#search"))
+                    page.keyboard.press("Tab")
+                    expect(page.locator("#find")).to_be_focused()
 
     def test_finder_homepage_example_opens_and_focuses_summary_across_languages(self):
         import json
@@ -1150,7 +1163,7 @@ class StartHereBrowserTests(unittest.TestCase):
 
         page = self.page
         base = ORIGIN + GUIDE_ROOT
-        asset = "assets/project-finder.js?v=case-summary-anchor"
+        asset = "assets/project-finder.js?v=finder-search-return"
         page.route(base + asset, lambda route: route.fulfill(path=ROOT / "assets/project-finder.js",
                        content_type="text/javascript"))
         page.route(base + "assets/project-finder.css?v=search-focus-1",
