@@ -3440,6 +3440,55 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(directory + "#service-planning-title")
                 expect(page.locator("#service-planning-title")).to_be_focused()
 
+    def test_directory_more_guides_keeps_focus_through_locale_changes(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        target = page.locator("#more-guides")
+        switcher = target.locator('details[data-directory-section="more-guides"]')
+        summary = switcher.locator("summary")
+        for lang in LOCALES:
+            filename = f"directory-{lang[:2]}.html"
+            metadata = yaml.safe_load((ROOT / filename).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + filename, lambda route, *, body=html:
+                       route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+        cycle = ["pt-BR", "es", "fr", "de", "en"]
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, other in zip(cycle, cycle[1:] + cycle[:1]):
+                with self.subTest(width=width, lang=lang, other=other):
+                    source = f"directory-{lang[:2]}.html"
+                    destination = f"directory-{other[:2]}.html"
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    page.locator('.hero a[href="#more-guides"]').press("Enter")
+                    expect(page).to_have_url(root + source + "#more-guides")
+                    expect(target).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(summary).to_be_focused()
+                    expect(summary).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(switcher).to_have_attribute("open", "")
+                    link = switcher.locator(f'a[hreflang="{other}"]')
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#more-guides")
+                    link.press("Enter")
+                    expect(page).to_have_url(root + destination + "#more-guides")
+                    expect(page.locator("html")).to_have_attribute("lang", other)
+                    expect(target).to_be_focused()
+                    expect(target.locator("h2")).to_be_in_viewport()
+                    expect(target.locator(':scope > details:not(.section-languages)')).to_have_count(
+                        len(site["data"]["more_guides"]["groups"])
+                    )
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute(
+                        "href", root + destination
+                    )
+
     def test_directory_section_language_links_keep_context_and_focus_at_390px(self):
         import json
         from liquid import Environment
