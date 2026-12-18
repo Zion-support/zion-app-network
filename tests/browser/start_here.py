@@ -5643,5 +5643,73 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(supplier.locator('a[href*="supplier-quote-evidence-workbench"]')).to_be_focused()
 
 
+    def test_insurance_related_sector_links_keep_the_directory_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        env = Environment()
+        directory_template = env.from_string((ROOT / "_layouts/network_directory.html").read_text())
+        agriculture_template = env.from_string((ROOT / "_includes/agriculture111.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors", "agriculture111")}}
+        labels = {
+            "en": ("Telecom concepts", "Agriculture and FoodTech"),
+            "pt": ("Conceitos de telecomunicações", "Agricultura e FoodTech"),
+            "es": ("Conceptos de telecomunicaciones", "Agricultura y FoodTech"),
+            "fr": ("Concepts télécoms", "Agriculture et FoodTech"),
+            "de": ("Telekommunikationskonzepte", "Landwirtschaft und FoodTech"),
+        }
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            directory = f"directory-{code}.html"
+            insurance = f"app-network-batch113-oct07{suffix}.html"
+            telecom = f"app-network-batch112-oct07{suffix}.html"
+            agriculture = f"app-network-batch111-oct07{suffix}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            directory_html = directory_template.render(page=metadata, site=site)
+            farming_metadata = yaml.safe_load((ROOT / agriculture).read_text().split("---")[1])
+            farming_html = agriculture_template.render(page=farming_metadata, site=site)
+            for filename, body in ((directory, directory_html), (agriculture, farming_html)):
+                page.route(root + filename, lambda route, *, rendered=body: route.fulfill(
+                    body=rendered, content_type="text/html; charset=utf-8"))
+            for filename in (insurance, telecom):
+                page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                for selected, target in enumerate((telecom, agriculture)):
+                    with self.subTest(locale=locale, width=width, target=target):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                        entry = f'a[href="{GUIDE_ROOT}{insurance}"]'
+                        group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                        group.locator("summary").press("Enter")
+                        group.locator(entry).press("Enter")
+                        expect(page).to_have_url(root + insurance)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        footer = page.locator("footer nav")
+                        expected_links = (telecom, agriculture, "https://github.com/Zion-support/zion-app-network",
+                                          "/apps/content-hub.html")
+                        self.assertEqual(footer.locator("a").evaluate_all(
+                            "(links) => links.map((link) => link.getAttribute('href'))"), list(expected_links))
+                        page.locator('main a[href*="/discovery/"]').press("Tab")
+                        expect(footer.get_by_role("link", name=labels[code][0], exact=True)).to_be_focused()
+                        if selected:
+                            page.keyboard.press("Tab")
+                        link = footer.get_by_role("link", name=labels[code][selected], exact=True)
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        expect(link).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + target)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + target)
+                        expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
