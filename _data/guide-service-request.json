@@ -137,6 +137,41 @@
           ]
         },
         {
+          "id": "rescheduled-installation",
+          "title": "Fictional exercise: replan a postponed server installation",
+          "intro": "The original rack installation window was canceled. The team has no replacement date yet. Keep the visit pending and reconfirm the prerequisites below rather than carrying the original approvals forward by assumption.",
+          "table": {
+            "caption": "Reconfirm the visit; keep installation, testing and acceptance separate",
+            "columns": [
+              "Check",
+              "Record before moving ahead"
+            ],
+            "rows": [
+              [
+                "Local window and access",
+                "Request written confirmation of the replacement window, local time zone, rack access and any escort."
+              ],
+              [
+                "Equipment and accessories",
+                "Ask the site contact to verify the server, compatible rails and required cables are physically on site."
+              ],
+              [
+                "Execution and validation",
+                "Name who will install and who will run and review the agreed checks. Until the revised scope and price have written client confirmation, a matching PO and separate Zion release, do not dispatch."
+              ],
+              [
+                "Evidence and acceptance",
+                "After authorized work, record what was installed and the test results separately. Leave client acceptance pending until the authorized reviewer confirms it in writing."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026.html#rack-readiness-title",
+            "label": "Back to the rack installation checklist"
+          }
+        },
+        {
           "id": "review-handoff",
           "title": "3. Agree the handoff and the completion record",
           "intro": "A complete brief supports a decision; it does not authorize execution. Keep open requirements assigned to a person and a review deadline. Define the client's acceptance contact and the evidence they will receive before the work is released.",
@@ -345,6 +380,41 @@
               "linkLabel": "Abrir o exemplo de instalação em rack"
             }
           ]
+        },
+        {
+          "id": "rescheduled-installation",
+          "title": "Exercício fictício: reprograme uma instalação de servidor",
+          "intro": "A janela original de instalação em rack foi cancelada. Ainda não há nova data. Mantenha a visita pendente e confirme novamente os pré-requisitos abaixo, sem reaproveitar as aprovações anteriores por presunção.",
+          "table": {
+            "caption": "Confirme a nova visita e separe instalação, validação e aceite",
+            "columns": [
+              "Verificação",
+              "O que registrar para avançar"
+            ],
+            "rows": [
+              [
+                "Janela local e acesso",
+                "Peça confirmação escrita da nova janela, do fuso local, do acesso ao rack e da necessidade de acompanhante."
+              ],
+              [
+                "Equipamento e acessórios",
+                "Peça ao contato local que verifique se o servidor, os trilhos compatíveis e os cabos necessários estão no local."
+              ],
+              [
+                "Execução e validação",
+                "Indique quem fará a instalação e quem vai executar e revisar os testes acordados. Sem confirmação escrita do cliente para escopo e preço revisados, PO correspondente e liberação operacional separada da Zion, não despache."
+              ],
+              [
+                "Evidências e aceite",
+                "Depois do trabalho autorizado, registre separadamente o que foi instalado e os resultados dos testes. Mantenha o aceite pendente até a confirmação escrita do responsável autorizado pelo cliente."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rack-readiness-title",
+            "label": "Voltar ao checklist de instalação em rack"
+          }
         },
         {
           "id": "review-handoff",
@@ -561,6 +631,41 @@
           ]
         },
         {
+          "id": "rescheduled-installation",
+          "title": "Ejercicio ficticio: reprogramar una instalación de servidor",
+          "intro": "Se canceló la ventana original de instalación en rack. Todavía no hay fecha de reemplazo. Mantén la visita pendiente y vuelve a confirmar los requisitos sin dar por válidas las aprobaciones anteriores.",
+          "table": {
+            "caption": "Confirma la nueva visita; separa instalación, validación y aceptación",
+            "columns": [
+              "Verificación",
+              "Qué registrar antes de avanzar"
+            ],
+            "rows": [
+              [
+                "Ventana local y acceso",
+                "Solicita confirmación escrita de la nueva ventana, la zona horaria local, el acceso al rack y si se requiere acompañante."
+              ],
+              [
+                "Equipo y accesorios",
+                "Pide al contacto local que verifique que el servidor, los rieles compatibles y los cables necesarios están en el lugar."
+              ],
+              [
+                "Ejecución y validación",
+                "Identifica quién instalará el equipo y quién ejecutará y revisará las pruebas acordadas. No envíes al técnico sin confirmación escrita del cliente del alcance y precio revisados, orden de compra correspondiente y autorización operativa de Zion."
+              ],
+              [
+                "Evidencias y aceptación",
+                "Tras el trabajo autorizado, registra por separado lo instalado y los resultados. Deja pendiente la aceptación del cliente hasta que su responsable autorizado la confirme por escrito."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-es.html#rack-readiness-title",
+            "label": "Volver a la lista de instalación en rack"
+          }
+        },
+        {
           "id": "review-handoff",
           "title": "3. Acuerde el traspaso y el registro de finalización",
           "intro": "Un resumen completo facilita una decisión; no autoriza la ejecución. Asigne un responsable y un plazo de revisión a cada requisito pendiente. Defina el contacto de aceptación del cliente y las evidencias que recibirá antes de autorizar el trabajo.",
@@ -771,6 +876,41 @@
           ]
         },
         {
+          "id": "rescheduled-installation",
+          "title": "Exercice fictif : reprogrammer l’installation d’un serveur",
+          "intro": "Le créneau initial d’installation en baie a été annulé. Aucune nouvelle date n’est fixée. Laissez l’intervention en attente et reconfirmez les prérequis sans présumer que les accords précédents restent valables.",
+          "table": {
+            "caption": "Reconfirmer l’intervention et distinguer installation, validation et acceptation",
+            "columns": [
+              "Vérification",
+              "Éléments à consigner avant de poursuivre"
+            ],
+            "rows": [
+              [
+                "Créneau local et accès",
+                "Demander la confirmation écrite du nouveau créneau, du fuseau horaire local, de l’accès à la baie et d’un accompagnement éventuel."
+              ],
+              [
+                "Équipement et accessoires",
+                "Demander au contact sur site de vérifier la présence du serveur, des rails compatibles et des câbles nécessaires."
+              ],
+              [
+                "Exécution et validation",
+                "Nommer la personne qui installe et celle qui réalise et examine les tests convenus. Ne pas mobiliser de technicien sans accord écrit du client sur le périmètre et le prix révisés, bon de commande correspondant et autorisation opérationnelle distincte de Zion."
+              ],
+              [
+                "Preuves et acceptation",
+                "Après l’intervention autorisée, consigner séparément l’installation et les résultats des tests. Laisser l’acceptation du client en attente jusqu’à la confirmation écrite de son responsable habilité."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rack-readiness-title",
+            "label": "Revenir à la liste de vérification pour l’installation en baie"
+          }
+        },
+        {
           "id": "review-handoff",
           "title": "3. Convenez de la transmission et du compte rendu de réalisation",
           "intro": "Une demande complète facilite une décision ; elle n’autorise pas l’exécution. Attribuez à chaque exigence ouverte un responsable et une échéance de revue. Définissez le contact d’acceptation du client et les preuves qu’il recevra avant d’autoriser le travail.",
@@ -979,6 +1119,41 @@
               "linkLabel": "Beispiel zum Rack-Einbau öffnen"
             }
           ]
+        },
+        {
+          "id": "rescheduled-installation",
+          "title": "Fiktive Übung: einen verschobenen Servereinbau neu planen",
+          "intro": "Das ursprüngliche Zeitfenster für den Einbau im Rack wurde abgesagt. Ein neuer Termin steht noch nicht fest. Den Einsatz offenlassen und die Voraussetzungen erneut bestätigen lassen. Frühere Freigaben nicht ungeprüft übernehmen.",
+          "table": {
+            "caption": "Den Einsatz erneut bestätigen und Einbau, Prüfung und Abnahme trennen",
+            "columns": [
+              "Prüfpunkt",
+              "Was vor dem nächsten Schritt zu dokumentieren ist"
+            ],
+            "rows": [
+              [
+                "Örtliches Zeitfenster und Zutritt",
+                "Das neue Zeitfenster, die örtliche Zeitzone, den Zugang zum Rack und eine etwaige Begleitung schriftlich bestätigen lassen."
+              ],
+              [
+                "Gerät und Zubehör",
+                "Die Kontaktperson vor Ort soll prüfen, ob Server, passende Schienen und benötigte Kabel vor Ort sind."
+              ],
+              [
+                "Ausführung und Prüfung",
+                "Festlegen, wer einbaut und wer die vereinbarten Tests ausführt und prüft. Kein Einsatz ohne schriftliche Bestätigung von Umfang und Preis durch den Kunden, passende Bestellung und gesonderte Betriebsfreigabe von Zion."
+              ],
+              [
+                "Nachweise und Abnahme",
+                "Nach den freigegebenen Arbeiten Einbau und Testergebnisse getrennt festhalten. Die Kundenabnahme bleibt offen, bis die zuständige Person sie schriftlich bestätigt."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-de.html#rack-readiness-title",
+            "label": "Zur Checkliste für den Rackeinbau zurück"
+          }
         },
         {
           "id": "review-handoff",
