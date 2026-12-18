@@ -317,6 +317,30 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": f"{stem}{suffix}.html#customer-case-acceptance-title",
                                    "hreflang": tag, "data-customer-acceptance-return": None}])
 
+    def test_discovery_first_test_card_opens_a_same_language_readiness_case(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                source_suffix = "" if locale == "en" else f".{locale}"
+                target_suffix = {"en": "", "pt": "-pt-br"}.get(locale, f"-{locale}")
+                source = (ROOT / f"app-network-oct06-discovery{source_suffix}.html").read_text(encoding="utf-8")
+                case = f"app-to-pilot-paths-2026{target_suffix}.html"
+                expected = f"/zion-app-network/{case}#pilot-readiness-gap"
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                self.assertEqual([a for a in page.find("a") if "data-first-pilot-readiness" in a],
+                                 [{"href": expected, "hreflang": lang, "data-first-pilot-readiness": None}])
+                benefits = source.split('<div class="grid">', 1)[1].split('</section>', 1)[0]
+                cards = benefits.split('<div class="card">')
+                self.assertEqual(len(cards), 7)
+                self.assertEqual(Page(cards[4].split("</div>", 1)[0]).find("a"),
+                                 [{"href": expected, "hreflang": lang, "data-first-pilot-readiness": None}])
+                self.assertFalse(page.find("form"))
+                target = Page((ROOT / case).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], lang)
+                self.assertEqual([s.get("tabindex") for s in target.find("section")
+                                  if s.get("id") == "pilot-readiness-gap"], ["-1"])
+
     def test_localization_hub_routes_to_matching_published_directory_languages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-multilingual-localization-2026"
