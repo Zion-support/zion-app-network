@@ -40,7 +40,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a for a in links if a.get('href', '').startswith(base)],
                                  [{'href': destination, 'hreflang': lang}])
                 self.assertIn(f'>{label}</a>', section)
-                discovery = 'https://ziontechgroup.com/' + ('' if code == 'en' else code + '/') + 'discovery/'
+                discovery = f'https://ziontechgroup.com/{code}/discovery/'
                 self.assertEqual(links, [
                     {'href': destination, 'hreflang': lang},
                     {'href': discovery},
