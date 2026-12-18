@@ -53,26 +53,22 @@ function finder(locale, { query = '', hash = cardAnchor } = {}) {
     makeCard('newsletter-growth-copilot', { example: true, scenario: true }),
     makeCard('audit-guide', { example: true, guide: true }),
   ];
-  const help = {
+  const help = { open: false };
+  const summary = {
     id: 'case-3',
     hidden: false,
-    open: false,
-    matches(sel) {
-      return sel.split(',').map(v => v.trim()).some(v => v === 'details' || v === '.finder-head details[id^="case-"]');
-    },
-    querySelector(sel) {
-      assert.equal(sel, 'summary');
-      return { focus(options) {
-        assert.equal(options.preventScroll, true);
-        assert.equal(help.open, true);
-        summaryFocusCalls++;
-      } };
+    matches(sel) { return sel === '.finder-head summary[id^="case-"]'; },
+    closest(sel) { assert.equal(sel, 'details'); return help; },
+    focus(options) {
+      assert.equal(options.preventScroll, true);
+      assert.equal(help.open, true);
+      summaryFocusCalls++;
     },
     scrollIntoView() { scrolled++; },
   };
   const document = {
     documentElement: { lang: locales[locale] },
-    getElementById(id) { return [form, ...cards, help].find(card => card.id === id); },
+    getElementById(id) { return [form, ...cards, summary].find(card => card.id === id); },
     querySelector(sel) { return sel === '#search' ? form : { addEventListener() {} }; },
     querySelectorAll(sel) { return sel === '#projects article' ? cards : languageLinks; },
   };

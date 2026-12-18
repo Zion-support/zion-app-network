@@ -72,10 +72,11 @@
       history.replaceState(history.state, '', location.pathname + location.search);
       if (reveal) form.scrollIntoView();
     }
-    // A homepage link can open the filter controls directly; keep that jump on language change.
-    const selected = target && !target.hidden && target.matches('#search, #projects article, details');
+    // Keep homepage shortcuts at the filter controls or the same worked example after a language change.
+    const story = target?.matches('.finder-head summary[id^="case-"]');
+    const selected = target && !target.hidden && (story || target.matches('#search, #projects article'));
     if (reveal && selected) {
-      if (target.matches('details')) target.open = true;
+      if (story) target.closest('details').open = true;
       target.scrollIntoView();
     }
     for (const link of document.querySelectorAll('.languages a')) {
@@ -114,9 +115,9 @@
     const target = showTarget();
     // Focus the search landmark, not the input: Tab enters the field without opening a touch keyboard.
     if (target === form) form.focus({preventScroll: true});
-    // Reveal/focus the worked example so the next Tab reaches its first step.
-    else if (target?.matches('.finder-head details[id^="case-"]')) {
-      target.querySelector('summary').focus({preventScroll: true});
+    // The native fragment is focusable at document load; focus it here on later hash changes as well.
+    else if (target?.matches('.finder-head summary[id^="case-"]')) {
+      target.focus({preventScroll: true});
     }
   }
 

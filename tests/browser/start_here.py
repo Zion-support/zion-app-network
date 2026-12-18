@@ -1086,8 +1086,8 @@ class StartHereBrowserTests(unittest.TestCase):
     def test_finder_search_shortcut_retains_filters_and_keyboard_focus(self):
         script = ROOT / "assets/project-finder.js"
         layout = (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8")
-        asset = "/zion-app-network/assets/project-finder.js?v=case-focus-1"
-        self.assertIn('assets/project-finder.js?v=case-focus-1', layout)
+        asset = "/zion-app-network/assets/project-finder.js?v=case-summary-anchor"
+        self.assertIn('assets/project-finder.js?v=case-summary-anchor', layout)
         self.assertIn('id="search" hidden role="search" aria-label="{{ copy.title | escape }}" tabindex="-1"', layout)
         css = (ROOT / "assets/project-finder.css").read_text(encoding="utf-8")
         self.assertIn("#search:focus-visible", css)
@@ -1150,7 +1150,7 @@ class StartHereBrowserTests(unittest.TestCase):
 
         page = self.page
         base = ORIGIN + GUIDE_ROOT
-        asset = "assets/project-finder.js?v=case-focus-1"
+        asset = "assets/project-finder.js?v=case-summary-anchor"
         page.route(base + asset, lambda route: route.fulfill(path=ROOT / "assets/project-finder.js",
                        content_type="text/javascript"))
         page.route(base + "assets/project-finder.css?v=search-focus-1",
@@ -1186,8 +1186,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(dest + "#case-3")
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", dest)
-                    case = page.locator("#case-3")
-                    summary = case.locator("summary")
+                    summary = page.locator("summary#case-3")
+                    case = page.locator("details").filter(has=summary)
                     expect(case).to_have_js_property("open", True)
                     expect(summary).to_have_text(data["finder_copy"][code]["cards"][2][0])
                     expect(summary).to_be_focused()
@@ -1200,7 +1200,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     switch = page.locator(f'.languages a[hreflang="{following}"]')
                     expect(switch).to_have_attribute("href", f"{base}projects-{following[:2]}.html#case-3")
                     switch.press("Enter")
-            expect(page.locator("#case-3 summary")).to_be_focused()
+            expect(page.locator("summary#case-3")).to_be_focused()
 
     def test_scope_change_entry_and_written_template_keep_position_when_switching_language(self):
         page = self.page
