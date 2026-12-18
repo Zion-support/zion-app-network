@@ -4559,6 +4559,74 @@ class StartHereBrowserTests(unittest.TestCase):
                     )
 
 
+    def test_translated_product_check_and_translation_case_round_trip_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        exercise = "batch66-sept27"
+        slug = "ai-content-translator"
+        names = ("guide-ui", "field_calculators", "collection_index", "practice_ui", "practice_topics",
+                 "practice_cases", "practice_profiles", "project_topics", "reading_notes", "project_briefs",
+                 "work_cases", "finder_copy", "project_map", "sectors")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        env = Environment()
+        layouts = {name: env.from_string((ROOT / f"_layouts/{name}.html").read_text(encoding="utf-8"))
+                   for name in ("collection_reader", "practice", "project_brief")}
+        for asset, url, mime in (
+            ("collection-reader.css", "collection-reader.css", "text/css"),
+            ("project-brief.css", "project-brief.css", "text/css"),
+            ("practice.css", "practice.css", "text/css"),
+            ("practice.js", "practice.js?v=topic-selector", "text/javascript"),
+            ("case-links.js", "case-links.js", "text/javascript"),
+        ):
+            page.route(root + "assets/" + url, lambda route, *, asset=asset, mime=mime: route.fulfill(
+                path=ROOT / "assets" / asset, content_type=mime))
+        row = next(row for row in data["collection_index"] if row["id"] == exercise)
+        for lang in LOCALES:
+            code = lang[:2]
+            collection = f"read/{code}/{exercise}.html"
+            practice = f"practice/shop-{code}.html"
+            brief = f"brief/{code}/{slug}.html"
+            for path, name in ((collection, "collection_reader"), (practice, "practice"), (brief, "project_brief")):
+                meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                rendered = layouts[name].render(page=meta, site={"data": data})
+                page.route(root + path, lambda route, *, rendered=rendered: route.fulfill(
+                    body=rendered, content_type="text/html; charset=utf-8"))
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto(root + collection + "#example")
+                    page.locator(f'#example a[href="{GUIDE_ROOT}{practice}#{exercise}"]').press("Enter")
+                    expect(page).to_have_url(root + practice + f"#{exercise}")
+                    question = page.locator(f"#{exercise}")
+                    expect(question).to_be_focused()
+                    expect(question.locator("h2")).to_have_text(row["practice"][code]["question"])
+                    example = question.locator(f'.profiles a[href="{GUIDE_ROOT}{brief}#task-example"]')
+                    expect(example).to_have_count(1)
+                    expect(example).to_be_visible()
+                    example.press("Enter")
+                    expect(page).to_have_url(root + brief + "#task-example")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    case = page.locator("#task-example")
+                    expect(case).to_be_focused()
+                    expect(case.locator("h2")).to_be_in_viewport()
+                    expect(case.locator(".result")).to_have_text(data["work_cases"]["voice"]["result"][code])
+                    back = case.locator(f'a[href="{GUIDE_ROOT}{practice}#{exercise}"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(case.locator("a.eyebrow")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + practice + f"#{exercise}")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(question).to_be_focused()
+                    expect(question.locator("h2")).to_be_in_viewport()
+
     def test_shop_practice_language_switch_keeps_the_topic_menu_in_focus(self):
         import json
         from liquid import Environment
