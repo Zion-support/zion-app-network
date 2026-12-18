@@ -109,9 +109,15 @@
     form.scrollIntoView();
     term.focus({preventScroll: true});
   });
-  window.addEventListener('hashchange', () => showTarget());
+  function followFragment() {
+    showTarget();
+    // Focus the search landmark, not the input: Tab enters the field without opening a touch keyboard.
+    if (location.hash === '#search') form.focus({preventScroll: true});
+  }
+
+  window.addEventListener('hashchange', followFragment);
   window.addEventListener('pageshow', () => { filter(); showTarget(); });
   form.hidden = false;
   filter();
-  showTarget();
+  followFragment();
 })();

@@ -1043,13 +1043,15 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(start)
                 expect(page.locator("#pilot-acceptance-example")).to_be_focused()
 
-    def test_finder_locale_switch_keeps_homepage_search_link_at_390px(self):
+    def test_finder_search_shortcut_retains_filters_and_keyboard_focus(self):
         script = ROOT / "assets/project-finder.js"
         layout = (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8")
-        asset = "/zion-app-network/assets/project-finder.js?v=search-anchor-1"
-        self.assertIn('assets/project-finder.js?v=search-anchor-1', layout)
+        asset = "/zion-app-network/assets/project-finder.js?v=search-focus-1"
+        self.assertIn('assets/project-finder.js?v=search-focus-1', layout)
+        self.assertIn('id="search" hidden role="search" aria-label="{{ copy.title | escape }}" tabindex="-1"', layout)
+        css = (ROOT / "assets/project-finder.css").read_text(encoding="utf-8")
+        self.assertIn("#search:focus-visible", css)
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         base = ORIGIN + GUIDE_ROOT
         page.route(ORIGIN + asset, lambda route: route.fulfill(path=script, content_type="text/javascript"))
         for lang in LOCALES:
@@ -1061,7 +1063,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 <script defer src="{asset}"></script>
                 </head><body><nav class="languages">{links}</nav>
                 <div style="height: 750px">Intro</div>
-                <div id="search" hidden><input type="search" id="find" aria-label="Find">
+                <div id="search" hidden role="search" aria-label="Find apps" tabindex="-1"><input type="search" id="find" aria-label="Find">
                 <input type="checkbox" id="local"><input type="checkbox" id="samples">
                 <input type="checkbox" id="labs"><input type="checkbox" id="briefs">
                 <button type="button">Clear</button><output data-label="Projects" data-none="None"></output></div>
@@ -1072,21 +1074,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 <div style="height: 900px"></div><a class="back" href="#search">Back</a></body></html>"""
             page.route(base + f"projects-{code}.html?labs=1",
                        lambda route, *, source=source: route.fulfill(body=source, content_type="text/html; charset=utf-8"))
-        page.goto(base + "projects-pt.html?labs=1#search")
-        expect(page.locator("#find")).to_be_in_viewport()
-        page.locator("#find").fill("unique search text")
-        for lang in ("en", "es", "fr", "de", "pt-BR"):
-            with self.subTest(locale=lang):
-                dest = base + f"projects-{lang[:2]}.html?labs=1#search"
-                link = page.locator(f'.languages a[hreflang="{lang}"]')
-                expect(link).to_have_attribute("href", dest)
-                link.press("Enter")
-                expect(page).to_have_url(dest)
-                expect(page.locator("html")).to_have_attribute("lang", lang)
-                expect(page.locator("#find")).to_be_in_viewport()
-                expect(page.locator("#find")).to_have_value("")
-                expect(page.locator("#labs")).to_be_checked()
-                expect(page.locator("output")).to_contain_text("1 / 2")
+        for width, height in ((1280, 800), (390, 640)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.goto("about:blank")
+            page.goto(base + "projects-pt.html?labs=1")
+            expect(page.locator("#search")).not_to_be_focused()
+            expect(page.locator("#find")).not_to_be_focused()
+            page.goto(base + "projects-pt.html?labs=1#search")
+            expect(page.locator("#search")).to_be_focused()
+            expect(page.locator("#find")).to_be_in_viewport()
+            page.keyboard.press("Tab")
+            expect(page.locator("#find")).to_be_focused()
+            page.locator("#find").fill("unique search text")
+            for lang in ("en", "es", "fr", "de", "pt-BR"):
+                with self.subTest(locale=lang, width=width):
+                    dest = base + f"projects-{lang[:2]}.html?labs=1#search"
+                    link = page.locator(f'.languages a[hreflang="{lang}"]')
+                    expect(link).to_have_attribute("href", dest)
+                    link.press("Enter")
+                    expect(page).to_have_url(dest)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#search")).to_be_focused()
+                    expect(page.locator("#find")).to_be_in_viewport()
+                    expect(page.locator("#find")).to_have_value("")
+                    expect(page.locator("#labs")).to_be_checked()
+                    expect(page.locator("output")).to_contain_text("1 / 2")
+                    expect(page.locator("#p-example")).to_be_visible()
+                    expect(page.locator("#p-no-lab")).to_be_hidden()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("#find")).to_be_focused()
 
     def test_scope_change_entry_and_written_template_keep_position_when_switching_language(self):
         page = self.page
