@@ -121,7 +121,12 @@ def render(guide, locale, guides):
                 link(item["href"], item["label"], f' hreflang="{esc(u["lang"])}"')
                 for item in related_links
             )
-            cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{nearby}{source}</div>{language_note}</article>')
+            card_attrs, heading_attrs = '', ''
+            if anchor := resource.get('anchorId'):
+                heading_id = anchor + '-title'
+                card_attrs = f' id="{esc(anchor)}" tabindex="-1" aria-labelledby="{esc(heading_id)}"'
+                heading_attrs = f' id="{esc(heading_id)}"'
+            cards.append(f'<article class="card"{card_attrs}><h3{heading_attrs}>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{nearby}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
         focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'rescheduled-installation'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('storage-maintenance', 'spare-readiness'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('legal-ops', 'review-status'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'rental-kit'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources'), ('q4-showcase', 'property'), ('green-education', 'pilot-decision'), ('green-education', 'education'), ('form-builder-planning', 'starting-point'), ('form-builder-planning', 'tray-fit'), ('form-builder-planning', 'return-intake')} else ''
         if guide['id'] == 'catalog-navigation' and section['id'] in {
