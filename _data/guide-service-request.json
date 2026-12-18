@@ -59,6 +59,13 @@
               "href": "/zion-app-network/form-builder-planning-guide.html#practice",
               "language": "en",
               "linkLabel": "Open the Form Builder exercise"
+            },
+            {
+              "name": "Check the spare before a storage visit",
+              "description": "See why a supplier reservation does not prove that the compatible spare is ready for the visit.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026.html#spare-readiness",
+              "language": "en",
+              "linkLabel": "Open the spare-readiness example"
             }
           ]
         },
@@ -262,6 +269,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#practice",
               "language": "pt",
               "linkLabel": "Abrir o exercício do Form Builder"
+            },
+            {
+              "name": "Confira a peça de reposição antes da visita de storage",
+              "description": "Veja por que a reserva do fornecedor não prova que a peça compatível está pronta para a visita.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html#spare-readiness",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de conferência da peça"
             }
           ]
         },
@@ -469,6 +483,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-es.html#practice",
               "language": "es",
               "linkLabel": "Abrir el ejercicio de Form Builder"
+            },
+            {
+              "name": "Comprueba el repuesto antes de la visita de almacenamiento",
+              "description": "Una reserva del proveedor no demuestra que el repuesto compatible esté preparado para la visita.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-es.html#spare-readiness",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de verificación del repuesto"
             }
           ]
         },
@@ -672,6 +693,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-fr.html#practice",
               "language": "fr",
               "linkLabel": "Ouvrir l’exercice Form Builder"
+            },
+            {
+              "name": "Vérifier la pièce de rechange avant l’intervention sur le stockage",
+              "description": "Une réservation fournisseur ne prouve pas que la pièce compatible est prête pour l’intervention.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-fr.html#spare-readiness",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de vérification de la pièce"
             }
           ]
         },
@@ -875,6 +903,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-de.html#practice",
               "language": "de",
               "linkLabel": "Übung zu Form Builder öffnen"
+            },
+            {
+              "name": "Das Ersatzteil vor dem Speicherservice prüfen",
+              "description": "Eine Reservierung beim Lieferanten belegt nicht, dass das kompatible Ersatzteil für den Einsatz bereitliegt.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-de.html#spare-readiness",
+              "language": "de",
+              "linkLabel": "Beispiel zur Ersatzteilprüfung öffnen"
             }
           ]
         },

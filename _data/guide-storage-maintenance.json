@@ -66,6 +66,41 @@
           ]
         },
         {
+          "id": "spare-readiness",
+          "title": "Fictional example: a reserved spare is not ready stock",
+          "intro": "The storage visit needs the approved reference PART-A. The distributor’s reservation names PART-A, but the item delivered to staging is labeled PART-B. Similar packaging is not evidence of compatibility. A verified spare does not replace written client approval, a matching purchase order or Zion’s separate operational release.",
+          "table": {
+            "caption": "SR-24: compare the approved reference, reservation and item received",
+            "columns": [
+              "Evidence",
+              "What it establishes",
+              "What to record"
+            ],
+            "rows": [
+              [
+                "Approved scope",
+                "The technical owner specified PART-A.",
+                "Keep PART-A as the baseline; do not substitute on appearance alone."
+              ],
+              [
+                "Supplier reservation",
+                "The supplier set aside PART-A on paper.",
+                "Record the reservation; do not count it as the part available for the visit."
+              ],
+              [
+                "Item received",
+                "The physical label says PART-B.",
+                "Record the discrepancy and keep the replacement pending. Ask the supplier to reconcile it and the technical owner to verify the correct part before releasing this prerequisite."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
+            "label": "Back to the equipment and scope checklist"
+          }
+        },
+        {
           "id": "execution-evidence",
           "title": "2. Agree what will prove the work performed",
           "intro": "Define the expected checks before the visit. After authorized work, record what was actually done, what was not attempted and why. Reference permitted logs or photographs without placing credentials, customer data or unrestricted production information in a public example.",
@@ -232,6 +267,41 @@
               "linkLabel": "Abrir o questionário Discovery gratuito"
             }
           ]
+        },
+        {
+          "id": "spare-readiness",
+          "title": "Exemplo fictício: reserva não é peça disponível",
+          "intro": "A visita de storage exige a referência aprovada PART-A. A reserva do distribuidor indica PART-A, mas a peça recebida na preparação tem etiqueta PART-B. Embalagens parecidas não comprovam compatibilidade. A peça verificada não substitui o aceite escrito do cliente, o pedido de compra correspondente nem a liberação operacional separada da Zion.",
+          "table": {
+            "caption": "SR-24: compare a referência aprovada, a reserva e a peça recebida",
+            "columns": [
+              "Evidência",
+              "O que comprova",
+              "O que registrar"
+            ],
+            "rows": [
+              [
+                "Escopo aprovado",
+                "O responsável técnico especificou PART-A.",
+                "Mantenha PART-A como referência; não aceite substituição só pela aparência."
+              ],
+              [
+                "Reserva do fornecedor",
+                "O fornecedor registrou a reserva de PART-A.",
+                "Registre a reserva, mas não conte a peça como disponível para a visita."
+              ],
+              [
+                "Peça recebida",
+                "A etiqueta da peça indica PART-B.",
+                "Registre a divergência e mantenha a troca pendente. Peça ao fornecedor que esclareça a diferença e ao responsável técnico que verifique a peça correta antes de liberar esse pré-requisito."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
+            "label": "Voltar ao checklist de equipamento e escopo"
+          }
         },
         {
           "id": "execution-evidence",
@@ -402,6 +472,41 @@
           ]
         },
         {
+          "id": "spare-readiness",
+          "title": "Ejemplo ficticio: reservar un repuesto no significa tenerlo disponible",
+          "intro": "La visita de almacenamiento requiere la referencia aprobada PART-A. El distribuidor reservó PART-A, pero la pieza recibida en la zona de preparación lleva la etiqueta PART-B. Un embalaje parecido no demuestra compatibilidad. Verificar el repuesto no sustituye la aprobación escrita del cliente, la orden de compra correspondiente ni la autorización operativa de Zion.",
+          "table": {
+            "caption": "SR-24: compara la referencia aprobada, la reserva y la pieza recibida",
+            "columns": [
+              "Evidencia",
+              "Qué demuestra",
+              "Qué registrar"
+            ],
+            "rows": [
+              [
+                "Alcance aprobado",
+                "El responsable técnico especificó PART-A.",
+                "Mantén PART-A como referencia; no aceptes una sustitución solo por su aspecto."
+              ],
+              [
+                "Reserva del proveedor",
+                "El proveedor registró la reserva de PART-A.",
+                "Registra la reserva, pero no cuentes la pieza como disponible para la visita."
+              ],
+              [
+                "Pieza recibida",
+                "La etiqueta de la pieza indica PART-B.",
+                "Registra la discrepancia y deja pendiente la sustitución. Pide al proveedor que aclare la diferencia y al responsable técnico que verifique la pieza correcta antes de dar por cumplido este requisito."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
+            "label": "Volver a la lista de verificación del equipo y el alcance"
+          }
+        },
+        {
           "id": "execution-evidence",
           "title": "2. Acuerde las evidencias del trabajo realizado",
           "intro": "Defina las comprobaciones esperadas antes de la visita. Tras el trabajo autorizado, registre qué se hizo, qué no se intentó y por qué. Referencie registros o fotografías permitidos sin incluir credenciales, datos de clientes ni información de producción sin restricciones en un ejemplo público.",
@@ -570,6 +675,41 @@
           ]
         },
         {
+          "id": "spare-readiness",
+          "title": "Exemple fictif : une pièce réservée n’est pas une pièce disponible",
+          "intro": "L’intervention sur le stockage requiert la référence approuvée PART-A. Le distributeur a réservé PART-A, mais la pièce livrée en préparation porte l’étiquette PART-B. Un emballage similaire ne prouve pas la compatibilité. Vérifier la pièce ne remplace ni l’accord écrit du client, ni le bon de commande correspondant, ni l’autorisation opérationnelle de Zion.",
+          "table": {
+            "caption": "SR-24 : comparer la référence approuvée, la réservation et la pièce reçue",
+            "columns": [
+              "Justificatif",
+              "Ce qu’il établit",
+              "Ce qu’il faut consigner"
+            ],
+            "rows": [
+              [
+                "Périmètre approuvé",
+                "Le responsable technique a spécifié PART-A.",
+                "Conserver PART-A comme référence ; ne pas accepter de substitution sur la seule apparence."
+              ],
+              [
+                "Réservation fournisseur",
+                "Le fournisseur a enregistré la réservation de PART-A.",
+                "Consigner la réservation sans considérer la pièce comme disponible pour l’intervention."
+              ],
+              [
+                "Pièce reçue",
+                "L’étiquette de la pièce indique PART-B.",
+                "Consigner l’écart et laisser le remplacement en attente. Demander au fournisseur de clarifier l’écart et au responsable technique de vérifier la bonne pièce avant de lever ce prérequis."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
+            "label": "Revenir à la liste de vérification du matériel et du périmètre"
+          }
+        },
+        {
           "id": "execution-evidence",
           "title": "2. Convenir des preuves des travaux réalisés",
           "intro": "Définissez les contrôles attendus avant la visite. Après les travaux autorisés, consignez ce qui a été réalisé, ce qui n’a pas été tenté et pourquoi. Référencez les journaux ou photos autorisés sans placer d’identifiants de connexion, de données client ni d’informations de production sans restriction dans un exemple public.",
@@ -736,6 +876,41 @@
               "linkLabel": "Kostenlosen Discovery-Fragebogen öffnen"
             }
           ]
+        },
+        {
+          "id": "spare-readiness",
+          "title": "Fiktives Beispiel: reserviert bedeutet nicht einsatzbereit",
+          "intro": "Für den Speicherservice ist die freigegebene Teilenummer PART-A erforderlich. Der Lieferant hat PART-A reserviert, doch das eingegangene Teil trägt die Kennzeichnung PART-B. Eine ähnliche Verpackung belegt keine Kompatibilität. Ein geprüftes Ersatzteil ersetzt weder die schriftliche Kundenzustimmung noch die zugehörige Bestellung oder Zions gesonderte Betriebsfreigabe.",
+          "table": {
+            "caption": "SR-24: Freigabe, Reservierung und Wareneingang vergleichen",
+            "columns": [
+              "Nachweis",
+              "Was er belegt",
+              "Was zu dokumentieren ist"
+            ],
+            "rows": [
+              [
+                "Freigegebener Umfang",
+                "Die technisch verantwortliche Person hat PART-A festgelegt.",
+                "PART-A als Referenz beibehalten; kein Ersatz allein aufgrund des Aussehens."
+              ],
+              [
+                "Reservierung beim Lieferanten",
+                "Der Lieferant hat die Reservierung von PART-A dokumentiert.",
+                "Die Reservierung erfassen, das Teil aber nicht als für den Einsatz verfügbar zählen."
+              ],
+              [
+                "Eingegangenes Teil",
+                "Die Kennzeichnung am Teil lautet PART-B.",
+                "Die Abweichung dokumentieren und den Austausch offenlassen. Der Lieferant soll den Unterschied klären und die technisch verantwortliche Person das richtige Teil prüfen, bevor diese Voraussetzung als erfüllt gilt."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
+            "label": "Zur Checkliste für Geräte und Leistungsumfang zurück"
+          }
         },
         {
           "id": "execution-evidence",
