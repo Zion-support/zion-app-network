@@ -5055,7 +5055,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 cases_href = f'/zion-app-network/cases-{locale}.html#capacity'
                 self.assertEqual([a for a in Page(source).find('a') if a['href'] == cases_href],
                                  [{'href': cases_href, 'hreflang': lang}])
-                self.assertEqual(len(Page(source).find('article')), 7)
+                self.assertEqual(len(Page(source).find('article')), 8)
                 self.assertEqual(len(Page(source).find('table')), 1)
                 case_layout = (ROOT / '_layouts/work_cases.html').read_text(encoding='utf-8')
                 self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', case_layout)

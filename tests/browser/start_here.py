@@ -358,6 +358,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#prepare-quote")).to_be_focused()
                 expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
 
+    def test_solar_worked_example_uses_local_pilot_evidence_with_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        target = "#pilot-decision"
+        for locale, (suffix, _) in LOCALES.items():
+            guide = f"app-network-batch78-oct04{suffix}.html"
+            pilot = f"app/network-green-energy-education-showcase{suffix}.html"
+            for filename in (guide, pilot):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    page.locator('.guide-contents a[href="#energy-water"]').press("Enter")
+                    expect(page.locator("#energy-water")).to_be_focused()
+                    evidence = page.locator(f'#energy-water a[href="{GUIDE_ROOT}{pilot}{target}"]')
+                    expect(evidence).to_have_attribute("hreflang", locale)
+                    example = evidence.locator("xpath=ancestor::article[1]")
+                    for value in ("50 kWh", "20 kWh", "80 kWh", "30 kWh", "110 kWh", "(50 − 20)", "(30 + 80)"):
+                        expect(example).to_contain_text(value)
+                    expect(example.locator("xpath=preceding-sibling::article[1]//h3")).to_have_text(
+                        "Solar ROI Optimizer")
+                    evidence.press("Enter")
+                    expect(page).to_have_url(root + pilot + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(target)).to_be_focused()
+                    expect(page.locator(target + "-title")).to_be_in_viewport()
+
     def test_catalog_reliability_examples_round_trip_with_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
