@@ -66,14 +66,15 @@
     footer{border-top:1px solid var(--line);margin-top:32px;padding:16px 0 32px;color:var(--muted);font-size:.95rem}
     @media(max-width:720px){.wrap{padding:0 16px}.steps{grid-template-columns:1fr}.hero{border-radius:12px}.actions{gap:10px}.actions .button{flex:1 1 220px}}
     @media print{body{background:white;color:#111}.wrap{max-width:none;padding:0}.card,.hero{background:white;box-shadow:none;break-inside:avoid}h1,h2,h3,p,.card p,.steps li,.intent,.scope,.section-intro,.notice{color:#111}nav,.actions,.skip{display:none}a{color:inherit}.grid{display:block}.card{margin:12px 0}}
-    #more-guides details{padding:.25rem 1rem;border:1px solid var(--line);border-radius:12px;margin:.65rem 0;background:var(--panel)}
-    #more-guides summary{cursor:pointer;padding:.7rem 0;min-height:44px;font-weight:650;overflow-wrap:anywhere}
-    #more-guides summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-    #more-guides summary::marker{color:var(--accent)}
-    #more-guides ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.4rem 1.2rem}
-    #more-guides li a{display:block;min-height:44px;padding:.6rem 0}
+    #more-guides > details:not(.section-languages){padding:.25rem 1rem;border:1px solid var(--line);border-radius:12px;margin:.65rem 0;background:var(--panel)}
+    #more-guides > details:not(.section-languages) summary{cursor:pointer;padding:.7rem 0;min-height:44px;font-weight:650;overflow-wrap:anywhere}
+    #more-guides > details:not(.section-languages) summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    #more-guides > details:not(.section-languages) summary::marker{color:var(--accent)}
+    #more-guides > details:not(.section-languages) ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.4rem 1.2rem}
+    #more-guides > details:not(.section-languages) li a{display:block;min-height:44px;padding:.6rem 0}
     .section-languages{margin:.6rem 0;color:var(--muted);font-size:.9rem}
     .section-languages summary{cursor:pointer;min-height:44px;width:fit-content;padding:.55rem 0}
+    .section-languages summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
     .section-languages ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.15rem .75rem}
     .section-languages li a{display:inline-flex;align-items:center;min-height:44px}
   </style>
@@ -152,8 +153,9 @@
     {% endif %}
     {% assign more = site.data.more_guides %}
     {% if more %}
-    <section id="more-guides" aria-labelledby="more-guides-title">
+    <section id="more-guides" tabindex="-1" aria-labelledby="more-guides-title">
       <h2 id="more-guides-title">{{ more.heading[c.locale] | escape }}</h2>
+      {{ section_languages | replace: 'SECTION_FRAGMENT', 'more-guides' }}
       <div class="actions">
         <a class="button" href="/zion-app-network/practice/field-{{ c.locale }}.html#topics">{{ site.data.practice_ui[c.locale].heading | escape }}</a>
         {% for pair in site.data.sectors %}{% assign sector = pair[1] %}
