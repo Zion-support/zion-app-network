@@ -379,7 +379,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     example = evidence.locator("xpath=ancestor::article[1]")
                     for value in ("50 kWh", "20 kWh", "80 kWh", "30 kWh", "110 kWh", "(50 − 20)", "(30 + 80)"):
                         expect(example).to_contain_text(value)
-                    expect(example.locator("xpath=preceding-sibling::article[1] h3")).to_have_text(
+                    expect(example.locator("xpath=preceding-sibling::article[1]//h3")).to_have_text(
                         "Solar ROI Optimizer")
                     evidence.press("Enter")
                     expect(page).to_have_url(root + pilot + target)
