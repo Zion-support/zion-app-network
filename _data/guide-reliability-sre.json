@@ -108,10 +108,16 @@
               "description": "With the incident timeline in hand, reopen the SLA calculator and confirm which minutes the agreement counts.",
               "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
               "linkLabel": "Return to SLA planning",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026.html#support-deadlines",
-                "label": "Back to the support-ticket deadline exercise"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/sla-calculator/",
+                  "label": "Estimate downtime and illustrative SLA credits"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026.html#support-deadlines",
+                  "label": "Back to the support-ticket deadline exercise"
+                }
+              ]
             },
             {
               "name": "Compare other industry planning paths",
@@ -301,10 +307,16 @@
               "description": "Com a linha do tempo em mãos, abra a calculadora de SLA e confirme quais minutos o contrato manda contabilizar.",
               "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
               "linkLabel": "Voltar ao planejamento de SLA",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-deadlines",
-                "label": "Voltar ao exercício de prazos do chamado"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/pt/sla-calculator/",
+                  "label": "Estimar a indisponibilidade e os créditos ilustrativos de SLA"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-deadlines",
+                  "label": "Voltar ao exercício de prazos do chamado"
+                }
+              ]
             },
             {
               "name": "Compare outros caminhos de planejamento por setor",
@@ -494,10 +506,16 @@
               "description": "Con la cronología del incidente, abra la calculadora de SLA y confirme qué minutos contabiliza el contrato.",
               "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
               "linkLabel": "Volver a la planificación del SLA",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-deadlines",
-                "label": "Volver al ejercicio de plazos del aviso"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/es/sla-calculator/",
+                  "label": "Estimar la inactividad y los créditos ilustrativos de SLA"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-deadlines",
+                  "label": "Volver al ejercicio de plazos del aviso"
+                }
+              ]
             },
             {
               "name": "Compare otras rutas de planificación por sector",
@@ -687,10 +705,16 @@
               "description": "Reprenez la chronologie de l’incident, ouvrez le calculateur de SLA et vérifiez quelles minutes le contrat prend en compte.",
               "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
               "linkLabel": "Revenir à la planification du SLA",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-deadlines",
-                "label": "Revenir à l’exercice sur les délais de la demande"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/fr/sla-calculator/",
+                  "label": "Estimer l’indisponibilité et les crédits SLA à titre indicatif"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-deadlines",
+                  "label": "Revenir à l’exercice sur les délais de la demande"
+                }
+              ]
             },
             {
               "name": "Comparer les autres parcours de planification par secteur",
@@ -880,10 +904,16 @@
               "description": "Öffnen Sie mit dem Vorfallzeitplan erneut den SLA-Rechner und prüfen Sie, welche Minuten der Vertrag berücksichtigt.",
               "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
               "linkLabel": "Zurück zur SLA-Planung",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-deadlines",
-                "label": "Zurück zur Übung zu den Supportfristen"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/de/sla-calculator/",
+                  "label": "Ausfallzeit und beispielhafte SLA-Gutschriften berechnen"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-deadlines",
+                  "label": "Zurück zur Übung zu den Supportfristen"
+                }
+              ]
             },
             {
               "name": "Weitere Planungswege nach Branche vergleichen",
