@@ -1609,17 +1609,19 @@ class StartHereBrowserTests(unittest.TestCase):
                 with self.subTest(width=width, locale=locale):
                     tools = f"app-network-batch40-sept25{suffix}.html"
                     pilot = f"app-to-pilot-paths-2026{suffix}.html"
-                    page.goto(root + tools + "#more-planning")
+                    page.goto("about:blank")
+                    response = page.goto(root + tools + "#more-planning")
+                    self.assertIsNotNone(response)
+                    self.assertEqual(response.status, 200)
+                    expect(page.locator("#more-planning")).to_be_focused()
                     source = page.locator(f'#more-planning a[href$="{pilot}#pilot-unit-cost-example"]')
                     expect(source).to_have_attribute("hreflang", locale)
-                    source.press("Enter")
+                    self.activate_focused_link_with_tab(source, max_tabs=8)
                     expect(page).to_have_url(root + pilot + "#pilot-unit-cost-example")
                     expect(page.locator("#pilot-unit-cost-example")).to_be_focused()
                     back = page.locator(f'#pilot-unit-cost-example a[href="{tools}#more-planning"]')
                     expect(back).to_have_attribute("hreflang", locale)
-                    back.scroll_into_view_if_needed()
-                    expect(back).to_be_in_viewport()
-                    back.press("Enter")
+                    self.activate_focused_link_with_tab(back, max_tabs=8)
                     expect(page).to_have_url(root + tools + "#more-planning")
                     expect(page.locator("#more-planning")).to_be_focused()
                     expect(page.locator("html")).to_have_attribute("lang", locale)
@@ -3711,6 +3713,18 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.goto(urls[other] + "#unknown")
                 expect(nav.locator(f'a[lang="{locale}"]')).to_have_attribute("href", urls[locale])
 
+    def activate_focused_link_with_tab(self, link, *, max_tabs):
+        """Use browser Tab order instead of locator.press(), which also moves focus."""
+        expect(link).to_have_count(1)
+        expect(link).to_be_visible()
+        for _ in range(max_tabs):
+            if link.evaluate("(el) => el === document.activeElement"):
+                break
+            self.page.keyboard.press("Tab")
+        expect(link).to_be_focused()
+        expect(link).to_be_in_viewport()
+        self.page.keyboard.press("Enter")
+
     def test_support_deadlines_open_local_incident_evidence_and_return_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -3729,19 +3743,26 @@ class StartHereBrowserTests(unittest.TestCase):
             for width, height in ((1280, 800), (390, 640)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
-                    self.assertEqual(page.goto(root + index + "#" + code).status, 200)
-                    page.locator(f'#{code} h2 a[href="{GUIDE_ROOT}{support}"]').press("Enter")
+                    # A fragment-only navigation may have no response if the preceding case
+                    # stopped here. Always load a fresh document to test HTTP and native focus.
+                    page.goto("about:blank")
+                    response = page.goto(root + index + "#" + code)
+                    self.assertIsNotNone(response)
+                    self.assertEqual(response.status, 200)
+                    expect(page.locator(f"#{code}")).to_be_focused()
+                    entry = page.locator(f'#{code} h2 a[href="{GUIDE_ROOT}{support}"]')
+                    self.activate_focused_link_with_tab(entry, max_tabs=1)
                     expect(page).to_have_url(root + support)
                     forward = page.locator("#steps [data-support-incident-evidence]")
                     expect(forward).to_have_attribute("hreflang", locale)
-                    forward.press("Enter")
+                    self.activate_focused_link_with_tab(forward, max_tabs=48)
                     expect(page).to_have_url(root + sre + evidence)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator(evidence)).to_be_focused()
                     expect(page.locator(evidence + "-title")).to_be_in_viewport()
                     back = page.locator(f'{evidence} a[href="{GUIDE_ROOT}{support}{deadlines}"]')
                     expect(back).to_have_attribute("hreflang", locale)
-                    back.press("Enter")
+                    self.activate_focused_link_with_tab(back, max_tabs=8)
                     expect(page).to_have_url(root + support + deadlines)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator(deadlines)).to_be_focused()
