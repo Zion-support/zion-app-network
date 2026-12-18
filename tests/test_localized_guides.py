@@ -3692,7 +3692,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 timing_fragment = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
                 timing_links = [a for a in evidence_links if a['href'].endswith('#' + timing_fragment)]
                 self.assertEqual(len(timing_links), 1)
-                self.assertEqual(evidence_links.index(return_link), evidence_links.index(timing_links[0]) + 1)
+                self.assertEqual(evidence_links.index(return_link), evidence_links.index(timing_links[0]) + 2)
                 self.assertEqual([x.get('id') for x in Page(html).find('section')].count(
                     f'operational-planning-{locale}'), 1)
 
