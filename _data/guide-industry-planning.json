@@ -97,7 +97,11 @@
               "description": "Apply the same rule to a request that was forwarded twice but still has no confirmed owner.",
               "href": "/zion-app-network/practice/field-en.html#batch74-oct04",
               "language": "en",
-              "linkLabel": "Open the field handoff exercise"
+              "linkLabel": "Open the field handoff exercise",
+              "relatedLink": {
+                "href": "/zion-app-network/catalog-navigation.html#resource-path-en",
+                "label": "Back to the catalog’s preparation and review section"
+              }
             }
           ]
         },
@@ -222,7 +226,11 @@
               "description": "Aplique a mesma regra a uma solicitação encaminhada duas vezes, mas ainda sem responsável confirmado.",
               "href": "/zion-app-network/practice/field-pt.html#batch74-oct04",
               "language": "pt",
-              "linkLabel": "Abra o exercício de passagem de turno em campo"
+              "linkLabel": "Abra o exercício de passagem de turno em campo",
+              "relatedLink": {
+                "href": "/zion-app-network/catalog-navigation-pt-br.html#resource-path-pt",
+                "label": "Voltar à seção de preparação e revisão do catálogo"
+              }
             }
           ]
         },
@@ -347,7 +355,11 @@
               "description": "Aplique la misma regla a una solicitud reenviada dos veces, pero aún sin responsable confirmado.",
               "href": "/zion-app-network/practice/field-es.html#batch74-oct04",
               "language": "es",
-              "linkLabel": "Abra el ejercicio de relevo de campo"
+              "linkLabel": "Abra el ejercicio de relevo de campo",
+              "relatedLink": {
+                "href": "/zion-app-network/catalog-navigation-es.html#resource-path-es",
+                "label": "Volver a la sección de preparación y revisión del catálogo"
+              }
             }
           ]
         },
@@ -472,7 +484,11 @@
               "description": "Appliquez la même règle à une demande transférée deux fois, mais toujours sans responsable confirmé.",
               "href": "/zion-app-network/practice/field-fr.html#batch74-oct04",
               "language": "fr",
-              "linkLabel": "Ouvrir l’exercice de relève sur le terrain"
+              "linkLabel": "Ouvrir l’exercice de relève sur le terrain",
+              "relatedLink": {
+                "href": "/zion-app-network/catalog-navigation-fr.html#resource-path-fr",
+                "label": "Revenir à la section de préparation et de révision du catalogue"
+              }
             }
           ]
         },
@@ -597,7 +613,11 @@
               "description": "Wenden Sie dieselbe Regel auf eine zweimal weitergeleitete Anfrage an, für die noch keine Zuständigkeit bestätigt ist.",
               "href": "/zion-app-network/practice/field-de.html#batch74-oct04",
               "language": "de",
-              "linkLabel": "Übung zur Übergabe im Außendienst öffnen"
+              "linkLabel": "Übung zur Übergabe im Außendienst öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/catalog-navigation-de.html#resource-path-de",
+                "label": "Zur Katalogrubrik für Vorbereitung und Prüfung zurück"
+              }
             }
           ]
         },

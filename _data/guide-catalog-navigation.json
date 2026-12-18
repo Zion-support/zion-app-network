@@ -161,6 +161,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase.html",
               "description": "Connect a communications problem to a resource and a reviewable next step.",
               "language": "en"
+            },
+            {
+              "name": "Hand over a delivery with evidence still pending",
+              "description": "A shipment was reported delivered, but the signed proof is missing. See how to pass the pending check to the next shift with an owner and a review time, without marking the delivery as verified.",
+              "href": "/zion-app-network/app/network-industry-planning.html#logistics-shift-handoff",
+              "language": "en",
+              "linkLabel": "Open the logistics shift-handoff example"
             }
           ]
         },
@@ -519,6 +526,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase-pt.html",
               "description": "Conecte um problema de comunicação a um recurso e a uma próxima etapa que possa ser revisada.",
               "language": "pt"
+            },
+            {
+              "name": "Passe ao próximo turno uma entrega com comprovante pendente",
+              "description": "A entrega foi informada, mas falta o comprovante assinado. Veja como indicar quem vai buscar o documento e quando conferir o retorno, sem marcar a entrega como verificada.",
+              "href": "/zion-app-network/app/network-industry-planning-pt-br.html#logistics-shift-handoff",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de passagem de turno em logística"
             }
           ]
         },
@@ -876,6 +890,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase-es.html",
               "description": "Conecte un problema de comunicación con un recurso y un siguiente paso que pueda revisar.",
               "language": "es"
+            },
+            {
+              "name": "Entrega al siguiente turno un envío con el justificante pendiente",
+              "description": "Se informó de la entrega, pero falta el justificante firmado. Mira cómo dejar la comprobación pendiente con un responsable y una hora de revisión, sin marcar la entrega como verificada.",
+              "href": "/zion-app-network/app/network-industry-planning-es.html#logistics-shift-handoff",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de relevo de turno en logística"
             }
           ]
         },
@@ -1233,6 +1254,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase-fr.html",
               "description": "Reliez un problème de communication à une ressource et à une prochaine étape vérifiable.",
               "language": "fr"
+            },
+            {
+              "name": "Transmettre à l’équipe suivante une livraison dont le justificatif manque",
+              "description": "La livraison est signalée, mais le justificatif signé manque. Voyez comment désigner un responsable et fixer une heure de vérification sans marquer la livraison comme vérifiée.",
+              "href": "/zion-app-network/app/network-industry-planning-fr.html#logistics-shift-handoff",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de passage de relais en logistique"
             }
           ]
         },
@@ -1590,6 +1618,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase-de.html",
               "description": "Verbinden Sie eine Kommunikationsaufgabe mit einer Ressource und einem überprüfbaren nächsten Schritt.",
               "language": "de"
+            },
+            {
+              "name": "Eine gemeldete Lieferung ohne Nachweis an die nächste Schicht übergeben",
+              "description": "Die Lieferung wurde gemeldet, aber der unterschriebene Beleg fehlt. Legen Sie Zuständigkeit und Prüftermin fest, ohne die Lieferung als bestätigt zu markieren.",
+              "href": "/zion-app-network/app/network-industry-planning-de.html#logistics-shift-handoff",
+              "language": "de",
+              "linkLabel": "Beispiel zur Schichtübergabe in der Logistik öffnen"
             }
           ]
         },

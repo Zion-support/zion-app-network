@@ -599,6 +599,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-app-network/field-documentation-readiness{guide_suffix}.html#pedido-titulo",
                      "hreflang": lang},
                     {"href": f"/zion-app-network/practice/field{suffix}.html#batch74-oct04", "hreflang": lang},
+                    {"href": f"/zion-app-network/catalog-navigation{guide_suffix}.html#resource-path-{locale}",
+                     "hreflang": lang},
                 ])
                 requested = (ROOT / f"field-documentation-readiness{guide_suffix}.html").read_text(encoding="utf-8")
                 outgoing = Page(requested)
