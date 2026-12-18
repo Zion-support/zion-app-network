@@ -1932,6 +1932,61 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#representative-test")).to_be_focused()
                 expect(page.locator("#representative-test")).to_be_in_viewport()
 
+    def test_homepage_stock_simulator_keeps_result_and_opens_local_spare_evidence(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        entry = {
+            "en": "Stock until delivery", "pt-BR": "Estoque até a entrega", "es": "Existencias hasta la entrega",
+            "fr": "Stock avant livraison", "de": "Bestand bis zur Lieferung",
+        }
+        calculator_name = lambda code: "app-network-batch73-oct03" + ("" if code == "en" else f"-{code}") + ".html"
+        asset = "assets/field-calculators.js"
+        page.route(root + asset, lambda route: route.fulfill(path=ROOT / asset, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            code = lang[:2]
+            calculator = calculator_name(code)
+            guide = f"storage-maintenance-briefing-2026{suffix}.html"
+            for name in (calculator, guide):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            homepage = ORIGIN + ("/" if code == "en" else f"/{code}/")
+            html = f'<a href="{root}{calculator}">{entry[lang]}</a>'
+            page.route(homepage, lambda route, *, html=html: route.fulfill(
+                body=html, content_type="text/html; charset=utf-8"))
+        for width, height in ((1280, 800), (390, 640)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang, width=width):
+                    code = lang[:2]
+                    calculator = calculator_name(code)
+                    guide = f"storage-maintenance-briefing-2026{suffix}.html"
+                    page.goto(ORIGIN + ("/" if code == "en" else f"/{code}/"))
+                    page.get_by_role("link", name=entry[lang], exact=True).press("Enter")
+                    expect(page).to_have_url(root + calculator)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    controls = page.locator('#calculator [data-calculator="stock"]')
+                    expect(controls.locator("input")).to_have_count(4)
+                    output = controls.locator("output")
+                    expect(output).to_have_attribute("data-state", "negative")
+                    expect(output.locator("strong")).to_contain_text("19")
+                    expect(output.locator("span")).to_have_text(output.get_attribute("data-negative").replace("{d}", "2"))
+                    controls.locator("#v1").fill("4")
+                    expect(output).to_have_attribute("data-state", "positive")
+                    expect(output.locator("strong")).to_contain_text("16")
+                    expect(output.locator("span")).to_have_text(output.get_attribute("data-positive").replace("{d}", "1"))
+                    controls.get_by_role("button").press("Enter")
+                    expect(controls.locator("#v0")).to_be_focused()
+                    expect(output).to_have_attribute("data-state", "negative")
+                    expect(output.locator("strong")).to_contain_text("19")
+                    link = page.locator(f'a[href="{GUIDE_ROOT}{guide}#spare-readiness"]')
+                    expect(link).to_have_attribute("hreflang", lang)
+                    self.activate_focused_link_with_tab(link, max_tabs=6)
+                    expect(page).to_have_url(root + guide + "#spare-readiness")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#spare-readiness")).to_be_focused()
+                    expect(page.locator('#spare-readiness h2')).to_be_in_viewport()
+                    expect(page.locator("#spare-readiness")).to_contain_text("PART-B")
+
     def test_homepage_report_summary_leads_to_local_evidence_for_pending_test(self):
         import json
         from liquid import Environment
