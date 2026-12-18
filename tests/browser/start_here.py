@@ -2028,7 +2028,8 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         page.set_viewport_size({"width": 390, "height": 640})
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper, lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        page.route(root + helper + "?v=field-ticket",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         collection = "CATALOG-PRODUCTIVITY-REVIEW.html"
         # Pages renders the tracked Markdown to .html. Serve its authored HTML
         # headings in the offline browser rather than requiring a generated file.
@@ -2063,6 +2064,43 @@ class StartHereBrowserTests(unittest.TestCase):
                 card.press("Enter")
                 expect(page).to_have_url(root + collection + "#workflow-" + dest[:2])
                 expect(page.locator("#workflow-" + dest[:2])).to_be_in_viewport()
+
+    def test_catalog_field_visit_language_preserves_section_and_next_tab(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-catalog-resource-path.js"
+        page.route(root + helper + "?v=field-ticket",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        names = {locale: f"catalog-navigation{suffix}.html"
+                 for locale, (suffix, _) in LOCALES.items()}
+        for name in names.values():
+            page.route(root + name, lambda route, *, path=ROOT / name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        locales = list(LOCALES)
+        for current, target in zip(locales, locales[1:] + locales[:1]):
+            first = "#field-ticket-" + current[:2]
+            second = "#field-ticket-" + target[:2]
+            datacenter = f"datacenter-service-request-guide-2026{LOCALES[target][0]}.html"
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(current=current, target=target, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + names[current]).status, 200)
+                    page.locator(f'.guide-contents a[href="{first}"]').press("Enter")
+                    expect(page.locator(first)).to_be_focused()
+                    selector = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{target}"]')
+                    expect(selector).to_have_attribute("href", GUIDE_ROOT + names[target] + second)
+                    selector.press("Enter")
+                    expect(page).to_have_url(root + names[target] + second)
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator(second)).to_be_focused()
+                    expect(page.locator(second + "-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    guide = page.locator(f'{second} a[href="{root}{datacenter}"]')
+                    expect(guide).to_have_attribute("hreflang", target)
+                    expect(guide).to_be_focused()
+                    page.goto(root + names[target] + "#field-ticket-unlisted")
+                    reverse = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{current}"]')
+                    expect(reverse).to_have_attribute("href", GUIDE_ROOT + names[current])
 
     def test_split_custody_carrier_scan_opens_the_local_written_evidence_request(self):
         page = self.page

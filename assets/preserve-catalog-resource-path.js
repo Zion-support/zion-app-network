@@ -13,7 +13,7 @@
   ]);
   const current = filenames.get(window.location.pathname.slice(directory.pathname.length));
   if (!current) return;
-  const section = 'resource-path-' + current;
+  const sectionPrefixes = ['resource-path', 'field-ticket'];
 
   const links = [];
   for (const link of nav.querySelectorAll('a[hreflang][href]')) {
@@ -27,9 +27,12 @@
   }
 
   function syncLinks() {
-    const preserve = window.location.hash === '#' + section && document.getElementById(section);
+    const prefix = sectionPrefixes.find((candidate) => {
+      const id = candidate + '-' + current;
+      return window.location.hash === '#' + id && document.getElementById(id);
+    });
     for (const [link, href, code] of links) {
-      link.setAttribute('href', preserve ? href + '#resource-path-' + code : href);
+      link.setAttribute('href', prefix ? href + '#' + prefix + '-' + code : href);
     }
   }
   syncLinks();

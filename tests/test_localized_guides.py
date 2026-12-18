@@ -4843,10 +4843,13 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide-v2.js'}])
                 elif model['id'] == 'catalog-navigation':
                     self.assertEqual(scripts, [
-                        {'defer': None, 'src': '/zion-app-network/assets/preserve-catalog-resource-path.js'},
+                        {'defer': None, 'src': '/zion-app-network/assets/preserve-catalog-resource-path.js?v=field-ticket'},
                     ])
                     self.assertEqual(sum('data-preserve-catalog-resource-path' in n for n in p.find('nav')), 1)
-                    self.assertIn(f'resource-path-{locale}', ids)
+                    self.assertGreaterEqual(set(ids), {f'resource-path-{locale}', f'field-ticket-{locale}'})
+                    self.assertEqual([a.get('tabindex') for a in p.find('section')
+                                      if a.get('id') in {f'resource-path-{locale}', f'field-ticket-{locale}'}],
+                                     ['-1', '-1'])
                 elif model['id'] in {'storage-maintenance', 'reliability-sre', 'service-request', 'legal-ops'}:
                     fragment, version = {
                         'storage-maintenance': ('client-review', 'storage-review'),

@@ -88,7 +88,7 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=incident-evidence"></script>'
     if guide['id'] == 'catalog-navigation':
         language_nav_attrs = ' data-preserve-catalog-resource-path'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js?v=field-ticket"></script>'
     guide_style = ('<style>#reliability:focus{outline:2px solid var(--focus);outline-offset:4px}</style>'
                    if guide['id'] == 'infrastructure' else '')
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
@@ -122,7 +122,7 @@ def render(guide, locale, guides):
         table = comparison_table(section.get('table'))
         focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('legal-ops', 'review-status'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'rental-kit'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources'), ('green-education', 'pilot-decision'), ('form-builder-planning', 'starting-point')} else ''
         if guide['id'] == 'catalog-navigation' and section['id'] in {
-            f'resource-path-{locale}', f'operational-planning-{locale}',
+            f'resource-path-{locale}', f'operational-planning-{locale}', f'field-ticket-{locale}',
         }:
             focus = ' tabindex="-1"'
         return_action = ''
