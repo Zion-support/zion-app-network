@@ -3120,6 +3120,51 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#split-custody")).to_be_focused()
                     expect(page.locator("#split-custody-title")).to_be_in_viewport()
 
+    def test_pending_acceptance_and_departure_examples_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        filenames = {
+            locale: (f"app-network-operations-evidence-checklist-2026{suffix}.html",
+                     f"field-service-completion-pack-2026{suffix}.html")
+            for locale, (suffix, _) in LOCALES.items()
+        }
+        for paths in filenames.values():
+            for filename in paths:
+                page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (checklist, report) in filenames.items():
+                with self.subTest(width=width, locale=locale):
+                    pending_url = root + checklist + "#acceptance-pending-example"
+                    departure_href = report + "#departure-example-title"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(pending_url).status, 200)
+                    pending = page.locator("#acceptance-pending-example")
+                    expect(pending).to_be_focused()
+                    expect(pending).to_be_in_viewport()
+                    to_departure = page.locator(f'a[href="{departure_href}"][hreflang="{locale}"]')
+                    page.keyboard.press("Tab")
+                    expect(to_departure).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + departure_href)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    departure = page.locator("#departure-example-title")
+                    expect(departure).to_be_focused()
+                    expect(departure).to_be_in_viewport()
+                    to_pending = page.locator('article[aria-labelledby="departure-example-title"] '
+                                              '[data-departure-acceptance-evidence]')
+                    expect(to_pending).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(to_pending).to_be_focused()
+                    expect(to_pending).to_be_in_viewport()
+                    self.assertNotEqual(to_pending.evaluate("(el) => getComputedStyle(el).outlineStyle"), "none")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(pending_url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(pending).to_be_focused()
+                    expect(pending).to_be_in_viewport()
+
     def test_departure_is_not_acceptance_stays_focused_across_languages_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
