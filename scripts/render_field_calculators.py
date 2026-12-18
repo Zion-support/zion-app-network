@@ -146,6 +146,22 @@ def team_visit_return(code):
     return f'\n<p class="scope">{anchor(url, label, metadata)}</p>'
 
 
+STOCK_SPARE_READINESS = {
+    "en": ("", "A supplier reservation is not usable stock. Check the received part against the approved reference before counting it.", "See how to verify the received spare"),
+    "pt": ("-pt-br", "Uma peça reservada pelo fornecedor ainda não é estoque utilizável. Antes de contá-la, compare a peça recebida com a referência aprovada.", "Veja como conferir a peça recebida"),
+    "es": ("-es", "Una pieza reservada por el proveedor aún no forma parte del stock utilizable. Antes de contarla, compruebe que la pieza recibida coincide con la referencia aprobada.", "Vea cómo verificar la pieza recibida"),
+    "fr": ("-fr", "Une pièce réservée par le fournisseur ne fait pas encore partie du stock utilisable. Avant de la compter, comparez la pièce reçue à la référence approuvée.", "Voir comment vérifier la pièce reçue"),
+    "de": ("-de", "Eine beim Lieferanten reservierte Komponente zählt noch nicht zum nutzbaren Bestand. Gleichen Sie das gelieferte Teil vor der Bestandsaufnahme mit der freigegebenen Referenz ab.", "Lesen, wie Sie das gelieferte Ersatzteil prüfen"),
+}
+
+
+def stock_spare_readiness(code):
+    suffix, note, label = STOCK_SPARE_READINESS[code]
+    url = f"{BASE}storage-maintenance-briefing-2026{suffix}.html#spare-readiness"
+    metadata = f' hreflang="{GUIDE[code]["lang"]}"'
+    return f'\n<p class="scope">{escape(note)} {anchor(url, label, metadata)}</p>'
+
+
 def render(model, code):
     line_example_attrs = ' id="line-worked-example" tabindex="-1" role="group" aria-label="' + escape(GUIDE[code]['example']) + '"' if model == 'line' else ''
     row, lang = ROWS[model], GUIDE[code]['lang']
@@ -163,6 +179,9 @@ def render(model, code):
         indices.append(anchor(f'{BASE}collections-{key}.html#{row["id"]}', locale['name'], attrs))
     for project in row['projects']:
         dest = project.get(code, project.get('base'))
+        # Keep the existing English-source vendor card on the stock simulator.
+        if model == 'stock' and project.get('en', {}).get('url') == '/ai-vendor-comparator/':
+            dest = project['en']
         slug = dest['url'].rstrip('/').split('/')[-1].removesuffix('.html')
         prompt = escape(text['projects'][slug])
         tool = anchor(dest['url'], dest['name'], f' hreflang="{dest["lang"]}"')
@@ -218,7 +237,7 @@ def render(model, code):
 <div class="values">{''.join(inputs)}</div>
 <div class="reading"><output for="{controls}" aria-label="{escape(ui['result'])}" {messages} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
 <button type="button">{escape(ui['reset'])}</button></div></div></section>
-<p class="scope">{escape(ui['scope'])}</p>{team_visit_return(code) if model == 'team' else ''}
+<p class="scope">{escape(ui['scope'])}</p>{team_visit_return(code) if model == 'team' else ''}{stock_spare_readiness(code) if model == 'stock' else ''}
 <p class="scope">{anchor(exercise_url, PRACTICE_BACK[code], f' hreflang="{lang}"')}</p>
 <details class="answer"><summary>{escape(exercise['question'])}</summary><p>{escape(exercise['answer'])}</p></details>
 {returns}<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>
