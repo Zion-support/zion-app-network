@@ -762,6 +762,54 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(card).to_be_focused()
                 expect(card.locator("h3")).to_be_in_viewport()
 
+    def test_stock_availability_card_opens_the_local_calculator_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        asset = "assets/field-calculators.js"
+        page.route(root + asset, lambda route: route.fulfill(path=ROOT / asset, content_type="text/javascript"))
+        filenames = {}
+        for lang, (suffix, _) in LOCALES.items():
+            collection_suffix = "-pt" if lang == "pt-BR" else suffix
+            names = (f"asset-return-verification-guide{suffix}.html",
+                     f"app-network-batch99-oct08{collection_suffix}.html",
+                     f"app-network-batch73-oct03{collection_suffix}.html")
+            filenames[lang] = names
+            for name in names:
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, (guide, showcase, calculator) in filenames.items():
+                with self.subTest(lang=lang, width=width):
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide + "#verify-return").status, 200)
+                    back = page.locator("#verify-return [data-guide-section-return]")
+                    expect(back).to_have_attribute("hreflang", lang)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + showcase + "#stock-availability-card")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    card = page.locator("#stock-availability-card")
+                    expect(card).to_be_focused()
+                    links = card.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    action = card.locator("[data-usable-stock-calculator]")
+                    expect(action).to_have_attribute("hreflang", lang)
+                    expect(action).to_have_attribute("href", GUIDE_ROOT + calculator + "#calculator")
+                    expect(action).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + calculator + "#calculator")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    target = page.locator("#calculator")
+                    expect(target).to_be_focused()
+                    expect(target.locator(".sample h2")).to_be_in_viewport()
+                    output = target.locator('[data-calculator="stock"] output')
+                    expect(output).to_have_attribute("data-state", "negative")
+                    expect(output.locator("strong")).to_contain_text("19")
+                    expect(output.locator("span")).to_have_text(output.get_attribute("data-negative").replace("{d}", "2"))
+
     def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
