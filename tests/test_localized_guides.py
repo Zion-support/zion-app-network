@@ -336,6 +336,13 @@ class LocalizedGuideTests(unittest.TestCase):
                                    "data-localization-directory": None}])
                 self.assertIn(f"lang: {tag}", (ROOT / f"directory-{directory}.html").read_text().splitlines())
                 self.assertTrue(any(a["href"] == "https://ziontechgroup.com/discovery/" for a in page.find("a")))
+                hub_file = "index.html" if tag == "en" else f"home-{directory}.html"
+                hub_url = base if tag == "en" else f"{base}{hub_file}"
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta alt"], [
+                    {"class": "cta alt", "href": hub_url, "hreflang": tag},
+                ])
+                self.assertEqual(Page((ROOT / hub_file).read_text()).find("html"), [{"lang": tag}])
+
 
     def test_operations_diagnostics_link_locales_and_measurable_pilot_stop_rule(self):
         base = "https://ziontechgroup.com/zion-app-network/"

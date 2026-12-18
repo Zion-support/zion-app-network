@@ -5933,5 +5933,56 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("h2#sample-handoff")).to_be_in_viewport()
 
 
+    def test_localization_guide_browse_action_keeps_the_app_network_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            directory = f"directory-{code}.html"
+            guide = f"app-network-multilingual-localization-2026{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            meta = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            render = template.render(page=meta, site=site)
+            page.route(root + directory, lambda route, *, body=render: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for url, file in ((root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    directory_example = page.locator("[data-localization-directory]")
+                    expect(directory_example).to_have_attribute("href", GUIDE_ROOT + directory)
+                    discovery = page.locator("main .disc a.cta.green")
+                    expect(discovery).to_have_attribute("href", ORIGIN + "/discovery/")
+                    # Tab from the Discovery link without opening the questionnaire.
+                    discovery.press("Tab")
+                    hub = page.locator("main .disc a.cta.alt")
+                    expect(hub).to_be_focused()
+                    expect(hub).to_be_in_viewport()
+                    expect(hub).to_have_attribute("href", root + home)
+                    expect(hub).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
