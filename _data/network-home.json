@@ -594,9 +594,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Communications",
-          "description": "Connect a communication task with a practical resource and a reviewable next action.",
-          "label": "Explore the communications guide"
+          "title": "Choose a communications workflow",
+          "description": "Compare four common bottlenecks before choosing one small, human-reviewed pilot.",
+          "label": "Open the communications showcase",
+          "comparison": {
+            "summary": "Compare the four workflows",
+            "items": [
+              [
+                "Call routing",
+                "Calls reach the wrong team. Count transfers and check the destination."
+              ],
+              [
+                "Call review",
+                "Call outcomes are unclear. Check that the summary agrees with the supplied notes."
+              ],
+              [
+                "Voicemail triage",
+                "Urgent callbacks wait too long. Count missed urgent messages."
+              ],
+              [
+                "Meeting actions",
+                "Tasks have no clear owner. Count actions with a confirmed owner and due date."
+              ]
+            ],
+            "example": "Fictional pilot: of 20 sample voicemails, two urgent callbacks were missed. Compare the same 20 examples with human review; stop if any urgent callback is missed. Do not use actual recordings or send messages."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -953,9 +975,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Comunicações",
-          "description": "Conecte uma tarefa de comunicação a um recurso prático e a uma próxima ação que possa ser revisada.",
-          "label": "Explorar o guia de comunicações"
+          "title": "Escolha um fluxo de comunicação",
+          "description": "Compare quatro gargalos comuns antes de escolher um piloto pequeno com revisão humana.",
+          "label": "Abrir a vitrine de comunicações",
+          "comparison": {
+            "summary": "Comparar os quatro fluxos",
+            "items": [
+              [
+                "Roteamento de chamadas",
+                "Chamadas chegam à equipe errada. Conte as transferências e confira o destino."
+              ],
+              [
+                "Revisão de chamadas",
+                "O resultado da chamada não está claro. Confira se o resumo corresponde às anotações fornecidas."
+              ],
+              [
+                "Triagem de recados",
+                "Retornos urgentes demoram. Conte os recados urgentes não identificados."
+              ],
+              [
+                "Ações de reunião",
+                "As tarefas ficam sem responsável. Conte as ações com responsável e prazo confirmados."
+              ]
+            ],
+            "example": "Piloto fictício: em 20 recados de exemplo, dois retornos urgentes passaram despercebidos. Compare os mesmos 20 exemplos com revisão humana e interrompa o teste se algum retorno urgente passar despercebido. Não use gravações reais nem envie mensagens."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -1312,9 +1356,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Comunicaciones",
-          "description": "Conecte una tarea de comunicación con un recurso práctico y una próxima acción que pueda revisarse.",
-          "label": "Explorar la guía de comunicaciones"
+          "title": "Elija un flujo de comunicación",
+          "description": "Compare cuatro problemas frecuentes antes de elegir un piloto acotado con revisión humana.",
+          "label": "Abrir la muestra de comunicaciones",
+          "comparison": {
+            "summary": "Comparar los cuatro flujos",
+            "items": [
+              [
+                "Enrutamiento de llamadas",
+                "Las llamadas llegan al equipo equivocado. Cuente las transferencias y compruebe el destino."
+              ],
+              [
+                "Revisión de llamadas",
+                "El resultado no está claro. Compruebe que el resumen coincida con las notas facilitadas."
+              ],
+              [
+                "Clasificación de mensajes de voz",
+                "Las devoluciones urgentes se retrasan. Cuente los mensajes urgentes que pasan desapercibidos."
+              ],
+              [
+                "Acciones de reuniones",
+                "Las tareas quedan sin responsable. Cuente las acciones con responsable y fecha límite confirmados."
+              ]
+            ],
+            "example": "Piloto ficticio: de 20 mensajes de voz de ejemplo, dos devoluciones urgentes pasaron desapercibidas. Compare los mismos 20 ejemplos con revisión humana y detenga la prueba si se omite una devolución urgente. No use grabaciones reales ni envíe mensajes."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -1671,9 +1737,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Communications",
-          "description": "Reliez une tâche de communication à une ressource pratique et à une prochaine action pouvant être revue.",
-          "label": "Explorer le guide des communications"
+          "title": "Choisissez un flux de communication",
+          "description": "Comparez quatre difficultés courantes avant de choisir un pilote limité avec validation humaine.",
+          "label": "Ouvrir la présentation des outils de communication",
+          "comparison": {
+            "summary": "Comparer les quatre flux",
+            "items": [
+              [
+                "Routage des appels",
+                "Les appels arrivent à la mauvaise équipe. Comptez les transferts et vérifiez le destinataire."
+              ],
+              [
+                "Revue des appels",
+                "Le résultat de l’appel est incertain. Vérifiez que le résumé correspond aux notes fournies."
+              ],
+              [
+                "Tri des messages vocaux",
+                "Les rappels urgents tardent. Comptez les messages urgents non repérés."
+              ],
+              [
+                "Actions après réunion",
+                "Certaines tâches n’ont pas de responsable. Comptez les actions dont le responsable et l’échéance sont confirmés."
+              ]
+            ],
+            "example": "Pilote fictif : sur 20 messages vocaux d’exemple, deux rappels urgents n’ont pas été repérés. Comparez les mêmes 20 exemples avec une validation humaine et arrêtez le test si un rappel urgent est manqué. N’utilisez pas d’enregistrements réels et n’envoyez aucun message."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -2030,9 +2118,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Kommunikation",
-          "description": "Verbinden Sie eine Kommunikationsaufgabe mit einer praktischen Ressource und einem überprüfbaren nächsten Schritt.",
-          "label": "Kommunikationsleitfaden entdecken"
+          "title": "Wählen Sie einen Kommunikationsablauf",
+          "description": "Vergleichen Sie vier häufige Engpässe, bevor Sie einen kleinen Pilotversuch mit menschlicher Prüfung auswählen.",
+          "label": "Übersicht der Kommunikationswerkzeuge öffnen",
+          "comparison": {
+            "summary": "Die vier Abläufe vergleichen",
+            "items": [
+              [
+                "Anrufweiterleitung",
+                "Anrufe landen beim falschen Team. Zählen Sie Weiterleitungen und prüfen Sie das Ziel."
+              ],
+              [
+                "Anrufnachbereitung",
+                "Das Ergebnis des Anrufs ist unklar. Prüfen Sie, ob die Zusammenfassung zu den bereitgestellten Notizen passt."
+              ],
+              [
+                "Sichtung von Sprachnachrichten",
+                "Dringende Rückrufe verzögern sich. Zählen Sie übersehene dringende Nachrichten."
+              ],
+              [
+                "Aufgaben aus Besprechungen",
+                "Aufgaben haben keine Zuständigen. Zählen Sie Aufgaben mit bestätigter Zuständigkeit und Frist."
+              ]
+            ],
+            "example": "Fiktiver Pilotversuch: Bei 20 Beispiel-Sprachnachrichten wurden zwei dringende Rückrufe übersehen. Vergleichen Sie dieselben 20 Beispiele mit menschlicher Prüfung. Brechen Sie den Test ab, wenn ein dringender Rückruf übersehen wird. Verwenden Sie keine echten Aufnahmen und versenden Sie keine Nachrichten."
+          }
         },
         {
           "id": "insurance-evidence-hub",
