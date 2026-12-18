@@ -3231,6 +3231,50 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#transcript-review")).to_be_focused()
                 expect(page.locator("a.support-handoff-example-link")).to_have_attribute("hreflang", locale)
 
+    def test_education_guide_and_the_local_training_case_round_trip_by_keyboard(self):
+        import json
+        from liquid import Environment
+
+        layout = Environment().from_string((ROOT / "_layouts/work_cases.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("guide-ui", "project_briefs", "work_cases", "finder_copy")}}
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    code = locale[:2]
+                    cases = f"cases-{code}.html"
+                    guide = f"app/network-green-energy-education-showcase{suffix}.html"
+                    html = layout.render(page={"locale": code}, site=site)
+                    page.route(root + cases, lambda route, *, body=html:
+                               route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+                    page.route(root + guide, lambda route, *, path=ROOT / guide:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    page.locator('.guide-contents a[href="#education"]').press("Enter")
+                    education = page.locator("#education")
+                    expect(education).to_be_focused()
+                    forward = education.locator(f'a[href="{GUIDE_ROOT}{cases}#training"]')
+                    education.locator('a[href*="/tutoring-session-analyzer/"]').press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + cases + "#training")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    training = page.locator("#training")
+                    expect(training).to_be_focused()
+                    back = training.locator(f'a[href="{GUIDE_ROOT}{guide}#education"]')
+                    training.locator('a[href*="field-service-completion-pack-2026"][href$="#report"]').press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#education")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(education).to_be_focused()
+                    expect(education.get_by_role("heading", level=2)).to_be_in_viewport()
+
     def test_report_review_round_trips_to_the_representative_test_at_390px(self):
         import json
         from liquid import Environment

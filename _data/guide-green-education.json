@@ -51,7 +51,14 @@
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Reference for progress-review design. Choose observable learning evidence, a consistent rubric and a review interval before interpreting trends or recommending support.", "language": "en"},
             {"name": "Curriculum Alignment Checker", "href": "https://ziontechgroup.com/curriculum-alignment-checker/", "description": "Reference for a curriculum-mapping pilot. Link each learning objective to the applicable standard and an example activity, then have an educator review gaps and matches.", "language": "en"},
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Reference for an outcomes dashboard. Agree on metric definitions, cohort boundaries and data completeness before comparing courses or interpreting changes.", "language": "en"},
-            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Reference for reviewing tutoring sessions. Define permitted source material and review criteria; ask the tutor to validate observations and proposed follow-up activities.", "language": "en"}
+            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Reference for reviewing tutoring sessions. Define permitted source material and review criteria; ask the tutor to validate observations and proposed follow-up activities.", "language": "en"},
+            {
+              "name": "Practice checking a field report after a short lesson",
+              "description": "In a fictional exercise, four of five reports omit the serial number. Review a completed sample, then check five new fictional reports for the same field. This checks the exercise, not employee performance.",
+              "href": "/zion-app-network/cases-en.html#training",
+              "language": "en",
+              "linkLabel": "Open the five-report practice example"
+            }
           ]
         },
         {
@@ -117,7 +124,14 @@
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Referência para estruturar o acompanhamento da aprendizagem. Escolha evidências observáveis, uma rubrica consistente e um intervalo de revisão antes de interpretar tendências ou recomendar apoio.", "language": "en"},
             {"name": "Curriculum Alignment Checker", "href": "https://ziontechgroup.com/curriculum-alignment-checker/", "description": "Referência para um piloto de mapeamento curricular. Relacione cada objetivo à referência curricular aplicável e a uma atividade de exemplo; peça ao educador que revise lacunas e correspondências.", "language": "en"},
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Referência para um painel de resultados de aprendizagem. Combine as definições dos indicadores, os limites dos grupos e a completude dos dados antes de comparar cursos ou interpretar mudanças.", "language": "en"},
-            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referência para revisar sessões de tutoria. Defina quais materiais podem ser utilizados e os critérios de revisão; peça ao tutor que valide as observações e as atividades de acompanhamento propostas.", "language": "en"}
+            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referência para revisar sessões de tutoria. Defina quais materiais podem ser utilizados e os critérios de revisão; peça ao tutor que valide as observações e as atividades de acompanhamento propostas.", "language": "en"},
+            {
+              "name": "Pratique a conferência de laudos após uma orientação curta",
+              "description": "Em um exercício fictício, quatro de cinco laudos não trazem o número de série. Revise um modelo preenchido e confira o mesmo campo em cinco novos laudos fictícios. O objetivo é avaliar o exercício, não o desempenho da equipe.",
+              "href": "/zion-app-network/cases-pt.html#training",
+              "language": "pt",
+              "linkLabel": "Abrir o exercício dos cinco laudos"
+            }
           ]
         },
         {
@@ -183,7 +197,14 @@
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Referencia para diseñar el seguimiento del progreso. Elija pruebas observables, una rúbrica coherente y un intervalo de revisión antes de interpretar tendencias o recomendar apoyo.", "language": "en"},
             {"name": "Curriculum Alignment Checker", "href": "https://ziontechgroup.com/curriculum-alignment-checker/", "description": "Referencia para un piloto de correspondencia curricular. Vincule cada objetivo con el estándar aplicable y una actividad de ejemplo; pida al docente que revise las carencias y correspondencias.", "language": "en"},
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Referencia para un panel de resultados de aprendizaje. Acuerde las definiciones de los indicadores, los límites de las cohortes y la integridad de los datos antes de comparar cursos o interpretar cambios.", "language": "en"},
-            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referencia para revisar sesiones de tutoría. Defina el material que se puede utilizar y los criterios de revisión; pida al tutor que valide las observaciones y las actividades de seguimiento propuestas.", "language": "en"}
+            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referencia para revisar sesiones de tutoría. Defina el material que se puede utilizar y los criterios de revisión; pida al tutor que valide las observaciones y las actividades de seguimiento propuestas.", "language": "en"},
+            {
+              "name": "Practica la revisión de informes tras una breve lección",
+              "description": "En un ejercicio ficticio, cuatro de cinco informes omiten el número de serie. Revisa un modelo completo y comprueba el mismo campo en otros cinco informes ficticios. Se evalúa el ejercicio, no el desempeño del personal.",
+              "href": "/zion-app-network/cases-es.html#training",
+              "language": "es",
+              "linkLabel": "Abrir el ejercicio de los cinco informes"
+            }
           ]
         },
         {
@@ -249,7 +270,14 @@
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Référence pour concevoir le suivi des progrès. Choisissez des preuves observables, une grille cohérente et un intervalle de revue avant d’interpréter les tendances ou de proposer un accompagnement.", "language": "en"},
             {"name": "Curriculum Alignment Checker", "href": "https://ziontechgroup.com/curriculum-alignment-checker/", "description": "Référence pour un pilote de correspondance au programme. Reliez chaque objectif au référentiel applicable et à une activité d’exemple, puis faites vérifier les écarts et correspondances par un enseignant.", "language": "en"},
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Référence pour un tableau de résultats d’apprentissage. Convenez des définitions des indicateurs, du périmètre des cohortes et de la complétude des données avant de comparer les cours ou d’interpréter les évolutions.", "language": "en"},
-            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Référence pour examiner des séances de tutorat. Définissez les supports autorisés et les critères de revue ; demandez au tuteur de valider les observations et les activités de suivi proposées.", "language": "en"}
+            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Référence pour examiner des séances de tutorat. Définissez les supports autorisés et les critères de revue ; demandez au tuteur de valider les observations et les activités de suivi proposées.", "language": "en"},
+            {
+              "name": "S’entraîner à vérifier des rapports après une courte leçon",
+              "description": "Dans un exercice fictif, quatre rapports sur cinq omettent le numéro de série. Examinez un modèle rempli et vérifiez le même champ dans cinq nouveaux rapports fictifs. On évalue l’exercice, pas le personnel.",
+              "href": "/zion-app-network/cases-fr.html#training",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exercice des cinq rapports"
+            }
           ]
         },
         {
@@ -315,7 +343,14 @@
             {"name": "Student Progress Tracker", "href": "https://ziontechgroup.com/student-progress-tracker/", "description": "Referenz für die Gestaltung der Lernfortschrittsprüfung. Wählen Sie beobachtbare Nachweise, ein einheitliches Bewertungsraster und einen Prüfzyklus, bevor Sie Trends deuten oder Unterstützung empfehlen.", "language": "en"},
             {"name": "Curriculum Alignment Checker", "href": "https://ziontechgroup.com/curriculum-alignment-checker/", "description": "Referenz für einen Pilotversuch zur Lehrplanzuordnung. Verknüpfen Sie jedes Lernziel mit dem geltenden Standard und einer Beispielaufgabe; lassen Sie Lücken und Zuordnungen durch eine Lehrkraft prüfen.", "language": "en"},
             {"name": "Learning Outcome Dashboard", "href": "https://ziontechgroup.com/learning-outcome-dashboard/", "description": "Referenz für eine Übersicht der Lernergebnisse. Vereinbaren Sie Kennzahlendefinitionen, Gruppengrenzen und Datenvollständigkeit, bevor Sie Kurse vergleichen oder Veränderungen interpretieren.", "language": "en"},
-            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referenz zur Prüfung von Tutorien. Legen Sie zulässiges Ausgangsmaterial und Prüfkriterien fest; lassen Sie Beobachtungen und vorgeschlagene Folgeaufgaben durch die betreuende Lehrkraft bestätigen.", "language": "en"}
+            {"name": "Tutoring Session Analyzer", "href": "https://ziontechgroup.com/tutoring-session-analyzer/", "description": "Referenz zur Prüfung von Tutorien. Legen Sie zulässiges Ausgangsmaterial und Prüfkriterien fest; lassen Sie Beobachtungen und vorgeschlagene Folgeaufgaben durch die betreuende Lehrkraft bestätigen.", "language": "en"},
+            {
+              "name": "Einsatzberichte nach einer kurzen Einweisung prüfen",
+              "description": "In einer fiktiven Übung fehlt in vier von fünf Berichten die Seriennummer. Prüfen Sie eine ausgefüllte Vorlage und danach dasselbe Feld in fünf neuen fiktiven Berichten. Bewertet wird die Übung, nicht die Leistung der Mitarbeitenden.",
+              "href": "/zion-app-network/cases-de.html#training",
+              "language": "de",
+              "linkLabel": "Übung mit fünf Berichten öffnen"
+            }
           ]
         },
         {
