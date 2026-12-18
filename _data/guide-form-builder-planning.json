@@ -127,6 +127,13 @@
                 "href": "/zion-app-network/#form-builder-planning",
                 "label": "Return to the Form Builder card on the App Network"
               }
+            },
+            {
+              "name": "Prepare the field visit intake",
+              "description": "Carry the approved task and request ID into the same service record. Check the confirmed site, access window and test owner before requesting availability.",
+              "href": "/zion-app-network/app/network-field-service-showcase.html#service-intake",
+              "language": "en",
+              "linkLabel": "Open the field visit intake checklist"
             }
           ]
         },
@@ -347,6 +354,13 @@
                 "href": "/zion-app-network/home-pt.html#form-builder-planning",
                 "label": "Voltar ao cartão do Form Builder na Rede de Apps"
               }
+            },
+            {
+              "name": "Prepare a solicitação de visita técnica",
+              "description": "Leve a tarefa aprovada e o identificador do pedido para o mesmo registro de atendimento. Confira o local confirmado, a janela de acesso e quem fará os testes antes de consultar a disponibilidade.",
+              "href": "/zion-app-network/app/network-field-service-showcase-pt-br.html#service-intake",
+              "language": "pt",
+              "linkLabel": "Abra a lista de verificação da visita técnica"
             }
           ]
         },
@@ -567,6 +581,13 @@
                 "href": "/zion-app-network/home-es.html#form-builder-planning",
                 "label": "Volver a la tarjeta de Form Builder en la red de aplicaciones"
               }
+            },
+            {
+              "name": "Prepare la solicitud de visita técnica",
+              "description": "Conserve la tarea aprobada y el identificador de la solicitud en el mismo registro de servicio. Compruebe el lugar confirmado, el horario de acceso y quién realizará las pruebas antes de consultar la disponibilidad.",
+              "href": "/zion-app-network/app/network-field-service-showcase-es.html#service-intake",
+              "language": "es",
+              "linkLabel": "Abra la lista de verificación para la visita técnica"
             }
           ]
         },
@@ -787,6 +808,13 @@
                 "href": "/zion-app-network/home-fr.html#form-builder-planning",
                 "label": "Revenir à la fiche Form Builder du réseau d’applications"
               }
+            },
+            {
+              "name": "Préparer la demande d’intervention sur site",
+              "description": "Conservez la tâche approuvée et la référence de la demande dans le même dossier. Vérifiez le site confirmé, le créneau d’accès et la personne chargée des tests avant de demander les disponibilités.",
+              "href": "/zion-app-network/app/network-field-service-showcase-fr.html#service-intake",
+              "language": "fr",
+              "linkLabel": "Ouvrir la liste de contrôle avant intervention"
             }
           ]
         },
@@ -1007,6 +1035,13 @@
                 "href": "/zion-app-network/home-de.html#form-builder-planning",
                 "label": "Zur Form-Builder-Karte im App-Netzwerk zurückkehren"
               }
+            },
+            {
+              "name": "Den Vor-Ort-Einsatz vorbereiten",
+              "description": "Halten Sie die freigegebene Aufgabe und die Vorgangsnummer im selben Servicevorgang fest. Prüfen Sie den bestätigten Standort, das Zutrittszeitfenster und die Zuständigkeit für die Tests, bevor Sie die Verfügbarkeit anfragen.",
+              "href": "/zion-app-network/app/network-field-service-showcase-de.html#service-intake",
+              "language": "de",
+              "linkLabel": "Checkliste für den Vor-Ort-Einsatz öffnen"
             }
           ]
         },

@@ -2825,6 +2825,40 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(next_link).to_be_focused()
                         expect(next_link).to_be_in_viewport()
 
+    def test_form_builder_and_field_intake_round_trip_from_the_network_card(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    home = "" if locale == "en" else f"home-{locale[:2]}.html"
+                    form = f"form-builder-planning-guide{suffix}.html"
+                    field = f"app/network-field-service-showcase{suffix}.html"
+                    for filename in (form, field):
+                        page.route(root + filename, lambda route, *, path=ROOT / filename:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(root + home + "#form-builder-planning").status, 200)
+                    form_anchor, field_anchor = "#request-to-completion", "#service-intake"
+                    page.locator("#form-builder-planning").locator(
+                        f'a[href="{GUIDE_ROOT}{form}{form_anchor}"]'
+                    ).press("Enter")
+                    expect(page).to_have_url(root + form + form_anchor)
+                    expect(page.locator(form_anchor)).to_be_focused()
+                    forward = page.locator(f'{form_anchor} a[href="{GUIDE_ROOT}{field}{field_anchor}"]')
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    forward.press("Enter")
+                    expect(page).to_have_url(root + field + field_anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(field_anchor)).to_be_focused()
+                    back = page.locator(f'{field_anchor} a[href="{GUIDE_ROOT}{form}{form_anchor}"]')
+                    expect(back).to_have_attribute("hreflang", locale)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + form + form_anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(form_anchor)).to_be_focused()
+                    expect(page.locator(form_anchor).get_by_role("heading", level=2)).to_be_in_viewport()
+
     def test_form_builder_language_switch_keeps_the_exact_example(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
