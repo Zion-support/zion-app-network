@@ -5580,5 +5580,68 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(pilot)
 
 
+    def test_task_paths_open_the_supplier_section_in_the_same_language_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for filename in ("task-paths.html", "supplier-evidence.html"):
+            page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+        for locale in LOCALES:
+            code = locale[:2]
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}task-paths.html#{code}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + "task-paths.html#" + code)
+                    article = page.locator(f"article#{code}")
+                    expect(article).to_have_attribute("lang", locale)
+                    # HTML's scroll-to-fragment algorithm runs the focusing steps for
+                    # the indicated element, then sets the sequential-navigation start:
+                    # https://html.spec.whatwg.org/multipage/browsing-the-web.html#scrolling-to-a-fragment
+                    # The destination is natively focusable via tabindex="-1", without
+                    # creating an extra tab stop. No force-focus call after navigation.
+                    expect(article).to_have_attribute("tabindex", "-1")
+                    expect(article).to_be_focused()
+                    field_card = article.locator("ol li").nth(2)
+                    expect(field_card.locator("a")).to_have_count(2)
+                    previous = field_card.locator('a[href*="field-service-evidence-guide"]')
+                    previous.press("Tab")
+                    onward = field_card.locator(f'a[href="{GUIDE_ROOT}supplier-evidence.html#{code}"]')
+                    expect(onward).to_be_focused()
+                    expect(onward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + "supplier-evidence.html#" + code)
+                    supplier = page.locator(f"section#{code}")
+                    expect(supplier).to_have_attribute("lang", locale)
+                    # This cross-document Enter must focus the actual fragment target;
+                    # keep this separate from checking what the subsequent Tab selects.
+                    expect(supplier).to_have_attribute("tabindex", "-1")
+                    expect(supplier).to_be_focused()
+                    expect(supplier.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(supplier.locator("a")).to_have_count(5)
+                    expect(supplier.locator('a[href*="#quote-cost-evidence-example"]')).to_have_attribute("hreflang", locale)
+                    # Use the page keyboard rather than a locator press: do not move
+                    # focus before Tab, so it really starts from the new section.
+                    page.keyboard.press("Tab")
+                    expect(supplier.locator('a[href*="supplier-quote-evidence-workbench"]')).to_be_focused()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
