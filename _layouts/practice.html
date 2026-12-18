@@ -42,7 +42,10 @@
 <a href="#{{ topic.items[0] }}" class="button">{{ ui.begin | escape }} ↓</a>
 <a href="#topics">{{ ui.choose | escape }}</a>
 <a href="{{ base }}collections-{{ locale }}.html">{{ ui.index | escape }}</a>
-{% if page.topic == 'field' %}<a href="{{ base }}{{ ui.report.route | escape }}#report" hreflang="{{ common.lang | escape }}">{{ ui.report.label | escape }}</a>{% endif %}
+{% if page.topic == 'field' %}<a href="{{ base }}{{ ui.report.route | escape }}#report" hreflang="{{ common.lang | escape }}">{{ ui.report.label | escape }}</a>
+{% assign photo_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign photo_suffix = '' %}{% elsif locale == 'pt' %}{% assign photo_suffix = '-pt-br' %}{% endif %}
+<a href="{{ base }}field-documentation-readiness{{ photo_suffix }}.html#photo-restriction" hreflang="{{ common.lang | escape }}">{{ ui.noPhoto | escape }}</a>
+{% endif %}
 </nav>
 <p class="lead">{{ ui.intro | escape }}</p>
 <p hidden data-interactive>{{ ui.instructions | escape }}</p>

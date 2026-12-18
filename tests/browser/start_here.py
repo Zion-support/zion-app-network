@@ -4127,6 +4127,9 @@ class StartHereBrowserTests(unittest.TestCase):
                 rendered = template.render(page=meta, site={"data": data})
                 page.route(root + path, lambda route, *, body=rendered: route.fulfill(
                     body=body, content_type="text/html; charset=utf-8"))
+            photo = f"field-documentation-readiness{suffix}.html"
+            page.route(root + photo, lambda route, *, source=ROOT / photo: route.fulfill(
+                path=source, content_type="text/html; charset=utf-8"))
             guide = f"field-service-completion-pack-2026{suffix}.html"
             page.route(root + guide, lambda route, *, source=ROOT / guide: route.fulfill(
                 path=source, content_type="text/html; charset=utf-8"))
@@ -4139,6 +4142,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     selector = f'nav.shortcuts a[href="{GUIDE_ROOT}{guide}#report"]'
                     page.goto(root + f"practice/shop-{code}.html")
                     expect(page.locator('nav.shortcuts a[href*="field-service-completion-pack"]')).to_have_count(0)
+                    expect(page.locator('nav.shortcuts a[href*="field-documentation-readiness"]')).to_have_count(0)
                     page.goto(root + f"practice/field-{code}.html")
                     link = page.locator(selector)
                     expect(link).to_have_count(1)
@@ -4148,6 +4152,16 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + guide + "#report")
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.locator("#report")).to_be_focused()
+                    page.goto(root + f"practice/field-{code}.html")
+                    photo = f"field-documentation-readiness{suffix}.html"
+                    photo_link = page.locator(f'nav.shortcuts a[href="{GUIDE_ROOT}{photo}#photo-restriction"]')
+                    expect(photo_link).to_have_count(1)
+                    expect(photo_link).to_have_text(data["practice_ui"][code]["noPhoto"])
+                    expect(photo_link).to_have_attribute("hreflang", lang)
+                    photo_link.press("Enter")
+                    expect(page).to_have_url(root + photo + "#photo-restriction")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#photo-restriction")).to_be_focused()
 
     def test_field_completion_links_to_same_language_practice_on_mobile(self):
         """Exercise the published URL contract without network or publishing."""
