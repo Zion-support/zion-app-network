@@ -1763,6 +1763,54 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#acceptance-pending-example")).to_be_focused()
 
+    def test_people_planning_checks_qualified_shift_coverage_at_both_viewports(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for asset, mime in (
+            ("field-calculators.js", "text/javascript"),
+            ("field-calculators.css", "text/css"),
+            ("operations-cases.css", "text/css"),
+        ):
+            page.route(root + "assets/" + asset, lambda route, *, asset=asset, mime=mime: route.fulfill(
+                path=ROOT / "assets" / asset, content_type=mime))
+        for locale, (suffix, _) in LOCALES.items():
+            tool_suffix = "" if locale == "en" else f"-{locale[:2]}"
+            guide = f"app-network-batch78-oct04{suffix}.html"
+            catalog = f"catalog-navigation{suffix}.html"
+            tool = f"app-network-batch55-sept27{tool_suffix}.html"
+            for filename in (guide, catalog, tool):
+                page.route(root + filename, lambda route, *, filename=filename: route.fulfill(
+                    path=ROOT / filename, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1280, 800)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + catalog + f"#operational-planning-{locale[:2]}").status, 200)
+                    page.locator(f'a[href$="{guide}#people-planning"]').press("Enter")
+                    expect(page).to_have_url(root + guide + "#people-planning")
+                    section = page.locator("#people-planning")
+                    expect(section).to_be_focused()
+                    case = section.locator("#shift-qualification-example")
+                    link = case.get_by_role("link")
+                    expect(link).to_have_attribute("hreflang", locale)
+                    section.locator('a[href$="#planning-tools"]').press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + tool + "#v0")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    needed = page.locator("#v0")
+                    expect(needed).to_be_focused()
+                    expect(needed).to_be_in_viewport()
+                    expect(page.locator("#v1")).to_have_value("4")
+                    needed.fill("4")
+                    page.locator("#v2").fill("1")
+                    output = page.locator("#calculator output")
+                    expect(output.locator("strong")).to_have_text(
+                        output.get_attribute("data-metric").replace("{n}", "3"))
+                    expect(output.locator("span")).to_have_text(
+                        output.get_attribute("data-negative").replace("{d}", "1"))
+
     def test_people_planning_language_picker_keeps_the_local_section(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

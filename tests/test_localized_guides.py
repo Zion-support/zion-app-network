@@ -1387,6 +1387,25 @@ class LocalizedGuideTests(unittest.TestCase):
                                 rendered.index('https://ziontechgroup.com/ai-model-cost-calculator/'))
                 self.assertEqual(guides.render(people, locale, self.models).count('id="people-planning"'), 1)
 
+    def test_people_planning_links_to_the_local_shift_qualification_example(self):
+        people = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(people, locale, self.models)
+                section = html.split('id="people-planning"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(section.count('id="shift-qualification-example"'), 1)
+                row = section.split('id="shift-qualification-example"', 1)[1].split('</article>', 1)[0]
+                suffix = '' if locale == 'en' else '-' + locale
+                filename = f'app-network-batch55-sept27{suffix}.html'
+                lang = guides.UI[locale]['lang']
+                href = f'/zion-app-network/{filename}#v0'
+                self.assertEqual(Page(row).find('a'), [{'href': href, 'hreflang': lang}])
+                self.assertIn(f'<html lang="{lang}">', (ROOT / filename).read_text())
+                self.assertIn('id="v0"', (ROOT / filename).read_text())
+                self.assertEqual(section.count(href), 1)
+                for value in ('4', '3', '1'):
+                    self.assertIn(value, row.split('<p>', 1)[1].split('</p>', 1)[0])
+
     def test_people_onboarding_keeps_equipment_and_access_evidence_separate(self):
         guide = next(g for g in self.models if g['id'] == 'people-energy')
         for locale in guides.LOCALES:
