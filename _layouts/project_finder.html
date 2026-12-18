@@ -15,8 +15,8 @@
 {% for pair in site.data.guide-ui %}<link rel="alternate" hreflang="{{ pair[1].lang }}" href="{{ root }}projects-{{ pair[0] }}.html">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ root }}projects-en.html">
 <link rel="stylesheet" href="{{ base }}assets/network-guides.css">
-<link rel="stylesheet" href="{{ base }}assets/project-finder.css">
-<script defer src="{{ base }}assets/project-finder.js?v=search-anchor-1"></script>
+<link rel="stylesheet" href="{{ base }}assets/project-finder.css?v=search-focus-1">
+<script defer src="{{ base }}assets/project-finder.js?v=search-focus-1"></script>
 </head><body>
 <a class="skip" href="#main">{{ ui.skip | escape }}</a>
 <header>
@@ -44,7 +44,7 @@
 {% for id in path %}{% assign idx = forloop.index | plus: 1 %}
 <li><a href="{% unless code == 'en' and projects[id].root %}/{{ code }}{% endunless %}/{{ id }}/#task-example">{{ story[idx] | escape }}</a></li>
 {% endfor %}</ol></details>{% endfor %}</aside></div>
-<div id="search" hidden role="search">
+<div id="search" hidden role="search" aria-label="{{ copy.title | escape }}" tabindex="-1">
 <label for="find">{{ copy.find | escape }}</label>
 <div class="query"><input id="find" type="search" maxlength="120" autocomplete="off" placeholder="{{ copy.hint | escape }}" aria-controls="projects">
 <button type="button">{{ copy.clear | escape }}</button></div>
