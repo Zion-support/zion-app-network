@@ -1,6 +1,7 @@
 (() => {
   const cards = Array.from(document.querySelectorAll('article[data-correct]'));
   const reset = document.querySelector('#reset');
+  const topics = document.querySelector('nav#topics');
   const responses = new Map();
   const score = document.querySelector('#score');
   const updateScore = () => {
@@ -9,13 +10,14 @@
     score.querySelector('progress').value = responses.size;
     reset.disabled = responses.size === 0;
   };
-  function pointTo(card) {
+  function pointTo(target) {
     for (const a of document.querySelectorAll('.languages a')) {
-      a.hash = card ? card.id : '';
+      a.hash = target ? target.id : '';
     }
   }
   function syncHash() {
-    pointTo(cards.find(card => '#' + card.id === location.hash));
+    const id = location.hash.slice(1);
+    pointTo(id === topics?.id ? topics : cards.find(card => card.id === id));
   }
   for (const card of cards) {
     const feedback = card.querySelector('.feedback');
