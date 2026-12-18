@@ -3265,6 +3265,41 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#transcript-review")).to_be_focused()
                 expect(page.locator("a.support-handoff-example-link")).to_have_attribute("hreflang", locale)
 
+    def test_the_q4_property_collection_has_a_contextual_return_and_keyboard_focus(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale in LOCALES:
+                with self.subTest(width=width, locale=locale):
+                    suffix = "" if locale == "en" else "-" + locale[:2]
+                    q4 = f"app/network-q4-2026-showcase{suffix}.html"
+                    batch = f"app/network-batch96-showcase{suffix}.html"
+                    for filename in (q4, batch):
+                        page.route(root + filename, lambda route, *, path=ROOT / filename:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(root + q4).status, 200)
+                    page.locator('.guide-contents a[href="#property"]').press("Enter")
+                    prop = page.locator("#property")
+                    expect(prop).to_be_focused()
+                    prop.locator('a[href$="#property-resources"]').press("Enter")
+                    expect(page).to_have_url(root + batch + "#property-resources")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    dest = page.locator("#property-resources")
+                    expect(dest).to_be_focused()
+                    back = dest.locator(f'a[href="{root}{q4}#property"]')
+                    dest.locator('a[href$="#planning-paths"]').press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + q4 + "#property")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(prop).to_be_focused()
+                    expect(prop.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(prop.locator('.card-links a').first).to_be_focused()
+
     def test_education_guide_and_the_local_training_case_round_trip_by_keyboard(self):
         import json
         from liquid import Environment

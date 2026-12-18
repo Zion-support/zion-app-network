@@ -3804,12 +3804,16 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 source = guides.render(real_estate, locale, self.models)
                 references = source.split('id="original-references"', 1)[1].split('</section>', 1)[0]
-                links = [a for a in Page(references).find('a') if 'network-q4-2026-showcase' in a['href']]
+                resources = source.split('id="property-resources"', 1)[1].split('</section>', 1)[0]
+                links = [a for a in Page(resources).find('a') if 'network-q4-2026-showcase' in a['href']]
+                self.assertEqual([a for a in Page(references).find('a')
+                                  if 'network-q4-2026-showcase' in a['href']], [])
                 expected = guides.ORIGIN + guides.route(q4, locale) + '#property'
                 self.assertEqual(links, [{'href': expected, 'hreflang': guides.UI[locale]['lang']}])
-                self.assertEqual(len(Page(references).find('a')), 5)
+                self.assertEqual(len(Page(references).find('a')), 4)
                 q4_html = guides.render(q4, locale, self.models)
                 property_section = q4_html.split('id="property"', 1)[1].split('</section>', 1)[0]
+                self.assertTrue(property_section.startswith(' tabindex="-1"'))
                 self.assertIn(guides.ORIGIN + guides.route(real_estate, locale) + '#property-resources',
                               [a['href'] for a in Page(property_section).find('a')])
 
