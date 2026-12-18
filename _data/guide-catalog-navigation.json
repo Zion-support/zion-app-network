@@ -85,6 +85,12 @@
               "linkLabel": "Review incident evidence"
             },
             {
+              "name": "Practice reliability decisions",
+              "description": "Try three fictional scenarios: compare sensor readings under the same load, check parts not flagged by inspection, and measure data loss after recovery.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026.html#operations-worked-examples",
+              "linkLabel": "Open the reliability examples"
+            },
+            {
               "name": "AI governance self-assessment",
               "href": "https://ziontechgroup.com/ai-governance-checklist/",
               "description": "Review ten self-reported controls and identify questions to discuss before a pilot. The count does not certify compliance.",
@@ -435,6 +441,12 @@
               "description": "Use um exemplo fictício para separar a resposta do restabelecimento verificado e conferir o que o contrato manda contabilizar.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-pt-br.html#incident-evidence",
               "linkLabel": "Conferir evidências do incidente"
+            },
+            {
+              "name": "Pratique decisões de confiabilidade",
+              "description": "Explore três cenários fictícios: compare leituras de sensores sob a mesma carga, confira peças não sinalizadas pela inspeção e meça a perda de dados após a recuperação.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026-pt-br.html#operations-worked-examples",
+              "linkLabel": "Abrir os exemplos de confiabilidade"
             },
             {
               "name": "Autoavaliação de governança de IA",
@@ -788,6 +800,12 @@
               "linkLabel": "Revisar las evidencias del incidente"
             },
             {
+              "name": "Practica decisiones de fiabilidad",
+              "description": "Explora tres casos ficticios: compara lecturas de sensores con la misma carga, revisa piezas no señaladas en la inspección y mide la pérdida de datos tras la recuperación.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026-es.html#operations-worked-examples",
+              "linkLabel": "Abrir los ejemplos de fiabilidad"
+            },
+            {
               "name": "Autoevaluación de gobernanza de IA",
               "href": "https://ziontechgroup.com/es/ai-governance-checklist/",
               "description": "Revise diez controles declarados e identifique preguntas para discutir antes de un piloto. El recuento no certifica el cumplimiento normativo.",
@@ -1139,6 +1157,12 @@
               "linkLabel": "Examiner les preuves de l’incident"
             },
             {
+              "name": "Entraînez-vous à prendre des décisions de fiabilité",
+              "description": "Explorez trois cas fictifs : comparez des relevés de capteurs à charge identique, vérifiez les pièces non signalées par l’inspection et mesurez la perte de données après le rétablissement.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026-fr.html#operations-worked-examples",
+              "linkLabel": "Ouvrir les exemples de fiabilité"
+            },
+            {
               "name": "Autoévaluation de gouvernance IA",
               "href": "https://ziontechgroup.com/fr/ai-governance-checklist/",
               "description": "Examinez dix contrôles déclarés et repérez les questions à discuter avant un pilote. Le décompte ne certifie pas la conformité.",
@@ -1488,6 +1512,12 @@
               "description": "Unterscheiden Sie in einem fiktiven Beispiel zwischen Reaktion und nachgewiesener Wiederherstellung und prüfen Sie, welche Zeiten der Vertrag berücksichtigt.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch57-sept27-de.html#incident-evidence",
               "linkLabel": "Vorfallnachweise prüfen"
+            },
+            {
+              "name": "Entscheidungen zur Zuverlässigkeit üben",
+              "description": "Erkunden Sie drei fiktive Fälle: Sensordaten bei gleicher Last vergleichen, nicht markierte Teile nachprüfen und den Datenverlust nach der Wiederherstellung messen.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026-de.html#operations-worked-examples",
+              "linkLabel": "Beispiele zur Zuverlässigkeit öffnen"
             },
             {
               "name": "KI-Governance-Selbsteinschätzung",
