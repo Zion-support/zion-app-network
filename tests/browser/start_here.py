@@ -1086,8 +1086,8 @@ class StartHereBrowserTests(unittest.TestCase):
     def test_finder_search_shortcut_retains_filters_and_keyboard_focus(self):
         script = ROOT / "assets/project-finder.js"
         layout = (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8")
-        asset = "/zion-app-network/assets/project-finder.js?v=search-focus-1"
-        self.assertIn('assets/project-finder.js?v=search-focus-1', layout)
+        asset = "/zion-app-network/assets/project-finder.js?v=case-focus-1"
+        self.assertIn('assets/project-finder.js?v=case-focus-1', layout)
         self.assertIn('id="search" hidden role="search" aria-label="{{ copy.title | escape }}" tabindex="-1"', layout)
         css = (ROOT / "assets/project-finder.css").read_text(encoding="utf-8")
         self.assertIn("#search:focus-visible", css)
@@ -1143,6 +1143,64 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#p-no-lab")).to_be_hidden()
                     page.keyboard.press("Tab")
                     expect(page.locator("#find")).to_be_focused()
+
+    def test_finder_homepage_example_opens_and_focuses_summary_across_languages(self):
+        import json
+        from liquid import Environment
+
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        asset = "assets/project-finder.js?v=case-focus-1"
+        page.route(base + asset, lambda route: route.fulfill(path=ROOT / "assets/project-finder.js",
+                       content_type="text/javascript"))
+        page.route(base + "assets/project-finder.css?v=search-focus-1",
+                   lambda route: route.fulfill(path=ROOT / "assets/project-finder.css", content_type="text/css"))
+        data = {key: json.loads((ROOT / "_data" / f"{key}.json").read_text(encoding="utf-8"))
+                for key in ("guide-ui", "finder_copy", "field_calculators", "guide-catalog-navigation")}
+        # Keep the production Finder template and translations; a single project
+        # suffices because this test covers the worked examples, not the index.
+        data["project_map"] = {
+            "cloud-cost-estimator": {"names": {lang[:2]: "Cloud estimator" for lang in LOCALES},
+                                     "next": "cloud-cost-estimator", "groups": [], "root": True},
+        }
+        layout = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
+        for lang in LOCALES:
+            code = lang[:2]
+            rendered = layout.render(site={"data": data}, page={"lang": lang, "locale": code})
+            page.route(base + f"projects-{code}.html",
+                       lambda route, *, rendered=rendered: route.fulfill(body=rendered,
+                           content_type="text/html; charset=utf-8"))
+        # Match the link served by the institutional homepage, without fetching
+        # or modifying that separate website in this offline contract.
+        page.route(ORIGIN + "/", lambda route: route.fulfill(
+            body=f'<a href="{base}projects-en.html#case-3">Review the bill in three steps</a>',
+            content_type="text/html; charset=utf-8"))
+        for width, height in ((1280, 800), (390, 640)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.goto(ORIGIN + "/")
+            page.get_by_role("link", name="Review the bill in three steps").press("Enter")
+            for lang, following in zip(("en", "pt-BR", "es", "fr", "de"), ("pt-BR", "es", "fr", "de", "en")):
+                with self.subTest(locale=lang, width=width):
+                    code = lang[:2]
+                    dest = f"{base}projects-{code}.html"
+                    expect(page).to_have_url(dest + "#case-3")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", dest)
+                    case = page.locator("#case-3")
+                    summary = case.locator("summary")
+                    expect(case).to_have_js_property("open", True)
+                    expect(summary).to_have_text(data["finder_copy"][code]["cards"][2][0])
+                    expect(summary).to_be_focused()
+                    expect(summary).to_be_in_viewport()
+                    expect(page.locator("#find")).not_to_be_focused()
+                    page.keyboard.press("Tab")
+                    first_step = case.locator("ol a").first
+                    expect(first_step).to_be_focused()
+                    expect(first_step).to_have_text(data["finder_copy"][code]["cards"][2][2])
+                    switch = page.locator(f'.languages a[hreflang="{following}"]')
+                    expect(switch).to_have_attribute("href", f"{base}projects-{following[:2]}.html#case-3")
+                    switch.press("Enter")
+            expect(page.locator("#case-3 summary")).to_be_focused()
 
     def test_scope_change_entry_and_written_template_keep_position_when_switching_language(self):
         page = self.page

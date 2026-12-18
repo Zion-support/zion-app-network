@@ -81,6 +81,7 @@
     for (const link of document.querySelectorAll('.languages a')) {
       link.hash = selected ? target.id : '';
     }
+    return selected ? target : null;
   }
 
   const flags = new URLSearchParams(location.search);
@@ -110,9 +111,13 @@
     term.focus({preventScroll: true});
   });
   function followFragment() {
-    showTarget();
+    const target = showTarget();
     // Focus the search landmark, not the input: Tab enters the field without opening a touch keyboard.
-    if (location.hash === '#search') form.focus({preventScroll: true});
+    if (target === form) form.focus({preventScroll: true});
+    // Reveal/focus the worked example so the next Tab reaches its first step.
+    else if (target?.matches('.finder-head details[id^="case-"]')) {
+      target.querySelector('summary').focus({preventScroll: true});
+    }
   }
 
   window.addEventListener('hashchange', followFragment);
