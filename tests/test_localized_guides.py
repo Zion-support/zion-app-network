@@ -4030,6 +4030,12 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{'href': f'/zion-app-network/{filename}'}])
                 self.assertEqual([a for a in guide_page.find('a') if a['href'].endswith(f'ticket-support.html#{code}')],
                                  [{'href': f'/zion-app-network/ticket-support.html#{code}'}])
+                anchor = "support-handoff-worked-example"
+                self.assertEqual([a for a in inside.find("a") if a["href"].endswith("#" + anchor)], [
+                    {"href": f"/zion-app-network/{filename}#{anchor}", "hreflang": lang},
+                ])
+                self.assertEqual([h for h in guide_page.find("h3") if h.get("id") == anchor],
+                                 [{"id": anchor, "tabindex": "-1"}])
 
     def test_network_home_opens_the_local_worked_support_handoff(self):
         anchor = "support-handoff-worked-example"

@@ -4197,6 +4197,25 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(first).to_be_focused()
                     expect(first).to_be_in_viewport()
                     expect(first).to_have_attribute("href", GUIDE_ROOT + filename)
+
+                    # The three unchanged tool links precede the new in-language worked example.
+                    target = GUIDE_ROOT + filename + "#support-handoff-worked-example"
+                    worked = section.locator(f'a[href="{target}"]')
+                    expect(worked).to_have_count(1)
+                    expect(worked).to_have_attribute("hreflang", locale)
+                    toolkit.get_by_role("link").last.press("Tab")
+                    expect(worked).to_be_focused()
+                    expect(worked).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#support-handoff-worked-example")
+                    expect(example).to_be_focused()
+                    expect(example).to_be_in_viewport()
+                    page.locator(f'a[href="{GUIDE_ROOT}ticket-support.html#{code}"]').press("Enter")
+                    expect(page).to_have_url(hub + "#" + code)
+                    expect(section).to_be_focused()
+
                     next_code = "pt" if code == "en" else "en"
                     page.locator(f'header nav a[href="#{next_code}"]').press("Enter")
                     expect(page).to_have_url(hub + "#" + next_code)
