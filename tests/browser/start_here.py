@@ -2065,6 +2065,46 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(root + collection + "#workflow-" + dest[:2])
                 expect(page.locator("#workflow-" + dest[:2])).to_be_in_viewport()
 
+    def test_datacenter_rack_readiness_returns_to_quote_with_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            catalog = f"catalog-navigation{suffix}.html"
+            request = f"datacenter-service-request-guide-2026{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for filename in (catalog, request, handoff):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            lane = "#field-ticket-" + locale[:2]
+            quote = "#prepare-quote"
+            rack = "#rack-readiness-title"
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + catalog + lane).status, 200)
+                    catalog_link = page.locator(f'{lane} a[href="{root}{request}"]')
+                    expect(catalog_link).to_have_attribute("hreflang", locale)
+                    catalog_link.press("Enter")
+                    expect(page).to_have_url(root + request)
+                    page.locator(f'.guide-contents a[href="{quote}"]').press("Enter")
+                    expect(page.locator(quote)).to_be_focused()
+                    forward = page.locator(f'{quote} a[href="{root}{handoff}{rack}"]')
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    forward.press("Enter")
+                    expect(page).to_have_url(root + handoff + rack)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(rack)).to_be_focused()
+                    expect(page.locator(rack)).to_be_in_viewport()
+                    back = page.locator("#rack-site-readiness [data-rack-quote-return]")
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("hreflang", locale)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + request + quote)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(quote)).to_be_focused()
+                    expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
+
     def test_catalog_field_visit_language_preserves_section_and_next_tab(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
