@@ -318,7 +318,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(page.find("html")[0]["lang"], lang)
                 self.assertEqual([a["href"] for a in page.find("link") if a["rel"] == "canonical"], [routes[lang]])
                 self.assertEqual({a["hreflang"]: a["href"] for a in page.find("link") if a["rel"] == "alternate"}, routes)
-                switch = [a for a in page.find("a") if "lang" in a]
+                top = html.split('<nav class="langbar"', 1)[1].split('</nav>', 1)[0]
+                switch = Page(top).find("a")
+                self.assertEqual(len(switch), len(routes))
+                companion = html.split('<nav class="diagnostic-rework-languages"', 1)[1].split('</nav>', 1)[0]
+                local_switches = Page(companion).find("a")
+                self.assertEqual(len(local_switches), len(routes) - 1)
+                self.assertEqual({(a['lang'], a['hreflang']): a['href'] for a in local_switches},
+                                 {(l, l): u.rsplit('/', 1)[-1] + '#diagnostic-rework-example'
+                                  for l, u in routes.items() if l != lang})
                 self.assertEqual({(a["lang"], a["hreflang"]): a["href"] for a in switch}, {(l, l): u for l, u in routes.items()})
                 self.assertEqual([a["lang"] for a in switch if a.get("aria-current") == "page"], [lang])
                 target = f"app-to-pilot-paths-2026{'-pt-br' if lang == 'pt-BR' else suffix}.html"
@@ -2100,7 +2108,7 @@ class LocalizedGuideTests(unittest.TestCase):
         names = {'en': 'On this page', 'pt': 'Nesta página', 'es': 'En esta página',
                  'fr': 'Sur cette page', 'de': 'Auf dieser Seite'}
         targets = ('discovery-scope-example', 'pilot-acceptance-example',
-                   'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title')
+                   'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title')
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
                 html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
@@ -2111,8 +2119,12 @@ class LocalizedGuideTests(unittest.TestCase):
                                  ['#main-content'])
                 landmark = [n for n in page.find('nav') if n.get('id') == 'pilot-contents']
                 self.assertEqual([n['aria-label'] for n in landmark], [names[locale]])
+                self.assertEqual([n.get('tabindex') for n in landmark], ['-1'])
                 index = html.split('id="pilot-contents"', 1)[1].split('</nav>', 1)[0]
                 self.assertEqual(Page(index).find('a'), [{'href': '#' + target} for target in targets])
+                unit = html.split('id="pilot-unit-cost-example"', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a for a in Page(unit).find('a') if a.get('href') == '#pilot-contents'],
+                                 [{'href': '#pilot-contents'}])
                 self.assertLess(html.index('id="pilot-contents"'), html.index('id="' + targets[0] + '"'))
                 for target in targets:
                     self.assertEqual([a.get('tabindex') for _, a in page.tags if a.get('id') == target], ['-1'])
@@ -2310,9 +2322,11 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'/zion-app-network/app/network-green-energy-education-showcase{suffix}.html#pilot-decision', 'hreflang': lang},
                     {'href': support_name + '#steps', 'hreflang': lang},
                     {'href': href, 'hreflang': lang},
+                    {'href': '#pilot-contents'},
                 ])
                 cost_example = source.split('id="pilot-unit-cost-example"', 1)[1].split('</div>', 1)[0]
-                self.assertEqual(Page(cost_example).find('a')[-1], {'href': href, 'hreflang': lang})
+                self.assertEqual(Page(cost_example).find('a')[-2:],
+                                 [{'href': href, 'hreflang': lang}, {'href': '#pilot-contents'}])
                 support = (ROOT / support_name).read_text(encoding='utf-8')
                 self.assertEqual(Page(support).find('html')[0]['lang'], lang)
                 steps = 'id="steps" tabindex="-1"'

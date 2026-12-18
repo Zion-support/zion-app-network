@@ -63,11 +63,15 @@ class SourceContractTests(TestCase):
             return_link=f'<a href="{route}#{mod.OPERATIONS_EVIDENCE_ANCHOR}" hreflang="{lang}">Return to evidence</a>'
             prefix=mod.catalog_prefix(lang)
             dest_home='/zion-app-network/'+('' if not prefix else f'home-{prefix.lstrip("/")}.html')
-            tool=f'<a href="{prefix}/roi-calc/" hreflang="{lang}">Cost tool</a>'
-            home=f'<a href="{dest_home}" hreflang="{lang}">App Network home</a>'
+            tool=f'<a href="{prefix}/roi-calc/" hreflang="{lang}" data-diagnostic-cost-tool>Cost tool</a>'
+            rework=f'<a href="{prefix}/roi-calc/" hreflang="{lang}" data-diagnostic-rework-cost>Rework cost</a>'
+            home=f'<a href="{dest_home}" hreflang="{lang}" data-diagnostic-network>App Network home</a>'
+            footer=(f'<a href="{dest_home}#operations-reliability-2026" hreflang="{lang}" '
+                    'data-diagnostic-footer-network>Return to Operations</a>')
             baseline='<a href="#diagnostic-baseline-title">Review the baseline</a>'
-            (root/path).write_text(f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2>{baseline}{tool}{return_link}{home}</html>',
-                                   encoding='utf-8')
+            (root/path).write_text(
+                f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2>'
+                f'{baseline}{tool}{return_link}{rework}{home}{footer}</html>', encoding='utf-8')
         return td,root
     def test_operations_rejects_wrong_diagnostic_locale_and_missing_fragment(self):
         for lang in mod.LANGS:
@@ -122,6 +126,28 @@ class SourceContractTests(TestCase):
             self.assertTrue(any('unavailable diagnostic app or source URL' in e for e in errors))
         finally:
             td.cleanup()
+
+    def test_diagnostic_rejects_wrong_rework_roles_and_footer_return(self):
+        mutations = (
+            ('hreflang="pt-BR" data-diagnostic-rework-cost', 'hreflang="en" data-diagnostic-rework-cost'),
+            ('href="/pt/roi-calc/" hreflang="pt-BR" data-diagnostic-rework-cost',
+             'href="/roi-calc/" hreflang="pt-BR" data-diagnostic-rework-cost'),
+            ('data-diagnostic-rework-cost', 'data-diagnostic-cost-tool'),
+            ('#operations-reliability-2026', '#resources'),
+            ('</html>', '<a href="/pt/roi-calc/" hreflang="pt-BR">Extra copy</a></html>'),
+        )
+        for original, replacement in mutations:
+            with self.subTest(replacement=replacement):
+                td,root=self.fixture()
+                try:
+                    page=root/'app-network-operations-diagnostic-2026-pt.html'
+                    body=page.read_text(encoding='utf-8')
+                    self.assertIn(original, body)
+                    page.write_text(body.replace(original,replacement), encoding='utf-8')
+                    errors=mod.verify(root)
+                    self.assertTrue(any('same-language cost tool and App Network home' in e for e in errors))
+                finally:
+                    td.cleanup()
 
     def test_valid_family_passes(self):
         td,root=self.fixture()

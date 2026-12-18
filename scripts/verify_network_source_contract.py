@@ -41,6 +41,7 @@ class Page(HTMLParser):
         self.alternates={}
         self.links=[]
         self.localized_links=[]
+        self.link_attributes=[]
         self.current_languages=[]
         self.language_fragment=None
         self.ids=[]
@@ -55,6 +56,7 @@ class Page(HTMLParser):
             self.lang=a.get('lang','')
         elif tag=='a' and a.get('href'):
             self.links.append(a['href'])
+            self.link_attributes.append(a)
             if a.get('lang') or a.get('hreflang'):
                 self.language_fragment=(tag,a,[])
         elif tag=='span' and a.get('aria-current')=='page' and a.get('lang'):
@@ -196,11 +198,21 @@ def verify(root:Path):
                         '/zion-app-network/home-'+catalog_prefix(loc).lstrip('/')+'.html'
                         for loc in LANGS if catalog_prefix(loc)
                     } | {catalog_prefix(loc)+'/roi-calc/' for loc in LANGS}
-                    actual=[(urlsplit(href).path, language) for href,_,language,_ in destination.localized_links
-                            if urlsplit(href).path in scoped_paths]
-                    all_paths=[urlsplit(href).path for href in destination.links if urlsplit(href).path in scoped_paths]
-                    if actual!=[(tool,lang),(home,lang)] or all_paths!=[tool,home]:
-                        errors.append(f'{path}: expected one same-language cost tool and App Network home')
+                    expected_resources=[
+                        (tool, lang, ('data-diagnostic-cost-tool',)),
+                        (tool, lang, ('data-diagnostic-rework-cost',)),
+                        (home, lang, ('data-diagnostic-network',)),
+                        (home+'#operations-reliability-2026', lang, ('data-diagnostic-footer-network',)),
+                    ]
+                    resource_roles={role for _,_,roles in expected_resources for role in roles}
+                    actual_resources=[]
+                    for attrs in destination.link_attributes:
+                        roles=tuple(sorted(resource_roles.intersection(attrs)))
+                        if roles or urlsplit(attrs['href']).path in scoped_paths:
+                            actual_resources.append((attrs['href'],attrs.get('hreflang'),roles))
+                    if actual_resources!=expected_resources:
+                        errors.append(f'{path}: expected the exact same-language cost tool and App Network home routes '
+                                      'for the baseline, rework and footer links')
                     broken={'/ops-diagnostic-sprint/','/Zion-support/zion-ops-diagnostic-sprint'}
                     if any(urlsplit(href).path in broken for href in destination.links):
                         errors.append(f'{path}: do not reintroduce the unavailable diagnostic app or source URL')
