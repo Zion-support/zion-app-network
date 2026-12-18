@@ -2287,6 +2287,28 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(home)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
 
+    def test_pilot_cost_example_has_a_keyboard_round_trip_from_local_contents(self):
+        page = self.page
+        page.set_viewport_size({"width": 390, "height": 640})
+        root = ORIGIN + GUIDE_ROOT
+        anchor = "#pilot-unit-cost-example"
+        contents = "#pilot-contents"
+        for lang, (suffix, _) in LOCALES.items():
+            with self.subTest(lang=lang):
+                local = root + f"app-to-pilot-paths-2026{suffix}.html"
+                page.goto(local)
+                page.locator(f'{contents} a[href="{anchor}"]').press("Enter")
+                expect(page).to_have_url(local + anchor)
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                expect(page.locator(anchor)).to_be_focused()
+                expect(page.locator("#pilot-unit-cost-title")).to_be_in_viewport()
+                page.locator(f'{anchor} a[href="{contents}"]').press("Enter")
+                expect(page).to_have_url(local + contents)
+                expect(page.locator(contents)).to_be_focused()
+                expect(page.locator(f'{contents} h2')).to_be_in_viewport()
+                page.keyboard.press("Tab")
+                expect(page.locator(f"{contents} a").first).to_be_focused()
+
     def test_diagnostic_rework_companion_preserves_example_and_opens_local_pilot_cost(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

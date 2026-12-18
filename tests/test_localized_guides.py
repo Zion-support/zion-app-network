@@ -2100,7 +2100,7 @@ class LocalizedGuideTests(unittest.TestCase):
         names = {'en': 'On this page', 'pt': 'Nesta página', 'es': 'En esta página',
                  'fr': 'Sur cette page', 'de': 'Auf dieser Seite'}
         targets = ('discovery-scope-example', 'pilot-acceptance-example',
-                   'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title')
+                   'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title')
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
                 html = (ROOT / f'app-to-pilot-paths-2026{suffix}.html').read_text()
@@ -2111,8 +2111,12 @@ class LocalizedGuideTests(unittest.TestCase):
                                  ['#main-content'])
                 landmark = [n for n in page.find('nav') if n.get('id') == 'pilot-contents']
                 self.assertEqual([n['aria-label'] for n in landmark], [names[locale]])
+                self.assertEqual([n.get('tabindex') for n in landmark], ['-1'])
                 index = html.split('id="pilot-contents"', 1)[1].split('</nav>', 1)[0]
                 self.assertEqual(Page(index).find('a'), [{'href': '#' + target} for target in targets])
+                unit = html.split('id="pilot-unit-cost-example"', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a for a in Page(unit).find('a') if a.get('href') == '#pilot-contents'],
+                                 [{'href': '#pilot-contents'}])
                 self.assertLess(html.index('id="pilot-contents"'), html.index('id="' + targets[0] + '"'))
                 for target in targets:
                     self.assertEqual([a.get('tabindex') for _, a in page.tags if a.get('id') == target], ['-1'])
