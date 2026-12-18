@@ -989,6 +989,61 @@ class StartHereBrowserTests(unittest.TestCase):
         fallback.press("Enter")
         expect(no_script).to_have_url(base + urls["en"])
 
+    def test_reader_returns_to_the_same_collection_topic_at_both_viewports(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        key = "batch67-sept27"
+        names = ("guide-ui", "collection_index", "field_calculators", "reading_notes", "practice_cases",
+                 "practice_ui", "sectors", "project_topics", "finder_copy")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        templates = {name: Environment().from_string(
+            (ROOT / "_layouts" / f"{name}.html").read_text(encoding="utf-8"))
+            for name in ("collection_index", "collection_reader")}
+        page.route(root + "assets/collection-index.js", lambda route: route.fulfill(
+            path=ROOT / "assets/collection-index.js", content_type="text/javascript"))
+        page.route(root + "assets/collection-reader.css", lambda route: route.fulfill(
+            path=ROOT / "assets/collection-reader.css", content_type="text/css"))
+        for lang in LOCALES:
+            code = lang[:2]
+            index, reader = f"collections-{code}.html", f"read/{code}/{key}.html"
+            url = root + index + "?topic=service"
+            for path, kind, route_url in ((index, "collection_index", url),
+                                          (reader, "collection_reader", root + reader)):
+                meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                rendered = templates[kind].render(page=meta, site={"data": data})
+                page.route(route_url, lambda route, *, body=rendered: route.fulfill(
+                    body=body, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1280, 800)):
+                page.set_viewport_size({"width": width, "height": height})
+                for area in ("header", "footer"):
+                    with self.subTest(locale=lang, width=width, area=area):
+                        # The last return is already at this exact fragment; start a new document.
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(url + "#" + key).status, 200)
+                        card = page.locator("#" + key)
+                        opening = card.locator(f'a.full-guide[href="{GUIDE_ROOT}{reader}"]')
+                        expect(page.locator("#topic")).to_have_value("service")
+                        opening.press("Enter")
+                        expect(page).to_have_url(root + reader)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        back = page.locator(f'{area} nav a[href*="collections-"]')
+                        expect(back).to_have_attribute("hreflang", lang)
+                        expect(back).to_have_attribute("href", url.removeprefix(ORIGIN) + "#" + key)
+                        back.press("Enter")
+                        expect(page).to_have_url(url + "#" + key)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator("#topic")).to_have_value("service")
+                        expect(page.locator("#term")).to_have_value("")
+                        expect(page.locator("#collections article:not([hidden])")).to_have_count(7)
+                        expect(card).to_be_focused()
+                        page.keyboard.press("Tab")
+                        expect(card.locator("h2 a")).to_be_focused()
+                        expect(card.locator("h2 a")).to_be_in_viewport()
+
     def test_reader_locale_switch_preserves_direct_and_scrolled_sections_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
