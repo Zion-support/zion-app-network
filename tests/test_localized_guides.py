@@ -1211,6 +1211,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     (f'/zion-app-network/cases-{locale}.html#window', guides.UI[locale]['lang']),
                     (equipment, guides.UI[locale]['lang']),
                     (evidence, guides.UI[locale]['lang']),
+                    (f'/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion',
+                     guides.UI[locale]['lang']),
                 ])
                 evidence_headings = Page((ROOT / evidence_file).read_text()).find('h2')
                 self.assertEqual([h.get('id') for h in evidence_headings if h.get('id') == 'pedido-titulo'],
@@ -3244,13 +3246,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 form_html = guides.render(form, locale, self.models)
                 handoff = form_html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
                 links = Page(handoff).find('a')
-                self.assertEqual(len(links), 4)
+                self.assertEqual(len(links), 5)
                 self.assertTrue(links[0]['href'].endswith('/ai-form-builder/'))
                 target = guides.route(intake, locale) + '#define-request'
                 self.assertEqual(links[1], {'href': target, 'hreflang': guides.UI[locale]['lang']})
                 self.assertTrue(links[2]['href'].endswith('#report'))
                 home = '/zion-app-network/' + ('' if locale == 'en' else f'home-{locale}.html')
                 self.assertEqual(links[3], {'href': home + '#form-builder-planning',
+                                             'hreflang': guides.UI[locale]['lang']})
+                field = next(g for g in self.models if g['id'] == 'field-service')
+                self.assertEqual(links[4], {'href': guides.route(field, locale) + '#service-intake',
                                              'hreflang': guides.UI[locale]['lang']})
                 self.assertIn('id="define-request"', guides.render(intake, locale, self.models))
 
