@@ -3076,6 +3076,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertRegex(footer, r'href="' + re.escape(return_url) + r'" hreflang="[^"]+">[^<]+</a>')
                 self.assertEqual(len(Page(footer).find('a')), 5)
 
+    def test_agriculture_and_telecom_use_the_local_discovery_overviews(self):
+        agriculture = json.loads((ROOT / '_data/agriculture111.json').read_text(encoding='utf-8'))
+        routes = {item['key']: item for item in agriculture['locales']}
+        template = (ROOT / '_includes/agriculture111.html').read_text(encoding='utf-8')
+        self.assertEqual(template.count('<a href="{{ r.discovery }}">'), 1)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-' + locale
+                target = f'/{locale}/discovery/'
+                self.assertEqual(routes[locale]['discovery'], target)
+                source = (ROOT / f'app-network-batch112-oct07{suffix}.html').read_text(encoding='utf-8')
+                for area in ('header', 'main'):
+                    contents = source.split(f'<{area}', 1)[1].split(f'</{area}>', 1)[0]
+                    urls = [a['href'] for a in Page(contents).find('a')
+                            if '/discovery/' in a.get('href', '')]
+                    self.assertEqual(urls, [target])
+
     def test_agriculture_and_telecom_open_the_local_network_home(self):
         data = json.loads((ROOT / '_data/agriculture111.json').read_text(encoding='utf-8'))
         agriculture = {r['key']: r for r in data['locales']}

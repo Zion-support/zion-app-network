@@ -5711,5 +5711,57 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.get_by_role("heading", level=1)).to_be_visible()
 
 
+    def test_agriculture_and_telecom_discovery_links_preserve_the_directory_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        env = Environment()
+        directory_template = env.from_string((ROOT / "_layouts/network_directory.html").read_text())
+        agriculture_template = env.from_string((ROOT / "_includes/agriculture111.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors", "agriculture111")}}
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            directory = f"directory-{code}.html"
+            telecom = f"app-network-batch112-oct07{suffix}.html"
+            agriculture = f"app-network-batch111-oct07{suffix}.html"
+            discovery = f"/{code}/discovery/"
+            directory_metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            farming_metadata = yaml.safe_load((ROOT / agriculture).read_text().split("---")[1])
+            directory_html = directory_template.render(page=directory_metadata, site=site)
+            farming_html = agriculture_template.render(page=farming_metadata, site=site)
+            for filename, body in ((directory, directory_html), (agriculture, farming_html)):
+                page.route(root + filename, lambda route, *, rendered=body: route.fulfill(
+                    body=rendered, content_type="text/html; charset=utf-8"))
+            page.route(root + telecom, lambda route, *, name=telecom: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            # Verify navigation only. The public destination language is checked after deploy.
+            page.route(ORIGIN + discovery, lambda route, *, lang=locale: route.fulfill(
+                body=f'<html lang="{lang}"><main><h1>Discovery fixture</h1></main></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                for guide, region in ((telecom, "header"), (telecom, "main"), (agriculture, "main")):
+                    with self.subTest(locale=locale, width=width, guide=guide, region=region):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                        selector = f'a[href="{GUIDE_ROOT}{guide}"]'
+                        group = page.locator("#more-guides details").filter(has=page.locator(selector))
+                        group.locator("summary").press("Enter")
+                        group.locator(selector).press("Enter")
+                        expect(page).to_have_url(root + guide)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        link = page.locator(f'{region} a[href*="/discovery/"]')
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("href", discovery)
+                        link.press("Enter")
+                        expect(page).to_have_url(ORIGIN + discovery)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
