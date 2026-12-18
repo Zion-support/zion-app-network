@@ -4640,6 +4640,52 @@ class StartHereBrowserTests(unittest.TestCase):
                         "href", root + destination
                     )
 
+    def test_directory_hero_opens_the_existing_task_choices_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            filename = f"directory-{lang[:2]}.html"
+            metadata = yaml.safe_load((ROOT / filename).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site=site)
+            url = root + filename
+            page.route(url, lambda route, *, body=rendered:
+                       route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(url).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", url)
+                    actions = page.locator(".hero .actions")
+                    expect(actions.locator("a")).to_have_count(4)
+                    expect(actions.locator('a[href="#more-guides"]')).to_have_count(1)
+                    expect(actions.locator("a").last).to_have_attribute("href", metadata["entry"]["scorecard_route"])
+                    label = metadata["entry"]["resources_heading"]
+                    shortcut = actions.get_by_role("link", name=label, exact=True)
+                    expect(shortcut).to_have_attribute("href", "#resource-paths-title")
+                    actions.locator("a.button:not(.secondary)").press("Tab")
+                    expect(shortcut).to_be_focused()
+                    expect(shortcut).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#resource-paths-title")
+                    title = page.get_by_role("heading", level=2, name=label, exact=True)
+                    expect(title).to_be_focused()
+                    expect(title).to_be_in_viewport()
+                    section = page.locator('section[aria-labelledby="resource-paths-title"]')
+                    expect(section.locator(".grid article")).to_have_count(4)
+                    page.keyboard.press("Tab")
+                    expect(section.locator("details.section-languages summary")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(section.locator(".grid article").first.get_by_role("link")).to_be_focused()
+
     def test_directory_section_language_links_keep_context_and_focus_at_390px(self):
         import json
         from liquid import Environment
