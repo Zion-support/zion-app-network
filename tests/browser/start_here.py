@@ -2674,6 +2674,39 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(card).to_be_focused()
 
+    def test_form_builder_contents_focus_the_local_worked_examples(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    homepage = "" if not suffix else f"home-{locale[:2]}.html"
+                    filename = f"form-builder-planning-guide{suffix}.html"
+                    guide = root + filename
+                    page.route(guide, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(root + homepage + "#form-builder-planning").status, 200)
+                    page.locator("#form-builder-planning").locator(
+                        f'a[href="{GUIDE_ROOT}{filename}#request-to-completion"]'
+                    ).press("Enter")
+                    expect(page).to_have_url(guide + "#request-to-completion")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    for fragment, link_selector in (
+                        ("tray-fit", 'a[href$="/ai-form-builder/"]'),
+                        ("return-intake", 'a[href*="asset-return-verification-guide"][href$="#rental-kit"]'),
+                    ):
+                        page.locator(f'.guide-contents a[href="#{fragment}"]').press("Enter")
+                        expect(page).to_have_url(guide + "#" + fragment)
+                        section = page.locator(f"#{fragment}")
+                        expect(section).to_be_focused()
+                        expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                        next_link = section.locator(link_selector)
+                        expect(next_link).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(next_link).to_be_focused()
+                        expect(next_link).to_be_in_viewport()
+
     def test_home_rollout_stop_example_opens_and_returns_from_local_change_rules(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
