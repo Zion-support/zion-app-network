@@ -2341,21 +2341,34 @@ class LocalizedGuideTests(unittest.TestCase):
                 cost_href = f"{calculator_prefix}/roi-calc/"
                 target = f"app-to-pilot-paths-2026{suffix}.html"
                 href = f"/zion-app-network/{target}#pilot-acceptance-example"
+                baseline = f"/zion-app-network/{target}#pilot-case-mix"
+                code = lang[:2]
+                self.assertIn({"id": code, "lang": lang, "tabindex": "-1",
+                               "aria-labelledby": f"pilot-planner-{code}-title"}, Page(html).find("section"))
+                self.assertEqual(Page(block[1]).find("h2"), [{"id": f"pilot-planner-{code}-title"}])
                 links = Page(block[1]).find("a")
                 self.assertEqual([link.get("href") for link in links], [
                     f"{discovery_prefix}/automation-pilot-planner/",
                     f"{discovery_prefix}/discovery/#dq",
                     f"/apps/field-service-evidence-guide{evidence_suffix}.html",
+                    baseline,
                     href,
                     cost_href,
                 ])
-                self.assertEqual([link.get("hreflang") for link in links[-2:]], [lang, lang])
+                self.assertEqual([link.get("hreflang") for link in links[-3:]], [lang, lang, lang])
+                self.assertEqual([link for link in links if "data-planner-pilot-baseline" in link],
+                                 [{"href": baseline, "hreflang": lang, "data-planner-pilot-baseline": None}])
                 self.assertEqual([link.get("href") for link in Page(html).find("a")].count(cost_href), 1)
                 destination = Page((ROOT / target).read_text(encoding="utf-8"))
                 self.assertEqual(destination.find("html")[0].get("lang"), lang)
                 self.assertEqual(
                     [(tag, attrs.get("tabindex")) for tag, attrs in destination.tags
                      if attrs.get("id") == "pilot-acceptance-example"],
+                    [("section", "-1")],
+                )
+                self.assertEqual(
+                    [(tag, attrs.get("tabindex")) for tag, attrs in destination.tags
+                     if attrs.get("id") == "pilot-case-mix"],
                     [("section", "-1")],
                 )
 

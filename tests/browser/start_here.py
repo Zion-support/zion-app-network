@@ -235,7 +235,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(ORIGIN + entry_path)
                     section = page.locator(f"section#{code}")
                     expect(section).to_have_attribute("lang", locale)
-                    expect(section.locator("a")).to_have_count(5)
+                    expect(section.locator("a")).to_have_count(6)
                     link = section.get_by_role("link", name=labels[code], exact=True)
                     expect(link).to_have_attribute("href", path)
                     expect(link).to_have_attribute("hreflang", locale)
@@ -6154,6 +6154,63 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + guide + "#pilot-case-mix")
                     expect(sample).to_be_focused()
                     expect(sample.get_by_role("heading")).to_be_in_viewport()
+
+
+    def test_thirty_day_planner_opens_local_comparable_pilot_example_with_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        planner = "pilot-planner-languages.html"
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page.route(root + planner, lambda route: route.fulfill(
+            path=ROOT / planner, content_type="text/html; charset=utf-8"))
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            directory = f"directory-{code}.html"
+            target = f"app-to-pilot-paths-2026{suffix}.html"
+            meta = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = template.render(page=meta, site=site)
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + target, lambda route, *, filename=target: route.fulfill(
+                path=ROOT / filename, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{planner}#{code}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + planner + "#" + code)
+                    lane = page.locator("section#" + code)
+                    expect(lane).to_be_focused()
+                    expect(lane).to_have_attribute("lang", locale)
+                    expect(lane.get_by_role("heading")).to_be_in_viewport()
+                    links = lane.get_by_role("link")
+                    expect(links).to_have_count(6)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    link = lane.locator("[data-planner-pilot-baseline]")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + target + "#pilot-case-mix")
+                    expect(link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + target + "#pilot-case-mix")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    sample = page.locator("#pilot-case-mix")
+                    expect(sample).to_be_focused()
+                    expect(sample.get_by_role("heading")).to_be_in_viewport()
+                    expect(sample).to_contain_text("12")
+                    expect(sample).to_contain_text("6")
 
 
 if __name__ == "__main__":
