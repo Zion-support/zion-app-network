@@ -2672,7 +2672,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 start = '<section class="card" id="rack-site-readiness" aria-labelledby="rack-readiness-title">'
                 self.assertEqual(text.count(start), 1)
                 section = Page(text.split(start, 1)[1].split('</section>', 1)[0])
-                self.assertEqual(section.find('h2'), [{'id': 'rack-readiness-title'}])
+                self.assertEqual(section.find('h2'), [{'id': 'rack-readiness-title', 'tabindex': '-1'}])
                 self.assertEqual(len(section.find('dt')), 4)
                 self.assertEqual(len(section.find('dd')), 4)
                 self.assertTrue(all(not tags for tags in [section.find('input'), section.find('form')]))
@@ -2681,12 +2681,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 report = Page((ROOT / report_path).read_text())
                 self.assertEqual(report.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertIn('report', [a.get('id') for a in report.find('section') + report.find('h2')])
+                quote_path = f'datacenter-service-request-guide-2026{suffix}.html#prepare-quote'
                 self.assertEqual([a['href'] for a in section.find('a')], [
+                    quote_path,
                     f'{guides.ORIGIN}/zion-app-network/{report_path}#report',
                     f'{guides.ORIGIN}{prefix}/discovery/#dq',
                 ])
                 self.assertEqual([a['hreflang'] for a in section.find('a')],
-                                 [guides.UI[locale]['lang']] * 2)
+                                 [guides.UI[locale]['lang']] * 3)
+                self.assertEqual([a['href'] for a in section.find('a') if 'data-rack-quote-return' in a],
+                                 [quote_path])
 
     def test_service_request_rack_preparation_reaches_the_local_worked_example(self):
         model = next(g for g in self.models if g['id'] == 'service-request')
