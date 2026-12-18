@@ -83,7 +83,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = f'/zion-app-network/directory-{locale}.html#service-planning-title'
                 links = Page(section).find('a')
                 self.assertEqual([a for a in links if a.get('href') == href], [{'href': href, 'hreflang': lang}])
-                self.assertEqual(links[-1], {'href': href, 'hreflang': lang})
+                shared_time = {'href': '#shared-ticket-time', 'data-shared-time-example': None}
+                self.assertEqual([a for a in links if a.get('href') == shared_time['href']], [shared_time])
+                self.assertEqual(links[-2:], [{'href': href, 'hreflang': lang}, shared_time])
                 self.assertIn({'href': '#partial-verification'}, links)
                 directory = (ROOT / f'directory-{locale}.html').read_text(encoding='utf-8')
                 self.assertIn(f'/zion-app-network/{filename}#report', directory)
