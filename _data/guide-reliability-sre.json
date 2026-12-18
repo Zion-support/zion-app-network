@@ -101,17 +101,17 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#incident-timing",
               "description": "The example shows why a response, a part delivery and a test confirming restoration belong at different points in the incident record. Use the measurement rule in the contract.",
               "language": "en",
-              "linkLabel": "Open the incident timing example",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026.html#support-deadlines",
-                "label": "Back to the support-ticket deadline exercise"
-              }
+              "linkLabel": "Open the incident timing example"
             },
             {
               "name": "Return to SLA planning",
               "description": "With the incident timeline in hand, reopen the SLA calculator and confirm which minutes the agreement counts.",
               "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
-              "linkLabel": "Return to SLA planning"
+              "linkLabel": "Return to SLA planning",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-customer-support-2026.html#support-deadlines",
+                "label": "Back to the support-ticket deadline exercise"
+              }
             },
             {
               "name": "Compare other industry planning paths",
@@ -294,17 +294,17 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#tempos-do-incidente",
               "description": "O exemplo mostra por que a resposta, a chegada da peça e o teste que confirma o restabelecimento têm registros de horário diferentes. Use a regra de contagem do contrato.",
               "language": "pt",
-              "linkLabel": "Abrir o exemplo de tempos do incidente",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-deadlines",
-                "label": "Voltar ao exercício de prazos do chamado"
-              }
+              "linkLabel": "Abrir o exemplo de tempos do incidente"
             },
             {
               "name": "Volte ao planejamento de SLA",
               "description": "Com a linha do tempo em mãos, abra a calculadora de SLA e confirme quais minutos o contrato manda contabilizar.",
               "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
-              "linkLabel": "Voltar ao planejamento de SLA"
+              "linkLabel": "Voltar ao planejamento de SLA",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-deadlines",
+                "label": "Voltar ao exercício de prazos do chamado"
+              }
             },
             {
               "name": "Compare outros caminhos de planejamento por setor",
@@ -487,17 +487,17 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#incident-timing",
               "description": "El ejemplo muestra por qué la respuesta, la llegada del repuesto y la prueba que confirma el restablecimiento tienen horas distintas en el registro. Use la regla de medición del contrato.",
               "language": "es",
-              "linkLabel": "Abrir el ejemplo de tiempos del incidente",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-deadlines",
-                "label": "Volver al ejercicio de plazos del aviso"
-              }
+              "linkLabel": "Abrir el ejemplo de tiempos del incidente"
             },
             {
               "name": "Vuelva a la planificación del SLA",
               "description": "Con la cronología del incidente, abra la calculadora de SLA y confirme qué minutos contabiliza el contrato.",
               "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
-              "linkLabel": "Volver a la planificación del SLA"
+              "linkLabel": "Volver a la planificación del SLA",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-deadlines",
+                "label": "Volver al ejercicio de plazos del aviso"
+              }
             },
             {
               "name": "Compare otras rutas de planificación por sector",
@@ -680,17 +680,17 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#incident-timing",
               "description": "L’exemple montre pourquoi la réponse, la réception de la pièce et le test qui confirme le rétablissement sont horodatés séparément. Appliquez la règle de mesure du contrat.",
               "language": "fr",
-              "linkLabel": "Ouvrir l’exemple de chronologie de l’incident",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-deadlines",
-                "label": "Revenir à l’exercice sur les délais de la demande"
-              }
+              "linkLabel": "Ouvrir l’exemple de chronologie de l’incident"
             },
             {
               "name": "Revenez à la planification du SLA",
               "description": "Reprenez la chronologie de l’incident, ouvrez le calculateur de SLA et vérifiez quelles minutes le contrat prend en compte.",
               "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
-              "linkLabel": "Revenir à la planification du SLA"
+              "linkLabel": "Revenir à la planification du SLA",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-deadlines",
+                "label": "Revenir à l’exercice sur les délais de la demande"
+              }
             },
             {
               "name": "Comparer les autres parcours de planification par secteur",
@@ -873,17 +873,17 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#incident-timing",
               "description": "Das Beispiel zeigt, warum Reaktion, Teilelieferung und die bestätigende Prüfung getrennte Zeitpunkte im Vorfallsprotokoll brauchen. Maßgeblich ist die Messregel des Vertrags.",
               "language": "de",
-              "linkLabel": "Beispiel für den Zeitablauf eines Vorfalls öffnen",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-deadlines",
-                "label": "Zurück zur Übung zu den Supportfristen"
-              }
+              "linkLabel": "Beispiel für den Zeitablauf eines Vorfalls öffnen"
             },
             {
               "name": "Zurück zur SLA-Planung",
               "description": "Öffnen Sie mit dem Vorfallzeitplan erneut den SLA-Rechner und prüfen Sie, welche Minuten der Vertrag berücksichtigt.",
               "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
-              "linkLabel": "Zurück zur SLA-Planung"
+              "linkLabel": "Zurück zur SLA-Planung",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-deadlines",
+                "label": "Zurück zur Übung zu den Supportfristen"
+              }
             },
             {
               "name": "Weitere Planungswege nach Branche vergleichen",
