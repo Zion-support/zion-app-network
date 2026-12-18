@@ -4396,7 +4396,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         env = Environment()
-        names = ("more_guides", "sectors", "practice_ui", "construction106")
+        names = ("more_guides", "sectors", "practice_ui", "construction106", "guide-ui")
         data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text())
         construction = env.from_string((ROOT / "_includes/construction106.html").read_text())
@@ -4433,6 +4433,20 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("header nav a[hreflang]")).to_have_count(5)
                     expect(page.locator("main .grid article")).to_have_count(6)
                     copy = data["construction106"]["pages"][code]
+                    skip = page.get_by_role("link", name=data["guide-ui"][code]["skip"], exact=True)
+                    expect(skip).to_have_attribute("href", "#construction-main")
+                    page.keyboard.press("Tab")
+                    expect(skip).to_be_focused()
+                    expect(skip).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#construction-main")
+                    main = page.get_by_role("main")
+                    expect(main).to_be_focused()
+                    expect(main.get_by_role("heading", level=1)).to_be_in_viewport()
+                    expect(main.get_by_role("heading", name=copy["pilot"], exact=True)).to_have_count(1)
+                    page.keyboard.press("Tab")
+                    expect(main.locator(".grid article").first.get_by_role("link")).to_be_focused()
+
                     directory_link = page.get_by_role("link", name=copy["labels"][3], exact=True)
                     expect(directory_link).to_have_attribute("href", target.removeprefix(ORIGIN))
                     expect(directory_link).to_have_attribute("hreflang", lang)
