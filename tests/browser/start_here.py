@@ -1867,6 +1867,42 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#metric-coverage")).to_be_focused()
                 expect(page.locator("#metric-coverage")).to_be_in_viewport()
 
+    def test_analytics_guide_returns_to_local_home_and_labels_english_source(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        languages = {"en": "English", "pt-BR": "em inglês", "es": "en inglés",
+                     "fr": "en anglais", "de": "auf Englisch"}
+        for lang in LOCALES:
+            code = lang[:2]
+            guide = "app-network-ai-data-analytics-2026" + ("" if code == "en" else f"-{code}") + ".html"
+            homepage = "/" if code == "en" else f"/{code}/"
+            home = ORIGIN + homepage
+            # Stand-in for the institutional homepage. Production routes are
+            # verified separately; the guide itself is the tracked HTML.
+            page.route(home, lambda route, *, locale=lang: route.fulfill(
+                body=f'<!doctype html><html lang="{locale}"><main>Home</main></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    for region in ("main", "footer"):
+                        page.goto(root + guide + "#metric-coverage")
+                        expect(page.locator("#metric-coverage")).to_be_focused()
+                        expect(page.locator('a[href$="/SPOTLIGHT-ai-data-analytics-2026.md"]')).to_have_count(0)
+                        source = page.locator("main a[data-analytics-source]")
+                        expect(source).to_have_count(1)
+                        expect(source).to_have_attribute("hreflang", "en")
+                        expect(source).to_have_attribute("href",
+                            "https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH132-ANALYTICS.md")
+                        expect(source).to_contain_text(languages[lang])
+                        back = page.locator(region).locator("a[data-analytics-home]")
+                        expect(back).to_have_count(1)
+                        expect(back).to_have_attribute("href", homepage)
+                        expect(back).to_have_attribute("hreflang", lang)
+                        back.press("Enter")
+                        expect(page).to_have_url(home)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+
     def test_stock_check_and_local_stock_reservation_exercise_round_trip_at_390px(self):
         import json
         from liquid import Environment
