@@ -57,7 +57,7 @@ def render(data: dict, language: dict) -> str:
         # without adding another stop to the normal Tab sequence.
         focus = ' tabindex="-1"' if item["id"] in {
             "field-quote-readiness-2026", "operations-reliability-2026", "form-builder-planning",
-            "operational-planning-collection",
+            "operational-planning-collection", "sla-planning-calculator",
         } else ""
         example = item.get("related_example")
         related = (

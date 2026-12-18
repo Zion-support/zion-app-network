@@ -3194,6 +3194,57 @@ class StartHereBrowserTests(unittest.TestCase):
                     planner.locator('a[href="#field-quote-readiness-2026"]').press("Enter")
                     expect(page.locator("#field-quote-readiness-2026")).to_be_focused()
 
+    def test_institutional_sla_example_focuses_the_local_card(self):
+        page = self.page
+        # Match the five institutional CTA destinations and labels without
+        # depending on the release schedule for that separately owned site.
+        action_labels = {
+            "en": "See the one-hour outage example",
+            "pt-BR": "Ver o exemplo de uma interrupção de uma hora",
+            "es": "Ver el ejemplo de una interrupción de una hora",
+            "fr": "Voir l’exemple d’une interruption d’une heure",
+            "de": "Das Beispiel mit einer Stunde Ausfall ansehen",
+        }
+        fragment = "#sla-planning-calculator"
+        for asset in ("network-home.css", "network-guides.css"):
+            page.route(ORIGIN + GUIDE_ROOT + "assets/" + asset,
+                       lambda route, *, file=ROOT / "assets" / asset: route.fulfill(
+                           path=file, content_type="text/css"))
+        for locale, label in action_labels.items():
+            prefix = "" if locale == "en" else f"/{locale[:2]}"
+            tail = "" if not prefix else f"home-{locale[:2]}.html"
+            home_url = ORIGIN + GUIDE_ROOT + tail
+            file = ROOT / (tail or "index.html")
+            page.route(home_url, lambda route, *, file=file: route.fulfill(
+                path=file, content_type="text/html; charset=utf-8"))
+            page.route(ORIGIN + prefix + "/", lambda route, *, tail=tail, label=label: route.fulfill(
+                body=f'<a href="{GUIDE_ROOT}{tail}{fragment}">{label}</a>',
+                content_type="text/html; charset=utf-8"))
+
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(ORIGIN + prefix + "/").status, 200)
+                    page.keyboard.press("Tab")
+                    action = page.get_by_role("link", name=label, exact=True)
+                    expect(action).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(home_url + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    card = page.locator(fragment)
+                    expect(card).to_be_focused()
+                    expect(card).to_have_accessible_name(card.locator("h3").inner_text())
+                    expect(card.locator("h3")).to_be_in_viewport()
+                    expect(card.locator("p")).to_contain_text(
+                        "43.2" if locale == "en" else "43,2")
+                    expect(card.locator("p")).to_contain_text(
+                        "16.8" if locale == "en" else "16,8")
+                    page.keyboard.press("Tab")
+                    calculator = card.get_by_role("link")
+                    expect(calculator).to_be_focused()
+                    expect(calculator).to_be_in_viewport()
+                    expect(calculator).to_have_attribute("href", prefix + "/sla-calculator/")
+
     def test_visit_window_mobile_and_locale_navigation(self):
         page = self.page
         homes = {
