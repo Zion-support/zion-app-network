@@ -2674,6 +2674,45 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(card).to_be_focused()
 
+    def test_datacenter_spare_readiness_round_trips_to_local_equipment_scope(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    scope_file = f"datacenter-service-request-guide-2026{suffix}.html"
+                    spare_file = f"storage-maintenance-briefing-2026{suffix}.html"
+                    for filename in (scope_file, spare_file):
+                        page.route(root + filename, lambda route, *, path=ROOT / filename:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    scope_url = root + scope_file + "#define-request"
+                    self.assertEqual(page.goto(scope_url).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    scope = page.locator("#define-request")
+                    forward = scope.locator(f'a[href="{GUIDE_ROOT}{spare_file}#spare-readiness"]')
+                    scope.locator('a[href*="form-builder-planning-guide"][href$="#practice"]').press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + spare_file + "#spare-readiness")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#spare-readiness")
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(example.locator("caption")).to_contain_text("SR-24")
+                    expect(example.locator("tbody tr")).to_have_count(3)
+                    expect(example.locator("tbody tr").last).to_contain_text("PART-B")
+                    back = example.locator("a[data-guide-section-return]")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(scope_url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(scope).to_be_focused()
+
     def test_form_builder_contents_focus_the_local_worked_examples(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
