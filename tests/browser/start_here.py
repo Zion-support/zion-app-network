@@ -1021,6 +1021,8 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.set_viewport_size({"width": width, "height": height})
                 for area in ("header", "footer"):
                     with self.subTest(locale=lang, width=width, area=area):
+                        # The last return is already at this exact fragment; start a new document.
+                        page.goto("about:blank")
                         self.assertEqual(page.goto(url + "#" + key).status, 200)
                         card = page.locator("#" + key)
                         opening = card.locator(f'a.full-guide[href="{GUIDE_ROOT}{reader}"]')
