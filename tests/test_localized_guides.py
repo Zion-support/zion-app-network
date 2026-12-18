@@ -1130,25 +1130,32 @@ class LocalizedGuideTests(unittest.TestCase):
                         rendered,
                     )
 
-    def test_field_industry_showcase_discloses_english_in_the_link_name(self):
+    def test_field_industry_reference_opens_the_published_local_collection(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
-        href = guides.ORIGIN + '/zion-app-network/app/network-industry-suites-showcase.html'
-        suffixes = {'pt': 'em inglês', 'es': 'en inglés', 'fr': 'en anglais', 'de': 'auf Englisch'}
+        slug = 'guide-industry-suites-showcase'
+        archive = '/zion-app-network/app/network-industry-suites-showcase.html'
+        collection = next(r for r in json.loads((ROOT / '_data/collection_index.json').read_text())
+                          if r['id'] == slug)
+        self.assertEqual('/zion-app-network/' + collection['file'], archive)
+        self.assertEqual(Page((ROOT / collection['file']).read_text()).find('html')[0]['lang'], 'en')
+        reader_layout = (ROOT / '_layouts/collection_reader.html').read_text()
+        self.assertIn('id="projects" tabindex="-1"', reader_layout)
+        self.assertIn('{{ row.file }}" hreflang="en"', reader_layout)
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
+                path = f'read/{locale}/{slug}.html'
+                href = '/zion-app-network/' + path + '#projects'
                 html = guides.render(field, locale, self.models)
                 section = html.split('id="network-references"', 1)[1].split('</section>', 1)[0]
                 links = [a for a in Page(section).find('a') if a['href'] == href]
-                self.assertEqual([a['hreflang'] for a in links], ['en'])
-                if locale == 'en':
-                    self.assertIn(f'<a href="{href}" hreflang="en" aria-label="Open resource: Industry suites showcase">Open resource</a>', section)
-                else:
-                    self.assertNotIn('aria-label', links[0])
-                    label = next(r['linkLabel'] for s in field['locales'][locale]['sections'] for r in s['resources'] if r['href'] == href)
-                    self.assertTrue(label.endswith('(' + suffixes[locale] + ')'))
-                    self.assertIn(f'<a href="{href}" hreflang="en">{guides.esc(label)}</a>', section)
-        target = Page((ROOT / 'app/network-industry-suites-showcase.html').read_text())
-        self.assertEqual(target.find('html')[0]['lang'], 'en')
+                self.assertEqual(links, [{'href': href, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertNotIn(archive, section)
+                label = next(r['linkLabel'] for s in field['locales'][locale]['sections']
+                             for r in s['resources'] if r['href'] == href)
+                self.assertIn(f'>{guides.esc(label)}</a>', section)
+                metadata = (ROOT / path).read_text()
+                self.assertIn(f'\nlocale: {locale}\n', metadata)
+                self.assertIn(f'\nentry_key: {slug}\n', metadata)
 
     def test_field_showcase_homepage_keeps_the_visitor_language(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
@@ -4884,6 +4891,10 @@ class LocalizedGuideTests(unittest.TestCase):
                     # The Q4 resource survives as the exact equivalent in the visitor's language.
                     expected.remove('https://ziontechgroup.com' + guides.route(q4, 'en'))
                     expected.add('https://ziontechgroup.com' + guides.route(q4, locale))
+                    # The sector reference opens its localized collection reader,
+                    # which retains the original English showcase as an archive.
+                    expected.remove(guides.ORIGIN + '/zion-app-network/app/network-industry-suites-showcase.html')
+                    expected.add('/zion-app-network/read/' + locale + '/guide-industry-suites-showcase.html#projects')
                     # The homepage resource also survives in its canonical locale.
                     expected.remove(guides.ORIGIN)
                     expected.add(guides.ORIGIN + '/' + locale + '/')
