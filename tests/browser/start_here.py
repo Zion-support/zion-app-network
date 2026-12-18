@@ -3161,6 +3161,45 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.goto(urls[other] + "#unknown")
                 expect(nav.locator(f'a[lang="{locale}"]')).to_have_attribute("href", urls[locale])
 
+    def test_support_deadlines_open_local_incident_evidence_and_return_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        index = "ticket-support.html"
+        page.route(root + index, lambda route: route.fulfill(
+            path=ROOT / index, content_type="text/html; charset=utf-8"))
+        deadlines = "#support-deadlines"
+        evidence = "#incident-evidence"
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            support = f"app-network-ai-customer-support-2026{'-pt' if code == 'pt' else suffix}.html"
+            sre = f"app-network-batch57-sept27{suffix}.html"
+            for filename in (support, sre):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + index + "#" + code).status, 200)
+                    page.locator(f'#{code} h2 a[href="{GUIDE_ROOT}{support}"]').press("Enter")
+                    expect(page).to_have_url(root + support)
+                    forward = page.locator("#steps [data-support-incident-evidence]")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    forward.press("Enter")
+                    expect(page).to_have_url(root + sre + evidence)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(evidence)).to_be_focused()
+                    expect(page.locator(evidence + "-title")).to_be_in_viewport()
+                    back = page.locator(f'{evidence} a[href="{GUIDE_ROOT}{support}{deadlines}"]')
+                    expect(back).to_have_attribute("hreflang", locale)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + support + deadlines)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(deadlines)).to_be_focused()
+                    expect(page.locator(deadlines)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    monitor = "/agent-sla-monitor/" + ("" if code == "en" else code + "/")
+                    expect(page.locator(f'#steps a[href="{monitor}"]')).to_be_focused()
+
     def test_support_handoff_opens_the_local_voice_example(self):
         page = self.page
         for locale in LOCALES:

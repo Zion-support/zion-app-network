@@ -1435,6 +1435,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s.get("tabindex") for s in report.find("section")
                                   if s.get("id") == "report"], ["-1"])
 
+    def test_support_deadline_evidence_has_an_exact_local_return(self):
+        model = next(g for g in self.models if g["id"] == "reliability-sre")
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = "" if locale == "en" else "-" + locale
+                tutorial = f"app-network-ai-customer-support-2026{suffix}.html"
+                source = (ROOT / tutorial).read_text(encoding="utf-8")
+                heading = '<h2 id="support-deadlines" tabindex="-1">'
+                self.assertEqual(source.count(heading), 1)
+                exercise = Page(source.split(heading, 1)[1].split("</article>", 1)[0])
+                incident_href = guides.route(model, locale) + "#incident-evidence"
+                monitor = "/agent-sla-monitor/" + ("" if locale == "en" else locale + "/")
+                self.assertEqual(exercise.find("a"), [
+                    {"href": monitor},
+                    {"href": incident_href, "hreflang": lang, "data-support-incident-evidence": None},
+                ])
+                site = guides.render(model, locale, self.models)
+                incident = Page(site.split('id="incident-evidence"', 1)[1].split("</section>", 1)[0])
+                return_href = f"/zion-app-network/{tutorial}#support-deadlines"
+                self.assertEqual([link for link in incident.find("a") if link["href"] == return_href],
+                                 [{"href": return_href, "hreflang": lang}])
+
     def test_calculator_recovery_targets_link_to_local_restore_evidence(self):
         planning = next(g for g in self.models if g['id'] == 'calculator-planning')
         infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
