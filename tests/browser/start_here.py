@@ -2252,6 +2252,63 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#pedido-titulo")).to_be_focused()
                 expect(page.locator("#pedido-titulo")).to_be_in_viewport()
 
+    def test_field_industry_reference_opens_the_local_reader_resources_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        slug = "guide-industry-suites-showcase"
+        archive = GUIDE_ROOT + "app/network-industry-suites-showcase.html"
+        names = ("guide-ui", "collection_index", "field_calculators", "reading_notes",
+                 "practice_cases", "practice_ui", "sectors", "project_topics")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/collection_reader.html").read_text(encoding="utf-8"))
+        for asset, url, mime in (
+            ("collection-reader.css", "collection-reader.css", "text/css"),
+            ("preserve-reader-sections-v1.js", "preserve-reader-sections-v1.js?v=scroll-section-1", "text/javascript"),
+        ):
+            page.route(root + "assets/" + url, lambda route, *, asset=asset, mime=mime: route.fulfill(
+                path=ROOT / "assets" / asset, content_type=mime))
+        for lang, (suffix, _) in LOCALES.items():
+            code = lang[:2]
+            home = "" if code == "en" else f"home-{code}.html"
+            hub = f"app-network-operations-reliability-2026{suffix}.html"
+            intake = f"app/network-field-service-showcase{suffix}.html"
+            reader = f"read/{code}/{slug}.html"
+            for path in (hub, intake):
+                page.route(root + path, lambda route, *, path=path: route.fulfill(
+                    path=ROOT / path, content_type="text/html; charset=utf-8"))
+            meta = yaml.safe_load((ROOT / reader).read_text(encoding="utf-8").split("---")[1])
+            rendered = layout.render(page=meta, site={"data": data})
+            page.route(root + reader, lambda route, *, rendered=rendered: route.fulfill(
+                body=rendered, content_type="text/html; charset=utf-8"))
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto(root + home + "#operations-reliability-2026")
+                    page.locator(f'#operations-reliability-2026 a[href="{GUIDE_ROOT}{hub}"]').press("Enter")
+                    expect(page).to_have_url(root + hub)
+                    page.locator(f'a[href="{intake}#service-intake"]').press("Enter")
+                    expect(page).to_have_url(root + intake + "#service-intake")
+                    refs = page.locator("#network-references")
+                    link = refs.locator(f'a[href="{GUIDE_ROOT}{reader}#projects"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    expect(refs.locator(f'a[href$="{archive}"]')).to_have_count(0)
+                    link.press("Enter")
+                    expect(page).to_have_url(root + reader + "#projects")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + reader)
+                    projects = page.locator("#projects")
+                    expect(projects).to_be_focused()
+                    expect(projects.locator("h2")).to_be_in_viewport()
+                    expect(projects.locator("li")).to_have_count(47)
+                    expect(page.locator(f'footer a[href="{archive}"][hreflang="en"]')).to_have_count(1)
+                    page.keyboard.press("Tab")
+                    expect(projects.locator("li a").first).to_be_focused()
+
     def test_recovery_access_review_opens_local_completion_report_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

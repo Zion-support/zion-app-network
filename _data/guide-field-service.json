@@ -250,10 +250,11 @@
               "linkLabel": "Open the industry planning guide"
             },
             {
-              "name": "Industry suites showcase",
+              "name": "Industries and business functions",
               "description": "Explore the existing industry collections and choose a relevant planning reference.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en"
+              "href": "/zion-app-network/read/en/guide-industry-suites-showcase.html#projects",
+              "language": "en",
+              "linkLabel": "Browse the industry collection"
             },
             {
               "name": "Zion Agents",
@@ -549,11 +550,11 @@
               "linkLabel": "Abrir o guia de planejamento por setor"
             },
             {
-              "name": "Mostra de soluções por setor",
+              "name": "Setores e áreas de negócio",
               "description": "Explore as coleções existentes por setor e escolha uma referência de planejamento pertinente.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en",
-              "linkLabel": "Abrir a mostra de soluções por setor (em inglês)"
+              "href": "/zion-app-network/read/pt/guide-industry-suites-showcase.html#projects",
+              "language": "pt",
+              "linkLabel": "Explorar a coleção por setor"
             },
             {
               "name": "Zion Agents",
@@ -848,11 +849,11 @@
               "linkLabel": "Abra la guía de planificación por sector"
             },
             {
-              "name": "Muestra de soluciones por sector",
+              "name": "Sectores y áreas de negocio",
               "description": "Explore las colecciones sectoriales existentes y elija una referencia de planificación pertinente.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en",
-              "linkLabel": "Abrir la muestra de soluciones por sector (en inglés)"
+              "href": "/zion-app-network/read/es/guide-industry-suites-showcase.html#projects",
+              "language": "es",
+              "linkLabel": "Explorar la colección por sectores"
             },
             {
               "name": "Zion Agents",
@@ -1147,11 +1148,11 @@
               "linkLabel": "Ouvrir le guide de planification par secteur"
             },
             {
-              "name": "Présentation des solutions sectorielles",
+              "name": "Secteurs et fonctions de l’entreprise",
               "description": "Explorez les collections sectorielles existantes et choisissez une référence de préparation pertinente.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en",
-              "linkLabel": "Ouvrir la présentation des solutions sectorielles (en anglais)"
+              "href": "/zion-app-network/read/fr/guide-industry-suites-showcase.html#projects",
+              "language": "fr",
+              "linkLabel": "Parcourir la collection sectorielle"
             },
             {
               "name": "Zion Agents",
@@ -1446,11 +1447,11 @@
               "linkLabel": "Planungsleitfaden nach Branche öffnen"
             },
             {
-              "name": "Übersicht der Branchenlösungen",
+              "name": "Branchen und Geschäftsbereiche",
               "description": "Entdecken Sie bestehende Branchensammlungen und wählen Sie eine passende Planungsreferenz.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en",
-              "linkLabel": "Übersicht der Branchenlösungen öffnen (auf Englisch)"
+              "href": "/zion-app-network/read/de/guide-industry-suites-showcase.html#projects",
+              "language": "de",
+              "linkLabel": "Die Branchensammlung durchsuchen"
             },
             {
               "name": "Zion Agents",
