@@ -427,6 +427,64 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator(target)).to_be_focused()
                     expect(page.locator(target + "-title")).to_be_in_viewport()
 
+    def test_energy_meter_examples_round_trip_from_the_local_directory(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        env = Environment()
+        names = ("more_guides", "practice_ui", "sectors", "practice_cases", "guide-ui", "field_calculators")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
+        sector_layout = env.from_string((ROOT / "_layouts/sector.html").read_text(encoding="utf-8"))
+        for lang, (suffix, _) in LOCALES.items():
+            code = lang[:2]
+            directory = f"directory-{code}.html"
+            sector = f"app-network-energy-utilities{suffix}.html"
+            guide = f"app-network-batch78-oct04{suffix}.html"
+            for filename, template in ((directory, directory_layout), (sector, sector_layout)):
+                meta = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+                rendered = template.render(page=meta, site={"data": data})
+                page.route(root + filename, lambda route, *, rendered=rendered: route.fulfill(
+                    body=rendered, content_type="text/html; charset=utf-8"))
+            page.route(root + guide, lambda route, *, guide=guide: route.fulfill(
+                path=ROOT / guide, content_type="text/html; charset=utf-8"))
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto(root + directory)
+                    page.locator(f'main a[href="{GUIDE_ROOT}{sector}"]').press("Enter")
+                    expect(page).to_have_url(root + sector)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    sample = page.locator("#operating-hours")
+                    for value in ("500 kWh", "425 kWh", "5 kWh"):
+                        expect(sample).to_contain_text(value)
+                    start = sample.locator("a[data-sector-linked-example]")
+                    expect(start).to_have_attribute("href", GUIDE_ROOT + guide + "#energy-water")
+                    expect(start).to_have_attribute("hreflang", lang)
+                    start.press("Enter")
+                    expect(page).to_have_url(root + guide + "#energy-water")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    compare = page.locator("#energy-water")
+                    expect(compare).to_be_focused()
+                    expect(compare.locator("h2")).to_be_in_viewport()
+                    for value in ("M-07", "M-12", "420 kWh", "330 kWh"):
+                        expect(compare.locator("table")).to_contain_text(value)
+                    back = compare.locator("a[data-guide-section-return]")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + sector + "#operating-hours")
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + sector + "#operating-hours")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(sample).to_be_focused()
+                    expect(sample.locator("h2")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(start).to_be_focused()
+
     def test_catalog_reliability_examples_round_trip_with_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

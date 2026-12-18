@@ -1402,6 +1402,8 @@ class LocalizedGuideTests(unittest.TestCase):
 
     def test_energy_baseline_example_keeps_meter_boundaries_separate(self):
         guide = next(g for g in self.models if g['id'] == 'people-energy')
+        sector = json.loads((ROOT / '_data/sectors.json').read_text())['energy']
+        peer = sector['linkedExample']
         captions = set()
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
@@ -1419,6 +1421,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 live_section = html.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
                 self.assertIn(guides.comparison_table(table), live_section)
+                self.assertEqual('/zion-app-network/' + peer['paths'][locale],
+                                 guides.route(guide, locale) + '#energy-water')
+                back = '/zion-app-network/' + sector['paths'][locale] + '#' + peer['anchor']
+                self.assertEqual(
+                    [a for a in Page(live_section).find('a') if 'data-guide-section-return' in a],
+                    [{'href': back, 'hreflang': guides.UI[locale]['lang'], 'data-guide-section-return': None}],
+                )
         self.assertEqual(len(captions), len(guides.LOCALES))
 
     def test_q4_supplier_example_keeps_document_receipt_and_sharing_review_separate(self):
