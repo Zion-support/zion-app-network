@@ -6063,7 +6063,7 @@ class StartHereBrowserTests(unittest.TestCase):
 
                     def open_example():
                         example = page.locator("#report [data-shared-time-example]")
-                        page.locator(f'#report a[href="{GUIDE_ROOT}{directory}#service-planning-title"]').press("Tab")
+                        page.locator("#report a.report-photo-restriction").press("Tab")
                         expect(example).to_be_focused()
                         expect(example).to_be_in_viewport()
                         page.keyboard.press("Enter")
