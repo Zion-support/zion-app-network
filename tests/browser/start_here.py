@@ -186,6 +186,59 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#pilot-decision")).to_be_focused()
 
+    def test_directory_discovery_intro_opens_readiness_without_a_questionnaire(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text())
+                for name in ("more_guides", "practice_ui", "sectors")}
+        paths = {}
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site={"data": data})
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            intro_suffix = "" if code == "en" else f".{code}"
+            intro = f"app-network-oct06-discovery{intro_suffix}.html"
+            guide = f"app-to-pilot-paths-2026{suffix}.html"
+            for file in (intro, guide):
+                page.route(root + file, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            paths[locale] = (directory, intro, guide)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (directory, intro, guide) in paths.items():
+                with self.subTest(locale=locale, width=width):
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{intro}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    chosen = group.locator(entry)
+                    expect(chosen).to_be_visible()
+                    chosen.press("Enter")
+                    expect(page).to_have_url(root + intro)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("form")).to_have_count(0)
+                    browse = page.locator("main .button.alt")
+                    browse.press("Tab")
+                    link = page.locator(".card [data-first-pilot-readiness]")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    expect(link).to_have_attribute("hreflang", locale)
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + guide + "#pilot-readiness-gap")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#pilot-readiness-gap")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pilot-readiness-gap")).to_be_focused()
+                    expect(page.locator("#pilot-readiness-gap-title")).to_be_in_viewport()
+
     def test_pilot_planning_directory_opens_the_manual_cost_calculator_in_the_same_language(self):
         import json
         from liquid import Environment
