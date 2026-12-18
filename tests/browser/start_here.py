@@ -4088,6 +4088,47 @@ class StartHereBrowserTests(unittest.TestCase):
                     )
 
 
+    def test_field_practice_opens_the_local_completion_report_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "field_calculators", "collection_index", "practice_ui",
+                 "practice_topics", "practice_cases", "practice_profiles", "project_topics", "reading_notes")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        template = Environment().from_string((ROOT / "_layouts/practice.html").read_text(encoding="utf-8"))
+        for lang, (suffix, _) in LOCALES.items():
+            code = lang[:2]
+            for topic in ("field", "shop"):
+                path = f"practice/{topic}-{code}.html"
+                meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                rendered = template.render(page=meta, site={"data": data})
+                page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                    body=body, content_type="text/html; charset=utf-8"))
+            guide = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + guide, lambda route, *, source=ROOT / guide: route.fulfill(
+                path=source, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1280, 800)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang, width=width):
+                    code = lang[:2]
+                    guide = f"field-service-completion-pack-2026{suffix}.html"
+                    selector = f'nav.shortcuts a[href="{GUIDE_ROOT}{guide}#report"]'
+                    page.goto(root + f"practice/shop-{code}.html")
+                    expect(page.locator('nav.shortcuts a[href*="field-service-completion-pack"]')).to_have_count(0)
+                    page.goto(root + f"practice/field-{code}.html")
+                    link = page.locator(selector)
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    expect(link).to_have_text(data["practice_ui"][code]["report"]["label"])
+                    link.press("Enter")
+                    expect(page).to_have_url(root + guide + "#report")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#report")).to_be_focused()
+
     def test_field_completion_links_to_same_language_practice_on_mobile(self):
         """Exercise the published URL contract without network or publishing."""
         context = self.browser.new_context(
