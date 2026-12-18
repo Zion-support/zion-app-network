@@ -1841,6 +1841,38 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#pedido-titulo")).to_be_focused()
                 expect(page.locator("#pedido-titulo")).to_be_in_viewport()
 
+    def test_recovery_access_review_opens_local_completion_report_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            planning = f"app-network-batch40-sept25{suffix}.html"
+            guide = f"app-network-batch77-oct04{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for filename in (planning, guide, report):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + planning).status, 200)
+                    page.locator('.guide-contents a[href="#planning-tools"]').press("Enter")
+                    expect(page.locator("#planning-tools")).to_be_focused()
+                    forward = page.locator(f'#planning-tools a[href="{root}{guide}#reliability"]')
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    forward.press("Enter")
+                    expect(page).to_have_url(root + guide + "#reliability")
+                    expect(page.locator("#reliability")).to_be_focused()
+                    action = page.locator(f'#reliability a[href="{GUIDE_ROOT}{report}#report"]')
+                    expect(action).to_have_attribute("hreflang", locale)
+                    scenario = action.locator("xpath=ancestor::article[1]")
+                    expect(scenario).to_contain_text("RT-14")
+                    expect(scenario).to_contain_text("200/200")
+                    action.press("Enter")
+                    expect(page).to_have_url(root + report + "#report")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(page.locator("#report-title")).to_be_in_viewport()
+
     def test_recovery_evidence_language_switch_keeps_the_local_section_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

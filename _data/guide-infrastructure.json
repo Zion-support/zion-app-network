@@ -115,6 +115,12 @@
               "linkLabel": "Open the controlled change guide"
             },
             {
+              "name": "Recovery exercise: check access separately",
+              "description": "Isolated exercise RT-14 restores 200/200 fictional records. A read-only profile is expected to view records without editing, but the access review shows that it still has edit rights. Record the recovered data and the access mismatch separately. Keep acceptance pending until the designated owner confirms the correction and records a passing retest.",
+              "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
+              "linkLabel": "Document the access mismatch in the completion report"
+            },
+            {
               "name": "Check the missing records before closing",
               "description": "In the linked fictional case, the service restarts in 20 minutes, but 8 of 500 records are missing. Reconcile the records before claiming full recovery.",
               "href": "/zion-app-network/cases-en.html#restore",
@@ -253,6 +259,12 @@
               "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#controlled-change",
               "language": "pt",
               "linkLabel": "Abrir o guia de mudanças controladas"
+            },
+            {
+              "name": "Exercício de recuperação: confira o acesso separadamente",
+              "description": "No exercício isolado RT-14, a restauração recupera 200/200 registros fictícios. O perfil de leitura deveria apenas consultar os registros, mas a revisão mostra que ele ainda tem permissão para editar. Registre separadamente os dados recuperados e a divergência de acesso. Mantenha o aceite pendente até que o responsável confirme a correção e registre um reteste bem-sucedido.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "linkLabel": "Registrar a divergência de acesso no relatório de conclusão"
             },
             {
               "name": "Confira os registros que faltam antes de encerrar",
@@ -395,6 +407,12 @@
               "linkLabel": "Abrir la guía de cambios controlados"
             },
             {
+              "name": "Ejercicio de recuperación: comprueba el acceso por separado",
+              "description": "En el ejercicio aislado RT-14 se recuperan 200/200 registros ficticios. El perfil de solo lectura debería poder consultar los registros sin editarlos, pero la revisión muestra que conserva permisos de edición. Registra por separado los datos recuperados y la discrepancia de acceso. Deja pendiente la aceptación hasta que la persona responsable confirme la corrección y documente que la nueva prueba se completó con éxito.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "linkLabel": "Documentar la discrepancia de acceso en el informe de cierre"
+            },
+            {
               "name": "Comprueba los registros que faltan antes de cerrar",
               "description": "En el caso ficticio, el servicio vuelve en 20 minutos, pero faltan 8 de 500 registros. Concilia esos registros antes de declarar la recuperación completa.",
               "href": "/zion-app-network/cases-es.html#restore",
@@ -535,6 +553,12 @@
               "linkLabel": "Ouvrir le guide des changements contrôlés"
             },
             {
+              "name": "Exercice de restauration : vérifiez les droits d’accès séparément",
+              "description": "Dans l’exercice isolé RT-14, 200/200 enregistrements fictifs sont restaurés. Le profil en lecture seule devrait pouvoir consulter les données sans les modifier, mais la revue révèle qu’il conserve des droits de modification. Consignez séparément les données restaurées et l’écart de droits. Laissez la validation en attente jusqu’à ce que la personne responsable confirme la correction et consigne le succès du nouvel essai.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "linkLabel": "Consigner l’écart de droits dans le compte rendu d’intervention"
+            },
+            {
               "name": "Vérifier les enregistrements manquants avant de clôturer",
               "description": "Dans ce cas fictif, le service redémarre en 20 minutes, mais il manque 8 enregistrements sur 500. Rapprochez-les avant de déclarer la restauration complète.",
               "href": "/zion-app-network/cases-fr.html#restore",
@@ -673,6 +697,12 @@
               "href": "/zion-app-network/app-network-batch57-sept27-de.html#controlled-change",
               "language": "de",
               "linkLabel": "Leitfaden für kontrollierte Änderungen öffnen"
+            },
+            {
+              "name": "Wiederherstellungsübung: Zugriffsrechte separat prüfen",
+              "description": "In der isolierten Übung RT-14 werden 200/200 fiktive Datensätze wiederhergestellt. Ein Profil mit Nur-Lese-Zugriff soll die Datensätze ansehen, aber nicht bearbeiten dürfen. Die Prüfung zeigt jedoch, dass es weiterhin Bearbeitungsrechte hat. Halten Sie die wiederhergestellten Daten und die Abweichung bei den Zugriffsrechten getrennt fest. Die Abnahme bleibt offen, bis die zuständige Person die Korrektur bestätigt und einen erfolgreichen Wiederholungstest dokumentiert.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "linkLabel": "Abweichende Zugriffsrechte im Abschlussbericht festhalten"
             },
             {
               "name": "Fehlende Datensätze vor dem Abschluss abgleichen",
