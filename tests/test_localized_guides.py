@@ -400,7 +400,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = Page((ROOT / guide).read_text())
                 self.assertEqual(target.find("html")[0]["lang"], lang)
                 self.assertEqual(sum(x.get("id") == "sample-handoff" for x in target.find("h2")), 1)
-                self.assertIn("https://ziontechgroup.com/voice-field-automation/", [a["href"] for a in page.find("a")])
+                hrefs = [a["href"] for a in page.find("a")]
+                self.assertNotIn("https://ziontechgroup.com/voice-field-automation/", hrefs)
+                self.assertNotIn("https://github.com/Zion-support/zion-voice-field-automation", hrefs)
+                html = report.read_text()
+                self.assertEqual(html.count('<p class="guide-status">'), 1)
+                self.assertLess(html.index("data-field-handoff-guide"), html.index('id="voice-intake-ideas"'))
+                self.assertEqual(html.count('<div class="card"><h3>'), 6)
+                self.assertNotIn("Live app", html)
                 discovery_path = "/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
                 discovery_links = [a["href"] for a in page.find("a") if "/discovery/" in a.get("href", "")]
                 self.assertEqual(discovery_links, ["https://ziontechgroup.com" + discovery_path])

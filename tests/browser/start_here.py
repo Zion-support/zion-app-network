@@ -5884,5 +5884,54 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.get_by_role("heading", level=1)).to_be_visible()
 
 
+    def test_voice_field_guide_prioritizes_a_fictional_local_handoff_over_concepts(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        layout = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        data = {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                for name in ("more_guides", "practice_ui", "sectors")}
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            directory = f"directory-{code}.html"
+            guide = f"app-network-voice-field-2026{suffix}.html"
+            target_suffix = "-pt-br" if code == "pt" else suffix
+            handoff = f"field-visit-handoff-2026{target_suffix}.html"
+            meta = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = layout.render(page=meta, site={"data": data})
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for file in (guide, handoff):
+                page.route(root + file, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("main .guide-status")).to_be_visible()
+                    expect(page.locator('main a[href*="voice-field-automation"]')).to_have_count(0)
+                    expect(page.locator("main .cards h3")).to_have_count(6)
+                    example = page.locator("main a[data-field-handoff-guide]")
+                    expect(page.locator("main a").first).to_have_attribute("data-field-handoff-guide", "")
+                    page.locator("nav.langbar a").last.press("Tab")
+                    expect(example).to_be_focused()
+                    expect(example).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#sample-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("h2#sample-handoff")).to_be_in_viewport()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
