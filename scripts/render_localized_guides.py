@@ -134,6 +134,12 @@ def render(guide, locale, guides):
                 destination['href'], destination['label'],
                 f' hreflang="{esc(u["lang"])}" data-guide-section-return',
             ) + '</p>'
+        follow_up_action = ''
+        if follow_up := section.get('followUpLink'):
+            follow_up_action = '<p>' + link(
+                follow_up['href'], follow_up['label'],
+                f' hreflang="{esc(u["lang"])}" data-guide-section-follow-up',
+            ) + ' ' + esc(follow_up['note']) + '</p>'
         section_languages = ''
         if guide['id'] == 'infrastructure' and section['id'] == 'reliability':
             language_label = {
@@ -153,7 +159,7 @@ def render(guide, locale, guides):
                 f'\n<nav class="recovery-section-languages" aria-labelledby="recovery-section-languages-label">'
                 f'{section_links}</nav>\n'
             )
-        sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2>{section_languages}<p class="section-intro">{esc(section["intro"])}</p>{table}{return_action}<div class="grid">{"".join(cards)}</div></section>')
+        sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2>{section_languages}<p class="section-intro">{esc(section["intro"])}</p>{table}{return_action}{follow_up_action}<div class="grid">{"".join(cards)}</div></section>')
     def render_step(step):
         resource = step.get('link')
         action = ''

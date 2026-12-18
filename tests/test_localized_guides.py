@@ -5617,11 +5617,26 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(links, [anchor] if model == "stock" else [])
                     if model == "stock":
                         self.assertEqual(page, renderer.render(model, locale))
+                        self.assertIn('id="calculator" tabindex="-1"', page)
                         self.assertGreater(page.index(anchor["href"]), page.index('id="calculator"'))
-                        landing = Page((ROOT / target).read_text(encoding="utf-8"))
+                        target_text = (ROOT / target).read_text(encoding="utf-8")
+                        landing = Page(target_text)
                         self.assertEqual(landing.find("html")[0]["lang"], lang)
                         self.assertEqual([s["tabindex"] for s in landing.find("section")
                                           if s.get("id") == "spare-readiness"], ["-1"])
+                        spare = target_text.split('id="spare-readiness"', 1)[1].split('</section>', 1)[0]
+                        links = Page(spare).find("a")
+                        self.assertEqual(len(links), 2)
+                        self.assertEqual(links[0], {
+                            "href": f"{renderer.BASE}datacenter-service-request-guide-2026{suffix}.html#define-request",
+                            "hreflang": lang, "data-guide-section-return": None,
+                        })
+                        self.assertEqual(links[1], {
+                            "href": renderer.path("stock", locale) + "#calculator",
+                            "hreflang": lang, "data-guide-section-follow-up": None,
+                        })
+                    else:
+                        self.assertNotIn('id="calculator" tabindex="-1"', page)
 
 
     def test_rental_return_simulator_distinguishes_counting_from_reuse(self):
