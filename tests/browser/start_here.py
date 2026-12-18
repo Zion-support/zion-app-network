@@ -5763,5 +5763,70 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
 
 
+    def test_claims_showcase_links_to_the_documented_concept_in_the_same_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        labels = {
+            "en": ("Claims triage (documented concept)", "Read the original concept overview (English)"),
+            "pt": ("Triagem de sinistros (conceito documentado)", "Ler a descrição original do conceito (em inglês)"),
+            "es": ("Triaje de siniestros (concepto documentado)", "Leer la descripción original del concepto (en inglés)"),
+            "fr": ("Tri des sinistres (concept documenté)", "Lire la présentation originale du concept (en anglais)"),
+            "de": ("Schadentriage (dokumentiertes Konzept)", "Die ursprüngliche Konzeptbeschreibung lesen (Englisch)"),
+        }
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            directory = f"directory-{code}.html"
+            showcase = f"app/network-trusted-hiring-claims-2026-showcase{suffix}.html"
+            insurance = f"app-network-batch113-oct07{suffix}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for filename in (showcase, insurance):
+                page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{showcase}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + showcase)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('a[href$="/zion-claims-triage-ai/"]')).to_have_count(0)
+                    page.locator('a[href$="/technician-scheduler-ai/"]').press("Tab")
+                    claim = page.get_by_role("link", name=labels[code][0], exact=True)
+                    expect(claim).to_be_focused()
+                    expect(claim).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + insurance + "#claims-triage-concept")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    notice = page.locator("p.notice#claims-triage-concept")
+                    # A focusable fragment target gets native focus when the browser
+                    # navigates to it; there is no programmatic focus in this test.
+                    expect(notice).to_have_attribute("tabindex", "-1")
+                    expect(notice).to_be_focused()
+                    expect(notice).to_be_in_viewport()
+                    source = page.locator('main a[href="https://github.com/Zion-support/zion-claims-triage-ai"]')
+                    page.keyboard.press("Tab")
+                    expect(source).to_be_focused()
+                    page.keyboard.press("Tab")
+                    optional = page.get_by_role("link", name=labels[code][1], exact=True)
+                    expect(optional).to_be_focused()
+                    expect(optional).to_have_attribute("href", ORIGIN + "/zion-claims-triage-ai/")
+                    expect(optional).to_have_attribute("hreflang", "en")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
