@@ -427,6 +427,55 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator(target)).to_be_focused()
                     expect(page.locator(target + "-title")).to_be_in_viewport()
 
+    def test_observability_examples_have_distinct_accessible_names_in_every_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        data_names = ("more_guides", "practice_ui", "sectors", "practice_cases",
+                      "guide-ui", "field_calculators")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in data_names}
+        env = Environment()
+        directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text())
+        sector_layout = env.from_string((ROOT / "_layouts/sector.html").read_text())
+        observability = data["sectors"]["observability"]
+        for lang in LOCALES:
+            code = lang[:2]
+            directory = f"directory-{code}.html"
+            sector = observability["paths"][code]
+            for name, template in ((directory, directory_layout), (sector, sector_layout)):
+                meta = yaml.safe_load((ROOT / name).read_text().split("---")[1])
+                rendered = template.render(page=meta, site={"data": data})
+                page.route(root + name, lambda route, *, rendered=rendered: route.fulfill(
+                    body=rendered, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1280, 800)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory).status, 200)
+                    page.locator(f'main a[href="{GUIDE_ROOT}{sector}"]').press("Enter")
+                    expect(page).to_have_url(root + sector)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    area = page.locator('section[aria-labelledby="apps-title"]')
+                    expect(area.get_by_role("link")).to_have_count(5)
+                    example = data["guide-ui"][code]["example"]
+                    expect(area.get_by_role("link", name=example, exact=True)).to_have_count(0)
+                    page.locator(".example .actions a").last.press("Tab")
+                    for index, project in enumerate(observability["links"]):
+                        label = f'{example} {project["name"]}'
+                        link = area.get_by_role("link", name=label, exact=True)
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_accessible_description(project["question"][code])
+                        expect(link).to_have_attribute("href", f'/{code}/{project["profile"]}/#task-example')
+                        expect(link).to_have_attribute("hreflang", lang)
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        if index < len(observability["links"]) - 1:
+                            page.keyboard.press("Tab")
+
     def test_energy_meter_examples_round_trip_from_the_local_directory(self):
         import json
         from liquid import Environment
