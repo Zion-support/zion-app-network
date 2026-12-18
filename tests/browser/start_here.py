@@ -307,6 +307,46 @@ class StartHereBrowserTests(unittest.TestCase):
                     "href", score_url
                 )
 
+    def test_catalog_logistics_handoff_round_trip_preserves_language_and_focus(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    catalog = f"catalog-navigation{suffix}.html"
+                    handoff = f"app/network-industry-planning{suffix}.html"
+                    for filename in (catalog, handoff):
+                        page.route(root + filename, lambda route, *, path=ROOT / filename:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(root + catalog).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section_id = f"resource-path-{locale[:2]}"
+                    page.locator(f'.guide-contents a[href="#{section_id}"]').press("Enter")
+                    resources = page.locator(f"#{section_id}")
+                    expect(resources).to_be_focused()
+                    forward = resources.locator(f'a[href="{GUIDE_ROOT}{handoff}#logistics-shift-handoff"]')
+                    resources.locator('a[href*="/apps/discovery-showcase"]').press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#logistics-shift-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#logistics-shift-handoff")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(section.locator("tbody tr")).to_have_count(3)
+                    expect(section.locator("tbody")).to_contain_text("L-204")
+                    back = section.locator(f'a[href="{GUIDE_ROOT}{catalog}#{section_id}"]')
+                    section.locator('a[href*="/practice/field-"][href$="#batch74-oct04"]').press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + catalog + "#" + section_id)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(resources).to_be_focused()
+
     def test_logistics_handoff_opens_local_written_evidence_request_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
