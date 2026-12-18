@@ -5612,6 +5612,12 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + "task-paths.html#" + code)
                     article = page.locator(f"article#{code}")
                     expect(article).to_have_attribute("lang", locale)
+                    # HTML's scroll-to-fragment algorithm runs the focusing steps for
+                    # the indicated element, then sets the sequential-navigation start:
+                    # https://html.spec.whatwg.org/multipage/browsing-the-web.html#scrolling-to-a-fragment
+                    # The destination is natively focusable via tabindex="-1", without
+                    # creating an extra tab stop. No force-focus call after navigation.
+                    expect(article).to_have_attribute("tabindex", "-1")
                     expect(article).to_be_focused()
                     field_card = article.locator("ol li").nth(2)
                     expect(field_card.locator("a")).to_have_count(2)
@@ -5624,10 +5630,15 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + "supplier-evidence.html#" + code)
                     supplier = page.locator(f"section#{code}")
                     expect(supplier).to_have_attribute("lang", locale)
+                    # This cross-document Enter must focus the actual fragment target;
+                    # keep this separate from checking what the subsequent Tab selects.
+                    expect(supplier).to_have_attribute("tabindex", "-1")
                     expect(supplier).to_be_focused()
                     expect(supplier.get_by_role("heading", level=2)).to_be_in_viewport()
                     expect(supplier.locator("a")).to_have_count(5)
                     expect(supplier.locator('a[href*="#quote-cost-evidence-example"]')).to_have_attribute("hreflang", locale)
+                    # Use the page keyboard rather than a locator press: do not move
+                    # focus before Tab, so it really starts from the new section.
                     page.keyboard.press("Tab")
                     expect(supplier.locator('a[href*="supplier-quote-evidence-workbench"]')).to_be_focused()
 
