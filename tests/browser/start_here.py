@@ -5828,5 +5828,61 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(optional).to_have_attribute("hreflang", "en")
 
 
+    def test_legal_care_showcase_links_to_restored_collection_in_the_same_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        labels = {
+            "en": "Browse the restored app collection",
+          "pt": "Explorar a coleção de apps restaurados",
+            "es": "Explorar la colección de aplicaciones restauradas",
+          "fr": "Découvrir la collection d’applications restaurées",
+            "de": "Die Sammlung wiederhergestellter Apps ansehen"
+        }
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            directory = f"directory-{code}.html"
+            showcase = f"app/network-legal-care-2026-showcase{suffix}.html"
+            collection = f"app/network-restored-tail-2026-showcase{suffix}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            render = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=render: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for filename in (showcase, collection):
+                page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{showcase}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + showcase)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    related = page.locator('main a[href*="/network-restored-tail-2026-showcase"]')
+                    expect(related).to_have_count(1)
+                    expect(related).to_have_text(labels[code])
+                    expect(related).to_have_attribute("href", root + collection)
+                    expect(related).to_have_attribute("hreflang", locale)
+                    page.locator("main ul li").last.get_by_role("link").last.press("Tab")
+                    expect(related).to_be_focused()
+                    expect(related).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + collection)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + collection)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
