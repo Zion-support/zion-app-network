@@ -760,7 +760,34 @@
       "number": 35,
       "prev": "ai-document-search",
       "next": "ai-deep-research",
-      "path": "reports"
+      "path": "reports",
+      "releaseHandoff": {
+        "en": {
+          "note": "Write “not yet tested”, not “failed”. Add who will run the test and when the next update is due. Leave closure pending until the agreed evidence is reviewed.",
+          "label": "See how to document an unrun test",
+          "href": "/zion-app-network/field-service-completion-pack-2026.html#representative-test"
+        },
+        "pt": {
+          "note": "Registre “teste não executado”, não “reprovado”. Indique quem fará o teste e quando dará a próxima atualização. Mantenha o chamado aberto até a revisão da evidência combinada.",
+          "label": "Veja como registrar um teste não executado",
+          "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test"
+        },
+        "es": {
+          "note": "Registra «prueba no realizada», no «prueba fallida». Indica quién hará la prueba y cuándo informará del próximo avance. Mantén el ticket abierto hasta que se revise la evidencia acordada.",
+          "label": "Consulta cómo documentar una prueba no realizada",
+          "href": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test"
+        },
+        "fr": {
+          "note": "Indiquez « essai non réalisé », et non « essai échoué ». Précisez qui effectuera l’essai et quand le prochain point sera fait. Gardez le ticket ouvert jusqu’à l’examen des éléments de preuve convenus.",
+          "label": "Voir comment consigner un essai non réalisé",
+          "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test"
+        },
+        "de": {
+          "note": "Vermerken Sie „Test noch nicht durchgeführt“, nicht „Test fehlgeschlagen“. Halten Sie fest, wer den Test durchführt und wann die nächste Rückmeldung fällig ist. Lassen Sie das Ticket offen, bis die vereinbarten Nachweise geprüft wurden.",
+          "label": "Lesen, wie ein noch nicht durchgeführter Test dokumentiert wird",
+          "href": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test"
+        }
+      }
     },
     "ai-deep-research": {
       "titles": {

@@ -1932,6 +1932,68 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#representative-test")).to_be_focused()
                 expect(page.locator("#representative-test")).to_be_in_viewport()
 
+    def test_homepage_report_summary_leads_to_local_evidence_for_pending_test(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/project_brief.html").read_text(encoding="utf-8"))
+        summary_slug = "ai-document-summarizer"
+        link_text = {
+            "en": "Summarize the pending test",
+            "pt-BR": "Resumir o teste pendente",
+            "es": "Resumir la prueba pendiente",
+            "fr": "Résumer le test en attente",
+            "de": "Den ausstehenden Test zusammenfassen",
+        }
+        for lang, (suffix, _) in LOCALES.items():
+            code = lang[:2]
+            summary_url = root + f"brief/{code}/{summary_slug}.html#task-example"
+            homepage = ORIGIN + ("/" if lang == "en" else f"/{code}/")
+            fixture = f'<a href="{summary_url}">{link_text[lang]}</a>'
+            page.route(homepage, lambda route, *, fixture=fixture:
+                       route.fulfill(body=fixture, content_type="text/html; charset=utf-8"))
+            for slug in (summary_slug, "ai-document-search"):
+                path = f"brief/{code}/{slug}.html"
+                meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                rendered = layout.render(page=meta, site={"data": data})
+                page.route(root + path, lambda route, *, body=rendered:
+                           route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+            guide_name = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + guide_name, lambda route, *, name=guide_name: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+        for width, height in ((1280, 800), (390, 640)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang, width=width):
+                    code = lang[:2]
+                    filename = f"field-service-completion-pack-2026{suffix}.html"
+                    target = f"{GUIDE_ROOT}{filename}#representative-test"
+                    selector = f'#task-example a[href="{target}"]'
+                    page.goto(root + f"brief/{code}/ai-document-search.html#task-example")
+                    expect(page.locator(selector)).to_have_count(0)
+                    page.goto(ORIGIN + ("/" if lang == "en" else f"/{code}/"))
+                    page.get_by_role("link", name=link_text[lang], exact=True).press("Enter")
+                    expect(page).to_have_url(root + f"brief/{code}/{summary_slug}.html#task-example")
+                    expect(page.locator("#task-example [aria-current=step]")).to_have_count(1)
+                    expect(page.locator(f'#task-example a[href$="cases-{code}.html#reports"]')).to_have_count(1)
+                    link = page.locator(selector)
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    content = data["project_briefs"]["items"][summary_slug]["releaseHandoff"][code]
+                    expect(link).to_have_text(content["label"])
+                    expect(link.locator("..")).to_contain_text(content["note"])
+                    link.press("Enter")
+                    expect(page).to_have_url(ORIGIN + target)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#representative-test")).to_be_focused()
+                    expect(page.locator("#representative-test-title")).to_be_in_viewport()
+
     def test_calibration_intake_keeps_unspecified_instrument_evidence_pending_at_390px(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
