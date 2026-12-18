@@ -2786,6 +2786,51 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(next_link).to_be_focused()
                         expect(next_link).to_be_in_viewport()
 
+    def test_form_builder_language_switch_keeps_the_exact_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=form-builder-exercises",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        guides = {locale: f"form-builder-planning-guide{suffix}.html"
+                  for locale, (suffix, _) in LOCALES.items()}
+        for filename in guides.values():
+            page.route(root + filename, lambda route, *, path=ROOT / filename:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            locales = list(guides)
+            for locale, destination in zip(locales, locales[1:] + locales[:1]):
+                with self.subTest(width=width, locale=locale, destination=destination):
+                    homepage = "" if locale == "en" else f"home-{locale[:2]}.html"
+                    self.assertEqual(page.goto(root + homepage + "#form-builder-planning").status, 200)
+                    first = "request-to-completion"
+                    page.locator("#form-builder-planning").locator(
+                        f'a[href="{GUIDE_ROOT}{guides[locale]}#{first}"]'
+                    ).press("Enter")
+                    current, target = locale, destination
+                    for fragment in (first, "tray-fit", "return-intake"):
+                        if fragment != first:
+                            page.locator(f'.guide-contents a[href="#{fragment}"]').press("Enter")
+                        expect(page).to_have_url(root + guides[current] + "#" + fragment)
+                        section = page.locator(f"#{fragment}")
+                        expect(section).to_be_focused()
+                        nav_link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{target}"]')
+                        expect(nav_link).to_have_attribute("href", GUIDE_ROOT + guides[target] + "#" + fragment)
+                        nav_link.press("Enter")
+                        expect(page).to_have_url(root + guides[target] + "#" + fragment)
+                        expect(page.locator("html")).to_have_attribute("lang", target)
+                        expect(section).to_be_focused()
+                        expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                        expect(page.locator('head link[rel="canonical"]')).to_have_attribute(
+                            "href", root + guides[target]
+                        )
+                        current, target = target, current
+                    page.locator('.guide-contents a[href="#practice"]').press("Enter")
+                    expect(page.locator(f'nav[data-field-guide-fragment] a[hreflang="{target}"]')).to_have_attribute(
+                        "href", GUIDE_ROOT + guides[target]
+                    )
+
     def test_home_rollout_stop_example_opens_and_returns_from_local_change_rules(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
