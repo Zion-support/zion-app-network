@@ -6093,5 +6093,68 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
 
 
+    def test_pilot_baseline_worked_example_round_trips_to_local_evidence_without_submitting(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        directory_template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            directory = f"directory-{code}.html"
+            guide = f"app-to-pilot-paths-2026{suffix}.html"
+            scorecard = f"app-selection-evidence-scorecard-2026{suffix}.html"
+            meta = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = directory_template.render(page=meta, site=site)
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for file in (guide, scorecard):
+                page.route(root + file, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#service-planning-title").status, 200)
+                    planning = page.locator('section[aria-labelledby="service-planning-title"]')
+                    entry = planning.locator(f'a[href="{GUIDE_ROOT}{guide}"]')
+                    entry.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    page.locator('#pilot-contents a[href="#pilot-readiness-gap"]').press("Tab")
+                    start = page.locator('#pilot-contents a[href="#pilot-case-mix"]')
+                    expect(start).to_be_focused()
+                    expect(start).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#pilot-case-mix")
+                    sample = page.locator("#pilot-case-mix")
+                    expect(sample).to_be_focused()
+                    expect(sample.get_by_role("heading")).to_be_in_viewport()
+                    expect(sample).to_contain_text("12")
+                    expect(sample).to_contain_text("6")
+                    score_link = sample.locator("[data-pilot-baseline-scorecard]")
+                    page.keyboard.press("Tab")
+                    expect(score_link).to_be_focused()
+                    expect(score_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + scorecard + "#criterion-1-baseline-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    note = page.locator("#criterion-1-baseline-example")
+                    expect(note).to_be_focused()
+                    expect(note).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    back = note.locator("[data-scorecard-baseline-example]")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#pilot-case-mix")
+                    expect(sample).to_be_focused()
+                    expect(sample.get_by_role("heading")).to_be_in_viewport()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
