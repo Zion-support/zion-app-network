@@ -2174,29 +2174,45 @@ class StartHereBrowserTests(unittest.TestCase):
                     reverse = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{current}"]')
                     expect(reverse).to_have_attribute("href", GUIDE_ROOT + names[current])
 
-    def test_split_custody_carrier_scan_opens_the_local_written_evidence_request(self):
+    def test_split_custody_written_evidence_request_round_trip_by_keyboard(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         for locale, (suffix, _) in LOCALES.items():
             returns = f"asset-return-verification-guide{suffix}.html"
             request = f"field-documentation-readiness{suffix}.html"
-            for name in (returns, request):
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for name in (returns, request, report):
                 page.route(root + name, lambda route, *, filename=name: route.fulfill(
                     path=ROOT / filename, content_type="text/html; charset=utf-8"))
-            with self.subTest(locale=locale):
-                page.goto(root + returns + "#split-custody")
-                expect(page.locator("#split-custody")).to_be_focused()
-                rows = page.locator("#split-custody tbody tr")
-                expect(rows).to_have_count(4)
-                expect(rows.nth(2).locator('th[scope="row"]')).to_have_text(
-                    {"en":"Later update for item B","pt":"Atualização posterior do item B","es":"Actualización posterior del artículo B","fr":"Mise à jour ultérieure pour l’article B","de":"Spätere Meldung zu Artikel B"}[locale[:2]])
-                link = page.locator(f'#split-custody a[href="{GUIDE_ROOT}{request}#pedido-titulo"]')
-                expect(link).to_have_attribute("hreflang", locale)
-                link.press("Enter")
-                expect(page).to_have_url(root + request + "#pedido-titulo")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#pedido-titulo")).to_be_focused()
+            for width, height in ((1280, 800), (390, 640)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + report + "#report").status, 200)
+                    receipt = page.locator(f'#report a[href="{GUIDE_ROOT}{returns}#split-custody"]')
+                    expect(receipt).to_have_attribute("hreflang", locale)
+                    receipt.press("Enter")
+                    expect(page).to_have_url(root + returns + "#split-custody")
+                    expect(page.locator("#split-custody")).to_be_focused()
+                    rows = page.locator("#split-custody tbody tr")
+                    expect(rows).to_have_count(4)
+                    expect(rows.nth(2).locator('th[scope="row"]')).to_have_text(
+                        {"en":"Later update for item B","pt":"Atualização posterior do item B",
+                         "es":"Actualización posterior del artículo B",
+                         "fr":"Mise à jour ultérieure pour l’article B",
+                         "de":"Spätere Meldung zu Artikel B"}[locale[:2]])
+                    link = page.locator(f'#split-custody a[href="{GUIDE_ROOT}{request}#pedido-titulo"]')
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.press("Enter")
+                    expect(page).to_have_url(root + request + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    back = page.locator('#pedido .field-documentation-custody-return')
+                    expect(back).to_have_attribute("hreflang", locale)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + returns + "#split-custody")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#split-custody")).to_be_focused()
+                    expect(page.locator("#split-custody-title")).to_be_in_viewport()
 
     def test_departure_is_not_acceptance_stays_focused_across_languages_at_390px(self):
         page = self.page

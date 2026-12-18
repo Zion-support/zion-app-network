@@ -2574,10 +2574,17 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'class': 'request-purchase-lot-example',
                      'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-purchase-lot',
                      'hreflang': lang},
+                    {'class': 'field-documentation-custody-return',
+                     'href': f'/zion-app-network/asset-return-verification-guide{suffix}.html#split-custody',
+                     'hreflang': lang},
                     {'class': 'field-documentation-directory-return',
                      'href': f'/zion-app-network/directory-{locale}.html#field-documentation-card',
                      'hreflang': lang},
                 ])
+                guide = Page((ROOT / f'asset-return-verification-guide{suffix}.html').read_text())
+                self.assertEqual(guide.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in guide.find('section')
+                                  if section.get('id') == 'split-custody'], ['-1'])
                 self.assertEqual([a for a in page.find('a') if a['href'] == checklist], [{'href': checklist}])
                 destination = Page((ROOT / checklist).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
