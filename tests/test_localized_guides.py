@@ -4204,6 +4204,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h.get("tabindex") for h in support_page.find("h2")
                                   if h.get("id") == "support-handoff"], ["-1"])
 
+    def test_support_handoff_links_to_the_local_appointment_conflict(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else f"-{locale}"
+                lang = guides.UI[locale]["lang"]
+                source = (ROOT / f"app-network-ai-customer-support-2026{suffix}.html").read_text(encoding="utf-8")
+                target = f"app-network-ai-voice-omnichannel-2026{suffix}.html#voice-appointment-conflict"
+                self.assertEqual(Page(source).find("html"), [{"lang": lang}])
+                self.assertEqual([a for a in Page(source).find("a") if "data-support-appointment-example" in a],
+                                 [{"data-support-appointment-example": None, "href": target, "hreflang": lang}])
+                section = source.split('id="support-handoff"', 1)[1].split("</section>", 1)[0]
+                links = Page(section).find("a")
+                transcript = next(i for i, link in enumerate(links) if link.get("class") == "voice-handoff-example")
+                self.assertEqual(links[transcript]["href"],
+                                 f"app-network-ai-voice-omnichannel-2026{suffix}.html#transcript-review")
+                self.assertEqual(links[transcript + 1]["href"], target)
+
     def test_ticket_support_browser_targets_have_local_names_and_native_focus(self):
         published = (ROOT / 'ticket-support.html').read_text(encoding='utf-8')
         page = Page(published)
