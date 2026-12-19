@@ -5130,12 +5130,12 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#field-documentation-card")).to_be_focused()
                 expect(page.locator("#field-documentation-card")).to_be_in_viewport()
 
-    def test_voice_language_switch_keeps_only_the_transcript_example_at_390px(self):
+    def test_voice_language_switch_preserves_transcript_not_unknown_fragment_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
         base = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(base + helper + "?v=voice-transcript-review", lambda route:
+        page.route(base + helper + "?v=voice-appointment-conflict", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         urls = {
             locale: base + "app-network-ai-voice-omnichannel-2026" + suffix + ".html"
@@ -5158,6 +5158,55 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(fragment)).to_be_focused()
                 page.goto(urls[other] + "#unknown")
                 expect(nav.locator(f'a[lang="{locale}"]')).to_have_attribute("href", urls[locale])
+
+    def test_voice_appointment_conflict_preserves_keyboard_focus_across_languages(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(base + helper + "?v=voice-appointment-conflict", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        locales = list(LOCALES)
+        routes = {}
+        for locale, (suffix, _) in LOCALES.items():
+            local_suffix = "-pt" if locale == "pt-BR" else suffix
+            routes[locale] = base + f"app-network-ai-voice-omnichannel-2026{local_suffix}.html"
+        appointments = "#voice-appointments"
+        example = "#voice-appointment-conflict"
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for index, locale in enumerate(locales):
+                other = locales[(index + 1) % len(locales)]
+                with self.subTest(width=width, locale=locale, other=other):
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(routes[locale] + appointments).status, 200)
+                    expect(page.locator(appointments)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    entry = page.locator("[data-voice-appointment-example]")
+                    expect(entry).to_be_focused()
+                    expect(entry).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(routes[locale] + example)
+                    expect(page.locator(example)).to_be_focused()
+                    expect(page.locator("#voice-appointment-conflict-title")).to_be_in_viewport()
+                    switch = page.locator(f'nav.langbar a[lang="{other}"]')
+                    expect(switch).to_have_attribute("href", routes[other] + example)
+                    switch.press("Enter")
+                    expect(page).to_have_url(routes[other] + example)
+                    expect(page.locator("html")).to_have_attribute("lang", other)
+                    expect(page.locator(example)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-voice-appointment-back]")).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(routes[other] + appointments)
+                    expect(page.locator(appointments)).to_be_focused()
+                    page.locator("[data-voice-appointment-example]").press("Enter")
+                    handoff_link = page.locator("[data-voice-appointment-handoff]")
+                    expect(handoff_link).to_have_attribute("hreflang", other)
+                    handoff_link.press("Enter")
+                    local_suffix = "-pt" if other == "pt-BR" else LOCALES[other][0]
+                    expect(page).to_have_url(base + f"app-network-ai-customer-support-2026{local_suffix}.html#support-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", other)
+                    expect(page.locator("#support-handoff")).to_be_focused()
 
     def activate_focused_link_with_tab(self, link, *, max_tabs):
         """Use browser Tab order instead of locator.press(), which also moves focus."""
