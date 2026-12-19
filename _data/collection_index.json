@@ -10352,6 +10352,26 @@
      "url": "/contract-obligation-tracker/",
      "name": "Contract Obligation Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/contract-obligation-tracker/index-pt-br.html",
+     "name": "Revisão de obrigações contratuais fictícias",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/contract-obligation-tracker/index-es.html",
+     "name": "Revisión de obligaciones contractuales ficticias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/contract-obligation-tracker/index-fr.html",
+     "name": "Revue d’obligations contractuelles fictives",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/contract-obligation-tracker/index-de.html",
+     "name": "Fiktive Prüfung von Vertragsverpflichtungen",
+     "lang": "de"
     }
    },
    {

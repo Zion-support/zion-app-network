@@ -895,6 +895,22 @@
             "fr": "/zion-app-network/insurance-evidence-network.html#fr",
             "de": "/zion-app-network/insurance-evidence-network.html#de"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional contract obligation review",
+            "pt": "Revisão de obrigações contratuais fictícias",
+            "es": "Revisión de obligaciones contractuales ficticias",
+            "fr": "Revue d’obligations contractuelles fictives",
+            "de": "Fiktive Prüfung von Vertragsverpflichtungen"
+          },
+          "href": {
+            "en": "/contract-obligation-tracker/#obligation-example",
+            "pt": "/contract-obligation-tracker/index-pt-br.html#obligation-example",
+            "es": "/contract-obligation-tracker/index-es.html#obligation-example",
+            "fr": "/contract-obligation-tracker/index-fr.html#obligation-example",
+            "de": "/contract-obligation-tracker/index-de.html#obligation-example"
+          }
         }
       ]
     },
