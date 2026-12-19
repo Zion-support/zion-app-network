@@ -510,6 +510,22 @@
             "fr": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#fr",
             "de": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#de"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional staged-rollout evidence checklist",
+            "pt": "Checklist fictício de evidências para implantação gradual",
+            "es": "Lista ficticia de evidencias para un despliegue gradual",
+            "fr": "Liste fictive des preuves pour un déploiement progressif",
+            "de": "Fiktive Checkliste zur Nachweisprüfung bei schrittweiser Einführung"
+          },
+          "href": {
+            "en": "/deployment-guardian-ai/#rollout-example",
+            "pt": "/deployment-guardian-ai/index-pt-br.html#rollout-example",
+            "es": "/deployment-guardian-ai/index-es.html#rollout-example",
+            "fr": "/deployment-guardian-ai/index-fr.html#rollout-example",
+            "de": "/deployment-guardian-ai/index-de.html#rollout-example"
+          }
         }
       ]
     },

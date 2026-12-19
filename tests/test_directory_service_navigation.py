@@ -832,5 +832,45 @@ class StandaloneLlmCostComparisonLocaleTests(unittest.TestCase):
 
 
 
+class StandaloneStagedRolloutEvidenceTests(unittest.TestCase):
+    def test_directory_and_finder_open_the_same_local_deployment_guardian_checklist(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        directory = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        directory_data = {**DATA, "more_guides": more_guides}
+        cases = {
+            "en": "Fictional staged-rollout evidence checklist",
+            "pt": "Checklist fictício de evidências para implantação gradual",
+            "es": "Lista ficticia de evidencias para un despliegue gradual",
+            "fr": "Liste fictive des preuves pour un déploiement progressif",
+            "de": "Fiktive Checkliste zur Nachweisprüfung bei schrittweiser Einführung"
+        }
+        category = next(group for group in more_guides["groups"]
+                        if group["title"]["en"] == "AI and technology")
+        for locale, label in cases.items():
+            with self.subTest(locale=locale):
+                expected_lang = DATA["guide-ui"][locale]["lang"]
+                original = "/deployment-guardian-ai/" + ("" if locale == "en" else f"index-{expected_lang.lower()}.html")
+                route = original + "#rollout-example"
+                directory_meta = yaml.safe_load((ROOT / f"directory-{locale}.html").read_text().split("---")[1])
+                finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
+                html = directory.render(page=directory_meta, site={"data": directory_data})
+                details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
+                self.assertEqual([a["href"] for a in Document(details).attrs("a")].index(route), 7)
+                paths = [a["href"] for a in Document(details).attrs("a")]
+                self.assertEqual(paths[-2:], [f"/zion-app-network/CATALOG-BATCH91-REVIEW.html#{locale}", route])
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+                self.assertIn(f'href="{route}">{label}</a>', details)
+                page = finder.render(page=finder_meta, site={"data": DATA})
+                parsed = Links(page)
+                self.assertEqual(parsed.projects["p-deployment-guardian-ai"], (original, expected_lang))
+                row = page.split('id="p-deployment-guardian-ai"', 1)[1].split("</article>", 1)[0]
+                links = Document(row).attrs("a")
+                self.assertFalse(any(link.get("class") == "standalone-guide" for link in links))
+
+
 if __name__=='__main__': unittest.main(verbosity=2)
 
