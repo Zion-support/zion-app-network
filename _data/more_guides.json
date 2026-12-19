@@ -184,6 +184,22 @@
             "fr": "/zion-ai-rma-tracker/index-fr.html#rma-example",
             "de": "/zion-ai-rma-tracker/index-de.html#rma-example"
           }
+        },
+        {
+          "label": {
+            "en": "Replacement-part visit checklist",
+            "pt": "Checklist para visita de substituição de peça",
+            "es": "Lista de control para una visita de sustitución de pieza",
+            "fr": "Liste de contrôle pour une visite de remplacement de pièce",
+            "de": "Checkliste für den Austausch eines Ersatzteils"
+          },
+          "href": {
+            "en": "/zion-ai-site-survey-planner/#visit-checklist",
+            "pt": "/zion-ai-site-survey-planner/index-pt-br.html#visit-checklist",
+            "es": "/zion-ai-site-survey-planner/index-es.html#visit-checklist",
+            "fr": "/zion-ai-site-survey-planner/index-fr.html#visit-checklist",
+            "de": "/zion-ai-site-survey-planner/index-de.html#visit-checklist"
+          }
         }
       ]
     },

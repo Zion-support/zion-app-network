@@ -2362,10 +2362,12 @@ class StartHereBrowserTests(unittest.TestCase):
                     summary.press("Enter")
                     expect(summary).to_be_focused()
                     expect(category).to_have_attribute("open", "")
-                    for entry in field_group["links"]:
+                    # Preserve the established RMA Tab stop under later appends.
+                    for entry in field_group["links"][:11]:
                         page.keyboard.press("Tab")
                         expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
-                    expect(link).to_have_text(field_group["links"][-1]["label"][code])
+                    expect(link).to_be_focused()
+                    expect(link).to_have_text(field_group["links"][10]["label"][code])
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(example_url)
@@ -2398,6 +2400,104 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(example_url)
                     expect(page.locator("#rma-example")).to_be_focused()
+                    page.locator(f'a[href="{directory}"]').press("Enter")
+                    expect(page).to_have_url(directory)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+
+    def test_catalog_and_finder_open_the_same_language_site_survey_checklist_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        data_names = ("guide-ui", "finder_copy", "field_calculators", "project_map", "collection_index",
+                      "project_topics", "project_search_labels", "project_briefs", "guide-catalog-navigation",
+                      "more_guides", "practice_ui", "sectors")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in data_names}
+        env = Environment()
+        directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
+        finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
+        for asset, version, content_type in (
+            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.css", "?v=search-focus-1", "text/css"),
+        ):
+            page.route(root + "assets/" + asset + version,
+                       lambda route, *, path=ROOT / "assets" / asset, mime=content_type:
+                       route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
+        field_group = next(group for group in data["more_guides"]["groups"]
+                         if group["title"]["en"] == "Field services and suppliers")
+        for lang in LOCALES:
+            code = lang[:2]
+            directory = root + f"directory-{code}.html"
+            finder = root + f"projects-{code}.html"
+            guide_path = "/zion-ai-site-survey-planner/" + ("" if code == "en" else "-".join(("index", lang.lower())) + ".html")
+            guide_url = ORIGIN + guide_path
+            example_path = guide_path + "#visit-checklist"
+            example_url = ORIGIN + example_path
+            for filename, template in ((f"directory-{code}.html", directory_layout),
+                                       (f"projects-{code}.html", finder_layout)):
+                metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+                html = template.render(page=metadata, site={"data": data})
+                page.route(root + filename, lambda route, *, html=html: route.fulfill(
+                    body=html, content_type="text/html; charset=utf-8"))
+            # The original app lives in its own repository. Exercise only its known return route;
+            # the context's default route aborts any real external request.
+            page.route(guide_url, lambda route, *, lang=lang, directory=directory: route.fulfill(
+                body=f'<html lang="{lang}"><main><h2 id="visit-checklist" tabindex="-1">Replacement-part checklist</h2><a href="{directory}">Directory</a></main></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(directory).status, 200)
+                    page.locator('.hero a[href="#more-guides"]').press("Enter")
+                    expect(page.locator("#more-guides")).to_be_focused()
+                    groups = page.locator("#more-guides > details:not(.section-languages)")
+                    category = groups.filter(has_text=field_group["title"][code])
+                    summary = category.locator("summary")
+                    link = category.locator(f'a[href="{example_path}"]')
+                    expect(link).to_have_count(1)
+                    expect(link).not_to_be_visible()
+                    summary.press("Enter")
+                    expect(summary).to_be_focused()
+                    expect(category).to_have_attribute("open", "")
+                    for entry in field_group["links"]:
+                        page.keyboard.press("Tab")
+                        expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
+                    expect(link).to_have_text(field_group["links"][-1]["label"][code])
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(example_url)
+                    expect(page.locator("#visit-checklist")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    page.locator(f'a[href="{directory}"]').press("Enter")
+                    expect(page).to_have_url(directory)
+
+                    anchor = "#p-zion-ai-site-survey-planner"
+                    self.assertEqual(page.goto(finder + anchor).status, 200)
+                    result = page.locator(anchor)
+                    expect(result).to_have_count(1)
+                    expect(result).to_be_focused()
+                    page.keyboard.press("Tab")
+                    finder_link = result.locator("h2 a")
+                    expect(finder_link).to_be_focused()
+                    expect(finder_link).to_have_attribute("hreflang", lang)
+                    secondary = result.locator("a.standalone-guide")
+                    primary_path = f"/{code}/zion-ai-site-survey-planner/"
+                    expect(finder_link).to_have_attribute("href", primary_path)
+                    sample = result.locator("a.sample")
+                    expect(sample).to_have_attribute("href", primary_path + "#task-example")
+                    expect(secondary).to_have_count(1)
+                    expect(secondary).to_have_attribute("href", example_path)
+                    expect(secondary).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(sample).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(secondary).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(example_url)
+                    expect(page.locator("#visit-checklist")).to_be_focused()
                     page.locator(f'a[href="{directory}"]').press("Enter")
                     expect(page).to_have_url(directory)
                     expect(page.locator("html")).to_have_attribute("lang", lang)
