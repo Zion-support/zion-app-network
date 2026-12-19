@@ -435,6 +435,24 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     self.assertEqual(nav.nav_labels, [labels[lang]])
                     self.assertEqual(nav.links, [prefix + target for target in names])
 
+    def test_field_documentation_links_to_localized_pending_acceptance_example(self):
+        for suffix, lang in (("", "en"), ("-pt-br", "pt-BR"), ("-es", "es"), ("-fr", "fr"), ("-de", "de")):
+            with self.subTest(lang=lang):
+                guide_name = f"field-documentation-readiness{suffix}.html"
+                checklist_name = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                source = (ROOT / guide_name).read_text(encoding="utf-8")
+                guide = Tags()
+                guide.feed(source)
+                href = f"{checklist_name}#acceptance-pending-example"
+                self.assertEqual(guide.html_lang, lang)
+                self.assertEqual(guide.links.count(href), 1)
+                self.assertIn({"href": href, "hreflang": lang}, guide.link_attributes)
+                self.assertRegex(source, r'id="report-handoff-example"[^>]*>[^\n]+</p>\n<p class="acceptance-pending-reference">')
+                target = Tags()
+                target.feed((ROOT / checklist_name).read_text(encoding="utf-8"))
+                self.assertEqual(target.html_lang, lang)
+                self.assertEqual(target.ids.count("acceptance-pending-example"), 1)
+
     def test_operations_closeout_links_to_localized_completion_report(self):
         for filename, lang, _, _ in CASES:
             suffix = filename.removeprefix("field-quote-readiness-2026")
