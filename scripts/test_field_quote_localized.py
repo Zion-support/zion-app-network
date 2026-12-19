@@ -454,10 +454,30 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     self.assertEqual(report.ids.count(fragment), 1)
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
                 targets = ('acceptance-pending-example', 'before-closure')
-                expected_back_links = ('acceptance-pending-example', 'before-closure', 'before-closure')
+                # The departure and representative-test examples each send the
+                # reader to the localized pending-acceptance decision.
+                expected_back_links = ('acceptance-pending-example', 'acceptance-pending-example',
+                                       'before-closure', 'before-closure')
                 self.assertEqual(back_links, [f'{checklist_name}#{target}' for target in expected_back_links])
                 for target in targets:
                     self.assertEqual(checklist.ids.count(target), 1)
+
+    def test_network_home_field_quote_links_to_localized_supplier_cost_example(self):
+        panel_source = (ROOT / "supplier-coverage.html").read_text(encoding="utf-8")
+        for _, lang, short, _ in CASES:
+            home_name = "index.html" if short == "en" else f"home-{short}.html"
+            with self.subTest(home=home_name):
+                source = (ROOT / home_name).read_text(encoding="utf-8")
+                article = re.search(r'<article\b[^>]*id="field-quote-readiness-2026"[^>]*>.*?</article>', source, re.S)
+                self.assertIsNotNone(article)
+                card = Tags()
+                card.feed(article.group(0))
+                href = f"/zion-app-network/supplier-coverage.html#{short}"
+                links = [a for a in card.link_attributes if a.get("class") == "supplier-cost-home-example"]
+                self.assertEqual(links, [{"class": "supplier-cost-home-example", "href": href, "hreflang": lang}])
+                panel = re.search(rf'<section id="{short}" lang="{lang}"[^>]*>.*?</section>', panel_source, re.S)
+                self.assertIsNotNone(panel)
+                self.assertIn("data-coverage-comparison", panel.group(0))
 
     def test_completion_pack_links_to_localized_missing_evidence_guide(self):
         labels = {"en":"Open the written request for missing field evidence","pt-BR":"Abrir o modelo de pedido de evidências de campo","es":"Abrir el modelo para solicitar evidencias de campo","fr":"Ouvrir le modèle de demande de justificatifs de terrain","de":"Musteranfrage für fehlende Nachweise vor Ort öffnen"}
