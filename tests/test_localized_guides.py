@@ -4224,6 +4224,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-app-network/field-quote-readiness-2026{suffix}.html"},
                     {"class": "supplier-stock-home-example",
                      "href": f"/zion-app-network/{target}#{anchor}", "hreflang": lang},
+                    {"class": "supplier-cost-home-example",
+                     "href": f"/zion-app-network/supplier-coverage.html#{locale}", "hreflang": lang},
                 ])
                 self.assertEqual(html.count('class="supplier-stock-home-example"'), 1)
                 target_page = Page((ROOT / target).read_text(encoding="utf-8"))
