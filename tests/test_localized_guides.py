@@ -2533,21 +2533,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 scorecard = f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html#criterion-4'
                 support_suffix = '-pt' if locale == 'pt' else suffix
                 support_name = f'app-network-ai-customer-support-2026{support_suffix}.html'
+                diagnostic_name = f'app-network-operations-diagnostic-2026{support_suffix}.html'
+                diagnostic_link = {'href': diagnostic_name + '#diagnostic-rework-example',
+                                   'hreflang': lang, 'data-pilot-rework-example': None}
                 self.assertEqual(Page(example).find('a'), [
                     {'href': scorecard, 'hreflang': lang},
                     {'href': f'/zion-app-network/cases-{locale}.html#models', 'hreflang': lang},
                     {'href': f'/zion-app-network/app/network-green-energy-education-showcase{suffix}.html#pilot-decision', 'hreflang': lang},
                     {'href': support_name + '#steps', 'hreflang': lang},
                     {'href': href, 'hreflang': lang},
+                    diagnostic_link,
                     {'href': '#pilot-contents'},
                 ])
                 cost_example = source.split('id="pilot-unit-cost-example"', 1)[1].split('</div>', 1)[0]
-                diagnostic_name = f'app-network-operations-diagnostic-2026{support_suffix}.html'
                 self.assertEqual(Page(cost_example).find('a'), [
                     {'href': support_name + '#steps', 'hreflang': lang},
                     {'href': href, 'hreflang': lang},
-                    {'href': diagnostic_name + '#diagnostic-rework-example', 'hreflang': lang,
-                     'data-pilot-rework-example': None},
+                    diagnostic_link,
                     {'href': '#pilot-contents'},
                 ])
                 support = (ROOT / support_name).read_text(encoding='utf-8')
