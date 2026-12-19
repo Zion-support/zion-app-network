@@ -136,6 +136,22 @@
             "fr": "/zion-app-network/task-paths.html#fr",
             "de": "/zion-app-network/task-paths.html#de"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional asset renewal example",
+            "pt": "Exemplo fictício de renovação de ativos",
+            "es": "Ejemplo ficticio de renovación de activos",
+            "fr": "Exemple fictif de renouvellement des actifs",
+            "de": "Fiktives Beispiel zur Erneuerung von IT-Assets"
+          },
+          "href": {
+            "en": "/it-asset-lifecycle-tracker/",
+            "pt": "/it-asset-lifecycle-tracker/pt/",
+            "es": "/it-asset-lifecycle-tracker/es/",
+            "fr": "/it-asset-lifecycle-tracker/fr/",
+            "de": "/it-asset-lifecycle-tracker/de/"
+          }
         }
       ]
     },
