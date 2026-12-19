@@ -253,7 +253,7 @@
 "zion-ai-pricing-optimizer":{"ref":[25,3],"groups":[25],"next":"supplier-risk-radar"},
 "supplier-risk-radar":{"ref":[25,4],"groups":[25,30],"next":"shipping-delay-alerter"},
 "shipping-delay-alerter":{"ref":[25,5],"groups":[25,38,58],"next":"vendor-onboarding-copilot"},
-"vendor-onboarding-copilot":{"ref":[25,6],"groups":[25,38],"next":"energy-demand-forecaster"},
+"vendor-onboarding-copilot":{"ref":[25,6],"groups":[25,38],"next":"energy-demand-forecaster","standalone":{"en":{"url":"/vendor-onboarding-copilot/#onboarding-example","name":"Fictional supplier qualification example","lang":"en"},"pt":{"url":"/vendor-onboarding-copilot/index-pt-br.html#onboarding-example","name":"Exemplo fictício de qualificação de fornecedores","lang":"pt-BR"},"es":{"url":"/vendor-onboarding-copilot/index-es.html#onboarding-example","name":"Ejemplo ficticio de cualificación de proveedores","lang":"es"},"fr":{"url":"/vendor-onboarding-copilot/index-fr.html#onboarding-example","name":"Exemple fictif de qualification de fournisseurs","lang":"fr"},"de":{"url":"/vendor-onboarding-copilot/index-de.html#onboarding-example","name":"Fiktives Beispiel zur Lieferantenqualifizierung","lang":"de"}}},
 "energy-demand-forecaster":{"ref":[25,7],"groups":[25,38],"next":"zion-ai-agent-builder"},
 "zion-ai-agent-builder":{"ref":[26,0],"groups":[26],"next":"voice-agent-studio"},
 "voice-agent-studio":{"ref":[26,1],"groups":[26,47],"next":"ai-assessment-engine"},

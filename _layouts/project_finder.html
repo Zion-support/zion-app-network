@@ -74,6 +74,7 @@
 {%- assign source = collection.projects[project_index] -%}
 {%- assign dest = source[code] | default: source.base -%}
 {%- assign standalone = dest.standalone -%}
+{%- unless standalone -%}{%- assign standalone = item.standalone[code] -%}{%- endunless -%}
 {%- assign lang = dest.lang -%}{%- assign url = dest.url -%}
 {%- assign name = site.data.project_topics[url][code] -%}
 {%- assign title = name | default: dest.name -%}
