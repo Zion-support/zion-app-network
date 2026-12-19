@@ -452,7 +452,7 @@ class StandaloneAssetTrackerLocaleTests(unittest.TestCase):
                 finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
                 html = directory.render(page=directory_meta, site={"data": directory_data})
                 details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
-                self.assertEqual(Document(details).attrs("a")[-1]["href"], route)
+                self.assertEqual([a["href"] for a in Document(details).attrs("a")].index(route), 8)
                 self.assertEqual(html.count(f'href="{route}"'), 1)
                 self.assertIn(f'href="{route}">{label}</a>', details)
                 page = finder.render(page=finder_meta, site={"data": DATA})

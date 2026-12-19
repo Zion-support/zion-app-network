@@ -1913,10 +1913,12 @@ class StartHereBrowserTests(unittest.TestCase):
                     summary.press("Enter")
                     expect(summary).to_be_focused()
                     expect(category).to_have_attribute("open", "")
-                    for entry in field_group["links"]:
+                    # Later guides can be appended without moving this established ninth link.
+                    for entry in field_group["links"][:9]:
                         page.keyboard.press("Tab")
                         expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
-                    expect(link).to_have_text(field_group["links"][-1]["label"][code])
+                    expect(link).to_be_focused()
+                    expect(link).to_have_text(field_group["links"][8]["label"][code])
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(asset_url)
