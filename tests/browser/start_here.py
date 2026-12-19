@@ -186,6 +186,40 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#pilot-decision")).to_be_focused()
 
+    def test_late_po_window_example_preserves_local_before_work_actions(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for filename in (checklist, handoff):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    response = page.goto(root + checklist + "#before-work")
+                    self.assertEqual(response.status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#before-work")).to_be_focused()
+                    heading = page.locator("#late-po-window-example")
+                    expect(heading).to_be_visible()
+                    page.keyboard.press("Tab")
+                    expect(page.locator(":focus")).to_have_attribute("href", handoff + "#checklist-title")
+                    page.keyboard.press("Tab")
+                    directory = "pt" if locale == "pt-BR" else locale
+                    expect(page.locator(":focus")).to_have_attribute(
+                        "href", f"{GUIDE_ROOT}directory-{directory}.html#service-planning-title")
+                    page.keyboard.press("Tab")
+                    link = page.locator("[data-late-po-window]")
+                    expect(link).to_be_focused()
+                    expect(link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    page.wait_for_url(root + handoff + "#sample-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#sample-handoff")).to_be_focused()
+
     def test_scope_change_and_confirmed_quote_round_trip_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
