@@ -2542,8 +2542,14 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': '#pilot-contents'},
                 ])
                 cost_example = source.split('id="pilot-unit-cost-example"', 1)[1].split('</div>', 1)[0]
-                self.assertEqual(Page(cost_example).find('a')[-2:],
-                                 [{'href': href, 'hreflang': lang}, {'href': '#pilot-contents'}])
+                diagnostic_name = f'app-network-operations-diagnostic-2026{support_suffix}.html'
+                self.assertEqual(Page(cost_example).find('a'), [
+                    {'href': support_name + '#steps', 'hreflang': lang},
+                    {'href': href, 'hreflang': lang},
+                    {'href': diagnostic_name + '#diagnostic-rework-example', 'hreflang': lang,
+                     'data-pilot-rework-example': None},
+                    {'href': '#pilot-contents'},
+                ])
                 support = (ROOT / support_name).read_text(encoding='utf-8')
                 self.assertEqual(Page(support).find('html')[0]['lang'], lang)
                 steps = 'id="steps" tabindex="-1"'
@@ -2657,6 +2663,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': lang, 'data-customer-acceptance-return': None},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
                     {'href': f'{related}#pedido-titulo', 'hreflang': lang},
+                    {'href': f'{related}#report-handoff-example', 'hreflang': lang,
+                     'data-field-documentation-return': None},
                 ])
                 self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
                 destination = Page((ROOT / related).read_text())
@@ -3258,6 +3266,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': lang, 'data-customer-acceptance-return': None},
                     {'href': report_name + '#report', 'hreflang': lang},
                     {'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': lang},
+                    {'href': f'field-documentation-readiness{suffix}.html#report-handoff-example', 'hreflang': lang,
+                     'data-field-documentation-return': None},
                 ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
