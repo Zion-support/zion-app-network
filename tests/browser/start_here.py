@@ -186,6 +186,49 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#pilot-decision")).to_be_focused()
 
+    def test_scope_change_and_confirmed_quote_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        hub = "supplier-coverage.html"
+        page.route(root + hub, lambda route: route.fulfill(
+            path=ROOT / hub, content_type="text/html; charset=utf-8"))
+        for suffix, _ in LOCALES.values():
+            name = f"field-visit-handoff-2026{suffix}.html"
+            page.route(root + name, lambda route, *, file=name: route.fulfill(
+                path=ROOT / file, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang, width=width):
+                    code = lang[:2]
+                    handoff = f"field-visit-handoff-2026{suffix}.html"
+                    start = root + handoff + "#scope-change-message"
+                    target = f"#confirmed-quote-{code}"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(start).status, 200)
+                    template = page.locator("#scope-change-message")
+                    expect(template).to_be_focused()
+                    for selector in ('#scope-change-example a[href$="#quote-cost-evidence-example"]',
+                                     '#scope-change-example a[href$="#report"]',
+                                     '[data-confirmed-quote-example]'):
+                        page.keyboard.press("Tab")
+                        expect(page.locator(selector)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + hub + target)
+                    example = page.locator(target)
+                    expect(example).to_be_focused()
+                    expect(example.locator("h3")).to_be_in_viewport()
+                    expect(page.locator(f"section#{code}")).to_have_attribute("lang", lang)
+                    expect(example.locator("p").first).to_contain_text("868")
+                    page.keyboard.press("Tab")
+                    back = example.locator("[data-confirmed-quote-return]")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(start)
+                    expect(template).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+
     def test_directory_supplier_coverage_opens_field_quote_in_the_same_language(self):
         import json
         from liquid import Environment

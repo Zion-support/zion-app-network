@@ -3510,6 +3510,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(matching[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="report"', (ROOT / filename).read_text())
 
+    def test_confirmed_quote_comparison_round_trips_to_the_local_scope_change(self):
+        hub = (ROOT / "supplier-coverage.html").read_text(encoding="utf-8")
+        for code in guides.LOCALES:
+            with self.subTest(locale=code):
+                lang = guides.UI[code]["lang"]
+                suffix = {"en": "", "pt": "-pt-br"}.get(code, f"-{code}")
+                handoff = f"field-visit-handoff-2026{suffix}.html"
+                section = (ROOT / handoff).read_text(encoding="utf-8").split('id="scope-change-message"', 1)[1]
+                links = Page(section.split("</section>", 1)[0]).find("a")
+                self.assertEqual([a["href"] for a in links[:2]], [
+                    f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example",
+                    f"field-service-completion-pack-2026{suffix}.html#report",
+                ])
+                self.assertEqual(links[2:], [{
+                    "href": f"/zion-app-network/supplier-coverage.html#confirmed-quote-{code}",
+                    "hreflang": lang, "data-confirmed-quote-example": None,
+                }])
+                article = hub.split(f'<section id="{code}"', 1)[1].split("</section>", 1)[0]
+                example = article.split(f'id="confirmed-quote-{code}"', 1)[1]
+                self.assertIn('tabindex="-1"', example.split(">", 1)[0])
+                self.assertIn("650 (500 + 150)", example)
+                self.assertIn("620 × " + ("1.40" if code == "en" else "1,40") + " = 868", example)
+                self.assertEqual(Page(example).find("a"), [{
+                    "href": f"/zion-app-network/{handoff}#scope-change-message",
+                    "hreflang": lang, "data-confirmed-quote-return": None,
+                }])
+
     def test_completion_report_opens_the_local_scope_change_template(self):
         suffixes = {'en': '', 'pt-BR': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for lang, suffix in suffixes.items():
