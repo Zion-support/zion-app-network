@@ -10007,6 +10007,26 @@
      "url": "/seo-content-optimizer/",
      "name": "SEO Content Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/seo-content-optimizer/pt/",
+     "name": "Otimizador de conteúdo para SEO",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/seo-content-optimizer/es/",
+     "name": "Optimizador de contenidos para SEO",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/seo-content-optimizer/fr/",
+     "name": "Optimiseur de contenu SEO",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/seo-content-optimizer/de/",
+     "name": "SEO-Textoptimierung",
+     "lang": "de"
     }
    },
    {

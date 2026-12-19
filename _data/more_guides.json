@@ -874,6 +874,22 @@
             "fr": "/zion-app-network/app/network-growth-media-experience-2026-showcase-fr.html",
             "de": "/zion-app-network/app/network-growth-media-experience-2026-showcase-de.html"
           }
+        },
+        {
+          "label": {
+            "en": "Basic on-page SEO checks (no ranking prediction)",
+            "pt": "Verificações básicas de SEO na página (sem prever posicionamento)",
+            "es": "Comprobaciones básicas de SEO en la página (sin predecir posiciones)",
+            "fr": "Vérifications SEO de base sur la page (sans prédire le classement)",
+            "de": "Einfache Onpage-SEO-Prüfung (keine Rankingprognose)"
+          },
+          "href": {
+            "en": "/seo-content-optimizer/",
+            "pt": "/seo-content-optimizer/pt/",
+            "es": "/seo-content-optimizer/es/",
+            "fr": "/seo-content-optimizer/fr/",
+            "de": "/seo-content-optimizer/de/"
+          }
         }
       ]
     },
