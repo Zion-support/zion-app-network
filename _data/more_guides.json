@@ -152,6 +152,22 @@
             "fr": "/it-asset-lifecycle-tracker/fr/",
             "de": "/it-asset-lifecycle-tracker/de/"
           }
+        },
+        {
+          "label": {
+            "en": "Original dispatch planning guide",
+            "pt": "Guia original de planejamento de visitas técnicas",
+            "es": "Guía original para planificar visitas técnicas",
+            "fr": "Guide original de planification des interventions",
+            "de": "Originalleitfaden zur Planung von Technikeinsätzen"
+          },
+          "href": {
+            "en": "/smart-dispatch-optimizer/",
+            "pt": "/smart-dispatch-optimizer/index-pt-br.html",
+            "es": "/smart-dispatch-optimizer/index-es.html",
+            "fr": "/smart-dispatch-optimizer/index-fr.html",
+            "de": "/smart-dispatch-optimizer/index-de.html"
+          }
         }
       ]
     },

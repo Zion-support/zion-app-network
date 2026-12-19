@@ -3134,22 +3134,42 @@
     "pt": {
      "url": "/zion-app-network/field/pt/smart-dispatch-optimizer.html",
      "name": "Escolha do técnico para a visita",
-     "lang": "pt-BR"
+     "lang": "pt-BR",
+     "standalone": {
+      "url": "/smart-dispatch-optimizer/index-pt-br.html",
+      "name": "Guia original de planejamento de visitas técnicas",
+      "lang": "pt-BR"
+     }
     },
     "es": {
      "url": "/zion-app-network/field/es/smart-dispatch-optimizer.html",
      "name": "Selección del técnico para la visita",
-     "lang": "es"
+     "lang": "es",
+     "standalone": {
+      "url": "/smart-dispatch-optimizer/index-es.html",
+      "name": "Guía original para planificar visitas técnicas",
+      "lang": "es"
+     }
     },
     "fr": {
      "url": "/zion-app-network/field/fr/smart-dispatch-optimizer.html",
      "name": "Choix du technicien pour la visite",
-     "lang": "fr"
+     "lang": "fr",
+     "standalone": {
+      "url": "/smart-dispatch-optimizer/index-fr.html",
+      "name": "Guide original de planification des interventions",
+      "lang": "fr"
+     }
     },
     "de": {
      "url": "/zion-app-network/field/de/smart-dispatch-optimizer.html",
      "name": "Fachkraft für den Vor-Ort-Termin auswählen",
-     "lang": "de"
+     "lang": "de",
+     "standalone": {
+      "url": "/smart-dispatch-optimizer/index-de.html",
+      "name": "Originalleitfaden zur Planung von Technikeinsätzen",
+      "lang": "de"
+     }
     }
    },
    {

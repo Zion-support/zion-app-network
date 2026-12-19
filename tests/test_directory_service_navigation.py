@@ -522,5 +522,42 @@ class StandaloneCloudBudgetReviewLocaleTests(unittest.TestCase):
                 page = finder.render(page=finder_meta, site={"data": DATA})
                 self.assertEqual(Links(page).projects["p-cloud-budget-guard"], (route, expected_lang))
 
+class StandaloneDispatchPlanningGuideLocaleTests(unittest.TestCase):
+    def test_directory_and_finder_open_the_same_local_dispatch_planning_guide(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        directory = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        directory_data = {**DATA, "more_guides": more_guides}
+        cases = {
+            "en": ("", "Original dispatch planning guide"),
+            "pt": ("pt/", "Guia original de planejamento de visitas técnicas"),
+            "es": ("es/", "Guía original para planificar visitas técnicas"),
+            "fr": ("fr/", "Guide original de planification des interventions"),
+            "de": ("de/", "Originalleitfaden zur Planung von Technikeinsätzen"),
+        }
+        category = next(group for group in more_guides["groups"]
+                        if group["title"]["en"] == "Field services and suppliers")
+        for locale, (_, label) in cases.items():
+            with self.subTest(locale=locale):
+                expected_lang = DATA["guide-ui"][locale]["lang"]
+                route = "/smart-dispatch-optimizer/" + ("" if locale == "en" else f"index-{expected_lang.lower()}.html")
+                directory_meta = yaml.safe_load((ROOT / f"directory-{locale}.html").read_text().split("---")[1])
+                finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
+                html = directory.render(page=directory_meta, site={"data": directory_data})
+                details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
+                self.assertEqual(Document(details).attrs("a")[-1]["href"], route)
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+                self.assertIn(f'href="{route}">{label}</a>', details)
+                page = finder.render(page=finder_meta, site={"data": DATA})
+                main_link = route if locale == "en" else f"/zion-app-network/field/{locale}/smart-dispatch-optimizer.html"
+                self.assertEqual(Links(page).projects["p-smart-dispatch-optimizer"], (main_link, expected_lang))
+                row = page.split('id="p-smart-dispatch-optimizer"', 1)[1].split("</article>", 1)[0]
+                links = [a for a in Document(row).attrs("a") if a.get("class") == "standalone-guide"]
+                expected = [] if locale == "en" else [{"class": "standalone-guide", "href": route, "hreflang": expected_lang}]
+                self.assertEqual(links, expected)
+
 if __name__=='__main__': unittest.main(verbosity=2)
 
