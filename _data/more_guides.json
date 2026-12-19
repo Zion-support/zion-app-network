@@ -200,6 +200,22 @@
             "fr": "/zion-ai-site-survey-planner/index-fr.html#visit-checklist",
             "de": "/zion-ai-site-survey-planner/index-de.html#visit-checklist"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional supplier qualification example",
+            "pt": "Exemplo fictício de qualificação de fornecedores",
+            "es": "Ejemplo ficticio de cualificación de proveedores",
+            "fr": "Exemple fictif de qualification de fournisseurs",
+            "de": "Fiktives Beispiel zur Lieferantenqualifizierung"
+          },
+          "href": {
+            "en": "/vendor-onboarding-copilot/#onboarding-example",
+            "pt": "/vendor-onboarding-copilot/index-pt-br.html#onboarding-example",
+            "es": "/vendor-onboarding-copilot/index-es.html#onboarding-example",
+            "fr": "/vendor-onboarding-copilot/index-fr.html#onboarding-example",
+            "de": "/vendor-onboarding-copilot/index-de.html#onboarding-example"
+          }
         }
       ]
     },
