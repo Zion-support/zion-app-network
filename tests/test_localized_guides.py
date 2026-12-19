@@ -6012,6 +6012,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 decimal = "." if locale == "en" else ","
                 self.assertIn(f"{18 / 18:.2f}".replace(".", decimal), block)
                 self.assertIn(f"{17 / 16:.2f}".replace(".", decimal), block)
+                distinct_suffix = "-pt" if locale == "pt" else suffix
+                diagnostic_name = f"app-network-operations-diagnostic-2026{distinct_suffix}.html"
+                diagnostic_route = diagnostic_name + "#diagnostic-rework-example"
+                lang = guides.UI[locale]["lang"]
+                self.assertEqual([a for a in Page(block).find("a") if "data-pilot-rework-example" in a],
+                                 [{"href": diagnostic_route, "hreflang": lang, "data-pilot-rework-example": None}])
+                self.assertIn({"href": f"app-network-batch40-sept25{suffix}.html#more-planning", "hreflang": lang},
+                              Page(block).find("a"))
+                diagnostic = Page((ROOT / diagnostic_name).read_text(encoding="utf-8"))
+                self.assertEqual(diagnostic.find("html")[0]["lang"], lang)
+                self.assertEqual([s.get("tabindex") for s in diagnostic.find("section")
+                                  if s.get("id") == "diagnostic-rework-example"], ["-1"])
+                back = f"/zion-app-network/app-to-pilot-paths-2026{suffix}.html#pilot-unit-cost-example"
+                self.assertIn({"href": back, "hreflang": lang, "data-diagnostic-rework-pilot": None},
+                              diagnostic.find("a"))
 
 
     def test_more_planning_opens_exact_local_cost_per_result_example(self):
