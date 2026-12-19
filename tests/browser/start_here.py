@@ -3220,6 +3220,34 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator(quote)).to_be_focused()
                     expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
 
+    def test_rack_readiness_opens_local_departure_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for filename in (handoff, report):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + handoff + "#rack-readiness-title").status, 200)
+                    expect(page.locator("#rack-readiness-title")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    link = page.locator("#rack-site-readiness [data-rack-departure-example]")
+                    expect(link).to_have_attribute("href", report + "#departure-example-title")
+                    expect(link).to_have_attribute("hreflang", locale)
+                    self.activate_focused_link_with_tab(link, max_tabs=4)
+                    expect(page).to_have_url(root + report + "#departure-example-title")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    heading = page.locator("#departure-example-title")
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-departure-acceptance-evidence]")).to_be_focused()
+
     def test_catalog_field_visit_language_preserves_section_and_next_tab(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
