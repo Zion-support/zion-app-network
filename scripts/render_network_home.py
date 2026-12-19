@@ -59,10 +59,11 @@ def render(data: dict, language: dict) -> str:
             "field-quote-readiness-2026", "operations-reliability-2026", "form-builder-planning",
             "operational-planning-collection", "sla-planning-calculator", "communications-suite",
         } else ""
-        example = item.get("related_example")
-        related = (
+        examples = [item["related_example"]] if item.get("related_example") else []
+        examples.extend(item.get("additional_examples", []))
+        related = "".join(
             link(example["route"], example["label"], example.get("class", "support-handoff-home-example"), language["lang"])
-            if example else ""
+            for example in examples
         )
         comparison = item.get("comparison")
         choice = ""
