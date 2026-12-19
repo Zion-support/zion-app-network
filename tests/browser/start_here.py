@@ -5284,6 +5284,40 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#transcript-review")).to_be_focused()
 
+    def test_support_handoff_opens_and_returns_from_the_local_appointment_conflict(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    local_suffix = "-pt" if locale == "pt-BR" else suffix
+                    support = base + f"app-network-ai-customer-support-2026{local_suffix}.html#support-handoff"
+                    filename = f"app-network-ai-voice-omnichannel-2026{local_suffix}.html"
+                    conflict = "#voice-appointment-conflict"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(support).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#support-handoff")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator('a[href$="#pilot-acceptance-example"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("a.voice-handoff-example")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    link = page.locator("[data-support-appointment-example]")
+                    expect(link).to_have_attribute("href", filename + conflict)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(base + filename + conflict)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(conflict)).to_be_focused()
+                    expect(page.locator("#voice-appointment-conflict-title")).to_be_in_viewport()
+                    self.activate_focused_link_with_tab(page.locator("[data-voice-appointment-handoff]"), max_tabs=2)
+                    expect(page).to_have_url(support)
+                    expect(page.locator("#support-handoff")).to_be_focused()
+
     def test_support_worked_example_language_links_keep_focus(self):
         page = self.page
         anchor = "#support-handoff-worked-example"
