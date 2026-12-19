@@ -537,6 +537,22 @@
             "fr": "/zion-app-network/app/network-merged-release-2026-showcase-fr.html",
             "de": "/zion-app-network/app/network-merged-release-2026-showcase-de.html"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional cloud budget review",
+            "pt": "Revisão fictícia de orçamento de nuvem",
+            "es": "Revisión ficticia de un presupuesto de nube",
+            "fr": "Revue fictive d’un budget cloud",
+            "de": "Fiktive Prüfung eines Cloud-Budgets"
+          },
+          "href": {
+            "en": "/cloud-budget-guard/",
+            "pt": "/cloud-budget-guard/pt/",
+            "es": "/cloud-budget-guard/es/",
+            "fr": "/cloud-budget-guard/fr/",
+            "de": "/cloud-budget-guard/de/"
+          }
         }
       ]
     },
