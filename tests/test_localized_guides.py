@@ -2952,10 +2952,17 @@ class LocalizedGuideTests(unittest.TestCase):
                     quote_path,
                     f'{guides.ORIGIN}/zion-app-network/{report_path}#report',
                     f'{guides.ORIGIN}{prefix}/discovery/#dq',
+                    f'{report_path}#departure-example-title',
                     f'datacenter-service-request-guide-2026{suffix}.html#rescheduled-installation',
                 ])
                 self.assertEqual([a['hreflang'] for a in section.find('a')],
-                                 [guides.UI[locale]['lang']] * 4)
+                                 [guides.UI[locale]['lang']] * 5)
+                self.assertEqual([a for a in section.find('a') if 'data-rack-departure-example' in a], [
+                    {'href': f'{report_path}#departure-example-title', 'hreflang': guides.UI[locale]['lang'],
+                     'data-rack-departure-example': None},
+                ])
+                self.assertEqual([h for h in report.find('h3') if h.get('id') == 'departure-example-title'],
+                                 [{'id': 'departure-example-title', 'tabindex': '-1'}])
                 self.assertEqual([a['href'] for a in section.find('a') if 'data-rack-quote-return' in a],
                                  [quote_path])
 
