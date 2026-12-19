@@ -62,6 +62,7 @@
 {%- assign slug = pair[0] -%}{%- assign item = pair[1] -%}
 {%- assign standalone = nil -%}
 {%- if item.names -%}
+{%- assign standalone = item.standalone[code] -%}
 {%- assign title = item.names[code] -%}{%- assign lang = page.lang -%}
 {%- capture url -%}{% unless code == 'en' and item.root %}/{{ code }}{% endunless %}/{{ slug }}/{%- endcapture -%}
 {%- assign original = '' -%}

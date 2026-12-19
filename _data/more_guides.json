@@ -168,6 +168,22 @@
             "fr": "/smart-dispatch-optimizer/index-fr.html",
             "de": "/smart-dispatch-optimizer/index-de.html"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional RMA case in the original guide",
+            "pt": "Exemplo fictício de devolução (RMA) no guia original",
+            "es": "Caso ficticio de devolución (RMA) en la guía original",
+            "fr": "Cas fictif de retour (RMA) dans le guide d’origine",
+            "de": "Fiktiver Rücksendefall (RMA) im Originalleitfaden"
+          },
+          "href": {
+            "en": "/zion-ai-rma-tracker/#rma-example",
+            "pt": "/zion-ai-rma-tracker/index-pt-br.html#rma-example",
+            "es": "/zion-ai-rma-tracker/index-es.html#rma-example",
+            "fr": "/zion-ai-rma-tracker/index-fr.html#rma-example",
+            "de": "/zion-ai-rma-tracker/index-de.html#rma-example"
+          }
         }
       ]
     },
