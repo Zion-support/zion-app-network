@@ -4167,6 +4167,43 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(voice["steps"]), 3)
 
 
+    def test_voice_appointment_conflict_keeps_one_pending_case_with_local_handoff(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else f"-{locale}"
+                lang = guides.UI[locale]["lang"]
+                filename = f"app-network-ai-voice-omnichannel-2026{suffix}.html"
+                support = f"app-network-ai-customer-support-2026{suffix}.html"
+                source = (ROOT / filename).read_text(encoding="utf-8")
+                doc = Page(source)
+                self.assertEqual(doc.find("html")[0]["lang"], lang)
+                self.assertEqual([(tag, attrs.get("tabindex")) for tag, attrs in doc.tags
+                                  if attrs.get("id") == "voice-appointments"], [("h3", "-1")])
+                self.assertEqual([(tag, attrs.get("tabindex"), attrs.get("aria-labelledby"))
+                                  for tag, attrs in doc.tags if attrs.get("id") == "voice-appointment-conflict"],
+                                 [("section", "-1", "voice-appointment-conflict-title")])
+                entry = Page(source.split('id="voice-appointments"', 1)[1].split("</div>", 1)[0])
+                self.assertEqual(entry.find("a"), [{
+                    "href": "#voice-appointment-conflict", "hreflang": lang,
+                    "data-voice-appointment-example": None,
+                }])
+                sample = source.split('id="voice-appointment-conflict"', 1)[1].split("</section>", 1)[0]
+                case = Page(sample)
+                self.assertEqual(case.find("h2"), [{"id": "voice-appointment-conflict-title"}])
+                self.assertEqual(sample.count("VO-17"), 1)
+                self.assertEqual(case.find("time"), [{"datetime": "14:00"}, {"datetime": "16:00"}])
+                self.assertEqual(case.find("a"), [
+                    {"href": "#voice-appointments", "hreflang": lang, "data-voice-appointment-back": None},
+                    {"href": support + "#support-handoff", "hreflang": lang,
+                     "data-voice-appointment-handoff": None},
+                ])
+                self.assertEqual(case.find("form") + case.find("input") + case.find("button"), [])
+                self.assertIn("assets/preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict", source)
+                support_page = Page((ROOT / support).read_text(encoding="utf-8"))
+                self.assertEqual(support_page.find("html")[0]["lang"], lang)
+                self.assertEqual([h.get("tabindex") for h in support_page.find("h2")
+                                  if h.get("id") == "support-handoff"], ["-1"])
+
     def test_ticket_support_browser_targets_have_local_names_and_native_focus(self):
         published = (ROOT / 'ticket-support.html').read_text(encoding='utf-8')
         page = Page(published)
