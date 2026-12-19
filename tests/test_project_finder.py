@@ -22,6 +22,8 @@ class Links(HTMLParser):
         self.feed(source)
 
     def handle_endtag(self, tag):
+        if tag == 'h2':
+            self.in_title = False
         if tag == 'article':
             del self.current
 
@@ -31,11 +33,13 @@ class Links(HTMLParser):
             self.ids.append(a['id'])
         if tag == 'article':
             self.current = a['id']
+        if tag == 'h2' and hasattr(self, 'current'):
+            self.in_title = True
         if tag != 'a':
             return
         url = a['href']
         self.links.add(url)
-        if 'hreflang' in a and hasattr(self, 'current'):
+        if 'hreflang' in a and getattr(self, 'in_title', False) and hasattr(self, 'current'):
             self.projects[self.current] = (url, a['hreflang'])
         if a.get('class') == 'previous':
             self.back[self.current] = url[1:]
