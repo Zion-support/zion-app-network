@@ -3583,6 +3583,26 @@
      "url": "/ai-readiness-assessment/",
      "name": "AI Readiness Assessment",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/ai-readiness-assessment/index-pt-br.html",
+     "name": "Avaliação de prontidão para IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/ai-readiness-assessment/index-es.html",
+     "name": "Evaluación de preparación para la IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/ai-readiness-assessment/index-fr.html",
+     "name": "Évaluation de la maturité en IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/ai-readiness-assessment/index-de.html",
+     "name": "KI-Reifegradbewertung",
+     "lang": "de"
     }
    },
    {
