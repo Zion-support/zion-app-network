@@ -7026,6 +7026,26 @@
      "url": "/ai-model-cost-calculator/",
      "name": "AI Model Cost Calculator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/ai-model-cost-calculator/?lang=pt-br",
+     "name": "Calculadora de custos de modelos de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/ai-model-cost-calculator/?lang=es",
+     "name": "Calculadora de costes de modelos de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/ai-model-cost-calculator/?lang=fr",
+     "name": "Calculateur de coûts des modèles d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/ai-model-cost-calculator/?lang=de",
+     "name": "Kostenrechner für KI-Modelle",
+     "lang": "de"
     }
    },
    {
