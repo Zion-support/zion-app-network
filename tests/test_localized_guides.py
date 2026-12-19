@@ -2533,17 +2533,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 scorecard = f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html#criterion-4'
                 support_suffix = '-pt' if locale == 'pt' else suffix
                 support_name = f'app-network-ai-customer-support-2026{support_suffix}.html'
+                diagnostic_name = f'app-network-operations-diagnostic-2026{support_suffix}.html'
+                diagnostic_link = {'href': diagnostic_name + '#diagnostic-rework-example',
+                                   'hreflang': lang, 'data-pilot-rework-example': None}
                 self.assertEqual(Page(example).find('a'), [
                     {'href': scorecard, 'hreflang': lang},
                     {'href': f'/zion-app-network/cases-{locale}.html#models', 'hreflang': lang},
                     {'href': f'/zion-app-network/app/network-green-energy-education-showcase{suffix}.html#pilot-decision', 'hreflang': lang},
                     {'href': support_name + '#steps', 'hreflang': lang},
                     {'href': href, 'hreflang': lang},
+                    diagnostic_link,
                     {'href': '#pilot-contents'},
                 ])
                 cost_example = source.split('id="pilot-unit-cost-example"', 1)[1].split('</div>', 1)[0]
-                self.assertEqual(Page(cost_example).find('a')[-2:],
-                                 [{'href': href, 'hreflang': lang}, {'href': '#pilot-contents'}])
+                self.assertEqual(Page(cost_example).find('a'), [
+                    {'href': support_name + '#steps', 'hreflang': lang},
+                    {'href': href, 'hreflang': lang},
+                    diagnostic_link,
+                    {'href': '#pilot-contents'},
+                ])
                 support = (ROOT / support_name).read_text(encoding='utf-8')
                 self.assertEqual(Page(support).find('html')[0]['lang'], lang)
                 steps = 'id="steps" tabindex="-1"'
@@ -2657,6 +2665,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': lang, 'data-customer-acceptance-return': None},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': lang},
                     {'href': f'{related}#pedido-titulo', 'hreflang': lang},
+                    {'href': f'{related}#report-handoff-example', 'hreflang': lang,
+                     'data-field-documentation-return': None},
                 ])
                 self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
                 destination = Page((ROOT / related).read_text())
@@ -3258,6 +3268,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': lang, 'data-customer-acceptance-return': None},
                     {'href': report_name + '#report', 'hreflang': lang},
                     {'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': lang},
+                    {'href': f'field-documentation-readiness{suffix}.html#report-handoff-example', 'hreflang': lang,
+                     'data-field-documentation-return': None},
                 ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
@@ -6012,6 +6024,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 decimal = "." if locale == "en" else ","
                 self.assertIn(f"{18 / 18:.2f}".replace(".", decimal), block)
                 self.assertIn(f"{17 / 16:.2f}".replace(".", decimal), block)
+                distinct_suffix = "-pt" if locale == "pt" else suffix
+                diagnostic_name = f"app-network-operations-diagnostic-2026{distinct_suffix}.html"
+                diagnostic_route = diagnostic_name + "#diagnostic-rework-example"
+                lang = guides.UI[locale]["lang"]
+                self.assertEqual([a for a in Page(block).find("a") if "data-pilot-rework-example" in a],
+                                 [{"href": diagnostic_route, "hreflang": lang, "data-pilot-rework-example": None}])
+                self.assertIn({"href": f"app-network-batch40-sept25{suffix}.html#more-planning", "hreflang": lang},
+                              Page(block).find("a"))
+                diagnostic = Page((ROOT / diagnostic_name).read_text(encoding="utf-8"))
+                self.assertEqual(diagnostic.find("html")[0]["lang"], lang)
+                self.assertEqual([s.get("tabindex") for s in diagnostic.find("section")
+                                  if s.get("id") == "diagnostic-rework-example"], ["-1"])
+                back = f"/zion-app-network/app-to-pilot-paths-2026{suffix}.html#pilot-unit-cost-example"
+                self.assertIn({"href": back, "hreflang": lang, "data-diagnostic-rework-pilot": None},
+                              diagnostic.find("a"))
 
 
     def test_more_planning_opens_exact_local_cost_per_result_example(self):
