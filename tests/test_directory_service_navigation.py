@@ -490,5 +490,37 @@ class StandaloneProposalReviewLocaleTests(unittest.TestCase):
                 page = finder.render(page=finder_meta, site={"data": DATA})
                 self.assertEqual(Links(page).projects["p-proposal-builder-ai"], (route, expected_lang))
 
+class StandaloneCloudBudgetReviewLocaleTests(unittest.TestCase):
+    def test_directory_and_finder_open_the_same_local_cloud_budget_review(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        directory = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        directory_data = {**DATA, "more_guides": more_guides}
+        cases = {
+            "en": ("", "Fictional cloud budget review"),
+            "pt": ("pt/", "Revisão fictícia de orçamento de nuvem"),
+            "es": ("es/", "Revisión ficticia de un presupuesto de nube"),
+            "fr": ("fr/", "Revue fictive d’un budget cloud"),
+            "de": ("de/", "Fiktive Prüfung eines Cloud-Budgets"),
+        }
+        category = next(group for group in more_guides["groups"]
+                        if group["title"]["en"] == "Pilots, costs and reporting")
+        for locale, (suffix, label) in cases.items():
+            with self.subTest(locale=locale):
+                route = "/cloud-budget-guard/" + suffix
+                expected_lang = DATA["guide-ui"][locale]["lang"]
+                directory_meta = yaml.safe_load((ROOT / f"directory-{locale}.html").read_text().split("---")[1])
+                finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
+                html = directory.render(page=directory_meta, site={"data": directory_data})
+                details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
+                self.assertEqual(Document(details).attrs("a")[-1]["href"], route)
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+                self.assertIn(f'href="{route}">{label}</a>', details)
+                page = finder.render(page=finder_meta, site={"data": DATA})
+                self.assertEqual(Links(page).projects["p-cloud-budget-guard"], (route, expected_lang))
+
 if __name__=='__main__': unittest.main(verbosity=2)
 

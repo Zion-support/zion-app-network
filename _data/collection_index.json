@@ -10249,8 +10249,28 @@
    {
     "base": {
      "url": "/cloud-budget-guard/",
-     "name": "Cloud Budget Guard",
+     "name": "Cloud Budget Guard: review example",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/cloud-budget-guard/pt/",
+     "name": "Cloud Budget Guard: exemplo de revisão",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/cloud-budget-guard/es/",
+     "name": "Cloud Budget Guard: ejemplo de revisión",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/cloud-budget-guard/fr/",
+     "name": "Cloud Budget Guard : exemple de revue",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/cloud-budget-guard/de/",
+     "name": "Cloud Budget Guard: Prüfbeispiel",
+     "lang": "de"
     }
    },
    {
