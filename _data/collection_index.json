@@ -10245,6 +10245,26 @@
      "url": "/it-asset-lifecycle-tracker/",
      "name": "IT Asset Lifecycle Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/it-asset-lifecycle-tracker/pt/",
+     "name": "Controle do ciclo de vida de ativos de TI",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/it-asset-lifecycle-tracker/es/",
+     "name": "Seguimiento del ciclo de vida de activos de TI",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/it-asset-lifecycle-tracker/fr/",
+     "name": "Suivi du cycle de vie des actifs informatiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/it-asset-lifecycle-tracker/de/",
+     "name": "Lebenszyklus-Übersicht für IT-Assets",
+     "lang": "de"
     }
    },
    {

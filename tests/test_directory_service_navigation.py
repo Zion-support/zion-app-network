@@ -426,5 +426,37 @@ class StandaloneSeoOptimizerLocaleTests(unittest.TestCase):
                 page = finder.render(page=finder_meta, site={"data": DATA})
                 self.assertEqual(Links(page).projects["p-seo-content-optimizer"], (route, expected_lang))
 
+class StandaloneAssetTrackerLocaleTests(unittest.TestCase):
+    def test_directory_and_finder_open_the_same_local_asset_tracker(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        directory = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        directory_data = {**DATA, "more_guides": more_guides}
+        cases = {
+            "en": ("", "Fictional asset renewal example"),
+            "pt": ("pt/", "Exemplo fictício de renovação de ativos"),
+            "es": ("es/", "Ejemplo ficticio de renovación de activos"),
+            "fr": ("fr/", "Exemple fictif de renouvellement des actifs"),
+            "de": ("de/", "Fiktives Beispiel zur Erneuerung von IT-Assets"),
+        }
+        category = next(group for group in more_guides["groups"]
+                        if group["title"]["en"] == "Field services and suppliers")
+        for locale, (suffix, label) in cases.items():
+            with self.subTest(locale=locale):
+                route = "/it-asset-lifecycle-tracker/" + suffix
+                expected_lang = DATA["guide-ui"][locale]["lang"]
+                directory_meta = yaml.safe_load((ROOT / f"directory-{locale}.html").read_text().split("---")[1])
+                finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
+                html = directory.render(page=directory_meta, site={"data": directory_data})
+                details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
+                self.assertEqual(Document(details).attrs("a")[-1]["href"], route)
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+                self.assertIn(f'href="{route}">{label}</a>', details)
+                page = finder.render(page=finder_meta, site={"data": DATA})
+                self.assertEqual(Links(page).projects["p-it-asset-lifecycle-tracker"], (route, expected_lang))
+
 if __name__=='__main__': unittest.main(verbosity=2)
 
