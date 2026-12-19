@@ -452,6 +452,16 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 target.feed((ROOT / checklist_name).read_text(encoding="utf-8"))
                 self.assertEqual(target.html_lang, lang)
                 self.assertEqual(target.ids.count("acceptance-pending-example"), 1)
+                back = f"{guide_name}#report-handoff-example"
+                self.assertEqual(target.links.count(back), 1)
+                self.assertIn({"href": back, "hreflang": lang, "data-field-documentation-return": None}, target.link_attributes)
+                self.assertEqual(guide.ids.count("report-handoff-example"), 1)
+                unchanged_request = f"{guide_name}#pedido-titulo"
+                self.assertEqual(target.links.count(unchanged_request), 1)
+                self.assertIn({"href": unchanged_request, "hreflang": lang}, target.link_attributes)
+                example = re.search(r'<h3[^>]*id="acceptance-pending-example"[^>]*>.*?</div>', (ROOT / checklist_name).read_text(encoding="utf-8"), re.S)
+                self.assertIsNotNone(example)
+                self.assertIn(f'href="{back}"', example.group())
 
     def test_operations_closeout_links_to_localized_completion_report(self):
         for filename, lang, _, _ in CASES:
