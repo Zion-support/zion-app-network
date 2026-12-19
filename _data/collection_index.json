@@ -3383,6 +3383,26 @@
      "url": "/deployment-guardian-ai/",
      "name": "Deployment Guardian",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/deployment-guardian-ai/index-pt-br.html",
+     "name": "Revisão de implantação gradual",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/deployment-guardian-ai/index-es.html",
+     "name": "Revisión del despliegue gradual",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/deployment-guardian-ai/index-fr.html",
+     "name": "Revue d’un déploiement progressif",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/deployment-guardian-ai/index-de.html",
+     "name": "Prüfung einer schrittweisen Einführung",
+     "lang": "de"
     }
    },
    {
