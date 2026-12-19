@@ -1796,6 +1796,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([(tag, attrs.get('tabindex')) for tag, attrs in target.tags
                                   if attrs.get('id') == 'discovery-scope-example'], [('section', '-1')])
 
+    def test_start_here_pilot_readiness_opens_the_local_cost_comparison(self):
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                name = f'app-to-pilot-paths-2026{suffix}.html'
+                route = '/zion-app-network/' + name
+                href = route + '#pilot-unit-cost-example'
+                source = (ROOT / f'app-network-start-here-2026{suffix}.html').read_text(encoding='utf-8')
+                page = Page(source)
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in page.find('h2') if h.get('id') == 'pilot-readiness-step'],
+                                 [{'id': 'pilot-readiness-step', 'tabindex': '-1'}])
+                card = Page(source.split('id="pilot-readiness-step"', 1)[1].split('</article>', 1)[0])
+                self.assertEqual(card.find('a'), [
+                    {'href': f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html'},
+                    {'href': route + '#pilot-readiness-gap', 'hreflang': lang},
+                    {'href': href, 'hreflang': lang, 'data-start-here-pilot-unit-cost': None},
+                ])
+                self.assertEqual([a['href'] for a in page.find('a')].count(href), 1)
+                target = Page((ROOT / name).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([(tag, attrs.get('tabindex')) for tag, attrs in target.tags
+                                  if attrs.get('id') == 'pilot-unit-cost-example'], [('div', '-1')])
+
     def test_start_here_header_and_footer_keep_the_homepage_language(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):

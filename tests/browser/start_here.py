@@ -3604,6 +3604,43 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(home)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
 
+    def test_start_here_pilot_readiness_opens_local_cost_and_rework_examples(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    pilot = f"app-to-pilot-paths-2026{suffix}.html#pilot-unit-cost-example"
+                    diagnostic_suffix = "-pt" if locale == "pt-BR" else suffix
+                    diagnostic = f"app-network-operations-diagnostic-2026{diagnostic_suffix}.html"
+                    page.route(root + diagnostic, lambda route, *, path=diagnostic: route.fulfill(
+                        path=ROOT / path, content_type="text/html; charset=utf-8"))
+                    page.goto(ORIGIN + GUIDES[locale] + "#pilot-readiness-step")
+                    heading = page.locator("#pilot-readiness-step")
+                    expect(heading).to_be_focused()
+                    cost_link = page.locator("[data-start-here-pilot-unit-cost]")
+                    expect(cost_link).to_have_attribute("href", GUIDE_ROOT + pilot)
+                    expect(cost_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(page.locator('article:has(#pilot-readiness-step) a').first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator('article:has(#pilot-readiness-step) a[href$="#pilot-readiness-gap"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(cost_link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + pilot)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pilot-unit-cost-example")).to_be_focused()
+                    expect(page.locator("#pilot-unit-cost-title")).to_be_in_viewport()
+                    page.locator("#pilot-unit-cost-example [data-pilot-rework-example]").press("Enter")
+                    expect(page).to_have_url(root + diagnostic + "#diagnostic-rework-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#diagnostic-rework-example")).to_be_focused()
+                    page.locator("#diagnostic-rework-example [data-diagnostic-rework-pilot]").press("Enter")
+                    expect(page).to_have_url(root + pilot)
+                    expect(page.locator("#pilot-unit-cost-example")).to_be_focused()
+
     def test_pilot_cost_example_has_a_keyboard_round_trip_from_local_contents(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
