@@ -204,7 +204,7 @@
 "knowledge-gap-finder":{"ref":[15,4],"groups":[15,58],"next":"support-deflection-analyzer"},
 "support-deflection-analyzer":{"ref":[15,5],"groups":[15,58],"next":"escalation-sentinel"},
 "escalation-sentinel":{"ref":[15,6],"groups":[15],"next":"sla-risk-forecaster"},
-"sla-risk-forecaster":{"ref":[15,7],"groups":[15,58],"next":"upsell-signal-scout"},
+"sla-risk-forecaster":{"ref":[15,7],"groups":[15,58],"next":"upsell-signal-scout","standalone":{"en":{"url":"/sla-risk-forecaster/#workload-calculator","name":"Illustrative workload calculator","lang":"en"},"pt":{"url":"/sla-risk-forecaster/index-pt-br.html#workload-calculator","name":"Calculadora ilustrativa de carga de trabalho","lang":"pt-BR"},"es":{"url":"/sla-risk-forecaster/index-es.html#workload-calculator","name":"Calculadora ilustrativa de carga de trabajo","lang":"es"},"fr":{"url":"/sla-risk-forecaster/index-fr.html#workload-calculator","name":"Calculateur illustratif de charge de travail","lang":"fr"},"de":{"url":"/sla-risk-forecaster/index-de.html#workload-calculator","name":"Beispielrechner für die Arbeitslast","lang":"de"}}},
 "upsell-signal-scout":{"ref":[15,8],"groups":[15,58],"next":"ai-recipe-generator"},
 "ai-recipe-generator":{"ref":[16,0],"groups":[16],"next":"ai-weather-forecast"},
 "ai-weather-forecast":{"ref":[16,1],"groups":[16],"next":"ai-caption-generator"},
