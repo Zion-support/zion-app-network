@@ -458,5 +458,37 @@ class StandaloneAssetTrackerLocaleTests(unittest.TestCase):
                 page = finder.render(page=finder_meta, site={"data": DATA})
                 self.assertEqual(Links(page).projects["p-it-asset-lifecycle-tracker"], (route, expected_lang))
 
+class StandaloneProposalReviewLocaleTests(unittest.TestCase):
+    def test_directory_and_finder_open_the_same_local_proposal_review(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        directory = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        directory_data = {**DATA, "more_guides": more_guides}
+        cases = {
+            "en": ("", "Fictional proposal review checklist"),
+            "pt": ("pt/", "Lista fictícia de revisão de propostas"),
+            "es": ("es/", "Lista ficticia de revisión de propuestas"),
+            "fr": ("fr/", "Liste de relecture d’une proposition fictive"),
+            "de": ("de/", "Checkliste zur Prüfung eines fiktiven Angebots"),
+        }
+        category = next(group for group in more_guides["groups"]
+                        if group["title"]["en"] == "Service and sales")
+        for locale, (suffix, label) in cases.items():
+            with self.subTest(locale=locale):
+                route = "/proposal-builder-ai/" + suffix
+                expected_lang = DATA["guide-ui"][locale]["lang"]
+                directory_meta = yaml.safe_load((ROOT / f"directory-{locale}.html").read_text().split("---")[1])
+                finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
+                html = directory.render(page=directory_meta, site={"data": directory_data})
+                details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
+                self.assertEqual(Document(details).attrs("a")[-1]["href"], route)
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+                self.assertIn(f'href="{route}">{label}</a>', details)
+                page = finder.render(page=finder_meta, site={"data": DATA})
+                self.assertEqual(Links(page).projects["p-proposal-builder-ai"], (route, expected_lang))
+
 if __name__=='__main__': unittest.main(verbosity=2)
 

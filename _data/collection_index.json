@@ -9991,8 +9991,28 @@
    {
     "base": {
      "url": "/proposal-builder-ai/",
-     "name": "Proposal Builder AI",
+     "name": "Proposal Builder: review example",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/proposal-builder-ai/pt/",
+     "name": "Elaboração de propostas: exemplo de revisão",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/proposal-builder-ai/es/",
+     "name": "Preparación de propuestas: ejemplo de revisión",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/proposal-builder-ai/fr/",
+     "name": "Préparation d’une proposition : exemple de relecture",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/proposal-builder-ai/de/",
+     "name": "Angebotserstellung: Beispiel zur Prüfung",
+     "lang": "de"
     }
    },
    {
