@@ -124,7 +124,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const scriptName = isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
         : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-written-request'
-        : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-transcript-review'
+        : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=scope-change-fragments';
@@ -135,7 +135,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const sections = isAnalytics ? ['metric-coverage']
         : isLegal ? ['documents', 'review-status']
         : isFieldDoc ? ['report-handoff-example', 'pedido-titulo']
-        : isVoice ? ['transcript-review']
+        : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
         : isSre ? ['controlled-change', 'incident-evidence']
         : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
@@ -203,10 +203,14 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isVoice ? 'transcript-review'
           : isSre ? 'incident-evidence'
           : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
-        window.location.hash = '#' + missing;
-        available.delete(missing);
-        handlers.get('pageshow')();
-        assert.deepEqual(getHrefs(), original);
+        const missingSections = isVoice ? [missing, ...sections.slice(1)] : [missing];
+        for (const id of missingSections) {
+          window.location.hash = '#' + id;
+          available.delete(id);
+          handlers.get('pageshow')();
+          assert.deepEqual(getHrefs(), original);
+          available.add(id);
+        }
       }
       assert.deepEqual(decoys.map((link) => link.href), decoyHrefs);
     });

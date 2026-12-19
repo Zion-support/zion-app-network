@@ -35,6 +35,7 @@
   }
 
   const additionalSections = {
+    'transcript-review': ['voice-appointments', 'voice-appointment-conflict'],
     documents: ['review-status'],
     'report-handoff-example': ['pedido-titulo'],
     'controlled-change': ['incident-evidence'],
