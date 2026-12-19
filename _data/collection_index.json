@@ -7113,6 +7113,26 @@
      "url": "/llm-cost-optimizer/",
      "name": "LLM Cost Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/llm-cost-optimizer/index-pt-br.html",
+     "name": "Comparação ilustrativa de custos de modelos em 30 dias",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/llm-cost-optimizer/index-es.html",
+     "name": "Comparación ilustrativa de costes de modelos en 30 días",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/llm-cost-optimizer/index-fr.html",
+     "name": "Comparaison indicative des coûts des modèles sur 30 jours",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/llm-cost-optimizer/index-de.html",
+     "name": "Beispielhafter Modellkostenvergleich über 30 Tage",
+     "lang": "de"
     }
    },
    {
