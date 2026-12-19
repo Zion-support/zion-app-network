@@ -1595,6 +1595,76 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(page.locator("#find")).to_be_focused()
 
+    def test_catalog_and_finder_open_the_same_language_original_model_cost_calculator(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "finder_copy", "field_calculators", "project_map", "collection_index",
+                 "project_topics", "project_search_labels", "project_briefs", "guide-catalog-navigation",
+                 "more_guides", "practice_ui", "sectors")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        env = Environment()
+        directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
+        finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
+        expected = {
+            "en": ("", "AI Model Cost Calculator"),
+            "pt-BR": ("?lang=pt-br", "Calculadora de custos de modelos de IA"),
+            "es": ("?lang=es", "Calculadora de costes de modelos de IA"),
+            "fr": ("?lang=fr", "Calculateur de coûts des modèles d’IA"),
+            "de": ("?lang=de", "Kostenrechner für KI-Modelle"),
+        }
+        for lang, (query, label) in expected.items():
+            code = lang[:2]
+            directory = root + f"directory-{code}.html"
+            finder = root + f"projects-{code}.html"
+            calc = "/ai-model-cost-calculator/" + query
+            for filename, layout in ((f"directory-{code}.html", directory_layout),
+                                     (f"projects-{code}.html", finder_layout)):
+                metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+                html = layout.render(page=metadata, site={"data": data})
+                page.route(root + filename, lambda route, *, html=html: route.fulfill(
+                    body=html, content_type="text/html; charset=utf-8"))
+            # A local stub represents the separately verified live calculator path and return.
+            page.route(ORIGIN + calc, lambda route, *, lang=lang, directory=directory: route.fulfill(
+                body=f'<html lang="{lang}"><main><a id="catalog-return" href="{directory}">Catalog</a></main></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(directory + "#resource-paths-title").status, 200)
+                    cards = page.locator('section[aria-labelledby="resource-paths-title"] article.card')
+                    expect(cards).to_have_count(4)
+                    new_link = cards.first.locator("a.model-cost-calculator")
+                    expect(new_link).to_have_attribute("href", calc)
+                    expect(new_link).to_have_attribute("hreflang", lang)
+                    expect(new_link).to_have_text(label)
+                    old_path = "/roi-calculator/" + ("" if code == "en" else f"{code}/")
+                    expect(cards.first.locator("a").first).to_have_attribute("href", old_path)
+                    cards.first.locator("a").first.press("Tab")
+                    expect(new_link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + calc)
+                    page.locator("#catalog-return").press("Enter")
+                    expect(page).to_have_url(directory)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+
+                    self.assertEqual(page.goto(finder + "#p-ai-model-cost-calculator").status, 200)
+                    result = page.locator("#p-ai-model-cost-calculator")
+                    expect(result).to_have_count(1)
+                    expect(result).to_be_focused()
+                    page.keyboard.press("Tab")
+                    link = result.locator("h2 a")
+                    expect(link).to_be_focused()
+                    expect(link).to_have_attribute("href", calc)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    expect(link).to_have_text(label)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + calc)
+
     def test_simulator_return_keeps_finder_in_the_local_simulators_at_mobile_and_desktop(self):
         import json
         from liquid import Environment
