@@ -317,31 +317,6 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": f"{stem}{suffix}.html#customer-case-acceptance-title",
                                    "hreflang": tag, "data-customer-acceptance-return": None}])
 
-    def test_late_po_window_links_to_same_locale_handoff_after_existing_actions(self):
-        for tag, suffix, directory in (
-            ("en", "", "en"), ("pt-BR", "-pt-br", "pt"), ("es", "-es", "es"),
-            ("fr", "-fr", "fr"), ("de", "-de", "de"),
-        ):
-            with self.subTest(locale=tag):
-                path = f"app-network-operations-evidence-checklist-2026{suffix}.html"
-                source = (ROOT / path).read_text(encoding="utf-8")
-                handoff = f"field-visit-handoff-2026{suffix}.html"
-                section = source.split('id="before-work"', 1)[1].split("</div>", 1)[0]
-                page = Page(section)
-                self.assertEqual([a["href"] for a in page.find("a")], [
-                    handoff + "#checklist-title",
-                    f"/zion-app-network/directory-{directory}.html#service-planning-title",
-                    handoff + "#sample-handoff",
-                ])
-                self.assertEqual(page.find("h3"), [{"id": "late-po-window-example", "tabindex": "-1"}])
-                self.assertEqual([a for a in page.find("a") if "data-late-po-window" in a],
-                                 [{"data-late-po-window": None, "href": handoff + "#sample-handoff",
-                                   "hreflang": tag}])
-                destination = Page((ROOT / handoff).read_text(encoding="utf-8"))
-                self.assertEqual(destination.find("html")[0]["lang"], tag)
-                self.assertEqual([h.get("tabindex") for h in destination.find("h2")
-                                  if h.get("id") == "sample-handoff"], ["-1"])
-
     def test_discovery_first_test_card_opens_a_same_language_readiness_case(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
@@ -2672,13 +2647,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 before = Page(page.split('<div class="card"><h2 id="before-work" tabindex="-1">', 1)[1]
                               .split('</div>', 1)[0])
                 self.assertEqual(len(before.find('li')), 4)
+                self.assertEqual(before.find('h3'), [{"id": "late-po-window-example", "tabindex": "-1"}])
                 self.assertEqual(before.find('a'), [
                     {'href': f'{checklist}#checklist-title', 'hreflang': lang},
                     {'href': f'/zion-app-network/directory-{locale}.html#service-planning-title', 'hreflang': lang},
+                    {'href': f'{checklist}#sample-handoff', 'hreflang': lang, 'data-late-po-window': None},
                 ])
                 handoff = Page((ROOT / checklist).read_text())
                 self.assertEqual(handoff.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('id') for h in handoff.find('h2')].count('checklist-title'), 1)
+                self.assertEqual([h.get('tabindex') for h in handoff.find('h2')
+                                  if h.get('id') == 'sample-handoff'], ['-1'])
                 self.assertEqual(len([el for el in handoff.find('input') if el.get('type') == 'checkbox']), 12)
 
     def test_before_closure_records_test_acceptance_and_next_update_separately(self):
