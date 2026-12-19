@@ -307,6 +307,22 @@
             "fr": "/proposal-builder-ai/fr/",
             "de": "/proposal-builder-ai/de/"
           }
+        },
+        {
+          "label": {
+            "en": "Original example: field ticket triage",
+            "pt": "Exemplo original de triagem de chamados de campo",
+            "es": "Ejemplo original de clasificación de incidencias de campo",
+            "fr": "Exemple original de tri des tickets terrain",
+            "de": "Originalbeispiel zur Sichtung von Außendienst-Tickets"
+          },
+          "href": {
+            "en": "/ticket-triage-ai/#triage-example",
+            "pt": "/ticket-triage-ai/index-pt-br.html#triage-example",
+            "es": "/ticket-triage-ai/index-es.html#triage-example",
+            "fr": "/ticket-triage-ai/index-fr.html#triage-example",
+            "de": "/ticket-triage-ai/index-de.html#triage-example"
+          }
         }
       ]
     },

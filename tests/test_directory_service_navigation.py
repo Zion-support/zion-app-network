@@ -484,7 +484,7 @@ class StandaloneProposalReviewLocaleTests(unittest.TestCase):
                 finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
                 html = directory.render(page=directory_meta, site={"data": directory_data})
                 details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
-                self.assertEqual(Document(details).attrs("a")[-1]["href"], route)
+                self.assertEqual([a["href"] for a in Document(details).attrs("a")].index(route), 7)
                 self.assertEqual(html.count(f'href="{route}"'), 1)
                 self.assertIn(f'href="{route}">{label}</a>', details)
                 page = finder.render(page=finder_meta, site={"data": DATA})
@@ -555,6 +555,44 @@ class StandaloneDispatchPlanningGuideLocaleTests(unittest.TestCase):
                 main_link = route if locale == "en" else f"/zion-app-network/field/{locale}/smart-dispatch-optimizer.html"
                 self.assertEqual(Links(page).projects["p-smart-dispatch-optimizer"], (main_link, expected_lang))
                 row = page.split('id="p-smart-dispatch-optimizer"', 1)[1].split("</article>", 1)[0]
+                links = [a for a in Document(row).attrs("a") if a.get("class") == "standalone-guide"]
+                expected = [] if locale == "en" else [{"class": "standalone-guide", "href": route, "hreflang": expected_lang}]
+                self.assertEqual(links, expected)
+
+class StandaloneTicketTriageLocaleTests(unittest.TestCase):
+    def test_directory_and_finder_open_the_same_local_triage_example(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        directory = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        directory_data = {**DATA, "more_guides": more_guides}
+        cases = {
+            "en": "Original example: field ticket triage",
+            "pt": "Exemplo original de triagem de chamados de campo",
+            "es": "Ejemplo original de clasificación de incidencias de campo",
+            "fr": "Exemple original de tri des tickets terrain",
+            "de": "Originalbeispiel zur Sichtung von Außendienst-Tickets"
+        }
+        category = next(group for group in more_guides["groups"]
+                        if group["title"]["en"] == "Service and sales")
+        for locale, label in cases.items():
+            with self.subTest(locale=locale):
+                expected_lang = DATA["guide-ui"][locale]["lang"]
+                original = "/ticket-triage-ai/" + ("" if locale == "en" else f"index-{expected_lang.lower()}.html")
+                route = original + "#triage-example"
+                directory_meta = yaml.safe_load((ROOT / f"directory-{locale}.html").read_text().split("---")[1])
+                finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
+                html = directory.render(page=directory_meta, site={"data": directory_data})
+                details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
+                self.assertEqual([a["href"] for a in Document(details).attrs("a")].index(route), 8)
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+                self.assertIn(f'href="{route}">{label}</a>', details)
+                page = finder.render(page=finder_meta, site={"data": DATA})
+                main_link = original if locale == "en" else f"/zion-app-network/field/{locale}/ticket-triage-ai.html"
+                self.assertEqual(Links(page).projects["p-ticket-triage-ai"], (main_link, expected_lang))
+                row = page.split('id="p-ticket-triage-ai"', 1)[1].split("</article>", 1)[0]
                 links = [a for a in Document(row).attrs("a") if a.get("class") == "standalone-guide"]
                 expected = [] if locale == "en" else [{"class": "standalone-guide", "href": route, "hreflang": expected_lang}]
                 self.assertEqual(links, expected)

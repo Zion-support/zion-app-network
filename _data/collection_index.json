@@ -1461,22 +1461,42 @@
     "pt": {
      "url": "/zion-app-network/field/pt/ticket-triage-ai.html",
      "name": "Prioridade e destino do chamado",
-     "lang": "pt-BR"
+     "lang": "pt-BR",
+     "standalone": {
+      "url": "/ticket-triage-ai/index-pt-br.html#triage-example",
+      "name": "Exemplo original de triagem de chamados de campo",
+      "lang": "pt-BR"
+     }
     },
     "es": {
      "url": "/zion-app-network/field/es/ticket-triage-ai.html",
      "name": "Prioridad y asignación de incidencias",
-     "lang": "es"
+     "lang": "es",
+     "standalone": {
+      "url": "/ticket-triage-ai/index-es.html#triage-example",
+      "name": "Ejemplo original de clasificación de incidencias de campo",
+      "lang": "es"
+     }
     },
     "fr": {
      "url": "/zion-app-network/field/fr/ticket-triage-ai.html",
      "name": "Priorité et attribution des tickets",
-     "lang": "fr"
+     "lang": "fr",
+     "standalone": {
+      "url": "/ticket-triage-ai/index-fr.html#triage-example",
+      "name": "Exemple original de tri des tickets terrain",
+      "lang": "fr"
+     }
     },
     "de": {
      "url": "/zion-app-network/field/de/ticket-triage-ai.html",
      "name": "Tickets priorisieren und zuweisen",
-     "lang": "de"
+     "lang": "de",
+     "standalone": {
+      "url": "/ticket-triage-ai/index-de.html#triage-example",
+      "name": "Originalbeispiel zur Sichtung von Außendienst-Tickets",
+      "lang": "de"
+     }
     }
    },
    {
