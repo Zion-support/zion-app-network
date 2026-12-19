@@ -371,6 +371,22 @@
             "fr": "/ticket-triage-ai/index-fr.html#triage-example",
             "de": "/ticket-triage-ai/index-de.html#triage-example"
           }
+        },
+        {
+          "label": {
+            "en": "Illustrative workload calculator",
+            "pt": "Calculadora ilustrativa de carga de trabalho",
+            "es": "Calculadora ilustrativa de carga de trabajo",
+            "fr": "Calculateur illustratif de charge de travail",
+            "de": "Beispielrechner für die Arbeitslast"
+          },
+          "href": {
+            "en": "/sla-risk-forecaster/#workload-calculator",
+            "pt": "/sla-risk-forecaster/index-pt-br.html#workload-calculator",
+            "es": "/sla-risk-forecaster/index-es.html#workload-calculator",
+            "fr": "/sla-risk-forecaster/index-fr.html#workload-calculator",
+            "de": "/sla-risk-forecaster/index-de.html#workload-calculator"
+          }
         }
       ]
     },

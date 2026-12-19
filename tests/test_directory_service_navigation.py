@@ -754,5 +754,44 @@ class StandaloneVendorQualificationExampleLocaleTests(unittest.TestCase):
                 expected = [{"class": "standalone-guide", "href": route, "hreflang": expected_lang}]
                 self.assertEqual(links, expected)
 
+class StandaloneSlaWorkloadCalculatorLocaleTests(unittest.TestCase):
+    def test_directory_and_finder_open_the_same_local_sla_workload_calculator(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        directory = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        directory_data = {**DATA, "more_guides": more_guides}
+        cases = {
+            "en": "Illustrative workload calculator",
+            "pt": "Calculadora ilustrativa de carga de trabalho",
+            "es": "Calculadora ilustrativa de carga de trabajo",
+            "fr": "Calculateur illustratif de charge de travail",
+            "de": "Beispielrechner für die Arbeitslast"
+        }
+        category = next(group for group in more_guides["groups"]
+                        if group["title"]["en"] == "Service and sales")
+        for locale, label in cases.items():
+            with self.subTest(locale=locale):
+                expected_lang = DATA["guide-ui"][locale]["lang"]
+                original = "/sla-risk-forecaster/" + ("" if locale == "en" else f"index-{expected_lang.lower()}.html")
+                route = original + "#workload-calculator"
+                directory_meta = yaml.safe_load((ROOT / f"directory-{locale}.html").read_text().split("---")[1])
+                finder_meta = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
+                html = directory.render(page=directory_meta, site={"data": directory_data})
+                details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
+                self.assertEqual([a["href"] for a in Document(details).attrs("a")].index(route), 9)
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+                self.assertIn(f'href="{route}">{label}</a>', details)
+                page = finder.render(page=finder_meta, site={"data": DATA})
+                main_link = "/sla-risk-forecaster/" if locale == "en" else f"/zion-app-network/field/{locale}/sla-risk-forecaster.html"
+                parsed = Links(page)
+                self.assertEqual(parsed.projects["p-sla-risk-forecaster"], (main_link, expected_lang))
+                row = page.split('id="p-sla-risk-forecaster"', 1)[1].split("</article>", 1)[0]
+                links = [a for a in Document(row).attrs("a") if a.get("class") == "standalone-guide"]
+                expected = [{"class": "standalone-guide", "href": route, "hreflang": expected_lang}]
+                self.assertEqual(links, expected)
+
 if __name__=='__main__': unittest.main(verbosity=2)
 
