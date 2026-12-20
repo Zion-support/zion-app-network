@@ -8358,7 +8358,15 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
 
+    def test_directory_and_finder_open_the_localized_kubernetes_guide_preserving_english_app(self):
+        self._check_localized_guide_preserving_english_app(
+            "k8s-rightsizer-ai", "cpu-requests", "cpu-request-example", "AI and technology")
+
     def test_directory_and_finder_open_the_localized_terraform_guide_preserving_english_app(self):
+        self._check_localized_guide_preserving_english_app(
+            "terraform-cost-guard", "cost-review", "cost-example", "Pilots, costs and reporting")
+
+    def _check_localized_guide_preserving_english_app(self, slug, guide_stem, fragment, group_title):
         import json
         from liquid import Environment
         import yaml
@@ -8376,8 +8384,7 @@ class StartHereBrowserTests(unittest.TestCase):
             path=ROOT / "assets/project-finder.js", content_type="text/javascript; charset=utf-8"))
         page.route(root + "assets/project-finder.css?v=search-focus-1", lambda route: route.fulfill(
             path=ROOT / "assets/project-finder.css", content_type="text/css; charset=utf-8"))
-        group = next(g for g in data["more_guides"]["groups"] if g["title"]["en"] == "Pilots, costs and reporting")
-        slug = "terraform-cost-guard"
+        group = next(g for g in data["more_guides"]["groups"] if g["title"]["en"] == group_title)
         total = len(data["project_map"])
         collection_ids = ("guide-blog-october-2026-app-network", "guide-data-quantum-devops-showcase",
                           "batch64-sept27", "spotlight")
@@ -8385,8 +8392,8 @@ class StartHereBrowserTests(unittest.TestCase):
             code = lang[:2]
             directory_file, finder_file = f"directory-{code}.html", f"projects-{code}.html"
             directory, finder = root + directory_file, root + finder_file
-            target_path = f"/terraform-cost-guard/cost-review{suffix}.html"
-            target = target_path + "#cost-example"
+            target_path = f"/{slug}/{guide_stem}{suffix}.html"
+            target = f"{target_path}#{fragment}"
             for filename, template in ((directory_file, directory_layout), (finder_file, finder_layout)):
                 metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
                 rendered = template.render(page=metadata, site={"data": data})
@@ -8396,8 +8403,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.route(finder + "?local=1", lambda route, *, html=rendered: route.fulfill(
                         body=html, content_type="text/html; charset=utf-8"))
             # The native guide deploys independently. Its live language and fragment are checked after Pages.
-            page.route(ORIGIN + target_path, lambda route, *, lang=lang: route.fulfill(
-                body=f'<html lang="{lang}"><h2 id="cost-example" tabindex="-1">Fictional costs</h2></html>',
+            page.route(ORIGIN + target_path, lambda route, *, lang=lang, fragment=fragment: route.fulfill(
+                body=f'<html lang="{lang}"><h2 id="{fragment}" tabindex="-1">Fictional example</h2></html>',
                 content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1280, 800)):
                 with self.subTest(locale=lang, width=width):
@@ -8418,7 +8425,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(ORIGIN + target)
-                    expect(page.locator("#cost-example")).to_be_focused()
+                    expect(page.locator("#" + fragment)).to_be_focused()
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
                     anchor = "#p-" + slug
@@ -8427,7 +8434,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(result).to_have_count(1)
                     expect(result).to_be_focused()
                     primary = result.locator("h2 a")
-                    expect(primary).to_have_attribute("href", "/terraform-cost-guard/")
+                    expect(primary).to_have_attribute("href", f"/{slug}/")
                     expect(primary).to_have_attribute("hreflang", "en")
                     expect(result.locator(".tag")).to_have_text("EN")
                     expect(result.locator(".tag")).to_have_attribute("lang", "en")
@@ -8451,7 +8458,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(guide).to_have_text(data["project_map"][slug]["standalone"][code]["name"])
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(ORIGIN + target)
-                    expect(page.locator("#cost-example")).to_be_focused()
+                    expect(page.locator("#" + fragment)).to_be_focused()
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
                     self.assertEqual(page.goto(finder + "?local=1#search").status, 200)

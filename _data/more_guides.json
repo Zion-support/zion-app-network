@@ -590,6 +590,22 @@
             "fr": "/energy-usage-optimizer/index-fr.html#energy-title",
             "de": "/energy-usage-optimizer/index-de.html#energy-title"
           }
+        },
+        {
+          "label": {
+            "en": "Kubernetes CPU requests guide (fictional example)",
+            "pt": "Guia de solicitações de CPU no Kubernetes (exemplo fictício)",
+            "es": "Guía de solicitudes de CPU en Kubernetes (ejemplo ficticio)",
+            "fr": "Guide des demandes de CPU dans Kubernetes (exemple fictif)",
+            "de": "Leitfaden zu CPU-Anforderungen in Kubernetes (fiktives Beispiel)"
+          },
+          "href": {
+            "en": "/k8s-rightsizer-ai/cpu-requests.html#cpu-request-example",
+            "pt": "/k8s-rightsizer-ai/cpu-requests-pt-br.html#cpu-request-example",
+            "es": "/k8s-rightsizer-ai/cpu-requests-es.html#cpu-request-example",
+            "fr": "/k8s-rightsizer-ai/cpu-requests-fr.html#cpu-request-example",
+            "de": "/k8s-rightsizer-ai/cpu-requests-de.html#cpu-request-example"
+          }
         }
       ]
     },
