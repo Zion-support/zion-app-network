@@ -7878,6 +7878,39 @@ class StartHereBrowserTests(unittest.TestCase):
                             expect(page.locator("html")).to_have_attribute("lang", locale)
 
 
+    def test_field_completion_rollback_example_returns_to_local_report(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            name = f"field-service-completion-pack-2026{suffix}.html"
+            url = root + name
+            page.route(url, lambda route, *, path=ROOT / name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(url + "#rollback-example").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    panel = page.get_by_role("region", name=page.locator("#rollback-example-title").inner_text())
+                    expect(panel).to_be_focused()
+                    expect(panel.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(panel.locator("p").first).to_contain_text("DEMO-27")
+                    expect(panel.locator("p").first).to_contain_text("14:10 (UTC−03:00)")
+                    expect(panel.locator("li")).to_have_count(3)
+                    expect(panel.locator("li").nth(0)).to_contain_text("DEMO-27-A")
+                    expect(panel.locator("li").nth(1)).to_contain_text("14:20 (UTC−03:00)")
+                    expect(panel.locator("li").nth(1)).to_contain_text("DEMO-27-B")
+                    expect(panel.locator("li").nth(2)).to_contain_text("15:00 (UTC−03:00)")
+                    expect(panel.get_by_role("link")).to_have_attribute("href", "#report")
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    page.keyboard.press("Tab")
+                    expect(panel.get_by_role("link")).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#report")
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(page.locator("#report-title")).to_be_in_viewport()
+
     def test_field_completion_report_links_to_shared_time_and_local_team_hours(self):
         import json
         from liquid import Environment

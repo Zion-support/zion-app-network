@@ -135,6 +135,16 @@ Next action and responsible owner:</pre>
 <p><strong>After the retest:</strong> If the approved load check passes, record its date and evidence reference. Keep the two states separate: “technical retest passed” and “customer acceptance pending.” <a class="representative-test-report-case" href="/zion-app-network/cases-en.html#reports" hreflang="en">Return to the field report review case</a>.</p>
 <p><a class="representative-test-s7-summary" href="/zion-app-network/brief/en/ai-document-summarizer.html#task-example" hreflang="en">Return to the S7 scanner report summary</a></p>
 </section>
+<section class="card" id="rollback-example" tabindex="-1" aria-labelledby="rollback-example-title">
+<h2 id="rollback-example-title">Fictional example: the previous service state was restored</h2>
+<p>Work order DEMO-27 covers a scheduled change on a test workstation. The agreed check requires 10 successful connections out of 10 attempts. At 14:10 (UTC−03:00), 8 of 10 attempts succeeded after the change, so the engineer restored the previous setting under the approved recovery plan.</p>
+<ul>
+<li><strong>Attempted change.</strong> Not delivered: the check did not meet the agreed threshold. Record the 8-of-10 result as DEMO-27-A.</li>
+<li><strong>Service after rollback.</strong> At 14:20 (UTC−03:00), the site operator repeated the same check and recorded 10 of 10 successful attempts as DEMO-27-B. That verifies the previous service state for this check, not delivery of the new change.</li>
+<li><strong>Owner and next update.</strong> The change owner will update the existing service thread by 15:00 (UTC−03:00). Keep the change open. This update is not an appointment or permission to retry.</li>
+</ul>
+<p><a href="#report">Use the report template to record both results</a></p>
+</section>
 <aside class="notice" aria-labelledby="boundary"><h2 id="boundary">Completion and acceptance are separate</h2><p>A technician report records the visit. Client acceptance must be documented separately. This guide does not submit a report, approve work, send email or close a ticket.</p></aside>
 <section aria-labelledby="explore"><h2 id="explore">Continue the service workflow</h2><div class="links"><a href="app-network-operations-evidence-checklist-2026.html#before-closure" hreflang="en">Review evidence before closure</a>
 <a href="field-documentation-readiness.html#pedido-titulo" hreflang="en">Open the written request for missing field evidence</a>
