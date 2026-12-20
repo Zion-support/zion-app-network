@@ -697,6 +697,22 @@
             "fr": "/llm-cost-optimizer/index-fr.html#cost-comparison",
             "de": "/llm-cost-optimizer/index-de.html#cost-comparison"
           }
+        },
+        {
+          "label": {
+            "en": "Estimate monthly cloud costs (USD)",
+            "pt": "Estimar o custo mensal de nuvem (USD)",
+            "es": "Estimar el coste mensual de la nube (USD)",
+            "fr": "Estimer le coût mensuel du cloud (USD)",
+            "de": "Monatliche Cloud-Kosten schätzen (USD)"
+          },
+          "href": {
+            "en": "/cloud-cost-estimator/#estimator-title",
+            "pt": "/cloud-cost-estimator/index-pt-br.html#estimator-title",
+            "es": "/cloud-cost-estimator/index-es.html#estimator-title",
+            "fr": "/cloud-cost-estimator/index-fr.html#estimator-title",
+            "de": "/cloud-cost-estimator/index-de.html#estimator-title"
+          }
         }
       ]
     },

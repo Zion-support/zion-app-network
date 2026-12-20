@@ -908,3 +908,43 @@ class StandaloneDispatchWindowLocaleTests(unittest.TestCase):
 
 if __name__=='__main__': unittest.main(verbosity=2)
 
+class StandaloneCloudCostEstimatorLocaleTests(unittest.TestCase):
+    def test_directory_and_finder_offer_the_matching_calculator_without_replacing_the_profile(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        env = Environment()
+        directory = env.from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = env.from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        category = next(group for group in more_guides["groups"]
+                        if group["title"]["en"] == "Pilots, costs and reporting")
+        cases = {
+            "en": ("en", "", "Estimate monthly cloud costs (USD)"),
+            "pt": ("pt-BR", "index-pt-br.html", "Estimar o custo mensal de nuvem (USD)"),
+            "es": ("es", "index-es.html", "Estimar el coste mensual de la nube (USD)"),
+            "fr": ("fr", "index-fr.html", "Estimer le coût mensuel du cloud (USD)"),
+            "de": ("de", "index-de.html", "Monatliche Cloud-Kosten schätzen (USD)"),
+        }
+        for code, (language, filename, label) in cases.items():
+            with self.subTest(locale=code):
+                target = "/cloud-cost-estimator/" + filename + "#estimator-title"
+                profile = f"/{code}/cloud-cost-estimator/"
+                directory_source = (ROOT / f"directory-{code}.html").read_text()
+                directory_meta = yaml.safe_load(directory_source.split("---")[1])
+                directory_html = directory.render(page=directory_meta, site={"data": {**DATA, "more_guides": more_guides}})
+                details = directory_html.split("<summary>" + category["title"][code] + " (", 1)[1].split("</details>", 1)[0]
+                self.assertEqual([link["href"] for link in Document(details).attrs("a")].index(target), 9)
+                self.assertEqual(directory_html.count(f'href="{target}"'), 1)
+                self.assertIn(f'href="{target}">{label}</a>', details)
+
+                finder_meta = yaml.safe_load((ROOT / f"projects-{code}.html").read_text().split("---")[1])
+                finder_html = finder.render(page=finder_meta, site={"data": DATA})
+                parsed = Links(finder_html)
+                self.assertEqual(len(parsed.projects), 479)
+                self.assertEqual(parsed.projects["p-cloud-cost-estimator"], (profile, language))
+                self.assertIn(profile + "#task-example", parsed.examples)
+                row = finder_html.split('id="p-cloud-cost-estimator"', 1)[1].split("</article>", 1)[0]
+                secondary = [link for link in Document(row).attrs("a") if link.get("class") == "standalone-guide"]
+                self.assertEqual(secondary, [{"class": "standalone-guide", "href": target, "hreflang": language}])
+                self.assertIn(f'hreflang="{language}">{label}</a>', row)
