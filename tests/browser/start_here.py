@@ -8018,12 +8018,16 @@ class StartHereBrowserTests(unittest.TestCase):
     def test_rented_equipment_site_change_keeps_local_release_and_report_links(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-return-guide-v2.js"
+        page.route(root + helper, lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
         for locale, (suffix, _) in LOCALES.items():
             name = f"field-visit-handoff-2026{suffix}.html"
             report = f"field-service-completion-pack-2026{suffix}.html"
             url = root + name
             sample = url + "#rented-equipment-site-change"
-            for path in (name, report):
+            custody = f"asset-return-verification-guide{suffix}.html"
+            for path in (name, report, custody):
                 page.route(root + path, lambda route, *, source=ROOT / path:
                            route.fulfill(path=source, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
@@ -8042,7 +8046,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section.locator("form,input,button")).to_have_count(0)
                     expect(page.locator('input[type="checkbox"]')).to_have_count(12)
                     self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
-                    find_checklist = section.get_by_role("link").first
+                    self.assertEqual(section.get_by_role("link").evaluate_all(
+                        "(links) => links.map((link) => link.getAttribute('href'))"
+                    ), ["#main", report + "#report", custody + "#split-custody"])
+                    find_checklist = section.locator('a[href="#main"]')
+                    expect(find_checklist).to_have_count(1)
                     expect(find_checklist).to_have_attribute("href", "#main")
                     page.keyboard.press("Tab")
                     expect(find_checklist).to_be_focused()
@@ -8056,7 +8064,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section).to_be_focused()
                     page.keyboard.press("Tab")
                     page.keyboard.press("Tab")
-                    find_report = section.get_by_role("link").last
+                    find_report = section.locator(f'a[href="{report}#report"]')
+                    expect(find_report).to_have_count(1)
                     expect(find_report).to_be_focused()
                     expect(find_report).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Enter")
@@ -8064,6 +8073,21 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#report")).to_be_focused()
                     expect(page.locator("#report-title")).to_be_in_viewport()
+
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(sample).status, 200)
+                    expect(section).to_be_focused()
+                    for _ in range(3):
+                        page.keyboard.press("Tab")
+                    find_custody = section.locator(f'a[href="{custody}#split-custody"]')
+                    expect(find_custody).to_have_count(1)
+                    expect(find_custody).to_have_attribute("hreflang", locale)
+                    expect(find_custody).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + custody + "#split-custody")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#split-custody")).to_be_focused()
+                    expect(page.locator("#split-custody-title")).to_be_in_viewport()
 
     def test_field_completion_rollback_example_returns_to_local_report(self):
         page = self.page
