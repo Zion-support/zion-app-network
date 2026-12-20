@@ -70,7 +70,7 @@
 "partner-marketplace":{"names":{"en":"AI Partner Marketplace","pt":"Mercado de Parceiros de IA","es":"Mercado de Socios de IA","fr":"Marketplace de Partenaires IA","de":"KI-Partneermarktplatz"},"groups":[],"root":true,"next":"zion-ai-agent-marketplace"},
 "zion-ai-agent-marketplace":{"names":{"en":"Agent Marketplace","pt":"Marketplace de Agentes","es":"Marketplace de agentes","fr":"Marketplace d'agents","de":"Agenten-Marktplatz"},"groups":[17],"next":"k8s-rightsizer-ai"},
 "k8s-rightsizer-ai":{"ref":[0,0],"groups":[0,5,35,57],"next":"terraform-cost-guard"},
-"terraform-cost-guard":{"ref":[0,1],"groups":[0,5,35,57],"next":"health-risk-screener"},
+"terraform-cost-guard":{"ref":[0,1],"groups":[0,5,35,57],"next":"health-risk-screener","standalone":{"en":{"url":"/terraform-cost-guard/cost-review.html#cost-example","name":"Terraform cost review guide (fictional example)","lang":"en"},"pt":{"url":"/terraform-cost-guard/cost-review-pt-br.html#cost-example","name":"Guia de revisão de custos do Terraform (exemplo fictício)","lang":"pt-BR"},"es":{"url":"/terraform-cost-guard/cost-review-es.html#cost-example","name":"Guía de revisión de costes de Terraform (ejemplo ficticio)","lang":"es"},"fr":{"url":"/terraform-cost-guard/cost-review-fr.html#cost-example","name":"Guide de revue des coûts Terraform (exemple fictif)","lang":"fr"},"de":{"url":"/terraform-cost-guard/cost-review-de.html#cost-example","name":"Leitfaden zur Terraform-Kostenprüfung (fiktives Beispiel)","lang":"de"}}},
 "health-risk-screener":{"ref":[0,2],"groups":[0,7,40],"next":"care-plan-generator"},
 "care-plan-generator":{"ref":[0,3],"groups":[0,7,40],"next":"remote-patient-monitoring-ai"},
 "remote-patient-monitoring-ai":{"ref":[0,4],"groups":[0,7,40],"next":"zion-ai-red-team"},
