@@ -748,6 +748,22 @@
         },
         {
           "label": {
+            "en": "Terraform cost review guide (fictional example)",
+            "pt": "Guia de revisão de custos do Terraform (exemplo fictício)",
+            "es": "Guía de revisión de costes de Terraform (ejemplo ficticio)",
+            "fr": "Guide de revue des coûts Terraform (exemple fictif)",
+            "de": "Leitfaden zur Terraform-Kostenprüfung (fiktives Beispiel)"
+          },
+          "href": {
+            "en": "/terraform-cost-guard/cost-review.html#cost-example",
+            "pt": "/terraform-cost-guard/cost-review-pt-br.html#cost-example",
+            "es": "/terraform-cost-guard/cost-review-es.html#cost-example",
+            "fr": "/terraform-cost-guard/cost-review-fr.html#cost-example",
+            "de": "/terraform-cost-guard/cost-review-de.html#cost-example"
+          }
+        },
+        {
+          "label": {
             "en": "Estimate monthly cloud costs (USD)",
             "pt": "Estimar o custo mensal de nuvem (USD)",
             "es": "Estimar el coste mensual de la nube (USD)",

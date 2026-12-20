@@ -8358,6 +8358,112 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
 
+    def test_directory_and_finder_open_the_localized_terraform_guide_preserving_english_app(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "finder_copy", "field_calculators", "project_map", "collection_index",
+                 "project_topics", "project_search_labels", "project_briefs", "guide-catalog-navigation",
+                 "more_guides", "practice_ui", "sectors")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        env = Environment()
+        directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
+        finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
+        page.route(root + "assets/project-finder.js?v=finder-standalone-navigation", lambda route: route.fulfill(
+            path=ROOT / "assets/project-finder.js", content_type="text/javascript; charset=utf-8"))
+        page.route(root + "assets/project-finder.css?v=search-focus-1", lambda route: route.fulfill(
+            path=ROOT / "assets/project-finder.css", content_type="text/css; charset=utf-8"))
+        group = next(g for g in data["more_guides"]["groups"] if g["title"]["en"] == "Pilots, costs and reporting")
+        slug = "terraform-cost-guard"
+        total = len(data["project_map"])
+        collection_ids = ("guide-blog-october-2026-app-network", "guide-data-quantum-devops-showcase",
+                          "batch64-sept27", "spotlight")
+        for lang, (suffix, _) in LOCALES.items():
+            code = lang[:2]
+            directory_file, finder_file = f"directory-{code}.html", f"projects-{code}.html"
+            directory, finder = root + directory_file, root + finder_file
+            target_path = f"/terraform-cost-guard/cost-review{suffix}.html"
+            target = target_path + "#cost-example"
+            for filename, template in ((directory_file, directory_layout), (finder_file, finder_layout)):
+                metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+                rendered = template.render(page=metadata, site={"data": data})
+                page.route(root + filename, lambda route, *, html=rendered: route.fulfill(
+                    body=html, content_type="text/html; charset=utf-8"))
+                if filename == finder_file:
+                    page.route(finder + "?local=1", lambda route, *, html=rendered: route.fulfill(
+                        body=html, content_type="text/html; charset=utf-8"))
+            # The native guide deploys independently. Its live language and fragment are checked after Pages.
+            page.route(ORIGIN + target_path, lambda route, *, lang=lang: route.fulfill(
+                body=f'<html lang="{lang}"><h2 id="cost-example" tabindex="-1">Fictional costs</h2></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1280, 800)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(directory + "#more-guides").status, 200)
+                    category = page.locator("#more-guides > details:not(.section-languages)").filter(
+                        has_text=group["title"][code])
+                    link = category.locator(f'a[href="{target}"]')
+                    expect(link).to_have_count(1)
+                    expect(link).not_to_be_visible()
+                    category.locator("summary").press("Enter")
+                    for entry in group["links"]:
+                        page.keyboard.press("Tab")
+                        expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
+                        if entry["href"][code] == target:
+                            break
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + target)
+                    expect(page.locator("#cost-example")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+
+                    anchor = "#p-" + slug
+                    self.assertEqual(page.goto(finder + anchor).status, 200)
+                    result = page.locator(anchor)
+                    expect(result).to_have_count(1)
+                    expect(result).to_be_focused()
+                    primary = result.locator("h2 a")
+                    expect(primary).to_have_attribute("href", "/terraform-cost-guard/")
+                    expect(primary).to_have_attribute("hreflang", "en")
+                    expect(result.locator(".tag")).to_have_text("EN")
+                    expect(result.locator(".tag")).to_have_attribute("lang", "en")
+                    expect(result.locator(".sample, a.scenario")).to_have_count(0)
+                    expect(page.locator("#search output")).to_contain_text(f"{total} / {total}")
+                    page.keyboard.press("Tab")
+                    expect(primary).to_be_focused()
+                    existing = result.locator(".context a:not(.standalone-guide)")
+                    expect(existing).to_have_count(len(collection_ids))
+                    for index, section in enumerate(collection_ids):
+                        page.keyboard.press("Tab")
+                        expect(existing.nth(index)).to_be_focused()
+                        expect(existing.nth(index)).to_have_attribute("href", GUIDE_ROOT + f"collections-{code}.html#{section}")
+                    guide = result.locator(".standalone-guide")
+                    expect(guide).to_have_count(1)
+                    page.keyboard.press("Tab")
+                    expect(guide).to_be_focused()
+                    expect(guide).to_be_in_viewport()
+                    expect(guide).to_have_attribute("hreflang", lang)
+                    expect(guide).to_have_attribute("href", target)
+                    expect(guide).to_have_text(data["project_map"][slug]["standalone"][code]["name"])
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + target)
+                    expect(page.locator("#cost-example")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+
+                    self.assertEqual(page.goto(finder + "?local=1#search").status, 200)
+                    expect(page.locator("#local")).to_be_checked()
+                    if lang == "en":
+                        expect(result).to_be_visible()
+                    else:
+                        expect(result).to_be_hidden()
+                    page.locator("#samples").check()
+                    expect(result).to_be_hidden()
+
+
     def test_directory_and_finder_open_the_localized_cloud_cost_estimator_by_keyboard(self):
         import json
         from liquid import Environment
