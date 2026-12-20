@@ -1844,6 +1844,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(main.get('id'), 'content')
                 self.assertEqual(main.get('tabindex'), '-1')
 
+    def test_equipment_warranty_cost_example_links_to_same_language_cost_evidence(self):
+        for lang, suffix in [('en', ''), ('pt-BR', '-pt-br'), ('es', '-es'), ('fr', '-fr'), ('de', '-de')]:
+            with self.subTest(lang=lang):
+                source = (ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8')
+                purchase = source.split('id="equipment-purchase-lot"', 1)[1].split('</section>', 1)[0]
+                example = purchase.split('<h3 id="warranty-repair-cost-example" tabindex="-1">', 1)[1]
+                self.assertEqual(source.count('id="warranty-repair-cost-example"'), 1)
+                destination = f'field-quote-readiness-2026{suffix}.html'
+                self.assertEqual(Page(example).find('a'), [{'href': destination + '#quote-cost-evidence-example',
+                                                          'hreflang': lang, 'data-warranty-cost-example': None}])
+                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                received = [section for section in target.find('section') if section.get('id') == 'quote-cost-evidence-example']
+                self.assertEqual(len(received), 1)
+                self.assertEqual(received[0].get('tabindex'), '-1')
+
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
             'en': ('', 'Skip to main content', 'Languages'),
