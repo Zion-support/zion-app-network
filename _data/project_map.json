@@ -108,7 +108,7 @@
 "water-usage-optimizer":{"ref":[4,3],"groups":[4,6],"next":"etl-pipeline-monitor"},
 "etl-pipeline-monitor":{"ref":[5,0],"groups":[5,54],"next":"metric-anomaly-alerter"},
 "metric-anomaly-alerter":{"ref":[5,1],"groups":[5,9,23,54],"next":"report-scheduler-ai"},
-"report-scheduler-ai":{"ref":[5,2],"groups":[5,38],"next":"zion-model-router"},
+"report-scheduler-ai":{"ref":[5,2],"groups":[5,38],"next":"zion-model-router","standalone":{"en":{"url":"/report-scheduler-ai/report-freshness.html#freshness-example","name":"Report freshness guide (fictional example)","lang":"en"},"pt":{"url":"/report-scheduler-ai/report-freshness-pt-br.html#freshness-example","name":"Guia de atualização de relatórios (exemplo fictício)","lang":"pt-BR"},"es":{"url":"/report-scheduler-ai/report-freshness-es.html#freshness-example","name":"Guía de vigencia de los informes (ejemplo ficticio)","lang":"es"},"fr":{"url":"/report-scheduler-ai/report-freshness-fr.html#freshness-example","name":"Guide sur l’actualité des données des rapports (exemple fictif)","lang":"fr"},"de":{"url":"/report-scheduler-ai/report-freshness-de.html#freshness-example","name":"Leitfaden zur Aktualität von Berichten (fiktives Beispiel)","lang":"de"}}},
 "zion-model-router":{"ref":[5,3],"groups":[5,7],"next":"zion-rag-eval-kit"},
 "zion-rag-eval-kit":{"ref":[5,4],"groups":[5,7],"next":"zion-ai-threat-modeler"},
 "zion-ai-threat-modeler":{"ref":[5,5],"groups":[5,7,48],"next":"ci-failure-doctor"},
