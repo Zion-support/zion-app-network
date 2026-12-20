@@ -59,6 +59,13 @@ class DirectoryCoverage(unittest.TestCase):
                         self.assertIn(f'/{lang}/{project["profile"]}/#task-example', page.links)
                         self.assertIn(f'id="{project["id"]}"', source)
                         self.assertIn(project['question'][lang], unescape(source))
+                        anchor = project["id"]
+                        self.assertEqual(source.count(f'id="{anchor}-title" lang="en"'), 1)
+                        self.assertEqual(source.count(f'id="{anchor}-example-label"'), 1)
+                        self.assertEqual(source.count(f'id="{anchor}-question"'), 1)
+                        self.assertIn(f'hreflang="{DATA["guide-ui"][lang]["lang"]}" '
+                                      f'aria-labelledby="{anchor}-example-label {anchor}-title" '
+                                      f'aria-describedby="{anchor}-question"', source)
                         link = BASE + sector['paths']['en'] + '#' + project['id']
                         self.assertIn(link, (ROOT / 'APPS_INDEX.md').read_text())
                     else:

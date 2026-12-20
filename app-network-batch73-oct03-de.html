@@ -24,7 +24,7 @@
 <nav class="modes" aria-label="Rechner für den Außendienst"><a href="/zion-app-network/app-network-batch67-sept27-de.html">Lieferverzug</a><a href="/zion-app-network/app-network-batch55-sept27-de.html">Schichtbesetzung</a><a href="/zion-app-network/app-network-batch73-oct03-de.html" aria-current="page">Bestand bis zur Lieferung</a><a href="/zion-app-network/app-network-batch59-sept27-de.html">Anlagenverfügbarkeit</a></nav>
 <section class="hero"><p class="eyebrow">Infrastruktur, Einkauf und Kontinuität</p>
 <h1>Reichen die Teile bis zum Nachschub?</h1><p class="lead">Verwenden Sie den Tagesbedarf und die vollen Tage bis zum nutzbaren Nachschub. Schließen Sie reservierte oder defekte Teile aus. Der verfügbare Bestand umfasst den Sicherheitsbestand.</p></section>
-<section class="workbench" id="calculator" aria-label="Rechner für den Außendienst">
+<section class="workbench" id="calculator" tabindex="-1" aria-label="Rechner für den Außendienst">
 <div class="sample"><h2>Praxisbeispiel</h2><p>Drei Teile pro Tag ergeben in fünf Tagen 15 Stück. Mit vier Teilen Reserve brauchen Sie 19. Bei 17 vorhandenen Teilen fehlen zwei. Versuchen Sie es mit vier Tagen Lieferzeit.</p></div>
 <div class="controls" hidden data-calculator="stock">
 <h2>Werte ändern</h2>
@@ -32,10 +32,14 @@
 <div class="reading"><output for="v0 v1 v2 v3" aria-label="Ergebnis" data-metric="Bedarf mit Reserve · {n}" data-zero="Der Restbestand entspricht der Reserve." data-positive="Über der Reserve · {d}" data-negative="Zur Sicherung der Reserve fehlen {d} Stück. Prüfen Sie den Liefertermin." data-error="Geben Sie ganze Zahlen von 0 bis 99.999 und höchstens 365 Liefertage ein." aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
 <button type="button">Beispiel zurücksetzen</button></div></div></section>
 <p class="scope">Die Berechnung erfolgt im Browser. Bestätigen Sie Leistungsumfang und Bestellung, bevor Sie das Team entsenden oder Teile bestellen.</p>
+<p class="scope">Eine beim Lieferanten reservierte Komponente zählt noch nicht zum nutzbaren Bestand. Gleichen Sie das gelieferte Teil vor der Bestandsaufnahme mit der freigegebenen Referenz ab. <a href="/zion-app-network/storage-maintenance-briefing-2026-de.html#spare-readiness" hreflang="de">Lesen, wie Sie das gelieferte Ersatzteil prüfen</a></p>
+<p class="scope">Dokumentieren Sie die bestätigte Menge, den Nachweis und die zuständige Person für die Prüfung der Restmenge. Bestellen Sie erst nach schriftlicher Kundenfreigabe und Vorliegen einer Bestellung des Kunden. <a href="/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-purchase-lot" hreflang="de" data-stock-request-example>Lesen Sie, wie Sie eine nur teilweise bestätigte Menge beim Lieferanten klären</a></p>
+<p class="scope"><a href="/zion-app-network/practice/costs-de.html#batch73-oct03" hreflang="de">Zurück zur Übungsfrage</a></p>
 <details class="answer"><summary>Die Lieferung dauert fünf Tage bei drei Stück Verbrauch pro Tag. Welcher Bestand reicht bis dahin?</summary><p>15 Stück ohne Sicherheitsreserve.</p></details>
-<section class="workbench" id="returns" aria-labelledby="returns-title">
+<section class="workbench" id="returns" tabindex="-1" aria-labelledby="returns-title">
 <div class="sample"><h2 id="returns-title">Rückgaben abgleichen</h2><p>Ein Messestand erhielt zehn Artikel. Acht kamen ins Lager zurück, zwei gingen mit Beleg an einen anderen Stand. Alle zehn sind erfasst, aber nur acht sind wieder im Lager. Ändern Sie die Zahl der Weitergaben auf eins und prüfen Sie das Ergebnis.</p>
-<p><a href="/zion-app-network/asset-return-verification-guide-de.html">Seriennummer prüfen</a></p></div>
+<p><a href="/zion-app-network/asset-return-verification-guide-de.html#rental-kit" hreflang="de">Zubehör des Mietsets prüfen</a></p>
+<p>Eine ausgeglichene Stückzahl dokumentiert den Standort der Artikel, nicht ihre Eignung zur Wiederverwendung. Prüfen Sie den Zustand und fehlendes Zubehör getrennt.</p></div>
 <div class="controls" hidden data-calculator="returns">
 <h2>Werte ändern</h2><div class="values"><label>Versandte Artikel<input type="number" id="r0" inputmode="numeric" required min="0" max="99999" step="1" value="10"></label><label>Zurück im Lager<input type="number" id="r1" inputmode="numeric" required min="0" max="99999" step="1" value="8"></label><label>Belegte Weitergaben<input type="number" id="r2" inputmode="numeric" required min="0" max="99999" step="1" value="2"></label></div>
 <div class="reading"><output for="r0 r1 r2" aria-label="Ergebnis" data-metric="Erfasste Artikel · {n}" data-zero="Alle Artikel sind erfasst. Prüfen Sie vor der Wiederverwendung den Zustand." data-positive="Im Register stehen {d} zu viel. Prüfen Sie die Einträge auf Duplikate." data-negative="Noch zu klären · {d}. Prüfen Sie die Belege, bevor Sie einen Verlust melden." data-error="Geben Sie ganze Zahlen von 0 bis 99.999 ein." aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>

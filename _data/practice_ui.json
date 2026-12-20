@@ -24,7 +24,17 @@
     "entrance": "",
     "discovery": "/en/discovery/#dq",
     "catalog": "/apps-network/",
-    "begin": "Start"
+    "begin": "Start",
+    "testNotRunReport": "See how to report a test that was not run",
+    "report": {"label":"Prepare the field service report","route":"field-service-completion-pack-2026.html"},
+    "noPhoto": "Document a no-photo restriction",
+    "compareChange": "Compare before-and-after evidence",
+    "compareCorrectResult": "Compare cost per correct result in an AI pilot",
+    "handoffOwner": "Follow who owns the next handoff check",
+    "stockReservations": "See how reservations affect available stock",
+    "stockCheckNote": "Keep incoming stock separate until it is received. If you time the stock check, record quantity discrepancies separately.",
+    "stockCheckReturn": "Return to the timed stock check",
+    "migrationMidnight": "See how a midnight visit changes the report"
   },
   "pt": {
     "heading": "Pratique por tema",
@@ -51,7 +61,17 @@
     "entrance": "home-pt.html",
     "discovery": "/discovery/#dq",
     "catalog": "/pt/apps-network/",
-    "begin": "Começar"
+    "begin": "Começar",
+    "testNotRunReport": "Veja como registrar um teste que não foi executado",
+    "report": {"label":"Preparar o relatório de campo","route":"field-service-completion-pack-2026-pt-br.html"},
+    "noPhoto": "Registre uma restrição de fotografia",
+    "compareChange": "Compare evidências de antes e depois",
+    "compareCorrectResult": "Compare o custo por acerto em um piloto de IA",
+    "handoffOwner": "Veja quem assume a próxima checagem na passagem de turno",
+    "stockReservations": "Veja como as reservas afetam o estoque disponível",
+    "stockCheckNote": "Separe as unidades ainda não recebidas. Se você cronometrar a conferência, registre à parte as divergências de quantidade.",
+    "stockCheckReturn": "Voltar ao exemplo de conferência cronometrada",
+    "migrationMidnight": "Veja como uma visita à meia-noite muda o relatório"
   },
   "es": {
     "heading": "Practica por tema",
@@ -78,7 +98,17 @@
     "entrance": "home-es.html",
     "discovery": "/es/discovery/#dq",
     "catalog": "/es/apps-network/",
-    "begin": "Empezar"
+    "begin": "Empezar",
+    "testNotRunReport": "Cómo documentar una prueba que no se realizó",
+    "report": {"label":"Preparar el informe de la intervención","route":"field-service-completion-pack-2026-es.html"},
+    "noPhoto": "Registra una restricción de fotografía",
+    "compareChange": "Compare las evidencias de antes y después",
+    "compareCorrectResult": "Compare el coste por acierto en un piloto de IA",
+    "handoffOwner": "Vea quién se hace cargo de la siguiente comprobación en el relevo",
+    "stockReservations": "Vea cómo afectan las reservas a las existencias disponibles",
+    "stockCheckNote": "Separa las unidades pendientes de recepción. Si cronometras la revisión, registra aparte las diferencias de cantidad.",
+    "stockCheckReturn": "Volver al ejemplo de revisión cronometrada",
+    "migrationMidnight": "Mira cómo una visita a medianoche cambia el informe"
   },
   "fr": {
     "heading": "S’entraîner par thème",
@@ -105,7 +135,17 @@
     "entrance": "home-fr.html",
     "discovery": "/fr/discovery/#dq",
     "catalog": "/fr/apps-network/",
-    "begin": "Commencer"
+    "begin": "Commencer",
+    "testNotRunReport": "Voir comment consigner un test non réalisé",
+    "report": {"label":"Préparer le compte rendu d’intervention","route":"field-service-completion-pack-2026-fr.html"},
+    "noPhoto": "Documenter une interdiction de photographier",
+    "compareChange": "Comparer les preuves avant et après",
+    "compareCorrectResult": "Comparer le coût par résultat correct dans un pilote d’IA",
+    "handoffOwner": "Voir qui prend en charge la prochaine vérification lors du relais",
+    "stockReservations": "Voir comment les réservations réduisent le stock disponible",
+    "stockCheckNote": "Mettez à part les unités qui n’ont pas encore été réceptionnées. Si vous chronométrez le contrôle, notez séparément les écarts de quantité.",
+    "stockCheckReturn": "Revenir au contrôle de stock chronométré",
+    "migrationMidnight": "Voir comment une visite à minuit change le rapport"
   },
   "de": {
     "heading": "Nach Thema üben",
@@ -132,6 +172,16 @@
     "entrance": "home-de.html",
     "discovery": "/de/discovery/#dq",
     "catalog": "/de/apps-network/",
-    "begin": "Starten"
+    "begin": "Starten",
+    "testNotRunReport": "So dokumentieren Sie eine nicht durchgeführte Prüfung",
+    "report": {"label":"Vor-Ort-Servicebericht vorbereiten","route":"field-service-completion-pack-2026-de.html"},
+    "noPhoto": "Ein Fotoverbot dokumentieren",
+    "compareChange": "Nachweise vor und nach der Änderung vergleichen",
+    "compareCorrectResult": "Kosten je korrektem Ergebnis in einem KI-Piloten vergleichen",
+    "handoffOwner": "Zuständigkeit für die nächste Prüfung bei der Schichtübergabe ansehen",
+    "stockReservations": "Prüfen, wie Reservierungen den verfügbaren Bestand verändern",
+    "stockCheckNote": "Erfassen Sie noch nicht eingegangene Einheiten getrennt. Wenn Sie die Prüfzeit messen, dokumentieren Sie Mengenabweichungen separat.",
+    "stockCheckReturn": "Zurück zum Beispiel mit gemessener Prüfzeit",
+    "migrationMidnight": "Sehen, wie ein Besuch um Mitternacht den Bericht verändert"
   }
 }

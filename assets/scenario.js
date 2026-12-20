@@ -11,6 +11,14 @@
   error.hidden = true;
   panel.append(error);
 
+  // Only carry the worked-example position between language editions.
+  function syncExampleLocale() {
+    const hash = location.hash === '#task-example' ? location.hash : '';
+    for (const link of document.querySelectorAll('nav.languages a[hreflang]')) {
+      link.hash = hash;
+    }
+  }
+
   function calculate([a, b, c, d, years]) {
     switch (form.dataset.model) {
       case 'compute': {
@@ -72,6 +80,9 @@
   form.addEventListener('input', () => render());
   form.addEventListener('reset', () => requestAnimationFrame(() => render()));
   window.addEventListener('pageshow', () => render());
+  window.addEventListener('hashchange', syncExampleLocale);
+  window.addEventListener('pageshow', syncExampleLocale);
+  syncExampleLocale();
   render();
   form.hidden = false;
 })();

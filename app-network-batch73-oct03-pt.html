@@ -24,7 +24,7 @@
 <nav class="modes" aria-label="Simuladores de atendimento em campo"><a href="/zion-app-network/app-network-batch67-sept27-pt.html">Atraso na entrega</a><a href="/zion-app-network/app-network-batch55-sept27-pt.html">Cobertura do turno</a><a href="/zion-app-network/app-network-batch73-oct03-pt.html" aria-current="page">Estoque até a entrega</a><a href="/zion-app-network/app-network-batch59-sept27-pt.html">Disponibilidade da linha</a></nav>
 <section class="hero"><p class="eyebrow">Infraestrutura, compras e continuidade</p>
 <h1>As peças duram até a reposição?</h1><p class="lead">Use o consumo médio diário e os dias inteiros até poder usar a nova remessa. Desconsidere peças reservadas ou danificadas. Inclua a reserva de segurança no saldo disponível.</p></section>
-<section class="workbench" id="calculator" aria-label="Simuladores de atendimento em campo">
+<section class="workbench" id="calculator" tabindex="-1" aria-label="Simuladores de atendimento em campo">
 <div class="sample"><h2>Exemplo prático</h2><p>Três peças por dia durante cinco dias consomem 15 unidades. Para manter quatro de reserva, são necessárias 19. Com 17 disponíveis, faltam duas. Teste uma entrega em quatro dias.</p></div>
 <div class="controls" hidden data-calculator="stock">
 <h2>Altere os valores</h2>
@@ -32,10 +32,14 @@
 <div class="reading"><output for="v0 v1 v2 v3" aria-label="Resultado" data-metric="Necessário com reserva · {n}" data-zero="Restará exatamente a reserva." data-positive="Saldo acima da reserva · {d}" data-negative="Para manter a reserva, faltam {d} un. Confira a data de entrega." data-error="Use números inteiros de 0 a 99.999 e prazo de até 365 dias." aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
 <button type="button">Restaurar exemplo</button></div></div></section>
 <p class="scope">O cálculo é feito neste navegador. Confirme o escopo e a ordem de compra antes de mobilizar a equipe ou encomendar peças.</p>
+<p class="scope">Uma peça reservada pelo fornecedor ainda não é estoque utilizável. Antes de contá-la, compare a peça recebida com a referência aprovada. <a href="/zion-app-network/storage-maintenance-briefing-2026-pt-br.html#spare-readiness" hreflang="pt-BR">Veja como conferir a peça recebida</a></p>
+<p class="scope">Registre a quantidade confirmada, a referência da evidência e quem vai verificar o saldo. Não encomende sem aprovação do cliente por escrito e ordem de compra. <a href="/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-purchase-lot" hreflang="pt-BR" data-stock-request-example>Veja como consultar o fornecedor quando só parte do lote está confirmada</a></p>
+<p class="scope"><a href="/zion-app-network/practice/costs-pt.html#batch73-oct03" hreflang="pt-BR">Voltar à pergunta do exercício</a></p>
 <details class="answer"><summary>A entrega leva cinco dias e o consumo é de três unidades por dia. Quanto cobre a espera?</summary><p>Quinze unidades, sem contar o estoque de segurança.</p></details>
-<section class="workbench" id="returns" aria-labelledby="returns-title">
+<section class="workbench" id="returns" tabindex="-1" aria-labelledby="returns-title">
 <div class="sample"><h2 id="returns-title">Conferência de devoluções</h2><p>Saíram dez itens para um estande. Oito voltaram ao depósito e dois foram transferidos para outro estande com comprovante. A conta fecha, mas só oito voltaram ao estoque. Mude as transferências para uma e veja o que falta conferir.</p>
-<p><a href="/zion-app-network/asset-return-verification-guide-pt-br.html">Conferir o número de série</a></p></div>
+<p><a href="/zion-app-network/asset-return-verification-guide-pt-br.html#rental-kit" hreflang="pt-BR">Conferir os acessórios do kit de locação</a></p>
+<p>Uma contagem que fecha registra onde estão os itens, não se eles estão prontos para reutilização. Confira separadamente o estado e os acessórios faltantes.</p></div>
 <div class="controls" hidden data-calculator="returns">
 <h2>Altere os valores</h2><div class="values"><label>Itens enviados<input type="number" id="r0" inputmode="numeric" required min="0" max="99999" step="1" value="10"></label><label>Devolvidos ao depósito<input type="number" id="r1" inputmode="numeric" required min="0" max="99999" step="1" value="8"></label><label>Transferências comprovadas<input type="number" id="r2" inputmode="numeric" required min="0" max="99999" step="1" value="2"></label></div>
 <div class="reading"><output for="r0 r1 r2" aria-label="Resultado" data-metric="Itens com destino registrado · {n}" data-zero="Todos os itens foram localizados. Confira o estado antes de reutilizá-los." data-positive="Há {d} a mais no registro. Procure lançamentos em duplicidade." data-negative="Falta localizar {d}. Confira os comprovantes antes de registrar uma perda." data-error="Use números inteiros de 0 a 99.999." aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>

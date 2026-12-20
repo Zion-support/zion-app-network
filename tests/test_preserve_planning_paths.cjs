@@ -7,12 +7,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
-const script = fs.readFileSync(path.join(root, 'assets/preserve-planning-paths.js'), 'utf8');
+const script = fs.readFileSync(path.join(root, 'assets/preserve-planning-paths-v2.js'), 'utf8');
 const suffixes = ['', '-pt-br', '-es', '-fr', '-de'];
 
 for (const suffix of suffixes) {
-  test(`Preserve the two supported guide sections from ${suffix || 'English'}`, () => {
+  test(`Preserve the three supported guide sections from ${suffix || 'English'}`, () => {
     const page = fs.readFileSync(path.join(root, `app/network-industry-planning${suffix}.html`), 'utf8');
+    assert.ok(page.includes('src="/zion-app-network/assets/preserve-planning-paths-v2.js"'));
+    assert.ok(!page.includes('src="/zion-app-network/assets/preserve-planning-paths.js"'));
     const nav = page.match(/<nav[^>]+data-preserve-planning-paths[^>]*>(.*?)<\/nav>/s)[1];
     const original = [...nav.matchAll(/<a href="([^"]+)"/g)].map((match) => match[1]);
     const getHrefs = () => links.map((link) => link.href);
@@ -28,7 +30,8 @@ for (const suffix of suffixes) {
       location: { hash: '#planning-paths' },
       addEventListener(name, handler) { handlers.set(name, handler); },
     };
-    const available = new Set(['planning-paths', 'browse-collections']);
+    assert.equal((page.match(/id="logistics-shift-handoff" tabindex="-1"/g) || []).length, 1);
+    const available = new Set(['planning-paths', 'browse-collections', 'logistics-shift-handoff']);
     vm.runInNewContext(script, {
       window,
       document: {
@@ -53,7 +56,17 @@ for (const suffix of suffixes) {
     handlers.get('pageshow')();
     assert.deepEqual(getHrefs(), original);
     available.add('browse-collections');
-    for (const hash of ['#practice', '#planning-paths-extra', '#browse-collections-extra', '#x%20y', '']) {
+    window.location.hash = '#logistics-shift-handoff';
+    handlers.get('hashchange')();
+    const handoff = original.map((href) => href + '#logistics-shift-handoff');
+    assert.deepEqual(getHrefs(), handoff);
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), handoff);
+    available.delete('logistics-shift-handoff');
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), original);
+    available.add('logistics-shift-handoff');
+    for (const hash of ['#practice', '#planning-paths-extra', '#browse-collections-extra', '#logistics-shift-handoff-extra', '#%6cogistics-shift-handoff', '#x%20y', '']) {
       window.location.hash = hash;
       handlers.get('hashchange')();
       assert.deepEqual(getHrefs(), original);
@@ -72,24 +85,65 @@ test('Does not register handlers without the opted-in guide section', () => {
 });
 
 const fieldGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments.js'), 'utf8');
+const multiSectionGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments-v2.js'), 'utf8');
+const pilotSections = ['discovery-scope-example', 'pilot-acceptance-example', 'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title'];
+const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot'];
+const handoffSections = [
+  'sample-handoff', 'rack-access-evidence', 'scope-change-example',
+  'scope-change-title', 'scope-change-message',
+];
 const fieldGuideCases = [
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
-  ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-example'],
+  ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-title'],
+  ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
+  ['app-network-ai-voice-omnichannel-2026', 'transcript-review', '#support-handoff'],
+  ['field-documentation-readiness', 'report-handoff-example', '#preparar'],
+  ['app-network-batch80-oct05', 'documents', '#practice'],
+  ['app-network-ai-data-analytics-2026', 'metric-coverage', '#sample-coverage'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
-  for (const sourceSuffix of suffixes) {
+  const isVoice = family === 'app-network-ai-voice-omnichannel-2026';
+  const isAnalytics = family === 'app-network-ai-data-analytics-2026';
+  const familySuffixes = isVoice || isAnalytics ? suffixes.map((s) => s === '-pt-br' ? '-pt' : s) : suffixes;
+  for (const sourceSuffix of familySuffixes) {
     test(`Preserve ${section} across every language from ${sourceSuffix || 'English'}`, () => {
       const file = `${family}${sourceSuffix}.html`;
       const page = fs.readFileSync(path.join(root, file), 'utf8');
       const nav = page.match(new RegExp(`<nav\\s[^>]*\\bdata-field-guide-fragment="${section}"[^>]*>(.*?)</nav>`, 's'))[1];
       const original = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
       assert.equal(original.length, 5);
-      assert.deepEqual(original.map((href) => href.split('/').pop()), suffixes.map((s) => `${family}${s}.html`));
+      assert.deepEqual(original.map((href) => href.split('/').pop()), familySuffixes.map((s) => `${family}${s}.html`));
       assert.ok(original.every((href) => !href.includes('#')));
-      assert.ok(page.includes('src="/zion-app-network/assets/preserve-field-guide-fragments.js" defer'));
-      assert.ok(page.includes(`id="${section}" tabindex="-1"`));
+      const isPilot = family === 'app-to-pilot-paths-2026';
+      const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
+      const isSre = family === 'app-network-batch57-sept27';
+      const isFieldDoc = family === 'field-documentation-readiness';
+      const isLegal = family === 'app-network-batch80-oct05';
+      const scriptName = isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
+        : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
+        : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-timestamp-example'
+        : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
+        : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
+        : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
+        : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=scope-change-fragments';
+      const helpers = [...page.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag)
+        .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
+      assert.equal(helpers.length, 1);
+      assert.match(helpers[0], /\sdefer(?=\s|>)/);
+      const sections = isAnalytics ? ['metric-coverage']
+        : isLegal ? ['documents', 'review-status']
+        : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example']
+        : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
+        : isSre ? ['controlled-change', 'incident-evidence']
+        : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
+      const available = new Set(sections);
+      for (const id of available) {
+        const targets = page.match(new RegExp(`<[a-z][^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
+        assert.equal(targets.length, 1, `unique target: ${id}`);
+        assert.match(targets[0], /\stabindex="-1"(?=\s|>)/, `focusable target: ${id}`);
+      }
       const makeLink = (href) => ({
         href,
         getAttribute(name) { assert.equal(name, 'href'); return this.href; },
@@ -110,7 +164,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         location: { hash: '#' + section, origin, href: `${origin}/zion-app-network/${file}#${section}` },
         addEventListener(name, fn) { handlers.set(name, fn); },
       };
-      vm.runInNewContext(fieldGuideScript, {
+      vm.runInNewContext(multiSectionGuideScript, {
         URL, window,
         document: {
           querySelector(sel) {
@@ -120,7 +174,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
               querySelectorAll(sel) { assert.equal(sel, 'a[lang][href]'); return [...links, ...decoys]; },
             };
           },
-          getElementById(id) { return id === section ? {} : null; },
+          getElementById(id) { return available.has(id) ? {} : null; },
         },
       });
       const getHrefs = () => links.map((link) => link.href);
@@ -136,6 +190,29 @@ for (const [family, section, unknown] of fieldGuideCases) {
       window.location.hash = '#' + section;
       handlers.get('hashchange')();
       assert.deepEqual(getHrefs(), anchored);
+      {
+        for (const id of sections) {
+          window.location.hash = '#' + id;
+          handlers.get('hashchange')();
+          handlers.get('pageshow')();
+          assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
+        }
+        const missing = isAnalytics ? 'metric-coverage'
+          : isLegal ? 'review-status'
+          : isFieldDoc ? 'report-handoff-example'
+          : isVoice ? 'transcript-review'
+          : isSre ? 'incident-evidence'
+          : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
+        const missingSections = isVoice ? [missing, ...sections.slice(1)]
+          : isFieldDoc ? [missing, 'timestamp-reconciliation-example'] : [missing];
+        for (const id of missingSections) {
+          window.location.hash = '#' + id;
+          available.delete(id);
+          handlers.get('pageshow')();
+          assert.deepEqual(getHrefs(), original);
+          available.add(id);
+        }
+      }
       assert.deepEqual(decoys.map((link) => link.href), decoyHrefs);
     });
   }
@@ -148,5 +225,150 @@ test('Does not handle an unapproved field guide section', () => {
       getElementById() { assert.fail('unexpected fragment lookup'); },
     },
     window: { addEventListener() { assert.fail('unexpected handler'); } },
+  });
+});
+
+const returnGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-return-guide-v2.js'), 'utf8');
+
+for (const suffix of suffixes) {
+  test(`Return guide language links retain only known sections from ${suffix || 'English'}`, () => {
+    const page = fs.readFileSync(path.join(root, `asset-return-verification-guide${suffix}.html`), 'utf8');
+    const nav = page.match(/<nav[^>]+data-preserve-return-guide[^>]*>(.*?)<\/nav>/s)[1];
+    const original = [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(original, suffixes.map((s) => `/zion-app-network/asset-return-verification-guide${s}.html`));
+    assert.ok(page.includes('src="/zion-app-network/assets/preserve-return-guide-v2.js"'));
+    const validSections = new Set(['rental-kit', 'verify-return', 'split-custody']);
+    assert.ok([...validSections].every((section) => page.includes(`id="${section}"`)));
+    const makeLink = (href) => ({
+      href,
+      getAttribute() { return this.href; },
+      setAttribute(name, value) { assert.equal(name, 'href'); this.href = value; },
+    });
+    const links = original.map(makeLink);
+    const decoy = makeLink(original[0] + '?foreign=1');
+    const handlers = new Map();
+    const window = {
+      location: { hash: '#rental-kit', search: '?private-example=1' },
+      addEventListener(name, handler) { handlers.set(name, handler); },
+    };
+    vm.runInNewContext(returnGuideScript, {
+      window,
+      document: {
+        querySelector(sel) {
+          assert.equal(sel, 'nav[data-preserve-return-guide]');
+          return { querySelectorAll() { return [...links, decoy]; } };
+        },
+        getElementById(id) { return validSections.has(id) ? {} : null; },
+      },
+    });
+    const check = (hash) => {
+      assert.deepEqual(links.map((link) => link.href), original.map((href) => href + hash));
+      assert.equal(decoy.href, original[0] + '?foreign=1');
+    };
+    check('#rental-kit');
+    window.location.hash = '#verify-return';
+    handlers.get('hashchange')();
+    check('#verify-return');
+    handlers.get('pageshow')();
+    check('#verify-return');
+    validSections.delete('verify-return');
+    handlers.get('pageshow')();
+    check('');
+    window.location.hash = '#split-custody';
+    handlers.get('hashchange')();
+    check('#split-custody');
+    handlers.get('pageshow')();
+    check('#split-custody');
+    validSections.delete('split-custody');
+    handlers.get('pageshow')();
+    check('');
+    for (const hash of ['', '#main', '#practice', '#rental-kit-other', '#split-custody-extra', '#%72ental-kit']) {
+      window.location.hash = hash;
+      handlers.get('hashchange')();
+      check('');
+    }
+  });
+}
+
+test('Return guide enhancement exits without touching non-opted-in pages', () => {
+  vm.runInNewContext(returnGuideScript, {
+    document: { querySelector() { return null; } },
+    window: { addEventListener() { assert.fail('unexpected handler'); } },
+  });
+});
+
+
+const readerScript = fs.readFileSync(path.join(root, 'assets/preserve-reader-sections-v1.js'), 'utf8');
+const readerLayout = fs.readFileSync(path.join(root, '_layouts/collection_reader.html'), 'utf8');
+const readerLocales = ['en', 'pt', 'es', 'fr', 'de'];
+const readerSlug = 'batch48-sept26.html';
+const readerHref = (locale) => '/zion-app-network/read/' + locale + '/' + readerSlug;
+
+for (const locale of readerLocales) {
+  test(`Reader ${locale} preserves example and project sections only`, () => {
+    const page = fs.readFileSync(path.join(root, 'read', locale, readerSlug), 'utf8');
+    assert.ok(page.includes(`layout: collection_reader\nlocale: ${locale}\nentry_key: batch48-sept26`));
+    assert.ok(readerLayout.includes('src="{{ base }}assets/preserve-reader-sections-v1.js?v=scroll-section-1"'));
+    const nav = readerLayout.split(' data-preserve-reader-sections', 2)[1].split('</nav>', 1)[0];
+    assert.ok(nav.includes('href="{{ base }}read/{{ c }}/{{ row.id }}.html"'));
+    assert.ok(readerLayout.includes('<link rel="canonical" href="{{ url }}">'));
+    const valid = new Set(['example', 'projects']);
+    for (const id of valid) assert.ok(readerLayout.includes(`id="${id}" tabindex="-1"`));
+    const makeLink = (href) => ({
+      href,
+      getAttribute(name) { assert.equal(name, 'href'); return this.href; },
+      setAttribute(name, next) { assert.equal(name, 'href'); this.href = next; },
+    });
+    const links = readerLocales.map((code) => makeLink(readerHref(code)));
+    const extras = [
+      makeLink('https://example.org' + readerHref('en')),
+      makeLink(readerHref('fr') + '?other=1'),
+      makeLink(readerHref('es') + '#existing'),
+      makeLink('/zion-app-network/read/pt/batch51-sept26.html'),
+    ];
+    const untouched = extras.map((link) => link.href);
+    const handlers = new Map();
+    const window = {
+      location: { hash: '#example', pathname: readerHref(locale), search: '?private=1' },
+      addEventListener(name, fn) { handlers.set(name, fn); },
+    };
+    vm.runInNewContext(readerScript, {
+      window,
+      document: {
+        querySelector(query) {
+          assert.equal(query, 'nav[data-preserve-reader-sections]');
+          return { querySelectorAll(query) {
+            assert.equal(query, 'a[hreflang][href]');
+            return [...links, ...extras];
+          } };
+        },
+        getElementById(id) { return valid.has(id) ? {} : null; },
+      },
+    });
+    const check = (expected) => {
+      assert.deepEqual(links.map((link) => link.href), readerLocales.map((code) => readerHref(code) + expected));
+      assert.deepEqual(extras.map((link) => link.href), untouched);
+    };
+    check('#example');
+    handlers.get('pageshow')();
+    check('#example');
+    window.location.hash = '#projects';
+    handlers.get('hashchange')();
+    check('#projects');
+    valid.delete('projects');
+    handlers.get('pageshow')();
+    check('');
+    for (const hash of ['', '#main', '#example-title', '#%65xample', '#projects-more']) {
+      window.location.hash = hash;
+      handlers.get('hashchange')();
+      check('');
+    }
+  });
+}
+
+test('Reader enhancement exits without touching unrelated routes', () => {
+  vm.runInNewContext(readerScript, {
+    document: { querySelector() { return {}; } },
+    window: { location: { pathname: '/pt/discovery/' }, addEventListener() { assert.fail('unexpected handler'); } },
   });
 });

@@ -16,6 +16,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08.html#stock-availability-card",
+            "label": "Return to the stock availability card"
+          },
           "title": "Hold mismatched returns for review",
           "intro": "Keep the device out of available stock while the assigned reviewer checks the return order and device identification. Record the reason for the hold and the reviewer’s decision.",
           "resources": [
@@ -111,6 +115,85 @@
               "description": "Use AI Form Builder’s planning guide to separate quantities issued and returned, record the evidence and assign the missing item to a reviewer.",
               "href": "/zion-app-network/form-builder-planning-guide.html#return-intake",
               "linkLabel": "Open the rental return form example"
+            },
+            {
+              "name": "Reconcile return quantities",
+              "description": "Use a separate fictional example to compare items sent out, returns to the warehouse, and documented transfers.",
+              "href": "/zion-app-network/app-network-batch73-oct03.html#returns",
+              "linkLabel": "Open the returns calculator"
+            },
+            {
+              "name": "Review the original rental decision",
+              "description": "Before booking a future rental, confirm the compatible equipment, dates and who owns the return in writing.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-availability-example",
+              "linkLabel": "Return to the repair, rental and purchase comparison"
+            }
+          ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Split custody: close each item on its own evidence",
+          "intro": "Fictional example: one return order covers two items carried separately. Match each receipt to its item; a pickup arrangement does not prove receipt.",
+          "table": {
+            "caption": "Two items, two independent receipts",
+            "columns": [
+              "Return line",
+              "Evidence available",
+              "Status to record"
+            ],
+            "rows": [
+              [
+                "Item A",
+                "Receipt RA-01 identifies item A and confirms it was received by the authorized recipient.",
+                "Close item A only."
+              ],
+              [
+                "Item B",
+                "Pickup was arranged. No receipt confirms delivery to the authorized recipient.",
+                "Keep item B open. Ask for its own receipt once received."
+              ],
+              [
+                "Later update for item B",
+                "Tracking says “delivered to reception”, but does not identify item B or the authorized recipient.",
+                "Keep the tracking event as transport evidence. Ask for a receipt naming B and the authorized recipient; leave B open until it is verified."
+              ],
+              [
+                "Return order",
+                "The receipt for A does not cover B.",
+                "Keep the order open until B has its own verified evidence."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Check how to document the evidence",
+              "description": "Keep using the existing evidence workflow; do not copy the receipt for one item to the other.",
+              "href": "/zion-app-network/asset-return-verification-guide.html#verify-return",
+              "linkLabel": "Review the evidence steps",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+                "label": "Use the written request for missing evidence"
+              }
+            },
+            {
+              "name": "Record the receipt and the remaining exception",
+              "description": "In the existing completion report, record the receipt reference for A and the person responsible for checking B. Leave B and the order open.",
+              "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
+              "linkLabel": "Return to the completion report",
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/datacenter-service-request-guide-2026.html#review-handoff",
+                  "label": "See what to record for a physical server move"
+                },
+                {
+                  "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-destination-example",
+                  "label": "Compare pickup and destination evidence"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/#rma-example",
+                  "label": "See why delivery is not vendor acceptance (RMA)"
+                }
+              ]
             }
           ]
         }
@@ -147,6 +230,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08-pt.html#stock-availability-card",
+            "label": "Voltar ao cartão sobre disponibilidade de estoque"
+          },
           "title": "Mantenha devoluções divergentes em revisão",
           "intro": "Mantenha o equipamento indisponível enquanto o responsável confere a ordem de devolução e a identificação do ativo. Registre o motivo do bloqueio e a decisão tomada.",
           "resources": [
@@ -242,6 +329,85 @@
               "description": "Use o guia do AI Form Builder para separar as quantidades retiradas e devolvidas, registrar a evidência e atribuir a pendência a um responsável.",
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#return-intake",
               "linkLabel": "Abrir o exemplo de ficha de devolução"
+            },
+            {
+              "name": "Concilie as quantidades da devolução",
+              "description": "Use outro exemplo fictício para comparar os itens enviados, as devoluções ao depósito e as transferências comprovadas.",
+              "href": "/zion-app-network/app-network-batch73-oct03-pt.html#returns",
+              "linkLabel": "Abrir o simulador de devoluções"
+            },
+            {
+              "name": "Revise a decisão de locar",
+              "description": "Antes de reservar uma próxima locação, confirme por escrito o equipamento compatível, as datas e quem ficará responsável pela devolução.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
+              "linkLabel": "Voltar à comparação entre reparo, locação e compra"
+            }
+          ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Custódia dividida: encerre cada item com sua própria evidência",
+          "intro": "Exemplo fictício: uma ordem de devolução cobre dois itens transportados separadamente. Confira a qual item pertence cada recibo; combinar a retirada não comprova o recebimento.",
+          "table": {
+            "caption": "Dois itens, dois comprovantes independentes",
+            "columns": [
+              "Linha da devolução",
+              "Evidência disponível",
+              "Status a registrar"
+            ],
+            "rows": [
+              [
+                "Item A",
+                "O recibo RA-01 identifica o item A e confirma o recebimento pelo destinatário autorizado.",
+                "Encerre apenas o item A."
+              ],
+              [
+                "Item B",
+                "A retirada foi combinada. Nenhum recibo comprova a entrega ao destinatário autorizado.",
+                "Mantenha o item B em aberto. Peça o recibo próprio quando o item for recebido."
+              ],
+              [
+                "Atualização posterior do item B",
+                "O rastreio indica “entregue na recepção”, mas não identifica o item B nem quem estava autorizado a recebê-lo.",
+                "Guarde o rastreio como evidência do transporte. Peça um comprovante que identifique B e o destinatário autorizado; mantenha B em aberto até conferir."
+              ],
+              [
+                "Ordem de devolução",
+                "O recibo de A não cobre B.",
+                "Mantenha a ordem em aberto até verificar a evidência própria de B."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Confira como documentar as evidências",
+              "description": "Use o fluxo de evidências existente. Não reutilize o recibo de um item para o outro.",
+              "href": "/zion-app-network/asset-return-verification-guide-pt-br.html#verify-return",
+              "linkLabel": "Revisar as etapas de comprovação",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+                "label": "Usar o modelo de pedido escrito de evidência"
+              }
+            },
+            {
+              "name": "Registre o recibo e a pendência separadamente",
+              "description": "No laudo de conclusão existente, registre a referência do recibo de A e quem vai conferir B. Mantenha B e a ordem em aberto.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "linkLabel": "Voltar ao modelo de laudo",
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#review-handoff",
+                  "label": "Veja o que registrar numa mudança física de servidor"
+                },
+                {
+                  "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-destination-example",
+                  "label": "Comparar as evidências de coleta e destino"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/index-pt-br.html#rma-example",
+                  "label": "Veja por que entrega não é aceite do fornecedor (RMA)"
+                }
+              ]
             }
           ]
         }
@@ -278,6 +444,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08-es.html#stock-availability-card",
+            "label": "Volver a la tarjeta sobre disponibilidad de existencias"
+          },
           "title": "Bloquea las devoluciones con discrepancias",
           "intro": "Mantén el equipo fuera del inventario disponible mientras la persona responsable verifica la orden de devolución y la identificación del activo. Documenta el motivo del bloqueo y su decisión.",
           "resources": [
@@ -373,6 +543,85 @@
               "description": "Usa la guía de AI Form Builder para separar las cantidades entregadas y devueltas, registrar la evidencia y asignar la incidencia a una persona responsable.",
               "href": "/zion-app-network/form-builder-planning-guide-es.html#return-intake",
               "linkLabel": "Abrir el ejemplo de ficha de devolución"
+            },
+            {
+              "name": "Cuadra las cantidades de la devolución",
+              "description": "Usa otro ejemplo ficticio para comparar los artículos enviados, las devoluciones al almacén y los traslados documentados.",
+              "href": "/zion-app-network/app-network-batch73-oct03-es.html#returns",
+              "linkLabel": "Abrir el simulador de devoluciones"
+            },
+            {
+              "name": "Revisa la decisión de alquilar",
+              "description": "Antes de reservar otro alquiler, confirma por escrito el equipo compatible, las fechas y quién se hará cargo de la devolución.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-availability-example",
+              "linkLabel": "Volver a la comparación entre reparación, alquiler y compra"
+            }
+          ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Custodia separada: cierra cada artículo con su propia evidencia",
+          "intro": "Ejemplo ficticio: una orden de devolución incluye dos artículos que se transportan por separado. Vincula cada recibo con su artículo; acordar la recogida no demuestra la recepción.",
+          "table": {
+            "caption": "Dos artículos, dos comprobantes independientes",
+            "columns": [
+              "Línea de devolución",
+              "Evidencia disponible",
+              "Estado que se debe registrar"
+            ],
+            "rows": [
+              [
+                "Artículo A",
+                "El recibo RA-01 identifica el artículo A y confirma que lo recibió el destinatario autorizado.",
+                "Cierra solo la línea del artículo A."
+              ],
+              [
+                "Artículo B",
+                "Se acordó la recogida. Ningún recibo confirma la entrega al destinatario autorizado.",
+                "Deja abierta la línea B. Solicita su propio recibo cuando se confirme la recepción."
+              ],
+              [
+                "Actualización posterior del artículo B",
+                "El seguimiento indica «entregado en recepción», pero no identifica el artículo B ni a la persona autorizada para recibirlo.",
+                "Conserva el seguimiento como prueba de transporte. Pide un comprobante que identifique B y a la persona autorizada; deja B abierto hasta verificarlo."
+              ],
+              [
+                "Orden de devolución",
+                "El recibo de A no cubre B.",
+                "Mantén abierta la orden hasta verificar el comprobante propio de B."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Consulta cómo documentar la evidencia",
+              "description": "Usa el proceso de verificación existente; no reutilices el recibo de un artículo para el otro.",
+              "href": "/zion-app-network/asset-return-verification-guide-es.html#verify-return",
+              "linkLabel": "Revisar los pasos de verificación",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+                "label": "Usar el modelo de solicitud escrita de evidencia"
+              }
+            },
+            {
+              "name": "Registra el recibo y lo que queda pendiente",
+              "description": "En el informe de finalización existente, registra la referencia del recibo de A y quién comprobará B. Deja abiertos B y la orden.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "linkLabel": "Volver al informe de finalización",
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#review-handoff",
+                  "label": "Vea qué registrar en un traslado físico de servidor"
+                },
+                {
+                  "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-destination-example",
+                  "label": "Comparar las pruebas de recogida y destino"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/index-es.html#rma-example",
+                  "label": "Por qué la entrega no equivale a la aceptación del proveedor (RMA)"
+                }
+              ]
             }
           ]
         }
@@ -409,6 +658,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08-fr.html#stock-availability-card",
+            "label": "Revenir à la fiche sur la disponibilité du stock"
+          },
           "title": "Bloquer les retours présentant un écart",
           "intro": "Gardez l’appareil hors du stock disponible pendant que le responsable vérifie l’ordre de retour et l’identité de l’actif. Consignez le motif du blocage et la décision prise.",
           "resources": [
@@ -504,6 +757,85 @@
               "description": "Le guide d’AI Form Builder explique comment distinguer les quantités remises et rendues, consigner le justificatif et attribuer le suivi du câble manquant.",
               "href": "/zion-app-network/form-builder-planning-guide-fr.html#return-intake",
               "linkLabel": "Ouvrir l’exemple de fiche de retour"
+            },
+            {
+              "name": "Rapprocher les quantités retournées",
+              "description": "À partir d’un autre exemple fictif, comparez les articles expédiés, ceux revenus à l’entrepôt et les transferts justifiés.",
+              "href": "/zion-app-network/app-network-batch73-oct03-fr.html#returns",
+              "linkLabel": "Ouvrir le simulateur de retours"
+            },
+            {
+              "name": "Revoyez la décision de louer",
+              "description": "Avant de réserver une autre location, confirmez par écrit le matériel compatible, les dates et la personne responsable du retour.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-availability-example",
+              "linkLabel": "Revenir à la comparaison entre réparation, location et achat"
+            }
+          ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Garde séparée : clôturer chaque article sur son propre justificatif",
+          "intro": "Exemple fictif : un ordre de retour couvre deux articles transportés séparément. Rattachez chaque reçu à son article ; convenir d’un enlèvement ne prouve pas la réception.",
+          "table": {
+            "caption": "Deux articles, deux justificatifs indépendants",
+            "columns": [
+              "Ligne de retour",
+              "Justificatif disponible",
+              "Statut à consigner"
+            ],
+            "rows": [
+              [
+                "Article A",
+                "Le reçu RA-01 identifie l’article A et confirme sa réception par le destinataire autorisé.",
+                "Clôturez uniquement la ligne A."
+              ],
+              [
+                "Article B",
+                "L’enlèvement a été convenu. Aucun reçu ne confirme la livraison au destinataire autorisé.",
+                "Laissez la ligne B ouverte. Demandez son propre reçu après réception."
+              ],
+              [
+                "Mise à jour ultérieure pour l’article B",
+                "Le suivi indique « livré à l’accueil », mais n’identifie ni l’article B ni la personne habilitée à le recevoir.",
+                "Conservez le suivi comme preuve de transport. Demandez un récépissé identifiant B et la personne habilitée ; laissez B en attente jusqu’à vérification."
+              ],
+              [
+                "Ordre de retour",
+                "Le reçu de A ne couvre pas B.",
+                "Laissez l’ordre ouvert jusqu’à la vérification du justificatif propre à B."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Consulter les étapes de vérification",
+              "description": "Utilisez le processus de vérification existant. N’attribuez pas le reçu d’un article à l’autre.",
+              "href": "/zion-app-network/asset-return-verification-guide-fr.html#verify-return",
+              "linkLabel": "Revoir les étapes de vérification",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+                "label": "Utiliser le modèle de demande écrite de justificatif"
+              }
+            },
+            {
+              "name": "Consigner le reçu et le point en attente séparément",
+              "description": "Dans le compte rendu existant, consignez la référence du reçu de A et la personne chargée de vérifier B. Laissez B et l’ordre ouverts.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "linkLabel": "Revenir au compte rendu de fin d’intervention",
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#review-handoff",
+                  "label": "Voir quoi consigner lors du déplacement physique d’un serveur"
+                },
+                {
+                  "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-destination-example",
+                  "label": "Comparer les justificatifs d’enlèvement et de destination"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/index-fr.html#rma-example",
+                  "label": "Pourquoi la livraison ne vaut pas acceptation du fournisseur (RMA)"
+                }
+              ]
             }
           ]
         }
@@ -540,6 +872,10 @@
       "sections": [
         {
           "id": "verify-return",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-batch99-oct08-de.html#stock-availability-card",
+            "label": "Zurück zur Karte zur Bestandsverfügbarkeit"
+          },
           "title": "Rückgaben bei Abweichungen sperren",
           "intro": "Halten Sie das Gerät aus dem verfügbaren Bestand heraus, während die zuständige Person den Rückgabeauftrag und die Geräteidentität prüft. Dokumentieren Sie den Grund der Sperre und die Entscheidung.",
           "resources": [
@@ -635,6 +971,85 @@
               "description": "Mit dem Leitfaden zum AI Form Builder können Sie Ausgabe- und Rückgabemengen getrennt erfassen, Belege zuordnen und eine zuständige Person für das fehlende Kabel festlegen.",
               "href": "/zion-app-network/form-builder-planning-guide-de.html#return-intake",
               "linkLabel": "Beispiel für das Rückgabeformular öffnen"
+            },
+            {
+              "name": "Rückgabemengen abgleichen",
+              "description": "Vergleichen Sie in einem weiteren fiktiven Beispiel die ausgegebenen Artikel, die Rückgaben ins Lager und die belegten Umlagerungen.",
+              "href": "/zion-app-network/app-network-batch73-oct03-de.html#returns",
+              "linkLabel": "Rückgaberechner öffnen"
+            },
+            {
+              "name": "Entscheidung zur Miete prüfen",
+              "description": "Bestätigen Sie vor einer weiteren Reservierung schriftlich das kompatible Gerät, die Termine und die Zuständigkeit für die Rückgabe.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
+              "linkLabel": "Zum Vergleich von Reparatur, Miete und Kauf zurückkehren"
+            }
+          ]
+        },
+        {
+          "id": "split-custody",
+          "title": "Getrennte Übergaben: jede Position nur mit eigenem Nachweis abschließen",
+          "intro": "Fiktives Beispiel: Ein Rückgabeauftrag umfasst zwei Gegenstände, die getrennt transportiert werden. Ordnen Sie jeden Beleg dem richtigen Gegenstand zu. Eine vereinbarte Abholung belegt keinen Empfang.",
+          "table": {
+            "caption": "Zwei Gegenstände, zwei unabhängige Empfangsbelege",
+            "columns": [
+              "Rückgabeposition",
+              "Verfügbarer Nachweis",
+              "Zu erfassender Status"
+            ],
+            "rows": [
+              [
+                "Position A",
+                "Empfangsbeleg RA-01 bezeichnet Position A und bestätigt deren Erhalt durch die berechtigte Empfangsstelle.",
+                "Schließen Sie nur Position A ab."
+              ],
+              [
+                "Position B",
+                "Die Abholung wurde vereinbart. Kein Beleg bestätigt die Zustellung an die berechtigte Empfangsstelle.",
+                "Lassen Sie Position B offen. Fordern Sie nach dem Empfang einen eigenen Beleg an."
+              ],
+              [
+                "Spätere Meldung zu Artikel B",
+                "Laut Sendungsverfolgung „am Empfang zugestellt“. Weder Artikel B noch die empfangsberechtigte Person ist genannt.",
+                "Bewahren Sie die Meldung als Transportnachweis auf. Fordern Sie einen Beleg an, der B und die empfangsberechtigte Person ausweist. Lassen Sie B bis zur Prüfung offen."
+              ],
+              [
+                "Rückgabeauftrag",
+                "Der Beleg für A deckt B nicht ab.",
+                "Lassen Sie den Auftrag offen, bis der eigene Empfangsnachweis für B geprüft ist."
+              ]
+            ]
+          },
+          "resources": [
+            {
+              "name": "Schritte zur Nachweisprüfung ansehen",
+              "description": "Nutzen Sie den bestehenden Prüfablauf. Verwenden Sie den Beleg einer Position nicht für die andere.",
+              "href": "/zion-app-network/asset-return-verification-guide-de.html#verify-return",
+              "linkLabel": "Schritte zur Nachweisprüfung öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+                "label": "Vorlage für die schriftliche Nachweisanfrage nutzen"
+              }
+            },
+            {
+              "name": "Empfangsbeleg und offene Position getrennt erfassen",
+              "description": "Halten Sie im bestehenden Abschlussbericht die Belegreferenz für A fest und wer B prüft. Lassen Sie B und den Auftrag offen.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "linkLabel": "Zum Abschlussbericht zurückkehren",
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#review-handoff",
+                  "label": "Nachlesen, was bei einem physischen Serverumzug zu dokumentieren ist"
+                },
+                {
+                  "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-destination-example",
+                  "label": "Nachweise für Abholung und Ziel vergleichen"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/index-de.html#rma-example",
+                  "label": "Warum Zustellung keine Annahme durch den Lieferanten ist (RMA)"
+                }
+              ]
             }
           ]
         }

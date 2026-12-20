@@ -259,6 +259,36 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(len(tags.ids), len(set(tags.ids)))
 
 
+    def test_visit_handoff_example_returns_to_the_local_delay_simulator(self):
+        for filename, lang, _, _ in CASES:
+            with self.subTest(locale=lang):
+                src = filename.replace("field-quote-readiness", "field-visit-handoff")
+                suffix = "" if lang == "en" else "-" + lang[:2]
+                dest = f"app-network-batch67-sept27{suffix}.html"
+                html = (ROOT / src).read_text(encoding="utf-8")
+                example = html.split('aria-labelledby="sample-handoff"', 1)[1].split("</aside>", 1)[0]
+                links = Tags()
+                links.feed(example)
+                guide_suffix = "-pt-br" if lang == "pt-BR" else suffix
+                guidance = f"field-documentation-readiness{guide_suffix}.html#pedido-titulo"
+                support = f"app-network-ai-customer-support-2026{suffix}.html#support-handoff-worked-example"
+                lifecycle = f"equipment-lifecycle-decision-guide-2026{guide_suffix}.html#equipment-destination-example"
+                self.assertEqual(links.link_attributes, [
+                    {"href": dest + "#calculator", "hreflang": lang},
+                    {"href": guidance, "hreflang": lang},
+                    {"class": "field-support-handoff-example", "href": support, "hreflang": lang},
+                    {"href": lifecycle, "hreflang": lang},
+                    {"data-expired-hold-example": None,
+                     "href": f"app-network-operations-evidence-checklist-2026{guide_suffix}.html#late-po-window-example",
+                     "hreflang": lang},
+                ])
+                simulator = (ROOT / dest).read_text(encoding="utf-8")
+                target = Tags()
+                target.feed(simulator)
+                self.assertEqual(target.html_lang, lang)
+                self.assertEqual(target.ids.count("calculator"), 1)
+                self.assertEqual(target.links.count("/zion-app-network/" + src + "#sample-handoff"), 1)
+
     def test_visit_handoff_reciprocal_locales(self):
         for filename, lang, _, _, _, tags in self.each_page():
             with self.subTest(worksheet=filename):
@@ -268,13 +298,20 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 ]
                 target = expected + "#checklist-title"
                 assisted = expected + "#assisted-installation"
-                self.assertEqual(handoff_links, [assisted, target])
+                scope_change = expected + "#scope-change-title"
+                self.assertEqual(handoff_links, [scope_change, assisted, target])
+                card = (ROOT / filename).read_text(encoding="utf-8").split('id="quote-written-release"', 1)[1].split('</article>', 1)[0]
+                release = Tags()
+                release.feed(card)
+                self.assertEqual(release.link_attributes, [{"href": scope_change, "hreflang": lang}])
                 self.assertIn({"href": assisted, "hreflang": lang}, tags.link_attributes)
                 self.assertIn({"href": target, "hreflang": lang}, tags.link_attributes)
                 handoff = Tags()
                 handoff.feed((ROOT / expected).read_text(encoding="utf-8"))
                 self.assertEqual(handoff.html_lang, lang)
                 self.assertEqual(handoff.ids.count("checklist-title"), 1)
+                self.assertEqual(handoff.ids.count("scope-change-title"), 1)
+                self.assertEqual(handoff.ids.count("scope-change-message"), 1)
                 self.assertIn(BASE + filename, handoff.links)
 
 
@@ -289,7 +326,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn('aria-labelledby="equipment-destination-title"', block)
                 self.assertIn('<h2 id="equipment-destination-title">', block)
                 paragraphs = re.findall(r'<p>(.*?)</p>', block)
-                self.assertEqual(len(paragraphs), 4)
+                self.assertEqual(len(paragraphs), 6)
                 for paragraph in paragraphs[:2]:
                     self.assertIn("EX-004", paragraph)
                     self.assertIn("EX-B07", paragraph)
@@ -301,6 +338,30 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 return_link.feed(paragraphs[3])
                 self.assertEqual(return_link.link_attributes, [
                     {"href": f"field-visit-handoff-2026{suffix}.html#sample-handoff", "hreflang": lang},
+                ])
+                verification_name = f"asset-return-verification-guide{suffix}.html"
+                verification_link = Tags()
+                verification_link.feed(paragraphs[4])
+                self.assertEqual(verification_link.link_attributes, [
+                    {"href": verification_name + "#verify-return", "hreflang": lang},
+                ])
+                custody_link = Tags()
+                custody_link.feed(paragraphs[5])
+                self.assertEqual(custody_link.link_attributes, [
+                    {"href": verification_name + "#split-custody", "hreflang": lang},
+                ])
+                verification = Tags()
+                verification.feed((ROOT / verification_name).read_text(encoding="utf-8"))
+                self.assertEqual(verification.html_lang, lang)
+                self.assertEqual(verification.ids.count("verify-return"), 1)
+                self.assertEqual(verification.ids.count("split-custody"), 1)
+                split_blocks = re.findall(r'<section class="section" id="split-custody".*?</section>', (ROOT / verification_name).read_text(encoding="utf-8"), re.S)
+                self.assertEqual(len(split_blocks), 1)
+                split = Tags()
+                split.feed(split_blocks[0])
+                back_link = f"/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-destination-example"
+                self.assertEqual([attrs for attrs in split.link_attributes if attrs.get("href") == back_link], [
+                    {"href": back_link, "hreflang": lang},
                 ])
                 target = Tags()
                 target.feed((ROOT / href.split("#", 1)[0]).read_text(encoding="utf-8"))
@@ -377,27 +438,77 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     self.assertEqual(nav.nav_labels, [labels[lang]])
                     self.assertEqual(nav.links, [prefix + target for target in names])
 
+    def test_field_documentation_links_to_localized_pending_acceptance_example(self):
+        for suffix, lang in (("", "en"), ("-pt-br", "pt-BR"), ("-es", "es"), ("-fr", "fr"), ("-de", "de")):
+            with self.subTest(lang=lang):
+                guide_name = f"field-documentation-readiness{suffix}.html"
+                checklist_name = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                source = (ROOT / guide_name).read_text(encoding="utf-8")
+                guide = Tags()
+                guide.feed(source)
+                href = f"{checklist_name}#acceptance-pending-example"
+                self.assertEqual(guide.html_lang, lang)
+                self.assertEqual(guide.links.count(href), 1)
+                self.assertIn({"href": href, "hreflang": lang}, guide.link_attributes)
+                self.assertRegex(source, r'id="report-handoff-example"[^>]*>[^\n]+</p>\n<p class="acceptance-pending-reference">')
+                target = Tags()
+                target.feed((ROOT / checklist_name).read_text(encoding="utf-8"))
+                self.assertEqual(target.html_lang, lang)
+                self.assertEqual(target.ids.count("acceptance-pending-example"), 1)
+                back = f"{guide_name}#report-handoff-example"
+                self.assertEqual(target.links.count(back), 1)
+                self.assertIn({"href": back, "hreflang": lang, "data-field-documentation-return": None}, target.link_attributes)
+                self.assertEqual(guide.ids.count("report-handoff-example"), 1)
+                unchanged_request = f"{guide_name}#pedido-titulo"
+                self.assertEqual(target.links.count(unchanged_request), 1)
+                self.assertIn({"href": unchanged_request, "hreflang": lang}, target.link_attributes)
+                example = re.search(r'<h3[^>]*id="acceptance-pending-example"[^>]*>.*?</div>', (ROOT / checklist_name).read_text(encoding="utf-8"), re.S)
+                self.assertIsNotNone(example)
+                self.assertIn(f'href="{back}"', example.group())
+
     def test_operations_closeout_links_to_localized_completion_report(self):
         for filename, lang, _, _ in CASES:
             suffix = filename.removeprefix("field-quote-readiness-2026")
             checklist_name = "app-network-operations-evidence-checklist-2026" + suffix
             report_name = "field-service-completion-pack-2026" + suffix
-            expected = report_name + "#report"
             with self.subTest(checklist=checklist_name):
                 checklist = Tags()
                 checklist.feed((ROOT / checklist_name).read_text(encoding="utf-8"))
                 self.assertEqual(checklist.html_lang, lang)
                 report_links = [link for link in checklist.links if "field-service-completion-pack-2026" in link]
-                self.assertEqual(report_links, [report_name + "#departure-example-title", expected])
+                fragments = ("representative-test", "departure-example-title", "report")
+                self.assertEqual(report_links, [report_name + "#" + fragment for fragment in fragments])
                 report = Tags()
                 report.feed((ROOT / report_name).read_text(encoding="utf-8"))
                 self.assertEqual(report.html_lang, lang)
-                self.assertEqual(report.ids.count("report"), 1)
+                for fragment in fragments:
+                    self.assertEqual(report.ids.count(fragment), 1)
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
                 targets = ('acceptance-pending-example', 'before-closure')
-                self.assertEqual(back_links, [f'{checklist_name}#{target}' for target in targets])
+                # The departure and representative-test examples each send the
+                # reader to the localized pending-acceptance decision.
+                expected_back_links = ('acceptance-pending-example', 'acceptance-pending-example',
+                                       'before-closure', 'before-closure')
+                self.assertEqual(back_links, [f'{checklist_name}#{target}' for target in expected_back_links])
                 for target in targets:
                     self.assertEqual(checklist.ids.count(target), 1)
+
+    def test_network_home_field_quote_links_to_localized_supplier_cost_example(self):
+        panel_source = (ROOT / "supplier-coverage.html").read_text(encoding="utf-8")
+        for _, lang, short, _ in CASES:
+            home_name = "index.html" if short == "en" else f"home-{short}.html"
+            with self.subTest(home=home_name):
+                source = (ROOT / home_name).read_text(encoding="utf-8")
+                article = re.search(r'<article\b[^>]*id="field-quote-readiness-2026"[^>]*>.*?</article>', source, re.S)
+                self.assertIsNotNone(article)
+                card = Tags()
+                card.feed(article.group(0))
+                href = f"/zion-app-network/supplier-coverage.html#{short}"
+                links = [a for a in card.link_attributes if a.get("class") == "supplier-cost-home-example"]
+                self.assertEqual(links, [{"class": "supplier-cost-home-example", "href": href, "hreflang": lang}])
+                panel = re.search(rf'<section id="{short}" lang="{lang}"[^>]*>.*?</section>', panel_source, re.S)
+                self.assertIsNotNone(panel)
+                self.assertIn("data-coverage-comparison", panel.group(0))
 
     def test_completion_pack_links_to_localized_missing_evidence_guide(self):
         labels = {"en":"Open the written request for missing field evidence","pt-BR":"Abrir o modelo de pedido de evidências de campo","es":"Abrir el modelo para solicitar evidencias de campo","fr":"Ouvrir le modèle de demande de justificatifs de terrain","de":"Musteranfrage für fehlende Nachweise vor Ort öffnen"}
@@ -420,9 +531,12 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 target = Tags()
                 target.feed((ROOT / guide_name).read_text(encoding="utf-8"))
                 self.assertEqual(target.html_lang, lang)
-                self.assertEqual(target.links.count(report_name + "#report"), 1)
+                href = report_name + "#report"
                 self.assertNotIn(report_name, target.links)
-                self.assertIn({"href": report_name + "#report", "hreflang": lang}, target.link_attributes)
+                self.assertEqual([link for link in target.link_attributes if link.get("href") == href], [
+                    {"class": "photo-restriction-report", "href": href, "hreflang": lang},
+                    {"href": href, "hreflang": lang},
+                ])
                 self.assertEqual(report.ids.count("report"), 1)
                 self.assertEqual(target.ids.count("report-handoff-example"), 1)
                 self.assertEqual(target.ids.count("pedido-titulo"), 1)
@@ -508,31 +622,51 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 handoff = Tags()
                 handoff.feed(handoff_text)
                 self.assertEqual(handoff.html_lang, lang)
-                links = [link for link in handoff.links if "datacenter-service-request-guide-2026" in link]
                 request_section = BASE + request_name + "#define-request"
-                self.assertEqual(links, [request_section])
+                quote_return = request_name + "#prepare-quote"
+                installation_return = request_name + "#rescheduled-installation"
+                links = [attrs for attrs in handoff.link_attributes
+                         if "datacenter-service-request-guide-2026" in attrs.get("href", "")]
+                self.assertEqual([attrs["href"] for attrs in links],
+                                 [request_section, quote_return, installation_return])
+                self.assertEqual([attrs["hreflang"] for attrs in links], [lang] * 3)
+
                 stop_rule = re.findall(r'<aside class="warning" aria-labelledby="stop-title">.*?</aside>', handoff_text, re.S)
                 self.assertEqual(len(stop_rule), 1)
                 self.assertIn(f'href="{request_section}" hreflang="{lang}"', stop_rule[0])
+                warning = Tags()
+                warning.feed(stop_rule[0])
+                self.assertEqual([href for href in warning.links if request_name in href], [request_section])
+                rack = Tags()
+                rack.feed(handoff_text.split('id="rack-site-readiness"', 1)[1].split("</section>", 1)[0])
+                self.assertEqual([href for href in rack.links if request_name in href],
+                                 [quote_return, installation_return])
+                self.assertEqual([attrs["href"] for attrs in rack.link_attributes
+                                  if "data-rack-quote-return" in attrs], [quote_return])
+
                 request_source = (ROOT / request_name).read_text(encoding="utf-8")
                 request = Tags()
                 request.feed(request_source)
                 self.assertEqual(request.html_lang, lang)
-                expected = BASE + handoff_name
                 self.assertEqual(request.ids.count("define-request"), 1)
-                destinations = {"prepare-quote": "#rack-readiness-title", "review-handoff": "#checklist-title"}
+                destinations = {
+                    "prepare-quote": BASE + handoff_name + "#rack-readiness-title",
+                    "rescheduled-installation": "/zion-app-network/" + handoff_name + "#rack-readiness-title",
+                    "review-handoff": BASE + handoff_name + "#checklist-title",
+                }
                 reciprocal = [href for href in request.links
-                              if href.split("#", 1)[0] == expected]
-                self.assertEqual(reciprocal, [expected + fragment for fragment in destinations.values()])
-                for section_id, fragment in destinations.items():
-                    anchored = expected + fragment
-                    self.assertEqual(handoff.ids.count(fragment[1:]), 1)
+                              if "field-visit-handoff-2026" in href]
+                self.assertEqual(reciprocal, list(destinations.values()))
+                for section_id, anchored in destinations.items():
+                    self.assertEqual(request.ids.count(section_id), 1)
+                    self.assertEqual(handoff.ids.count(anchored.split("#", 1)[1]), 1)
                     section = request_source.split(f'id="{section_id}"', 1)[1].split("</section>", 1)[0]
                     scoped = Tags()
                     scoped.feed(section)
-                    self.assertEqual([href for href in scoped.links if href.startswith(expected)], [anchored])
-                    self.assertEqual([link["hreflang"] for link in scoped.link_attributes
-                                      if link.get("href") == anchored], [lang])
+                    self.assertEqual([href for href in scoped.links if "field-visit-handoff-2026" in href],
+                                     [anchored])
+                    self.assertEqual([attrs["hreflang"] for attrs in scoped.link_attributes
+                                      if attrs.get("href") == anchored], [lang])
                 self.assertEqual(handoff.ids.count("checklist-title"), 1)
 
 

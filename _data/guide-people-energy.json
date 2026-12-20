@@ -97,6 +97,14 @@
               "linkLabel": "Open the peak coverage example"
             },
             {
+              "anchorId": "shift-qualification-example",
+              "name": "Try it: five names do not cover four slots",
+              "description": "Fictional shift: four technicians are needed. Of five names, one has an expired certification and is excluded. One of the four qualified technicians cannot cover the full shift. Enter 4 needed, 4 qualified and 1 qualified but unavailable. Only 3 can cover the shift: 1 is missing. Verify a qualified substitute or a different window before confirming the roster.",
+              "href": "/zion-app-network/app-network-batch55-sept27.html#v0",
+              "language": "en",
+              "linkLabel": "Open the shift coverage calculator"
+            },
+            {
               "name": "Compare other industry planning paths",
               "href": "/zion-app-network/app/network-industry-planning.html#planning-paths",
               "description": "Return to the industry guide to compare workplace planning with property and IT operations.",
@@ -128,6 +136,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities.html#operating-hours",
+            "label": "Compare energy use over different operating hours"
+          },
           "title": "Define an energy or water baseline",
           "intro": "Start with units, meter boundaries, dates and operating assumptions. Review evidence before considering any integration or equipment change.",
           "resources": [
@@ -144,6 +156,12 @@
               "source": "https://github.com/Zion-support/solar-roi-optimizer",
               "description": "Review a solar scenario’s inputs: site constraints, consumption, generation assumptions, quoted costs, maintenance and financing. A modeled payback is an assumption-sensitive estimate, not a verified return or an investment recommendation.",
               "language": "en"
+            },
+            {
+              "name": "Separate solar generation from on-site use",
+              "description": "On a fictional day, panels generated 50 kWh; the site exported 20 kWh and imported 80 kWh. With the same measurement boundary and time period, and no battery or other generator, 30 kWh of solar energy was used on site (50 − 20), and total site use was 110 kWh (30 + 80). The generation figure alone does not show bill savings; check the tariffs, export credits and a comparable baseline separately.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase.html#pilot-decision",
+              "linkLabel": "Review the pilot evidence before deciding"
             },
             {
               "name": "Energy Consumption Forecaster",
@@ -171,6 +189,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase.html#energy",
               "description": "If the meter and measurement boundaries match but one day is missing, compare the three-day example. It shows how to record coverage without treating the missing reading as zero.",
               "linkLabel": "Read the missing-reading example"
+            },
+            {
+              "name": "Energy per completed cloud job",
+              "href": "/zion-app-network/cases-en.html#capacity",
+              "description": "If a workload completes fewer jobs, total energy can fall even as energy per finished job rises. Compare jobs with equivalent scope and check the completed count.",
+              "linkLabel": "Return to the cloud energy example"
             }
           ],
           "table": {
@@ -286,6 +310,14 @@
               "linkLabel": "Abrir o exemplo de cobertura no pico"
             },
             {
+              "anchorId": "shift-qualification-example",
+              "name": "Teste: cinco nomes não cobrem quatro vagas",
+              "description": "Turno fictício: são necessários quatro técnicos. Dos cinco nomes, um está com a certificação vencida e fica de fora. Um dos quatro técnicos habilitados não consegue cumprir o turno inteiro. Digite 4 necessários, 4 habilitados e 1 habilitado indisponível. Só 3 podem cobrir o turno: falta 1. Confirme um substituto habilitado ou outra janela antes de fechar a escala.",
+              "href": "/zion-app-network/app-network-batch55-sept27-pt.html#v0",
+              "language": "pt",
+              "linkLabel": "Abrir o simulador de cobertura do turno"
+            },
+            {
               "name": "Compare outros caminhos de planejamento por setor",
               "href": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
               "description": "Volte ao guia para comparar o planejamento de equipes com os caminhos para imóveis e operações de TI.",
@@ -317,6 +349,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities-pt-br.html#operating-hours",
+            "label": "Compare o consumo com horas de operação diferentes"
+          },
           "title": "Defina uma linha de base de energia ou água",
           "intro": "Comece com unidades, limites de medição, datas e hipóteses operacionais. Revise as evidências antes de considerar uma integração ou alteração de equipamentos.",
           "resources": [
@@ -333,6 +369,12 @@
               "source": "https://github.com/Zion-support/solar-roi-optimizer",
               "description": "Revise os dados de um cenário solar: restrições do local, consumo, hipóteses de geração, custos cotados, manutenção e financiamento. O retorno modelado depende das hipóteses; não é ganho comprovado nem recomendação de investimento.",
               "language": "en"
+            },
+            {
+              "name": "Separe geração solar de consumo no local",
+              "description": "Em um dia fictício, os painéis geraram 50 kWh; o local exportou 20 kWh e importou 80 kWh da rede. Com o mesmo perímetro e período de medição, sem bateria nem outro gerador, 30 kWh solares foram consumidos no local (50 − 20) e o consumo total foi de 110 kWh (30 + 80). A geração, sozinha, não mostra a economia na conta: confira separadamente as tarifas, os créditos de exportação e uma linha de base comparável.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-pt-br.html#pilot-decision",
+              "linkLabel": "Revisar as evidências antes de decidir sobre o piloto"
             },
             {
               "name": "Energy Consumption Forecaster",
@@ -360,6 +402,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase-pt-br.html#energy",
               "description": "Se o medidor e o perímetro forem os mesmos, mas faltar um dia, veja o exemplo de três dias. Ele mostra como registrar a cobertura sem tratar a leitura ausente como zero.",
               "linkLabel": "Ver o exemplo de leitura ausente"
+            },
+            {
+              "name": "Energia por tarefa concluída na nuvem",
+              "href": "/zion-app-network/cases-pt.html#capacity",
+              "description": "Se a carga termina menos tarefas, o total de energia pode cair mesmo com aumento por tarefa concluída. Compare tarefas de escopo equivalente e confira quantas terminaram.",
+              "linkLabel": "Voltar ao exemplo de energia em nuvem"
             }
           ],
           "table": {
@@ -389,10 +437,10 @@
           "intro": "Mantenha o ponto de entrada original da rede e o repositório de fontes disponíveis. As coleções vizinhas em inglês continuam vinculadas abaixo.",
           "resources": [
             {
-              "name": "Hub original da rede",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Página inicial da rede",
+              "href": "https://ziontechgroup.com/zion-app-network/home-pt.html",
               "description": "Explore as coleções existentes e compare a descrição atual de cada destino com as evidências de implementação.",
-              "language": "en"
+              "language": "pt"
             },
             {
               "name": "Repositório de fontes da rede",
@@ -475,6 +523,14 @@
               "linkLabel": "Abrir el ejemplo de cobertura en horas punta"
             },
             {
+              "anchorId": "shift-qualification-example",
+              "name": "Prueba: cinco nombres no cubren cuatro puestos",
+              "description": "Turno ficticio: se necesitan cuatro técnicos. De los cinco nombres, uno tiene la certificación caducada y queda fuera. Uno de los cuatro técnicos cualificados no puede cubrir todo el turno. Introduce 4 necesarios, 4 cualificados y 1 cualificado no disponible. Solo 3 pueden cubrir el turno: falta 1. Confirma un sustituto cualificado u otro horario antes de cerrar el cuadrante.",
+              "href": "/zion-app-network/app-network-batch55-sept27-es.html#v0",
+              "language": "es",
+              "linkLabel": "Abrir el simulador de cobertura del turno"
+            },
+            {
               "name": "Compare otras rutas de planificación por sector",
               "href": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
               "description": "Vuelva a la guía para comparar la planificación de equipos con las rutas para inmuebles y operaciones de TI.",
@@ -506,6 +562,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities-es.html#operating-hours",
+            "label": "Compara el consumo con distintos tiempos de funcionamiento"
+          },
           "title": "Defina una referencia de energía o agua",
           "intro": "Empiece por unidades, límites de medición, fechas y supuestos operativos. Revise las pruebas antes de considerar una integración o un cambio en equipos.",
           "resources": [
@@ -522,6 +582,12 @@
               "source": "https://github.com/Zion-support/solar-roi-optimizer",
               "description": "Revise los datos de un escenario solar: restricciones del emplazamiento, consumo, generación supuesta, costes cotizados, mantenimiento y financiación. El retorno modelado depende de los supuestos; no es un rendimiento verificado ni una recomendación de inversión.",
               "language": "en"
+            },
+            {
+              "name": "Separa la generación solar del consumo local",
+              "description": "En un día ficticio, los paneles generaron 50 kWh; el emplazamiento vertió 20 kWh a la red y tomó 80 kWh de ella. Con el mismo perímetro y período de medición, sin batería ni otro generador, se autoconsumieron 30 kWh solares (50 − 20) y el consumo total fue de 110 kWh (30 + 80). La generación por sí sola no demuestra un ahorro en la factura: comprueba por separado las tarifas, la compensación por el vertido y una referencia comparable.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-es.html#pilot-decision",
+              "linkLabel": "Revisar las evidencias antes de decidir sobre el piloto"
             },
             {
               "name": "Energy Consumption Forecaster",
@@ -549,6 +615,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase-es.html#energy",
               "description": "Si se mantienen el contador y el perímetro de medición, pero falta un día, consulte el ejemplo de tres días. Muestra cómo registrar la cobertura sin contar la lectura ausente como cero.",
               "linkLabel": "Ver el ejemplo de lectura ausente"
+            },
+            {
+              "name": "Energía por tarea completada en la nube",
+              "href": "/zion-app-network/cases-es.html#capacity",
+              "description": "Si se terminan menos tareas, el consumo total puede bajar aunque aumente el consumo por tarea completada. Compare tareas de alcance equivalente y compruebe cuántas terminaron.",
+              "linkLabel": "Volver al ejemplo de energía en la nube"
             }
           ],
           "table": {
@@ -578,10 +650,10 @@
           "intro": "Conserve el punto de entrada original de la red y su repositorio de fuentes. Las colecciones vecinas en inglés siguen enlazadas abajo.",
           "resources": [
             {
-              "name": "Portal original de la red",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Inicio de la red",
+              "href": "https://ziontechgroup.com/zion-app-network/home-es.html",
               "description": "Explore las colecciones existentes y compare la descripción actual de cada destino con las pruebas de su implementación.",
-              "language": "en"
+              "language": "es"
             },
             {
               "name": "Repositorio de fuentes de la red",
@@ -664,6 +736,14 @@
               "linkLabel": "Ouvrir l’exemple de couverture en heure de pointe"
             },
             {
+              "anchorId": "shift-qualification-example",
+              "name": "À tester : cinq noms ne couvrent pas quatre postes",
+              "description": "Exemple fictif : quatre techniciens sont nécessaires. Sur les cinq noms, une personne est écartée car sa certification a expiré. L’un des quatre techniciens qualifiés ne peut pas assurer tout le créneau. Saisissez 4 requis, 4 qualifiés et 1 qualifié indisponible. Seuls 3 peuvent assurer le créneau : il en manque 1. Vérifiez qu’un remplaçant est qualifié ou choisissez un autre créneau avant de confirmer le planning.",
+              "href": "/zion-app-network/app-network-batch55-sept27-fr.html#v0",
+              "language": "fr",
+              "linkLabel": "Ouvrir le simulateur de couverture du créneau"
+            },
+            {
               "name": "Comparer les autres parcours de planification par secteur",
               "href": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
               "description": "Revenez au guide pour comparer la planification des équipes aux parcours pour l’immobilier et l’exploitation informatique.",
@@ -695,6 +775,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities-fr.html#operating-hours",
+            "label": "Comparer la consommation avec des durées de fonctionnement différentes"
+          },
           "title": "Définir une référence énergétique ou hydrique",
           "intro": "Commencez par les unités, limites de comptage, dates et hypothèses d’exploitation. Examinez les preuves avant d’envisager une intégration ou une modification d’équipement.",
           "resources": [
@@ -711,6 +795,12 @@
               "source": "https://github.com/Zion-support/solar-roi-optimizer",
               "description": "Examinez les données du scénario solaire : contraintes du site, consommation, production supposée, devis, entretien et financement. Le délai de retour modélisé dépend des hypothèses ; ce n’est ni un rendement vérifié ni une recommandation d’investissement.",
               "language": "en"
+            },
+            {
+              "name": "Distinguez la production solaire de la consommation sur place",
+              "description": "Sur une journée fictive, les panneaux ont produit 50 kWh ; le site a injecté 20 kWh sur le réseau et en a prélevé 80 kWh. À périmètre et période de mesure identiques, sans batterie ni autre générateur, 30 kWh solaires ont été consommés sur place (50 − 20) et la consommation totale a atteint 110 kWh (30 + 80). La production seule ne prouve pas une économie sur la facture : vérifiez séparément les tarifs, la rémunération de l’injection et une référence comparable.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-fr.html#pilot-decision",
+              "linkLabel": "Examiner les preuves avant de décider de la suite du pilote"
             },
             {
               "name": "Energy Consumption Forecaster",
@@ -738,6 +828,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase-fr.html#energy",
               "description": "Si le compteur et le périmètre de mesure restent identiques mais qu’une journée manque, consultez l’exemple sur trois jours. Il montre comment consigner la couverture sans compter le relevé manquant comme zéro.",
               "linkLabel": "Voir l’exemple de relevé manquant"
+            },
+            {
+              "name": "Énergie par tâche terminée dans le cloud",
+              "href": "/zion-app-network/cases-fr.html#capacity",
+              "description": "Un lot peut consommer moins d’énergie au total tout en consommant plus par tâche terminée. Comparez des tâches de périmètre équivalent et contrôlez le nombre de tâches terminées.",
+              "linkLabel": "Revenir à l’exemple d’énergie dans le cloud"
             }
           ],
           "table": {
@@ -767,10 +863,10 @@
           "intro": "Conservez l’accès au portail d’origine du réseau et au dépôt des sources. Les collections voisines en anglais restent liées ci-dessous.",
           "resources": [
             {
-              "name": "Portail original du réseau",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Accueil du réseau",
+              "href": "https://ziontechgroup.com/zion-app-network/home-fr.html",
               "description": "Explorez les collections existantes et comparez chaque description actuelle aux preuves de mise en œuvre.",
-              "language": "en"
+              "language": "fr"
             },
             {
               "name": "Dépôt des sources du réseau",
@@ -853,6 +949,14 @@
               "linkLabel": "Beispiel zur Abdeckung bei Spitzenlast öffnen"
             },
             {
+              "anchorId": "shift-qualification-example",
+              "name": "Zum Ausprobieren: Fünf Namen decken keine vier Plätze ab",
+              "description": "Fiktive Schicht: Vier Techniker werden benötigt. Eine der fünf Personen hat eine abgelaufene Zertifizierung und zählt deshalb nicht mit. Eine der vier qualifizierten Personen kann nicht die ganze Schicht übernehmen. Geben Sie 4 benötigte, 4 qualifizierte und 1 qualifizierte, aber nicht verfügbare Person ein. Nur 3 können die Schicht übernehmen: 1 Person fehlt. Prüfen Sie einen qualifizierten Ersatz oder ein anderes Zeitfenster, bevor Sie den Schichtplan bestätigen.",
+              "href": "/zion-app-network/app-network-batch55-sept27-de.html#v0",
+              "language": "de",
+              "linkLabel": "Rechner für die Schichtabdeckung öffnen"
+            },
+            {
               "name": "Weitere Planungswege nach Branche vergleichen",
               "href": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
               "description": "Kehren Sie zum Leitfaden zurück, um die Teamplanung mit den Wegen für Immobilien und IT-Betrieb zu vergleichen.",
@@ -884,6 +988,10 @@
         },
         {
           "id": "energy-water",
+          "returnLink": {
+            "href": "/zion-app-network/app-network-energy-utilities-de.html#operating-hours",
+            "label": "Energieverbrauch bei unterschiedlichen Betriebszeiten vergleichen"
+          },
           "title": "Einen Ausgangswert für Energie oder Wasser festlegen",
           "intro": "Beginnen Sie mit Einheiten, Messgrenzen, Daten und Betriebsannahmen. Prüfen Sie Nachweise, bevor Sie eine Integration oder Anlagenänderung erwägen.",
           "resources": [
@@ -900,6 +1008,12 @@
               "source": "https://github.com/Zion-support/solar-roi-optimizer",
               "description": "Prüfen Sie die Eingaben eines Solarszenarios: Standortgrenzen, Verbrauch, Ertragsannahmen, Angebote, Wartung und Finanzierung. Eine modellierte Amortisation hängt von Annahmen ab und ist weder ein bestätigter Ertrag noch eine Anlageempfehlung.",
               "language": "en"
+            },
+            {
+              "name": "Solarerzeugung und Verbrauch vor Ort unterscheiden",
+              "description": "An einem fiktiven Tag erzeugten die Module 50 kWh; der Standort speiste 20 kWh ins Netz ein und bezog 80 kWh daraus. Bei gleicher Messgrenze und gleichem Zeitraum, ohne Speicher und weiteren Erzeuger, wurden 30 kWh Solarstrom vor Ort verbraucht (50 − 20); der Gesamtverbrauch betrug 110 kWh (30 + 80). Aus der Erzeugung allein lässt sich keine Ersparnis auf der Stromrechnung ableiten. Prüfen Sie Tarife, Einspeisevergütung und eine vergleichbare Ausgangsbasis getrennt.",
+              "href": "/zion-app-network/app/network-green-energy-education-showcase-de.html#pilot-decision",
+              "linkLabel": "Nachweise prüfen, bevor Sie über den Pilot entscheiden"
             },
             {
               "name": "Energy Consumption Forecaster",
@@ -927,6 +1041,12 @@
               "href": "/zion-app-network/app/network-green-energy-education-showcase-de.html#energy",
               "description": "Wenn Zähler und Messgrenzen gleich bleiben, aber ein Tag fehlt, hilft das Drei-Tage-Beispiel. Es zeigt, wie Sie die Datenabdeckung festhalten, ohne den fehlenden Messwert als null zu zählen.",
               "linkLabel": "Beispiel für einen fehlenden Messwert lesen"
+            },
+            {
+              "name": "Energie je abgeschlossener Cloud-Aufgabe",
+              "href": "/zion-app-network/cases-de.html#capacity",
+              "description": "Wenn weniger Aufgaben abgeschlossen werden, kann der Gesamtverbrauch sinken und der Verbrauch je Aufgabe trotzdem steigen. Vergleichen Sie Aufgaben mit gleichem Umfang und prüfen Sie die Anzahl der abgeschlossenen Aufgaben.",
+              "linkLabel": "Zum Beispiel für Cloud-Energie zurückkehren"
             }
           ],
           "table": {
@@ -956,10 +1076,10 @@
           "intro": "Der ursprüngliche Netzwerkzugang und das Quellcode-Repository bleiben erreichbar. Die benachbarten englischen Sammlungen sind unten weiterhin verlinkt.",
           "resources": [
             {
-              "name": "Ursprünglicher Netzwerkzugang",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Startseite des App-Netzwerks",
+              "href": "https://ziontechgroup.com/zion-app-network/home-de.html",
               "description": "Durchsuchen Sie bestehende Sammlungen und vergleichen Sie die aktuelle Beschreibung jedes Ziels mit seinen Implementierungsnachweisen.",
-              "language": "en"
+              "language": "de"
             },
             {
               "name": "Quellcode-Repository des Netzwerks",

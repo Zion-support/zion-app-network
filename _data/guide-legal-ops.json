@@ -48,6 +48,19 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Compare a draft with an approved review playbook. Keep suggested edits separate from accepted wording and refer open questions to a qualified reviewer.",
               "language": "en"
+            },
+            {
+              "name": "Compare two receipts with the same total",
+              "description": "In this fictional case, a matching total is not enough to prove that both receipts refer to the same order.",
+              "href": "/zion-app-network/cases-en.html#review",
+              "linkLabel": "Open the disputed-receipts case"
+            },
+            {
+              "name": "Reconcile two quotation deadlines",
+              "description": "If an email and its attachment show different deadlines, record the version and page for each date. Until the issuer confirms in writing, keep the earlier date only as an internal target.",
+              "href": "/zion-app-network/field-quote-readiness-2026.html#quote-deadline-conflict-title",
+              "language": "en",
+              "linkLabel": "Open the conflicting quotation deadlines example"
             }
           ]
         },
@@ -162,6 +175,19 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Compare uma minuta com um roteiro de revisão aprovado. Separe alterações sugeridas do texto aceito e encaminhe dúvidas a um revisor qualificado.",
               "language": "en"
+            },
+            {
+              "name": "Compare dois comprovantes com o mesmo valor",
+              "description": "Neste caso fictício, o total igual não comprova que os dois comprovantes se referem ao mesmo pedido.",
+              "href": "/zion-app-network/cases-pt.html#review",
+              "linkLabel": "Abrir o caso dos comprovantes contestados"
+            },
+            {
+              "name": "Concilie dois prazos de cotação",
+              "description": "Se o e-mail e o anexo indicarem prazos diferentes, registre a versão e a página de cada data. Até receber confirmação por escrito de quem solicitou a cotação, use a data mais próxima só como meta interna.",
+              "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-deadline-conflict-title",
+              "language": "pt",
+              "linkLabel": "Abra o exemplo de prazos conflitantes de cotação"
             }
           ]
         },
@@ -276,6 +302,19 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Compare un borrador con un procedimiento de revisión aprobado. Separe los cambios sugeridos del texto aceptado y remita las preguntas a un revisor cualificado.",
               "language": "en"
+            },
+            {
+              "name": "Compara dos recibos con el mismo importe",
+              "description": "En este caso ficticio, el importe coincidente no demuestra que ambos recibos correspondan al mismo pedido.",
+              "href": "/zion-app-network/cases-es.html#review",
+              "linkLabel": "Abrir el caso de los recibos en disputa"
+            },
+            {
+              "name": "Concilie dos plazos de cotización",
+              "description": "Si el correo y el archivo adjunto indican plazos distintos, anote la versión y la página de cada fecha. Hasta que quien solicitó la cotización confirme por escrito, use la fecha más próxima solo como objetivo interno.",
+              "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-deadline-conflict-title",
+              "language": "es",
+              "linkLabel": "Abra el ejemplo de plazos de cotización contradictorios"
             }
           ]
         },
@@ -390,6 +429,19 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Comparez un projet à une procédure de revue approuvée. Séparez les modifications suggérées du texte accepté et transmettez les questions à une personne qualifiée.",
               "language": "en"
+            },
+            {
+              "name": "Comparer deux reçus du même montant",
+              "description": "Dans ce cas fictif, un montant identique ne prouve pas que les deux reçus correspondent à la même commande.",
+              "href": "/zion-app-network/cases-fr.html#review",
+              "linkLabel": "Ouvrir le cas des reçus contestés"
+            },
+            {
+              "name": "Vérifier deux dates limites de remise d’un devis",
+              "description": "Si le courriel et sa pièce jointe indiquent des dates limites différentes, notez la version et la page pour chaque date. Tant que l’auteur de la demande n’a pas confirmé par écrit, gardez la date la plus proche comme échéance interne uniquement.",
+              "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-deadline-conflict-title",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de délais contradictoires pour un devis"
             }
           ]
         },
@@ -504,6 +556,19 @@
               "source": "https://github.com/Zion-support/nda-review-ai",
               "description": "Vergleichen Sie einen Entwurf mit einer freigegebenen Prüfvorgabe. Trennen Sie Änderungsvorschläge vom akzeptierten Wortlaut und geben Sie offene Fragen an eine qualifizierte Person weiter.",
               "language": "en"
+            },
+            {
+              "name": "Zwei Belege mit demselben Betrag vergleichen",
+              "description": "In diesem fiktiven Fall beweist ein gleicher Betrag nicht, dass beide Belege zur selben Bestellung gehören.",
+              "href": "/zion-app-network/cases-de.html#review",
+              "linkLabel": "Fall zu den strittigen Belegen öffnen"
+            },
+            {
+              "name": "Zwei Angebotsfristen abgleichen",
+              "description": "Wenn E-Mail und Anhang unterschiedliche Fristen nennen, notieren Sie zu jedem Datum die Version und Seite. Bis die anfragende Stelle den Termin schriftlich bestätigt, gilt das frühere Datum nur als interne Zielmarke.",
+              "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-deadline-conflict-title",
+              "language": "de",
+              "linkLabel": "Beispiel mit widersprüchlichen Angebotsfristen öffnen"
             }
           ]
         },

@@ -253,6 +253,30 @@
       ]
     }
   ],
+  "batch66-sept27": [
+    {
+      "en": [
+        "/zion-app-network/brief/en/ai-content-translator.html",
+        "Review the example of a misheard quantity"
+      ],
+      "pt": [
+        "/zion-app-network/brief/pt/ai-content-translator.html",
+        "Veja o exemplo de uma quantidade transcrita incorretamente"
+      ],
+      "es": [
+        "/zion-app-network/brief/es/ai-content-translator.html",
+        "Revisa el ejemplo de una cantidad mal transcrita"
+      ],
+      "fr": [
+        "/zion-app-network/brief/fr/ai-content-translator.html",
+        "Voir l’exemple d’une quantité mal transcrite"
+      ],
+      "de": [
+        "/zion-app-network/brief/de/ai-content-translator.html",
+        "Beispiel für eine falsch transkribierte Stückzahl ansehen"
+      ]
+    }
+  ],
   "batch63-sept27": [
     {
       "en": [

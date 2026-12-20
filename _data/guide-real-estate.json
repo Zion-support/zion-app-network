@@ -38,6 +38,13 @@
               "source": "https://github.com/Zion-support/property-valuation-ai"
             },
             {
+              "name": "Compare indoor floor areas before valuing a listing",
+              "description": "Two ads can quote the same area while measuring different spaces. Verify whether the advertised figure includes a terrace and compare like-for-like indoor areas before using price per square metre.",
+              "href": "/zion-app-network/cases-en.html#property",
+              "linkLabel": "Open the comparable listings example",
+              "language": "en"
+            },
+            {
               "name": "Lease Abstraction AI",
               "href": "https://ziontechgroup.com/lease-abstraction-ai/",
               "description": "Plan a sample extraction of lease clauses, dates, rents and obligations. Check every extracted item against the source lease before using it.",
@@ -92,6 +99,13 @@
               "description": "If the property resources are not a fit, compare the workplace and IT operations paths before choosing a pilot.",
               "language": "en",
               "linkLabel": "Back to industry planning paths"
+            },
+            {
+              "name": "Return to the Q4 property collection",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase.html#property",
+              "description": "Compare the six property resources grouped in the quarterly showcase, then open the guide relevant to your evaluation.",
+              "language": "en",
+              "linkLabel": "Return to Q4 property resources"
             }
           ]
         },
@@ -123,13 +137,6 @@
               "href": "https://github.com/Zion-support/zion-app-network/blob/main/APP_NETWORK_LATEST.md",
               "description": "Consult the repository’s update record and check the dates of individual entries.",
               "language": "und"
-            },
-            {
-              "name": "Return to the Q4 property collection",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase.html#property",
-              "description": "Compare the six property resources grouped in the quarterly showcase, then open the guide relevant to your evaluation.",
-              "language": "en",
-              "linkLabel": "Return to Q4 property resources"
             }
           ]
         },
@@ -191,6 +198,13 @@
               "source": "https://github.com/Zion-support/property-valuation-ai"
             },
             {
+              "name": "Compare áreas internas antes de avaliar um imóvel",
+              "description": "Dois anúncios podem informar a mesma metragem contando espaços diferentes. Confira se a área anunciada inclui terraço e compare áreas internas equivalentes antes de usar o preço por metro quadrado.",
+              "href": "/zion-app-network/cases-pt.html#property",
+              "linkLabel": "Abrir o exemplo de imóveis comparáveis",
+              "language": "pt"
+            },
+            {
               "name": "Lease Abstraction AI",
               "href": "https://ziontechgroup.com/lease-abstraction-ai/",
               "description": "Planeje uma extração de exemplo de cláusulas, datas, aluguéis e obrigações contratuais. Confira cada item no contrato original antes de utilizá-lo.",
@@ -245,6 +259,13 @@
               "description": "Se os recursos de imóveis não atenderem à sua necessidade, compare os caminhos de equipes e operações de TI antes de escolher um piloto.",
               "language": "pt",
               "linkLabel": "Voltar aos guias de planejamento por setor"
+            },
+            {
+              "name": "Volte à coleção de imóveis do quarto trimestre",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-pt.html#property",
+              "description": "Compare os seis recursos imobiliários reunidos na vitrine trimestral e escolha o guia mais relevante para sua avaliação.",
+              "language": "pt",
+              "linkLabel": "Voltar aos recursos de imóveis do quarto trimestre"
             }
           ]
         },
@@ -276,13 +297,6 @@
               "href": "https://github.com/Zion-support/zion-app-network/blob/main/APP_NETWORK_LATEST.md",
               "description": "Consulte o registro de atualizações no repositório e confira as datas de cada entrada.",
               "language": "und"
-            },
-            {
-              "name": "Volte à coleção de imóveis do quarto trimestre",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-pt.html#property",
-              "description": "Compare os seis recursos imobiliários reunidos na vitrine trimestral e escolha o guia mais relevante para sua avaliação.",
-              "language": "pt",
-              "linkLabel": "Voltar aos recursos de imóveis do quarto trimestre"
             }
           ]
         },
@@ -344,6 +358,13 @@
               "source": "https://github.com/Zion-support/property-valuation-ai"
             },
             {
+              "name": "Compare las superficies interiores antes de valorar un inmueble",
+              "description": "Dos anuncios pueden indicar la misma superficie contando espacios distintos. Compruebe si la cifra incluye una terraza y compare superficies interiores equivalentes antes de usar el precio por metro cuadrado.",
+              "href": "/zion-app-network/cases-es.html#property",
+              "linkLabel": "Abrir el ejemplo de inmuebles comparables",
+              "language": "es"
+            },
+            {
               "name": "Lease Abstraction AI",
               "href": "https://ziontechgroup.com/lease-abstraction-ai/",
               "description": "Planifique una extracción de muestra de cláusulas, fechas, rentas y obligaciones del arrendamiento. Compruebe cada dato en el contrato original antes de utilizarlo.",
@@ -398,6 +419,13 @@
               "description": "Si los recursos inmobiliarios no encajan, compare las opciones de equipos y operaciones de TI antes de elegir un piloto.",
               "language": "es",
               "linkLabel": "Volver a las rutas de planificación por sector"
+            },
+            {
+              "name": "Vuelva a la colección inmobiliaria del cuarto trimestre",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-es.html#property",
+              "description": "Compare los seis recursos inmobiliarios de la colección trimestral y elija la guía más pertinente para su evaluación.",
+              "language": "es",
+              "linkLabel": "Volver a los recursos inmobiliarios del cuarto trimestre"
             }
           ]
         },
@@ -429,13 +457,6 @@
               "href": "https://github.com/Zion-support/zion-app-network/blob/main/APP_NETWORK_LATEST.md",
               "description": "Consulte el registro de actualizaciones del repositorio y compruebe las fechas de cada entrada.",
               "language": "und"
-            },
-            {
-              "name": "Vuelva a la colección inmobiliaria del cuarto trimestre",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-es.html#property",
-              "description": "Compare los seis recursos inmobiliarios de la colección trimestral y elija la guía más pertinente para su evaluación.",
-              "language": "es",
-              "linkLabel": "Volver a los recursos inmobiliarios del cuarto trimestre"
             }
           ]
         },
@@ -497,6 +518,13 @@
               "source": "https://github.com/Zion-support/property-valuation-ai"
             },
             {
+              "name": "Comparer les surfaces intérieures avant d’estimer un bien",
+              "description": "Deux annonces peuvent afficher la même surface tout en comptant des espaces différents. Vérifiez si la surface annoncée inclut une terrasse et comparez des surfaces intérieures équivalentes avant d’utiliser le prix au mètre carré.",
+              "href": "/zion-app-network/cases-fr.html#property",
+              "linkLabel": "Ouvrir l’exemple des annonces comparables",
+              "language": "fr"
+            },
+            {
               "name": "Lease Abstraction AI",
               "href": "https://ziontechgroup.com/lease-abstraction-ai/",
               "description": "Préparez un essai d’extraction des clauses, dates, loyers et obligations d’un bail. Vérifiez chaque élément dans le contrat source avant de l’utiliser.",
@@ -551,6 +579,13 @@
               "description": "Si les ressources immobilières ne répondent pas à votre besoin, comparez les parcours sur les équipes et les opérations informatiques avant de choisir un pilote.",
               "language": "fr",
               "linkLabel": "Revenir aux parcours de planification par secteur"
+            },
+            {
+              "name": "Revenir à la collection immobilière du quatrième trimestre",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-fr.html#property",
+              "description": "Comparez les six ressources immobilières réunies dans la collection trimestrielle et choisissez le guide le plus pertinent pour votre évaluation.",
+              "language": "fr",
+              "linkLabel": "Revenir aux ressources immobilières du quatrième trimestre"
             }
           ]
         },
@@ -582,13 +617,6 @@
               "href": "https://github.com/Zion-support/zion-app-network/blob/main/APP_NETWORK_LATEST.md",
               "description": "Consultez le suivi des mises à jour dans le dépôt et vérifiez la date de chaque entrée.",
               "language": "und"
-            },
-            {
-              "name": "Revenir à la collection immobilière du quatrième trimestre",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-fr.html#property",
-              "description": "Comparez les six ressources immobilières réunies dans la collection trimestrielle et choisissez le guide le plus pertinent pour votre évaluation.",
-              "language": "fr",
-              "linkLabel": "Revenir aux ressources immobilières du quatrième trimestre"
             }
           ]
         },
@@ -650,6 +678,13 @@
               "source": "https://github.com/Zion-support/property-valuation-ai"
             },
             {
+              "name": "Innenflächen vor der Immobilienbewertung vergleichen",
+              "description": "Zwei Inserate können dieselbe Fläche nennen, aber unterschiedliche Räume einrechnen. Prüfen Sie, ob die angegebene Fläche eine Terrasse umfasst, und vergleichen Sie gleichartig ermittelte Innenflächen, bevor Sie den Quadratmeterpreis verwenden.",
+              "href": "/zion-app-network/cases-de.html#property",
+              "linkLabel": "Beispiel vergleichbarer Immobilien öffnen",
+              "language": "de"
+            },
+            {
               "name": "Lease Abstraction AI",
               "href": "https://ziontechgroup.com/lease-abstraction-ai/",
               "description": "Planen Sie eine probeweise Erfassung von Mietvertragsklauseln, Terminen, Mieten und Pflichten. Gleichen Sie jeden Eintrag vor der Nutzung mit dem Originalvertrag ab.",
@@ -704,6 +739,13 @@
               "description": "Wenn die Immobilienressourcen nicht passen, vergleichen Sie die Pfade für Teams und IT-Betrieb, bevor Sie einen Pilotversuch auswählen.",
               "language": "de",
               "linkLabel": "Zurück zu den branchenspezifischen Planungspfaden"
+            },
+            {
+              "name": "Zur Immobiliensammlung des vierten Quartals zurück",
+              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-de.html#property",
+              "description": "Vergleichen Sie die sechs Immobilienressourcen der Quartalsübersicht und wählen Sie den passenden Leitfaden für Ihre Prüfung.",
+              "language": "de",
+              "linkLabel": "Zu den Immobilienressourcen des vierten Quartals zurück"
             }
           ]
         },
@@ -735,13 +777,6 @@
               "href": "https://github.com/Zion-support/zion-app-network/blob/main/APP_NETWORK_LATEST.md",
               "description": "Prüfen Sie den Änderungsverlauf im Repository und die Datumsangaben der einzelnen Einträge.",
               "language": "und"
-            },
-            {
-              "name": "Zur Immobiliensammlung des vierten Quartals zurück",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-q4-2026-showcase-de.html#property",
-              "description": "Vergleichen Sie die sechs Immobilienressourcen der Quartalsübersicht und wählen Sie den passenden Leitfaden für Ihre Prüfung.",
-              "language": "de",
-              "linkLabel": "Zu den Immobilienressourcen des vierten Quartals zurück"
             }
           ]
         },

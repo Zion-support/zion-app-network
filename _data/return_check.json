@@ -8,7 +8,8 @@
     "positive": "Há {d} a mais no registro. Procure lançamentos em duplicidade.",
     "negative": "Falta localizar {d}. Confira os comprovantes antes de registrar uma perda.",
     "error": "Use números inteiros de 0 a 99.999.",
-    "verify": "Conferir o número de série"
+    "verify": "Conferir os acessórios do kit de locação",
+    "reuseNote": "Uma contagem que fecha registra onde estão os itens, não se eles estão prontos para reutilização. Confira separadamente o estado e os acessórios faltantes."
   },
   "en": {
     "title": "Reconcile equipment returns",
@@ -19,7 +20,8 @@
     "positive": "The records show {d} extra. Check for duplicate entries.",
     "negative": "Still unaccounted for · {d}. Check the receipts before recording a loss.",
     "error": "Enter whole numbers from 0 to 99,999.",
-    "verify": "Verify a serial number"
+    "verify": "Check the rental-kit accessories",
+    "reuseNote": "A balanced count records the location of the items, not whether they are ready to reuse. Check condition and any missing accessories separately."
   },
   "es": {
     "title": "Control de devoluciones",
@@ -30,7 +32,8 @@
     "positive": "Sobran {d} en el registro. Busca entradas duplicadas.",
     "negative": "Faltan por localizar · {d}. Revisa los comprobantes antes de registrar una pérdida.",
     "error": "Usa números enteros de 0 a 99.999.",
-    "verify": "Verificar el número de serie"
+    "verify": "Comprobar los accesorios del equipo de alquiler",
+    "reuseNote": "Un recuento cuadrado indica dónde están los artículos, no si se pueden reutilizar. Compruebe por separado su estado y los accesorios que faltan."
   },
   "fr": {
     "title": "Vérifier les retours de matériel",
@@ -41,7 +44,8 @@
     "positive": "Le registre indique un excédent de {d}. Recherchez les doublons.",
     "negative": "Articles à localiser · {d}. Vérifiez les justificatifs avant de déclarer une perte.",
     "error": "Saisissez des nombres entiers de 0 à 99 999.",
-    "verify": "Vérifier un numéro de série"
+    "verify": "Contrôler les accessoires du kit de location",
+    "reuseNote": "Un décompte équilibré indique où se trouvent les articles, pas s’ils peuvent être réutilisés. Vérifiez séparément leur état et les accessoires manquants."
   },
   "de": {
     "title": "Rückgaben abgleichen",
@@ -52,6 +56,7 @@
     "positive": "Im Register stehen {d} zu viel. Prüfen Sie die Einträge auf Duplikate.",
     "negative": "Noch zu klären · {d}. Prüfen Sie die Belege, bevor Sie einen Verlust melden.",
     "error": "Geben Sie ganze Zahlen von 0 bis 99.999 ein.",
-    "verify": "Seriennummer prüfen"
+    "verify": "Zubehör des Mietsets prüfen",
+    "reuseNote": "Eine ausgeglichene Stückzahl dokumentiert den Standort der Artikel, nicht ihre Eignung zur Wiederverwendung. Prüfen Sie den Zustand und fehlendes Zubehör getrennt."
   }
 }

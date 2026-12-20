@@ -75,8 +75,10 @@
       "finops_guide": "/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness.html",
@@ -89,10 +91,11 @@
       "sla_calculator": "/sla-calculator/",
       "ai_governance": "/ai-governance-checklist/",
       "operational_planning": "/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25.html#manual-workload-cost",
       "industry_planning": "/zion-app-network/app/network-industry-planning.html#planning-paths",
       "showcase": "/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide.html#request-to-completion",
       "all_apps": "/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
@@ -105,12 +108,17 @@
       "stock_check": "/en/depot-stock-balancer/#task-example",
       "check_warranty": "/en/warranty-lens/#task-example",
       "follow_replacement": "/en/zion-ai-warranty-tracker/#task-example",
-      "sim_delay": "/zion-app-network/app-network-batch67-sept27.html",
-      "sim_team": "/zion-app-network/app-network-batch55-sept27.html",
-      "sim_stock": "/zion-app-network/app-network-batch73-oct03.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27.html",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27.html#calculator",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27.html#calculator",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03.html#calculator",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-purchase-lot",
+      "supplier_cost_comparison": "/zion-app-network/supplier-coverage.html#en",
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026.html#discovery-scope-example"
     },
     "pt": {
       "home": "/pt/",
@@ -124,8 +132,10 @@
       "finops_guide": "/pt/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-pt-br.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-pt-br.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-pt-br.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27-pt-br.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-pt-br.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness-pt-br.html",
@@ -138,10 +148,11 @@
       "sla_calculator": "/pt/sla-calculator/",
       "ai_governance": "/pt/ai-governance-checklist/",
       "operational_planning": "/pt/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25-pt-br.html#manual-workload-cost",
       "industry_planning": "/zion-app-network/app/network-industry-planning-pt-br.html#planning-paths",
       "showcase": "/pt/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-pt-br.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-pt-br.html#request-to-completion",
       "all_apps": "/pt/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
@@ -154,12 +165,17 @@
       "stock_check": "/pt/depot-stock-balancer/#task-example",
       "check_warranty": "/pt/warranty-lens/#task-example",
       "follow_replacement": "/pt/zion-ai-warranty-tracker/#task-example",
-      "sim_delay": "/zion-app-network/app-network-batch67-sept27-pt.html",
-      "sim_team": "/zion-app-network/app-network-batch55-sept27-pt.html",
-      "sim_stock": "/zion-app-network/app-network-batch73-oct03-pt.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27-pt.html#calculator",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27-pt.html#calculator",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03-pt.html#calculator",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-pt.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-purchase-lot",
+      "supplier_cost_comparison": "/zion-app-network/supplier-coverage.html#pt",
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#discovery-scope-example"
     },
     "es": {
       "home": "/es/",
@@ -173,8 +189,10 @@
       "finops_guide": "/es/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-es.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-es.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-es.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27-es.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-es.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness-es.html",
@@ -187,10 +205,11 @@
       "sla_calculator": "/es/sla-calculator/",
       "ai_governance": "/es/ai-governance-checklist/",
       "operational_planning": "/es/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25-es.html#manual-workload-cost",
       "industry_planning": "/zion-app-network/app/network-industry-planning-es.html#planning-paths",
       "showcase": "/es/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-es.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-es.html#request-to-completion",
       "all_apps": "/es/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
@@ -203,12 +222,17 @@
       "stock_check": "/es/depot-stock-balancer/#task-example",
       "check_warranty": "/es/warranty-lens/#task-example",
       "follow_replacement": "/es/zion-ai-warranty-tracker/#task-example",
-      "sim_delay": "/zion-app-network/app-network-batch67-sept27-es.html",
-      "sim_team": "/zion-app-network/app-network-batch55-sept27-es.html",
-      "sim_stock": "/zion-app-network/app-network-batch73-oct03-es.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27-es.html#calculator",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27-es.html#calculator",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03-es.html#calculator",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-es.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-es.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-purchase-lot",
+      "supplier_cost_comparison": "/zion-app-network/supplier-coverage.html#es",
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026-es.html#discovery-scope-example"
     },
     "fr": {
       "home": "/fr/",
@@ -222,8 +246,10 @@
       "finops_guide": "/fr/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-fr.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-fr.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-fr.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27-fr.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-fr.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness-fr.html",
@@ -236,10 +262,11 @@
       "sla_calculator": "/fr/sla-calculator/",
       "ai_governance": "/fr/ai-governance-checklist/",
       "operational_planning": "/fr/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25-fr.html#manual-workload-cost",
       "industry_planning": "/zion-app-network/app/network-industry-planning-fr.html#planning-paths",
       "showcase": "/fr/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-fr.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-fr.html#request-to-completion",
       "all_apps": "/fr/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
@@ -252,12 +279,17 @@
       "stock_check": "/fr/depot-stock-balancer/#task-example",
       "check_warranty": "/fr/warranty-lens/#task-example",
       "follow_replacement": "/fr/zion-ai-warranty-tracker/#task-example",
-      "sim_delay": "/zion-app-network/app-network-batch67-sept27-fr.html",
-      "sim_team": "/zion-app-network/app-network-batch55-sept27-fr.html",
-      "sim_stock": "/zion-app-network/app-network-batch73-oct03-fr.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27-fr.html#calculator",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27-fr.html#calculator",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03-fr.html#calculator",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-fr.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-fr.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-purchase-lot",
+      "supplier_cost_comparison": "/zion-app-network/supplier-coverage.html#fr",
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026-fr.html#discovery-scope-example"
     },
     "de": {
       "home": "/de/",
@@ -271,8 +303,10 @@
       "finops_guide": "/de/apps/finops-pilot-guide.html",
       "scorecard": "/zion-app-network/app-selection-evidence-scorecard-2026-de.html",
       "pilot_stop_example": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example",
+      "pilot_unit_cost_example": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-unit-cost-example",
       "field_quote": "/zion-app-network/field-quote-readiness-2026-de.html",
       "operations": "/zion-app-network/app-network-operations-reliability-2026-de.html",
+      "change_stop_example": "/zion-app-network/app-network-batch57-sept27-de.html#controlled-change",
       "evidence": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html",
       "handoff": "/zion-app-network/field-visit-handoff-2026-de.html",
       "field_documentation": "/zion-app-network/field-documentation-readiness-de.html",
@@ -285,10 +319,11 @@
       "sla_calculator": "/de/sla-calculator/",
       "ai_governance": "/de/ai-governance-checklist/",
       "operational_planning": "/de/apps/operational-planning-tools.html",
+      "manual_workload_example": "/zion-app-network/app-network-batch40-sept25-de.html#manual-workload-cost",
       "industry_planning": "/zion-app-network/app/network-industry-planning-de.html#planning-paths",
       "showcase": "/de/apps-network-showcase/",
       "asset_return": "/zion-app-network/asset-return-verification-guide-de.html",
-      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html",
+      "form_builder_planning": "/zion-app-network/form-builder-planning-guide-de.html#request-to-completion",
       "all_apps": "/de/apps-network/",
       "field_quote_preview": "#field-quote-readiness-2026",
       "visit_planner": "#visit-window",
@@ -301,12 +336,17 @@
       "stock_check": "/de/depot-stock-balancer/#task-example",
       "check_warranty": "/de/warranty-lens/#task-example",
       "follow_replacement": "/de/zion-ai-warranty-tracker/#task-example",
-      "sim_delay": "/zion-app-network/app-network-batch67-sept27-de.html",
-      "sim_team": "/zion-app-network/app-network-batch55-sept27-de.html",
-      "sim_stock": "/zion-app-network/app-network-batch73-oct03-de.html",
-      "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html",
+      "sim_delay": "/zion-app-network/app-network-batch67-sept27-de.html#calculator",
+      "sim_team": "/zion-app-network/app-network-batch55-sept27-de.html#calculator",
+      "sim_stock": "/zion-app-network/app-network-batch73-oct03-de.html#calculator",
+      "sim_line": "/zion-app-network/app-network-batch59-sept27-de.html#calculator",
       "storage_maintenance": "/zion-app-network/storage-maintenance-briefing-2026-de.html",
-      "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example"
+      "scope_change": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-example",
+      "support_handoff_example": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-handoff-worked-example",
+      "supplier_stock_reply": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-purchase-lot",
+      "supplier_cost_comparison": "/zion-app-network/supplier-coverage.html#de",
+      "representative_test": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test",
+      "discovery_example": "/zion-app-network/app-to-pilot-paths-2026-de.html#discovery-scope-example"
     }
   },
   "locales": {
@@ -402,6 +442,10 @@
             {
               "route": "pilot_stop_example",
               "label": "See when to stop a pilot"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Compare cost per correct result"
             }
           ]
         },
@@ -452,15 +496,32 @@
           "route": "field_quote",
           "title": "Field quote preparation",
           "description": "List supplier and labor costs, travel, freight, local taxes and import charges separately, with currency, validity and exclusions. Confirm the cost evidence before requesting a formal quote. Example: for existing CAT6 links, request per-link results, a technical report, the certifier model and calibration status, and a visual rack inspection. Quote installation, relocation or repair separately.",
-          "label": "Prepare the quote inputs"
+          "label": "Prepare the quote inputs",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "Four of six available? Copy the supplier reply",
+            "class": "supplier-stock-home-example"
+          },
+          "additional_examples": [
+            {
+              "route": "supplier_cost_comparison",
+              "label": "Compare quotes by total cost",
+              "class": "supplier-cost-home-example"
+            }
+          ]
         },
         {
           "id": "operations-reliability-2026",
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Operations and reliability",
-          "description": "Connect maintenance planning, incident learning and service evidence in one practical guide.",
-          "label": "Explore the operations guide"
+          "description": "Connect maintenance planning, incident learning and service evidence in one practical guide. Fictional example: the agreed limit is 1 failure in 100 test requests. After the change, 3 of 100 comparable requests fail. Pause the rollout, follow the approved rollback plan and record a fresh test before resuming.",
+          "label": "Explore the operations guide",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Review the change-stop rules",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -476,7 +537,11 @@
           "route": "scope_change",
           "title": "Field visit handoff",
           "description": "Review the agreed scope, access window, technician and parts. Use a fictional extra-outlet request to document a scope change, obtain a revised quote and reconcile written client approval, the matching PO and Zion's operational release.",
-          "label": "Review the scope-change example"
+          "label": "Review the scope-change example",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "See what support can pass to purchasing"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -484,7 +549,12 @@
           "route": "completion",
           "title": "Service completion record",
           "description": "Keep work performed, test results, open items and customer acceptance clearly documented.",
-          "label": "Prepare the completion record"
+          "label": "Prepare the completion record",
+          "related_example": {
+            "route": "representative_test",
+            "label": "See the recovery test under load",
+            "class": "representative-test-home-example"
+          }
         },
         {
           "id": "asset-return-verification",
@@ -536,9 +606,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Communications",
-          "description": "Connect a communication task with a practical resource and a reviewable next action.",
-          "label": "Explore the communications guide"
+          "title": "Choose a communications workflow",
+          "description": "Compare four common bottlenecks before choosing one small, human-reviewed pilot.",
+          "label": "Open the communications showcase",
+          "comparison": {
+            "summary": "Compare the four workflows",
+            "items": [
+              [
+                "Call routing",
+                "Calls reach the wrong team. Count transfers and check the destination."
+              ],
+              [
+                "Call review",
+                "Call outcomes are unclear. Check that the summary agrees with the supplied notes."
+              ],
+              [
+                "Voicemail triage",
+                "Urgent callbacks wait too long. Count missed urgent messages."
+              ],
+              [
+                "Meeting actions",
+                "Tasks have no clear owner. Count actions with a confirmed owner and due date."
+              ]
+            ],
+            "example": "Fictional pilot: of 20 sample voicemails, two urgent callbacks were missed. Compare the same 20 examples with human review; stop if any urgent callback is missed. Do not use actual recordings or send messages."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -551,8 +643,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Operational planning tools",
-          "description": "Bring manual workload costs, SLA scenarios and AI governance checks into one planning path. The three tools work in your browser without uploading your inputs; their outputs support estimates and self-assessment.",
-          "label": "Open the collection"
+          "description": "Bring manual workload costs, SLA scenarios and AI governance checks into one planning path. The three tools work in your browser without uploading your inputs; their outputs support estimates and self-assessment. Fictional baseline: 30 requests a week at 12 minutes each take 6 hours. Record rework separately and measure a comparable week before claiming savings.",
+          "label": "Open the collection",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Estimate the cost of the manual workload",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -638,7 +735,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "See how to turn a process into a pilot"
     },
     "pt": {
       "meta_title": "Rede de Apps Zion — ferramentas e guias para sua próxima tarefa de TI",
@@ -732,6 +830,10 @@
             {
               "route": "pilot_stop_example",
               "label": "Veja quando interromper um piloto"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Comparar o custo por acerto"
             }
           ]
         },
@@ -782,15 +884,32 @@
           "route": "field_quote",
           "title": "Preparação de cotação de campo",
           "description": "Discrimine custos de fornecedor e mão de obra, viagens, frete, tributos locais e importação, com moeda, validade e exclusões. Confirme as evidências dos custos antes de solicitar a cotação formal. Exemplo: para enlaces CAT6 existentes, solicite resultados por enlace, laudo técnico, modelo e situação da calibração do certificador, além de inspeção visual do rack. Cote instalação, remanejamento ou reparo separadamente.",
-          "label": "Preparar os dados da cotação"
+          "label": "Preparar os dados da cotação",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "Quatro de seis disponíveis? Copie a resposta ao fornecedor",
+            "class": "supplier-stock-home-example"
+          },
+          "additional_examples": [
+            {
+              "route": "supplier_cost_comparison",
+              "label": "Comparar cotações pelo custo total",
+              "class": "supplier-cost-home-example"
+            }
+          ]
         },
         {
           "id": "operations-reliability-2026",
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Operações e confiabilidade",
-          "description": "Conecte planejamento de manutenção, aprendizado com incidentes e evidências do serviço em um guia prático.",
-          "label": "Explorar o guia de operações"
+          "description": "Conecte planejamento de manutenção, aprendizado com incidentes e evidências do serviço em um guia prático. Exemplo fictício: o limite combinado é de 1 falha em 100 solicitações de teste. Após a mudança, 3 de 100 solicitações comparáveis falham. Pause a ampliação, siga o plano de reversão aprovado e registre um novo teste antes de retomar.",
+          "label": "Explorar o guia de operações",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Revise quando interromper a mudança",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -806,7 +925,11 @@
           "route": "scope_change",
           "title": "Passagem de visita técnica",
           "description": "Confira escopo, janela de acesso, técnico e peças. Use o pedido fictício de um ponto de rede extra para registrar a mudança, obter uma cotação revisada e conciliar o aceite escrito do cliente, o PO correspondente e a liberação operacional da Zion.",
-          "label": "Veja o exemplo de mudança de escopo"
+          "label": "Veja o exemplo de mudança de escopo",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "Veja o que o suporte pode repassar a Compras"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -814,7 +937,12 @@
           "route": "completion",
           "title": "Registro de conclusão de serviço",
           "description": "Documente com clareza o trabalho realizado, os resultados dos testes, as pendências e o aceite do cliente.",
-          "label": "Preparar o registro de conclusão"
+          "label": "Preparar o registro de conclusão",
+          "related_example": {
+            "route": "representative_test",
+            "label": "Veja o exemplo de recuperação sob carga",
+            "class": "representative-test-home-example"
+          }
         },
         {
           "id": "asset-return-verification",
@@ -866,9 +994,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Comunicações",
-          "description": "Conecte uma tarefa de comunicação a um recurso prático e a uma próxima ação que possa ser revisada.",
-          "label": "Explorar o guia de comunicações"
+          "title": "Escolha um fluxo de comunicação",
+          "description": "Compare quatro gargalos comuns antes de escolher um piloto pequeno com revisão humana.",
+          "label": "Abrir a vitrine de comunicações",
+          "comparison": {
+            "summary": "Comparar os quatro fluxos",
+            "items": [
+              [
+                "Roteamento de chamadas",
+                "Chamadas chegam à equipe errada. Conte as transferências e confira o destino."
+              ],
+              [
+                "Revisão de chamadas",
+                "O resultado da chamada não está claro. Confira se o resumo corresponde às anotações fornecidas."
+              ],
+              [
+                "Triagem de recados",
+                "Retornos urgentes demoram. Conte os recados urgentes não identificados."
+              ],
+              [
+                "Ações de reunião",
+                "As tarefas ficam sem responsável. Conte as ações com responsável e prazo confirmados."
+              ]
+            ],
+            "example": "Piloto fictício: em 20 recados de exemplo, dois retornos urgentes passaram despercebidos. Compare os mesmos 20 exemplos com revisão humana e interrompa o teste se algum retorno urgente passar despercebido. Não use gravações reais nem envie mensagens."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -881,8 +1031,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Ferramentas de planejamento operacional",
-          "description": "Reúna custos do trabalho manual, cenários de SLA e controles de governança de IA em um percurso de planejamento. As três ferramentas funcionam no navegador sem enviar suas entradas; os resultados apoiam estimativas e autoavaliação.",
-          "label": "Abrir a coleção"
+          "description": "Reúna custos do trabalho manual, cenários de SLA e controles de governança de IA em um percurso de planejamento. As três ferramentas funcionam no navegador sem enviar suas entradas; os resultados apoiam estimativas e autoavaliação. Base fictícia: 30 solicitações por semana, a 12 minutos cada, somam 6 horas. Registre o retrabalho à parte e meça uma semana comparável antes de afirmar que houve economia.",
+          "label": "Abrir a coleção",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Estime o custo do trabalho manual",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -968,7 +1123,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "Veja como transformar um processo em um teste"
     },
     "es": {
       "meta_title": "Red de Apps Zion — herramientas y guías para su próxima tarea de TI",
@@ -1062,6 +1218,10 @@
             {
               "route": "pilot_stop_example",
               "label": "Vea cuándo detener un piloto"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Comparar el coste por acierto"
             }
           ]
         },
@@ -1112,15 +1272,32 @@
           "route": "field_quote",
           "title": "Preparación de presupuesto de campo",
           "description": "Desglose los costos del proveedor y de mano de obra, viajes, transporte, impuestos locales e importación, con moneda, vigencia y exclusiones. Confirme las evidencias de costos antes de solicitar una cotización formal. Ejemplo: para enlaces CAT6 existentes, solicite resultados por enlace, informe técnico, modelo y estado de calibración del certificador, además de una inspección visual del rack. Presupueste instalación, reorganización o reparación por separado.",
-          "label": "Preparar los datos del presupuesto"
+          "label": "Preparar los datos del presupuesto",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "¿Hay cuatro de seis disponibles? Copia la respuesta al proveedor",
+            "class": "supplier-stock-home-example"
+          },
+          "additional_examples": [
+            {
+              "route": "supplier_cost_comparison",
+              "label": "Comparar cotizaciones por costo total",
+              "class": "supplier-cost-home-example"
+            }
+          ]
         },
         {
           "id": "operations-reliability-2026",
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Operaciones y fiabilidad",
-          "description": "Conecte planificación de mantenimiento, aprendizaje de incidentes y evidencias del servicio en una guía práctica.",
-          "label": "Explorar la guía de operaciones"
+          "description": "Conecte planificación de mantenimiento, aprendizaje de incidentes y evidencias del servicio en una guía práctica. Ejemplo ficticio: el límite acordado es 1 fallo en 100 solicitudes de prueba. Tras el cambio, fallan 3 de 100 solicitudes comparables. Detén la ampliación, sigue el plan de reversión aprobado y registra una nueva prueba antes de reanudarla.",
+          "label": "Explorar la guía de operaciones",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Revisa cuándo detener el cambio",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -1136,7 +1313,11 @@
           "route": "scope_change",
           "title": "Traspaso de visita técnica",
           "description": "Revise el alcance, la ventana de acceso, el técnico y las piezas. Use una solicitud ficticia de una toma adicional para documentar el cambio, obtener un presupuesto revisado y conciliar la aceptación escrita del cliente, el PO y la autorización operativa de Zion.",
-          "label": "Vea el ejemplo de cambio de alcance"
+          "label": "Vea el ejemplo de cambio de alcance",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "Vea qué puede comunicar Soporte a Compras"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -1144,7 +1325,12 @@
           "route": "completion",
           "title": "Registro de cierre del servicio",
           "description": "Documente con claridad trabajos realizados, resultados de pruebas, asuntos pendientes y aceptación del cliente.",
-          "label": "Preparar el registro de cierre"
+          "label": "Preparar el registro de cierre",
+          "related_example": {
+            "route": "representative_test",
+            "label": "Ver el ejemplo de recuperación con carga",
+            "class": "representative-test-home-example"
+          }
         },
         {
           "id": "asset-return-verification",
@@ -1196,9 +1382,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Comunicaciones",
-          "description": "Conecte una tarea de comunicación con un recurso práctico y una próxima acción que pueda revisarse.",
-          "label": "Explorar la guía de comunicaciones"
+          "title": "Elija un flujo de comunicación",
+          "description": "Compare cuatro problemas frecuentes antes de elegir un piloto acotado con revisión humana.",
+          "label": "Abrir la muestra de comunicaciones",
+          "comparison": {
+            "summary": "Comparar los cuatro flujos",
+            "items": [
+              [
+                "Enrutamiento de llamadas",
+                "Las llamadas llegan al equipo equivocado. Cuente las transferencias y compruebe el destino."
+              ],
+              [
+                "Revisión de llamadas",
+                "El resultado no está claro. Compruebe que el resumen coincida con las notas facilitadas."
+              ],
+              [
+                "Clasificación de mensajes de voz",
+                "Las devoluciones urgentes se retrasan. Cuente los mensajes urgentes que pasan desapercibidos."
+              ],
+              [
+                "Acciones de reuniones",
+                "Las tareas quedan sin responsable. Cuente las acciones con responsable y fecha límite confirmados."
+              ]
+            ],
+            "example": "Piloto ficticio: de 20 mensajes de voz de ejemplo, dos devoluciones urgentes pasaron desapercibidas. Compare los mismos 20 ejemplos con revisión humana y detenga la prueba si se omite una devolución urgente. No use grabaciones reales ni envíe mensajes."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -1211,8 +1419,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Herramientas de planificación operativa",
-          "description": "Reúna costes del trabajo manual, escenarios de SLA y controles de gobernanza de IA en una ruta de planificación. Las tres herramientas funcionan en el navegador sin enviar sus datos; los resultados apoyan estimaciones y autoevaluación.",
-          "label": "Abrir la colección"
+          "description": "Reúna costes del trabajo manual, escenarios de SLA y controles de gobernanza de IA en una ruta de planificación. Las tres herramientas funcionan en el navegador sin enviar sus datos; los resultados apoyan estimaciones y autoevaluación. Referencia ficticia: 30 solicitudes por semana, a 12 minutos cada una, suman 6 horas. Registra el retrabajo por separado y mide una semana comparable antes de afirmar que hubo ahorro.",
+          "label": "Abrir la colección",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Estima el coste del trabajo manual",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -1298,7 +1511,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "Vea cómo convertir un proceso en una prueba"
     },
     "fr": {
       "meta_title": "Réseau d’apps Zion — outils et guides pour votre prochaine tâche IT",
@@ -1392,6 +1606,10 @@
             {
               "route": "pilot_stop_example",
               "label": "Voir quand arrêter un pilote"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Comparer le coût par résultat correct"
             }
           ]
         },
@@ -1442,15 +1660,32 @@
           "route": "field_quote",
           "title": "Préparation d’un devis d’intervention",
           "description": "Détaillez séparément les coûts du fournisseur et de main-d’œuvre, les déplacements, le transport, les taxes locales et les frais d’importation, avec devise, validité et exclusions. Vérifiez les justificatifs avant de demander un devis formel. Exemple : pour des liaisons CAT6 existantes, demandez les résultats par liaison, un rapport technique, le modèle et l’état d’étalonnage du testeur de certification, ainsi qu’une inspection visuelle de la baie. Chiffrez séparément toute installation, réorganisation ou réparation.",
-          "label": "Préparer les éléments du devis"
+          "label": "Préparer les éléments du devis",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "Quatre sur six disponibles ? Copiez la réponse au fournisseur",
+            "class": "supplier-stock-home-example"
+          },
+          "additional_examples": [
+            {
+              "route": "supplier_cost_comparison",
+              "label": "Comparer les devis selon leur coût total",
+              "class": "supplier-cost-home-example"
+            }
+          ]
         },
         {
           "id": "operations-reliability-2026",
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Opérations et fiabilité",
-          "description": "Reliez maintenance, enseignements tirés des incidents et preuves de service dans un guide pratique.",
-          "label": "Explorer le guide des opérations"
+          "description": "Reliez maintenance, enseignements tirés des incidents et preuves de service dans un guide pratique. Exemple fictif : la limite convenue est de 1 échec pour 100 requêtes de test. Après le changement, 3 requêtes comparables sur 100 échouent. Suspendez le déploiement, suivez le plan de retour arrière approuvé et consignez un nouvel essai avant de reprendre.",
+          "label": "Explorer le guide des opérations",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Vérifier quand interrompre le changement",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -1466,7 +1701,11 @@
           "route": "scope_change",
           "title": "Préparation d’une visite technique",
           "description": "Vérifiez le périmètre, le créneau d'accès, le technicien et les pièces. Une demande fictive de prise supplémentaire montre comment consigner le changement, obtenir un devis révisé et rapprocher l'accord écrit du client, le PO et l'autorisation opérationnelle de Zion.",
-          "label": "Voir l'exemple de changement de périmètre"
+          "label": "Voir l'exemple de changement de périmètre",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "Voir ce que l’assistance peut transmettre aux achats"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -1474,7 +1713,12 @@
           "route": "completion",
           "title": "Dossier de clôture de service",
           "description": "Documentez clairement travaux réalisés, résultats des tests, points ouverts et acceptation du client.",
-          "label": "Préparer le dossier de clôture"
+          "label": "Préparer le dossier de clôture",
+          "related_example": {
+            "route": "representative_test",
+            "label": "Voir l’exemple de rétablissement en charge",
+            "class": "representative-test-home-example"
+          }
         },
         {
           "id": "asset-return-verification",
@@ -1526,9 +1770,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Communications",
-          "description": "Reliez une tâche de communication à une ressource pratique et à une prochaine action pouvant être revue.",
-          "label": "Explorer le guide des communications"
+          "title": "Choisissez un flux de communication",
+          "description": "Comparez quatre difficultés courantes avant de choisir un pilote limité avec validation humaine.",
+          "label": "Ouvrir la présentation des outils de communication",
+          "comparison": {
+            "summary": "Comparer les quatre flux",
+            "items": [
+              [
+                "Routage des appels",
+                "Les appels arrivent à la mauvaise équipe. Comptez les transferts et vérifiez le destinataire."
+              ],
+              [
+                "Revue des appels",
+                "Le résultat de l’appel est incertain. Vérifiez que le résumé correspond aux notes fournies."
+              ],
+              [
+                "Tri des messages vocaux",
+                "Les rappels urgents tardent. Comptez les messages urgents non repérés."
+              ],
+              [
+                "Actions après réunion",
+                "Certaines tâches n’ont pas de responsable. Comptez les actions dont le responsable et l’échéance sont confirmés."
+              ]
+            ],
+            "example": "Pilote fictif : sur 20 messages vocaux d’exemple, deux rappels urgents n’ont pas été repérés. Comparez les mêmes 20 exemples avec une validation humaine et arrêtez le test si un rappel urgent est manqué. N’utilisez pas d’enregistrements réels et n’envoyez aucun message."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -1541,8 +1807,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Outils de planification opérationnelle",
-          "description": "Réunissez coûts du travail manuel, scénarios SLA et contrôles de gouvernance IA dans un même parcours. Les trois outils fonctionnent dans le navigateur sans transmettre vos saisies ; les résultats servent à l’estimation et à l’autoévaluation.",
-          "label": "Ouvrir la collection"
+          "description": "Réunissez coûts du travail manuel, scénarios SLA et contrôles de gouvernance IA dans un même parcours. Les trois outils fonctionnent dans le navigateur sans transmettre vos saisies ; les résultats servent à l’estimation et à l’autoévaluation. Référence fictive : 30 demandes par semaine à 12 minutes chacune représentent 6 heures. Consignez les reprises séparément et mesurez une semaine comparable avant de conclure à des économies.",
+          "label": "Ouvrir la collection",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Estimer le coût du travail manuel",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -1628,7 +1899,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "Voir comment transformer un processus en test"
     },
     "de": {
       "meta_title": "Zion App-Netzwerk — Werkzeuge und Leitfäden für Ihre nächste IT-Aufgabe",
@@ -1722,6 +1994,10 @@
             {
               "route": "pilot_stop_example",
               "label": "Beispiel: Wann den Pilotversuch stoppen?"
+            },
+            {
+              "route": "pilot_unit_cost_example",
+              "label": "Kosten pro richtigem Ergebnis vergleichen"
             }
           ]
         },
@@ -1772,15 +2048,32 @@
           "route": "field_quote",
           "title": "Vorbereitung eines Serviceangebots",
           "description": "Führen Sie Lieferanten- und Arbeitskosten, Reisen, Fracht, lokale Steuern und Einfuhrkosten getrennt auf, einschließlich Währung, Gültigkeit und Ausschlüssen. Prüfen Sie die Kostennachweise, bevor Sie ein verbindliches Angebot anfordern. Beispiel: Fordern Sie für vorhandene CAT6-Strecken Einzelergebnisse, einen Prüfbericht, Modell und Kalibrierstatus des Zertifizierungsgeräts sowie eine Sichtprüfung des Racks an. Lassen Sie Installation, Umbauten oder Reparatur separat anbieten.",
-          "label": "Angebotsgrundlagen vorbereiten"
+          "label": "Angebotsgrundlagen vorbereiten",
+          "related_example": {
+            "route": "supplier_stock_reply",
+            "label": "Vier von sechs verfügbar? Antwort an den Lieferanten kopieren",
+            "class": "supplier-stock-home-example"
+          },
+          "additional_examples": [
+            {
+              "route": "supplier_cost_comparison",
+              "label": "Angebote nach Gesamtkosten vergleichen",
+              "class": "supplier-cost-home-example"
+            }
+          ]
         },
         {
           "id": "operations-reliability-2026",
           "heading_id": "operations-reliability-heading",
           "route": "operations",
           "title": "Betrieb und Zuverlässigkeit",
-          "description": "Verbinden Sie Wartungsplanung, Erkenntnisse aus Störungen und Servicenachweise in einem praktischen Leitfaden.",
-          "label": "Betriebsleitfaden entdecken"
+          "description": "Verbinden Sie Wartungsplanung, Erkenntnisse aus Störungen und Servicenachweise in einem praktischen Leitfaden. Fiktives Beispiel: Vereinbart ist höchstens 1 Fehler bei 100 Testanfragen. Nach der Änderung schlagen 3 von 100 vergleichbaren Anfragen fehl. Stoppen Sie die weitere Einführung, folgen Sie dem genehmigten Rücksetzplan und dokumentieren Sie vor der Fortsetzung einen neuen Test.",
+          "label": "Betriebsleitfaden entdecken",
+          "related_example": {
+            "route": "change_stop_example",
+            "label": "Abbruchkriterien für die Änderung prüfen",
+            "class": "change-stop-home-example"
+          }
         },
         {
           "id": "operations-evidence-2026",
@@ -1796,7 +2089,11 @@
           "route": "scope_change",
           "title": "Übergabe eines Technikereinsatzes",
           "description": "Prüfen Sie Umfang, Zugangsfenster, Techniker und Ersatzteile. Eine fiktive Zusatzanfrage für eine Netzwerkdose zeigt, wie Sie die Änderung dokumentieren, ein neues Angebot einholen und Kundenzustimmung, passende PO und operative Zion-Freigabe abgleichen.",
-          "label": "Beispiel zur Umfangsänderung ansehen"
+          "label": "Beispiel zur Umfangsänderung ansehen",
+          "related_example": {
+            "route": "support_handoff_example",
+            "label": "Sehen, was der Support an den Einkauf weitergeben kann"
+          }
         },
         {
           "id": "field-service-completion-pack",
@@ -1804,7 +2101,12 @@
           "route": "completion",
           "title": "Dokumentation des Serviceabschlusses",
           "description": "Dokumentieren Sie erledigte Arbeiten, Testergebnisse, offene Punkte und Kundenabnahme nachvollziehbar.",
-          "label": "Abschlussdokumentation vorbereiten"
+          "label": "Abschlussdokumentation vorbereiten",
+          "related_example": {
+            "route": "representative_test",
+            "label": "Beispiel zur Wiederherstellung unter Last ansehen",
+            "class": "representative-test-home-example"
+          }
         },
         {
           "id": "asset-return-verification",
@@ -1856,9 +2158,31 @@
         {
           "id": "communications-suite",
           "route": "communications",
-          "title": "Kommunikation",
-          "description": "Verbinden Sie eine Kommunikationsaufgabe mit einer praktischen Ressource und einem überprüfbaren nächsten Schritt.",
-          "label": "Kommunikationsleitfaden entdecken"
+          "title": "Wählen Sie einen Kommunikationsablauf",
+          "description": "Vergleichen Sie vier häufige Engpässe, bevor Sie einen kleinen Pilotversuch mit menschlicher Prüfung auswählen.",
+          "label": "Übersicht der Kommunikationswerkzeuge öffnen",
+          "comparison": {
+            "summary": "Die vier Abläufe vergleichen",
+            "items": [
+              [
+                "Anrufweiterleitung",
+                "Anrufe landen beim falschen Team. Zählen Sie Weiterleitungen und prüfen Sie das Ziel."
+              ],
+              [
+                "Anrufnachbereitung",
+                "Das Ergebnis des Anrufs ist unklar. Prüfen Sie, ob die Zusammenfassung zu den bereitgestellten Notizen passt."
+              ],
+              [
+                "Sichtung von Sprachnachrichten",
+                "Dringende Rückrufe verzögern sich. Zählen Sie übersehene dringende Nachrichten."
+              ],
+              [
+                "Aufgaben aus Besprechungen",
+                "Aufgaben haben keine Zuständigen. Zählen Sie Aufgaben mit bestätigter Zuständigkeit und Frist."
+              ]
+            ],
+            "example": "Fiktiver Pilotversuch: Bei 20 Beispiel-Sprachnachrichten wurden zwei dringende Rückrufe übersehen. Vergleichen Sie dieselben 20 Beispiele mit menschlicher Prüfung. Brechen Sie den Test ab, wenn ein dringender Rückruf übersehen wird. Verwenden Sie keine echten Aufnahmen und versenden Sie keine Nachrichten."
+          }
         },
         {
           "id": "insurance-evidence-hub",
@@ -1871,8 +2195,13 @@
           "id": "operational-planning-collection",
           "route": "operational_planning",
           "title": "Werkzeuge für die operative Planung",
-          "description": "Verbinden Sie manuelle Arbeitskosten, SLA-Szenarien und KI-Governance-Kontrollen in einem Planungsablauf. Die drei Werkzeuge laufen im Browser, ohne Ihre Eingaben zu übertragen; die Ergebnisse dienen Schätzungen und der Selbsteinschätzung.",
-          "label": "Sammlung öffnen"
+          "description": "Verbinden Sie manuelle Arbeitskosten, SLA-Szenarien und KI-Governance-Kontrollen in einem Planungsablauf. Die drei Werkzeuge laufen im Browser, ohne Ihre Eingaben zu übertragen; die Ergebnisse dienen Schätzungen und der Selbsteinschätzung. Fiktive Ausgangslage: 30 Anfragen pro Woche mit je 12 Minuten Aufwand ergeben 6 Stunden. Erfassen Sie Nacharbeit separat und messen Sie eine vergleichbare Woche, bevor Sie Einsparungen angeben.",
+          "label": "Sammlung öffnen",
+          "related_example": {
+            "route": "manual_workload_example",
+            "label": "Kosten der manuellen Arbeit abschätzen",
+            "class": "manual-workload-home-example"
+          }
         },
         {
           "id": "industry-planning-collection",
@@ -1958,7 +2287,8 @@
             }
           ]
         }
-      }
+      },
+      "discovery_example_label": "So wird aus einem Prozess ein Test"
     }
   }
 }

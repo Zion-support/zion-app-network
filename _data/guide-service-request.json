@@ -52,6 +52,20 @@
               "href": "/zion-app-network/app/network-field-service-showcase.html#service-intake",
               "language": "en",
               "linkLabel": "Open the field-service intake checklist"
+            },
+            {
+              "name": "Test how requests are routed",
+              "description": "Use a fictional test queue to check that complete requests reach a reviewer, incomplete requests stay pending, and repeat submissions do not create a second task.",
+              "href": "/zion-app-network/form-builder-planning-guide.html#practice",
+              "language": "en",
+              "linkLabel": "Open the Form Builder exercise"
+            },
+            {
+              "name": "Check the spare before a storage visit",
+              "description": "See why a supplier reservation does not prove that the compatible spare is ready for the visit.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026.html#spare-readiness",
+              "language": "en",
+              "linkLabel": "Open the spare-readiness example"
             }
           ]
         },
@@ -123,6 +137,46 @@
           ]
         },
         {
+          "id": "rescheduled-installation",
+          "title": "Fictional exercise: replan a postponed server installation",
+          "intro": "The original rack installation window was canceled. The team has no replacement date yet. Keep the visit pending and reconfirm the prerequisites below rather than carrying the original approvals forward by assumption.",
+          "table": {
+            "caption": "Reconfirm the visit; keep installation, testing and acceptance separate",
+            "columns": [
+              "Check",
+              "Record before moving ahead"
+            ],
+            "rows": [
+              [
+                "Local window and access",
+                "Request written confirmation of the replacement window, local time zone, rack access and any escort."
+              ],
+              [
+                "Equipment and accessories",
+                "Ask the site contact to verify the server, compatible rails and required cables are physically on site."
+              ],
+              [
+                "Execution and validation",
+                "Name who will install and who will run and review the agreed checks. Until the revised scope and price have written client confirmation, a matching PO and separate Zion release, do not dispatch."
+              ],
+              [
+                "Evidence and acceptance",
+                "After authorized work, record what was installed and the test results separately. Leave client acceptance pending until the authorized reviewer confirms it in writing."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026.html#rack-readiness-title",
+            "label": "Back to the rack installation checklist"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
+            "label": "Open the post-installation report template",
+            "note": "After authorized work, record what was installed and which checks were run; keep client acceptance separate."
+          }
+        },
+        {
           "id": "review-handoff",
           "title": "3. Agree the handoff and the completion record",
           "intro": "A complete brief supports a decision; it does not authorize execution. Keep open requirements assigned to a person and a review deadline. Define the client's acceptance contact and the evidence they will receive before the work is released.",
@@ -145,9 +199,40 @@
               "name": "Physical server relocation: what to record",
               "description": "Fictional example: moving server LAB-01 from rack A to rack B. Before the move: confirm which assets are in or out of scope, the source and destination, access to both racks, the authorized work window, and who is responsible. Record the inventory and condition at departure. In transit: confirm protection approved for the equipment and record who handed it over, who received it, and when. On arrival: reconcile the inventory and condition; pause and notify the responsible lead if any equipment is damaged or does not match the inventory. After authorized installation: record the agreed tests, whether service was restored or the previous state reinstated, open items, and separate sign-off from the client's authorized representative. Physical delivery alone does not prove service restoration or client sign-off.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide.html#split-custody",
+                "label": "Check separate receipts for items moved in stages"
+              }
+            },
+            {
+              "name": "Classify an urgent visit when the address is missing",
+              "description": "If an urgent request has no site address, record it as pending and ask for the location. Triage is not authorization; keep scheduling on hold until written approval, a matching purchase order and operational release are in place.",
+              "href": "https://ziontechgroup.com/zion-app-network/cases-en.html#dispatch",
+              "linkLabel": "Open the urgent-request triage example",
               "language": "en"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional example: do not treat a revised quote as approved",
+            "columns": [
+              "Version or record",
+              "What changed",
+              "What to do"
+            ],
+            "rows": [
+              [
+                "V2 · inspection",
+                "The client accepted the inspection in writing. The purchase order (PO) references V2.",
+                "Record the accepted scope and the matching PO. The inspection still needs Zion’s separate operational release."
+              ],
+              [
+                "V3 · return visit and part",
+                "A revised quote adds a return visit and replacement part. The client has not accepted V3 in writing.",
+                "Keep the additions on hold. Do not schedule the return or order the part until V3 is accepted in writing, the PO matches it, and Zion issues its separate release."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -157,7 +242,11 @@
         },
         {
           "title": "Confirm the practical prerequisites",
-          "body": "Ask the responsible team to verify access rules, required skills, remote support, parts compatibility and availability. Request a scoped quotation with taxes, travel, freight and applicable import costs shown explicitly. Keep proposed dates separate from confirmed availability."
+          "body": "Ask the responsible team to verify access rules, required skills, remote support, parts compatibility and availability. Request a scoped quotation with taxes, travel, freight and applicable import costs shown explicitly. Keep proposed dates separate from confirmed availability.",
+          "link": {
+            "href": "/zion-app-network/practice/field-en.html#batch67-sept27",
+            "label": "Practice what to do when a part is late"
+          }
         },
         {
           "title": "Complete the approvals before any commitment",
@@ -213,6 +302,20 @@
               "href": "/zion-app-network/app/network-field-service-showcase-pt-br.html#service-intake",
               "language": "pt",
               "linkLabel": "Abrir o checklist de solicitação de serviço em campo"
+            },
+            {
+              "name": "Teste a triagem da solicitação",
+              "description": "Em uma fila de teste, confira se os pedidos completos chegam à revisão, se os incompletos ficam pendentes e se o reenvio não cria outra tarefa. Use apenas dados fictícios.",
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#practice",
+              "language": "pt",
+              "linkLabel": "Abrir o exercício do Form Builder"
+            },
+            {
+              "name": "Confira a peça de reposição antes da visita de storage",
+              "description": "Veja por que a reserva do fornecedor não prova que a peça compatível está pronta para a visita.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html#spare-readiness",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de conferência da peça"
             }
           ]
         },
@@ -284,6 +387,46 @@
           ]
         },
         {
+          "id": "rescheduled-installation",
+          "title": "Exercício fictício: reprograme uma instalação de servidor",
+          "intro": "A janela original de instalação em rack foi cancelada. Ainda não há nova data. Mantenha a visita pendente e confirme novamente os pré-requisitos abaixo, sem reaproveitar as aprovações anteriores por presunção.",
+          "table": {
+            "caption": "Confirme a nova visita e separe instalação, validação e aceite",
+            "columns": [
+              "Verificação",
+              "O que registrar para avançar"
+            ],
+            "rows": [
+              [
+                "Janela local e acesso",
+                "Peça confirmação escrita da nova janela, do fuso local, do acesso ao rack e da necessidade de acompanhante."
+              ],
+              [
+                "Equipamento e acessórios",
+                "Peça ao contato local que verifique se o servidor, os trilhos compatíveis e os cabos necessários estão no local."
+              ],
+              [
+                "Execução e validação",
+                "Indique quem fará a instalação e quem vai executar e revisar os testes acordados. Sem confirmação escrita do cliente para escopo e preço revisados, PO correspondente e liberação operacional separada da Zion, não despache."
+              ],
+              [
+                "Evidências e aceite",
+                "Depois do trabalho autorizado, registre separadamente o que foi instalado e os resultados dos testes. Mantenha o aceite pendente até a confirmação escrita do responsável autorizado pelo cliente."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rack-readiness-title",
+            "label": "Voltar ao checklist de instalação em rack"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+            "label": "Abrir o modelo de relatório pós-instalação",
+            "note": "Após o trabalho autorizado, registre o que foi instalado e quais testes foram executados. Mantenha o aceite do cliente separado."
+          }
+        },
+        {
           "id": "review-handoff",
           "title": "3. Combine a passagem do serviço e o registro de conclusão",
           "intro": "Um resumo completo apoia uma decisão; não autoriza a execução. Atribua a cada requisito pendente um responsável e um prazo de revisão. Defina o contato de aceite do cliente e as evidências que ele receberá antes de liberar o trabalho.",
@@ -306,9 +449,40 @@
               "name": "Mudança física de servidor: o que registrar",
               "description": "Exemplo fictício: mover o servidor LAB-01 do rack A para o rack B. Antes: confirme os ativos incluídos e excluídos, origem e destino, acesso aos dois racks, janela autorizada e responsáveis. Registre inventário e condição de saída. No transporte: confirme proteção aprovada para o equipamento e registre quem entregou, quem recebeu e quando. Na chegada: compare inventário e condição; se houver dano ou divergência, pause e comunique o responsável. Após a instalação autorizada, registre os testes acordados, a restauração do serviço ou o retorno ao estado anterior, as pendências e o aceite separado do responsável do cliente. A entrega física não comprova restauração nem aceite.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html",
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide-pt-br.html#split-custody",
+                "label": "Confira os comprovantes de itens transportados em etapas"
+              }
+            },
+            {
+              "name": "Faça a triagem de uma visita urgente sem endereço",
+              "description": "Se uma solicitação urgente não informar o endereço do local, registre-a como pendente e peça o endereço. A triagem não autoriza a visita: não agende sem aprovação por escrito, ordem de compra correspondente e liberação operacional.",
+              "href": "https://ziontechgroup.com/zion-app-network/cases-pt.html#dispatch",
+              "linkLabel": "Abrir o exemplo de triagem de solicitação urgente",
               "language": "pt"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemplo fictício: cotação revisada não é cotação aprovada",
+            "columns": [
+              "Versão ou registro",
+              "O que mudou",
+              "O que fazer"
+            ],
+            "rows": [
+              [
+                "V2 · inspeção",
+                "O cliente aceitou a inspeção por escrito. A ordem de compra (PO) indica V2.",
+                "Registre o escopo aceito e a PO correspondente. A inspeção ainda exige liberação operacional separada da Zion."
+              ],
+              [
+                "V3 · retorno e peça",
+                "A cotação revisada acrescenta uma visita de retorno e uma peça de reposição. O cliente ainda não aceitou a V3 por escrito.",
+                "Mantenha os acréscimos pendentes. Não agende o retorno nem compre a peça até haver aceite escrito da V3, PO correspondente e liberação operacional separada da Zion."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -322,7 +496,11 @@
         },
         {
           "title": "Confirme os pré-requisitos práticos",
-          "body": "Peça à equipe responsável que verifique regras de acesso, competências necessárias, apoio remoto, compatibilidade das peças e disponibilidade. Solicite uma cotação com escopo definido e impostos, deslocamento, frete e custos de importação aplicáveis explícitos. Separe datas propostas de disponibilidade confirmada."
+          "body": "Peça à equipe responsável que verifique regras de acesso, competências necessárias, apoio remoto, compatibilidade das peças e disponibilidade. Solicite uma cotação com escopo definido e impostos, deslocamento, frete e custos de importação aplicáveis explícitos. Separe datas propostas de disponibilidade confirmada.",
+          "link": {
+            "href": "/zion-app-network/practice/field-pt.html#batch67-sept27",
+            "label": "Pratique a decisão quando a peça atrasa"
+          }
         },
         {
           "title": "Conclua as aprovações antes de assumir compromissos",
@@ -378,6 +556,20 @@
               "href": "/zion-app-network/app/network-field-service-showcase-es.html#service-intake",
               "language": "es",
               "linkLabel": "Abrir la lista de comprobación de la solicitud de campo"
+            },
+            {
+              "name": "Pruebe cómo se derivan las solicitudes",
+              "description": "Use datos ficticios en una cola de pruebas. Compruebe que las solicitudes completas llegan a revisión, que las incompletas quedan pendientes y que reenviar la misma solicitud no crea otra tarea.",
+              "href": "/zion-app-network/form-builder-planning-guide-es.html#practice",
+              "language": "es",
+              "linkLabel": "Abrir el ejercicio de Form Builder"
+            },
+            {
+              "name": "Comprueba el repuesto antes de la visita de almacenamiento",
+              "description": "Una reserva del proveedor no demuestra que el repuesto compatible esté preparado para la visita.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-es.html#spare-readiness",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de verificación del repuesto"
             }
           ]
         },
@@ -449,6 +641,46 @@
           ]
         },
         {
+          "id": "rescheduled-installation",
+          "title": "Ejercicio ficticio: reprogramar una instalación de servidor",
+          "intro": "Se canceló la ventana original de instalación en rack. Todavía no hay fecha de reemplazo. Mantén la visita pendiente y vuelve a confirmar los requisitos sin dar por válidas las aprobaciones anteriores.",
+          "table": {
+            "caption": "Confirma la nueva visita; separa instalación, validación y aceptación",
+            "columns": [
+              "Verificación",
+              "Qué registrar antes de avanzar"
+            ],
+            "rows": [
+              [
+                "Ventana local y acceso",
+                "Solicita confirmación escrita de la nueva ventana, la zona horaria local, el acceso al rack y si se requiere acompañante."
+              ],
+              [
+                "Equipo y accesorios",
+                "Pide al contacto local que verifique que el servidor, los rieles compatibles y los cables necesarios están en el lugar."
+              ],
+              [
+                "Ejecución y validación",
+                "Identifica quién instalará el equipo y quién ejecutará y revisará las pruebas acordadas. No envíes al técnico sin confirmación escrita del cliente del alcance y precio revisados, orden de compra correspondiente y autorización operativa de Zion."
+              ],
+              [
+                "Evidencias y aceptación",
+                "Tras el trabajo autorizado, registra por separado lo instalado y los resultados. Deja pendiente la aceptación del cliente hasta que su responsable autorizado la confirme por escrito."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-es.html#rack-readiness-title",
+            "label": "Volver a la lista de instalación en rack"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
+            "label": "Abrir la plantilla del informe posterior a la instalación",
+            "note": "Tras el trabajo autorizado, registra qué se instaló y qué pruebas se realizaron. Mantén aparte la aceptación del cliente."
+          }
+        },
+        {
           "id": "review-handoff",
           "title": "3. Acuerde el traspaso y el registro de finalización",
           "intro": "Un resumen completo facilita una decisión; no autoriza la ejecución. Asigne un responsable y un plazo de revisión a cada requisito pendiente. Defina el contacto de aceptación del cliente y las evidencias que recibirá antes de autorizar el trabajo.",
@@ -471,9 +703,40 @@
               "name": "Traslado físico de un servidor: qué registrar",
               "description": "Ejemplo ficticio: trasladar el servidor LAB-01 del rack A al rack B. Antes del traslado: confirme qué equipos están dentro y fuera del alcance, el origen y el destino, el acceso a ambos racks, la ventana autorizada y las personas responsables. Registre el inventario y el estado a la salida. Durante el transporte: compruebe que se utiliza la protección aprobada para el equipo y registre quién lo entregó, quién lo recibió y cuándo. A la llegada: coteje el inventario y el estado; si hay daños o discrepancias, detenga el trabajo y avise a la persona responsable. Tras la instalación autorizada: registre las pruebas acordadas, si el servicio se restableció o se volvió al estado anterior, las tareas pendientes y la aceptación por separado del representante autorizado del cliente. La entrega física por sí sola no demuestra el restablecimiento del servicio ni la aceptación del cliente.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html",
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide-es.html#split-custody",
+                "label": "Compruebe los recibos de los artículos trasladados por etapas"
+              }
+            },
+            {
+              "name": "Clasifique una visita urgente sin dirección",
+              "description": "Si una solicitud urgente no indica la dirección, regístrela como pendiente y pida la ubicación. Clasificarla no autoriza la visita: no la programe sin aprobación por escrito, la orden de compra correspondiente y la autorización operativa.",
+              "href": "https://ziontechgroup.com/zion-app-network/cases-es.html#dispatch",
+              "linkLabel": "Abrir el ejemplo de clasificación de una solicitud urgente",
               "language": "es"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Ejemplo ficticio: una oferta revisada no equivale a una oferta aprobada",
+            "columns": [
+              "Versión o registro",
+              "Qué cambió",
+              "Qué hacer"
+            ],
+            "rows": [
+              [
+                "V2 · inspección",
+                "El cliente aceptó la inspección por escrito. La orden de compra (PO) indica V2.",
+                "Registre el alcance aceptado y la PO correspondiente. La inspección aún requiere una autorización operativa aparte de Zion."
+              ],
+              [
+                "V3 · segunda visita y repuesto",
+                "La oferta revisada añade una segunda visita y un repuesto. El cliente aún no ha aceptado la V3 por escrito.",
+                "No avance con los añadidos. No programe la visita ni compre el repuesto hasta tener aceptación escrita de V3, una PO que coincida y una autorización operativa aparte de Zion."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -483,7 +746,11 @@
         },
         {
           "title": "Confirme los requisitos prácticos",
-          "body": "Pida al equipo responsable que verifique las reglas de acceso, competencias necesarias, apoyo remoto, compatibilidad de las piezas y disponibilidad. Solicite un presupuesto delimitado con impuestos, desplazamiento, transporte y costes de importación aplicables explícitos. Separe las fechas propuestas de la disponibilidad confirmada."
+          "body": "Pida al equipo responsable que verifique las reglas de acceso, competencias necesarias, apoyo remoto, compatibilidad de las piezas y disponibilidad. Solicite un presupuesto delimitado con impuestos, desplazamiento, transporte y costes de importación aplicables explícitos. Separe las fechas propuestas de la disponibilidad confirmada.",
+          "link": {
+            "href": "/zion-app-network/practice/field-es.html#batch67-sept27",
+            "label": "Practique qué hacer si una pieza se retrasa"
+          }
         },
         {
           "title": "Complete las aprobaciones antes de asumir compromisos",
@@ -539,6 +806,20 @@
               "href": "/zion-app-network/app/network-field-service-showcase-fr.html#service-intake",
               "language": "fr",
               "linkLabel": "Ouvrir la liste de préparation de l’intervention"
+            },
+            {
+              "name": "Testez l’orientation des demandes",
+              "description": "Dans une file de test, vérifiez avec des données fictives que les demandes complètes sont examinées, que les demandes incomplètes restent en attente et que les doublons ne créent pas de seconde tâche.",
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html#practice",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exercice Form Builder"
+            },
+            {
+              "name": "Vérifier la pièce de rechange avant l’intervention sur le stockage",
+              "description": "Une réservation fournisseur ne prouve pas que la pièce compatible est prête pour l’intervention.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-fr.html#spare-readiness",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de vérification de la pièce"
             }
           ]
         },
@@ -610,6 +891,46 @@
           ]
         },
         {
+          "id": "rescheduled-installation",
+          "title": "Exercice fictif : reprogrammer l’installation d’un serveur",
+          "intro": "Le créneau initial d’installation en baie a été annulé. Aucune nouvelle date n’est fixée. Laissez l’intervention en attente et reconfirmez les prérequis sans présumer que les accords précédents restent valables.",
+          "table": {
+            "caption": "Reconfirmer l’intervention et distinguer installation, validation et acceptation",
+            "columns": [
+              "Vérification",
+              "Éléments à consigner avant de poursuivre"
+            ],
+            "rows": [
+              [
+                "Créneau local et accès",
+                "Demander la confirmation écrite du nouveau créneau, du fuseau horaire local, de l’accès à la baie et d’un accompagnement éventuel."
+              ],
+              [
+                "Équipement et accessoires",
+                "Demander au contact sur site de vérifier la présence du serveur, des rails compatibles et des câbles nécessaires."
+              ],
+              [
+                "Exécution et validation",
+                "Nommer la personne qui installe et celle qui réalise et examine les tests convenus. Ne pas mobiliser de technicien sans accord écrit du client sur le périmètre et le prix révisés, bon de commande correspondant et autorisation opérationnelle distincte de Zion."
+              ],
+              [
+                "Preuves et acceptation",
+                "Après l’intervention autorisée, consigner séparément l’installation et les résultats des tests. Laisser l’acceptation du client en attente jusqu’à la confirmation écrite de son responsable habilité."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rack-readiness-title",
+            "label": "Revenir à la liste de vérification pour l’installation en baie"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+            "label": "Ouvrir le modèle de compte rendu après installation",
+            "note": "Après les travaux autorisés, notez ce qui a été installé et quels essais ont été réalisés. Consignez séparément la validation du client."
+          }
+        },
+        {
           "id": "review-handoff",
           "title": "3. Convenez de la transmission et du compte rendu de réalisation",
           "intro": "Une demande complète facilite une décision ; elle n’autorise pas l’exécution. Attribuez à chaque exigence ouverte un responsable et une échéance de revue. Définissez le contact d’acceptation du client et les preuves qu’il recevra avant d’autoriser le travail.",
@@ -632,9 +953,40 @@
               "name": "Déplacement physique d’un serveur : que consigner ?",
               "description": "Exemple fictif : déplacer le serveur LAB-01 de la baie A à la baie B. Avant le déplacement : confirmez les équipements inclus et exclus du périmètre, le départ et la destination, l’accès aux deux baies, la fenêtre d’intervention autorisée et les personnes responsables. Consignez l’inventaire et l’état au départ. Pendant le transport : vérifiez que la protection approuvée pour l’équipement est utilisée et notez qui l’a remis, qui l’a reçu et à quel moment. À l’arrivée : comparez l’inventaire et l’état ; en cas de dommage ou d’écart, suspendez l’intervention et avertissez le responsable. Après l’installation autorisée : consignez les tests convenus, la remise en service ou le retour à l’état antérieur, les points en suspens et l’acceptation distincte par le représentant habilité du client. La remise physique ne prouve à elle seule ni la remise en service ni l’acceptation du client.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html",
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide-fr.html#split-custody",
+                "label": "Vérifier les reçus des éléments transportés en plusieurs étapes"
+              }
+            },
+            {
+              "name": "Trier une demande d’intervention urgente sans adresse",
+              "description": "Si une demande urgente ne précise pas l’adresse, laissez-la en attente et demandez le lieu exact. Le tri ne vaut pas autorisation : ne planifiez pas la visite sans accord écrit, bon de commande correspondant et feu vert opérationnel.",
+              "href": "https://ziontechgroup.com/zion-app-network/cases-fr.html#dispatch",
+              "linkLabel": "Ouvrir l’exemple de tri d’une demande urgente",
               "language": "fr"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemple fictif : un devis révisé n’est pas un devis accepté",
+            "columns": [
+              "Version ou pièce",
+              "Ce qui a changé",
+              "Action à prendre"
+            ],
+            "rows": [
+              [
+                "V2 · inspection",
+                "Le client a accepté l’inspection par écrit. Le bon de commande (PO) mentionne la V2.",
+                "Consignez le périmètre accepté et le bon de commande correspondant. L’inspection nécessite encore une autorisation opérationnelle distincte de Zion."
+              ],
+              [
+                "V3 · nouvelle visite et pièce",
+                "Le devis révisé ajoute une visite et une pièce de rechange. Le client n’a pas encore accepté la V3 par écrit.",
+                "Laissez les ajouts en attente. Ne planifiez pas la visite et ne commandez pas la pièce sans accord écrit sur la V3, bon de commande correspondant et autorisation opérationnelle distincte de Zion."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -644,7 +996,11 @@
         },
         {
           "title": "Confirmez les prérequis pratiques",
-          "body": "Demandez à l’équipe responsable de vérifier les règles d’accès, les compétences nécessaires, l’assistance distante, la compatibilité des pièces et la disponibilité. Demandez un devis délimité indiquant explicitement taxes, déplacement, transport et frais d’importation applicables. Distinguez dates proposées et disponibilité confirmée."
+          "body": "Demandez à l’équipe responsable de vérifier les règles d’accès, les compétences nécessaires, l’assistance distante, la compatibilité des pièces et la disponibilité. Demandez un devis délimité indiquant explicitement taxes, déplacement, transport et frais d’importation applicables. Distinguez dates proposées et disponibilité confirmée.",
+          "link": {
+            "href": "/zion-app-network/practice/field-fr.html#batch67-sept27",
+            "label": "Entraînez-vous à décider lorsqu’une pièce arrive en retard"
+          }
         },
         {
           "title": "Obtenez les approbations avant tout engagement",
@@ -700,6 +1056,20 @@
               "href": "/zion-app-network/app/network-field-service-showcase-de.html#service-intake",
               "language": "de",
               "linkLabel": "Checkliste für die Vor-Ort-Anfrage öffnen"
+            },
+            {
+              "name": "Testen Sie die Weiterleitung von Anfragen",
+              "description": "Prüfen Sie mit fiktiven Daten in einer Testwarteschlange, ob vollständige Anfragen zur Prüfung gelangen, unvollständige offen bleiben und beim erneuten Senden keine zweite Aufgabe entsteht.",
+              "href": "/zion-app-network/form-builder-planning-guide-de.html#practice",
+              "language": "de",
+              "linkLabel": "Übung zu Form Builder öffnen"
+            },
+            {
+              "name": "Das Ersatzteil vor dem Speicherservice prüfen",
+              "description": "Eine Reservierung beim Lieferanten belegt nicht, dass das kompatible Ersatzteil für den Einsatz bereitliegt.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-de.html#spare-readiness",
+              "language": "de",
+              "linkLabel": "Beispiel zur Ersatzteilprüfung öffnen"
             }
           ]
         },
@@ -771,6 +1141,46 @@
           ]
         },
         {
+          "id": "rescheduled-installation",
+          "title": "Fiktive Übung: einen verschobenen Servereinbau neu planen",
+          "intro": "Das ursprüngliche Zeitfenster für den Einbau im Rack wurde abgesagt. Ein neuer Termin steht noch nicht fest. Den Einsatz offenlassen und die Voraussetzungen erneut bestätigen lassen. Frühere Freigaben nicht ungeprüft übernehmen.",
+          "table": {
+            "caption": "Den Einsatz erneut bestätigen und Einbau, Prüfung und Abnahme trennen",
+            "columns": [
+              "Prüfpunkt",
+              "Was vor dem nächsten Schritt zu dokumentieren ist"
+            ],
+            "rows": [
+              [
+                "Örtliches Zeitfenster und Zutritt",
+                "Das neue Zeitfenster, die örtliche Zeitzone, den Zugang zum Rack und eine etwaige Begleitung schriftlich bestätigen lassen."
+              ],
+              [
+                "Gerät und Zubehör",
+                "Die Kontaktperson vor Ort soll prüfen, ob Server, passende Schienen und benötigte Kabel vor Ort sind."
+              ],
+              [
+                "Ausführung und Prüfung",
+                "Festlegen, wer einbaut und wer die vereinbarten Tests ausführt und prüft. Kein Einsatz ohne schriftliche Bestätigung von Umfang und Preis durch den Kunden, passende Bestellung und gesonderte Betriebsfreigabe von Zion."
+              ],
+              [
+                "Nachweise und Abnahme",
+                "Nach den freigegebenen Arbeiten Einbau und Testergebnisse getrennt festhalten. Die Kundenabnahme bleibt offen, bis die zuständige Person sie schriftlich bestätigt."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-de.html#rack-readiness-title",
+            "label": "Zur Checkliste für den Rackeinbau zurück"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
+            "label": "Berichtsvorlage für die Zeit nach der Installation öffnen",
+            "note": "Halten Sie nach den freigegebenen Arbeiten fest, was installiert und welche Prüfungen durchgeführt wurden. Dokumentieren Sie die Kundenabnahme separat."
+          }
+        },
+        {
           "id": "review-handoff",
           "title": "3. Vereinbaren Sie Übergabe und Abschlussdokumentation",
           "intro": "Eine vollständige Anfrage unterstützt eine Entscheidung; sie erlaubt keine Ausführung. Ordnen Sie jeder offenen Anforderung eine verantwortliche Person und einen Prüftermin zu. Legen Sie vor der Freigabe fest, wer auf Kundenseite abnimmt und welche Nachweise diese Person erhält.",
@@ -793,9 +1203,40 @@
               "name": "Physischer Serverumzug: Was ist zu dokumentieren?",
               "description": "Fiktives Beispiel: Der Server LAB-01 zieht von Rack A in Rack B um. Vor dem Umzug: Klären Sie, welche Geräte zum Umfang gehören oder ausgeschlossen sind, den Ausgangs- und Zielort, den Zugang zu beiden Racks, das freigegebene Wartungsfenster und die Zuständigkeiten. Dokumentieren Sie den Bestand und den Zustand bei Abgang. Beim Transport: Prüfen Sie, dass die freigegebene Schutzverpackung verwendet wird, und dokumentieren Sie, wer das Gerät wann übergeben und wer es entgegengenommen hat. Bei Ankunft: Gleichen Sie Bestand und Zustand ab. Bei Schäden oder Abweichungen unterbrechen Sie die Arbeiten und informieren die zuständige Person. Nach der freigegebenen Installation: Dokumentieren Sie die vereinbarten Tests, die Wiederherstellung des Betriebs oder die Rückkehr zum vorherigen Zustand, offene Punkte und die gesonderte Abnahme durch die dazu berechtigte Person auf Kundenseite. Die physische Übergabe allein belegt weder die Wiederherstellung des Betriebs noch die Abnahme.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html",
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide-de.html#split-custody",
+                "label": "Empfangsbelege für getrennt transportierte Geräte prüfen"
+              }
+            },
+            {
+              "name": "Eine dringende Einsatzanfrage ohne Adresse einordnen",
+              "description": "Fehlt die Einsatzadresse in einer dringenden Anfrage, bleibt sie offen. Fragen Sie nach dem Einsatzort. Die Erfassung ist keine Freigabe: Planen Sie erst nach schriftlicher Zustimmung, passender Bestellung und betrieblicher Freigabe.",
+              "href": "https://ziontechgroup.com/zion-app-network/cases-de.html#dispatch",
+              "linkLabel": "Beispiel zur Einordnung einer dringenden Anfrage öffnen",
               "language": "de"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktives Beispiel: Ein überarbeitetes Angebot ist noch nicht freigegeben",
+            "columns": [
+              "Version oder Nachweis",
+              "Was sich geändert hat",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "V2 · Inspektion",
+                "Der Kunde hat die Inspektion schriftlich akzeptiert. Die Bestellung (PO) verweist auf V2.",
+                "Dokumentieren Sie den akzeptierten Umfang und die passende Bestellung. Die Inspektion braucht noch eine separate operative Freigabe von Zion."
+              ],
+              [
+                "V3 · weiterer Besuch und Ersatzteil",
+                "Das überarbeitete Angebot ergänzt einen weiteren Besuch und ein Ersatzteil. Der Kunde hat V3 noch nicht schriftlich akzeptiert.",
+                "Lassen Sie die Ergänzungen offen. Planen Sie den Besuch nicht und bestellen Sie das Teil nicht, bis V3 schriftlich akzeptiert wurde, die Bestellung dazu passt und Zion separat freigibt."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -805,7 +1246,11 @@
         },
         {
           "title": "Bestätigen Sie die praktischen Voraussetzungen",
-          "body": "Lassen Sie das verantwortliche Team Zugangsvorschriften, benötigte Qualifikationen, Fernunterstützung, Teilekompatibilität und Verfügbarkeit prüfen. Fordern Sie ein abgegrenztes Angebot an, das Steuern, Anreise, Fracht und gegebenenfalls Importkosten ausdrücklich ausweist. Trennen Sie vorgeschlagene Termine von bestätigter Verfügbarkeit."
+          "body": "Lassen Sie das verantwortliche Team Zugangsvorschriften, benötigte Qualifikationen, Fernunterstützung, Teilekompatibilität und Verfügbarkeit prüfen. Fordern Sie ein abgegrenztes Angebot an, das Steuern, Anreise, Fracht und gegebenenfalls Importkosten ausdrücklich ausweist. Trennen Sie vorgeschlagene Termine von bestätigter Verfügbarkeit.",
+          "link": {
+            "href": "/zion-app-network/practice/field-de.html#batch67-sept27",
+            "label": "Den Umgang mit einem verspäteten Teil üben"
+          }
         },
         {
           "title": "Schließen Sie die Freigaben vor jeder Zusage ab",

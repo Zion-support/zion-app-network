@@ -8,6 +8,7 @@
       "evidence": "Save the sample, the result you expected and what you observed. If they differ, identify who will review the discrepancy before a pilot.",
       "paths": "Work through a case",
       "all": "Browse all cases",
+      "backToCases": "Back to case list",
       "intro": "Choose a situation and open a step to see a worked example. Each guide links to the other steps. The cases use fictional data.",
       "current": "Current step",
       "pathTitle": "Steps in this case"
@@ -20,6 +21,7 @@
       "evidence": "Guarde a amostra, o resultado esperado e o que você observou. Se houver diferença, defina quem vai examiná-la antes de iniciar um piloto.",
       "paths": "Roteiros por tarefa",
       "all": "Ver todos os roteiros",
+      "backToCases": "Voltar ao sumário de casos",
       "intro": "Escolha uma situação e abra uma etapa para ver o exemplo resolvido. Cada guia leva às outras etapas. Os casos usam dados fictícios.",
       "current": "Etapa atual",
       "pathTitle": "Etapas deste roteiro"
@@ -32,6 +34,7 @@
       "evidence": "Guarda la muestra, el resultado esperado y lo que observaste. Si difieren, indica quién revisará la diferencia antes de iniciar un piloto.",
       "paths": "Casos por tarea",
       "all": "Ver todos los casos",
+      "backToCases": "Volver al índice de casos",
       "intro": "Elige una situación y abre un paso para ver el ejemplo resuelto. Cada guía enlaza con los demás pasos. Los casos usan datos ficticios.",
       "current": "Paso actual",
       "pathTitle": "Pasos del caso"
@@ -44,6 +47,7 @@
       "evidence": "Conservez l’échantillon, le résultat attendu et le résultat observé. En cas d’écart, désignez la personne chargée de l’examiner avant le pilote.",
       "paths": "Parcours par tâche",
       "all": "Tous les parcours",
+      "backToCases": "Revenir au sommaire des parcours",
       "intro": "Choisissez une situation et ouvrez une étape pour voir un exemple résolu. Chaque guide donne accès aux autres étapes. Les données sont fictives.",
       "current": "Étape en cours",
       "pathTitle": "Étapes de ce parcours"
@@ -56,6 +60,7 @@
       "evidence": "Halten Sie das Beispiel, das erwartete und das beobachtete Ergebnis fest. Bestimmen Sie bei Abweichungen, wer diese vor dem Pilotversuch prüft.",
       "paths": "Praxisfälle nach Aufgabe",
       "all": "Alle Praxisfälle",
+      "backToCases": "Zurück zur Fallübersicht",
       "intro": "Wählen Sie einen Fall und öffnen Sie einen Schritt für ein Lösungsbeispiel. Jeder Leitfaden verlinkt die weiteren Schritte. Alle Daten sind fiktiv.",
       "current": "Aktueller Schritt",
       "pathTitle": "Schritte in diesem Fall"
@@ -760,7 +765,34 @@
       "number": 35,
       "prev": "ai-document-search",
       "next": "ai-deep-research",
-      "path": "reports"
+      "path": "reports",
+      "releaseHandoff": {
+        "en": {
+          "note": "Write “not yet tested”, not “failed”. Add who will run the test and when the next update is due. Leave closure pending until the agreed evidence is reviewed.",
+          "label": "See how to document an unrun test",
+          "href": "/zion-app-network/field-service-completion-pack-2026.html#representative-test"
+        },
+        "pt": {
+          "note": "Registre “teste não executado”, não “reprovado”. Indique quem fará o teste e quando dará a próxima atualização. Mantenha o chamado aberto até a revisão da evidência combinada.",
+          "label": "Veja como registrar um teste não executado",
+          "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test"
+        },
+        "es": {
+          "note": "Registra «prueba no realizada», no «prueba fallida». Indica quién hará la prueba y cuándo informará del próximo avance. Mantén el ticket abierto hasta que se revise la evidencia acordada.",
+          "label": "Consulta cómo documentar una prueba no realizada",
+          "href": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test"
+        },
+        "fr": {
+          "note": "Indiquez « essai non réalisé », et non « essai échoué ». Précisez qui effectuera l’essai et quand le prochain point sera fait. Gardez le ticket ouvert jusqu’à l’examen des éléments de preuve convenus.",
+          "label": "Voir comment consigner un essai non réalisé",
+          "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test"
+        },
+        "de": {
+          "note": "Vermerken Sie „Test noch nicht durchgeführt“, nicht „Test fehlgeschlagen“. Halten Sie fest, wer den Test durchführt und wann die nächste Rückmeldung fällig ist. Lassen Sie das Ticket offen, bis die vereinbarten Nachweise geprüft wurden.",
+          "label": "Lesen, wie ein noch nicht durchgeführter Test dokumentiert wird",
+          "href": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test"
+        }
+      }
     },
     "ai-deep-research": {
       "titles": {
@@ -820,7 +852,34 @@
       "number": 38,
       "prev": "ai-email-classifier",
       "next": "ai-audio-transcriber",
-      "path": "voice"
+      "path": "voice",
+      "releaseHandoff": {
+        "en": {
+          "note": "A fluent product translation can still contain the wrong size, unit, or product code. Check those details against the original before publishing.",
+          "href": "/zion-app-network/practice/shop-en.html#batch66-sept27",
+          "label": "Practise reviewing a translated product page"
+        },
+        "pt": {
+          "note": "Mesmo com um texto fluente, a tradução pode trazer medida, unidade ou código de produto incorreto. Confira esses dados no original antes de publicar.",
+          "href": "/zion-app-network/practice/shop-pt.html#batch66-sept27",
+          "label": "Pratique a revisão de uma página de produto traduzida"
+        },
+        "es": {
+          "note": "Una traducción fluida puede contener una medida, unidad o código de producto incorrecto. Comprueba esos datos en el original antes de publicar.",
+          "href": "/zion-app-network/practice/shop-es.html#batch66-sept27",
+          "label": "Practica la revisión de una ficha de producto traducida"
+        },
+        "fr": {
+          "note": "Même fluide, la traduction d’une fiche peut comporter une dimension, une unité ou un code produit erroné. Vérifiez ces données dans l’original avant de publier.",
+          "href": "/zion-app-network/practice/shop-fr.html#batch66-sept27",
+          "label": "S’exercer à relire une fiche produit traduite"
+        },
+        "de": {
+          "note": "Auch eine flüssige Übersetzung kann falsche Maße, Einheiten oder Produktcodes enthalten. Prüfen Sie diese Angaben vor der Veröffentlichung am Original.",
+          "href": "/zion-app-network/practice/shop-de.html#batch66-sept27",
+          "label": "Eine übersetzte Produktseite prüfen"
+        }
+      }
     },
     "ai-audio-transcriber": {
       "titles": {
@@ -1240,7 +1299,34 @@
       "number": 59,
       "path": "line",
       "prev": "shift-scheduler-ai",
-      "next": "predictive-maintenance-ai"
+      "next": "predictive-maintenance-ai",
+      "releaseHandoff": {
+        "en": {
+          "note": "Fictional example: a reviewer checks all eight flagged parts, then finds a defect in one of twelve unflagged parts. Record the missed defect and keep the pilot under review. This small sample does not establish a miss rate for the whole line.",
+          "label": "See what makes a test representative",
+          "href": "/zion-app-network/field-service-completion-pack-2026.html#representative-test"
+        },
+        "pt": {
+          "note": "Exemplo fictício: uma pessoa revisa as oito peças sinalizadas e depois encontra um defeito em uma de doze peças não sinalizadas. Registre o defeito que passou despercebido e mantenha o piloto em revisão. Essa pequena amostra não mede a taxa de falhas de detecção de toda a linha.",
+          "label": "Veja o que torna um teste representativo",
+          "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test"
+        },
+        "es": {
+          "note": "Ejemplo ficticio: una persona revisa las ocho piezas marcadas y después encuentra un defecto en una de doce piezas sin marcar. Registra el defecto no detectado y mantén el piloto en revisión. Esta muestra pequeña no permite calcular la tasa de defectos no detectados de toda la línea.",
+          "label": "Consulta qué hace representativa una prueba",
+          "href": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test"
+        },
+        "fr": {
+          "note": "Exemple fictif : une personne contrôle les huit pièces signalées, puis trouve un défaut sur une des douze pièces non signalées. Notez le défaut non détecté et maintenez le pilote en cours d’évaluation. Ce petit échantillon ne suffit pas pour mesurer le taux de défauts manqués sur l’ensemble de la ligne.",
+          "label": "Voir ce qui rend un essai représentatif",
+          "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test"
+        },
+        "de": {
+          "note": "Fiktives Beispiel: Eine Person prüft alle acht markierten Teile und entdeckt anschließend einen Fehler an einem von zwölf nicht markierten Teilen. Dokumentieren Sie den übersehenen Fehler und lassen Sie die Pilotprüfung weiterlaufen. Mit dieser kleinen Stichprobe lässt sich die Quote übersehener Fehler für die gesamte Linie nicht bestimmen.",
+          "label": "Lesen, was einen Test repräsentativ macht",
+          "href": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test"
+        }
+      }
     },
     "predictive-maintenance-ai": {
       "titles": {
@@ -1260,7 +1346,34 @@
       "number": 60,
       "path": "line",
       "prev": "quality-vision-inspector",
-      "next": "production-schedule-ai"
+      "next": "production-schedule-ai",
+      "releaseHandoff": {
+        "en": {
+          "note": "Fictional example: both readings cover 15 minutes, but the line was stopped in the morning and running under load in the afternoon. Mark the comparison as inconclusive. Ask the equipment owner for a baseline from the same sensor under a comparable load; the readings alone do not confirm a fault.",
+          "label": "Open the pre-work evidence checklist",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#before-work"
+        },
+        "pt": {
+          "note": "Exemplo fictício: as duas leituras cobrem 15 minutos, mas a linha estava parada de manhã e operava sob carga à tarde. Registre a comparação como inconclusiva. Peça à pessoa responsável pelo equipamento uma referência do mesmo sensor em condição de carga comparável. As leituras, por si só, não confirmam falha.",
+          "label": "Abrir o checklist de evidências antes do trabalho",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#before-work"
+        },
+        "es": {
+          "note": "Ejemplo ficticio: ambas lecturas abarcan 15 minutos, pero la línea estaba parada por la mañana y funcionaba bajo carga por la tarde. Registra la comparación como no concluyente. Pide al responsable del equipo una referencia del mismo sensor con una carga comparable. Las lecturas por sí solas no confirman una avería.",
+          "label": "Abrir la lista de evidencias previas al trabajo",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#before-work"
+        },
+        "fr": {
+          "note": "Exemple fictif : les deux relevés couvrent 15 minutes, mais la ligne était à l’arrêt le matin et fonctionnait en charge l’après-midi. Notez que la comparaison ne permet pas de conclure. Demandez au responsable de l’équipement une mesure de référence du même capteur sous une charge comparable. Les relevés seuls ne confirment pas une panne.",
+          "label": "Ouvrir la liste des preuves à réunir avant l’intervention",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#before-work"
+        },
+        "de": {
+          "note": "Fiktives Beispiel: Beide Messungen umfassen 15 Minuten. Morgens stand die Anlage still, nachmittags lief sie unter Last. Halten Sie fest, dass der Vergleich keine eindeutige Aussage zulässt. Bitten Sie die für die Anlage verantwortliche Person um einen Referenzwert desselben Sensors bei vergleichbarer Last. Die Messwerte allein bestätigen keine Störung.",
+          "label": "Checkliste für Nachweise vor dem Einsatz öffnen",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#before-work"
+        }
+      }
     },
     "production-schedule-ai": {
       "titles": {
@@ -1340,7 +1453,34 @@
       "number": 64,
       "path": "window",
       "prev": "ai-automated-booking",
-      "next": "incident-timeline-builder"
+      "next": "incident-timeline-builder",
+      "releaseHandoff": {
+        "en": {
+          "note": "An updated status report does not authorize a visit.",
+          "label": "Check what must be confirmed before release",
+          "href": "/zion-app-network/field-visit-handoff-2026.html#stop-title"
+        },
+        "pt": {
+          "note": "Atualizar o boletim não libera a visita.",
+          "label": "Confira o que precisa ser confirmado antes da liberação",
+          "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#stop-title"
+        },
+        "es": {
+          "note": "Actualizar el informe no autoriza la visita.",
+          "label": "Comprueba qué debe confirmarse antes de autorizarla",
+          "href": "/zion-app-network/field-visit-handoff-2026-es.html#stop-title"
+        },
+        "fr": {
+          "note": "Mettre à jour le compte rendu n’autorise pas l’intervention.",
+          "label": "Vérifiez les conditions à confirmer avant de donner le feu vert",
+          "href": "/zion-app-network/field-visit-handoff-2026-fr.html#stop-title"
+        },
+        "de": {
+          "note": "Ein aktualisierter Statusbericht ist keine Einsatzfreigabe.",
+          "label": "Prüfen Sie, was vor der Freigabe bestätigt sein muss",
+          "href": "/zion-app-network/field-visit-handoff-2026-de.html#stop-title"
+        }
+      }
     },
     "incident-timeline-builder": {
       "titles": {
@@ -1380,7 +1520,34 @@
       "number": 66,
       "path": "restore",
       "prev": "incident-timeline-builder",
-      "next": "data-quality-watchdog"
+      "next": "data-quality-watchdog",
+      "releaseHandoff": {
+        "en": {
+          "note": "Another fictional example: the service goes down at 14:00 and is back at 14:12. The latest transaction verified in the restored copy is from 13:40. The data gap is 20 minutes, five more than the allowed 15. Record the restart and the data gap separately; keep recovery open until the missing interval is reconciled.",
+          "label": "Check what to record before closure",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#before-closure"
+        },
+        "pt": {
+          "note": "Outro exemplo fictício: o serviço cai às 14h e volta às 14h12. A última transação verificada na cópia restaurada é das 13h40. A lacuna de dados é de 20 minutos, cinco acima dos 15 permitidos. Registre o retorno do serviço e a lacuna separadamente. Mantenha a recuperação em aberto até reconciliar os registros do intervalo.",
+          "label": "Confira o que registrar antes do encerramento",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#before-closure"
+        },
+        "es": {
+          "note": "Otro ejemplo ficticio: el servicio cae a las 14:00 y vuelve a las 14:12. La última transacción verificada en la copia restaurada es de las 13:40. Faltan 20 minutos de datos, cinco más que los 15 permitidos. Registra por separado la vuelta del servicio y la pérdida de datos. Mantén la recuperación abierta hasta conciliar los registros de ese intervalo.",
+          "label": "Consulta qué registrar antes del cierre",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#before-closure"
+        },
+        "fr": {
+          "note": "Autre exemple fictif : le service tombe en panne à 14 h et revient à 14 h 12. La dernière transaction vérifiée dans la copie restaurée date de 13 h 40. Il manque 20 minutes de données, soit cinq de plus que les 15 autorisées. Consignez séparément la remise en service et les données manquantes. Ne clôturez pas la reprise avant d’avoir rapproché les enregistrements de cette période.",
+          "label": "Voir les éléments à consigner avant la clôture",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#before-closure"
+        },
+        "de": {
+          "note": "Weiteres fiktives Beispiel: Der Dienst fällt um 14:00 Uhr aus und läuft ab 14:12 Uhr wieder. Die jüngste in der wiederhergestellten Kopie geprüfte Transaktion stammt von 13:40 Uhr. Die Datenlücke beträgt 20 Minuten und überschreitet die zulässigen 15 Minuten um fünf Minuten. Erfassen Sie den Wiederanlauf und die Datenlücke getrennt. Schließen Sie die Wiederherstellung erst ab, wenn die Datensätze für diesen Zeitraum abgeglichen sind.",
+          "label": "Prüfen, was vor dem Abschluss zu dokumentieren ist",
+          "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#before-closure"
+        }
+      }
     },
     "data-quality-watchdog": {
       "titles": {

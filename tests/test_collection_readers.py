@@ -41,6 +41,12 @@ class ReaderTests(unittest.TestCase):
                 lang = DATA['guide-ui'][code]['lang']
                 self.assertIn(f'<html lang="{lang}">', html)
                 self.assertIn(notes[key][code], unescape(html))
+                topic_index = f'{BASE}collections-{code}.html?topic={row["topic"]}#{key}'
+                self.assertEqual(page.links.count(topic_index), 3)
+                self.assertNotIn(f'{BASE}collections-{code}.html#{key}', page.links)
+                label = DATA['field_calculators'][code]['ui']['topicCollections']
+                self.assertEqual(unescape(html).count(
+                    f'<a href="{topic_index}" hreflang="{lang}">{label}</a>'), 2)
                 self.assertIn(row['practice'][code]['answer'], unescape(html))
                 quiz = DATA['practice_cases'][key]['topic']
                 self.assertIn(f'{BASE}practice/{quiz}-{code}.html#{key}', page.links)

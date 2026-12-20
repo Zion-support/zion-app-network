@@ -8,7 +8,8 @@
       "year": "Year",
       "more": "Try another scenario",
       "method": "How the estimate works",
-      "source": "Original project"
+      "source": "Original project",
+      "finder_return": "Find this simulator in the catalog"
     },
     "pt": {
       "group": "Simuladores",
@@ -18,7 +19,8 @@
       "year": "Ano",
       "more": "Teste outro cenário",
       "method": "Como interpretar a estimativa",
-      "source": "Projeto original"
+      "source": "Projeto original",
+      "finder_return": "Encontre este simulador no catálogo"
     },
     "es": {
       "group": "Simuladores",
@@ -28,7 +30,8 @@
       "year": "Año",
       "more": "Prueba otro escenario",
       "method": "Cómo interpretar la estimación",
-      "source": "Proyecto original"
+      "source": "Proyecto original",
+      "finder_return": "Encuentra este simulador en el catálogo"
     },
     "fr": {
       "group": "Simulateurs",
@@ -38,7 +41,8 @@
       "year": "Année",
       "more": "Tester un autre scénario",
       "method": "Comment interpréter le résultat",
-      "source": "Projet d’origine"
+      "source": "Projet d’origine",
+      "finder_return": "Retrouver ce simulateur dans le catalogue"
     },
     "de": {
       "group": "Szenariorechner",
@@ -48,7 +52,8 @@
       "year": "Jahr",
       "more": "Weiteres Szenario testen",
       "method": "So lesen Sie das Ergebnis",
-      "source": "Ursprüngliches Projekt"
+      "source": "Ursprüngliches Projekt",
+      "finder_return": "Diesen Szenariorechner im Katalog finden"
     }
   },
   "models": {
@@ -712,6 +717,28 @@
       ]
     },
     "vendor-risk-scorecard": {
+      "exitExample": {
+        "en": {
+          "text": "Fictional exit test: the vendor exports a ticket to CSV, but its attachments are missing. Record the export as partial and ask the vendor to demonstrate restoring the ticket and its attachments in an approved test environment. Keep the exit check open until a reviewer verifies the restored copy; the weighted score does not close it.",
+          "label": "See how to define a pilot stop rule"
+        },
+        "pt": {
+          "text": "Teste fictício de saída: o fornecedor exporta um chamado em CSV, mas os anexos não vêm junto. Registre a exportação como parcial e peça uma demonstração de restauração do chamado e dos anexos em ambiente de teste aprovado. Mantenha a verificação de saída pendente até a revisão da cópia restaurada; a nota ponderada não encerra essa pendência.",
+          "label": "Veja como definir uma regra de parada para o piloto"
+        },
+        "es": {
+          "text": "Prueba ficticia de salida: el proveedor exporta una incidencia a CSV, pero faltan los adjuntos. Registra la exportación como parcial y pide una demostración de cómo restaurar la incidencia y sus adjuntos en un entorno de prueba autorizado. Mantén abierta la comprobación hasta que se revise la copia restaurada; la puntuación ponderada no la cierra.",
+          "label": "Consulta cómo definir una regla de parada para el piloto"
+        },
+        "fr": {
+          "text": "Test de réversibilité fictif : le fournisseur exporte un ticket au format CSV, mais les pièces jointes manquent. Notez que l’export est partiel et demandez une démonstration de la restauration du ticket et de ses pièces jointes dans un environnement de test approuvé. Gardez la vérification ouverte jusqu’à la revue de la copie restaurée : le score pondéré ne suffit pas.",
+          "label": "Voir comment définir une règle d’arrêt du pilote"
+        },
+        "de": {
+          "text": "Fiktiver Ausstiegstest: Der Anbieter exportiert ein Ticket als CSV, aber die Anhänge fehlen. Dokumentieren Sie den Export als unvollständig und bitten Sie darum, die Wiederherstellung des Tickets samt Anhängen in einer genehmigten Testumgebung vorzuführen. Halten Sie die Prüfung offen, bis die wiederhergestellte Kopie geprüft wurde. Die gewichtete Bewertung ersetzt diese Prüfung nicht.",
+          "label": "Lesen, wie Sie eine Stoppregel für den Pilotversuch festlegen"
+        }
+      },
       "titles": {
         "en": "Review vendor risk",
         "pt": "Avalie o risco de um fornecedor",
@@ -801,6 +828,13 @@
         "fr": "Mesurez la vérification du stock d’une pièce, commandes en cours comprises.",
         "de": "Messen Sie die Bestandsprüfung eines Teils einschließlich offener Bestellungen."
       },
+      "example": {
+        "en": "For one item, compare the recorded stock with the physical count. List open purchase orders separately; goods not yet received do not count as stock on hand. At 100 checks a month and 15 minutes per check, this takes 25 hours. If a pilot cuts that time by 12%, it saves 3 hours and leaves 22 hours of work. This measures checking time, not inventory accuracy.",
+        "pt": "Para cada item, compare o saldo no sistema com a contagem física. Liste à parte os pedidos de compra em aberto: o que ainda não chegou não conta como estoque disponível. Com 100 conferências por mês a 15 minutos cada, são 25 horas de trabalho. Se o piloto reduzir esse tempo em 12%, você economiza 3 horas e ainda precisa de 22. A simulação mede o tempo de conferência, não a acurácia do estoque.",
+        "es": "Para cada artículo, compara las existencias registradas con el recuento físico. Anota aparte los pedidos de compra pendientes: lo que aún no se ha recibido no cuenta como existencias disponibles. Con 100 comprobaciones al mes de 15 minutos cada una, son 25 horas. Si un piloto reduce ese tiempo un 12 %, ahorras 3 horas y quedan 22. Se mide el tiempo de comprobación, no la exactitud del inventario.",
+        "fr": "Pour chaque article, comparez le stock enregistré au comptage physique. Notez à part les commandes d’achat en cours : les articles non réceptionnés ne sont pas en stock. À raison de 100 vérifications par mois de 15 minutes chacune, il faut 25 heures. Si un pilote réduit ce temps de 12 %, vous gagnez 3 heures et il en reste 22. On mesure le temps de contrôle, pas la fiabilité du stock.",
+        "de": "Vergleichen Sie für jeden Artikel den gebuchten Bestand mit der tatsächlich gezählten Menge. Erfassen Sie offene Bestellungen separat: Nicht eingegangene Ware zählt nicht zum verfügbaren Bestand. Bei 100 Prüfungen pro Monat und 15 Minuten je Prüfung fallen 25 Stunden an. Spart ein Pilotprojekt 12 % dieser Zeit ein, gewinnen Sie 3 Stunden und benötigen noch 22. Gemessen wird die Prüfzeit, nicht die Bestandsgenauigkeit."
+      },
       "titles": {
         "en": "AI Inventory Forecaster",
         "pt": "Previsão de estoque",
@@ -808,7 +842,25 @@
         "fr": "Prévision des stocks",
         "de": "Bestandsprognose"
       },
+      "stockPractice": {
+        "en": "Try the stock reservation exercise",
+        "pt": "Pratique como as reservas afetam o estoque disponível",
+        "es": "Practica cómo afectan las reservas a las existencias disponibles",
+        "fr": "Exercez-vous à calculer le stock disponible après réservation",
+        "de": "Üben, wie Reservierungen den verfügbaren Bestand verändern"
+      },
+      "compare": {
+        "slug": "inventory-forecast-ai",
+        "labels": {
+          "en": "Compare with the demand forecast update",
+          "pt": "Compare com a atualização da previsão de demanda",
+          "es": "Compara con la actualización de la previsión de demanda",
+          "fr": "Comparer avec la mise à jour des prévisions de demande",
+          "de": "Mit der Aktualisierung der Nachfrageprognose vergleichen"
+        }
+      },
       "links": [
+        "inventory-forecast-ai",
         "ai-pricing-optimizer",
         "ai-infrastructure-monitor",
         "ai-capacity-planner"
@@ -933,6 +985,13 @@
         "fr": "Mesurez la préparation et la vérification d’un échantillon d’audit.",
         "de": "Messen Sie Vorbereitung und Prüfung einer Auditstichprobe."
       },
+      "example": {
+        "en": "For each sampled access review, compare the evidence with the audit checklist and log missing approvals as exceptions. Reviewing 100 sampled items a month at 15 minutes each takes 25 hours. If a pilot cuts that time by 12%, it saves 3 hours and leaves 22. The estimate measures preparation time, not whether the sample passes.",
+        "pt": "Para cada revisão de acesso da amostra, compare a evidência com a lista de verificação da auditoria e registre aprovações ausentes como exceções. Revisar 100 itens por mês a 15 minutos cada leva 25 horas. Se o piloto reduzir esse tempo em 12%, você economiza 3 horas e ainda precisa de 22. A estimativa mede o tempo de preparação, não se a amostra atende aos critérios da auditoria.",
+        "es": "Para cada revisión de accesos de la muestra, compara la evidencia con la lista de verificación de auditoría y registra las aprobaciones que falten como excepciones. Revisar 100 elementos al mes a 15 minutos cada uno lleva 25 horas. Si un piloto reduce ese tiempo un 12 %, ahorras 3 horas y quedan 22. La estimación mide el tiempo de preparación, no si la muestra cumple los criterios de auditoría.",
+        "fr": "Pour chaque revue des accès de l’échantillon, comparez les justificatifs à la liste de contrôle d’audit et consignez les validations manquantes comme des écarts. Examiner 100 éléments par mois à raison de 15 minutes chacun prend 25 heures. Si un pilote réduit ce temps de 12 %, vous gagnez 3 heures et il en reste 22. L’estimation mesure le temps de préparation, pas la conformité de l’échantillon aux critères d’audit.",
+        "de": "Gleichen Sie für jede Berechtigungsprüfung in der Stichprobe die Nachweise mit der Audit-Checkliste ab. Erfassen Sie fehlende Freigaben als Abweichungen. Bei 100 Stichprobenelementen pro Monat und 15 Minuten je Element sind das 25 Stunden. Senkt ein Pilotprojekt den Zeitaufwand um 12 %, sparen Sie 3 Stunden; 22 Stunden bleiben. Die Schätzung betrifft die Vorbereitungszeit, nicht das Bestehen der Stichprobenprüfung."
+      },
       "titles": {
         "en": "Audit Readiness Copilot",
         "pt": "Preparo para auditoria",
@@ -977,6 +1036,13 @@
         "fr": "Mesurez la recherche et la vérification de la date d’un justificatif.",
         "de": "Messen Sie Suche und Datumsprüfung eines Kontrollnachweises."
       },
+      "example": {
+        "en": "Find the latest control record for the month under review and check whether its date falls within that period. Log a gap if the record cannot be found. At 100 lookups a month and 15 minutes per lookup, this takes 25 hours. If a pilot cuts that time by 12%, it saves 3 hours and leaves 22. Finding a dated record does not prove the control worked.",
+        "pt": "Localize o registro mais recente do controle para o mês em análise e confira se a data pertence ao período. Se não encontrar o registro, anote a lacuna. Com 100 buscas por mês a 15 minutos cada, são 25 horas. Se o piloto reduzir esse tempo em 12%, você economiza 3 horas e ainda precisa de 22. Encontrar um registro datado não comprova que o controle funcionou.",
+        "es": "Localiza el registro del control más reciente para el mes analizado y comprueba que la fecha esté dentro del período. Si no encuentras el registro, deja constancia de la ausencia. Con 100 búsquedas al mes de 15 minutos cada una, son 25 horas. Si un piloto reduce ese tiempo un 12 %, ahorras 3 horas y quedan 22. Encontrar un registro fechado no demuestra que el control haya funcionado.",
+        "fr": "Retrouvez la trace la plus récente du contrôle pour le mois examiné et vérifiez que sa date se situe dans la période. Si vous ne trouvez pas le justificatif, signalez son absence. À raison de 100 recherches mensuelles de 15 minutes chacune, il faut 25 heures. Si un pilote réduit ce temps de 12 %, vous gagnez 3 heures et il en reste 22. La présence d’un justificatif daté ne prouve pas l’efficacité du contrôle.",
+        "de": "Suchen Sie den jüngsten Kontrollnachweis für den geprüften Monat und prüfen Sie, ob das Datum im Prüfzeitraum liegt. Dokumentieren Sie es als Lücke, wenn der Nachweis fehlt. Bei 100 Suchen pro Monat und 15 Minuten je Suche sind das 25 Stunden. Senkt ein Pilotprojekt den Zeitaufwand um 12 %, sparen Sie 3 Stunden; 22 Stunden bleiben. Ein datierter Nachweis belegt nicht, dass die Kontrolle wirksam war."
+      },
       "titles": {
         "en": "Compliance Evidence Collector",
         "pt": "Evidências de conformidade",
@@ -999,12 +1065,29 @@
         "fr": "Mesurez la mise à jour de la demande d’un article à partir des commandes récentes.",
         "de": "Messen Sie die Bedarfsaktualisierung für einen Artikel anhand neuer Bestellungen."
       },
+      "example": {
+        "en": "For one item, review recent orders and flag any promotion that made demand atypical before updating the forecast. At 100 item updates a month and 15 minutes per update, this takes 25 hours. If a pilot cuts that time by 12%, it saves 3 hours and leaves 22 hours of work. Compare forecast error separately once actual demand is known.",
+        "pt": "Para cada item, revise os pedidos recentes e sinalize promoções que tenham alterado a demanda antes de atualizar a previsão. Com 100 atualizações por mês a 15 minutos cada, são 25 horas de trabalho. Se o piloto reduzir esse tempo em 12%, você economiza 3 horas e ainda precisa de 22. Avalie o erro da previsão separadamente, quando souber qual foi a demanda real.",
+        "es": "Para cada artículo, revisa los pedidos recientes y marca las promociones que hayan alterado la demanda antes de actualizar la previsión. Con 100 actualizaciones al mes de 15 minutos cada una, son 25 horas. Si un piloto reduce ese tiempo un 12 %, ahorras 3 horas y quedan 22. Evalúa el error de la previsión por separado cuando conozcas la demanda real.",
+        "fr": "Pour chaque article, relisez les commandes récentes et signalez les promotions qui ont modifié la demande avant de mettre à jour les prévisions. À raison de 100 mises à jour par mois de 15 minutes chacune, il faut 25 heures. Si un pilote réduit ce temps de 12 %, vous gagnez 3 heures et il en reste 22. Évaluez séparément l’erreur de prévision une fois la demande réelle connue.",
+        "de": "Prüfen Sie für jeden Artikel die jüngsten Bestellungen. Kennzeichnen Sie vor der Prognoseaktualisierung Verkaufsaktionen, die die Nachfrage verändert haben. Bei 100 Aktualisierungen pro Monat und 15 Minuten je Aktualisierung fallen 25 Stunden an. Spart ein Pilotprojekt 12 % dieser Zeit ein, gewinnen Sie 3 Stunden und benötigen noch 22. Bewerten Sie den Prognosefehler separat, sobald die tatsächliche Nachfrage bekannt ist."
+      },
       "titles": {
         "en": "Inventory Forecast AI",
         "pt": "Projeção de estoque",
         "es": "Proyección de inventario",
         "fr": "Projection des stocks",
         "de": "Bestandsplanung"
+      },
+      "compare": {
+        "slug": "ai-inventory-forecaster",
+        "labels": {
+          "en": "Compare with the stock check",
+          "pt": "Compare com a conferência de estoque",
+          "es": "Compara con la comprobación de existencias",
+          "fr": "Comparer avec le contrôle des stocks",
+          "de": "Mit der Bestandsprüfung vergleichen"
+        }
       },
       "links": [
         "newsletter-growth-copilot",
@@ -1146,6 +1229,28 @@
     },
     "zion-insight-dashboard": {
       "model": "impact",
+      "coverageExample": {
+        "en": {
+          "text": "Fictional example: the source lists A, B, C and D, but the dashboard shows A, B, B and D. Both have four rows, yet only three of the four expected IDs match. Flag the incomplete coverage and ask the data owner to check the duplicate B and missing C before comparing the metric.",
+          "label": "Check how to report incomplete coverage"
+        },
+        "pt": {
+          "text": "Exemplo fictício: a fonte lista A, B, C e D, mas o painel mostra A, B, B e D. Os dois têm quatro linhas, mas só três dos quatro identificadores esperados conferem. Sinalize a cobertura incompleta e peça ao responsável pelos dados que confira o B duplicado e a ausência de C antes de comparar o indicador.",
+          "label": "Veja como informar cobertura incompleta"
+        },
+        "es": {
+          "text": "Ejemplo ficticio: la fuente lista A, B, C y D, pero el panel muestra A, B, B y D. Ambos tienen cuatro filas, pero solo coinciden tres de los cuatro identificadores esperados. Señala que la cobertura está incompleta y pide a la persona responsable de los datos que revise el B duplicado y la ausencia de C antes de comparar el indicador.",
+          "label": "Consulta cómo informar de una cobertura incompleta"
+        },
+        "fr": {
+          "text": "Exemple fictif : la source liste A, B, C et D, mais le tableau de bord affiche A, B, B et D. Les deux listes ont quatre lignes, mais seuls trois des quatre identifiants attendus correspondent. Signalez que la couverture est incomplète et demandez à la personne responsable des données de vérifier le doublon B et l’absence de C avant de comparer l’indicateur.",
+          "label": "Voir comment signaler une couverture incomplète"
+        },
+        "de": {
+          "text": "Fiktives Beispiel: Die Quelle enthält A, B, C und D, die Übersicht zeigt aber A, B, B und D. Beide Listen haben vier Zeilen, doch nur drei der vier erwarteten IDs stimmen überein. Kennzeichnen Sie die Abdeckung als unvollständig und bitten Sie die zuständige Person, das doppelte B und das fehlende C vor dem Vergleich der Kennzahl zu prüfen.",
+          "label": "Unvollständige Abdeckung richtig angeben"
+        }
+      },
       "task": {
         "en": "Time the verification of a dashboard value against its source.",
         "pt": "Meça a conferência de um indicador do painel com a fonte dos dados.",

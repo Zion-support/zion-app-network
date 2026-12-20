@@ -1,6 +1,7 @@
 {
   "id": "storage-maintenance",
   "fullCatalog": true,
+  "directDiscoveryCta": true,
   "basePath": "storage-maintenance-briefing-2026",
   "showInRelatedGuides": false,
   "relatedGuideIds": [
@@ -65,6 +66,46 @@
           ]
         },
         {
+          "id": "spare-readiness",
+          "title": "Fictional example: a reserved spare is not ready stock",
+          "intro": "The storage visit needs the approved reference PART-A. The distributor’s reservation names PART-A, but the item delivered to staging is labeled PART-B. Similar packaging is not evidence of compatibility. A verified spare does not replace written client approval, a matching purchase order or Zion’s separate operational release.",
+          "table": {
+            "caption": "SR-24: compare the approved reference, reservation and item received",
+            "columns": [
+              "Evidence",
+              "What it establishes",
+              "What to record"
+            ],
+            "rows": [
+              [
+                "Approved scope",
+                "The technical owner specified PART-A.",
+                "Keep PART-A as the baseline; do not substitute on appearance alone."
+              ],
+              [
+                "Supplier reservation",
+                "The supplier set aside PART-A on paper.",
+                "Record the reservation; do not count it as the part available for the visit."
+              ],
+              [
+                "Item received",
+                "The physical label says PART-B.",
+                "Record the discrepancy and keep the replacement pending. Ask the supplier to reconcile it and the technical owner to verify the correct part before releasing this prerequisite."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
+            "label": "Back to the equipment and scope checklist"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03.html#calculator",
+            "label": "Return to the stock calculator",
+            "note": "The calculator reopens with the sample values."
+          }
+        },
+        {
           "id": "execution-evidence",
           "title": "2. Agree what will prove the work performed",
           "intro": "Define the expected checks before the visit. After authorized work, record what was actually done, what was not attempted and why. Reference permitted logs or photographs without placing credentials, customer data or unrestricted production information in a public example.",
@@ -117,19 +158,47 @@
           "resources": [
             {
               "name": "Review the evidence for recovery",
-              "description": "Distinguish a recorded maintenance action from evidence that the agreed service or recovery check succeeded.",
+              "description": "Distinguish a recorded maintenance action from evidence that the agreed service or recovery check succeeded. Use the fictional example to distinguish an idle check from the agreed load test. Record the load test as not run if it was not performed, and leave client acceptance pending.",
               "href": "/zion-app-network/app-network-batch77-oct04.html#reliability",
               "language": "en",
-              "linkLabel": "Open the recovery evidence guide"
+              "linkLabel": "Open the recovery evidence guide",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026.html#representative-test",
+                "label": "Open the example of testing under load"
+              }
             },
             {
               "name": "Keep the request connected to the report",
-              "description": "Use the planning guide to carry the approved scope and unresolved questions into the eventual handoff.",
+              "description": "Use the planning guide to carry the approved scope and unresolved questions into the eventual handoff. If the agreed test passed but the client has not replied, record the result and leave acceptance pending.",
               "href": "/zion-app-network/form-builder-planning-guide.html#request-to-completion",
               "language": "en",
-              "linkLabel": "Open request-to-completion planning"
+              "linkLabel": "Open request-to-completion planning",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#acceptance-pending-example",
+                "label": "See how to record pending acceptance"
+              }
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional example ST-12: match the acceptance record to the tested scope",
+            "columns": [
+              "Record",
+              "What it establishes",
+              "What stays open"
+            ],
+            "rows": [
+              [
+                "Technician report",
+                "Two storage volumes were in scope. A read test was recorded for volume A; volume B was not accessible.",
+                "Do not report both volumes as verified. Record why the test for B was not run, who owns it, and the next review."
+              ],
+              [
+                "Written client response",
+                "The authorized client representative accepts only the documented test for volume A.",
+                "Record the limited acceptance exactly as written. Keep B and the overall closure pending; do not use acceptance of A to close the full scope."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -205,6 +274,46 @@
           ]
         },
         {
+          "id": "spare-readiness",
+          "title": "Exemplo fictício: reserva não é peça disponível",
+          "intro": "A visita de storage exige a referência aprovada PART-A. A reserva do distribuidor indica PART-A, mas a peça recebida na preparação tem etiqueta PART-B. Embalagens parecidas não comprovam compatibilidade. A peça verificada não substitui o aceite escrito do cliente, o pedido de compra correspondente nem a liberação operacional separada da Zion.",
+          "table": {
+            "caption": "SR-24: compare a referência aprovada, a reserva e a peça recebida",
+            "columns": [
+              "Evidência",
+              "O que comprova",
+              "O que registrar"
+            ],
+            "rows": [
+              [
+                "Escopo aprovado",
+                "O responsável técnico especificou PART-A.",
+                "Mantenha PART-A como referência; não aceite substituição só pela aparência."
+              ],
+              [
+                "Reserva do fornecedor",
+                "O fornecedor registrou a reserva de PART-A.",
+                "Registre a reserva, mas não conte a peça como disponível para a visita."
+              ],
+              [
+                "Peça recebida",
+                "A etiqueta da peça indica PART-B.",
+                "Registre a divergência e mantenha a troca pendente. Peça ao fornecedor que esclareça a diferença e ao responsável técnico que verifique a peça correta antes de liberar esse pré-requisito."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
+            "label": "Voltar ao checklist de equipamento e escopo"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03-pt.html#calculator",
+            "label": "Voltar ao simulador de estoque",
+            "note": "O simulador reabre com os valores iniciais do exemplo."
+          }
+        },
+        {
           "id": "execution-evidence",
           "title": "2. Combine as evidências do trabalho executado",
           "intro": "Defina as verificações esperadas antes da visita. Depois do trabalho autorizado, registre o que foi realizado, o que não foi tentado e os motivos. Faça referência aos logs ou fotografias permitidos sem inserir credenciais, dados de clientes ou informações irrestritas de produção em um exemplo público.",
@@ -257,19 +366,47 @@
           "resources": [
             {
               "name": "Revise as evidências de recuperação",
-              "description": "Distinga uma ação de manutenção registrada da evidência de que a verificação combinada do serviço ou da recuperação foi bem-sucedida.",
+              "description": "Distinga uma ação de manutenção registrada da evidência de que a verificação combinada do serviço ou da recuperação foi bem-sucedida. Use o exemplo fictício para distinguir uma verificação sem carga do teste sob carga acordado. Se o teste não foi executado, registre isso e mantenha o aceite do cliente pendente.",
               "href": "/zion-app-network/app-network-batch77-oct04-pt-br.html#reliability",
               "language": "pt",
-              "linkLabel": "Abrir o guia de evidências de recuperação"
+              "linkLabel": "Abrir o guia de evidências de recuperação",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test",
+                "label": "Abrir o exemplo de teste sob carga"
+              }
             },
             {
               "name": "Conecte a solicitação ao relatório",
-              "description": "Use o guia de planejamento para levar o escopo aprovado e as questões não resolvidas até a passagem de serviço.",
+              "description": "Use o guia de planejamento para levar o escopo aprovado e as questões não resolvidas até a passagem de serviço. Se o teste combinado passou e o cliente ainda não respondeu, registre o resultado e mantenha o aceite pendente.",
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#request-to-completion",
               "language": "pt",
-              "linkLabel": "Abrir o planejamento da solicitação à conclusão"
+              "linkLabel": "Abrir o planejamento da solicitação à conclusão",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#acceptance-pending-example",
+                "label": "Veja como registrar o aceite pendente"
+              }
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemplo fictício ST-12: confira se o aceite corresponde ao escopo testado",
+            "columns": [
+              "Registro",
+              "O que comprova",
+              "O que fica pendente"
+            ],
+            "rows": [
+              [
+                "Relatório do técnico",
+                "O escopo inclui dois volumes de armazenamento. Há teste de leitura registrado para o volume A; não houve acesso ao volume B.",
+                "Não registre os dois volumes como verificados. Anote por que B não foi testado, quem responde pela pendência e quando será a próxima revisão."
+              ],
+              [
+                "Resposta escrita do cliente",
+                "O representante autorizado aceita somente o teste documentado para o volume A.",
+                "Registre o aceite parcial exatamente como foi dado. Mantenha B e o encerramento geral pendentes; não use o aceite de A para encerrar todo o escopo."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -345,6 +482,46 @@
           ]
         },
         {
+          "id": "spare-readiness",
+          "title": "Ejemplo ficticio: reservar un repuesto no significa tenerlo disponible",
+          "intro": "La visita de almacenamiento requiere la referencia aprobada PART-A. El distribuidor reservó PART-A, pero la pieza recibida en la zona de preparación lleva la etiqueta PART-B. Un embalaje parecido no demuestra compatibilidad. Verificar el repuesto no sustituye la aprobación escrita del cliente, la orden de compra correspondiente ni la autorización operativa de Zion.",
+          "table": {
+            "caption": "SR-24: compara la referencia aprobada, la reserva y la pieza recibida",
+            "columns": [
+              "Evidencia",
+              "Qué demuestra",
+              "Qué registrar"
+            ],
+            "rows": [
+              [
+                "Alcance aprobado",
+                "El responsable técnico especificó PART-A.",
+                "Mantén PART-A como referencia; no aceptes una sustitución solo por su aspecto."
+              ],
+              [
+                "Reserva del proveedor",
+                "El proveedor registró la reserva de PART-A.",
+                "Registra la reserva, pero no cuentes la pieza como disponible para la visita."
+              ],
+              [
+                "Pieza recibida",
+                "La etiqueta de la pieza indica PART-B.",
+                "Registra la discrepancia y deja pendiente la sustitución. Pide al proveedor que aclare la diferencia y al responsable técnico que verifique la pieza correcta antes de dar por cumplido este requisito."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
+            "label": "Volver a la lista de verificación del equipo y el alcance"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03-es.html#calculator",
+            "label": "Volver al simulador de existencias",
+            "note": "El simulador se abre de nuevo con los valores iniciales del ejemplo."
+          }
+        },
+        {
           "id": "execution-evidence",
           "title": "2. Acuerde las evidencias del trabajo realizado",
           "intro": "Defina las comprobaciones esperadas antes de la visita. Tras el trabajo autorizado, registre qué se hizo, qué no se intentó y por qué. Referencie registros o fotografías permitidos sin incluir credenciales, datos de clientes ni información de producción sin restricciones en un ejemplo público.",
@@ -397,19 +574,47 @@
           "resources": [
             {
               "name": "Revise las evidencias de recuperación",
-              "description": "Distinga una acción de mantenimiento registrada de la evidencia de que la comprobación acordada del servicio o de recuperación fue satisfactoria.",
+              "description": "Distinga una acción de mantenimiento registrada de la evidencia de que la comprobación acordada del servicio o de recuperación fue satisfactoria. Use el ejemplo ficticio para distinguir una comprobación sin carga de la prueba con carga acordada. Si no se realizó esa prueba, regístrelo y deje pendiente la aceptación del cliente.",
               "href": "/zion-app-network/app-network-batch77-oct04-es.html#reliability",
               "language": "es",
-              "linkLabel": "Abrir la guía de evidencias de recuperación"
+              "linkLabel": "Abrir la guía de evidencias de recuperación",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test",
+                "label": "Abrir el ejemplo de prueba con carga"
+              }
             },
             {
               "name": "Conecte la solicitud con el informe",
-              "description": "Use la guía de planificación para trasladar el alcance aprobado y las preguntas pendientes al traspaso del servicio.",
+              "description": "Use la guía de planificación para trasladar el alcance aprobado y las preguntas pendientes al traspaso del servicio. Si la prueba acordada se superó y el cliente aún no ha respondido, registre el resultado y deje la aceptación pendiente.",
               "href": "/zion-app-network/form-builder-planning-guide-es.html#request-to-completion",
               "language": "es",
-              "linkLabel": "Abrir la planificación de la solicitud a la finalización"
+              "linkLabel": "Abrir la planificación de la solicitud a la finalización",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#acceptance-pending-example",
+                "label": "Consulte cómo registrar la aceptación pendiente"
+              }
             }
-          ]
+          ],
+          "table": {
+            "caption": "Ejemplo ficticio ST-12: ajuste la aceptación al alcance comprobado",
+            "columns": [
+              "Registro",
+              "Qué demuestra",
+              "Qué queda pendiente"
+            ],
+            "rows": [
+              [
+                "Informe técnico",
+                "El alcance incluía dos volúmenes de almacenamiento. Se registró una prueba de lectura para el volumen A; no se pudo acceder a B.",
+                "No dé por verificados ambos volúmenes. Registre por qué no se probó B, quién se encarga y cuándo se revisará de nuevo."
+              ],
+              [
+                "Respuesta escrita del cliente",
+                "El representante autorizado acepta solo la prueba documentada del volumen A.",
+                "Registre la aceptación parcial tal y como se dio. Mantenga B y el cierre general pendientes; no utilice la aceptación de A para cerrar todo el alcance."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -485,6 +690,46 @@
           ]
         },
         {
+          "id": "spare-readiness",
+          "title": "Exemple fictif : une pièce réservée n’est pas une pièce disponible",
+          "intro": "L’intervention sur le stockage requiert la référence approuvée PART-A. Le distributeur a réservé PART-A, mais la pièce livrée en préparation porte l’étiquette PART-B. Un emballage similaire ne prouve pas la compatibilité. Vérifier la pièce ne remplace ni l’accord écrit du client, ni le bon de commande correspondant, ni l’autorisation opérationnelle de Zion.",
+          "table": {
+            "caption": "SR-24 : comparer la référence approuvée, la réservation et la pièce reçue",
+            "columns": [
+              "Justificatif",
+              "Ce qu’il établit",
+              "Ce qu’il faut consigner"
+            ],
+            "rows": [
+              [
+                "Périmètre approuvé",
+                "Le responsable technique a spécifié PART-A.",
+                "Conserver PART-A comme référence ; ne pas accepter de substitution sur la seule apparence."
+              ],
+              [
+                "Réservation fournisseur",
+                "Le fournisseur a enregistré la réservation de PART-A.",
+                "Consigner la réservation sans considérer la pièce comme disponible pour l’intervention."
+              ],
+              [
+                "Pièce reçue",
+                "L’étiquette de la pièce indique PART-B.",
+                "Consigner l’écart et laisser le remplacement en attente. Demander au fournisseur de clarifier l’écart et au responsable technique de vérifier la bonne pièce avant de lever ce prérequis."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
+            "label": "Revenir à la liste de vérification du matériel et du périmètre"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03-fr.html#calculator",
+            "label": "Revenir au simulateur de stock",
+            "note": "Le simulateur s’ouvre avec les valeurs initiales de l’exemple."
+          }
+        },
+        {
           "id": "execution-evidence",
           "title": "2. Convenir des preuves des travaux réalisés",
           "intro": "Définissez les contrôles attendus avant la visite. Après les travaux autorisés, consignez ce qui a été réalisé, ce qui n’a pas été tenté et pourquoi. Référencez les journaux ou photos autorisés sans placer d’identifiants de connexion, de données client ni d’informations de production sans restriction dans un exemple public.",
@@ -537,19 +782,47 @@
           "resources": [
             {
               "name": "Examiner les preuves de récupération",
-              "description": "Distinguez une action de maintenance consignée de la preuve que le contrôle convenu du service ou de la récupération a réussi.",
+              "description": "Distinguez une action de maintenance consignée de la preuve que le contrôle convenu du service ou de la récupération a réussi. Cet exemple fictif distingue un contrôle à vide de l’essai en charge convenu. Si cet essai n’a pas eu lieu, consignez-le et laissez la validation du client en attente.",
               "href": "/zion-app-network/app-network-batch77-oct04-fr.html#reliability",
               "language": "fr",
-              "linkLabel": "Ouvrir le guide des preuves de récupération"
+              "linkLabel": "Ouvrir le guide des preuves de récupération",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test",
+                "label": "Ouvrir l’exemple d’essai en charge"
+              }
             },
             {
               "name": "Relier la demande au rapport",
-              "description": "Utilisez le guide de préparation pour transmettre le périmètre approuvé et les questions non résolues lors de la passation.",
+              "description": "Utilisez le guide de préparation pour transmettre le périmètre approuvé et les questions non résolues lors de la passation. Si le test convenu a réussi et que le client n’a pas encore répondu, consignez le résultat et laissez l’acceptation en attente.",
               "href": "/zion-app-network/form-builder-planning-guide-fr.html#request-to-completion",
               "language": "fr",
-              "linkLabel": "Ouvrir le parcours de la demande à la clôture"
+              "linkLabel": "Ouvrir le parcours de la demande à la clôture",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#acceptance-pending-example",
+                "label": "Voir comment consigner une acceptation en attente"
+              }
             }
-          ]
+          ],
+          "table": {
+            "caption": "Exemple fictif ST-12 : faire correspondre l’acceptation au périmètre testé",
+            "columns": [
+              "Pièce",
+              "Ce qu’elle établit",
+              "Ce qui reste ouvert"
+            ],
+            "rows": [
+              [
+                "Rapport du technicien",
+                "Deux volumes de stockage font partie du périmètre. Un test de lecture est documenté pour le volume A ; le volume B n’était pas accessible.",
+                "Ne déclarez pas les deux volumes vérifiés. Consignez pourquoi B n’a pas été testé, qui s’en charge et quand aura lieu la prochaine revue."
+              ],
+              [
+                "Réponse écrite du client",
+                "Le représentant autorisé accepte uniquement le test documenté pour le volume A.",
+                "Consignez l’acceptation partielle telle qu’elle a été donnée. Laissez B et la clôture globale en suspens ; n’utilisez pas l’acceptation de A pour clore tout le périmètre."
+              ]
+            ]
+          }
         }
       ],
       "steps": [
@@ -625,6 +898,46 @@
           ]
         },
         {
+          "id": "spare-readiness",
+          "title": "Fiktives Beispiel: reserviert bedeutet nicht einsatzbereit",
+          "intro": "Für den Speicherservice ist die freigegebene Teilenummer PART-A erforderlich. Der Lieferant hat PART-A reserviert, doch das eingegangene Teil trägt die Kennzeichnung PART-B. Eine ähnliche Verpackung belegt keine Kompatibilität. Ein geprüftes Ersatzteil ersetzt weder die schriftliche Kundenzustimmung noch die zugehörige Bestellung oder Zions gesonderte Betriebsfreigabe.",
+          "table": {
+            "caption": "SR-24: Freigabe, Reservierung und Wareneingang vergleichen",
+            "columns": [
+              "Nachweis",
+              "Was er belegt",
+              "Was zu dokumentieren ist"
+            ],
+            "rows": [
+              [
+                "Freigegebener Umfang",
+                "Die technisch verantwortliche Person hat PART-A festgelegt.",
+                "PART-A als Referenz beibehalten; kein Ersatz allein aufgrund des Aussehens."
+              ],
+              [
+                "Reservierung beim Lieferanten",
+                "Der Lieferant hat die Reservierung von PART-A dokumentiert.",
+                "Die Reservierung erfassen, das Teil aber nicht als für den Einsatz verfügbar zählen."
+              ],
+              [
+                "Eingegangenes Teil",
+                "Die Kennzeichnung am Teil lautet PART-B.",
+                "Die Abweichung dokumentieren und den Austausch offenlassen. Der Lieferant soll den Unterschied klären und die technisch verantwortliche Person das richtige Teil prüfen, bevor diese Voraussetzung als erfüllt gilt."
+              ]
+            ]
+          },
+          "resources": [],
+          "returnLink": {
+            "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
+            "label": "Zur Checkliste für Geräte und Leistungsumfang zurück"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/app-network-batch73-oct03-de.html#calculator",
+            "label": "Zurück zum Bestandsrechner",
+            "note": "Der Rechner öffnet sich wieder mit den Ausgangswerten des Beispiels."
+          }
+        },
+        {
           "id": "execution-evidence",
           "title": "2. Die Nachweise der ausgeführten Arbeiten vereinbaren",
           "intro": "Legen Sie die erwarteten Prüfungen vor dem Einsatz fest. Dokumentieren Sie nach freigegebenen Arbeiten, was tatsächlich durchgeführt und was aus welchem Grund nicht versucht wurde. Verweisen Sie auf zulässige Protokolle oder Fotos, ohne Zugangsdaten, Kundendaten oder uneingeschränkte Produktionsinformationen in ein öffentliches Beispiel aufzunehmen.",
@@ -677,19 +990,47 @@
           "resources": [
             {
               "name": "Wiederherstellungsnachweise prüfen",
-              "description": "Unterscheiden Sie eine dokumentierte Wartungsmaßnahme vom Nachweis, dass die vereinbarte Service- oder Wiederherstellungsprüfung erfolgreich war.",
+              "description": "Unterscheiden Sie eine dokumentierte Wartungsmaßnahme vom Nachweis, dass die vereinbarte Service- oder Wiederherstellungsprüfung erfolgreich war. Das fiktive Beispiel trennt die Prüfung im Leerlauf vom vereinbarten Lasttest. Wenn der Lasttest nicht durchgeführt wurde, halten Sie das fest und lassen Sie die Kundenabnahme offen.",
               "href": "/zion-app-network/app-network-batch77-oct04-de.html#reliability",
               "language": "de",
-              "linkLabel": "Leitfaden zu Wiederherstellungsnachweisen öffnen"
+              "linkLabel": "Leitfaden zu Wiederherstellungsnachweisen öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test",
+                "label": "Beispiel für die Prüfung unter Last öffnen"
+              }
             },
             {
               "name": "Anfrage und Bericht verbinden",
-              "description": "Übernehmen Sie mit dem Planungsleitfaden den freigegebenen Umfang und offene Fragen in die spätere Übergabe.",
+              "description": "Übernehmen Sie mit dem Planungsleitfaden den freigegebenen Umfang und offene Fragen in die spätere Übergabe. Wenn der vereinbarte Test bestanden ist, aber der Kunde noch nicht geantwortet hat, dokumentieren Sie das Ergebnis und lassen Sie die Abnahme offen.",
               "href": "/zion-app-network/form-builder-planning-guide-de.html#request-to-completion",
               "language": "de",
-              "linkLabel": "Planung von der Anfrage zum Abschluss öffnen"
+              "linkLabel": "Planung von der Anfrage zum Abschluss öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#acceptance-pending-example",
+                "label": "Beispiel für die Dokumentation einer ausstehenden Abnahme"
+              }
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktives Beispiel ST-12: Abnahme und geprüften Umfang abgleichen",
+            "columns": [
+              "Nachweis",
+              "Was er belegt",
+              "Was offen bleibt"
+            ],
+            "rows": [
+              [
+                "Technikerbericht",
+                "Zwei Speichervolumes waren im Umfang enthalten. Für Volume A ist ein Lesetest dokumentiert; Volume B war nicht zugänglich.",
+                "Melden Sie nicht beide Volumes als geprüft. Dokumentieren Sie, warum B nicht geprüft wurde, wer zuständig ist und wann erneut geprüft wird."
+              ],
+              [
+                "Schriftliche Kundenantwort",
+                "Die autorisierte Vertretung akzeptiert nur den dokumentierten Test für Volume A.",
+                "Halten Sie die Teilabnahme wie bestätigt fest. Lassen Sie B und den gesamten Abschluss offen; die Abnahme von A schließt nicht den gesamten Umfang ab."
+              ]
+            ]
+          }
         }
       ],
       "steps": [

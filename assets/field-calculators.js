@@ -1,5 +1,21 @@
 (() => {
   'use strict';
+  const localeLinks = document.querySelectorAll('nav.languages a[hreflang]');
+  const localSections = new Set(['#calculator', '#returns', '#tools']);
+
+  function syncLocaleLinks() {
+    const { hash } = window.location;
+    const section = localSections.has(hash) && document.getElementById(hash.slice(1)) ? hash : '';
+    localeLinks.forEach(link => {
+      const destination = link.getAttribute('href').split('#', 1)[0];
+      link.setAttribute('href', destination + section);
+    });
+  }
+
+  syncLocaleLinks();
+  window.addEventListener('hashchange', syncLocaleLinks);
+  window.addEventListener('pageshow', syncLocaleLinks);
+
   document.querySelectorAll('[data-calculator]').forEach(box => {
     const inputs = Array.from(box.querySelectorAll('input'));
     const output = box.querySelector('output');

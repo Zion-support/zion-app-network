@@ -30,7 +30,12 @@
               "name": "Manual workload cost calculator",
               "href": "https://ziontechgroup.com/roi-calc/",
               "description": "Estimate monthly and annual manual-work costs from hours and your hourly rate. This tool does not calculate investment returns.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/#operational-planning-collection",
+                "label": "Return to the weekly workload example"
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "IT staffing",
@@ -83,7 +88,7 @@
             },
             {
               "name": "Plan infrastructure growth",
-              "description": "Starting with 50 VMs, 20 TB and 10 Gbit/s at 25% growth, year three needs about 98 VMs, 44 TB and 17 Gbit/s.",
+              "description": "In this fictional example, start with 50 VMs, 20 TB of storage and 10 Gbit/s of bandwidth. Enter 25% annual VM growth; the planner compounds storage at 30% and bandwidth at 20%. After three years: about 98 VMs, 44 TB and 17 Gbit/s.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "en"
@@ -112,6 +117,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
+            "label": "Return to operational planning tools in the catalog"
+          },
           "title": "Related planning resources",
           "intro": "Compare the estimate with another scenario or review implementation options.",
           "resources": [
@@ -138,6 +147,13 @@
               "href": "https://ziontechgroup.com/apps/finops-pilot-guide.html",
               "language": "en",
               "linkLabel": "Open the FinOps pilot guide"
+            },
+            {
+              "name": "Compare cost per correct result",
+              "description": "For the same 20 requests, compare the costs and the correct results separately. A lower total cost can still mean a higher cost per correct result.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026.html#pilot-unit-cost-example",
+              "language": "en",
+              "linkLabel": "Open the worked cost-per-result example"
             }
           ],
           "table": {
@@ -209,7 +225,12 @@
               "name": "Calculadora de custo do trabalho manual",
               "href": "https://ziontechgroup.com/pt/roi-calc/",
               "description": "Estime o custo mensal e anual do trabalho manual com suas horas e seu custo por hora. Esta ferramenta não calcula retorno sobre investimento.",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/home-pt.html#operational-planning-collection",
+                "label": "Voltar ao exemplo de carga semanal"
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "Dimensionamento da equipe de TI",
@@ -262,7 +283,7 @@
             },
             {
               "name": "Planeje o crescimento da infraestrutura",
-              "description": "Partindo de 50 máquinas virtuais, 20 TB e 10 Gbit/s, com crescimento de 25%, o terceiro ano exige cerca de 98 máquinas, 44 TB e 17 Gbit/s.",
+              "description": "Neste exemplo fictício, comece com 50 máquinas virtuais, 20 TB de armazenamento e 10 Gbit/s de banda. Informe 25% de crescimento anual das máquinas virtuais; a calculadora aplica taxas anuais de 30% ao armazenamento e 20% à banda. Com crescimento composto, são cerca de 98 máquinas, 44 TB e 17 Gbit/s após três anos.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/pt/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "pt"
@@ -291,6 +312,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
+            "label": "Voltar às ferramentas de planejamento operacional no catálogo"
+          },
           "title": "Outros recursos de planejamento",
           "intro": "Compare a estimativa com outro cenário ou consulte as opções de implantação.",
           "resources": [
@@ -317,6 +342,13 @@
               "href": "https://ziontechgroup.com/pt/apps/finops-pilot-guide.html",
               "language": "pt",
               "linkLabel": "Abrir o guia de piloto FinOps"
+            },
+            {
+              "name": "Compare o custo por acerto",
+              "description": "Para os mesmos 20 pedidos, compare os custos e os acertos separadamente. Um custo total menor ainda pode significar um custo maior por acerto.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-unit-cost-example",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de custo por acerto"
             }
           ],
           "table": {
@@ -388,7 +420,12 @@
               "name": "Calculadora del coste del trabajo manual",
               "href": "https://ziontechgroup.com/es/roi-calc/",
               "description": "Estime el coste mensual y anual del trabajo manual con sus horas y su coste por hora. Esta herramienta no calcula el retorno de la inversión.",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/home-es.html#operational-planning-collection",
+                "label": "Volver al ejemplo de carga semanal"
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "Dotación de personal de TI",
@@ -441,7 +478,7 @@
             },
             {
               "name": "Planifica el crecimiento de la infraestructura",
-              "description": "Con 50 máquinas virtuales, 20 TB, 10 Gbit/s y un crecimiento del 25 %, el tercer año requiere unas 98 máquinas, 44 TB y 17 Gbit/s.",
+              "description": "En este ejemplo ficticio, parte de 50 máquinas virtuales, 20 TB de almacenamiento y 10 Gbit/s de ancho de banda. Introduce un 25 % de crecimiento anual para las máquinas virtuales; la calculadora aplica un 30 % al almacenamiento y un 20 % al ancho de banda. Con crecimiento compuesto, al cabo de tres años se necesitan unas 98 máquinas, 44 TB y 17 Gbit/s.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/es/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "es"
@@ -470,6 +507,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
+            "label": "Volver a las herramientas de planificación operativa del catálogo"
+          },
           "title": "Otros recursos de planificación",
           "intro": "Contrasta la estimación con otro escenario o consulta las opciones de implantación.",
           "resources": [
@@ -496,6 +537,13 @@
               "href": "https://ziontechgroup.com/es/apps/finops-pilot-guide.html",
               "language": "es",
               "linkLabel": "Abrir la guía del piloto FinOps"
+            },
+            {
+              "name": "Compare el coste por acierto",
+              "description": "Para las mismas 20 solicitudes, compare por separado los costes y los aciertos. Un coste total menor aún puede implicar un coste mayor por acierto.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-unit-cost-example",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de coste por acierto"
             }
           ],
           "table": {
@@ -567,7 +615,12 @@
               "name": "Calculateur du coût du travail manuel",
               "href": "https://ziontechgroup.com/fr/roi-calc/",
               "description": "Estimez le coût mensuel et annuel du travail manuel à partir de vos heures et de votre coût horaire. Cet outil ne calcule pas le retour sur investissement.",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/home-fr.html#operational-planning-collection",
+                "label": "Revenir à l’exemple de charge hebdomadaire"
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "Effectifs informatiques",
@@ -620,7 +673,7 @@
             },
             {
               "name": "Planifier la capacité informatique",
-              "description": "Avec 50 machines virtuelles, 20 To, 10 Gbit/s et 25 % de croissance, il faut environ 98 machines, 44 To et 17 Gbit/s la troisième année.",
+              "description": "Dans cet exemple fictif, partez de 50 machines virtuelles, 20 To de stockage et 10 Gbit/s de bande passante. Saisissez 25 % de croissance annuelle pour les machines virtuelles ; le calculateur applique 30 % au stockage et 20 % à la bande passante. En croissance composée, cela donne environ 98 machines, 44 To et 17 Gbit/s après trois ans.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/fr/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "fr"
@@ -649,6 +702,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
+            "label": "Revenir aux outils de planification opérationnelle du catalogue"
+          },
           "title": "Autres ressources de planification",
           "intro": "Comparez votre estimation à un autre scénario ou consultez les options de mise en œuvre.",
           "resources": [
@@ -675,6 +732,13 @@
               "href": "https://ziontechgroup.com/fr/apps/finops-pilot-guide.html",
               "language": "fr",
               "linkLabel": "Ouvrir le guide du pilote FinOps"
+            },
+            {
+              "name": "Comparez le coût par résultat correct",
+              "description": "Pour les mêmes 20 demandes, comparez séparément les coûts et les résultats corrects. Un coût total inférieur peut encore se traduire par un coût plus élevé par résultat correct.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-unit-cost-example",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de coût par résultat correct"
             }
           ],
           "table": {
@@ -746,7 +810,12 @@
               "name": "Kostenrechner für manuelle Arbeit",
               "href": "https://ziontechgroup.com/de/roi-calc/",
               "description": "Schätzen Sie monatliche und jährliche Kosten manueller Arbeit aus Ihren Stunden und Stundenkosten. Dieses Werkzeug berechnet keine Kapitalrendite.",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/home-de.html#operational-planning-collection",
+                "label": "Zum Beispiel für den Wochenaufwand zurückkehren"
+              },
+              "anchorId": "manual-workload-cost"
             },
             {
               "name": "Personalbedarf in der IT",
@@ -799,7 +868,7 @@
             },
             {
               "name": "IT-Kapazität planen",
-              "description": "Bei 50 virtuellen Maschinen, 20 TB, 10 Gbit/s und 25 % Wachstum ergibt sich für Jahr drei ein Bedarf von rund 98 Maschinen, 44 TB und 17 Gbit/s.",
+              "description": "Dieses fiktive Beispiel beginnt mit 50 virtuellen Maschinen, 20 TB Speicher und 10 Gbit/s Bandbreite. Geben Sie 25 % jährliches Wachstum für virtuelle Maschinen ein. Der Rechner setzt 30 % für Speicher und 20 % für Bandbreite an. Da das Wachstum jeweils auf dem Vorjahr aufbaut, ergibt das nach drei Jahren rund 98 Maschinen, 44 TB und 17 Gbit/s.",
               "href": "https://ziontechgroup.com/ai-capacity-planner/de/",
               "source": "https://github.com/Zion-support/ai-capacity-planner",
               "language": "de"
@@ -828,6 +897,10 @@
         },
         {
           "id": "more-planning",
+          "returnLink": {
+            "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
+            "label": "Zurück zu den Werkzeugen für die Betriebsplanung im Katalog"
+          },
           "title": "Weitere Planungshilfen",
           "intro": "Vergleichen Sie die Schätzung mit einem weiteren Szenario oder prüfen Sie die Möglichkeiten zur Umsetzung.",
           "resources": [
@@ -854,6 +927,13 @@
               "href": "https://ziontechgroup.com/de/apps/finops-pilot-guide.html",
               "language": "de",
               "linkLabel": "FinOps-Pilotleitfaden öffnen"
+            },
+            {
+              "name": "Vergleichen Sie die Kosten pro richtigem Ergebnis",
+              "description": "Vergleichen Sie für dieselben 20 Anfragen Kosten und richtige Ergebnisse getrennt. Geringere Gesamtkosten können dennoch höhere Kosten pro richtigem Ergebnis bedeuten.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-unit-cost-example",
+              "language": "de",
+              "linkLabel": "Beispiel zu Kosten pro richtigem Ergebnis öffnen"
             }
           ],
           "table": {

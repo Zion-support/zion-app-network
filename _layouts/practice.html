@@ -1,6 +1,8 @@
 {% assign locale = page.locale %}
 {% assign common = site.data.guide-ui[locale] %}
 {% assign ui = site.data.practice_ui[locale] %}
+{% assign calculator_fields = site.data.field_calculators[locale] %}
+{% capture calculator_suffix %}{% unless locale == 'en' %}-{{ locale }}{% endunless %}{% endcapture %}
 {% assign topics = site.data.practice_topics %}
 {% assign topic = topics[page.topic] %}
 {% assign base = '/zion-app-network/' %}
@@ -17,7 +19,7 @@
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ url }}{{ page.topic }}-en.html">
 <link rel="stylesheet" href="{{ base }}assets/network-guides.css">
 <link rel="stylesheet" href="{{ base }}assets/practice.css">
-<script defer src="{{ base }}assets/practice.js"></script>
+<script defer src="{{ base }}assets/practice.js?v=topic-selector"></script>
 </head>
 <body>
 <a class="skip" href="#main">{{ common.skip | escape }}</a>
@@ -40,6 +42,10 @@
 <a href="#{{ topic.items[0] }}" class="button">{{ ui.begin | escape }} ↓</a>
 <a href="#topics">{{ ui.choose | escape }}</a>
 <a href="{{ base }}collections-{{ locale }}.html">{{ ui.index | escape }}</a>
+{% if page.topic == 'field' %}<a href="{{ base }}{{ ui.report.route | escape }}#report" hreflang="{{ common.lang | escape }}">{{ ui.report.label | escape }}</a>
+{% assign photo_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign photo_suffix = '' %}{% elsif locale == 'pt' %}{% assign photo_suffix = '-pt-br' %}{% endif %}
+<a href="{{ base }}field-documentation-readiness{{ photo_suffix }}.html#photo-restriction" hreflang="{{ common.lang | escape }}">{{ ui.noPhoto | escape }}</a>
+{% endif %}
 </nav>
 <p class="lead">{{ ui.intro | escape }}</p>
 <p hidden data-interactive>{{ ui.instructions | escape }}</p>
@@ -79,10 +85,44 @@
 {% endfor %}
 </ul></details>
 <div class="case-links">
+{% if row.calculator %}
+{% assign calculator = calculator_fields[row.calculator] %}
+<a href="{{ base }}{{ row.file | remove: '.html' | escape }}{{ calculator_suffix }}.html#calculator" hreflang="{{ common.lang }}">{{ calculator_fields.ui.button | escape }} · {{ calculator.label | escape }}</a>
+{% elsif site.data.reading_notes[key] %}
+<a href="{{ base }}read/{{ locale }}/{{ key }}.html" hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>
+{% elsif row.guide %}
+<a href="{{ base }}{{ row.guide }}{{ calculator_suffix }}.html" hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>
+{% endif %}
+{% if key == 'batch67-sept27' and site.data.reading_notes[key] %}
+<a href="{{ base }}read/{{ locale }}/{{ key }}.html#example" hreflang="{{ common.lang }}" data-practice-collection>{{ calculator_fields.ui.read | escape }}</a>
+{% endif %}
+{% if key == 'sept26-data-observability' %}
+<a href="{{ base }}cases-{{ locale }}.html#release" hreflang="{{ common.lang }}">{{ ui.migrationMidnight | escape }}</a>
+{% endif %}
+{% if key == 'spotlight' %}
+{% assign change_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign change_suffix = '' %}{% elsif locale == 'pt' %}{% assign change_suffix = '-pt-br' %}{% endif %}
+<a href="{{ base }}app-network-batch57-sept27{{ change_suffix }}.html#controlled-change" hreflang="{{ common.lang }}">{{ ui.compareChange | escape }}</a>
+{% endif %}
+{% if key == 'sept25-batch31' %}
+{% assign unit_cost_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign unit_cost_suffix = '' %}{% elsif locale == 'pt' %}{% assign unit_cost_suffix = '-pt-br' %}{% endif %}
+<a href="{{ base }}app-to-pilot-paths-2026{{ unit_cost_suffix }}.html#pilot-unit-cost-example" hreflang="{{ common.lang }}">{{ ui.compareCorrectResult | escape }}</a>
+{% endif %}
+{% if key == 'batch44-sept26' %}
+<a href="{{ base }}cases-{{ locale }}.html#store" hreflang="{{ common.lang }}">{{ ui.stockReservations | escape }}</a>
+<a href="{{ base }}lab/{{ locale }}/ai-inventory-forecaster.html#task-example" hreflang="{{ common.lang }}">{{ ui.stockCheckReturn | escape }}</a>
+{% endif %}
+{% if page.topic == 'field' and key == 'batch91-oct05' %}
+<a href="{{ base }}{{ ui.report.route | escape }}#representative-test" hreflang="{{ common.lang | escape }}">{{ ui.testNotRunReport | escape }}</a>
+{% endif %}
+{% if key == 'batch74-oct04' %}
+{% assign role_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign role_suffix = '' %}{% elsif locale == 'pt' %}{% assign role_suffix = '-pt-br' %}{% endif %}
+<a href="{{ base }}app/network-industry-planning{{ role_suffix }}.html#logistics-shift-handoff" hreflang="{{ common.lang }}">{{ ui.handoffOwner | escape }}</a>
+{% endif %}
 <a href="{{ base }}collections-{{ locale }}.html#{{ key }}">{{ ui.back | escape }}</a>
 {% if following %}<a href="#{{ following }}">{{ ui.next | escape }} →</a>{% else %}
 <a href="#score" data-interactive hidden>{{ ui.finish | escape }} ↑</a>{% endif %}
 </div>
+{% if key == 'batch44-sept26' %}<p>{{ ui.stockCheckNote | escape }}</p>{% endif %}
 </article>
 {% endfor %}
 </div>
@@ -92,7 +132,9 @@
 <progress aria-label="{{ ui.answered }}" max="{{ topic.items.size }}" value="0"></progress>
 <button type="button" id="reset" disabled>{{ ui.reset | escape }}</button>
 </div>
-<nav id="topics" aria-label="{{ ui.choose | escape }}">
+{% assign follow_up_guide = topic.guide[locale] %}
+{% if follow_up_guide %}<p><a href="{{ base }}{{ follow_up_guide.path | escape }}" hreflang="{{ common.lang }}">{{ follow_up_guide.label | escape }}</a></p>{% endif %}
+<nav id="topics" tabindex="-1" aria-label="{{ ui.choose | escape }}">
 <h2>{{ ui.choose | escape }}</h2>
 {% for pair in topics %}{% assign slug = pair[0] %}{% assign other = pair[1] %}
 <a href="{{ base }}practice/{{ slug }}-{{ locale }}.html"{% if page.topic == slug %} aria-current="page"{% endif %}>{{ other.titles[locale] | escape }}</a>

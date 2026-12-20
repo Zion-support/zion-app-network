@@ -113,6 +113,18 @@
               "href": "/zion-app-network/app-network-batch57-sept27.html#controlled-change",
               "language": "en",
               "linkLabel": "Open the controlled change guide"
+            },
+            {
+              "name": "Recovery exercise: check access separately",
+              "description": "Isolated exercise RT-14 restores 200/200 fictional records. A read-only profile is expected to view records without editing, but the access review shows that it still has edit rights. Record the recovered data and the access mismatch separately. Keep acceptance pending until the designated owner confirms the correction and records a passing retest.",
+              "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
+              "linkLabel": "Document the access mismatch in the completion report"
+            },
+            {
+              "name": "Check the missing records before closing",
+              "description": "In the linked fictional case, the service restarts in 20 minutes, but 8 of 500 records are missing. Reconcile the records before claiming full recovery.",
+              "href": "/zion-app-network/cases-en.html#restore",
+              "linkLabel": "Open the recovery drill"
             }
           ]
         }
@@ -124,7 +136,11 @@
         },
         {
           "title": "Request a repeatable demonstration",
-          "body": "Specify the input sample, expected result and acceptance criteria. Record what the resource actually produces, including errors and assumptions, and compare it with an independently checked example."
+          "body": "Specify the input sample, expected result and acceptance criteria. Record what the resource actually produces, including errors and assumptions, and compare it with an independently checked example. To reproduce the fictional example, keep 50 virtual machines, set annual growth to 20%, and check the year 1 row.",
+          "link": {
+            "href": "/zion-app-network/lab/en/ai-capacity-planner.html",
+            "label": "Open the capacity simulator"
+          }
         },
         {
           "title": "Prepare the handoff",
@@ -243,6 +259,18 @@
               "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#controlled-change",
               "language": "pt",
               "linkLabel": "Abrir o guia de mudanças controladas"
+            },
+            {
+              "name": "Exercício de recuperação: confira o acesso separadamente",
+              "description": "No exercício isolado RT-14, a restauração recupera 200/200 registros fictícios. O perfil de leitura deveria apenas consultar os registros, mas a revisão mostra que ele ainda tem permissão para editar. Registre separadamente os dados recuperados e a divergência de acesso. Mantenha o aceite pendente até que o responsável confirme a correção e registre um reteste bem-sucedido.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "linkLabel": "Registrar a divergência de acesso no relatório de conclusão"
+            },
+            {
+              "name": "Confira os registros que faltam antes de encerrar",
+              "description": "No caso fictício, o serviço volta em 20 minutos, mas faltam 8 de 500 registros. Reconcilie esses registros antes de declarar a recuperação completa.",
+              "href": "/zion-app-network/cases-pt.html#restore",
+              "linkLabel": "Abrir o exercício de recuperação"
             }
           ]
         }
@@ -254,7 +282,11 @@
         },
         {
           "title": "Peça uma demonstração repetível",
-          "body": "Especifique a amostra, o resultado esperado e os critérios de aceitação. Registre o que o recurso produz, incluindo erros e premissas, e compare com um exemplo conferido de forma independente."
+          "body": "Especifique a amostra, o resultado esperado e os critérios de aceitação. Registre o que o recurso produz, incluindo erros e premissas, e compare com um exemplo conferido de forma independente. Para reproduzir o exemplo fictício, mantenha 50 máquinas virtuais, ajuste o crescimento anual para 20% e confira a linha do ano 1.",
+          "link": {
+            "href": "/zion-app-network/lab/pt/ai-capacity-planner.html",
+            "label": "Abrir o simulador de capacidade"
+          }
         },
         {
           "title": "Prepare a passagem de informações",
@@ -373,6 +405,18 @@
               "href": "/zion-app-network/app-network-batch57-sept27-es.html#controlled-change",
               "language": "es",
               "linkLabel": "Abrir la guía de cambios controlados"
+            },
+            {
+              "name": "Ejercicio de recuperación: comprueba el acceso por separado",
+              "description": "En el ejercicio aislado RT-14 se recuperan 200/200 registros ficticios. El perfil de solo lectura debería poder consultar los registros sin editarlos, pero la revisión muestra que conserva permisos de edición. Registra por separado los datos recuperados y la discrepancia de acceso. Deja pendiente la aceptación hasta que la persona responsable confirme la corrección y documente que la nueva prueba se completó con éxito.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "linkLabel": "Documentar la discrepancia de acceso en el informe de cierre"
+            },
+            {
+              "name": "Comprueba los registros que faltan antes de cerrar",
+              "description": "En el caso ficticio, el servicio vuelve en 20 minutos, pero faltan 8 de 500 registros. Concilia esos registros antes de declarar la recuperación completa.",
+              "href": "/zion-app-network/cases-es.html#restore",
+              "linkLabel": "Abrir el ejercicio de recuperación"
             }
           ]
         }
@@ -384,7 +428,11 @@
         },
         {
           "title": "Pida una demostración repetible",
-          "body": "Especifique la muestra, el resultado esperado y los criterios de aceptación. Registre lo que produce el recurso, incluidos errores y supuestos, y compárelo con un ejemplo comprobado de manera independiente."
+          "body": "Especifique la muestra, el resultado esperado y los criterios de aceptación. Registre lo que produce el recurso, incluidos errores y supuestos, y compárelo con un ejemplo comprobado de manera independiente. Para reproducir el ejemplo ficticio, mantenga 50 máquinas virtuales, ajuste el crecimiento anual al 20 % y consulte la fila del año 1.",
+          "link": {
+            "href": "/zion-app-network/lab/es/ai-capacity-planner.html",
+            "label": "Abrir el simulador de capacidad"
+          }
         },
         {
           "title": "Prepare el traspaso de información",
@@ -503,6 +551,18 @@
               "href": "/zion-app-network/app-network-batch57-sept27-fr.html#controlled-change",
               "language": "fr",
               "linkLabel": "Ouvrir le guide des changements contrôlés"
+            },
+            {
+              "name": "Exercice de restauration : vérifiez les droits d’accès séparément",
+              "description": "Dans l’exercice isolé RT-14, 200/200 enregistrements fictifs sont restaurés. Le profil en lecture seule devrait pouvoir consulter les données sans les modifier, mais la revue révèle qu’il conserve des droits de modification. Consignez séparément les données restaurées et l’écart de droits. Laissez la validation en attente jusqu’à ce que la personne responsable confirme la correction et consigne le succès du nouvel essai.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "linkLabel": "Consigner l’écart de droits dans le compte rendu d’intervention"
+            },
+            {
+              "name": "Vérifier les enregistrements manquants avant de clôturer",
+              "description": "Dans ce cas fictif, le service redémarre en 20 minutes, mais il manque 8 enregistrements sur 500. Rapprochez-les avant de déclarer la restauration complète.",
+              "href": "/zion-app-network/cases-fr.html#restore",
+              "linkLabel": "Ouvrir l’exercice de restauration"
             }
           ]
         }
@@ -514,7 +574,11 @@
         },
         {
           "title": "Demander une démonstration reproductible",
-          "body": "Précisez l’échantillon, le résultat attendu et les critères d’acceptation. Notez ce que produit la ressource, y compris erreurs et hypothèses, puis comparez avec un exemple vérifié indépendamment."
+          "body": "Précisez l’échantillon, le résultat attendu et les critères d’acceptation. Notez ce que produit la ressource, y compris erreurs et hypothèses, puis comparez avec un exemple vérifié indépendamment. Pour reproduire l’exemple fictif, gardez 50 machines virtuelles, réglez la croissance annuelle à 20 % et consultez la ligne de l’année 1.",
+          "link": {
+            "href": "/zion-app-network/lab/fr/ai-capacity-planner.html",
+            "label": "Ouvrir le simulateur de capacité"
+          }
         },
         {
           "title": "Préparer la transmission",
@@ -633,6 +697,18 @@
               "href": "/zion-app-network/app-network-batch57-sept27-de.html#controlled-change",
               "language": "de",
               "linkLabel": "Leitfaden für kontrollierte Änderungen öffnen"
+            },
+            {
+              "name": "Wiederherstellungsübung: Zugriffsrechte separat prüfen",
+              "description": "In der isolierten Übung RT-14 werden 200/200 fiktive Datensätze wiederhergestellt. Ein Profil mit Nur-Lese-Zugriff soll die Datensätze ansehen, aber nicht bearbeiten dürfen. Die Prüfung zeigt jedoch, dass es weiterhin Bearbeitungsrechte hat. Halten Sie die wiederhergestellten Daten und die Abweichung bei den Zugriffsrechten getrennt fest. Die Abnahme bleibt offen, bis die zuständige Person die Korrektur bestätigt und einen erfolgreichen Wiederholungstest dokumentiert.",
+              "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "linkLabel": "Abweichende Zugriffsrechte im Abschlussbericht festhalten"
+            },
+            {
+              "name": "Fehlende Datensätze vor dem Abschluss abgleichen",
+              "description": "Im fiktiven Fall läuft der Dienst nach 20 Minuten wieder, aber 8 von 500 Datensätzen fehlen. Gleichen Sie diese ab, bevor Sie die Wiederherstellung als vollständig melden.",
+              "href": "/zion-app-network/cases-de.html#restore",
+              "linkLabel": "Übung zur Wiederherstellung öffnen"
             }
           ]
         }
@@ -644,7 +720,11 @@
         },
         {
           "title": "Eine wiederholbare Vorführung anfordern",
-          "body": "Definieren Sie Beispieldaten, erwartetes Ergebnis und Abnahmekriterien. Dokumentieren Sie tatsächliche Ausgaben einschließlich Fehlern und Annahmen und vergleichen Sie sie mit einem unabhängig geprüften Beispiel."
+          "body": "Definieren Sie Beispieldaten, erwartetes Ergebnis und Abnahmekriterien. Dokumentieren Sie tatsächliche Ausgaben einschließlich Fehlern und Annahmen und vergleichen Sie sie mit einem unabhängig geprüften Beispiel. Für das fiktive Beispiel lassen Sie 50 virtuelle Maschinen als Ausgangswert stehen, stellen das jährliche Wachstum auf 20 % und prüfen die Zeile für Jahr 1.",
+          "link": {
+            "href": "/zion-app-network/lab/de/ai-capacity-planner.html",
+            "label": "Kapazitätssimulator öffnen"
+          }
         },
         {
           "title": "Die Übergabe vorbereiten",

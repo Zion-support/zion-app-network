@@ -63,12 +63,40 @@ def render(guide, locale, guides):
     prefix = '/' if locale == 'en' else '/' + locale + '/'
     catalog_path = prefix + ('apps-network/' if guide['id'] == 'catalog-navigation' or guide.get('fullCatalog', False) else 'apps/')
     discovery_path = c.get('discoveryPath', '/' + locale + '/discovery/')
+    discovery_cta_path = (urlparse(discovery_path)._replace(fragment='dq').geturl()
+                          if guide.get('directDiscoveryCta') else discovery_path)
     home = '/' + locale + '/'
     canonical = ORIGIN + route(guide, locale)
     # Keep crawlable page URLs unchanged; only the browser opts into this section.
     preserve_planning_paths = guide['id'] == 'industry-planning'
     language_nav_attrs = ' data-preserve-planning-paths' if preserve_planning_paths else ''
-    language_script = '<script defer src="/zion-app-network/assets/preserve-planning-paths.js"></script>' if preserve_planning_paths else ''
+    language_script = '<script defer src="/zion-app-network/assets/preserve-planning-paths-v2.js"></script>' if preserve_planning_paths else ''
+    if guide['id'] == 'asset-return-verification':
+        language_nav_attrs = ' data-preserve-return-guide'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-return-guide-v2.js"></script>'
+    if guide['id'] == 'service-request':
+        language_nav_attrs = ' data-field-guide-fragment="review-handoff"'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-rescheduled"></script>'
+    if guide['id'] == 'legal-ops':
+        language_nav_attrs = ' data-field-guide-fragment="documents"'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=legal-review-sections"></script>'
+    if guide['id'] == 'storage-maintenance':
+        language_nav_attrs = ' data-field-guide-fragment="client-review"'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-review"></script>'
+    if guide['id'] == 'people-energy':
+        language_nav_attrs = ' data-field-guide-fragment="people-planning"'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=people-planning"></script>'
+    if guide['id'] == 'reliability-sre':
+        language_nav_attrs = ' data-field-guide-fragment="controlled-change"'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=incident-evidence"></script>'
+    if guide['id'] == 'form-builder-planning':
+        language_nav_attrs = ' data-field-guide-fragment="request-to-completion"'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=form-builder-exercises"></script>'
+    if guide['id'] == 'catalog-navigation':
+        language_nav_attrs = ' data-preserve-catalog-resource-path'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js?v=operational-planning"></script>'
+    guide_style = ('<style>#reliability:focus{outline:2px solid var(--focus);outline-offset:4px}</style>'
+                   if guide['id'] == 'infrastructure' else '')
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
     languages = ''.join(link(route(guide,l), UI[l]['name'], f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"' + (' aria-current="page"' if l == locale else '')) for l in LOCALES)
     navigation = link(home,u['home']) + link(catalog_path,u['catalog']) + link('/zion-app-network/directory-'+locale+'.html',u['directory']) + link(discovery_path,u['discovery'])
@@ -90,9 +118,56 @@ def render(guide, locale, guides):
             label = resource.get("linkLabel",u["open"])
             if label == u["open"]:
                 attrs += f' aria-label="{esc(label + ": " + resource["name"])}"'
-            cards.append(f'<article class="card"><h3>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{source}</div>{language_note}</article>')
+            related = resource.get("relatedLink")
+            related_links = resource.get("relatedLinks", [related] if related else [])
+            nearby = "".join(
+                link(item["href"], item["label"], f' hreflang="{esc(u["lang"])}"')
+                for item in related_links
+            )
+            card_attrs, heading_attrs = '', ''
+            if anchor := resource.get('anchorId'):
+                heading_id = anchor + '-title'
+                card_attrs = f' id="{esc(anchor)}" tabindex="-1" aria-labelledby="{esc(heading_id)}"'
+                heading_attrs = f' id="{esc(heading_id)}"'
+            cards.append(f'<article class="card"{card_attrs}><h3{heading_attrs}>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p><div class="card-links">{link(resource["href"],label,attrs)}{nearby}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
-        sections.append(f'<section class="section" id="{esc(section["id"])}" aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2><p class="section-intro">{esc(section["intro"])}</p>{table}<div class="grid">{"".join(cards)}</div></section>')
+        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'rescheduled-installation'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('storage-maintenance', 'spare-readiness'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('legal-ops', 'documents'), ('legal-ops', 'review-status'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'rental-kit'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources'), ('q4-showcase', 'property'), ('green-education', 'pilot-decision'), ('green-education', 'education'), ('form-builder-planning', 'starting-point'), ('form-builder-planning', 'tray-fit'), ('form-builder-planning', 'return-intake')} else ''
+        if guide['id'] == 'catalog-navigation' and section['id'] in {
+            f'start-here-{locale}', f'resource-path-{locale}', f'operational-planning-{locale}', f'field-ticket-{locale}',
+        }:
+            focus = ' tabindex="-1"'
+        return_action = ''
+        if destination := section.get('returnLink'):
+            return_action = '<p>' + link(
+                destination['href'], destination['label'],
+                f' hreflang="{esc(u["lang"])}" data-guide-section-return',
+            ) + '</p>'
+        follow_up_action = ''
+        if follow_up := section.get('followUpLink'):
+            follow_up_action = '<p>' + link(
+                follow_up['href'], follow_up['label'],
+                f' hreflang="{esc(u["lang"])}" data-guide-section-follow-up',
+            ) + ' ' + esc(follow_up['note']) + '</p>'
+        section_languages = ''
+        if guide['id'] == 'infrastructure' and section['id'] == 'reliability':
+            language_label = {
+                'en': 'Read this recovery section in another language',
+                'pt': 'Leia esta seção de recuperação em outro idioma',
+                'es': 'Lee esta sección de recuperación en otro idioma',
+                'fr': 'Lire cette section sur la reprise dans une autre langue',
+                'de': 'Diesen Wiederherstellungsabschnitt in einer anderen Sprache lesen',
+            }[locale]
+            section_links = ''.join(
+                link(route(guide, l) + '#reliability', UI[l]['name'],
+                     f' lang="{UI[l]["lang"]}" hreflang="{UI[l]["lang"]}"')
+                for l in LOCALES if l != locale
+            )
+            section_languages = (
+                f'\n<p id="recovery-section-languages-label"><strong>{esc(language_label)}</strong></p>'
+                f'\n<nav class="recovery-section-languages" aria-labelledby="recovery-section-languages-label">'
+                f'{section_links}</nav>\n'
+            )
+        sections.append(f'<section class="section" id="{esc(section["id"])}"{focus} aria-labelledby="{esc(section["id"])}-title"><h2 id="{esc(section["id"])}-title">{esc(section["title"])}</h2>{section_languages}<p class="section-intro">{esc(section["intro"])}</p>{table}{return_action}{follow_up_action}<div class="grid">{"".join(cards)}</div></section>')
     def render_step(step):
         resource = step.get('link')
         action = ''
@@ -101,6 +176,7 @@ def render(guide, locale, guides):
         return f'<li><h3>{esc(step["title"])}</h3><p>{esc(step["body"])}</p>{action}</li>'
 
     steps = ''.join(render_step(step) for step in c['steps'])
+    practice_focus = ' tabindex="-1"' if guide['id'] == 'form-builder-planning' else ''
     # A staged family can link outward without rewriting every existing guide.
     related_ids = set(guide.get('relatedGuideIds', []))
     related = ''.join(link(route(g,locale),g['locales'][locale]['title']) for g in guides if g['id'] != guide['id'] and (g.get('showInRelatedGuides', True) or g['id'] in related_ids))
@@ -116,16 +192,16 @@ def render(guide, locale, guides):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{ORIGIN+route(guide,'en')}">
 <meta property="og:title" content="{esc(c['title'])}"><meta property="og:description" content="{esc(c['description'])}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css"><script type="application/ld+json">{structured}</script>{language_script}</head>
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css"><script type="application/ld+json">{structured}</script>{language_script}{guide_style}</head>
 <body data-guide-release="{RELEASE}" data-guide="{esc(guide['id'])}">
 <a class="skip" href="#main">{esc(u['skip'])}</a>
 <header><div class="wrap top"><a class="brand" href="{home}">Zion Tech Group<span>Apps Network</span></a><nav aria-label="{esc(u['catalog'])}">{navigation}</nav></div><nav class="wrap languages"{language_nav_attrs} aria-label="{esc(u['languages'])}">{languages}</nav></header>
 <main class="wrap" id="main" tabindex="-1"><section class="hero" aria-labelledby="page-title"><p class="eyebrow">{esc(u['guide'])}</p><h1 id="page-title">{esc(c['title'])}</h1><p class="lead">{esc(c['intro'])}</p></section>
 <div class="guide-contents"><p>{esc(u['contents'])}</p><nav aria-label="{esc(u['contents'])}">{toc}<a href="#practice">{esc(u['steps'])}</a></nav></div>
 {''.join(sections)}
-<section class="section" id="practice" aria-labelledby="practice-title"><h2 id="practice-title">{esc(u['steps'])}</h2><ol class="steps">{steps}</ol><div class="example"><p class="eyebrow">{esc(u['example'])}</p><h3>{esc(c['example']['title'])}</h3><p>{esc(c['example']['body'])}</p></div><aside class="scope" aria-labelledby="scope-title"><h2 id="scope-title">{esc(u['scope'])}</h2><p>{esc(c['scope'])}</p></aside></section>
+<section class="section" id="practice"{practice_focus} aria-labelledby="practice-title"><h2 id="practice-title">{esc(u['steps'])}</h2><ol class="steps">{steps}</ol><div class="example"><p class="eyebrow">{esc(u['example'])}</p><h3>{esc(c['example']['title'])}</h3><p>{esc(c['example']['body'])}</p></div><aside class="scope" aria-labelledby="scope-title"><h2 id="scope-title">{esc(u['scope'])}</h2><p>{esc(c['scope'])}</p></aside></section>
 <section class="section" aria-labelledby="related-title"><h2 id="related-title">{esc(u['related'])}</h2><p class="section-intro">{esc(u['relatedText'])}</p><nav class="related" aria-label="{esc(u['related'])}">{related}</nav>{legacy}</section>
-<section class="section discovery" aria-labelledby="discovery-title"><h2 id="discovery-title">{esc(u['discovery'])}</h2><p>{esc(u['discoveryText'])}</p><div class="actions">{link(discovery_path,u['discovery'],' class="button"')}{link(catalog_path,u['catalog'])}</div></section>
+<section class="section discovery" aria-labelledby="discovery-title"><h2 id="discovery-title">{esc(u['discovery'])}</h2><p>{esc(u['discoveryText'])}</p><div class="actions">{link(discovery_cta_path,u['discovery'],' class="button"')}{link(catalog_path,u['catalog'])}</div></section>
 </main><footer><div class="wrap"><p>{esc(u['footer'])}</p><nav aria-label="{esc(u['catalog'])}">{navigation}{link('https://github.com/Zion-support/zion-app-network',u['source'])}</nav><p>Zion Tech Group</p></div></footer></body></html>
 '''
 

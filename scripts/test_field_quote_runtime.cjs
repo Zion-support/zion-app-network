@@ -15,6 +15,13 @@ const editions = [
   ['field-quote-readiness-2026-de.html', 'de'],
 ];
 const costs = ['labor', 'travel', 'parts', 'tax', 'other'];
+const incomplete = {
+  "en": "Complete every cost field. Enter zero only once you have confirmed there is no separate charge.",
+  "pt-BR": "Preencha todos os campos de custo. Informe zero apenas quando confirmar que não há cobrança à parte.",
+  "es": "Complete todos los campos de coste. Introduzca cero solo si ha confirmado que no hay un cargo aparte.",
+  "fr": "Renseignez tous les champs de coût. Saisissez zéro seulement après avoir confirmé qu’aucuns frais distincts ne s’appliquent.",
+  "de": "Füllen Sie alle Kostenfelder aus. Geben Sie nur dann null ein, wenn feststeht, dass nichts separat berechnet wird."
+};
 
 function worksheet(filename, clipboard) {
   const source = readFileSync(path.join(root, filename), 'utf8');
@@ -114,6 +121,28 @@ for (const [filename, locale] of editions) {
       assert.equal(app.node('result').hidden, true);
       assert.equal(app.node('brief').value, '');
     }
+  });
+
+  test(`${locale}: blank costs block calculation and Copy; a confirmed zero is valid`, async () => {
+    const app = worksheet(filename);
+    const firstFloor = new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(140);
+    app.node('labor').value = '100';
+    await app.node('calculate').dispatch('click');
+    assert.equal(app.node('result').hidden, false);
+    assert.equal(app.node('floor').textContent, firstFloor);
+    app.node('travel').value = '';
+    await app.node('calculate').dispatch('click');
+    assert.equal(app.node('result').hidden, true);
+    assert.equal(app.node('brief').value, '');
+    assert.equal(app.node('travel').focused, true);
+    assert.equal(app.node('message').textContent, incomplete[locale]);
+    await app.node('copy').dispatch('click');
+    assert.equal(app.writes.length, 0);
+    app.node('travel').value = '0';
+    await app.node('copy').dispatch('click');
+    assert.equal(app.writes.length, 1);
+    assert.equal(app.node('result').hidden, false);
+    assert.equal(app.node('floor').textContent, firstFloor);
   });
 
   test(`${locale}: Copy calculates the first estimate and preserves upward cent rounding`, async () => {

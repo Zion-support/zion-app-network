@@ -54,7 +54,11 @@
         },
         {
           "title": "Rehearse with a controlled scenario",
-          "body": "Walk through detection, communication, escalation and recovery using a tabletop exercise or isolated environment. Check each prerequisite and stop condition without changing production."
+          "body": "Walk through detection, communication, escalation and recovery using a tabletop exercise or isolated environment. Check each prerequisite and stop condition without changing production.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-en.html",
+            "label": "Try six outage investigation scenarios"
+          }
         },
         {
           "title": "Approve, record and revisit",
@@ -103,7 +107,17 @@
               "name": "Return to SLA planning",
               "description": "With the incident timeline in hand, reopen the SLA calculator and confirm which minutes the agreement counts.",
               "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
-              "linkLabel": "Return to SLA planning"
+              "linkLabel": "Return to SLA planning",
+              "relatedLinks": [
+                {
+                  "href": "/sla-calculator/",
+                  "label": "Estimate downtime and illustrative SLA credits"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026.html#support-deadlines",
+                  "label": "Back to the support-ticket deadline exercise"
+                }
+              ]
             },
             {
               "name": "Compare other industry planning paths",
@@ -124,7 +138,11 @@
               "href": "https://ziontechgroup.com/deployment-guardian-ai/",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Review rollout requirements using a baseline, a limited test group, stop conditions and a documented recovery plan. The descriptive page does not establish an automated rollback integration or authorize a deployment.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/#operations-reliability-2026",
+                "label": "Return to the rollout stop example"
+              }
             },
             {
               "name": "Release Risk Radar",
@@ -147,7 +165,27 @@
               "language": "en",
               "linkLabel": "Read the restore test example"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fictional change CH-07: a green dashboard is not a valid comparison",
+            "columns": [
+              "Evidence",
+              "Observation",
+              "Decision"
+            ],
+            "rows": [
+              [
+                "Before the change",
+                "2 errors in 200 requests (1%) over 15 minutes.",
+                "The reviewer agrees to use the same request type and a full 15-minute window."
+              ],
+              [
+                "After the change",
+                "0 errors in 20 requests over 2 minutes.",
+                "Keep the decision pending: a shorter sample is not comparable. Record both samples and review a complete window before expanding the change."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -159,6 +197,13 @@
               "href": "https://ziontechgroup.com/oncall-optimizer-ai/",
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Review coverage and escalation requirements using agreed availability, roles and handover rules. People approve assignments; do not infer health, emotions or job performance from activity data.",
+              "language": "en"
+            },
+            {
+              "name": "Check peak on-call coverage",
+              "description": "A weekly hours total can hide a gap in the busiest window. Check confirmed availability, the required skills and who can cover escalation before assigning the shift.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html#people-planning",
+              "linkLabel": "Open the peak coverage example",
               "language": "en"
             }
           ]
@@ -208,7 +253,11 @@
         },
         {
           "title": "Ensaie um cenário controlado",
-          "body": "Percorra detecção, comunicação, escalonamento e recuperação em uma simulação de mesa ou ambiente isolado. Confira cada requisito e condição de parada sem alterar a produção."
+          "body": "Percorra detecção, comunicação, escalonamento e recuperação em uma simulação de mesa ou ambiente isolado. Confira cada requisito e condição de parada sem alterar a produção.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-pt.html",
+            "label": "Praticar com seis cenários de interrupção"
+          }
         },
         {
           "title": "Aprove, registre e reavalie",
@@ -257,7 +306,17 @@
               "name": "Volte ao planejamento de SLA",
               "description": "Com a linha do tempo em mãos, abra a calculadora de SLA e confirme quais minutos o contrato manda contabilizar.",
               "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
-              "linkLabel": "Voltar ao planejamento de SLA"
+              "linkLabel": "Voltar ao planejamento de SLA",
+              "relatedLinks": [
+                {
+                  "href": "/pt/sla-calculator/",
+                  "label": "Estimar a indisponibilidade e os créditos ilustrativos de SLA"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#support-deadlines",
+                  "label": "Voltar ao exercício de prazos do chamado"
+                }
+              ]
             },
             {
               "name": "Compare outros caminhos de planejamento por setor",
@@ -278,7 +337,11 @@
               "href": "https://ziontechgroup.com/deployment-guardian-ai/",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Revise os requisitos de implantação com uma linha de base, um grupo de teste limitado, condições de parada e um plano documentado de recuperação. A página descritiva não comprova integração de reversão automática nem autoriza uma implantação.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/home-pt.html#operations-reliability-2026",
+                "label": "Voltar ao exemplo de interrupção da mudança"
+              }
             },
             {
               "name": "Release Risk Radar",
@@ -301,7 +364,27 @@
               "language": "pt",
               "linkLabel": "Ver o exemplo de teste de restauração"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Mudança fictícia CH-07: painel verde não torna a comparação válida",
+            "columns": [
+              "Evidência",
+              "Observação",
+              "Decisão"
+            ],
+            "rows": [
+              [
+                "Antes da mudança",
+                "2 erros em 200 solicitações (1%) em 15 minutos.",
+                "O revisor combina usar o mesmo tipo de solicitação e uma janela completa de 15 minutos."
+              ],
+              [
+                "Depois da mudança",
+                "0 erros em 20 solicitações em 2 minutos.",
+                "Mantenha a decisão pendente: a amostra mais curta não é comparável. Registre as duas amostras e revise uma janela completa antes de ampliar a mudança."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -314,6 +397,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Revise cobertura e escalonamento com disponibilidade acordada, funções e regras de passagem de plantão. As atribuições dependem de aprovação humana; não deduza saúde, emoções ou desempenho profissional a partir de dados de atividade.",
               "language": "en"
+            },
+            {
+              "name": "Confira a cobertura no pico do plantão",
+              "description": "O total de horas da semana pode esconder uma lacuna no horário de maior demanda. Antes de montar a escala, confira a disponibilidade confirmada, as competências necessárias e quem pode assumir um escalonamento.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-pt-br.html#people-planning",
+              "linkLabel": "Abrir o exemplo de cobertura no horário de pico",
+              "language": "pt"
             }
           ]
         },
@@ -341,10 +431,10 @@
               "language": "en"
             },
             {
-              "name": "Hub original da rede",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Página inicial da rede",
+              "href": "https://ziontechgroup.com/zion-app-network/home-pt.html",
               "description": "Volte ao ponto de entrada existente da rede e às demais coleções.",
-              "language": "en"
+              "language": "pt"
             }
           ]
         }
@@ -362,7 +452,11 @@
         },
         {
           "title": "Ensaye un escenario controlado",
-          "body": "Recorra detección, comunicación, escalado y recuperación mediante un ejercicio de mesa o un entorno aislado. Compruebe cada requisito y condición de parada sin modificar producción."
+          "body": "Recorra detección, comunicación, escalado y recuperación mediante un ejercicio de mesa o un entorno aislado. Compruebe cada requisito y condición de parada sin modificar producción.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-es.html",
+            "label": "Practicar con seis escenarios de interrupción"
+          }
         },
         {
           "title": "Apruebe, registre y vuelva a evaluar",
@@ -411,7 +505,17 @@
               "name": "Vuelva a la planificación del SLA",
               "description": "Con la cronología del incidente, abra la calculadora de SLA y confirme qué minutos contabiliza el contrato.",
               "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
-              "linkLabel": "Volver a la planificación del SLA"
+              "linkLabel": "Volver a la planificación del SLA",
+              "relatedLinks": [
+                {
+                  "href": "/es/sla-calculator/",
+                  "label": "Estimar la inactividad y los créditos ilustrativos de SLA"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026-es.html#support-deadlines",
+                  "label": "Volver al ejercicio de plazos del aviso"
+                }
+              ]
             },
             {
               "name": "Compare otras rutas de planificación por sector",
@@ -432,7 +536,11 @@
               "href": "https://ziontechgroup.com/deployment-guardian-ai/",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Revise los requisitos de despliegue con una referencia inicial, un grupo de prueba limitado, condiciones de parada y un plan de recuperación documentado. La página descriptiva no acredita una reversión automática ni autoriza un despliegue.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/home-es.html#operations-reliability-2026",
+                "label": "Volver al ejemplo de interrupción del cambio"
+              }
             },
             {
               "name": "Release Risk Radar",
@@ -455,7 +563,27 @@
               "language": "es",
               "linkLabel": "Ver el ejemplo de prueba de restauración"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Cambio ficticio CH-07: un panel en verde no valida la comparación",
+            "columns": [
+              "Evidencia",
+              "Observación",
+              "Decisión"
+            ],
+            "rows": [
+              [
+                "Antes del cambio",
+                "2 errores en 200 solicitudes (1 %) en 15 minutos.",
+                "El revisor acuerda usar el mismo tipo de solicitud y una ventana completa de 15 minutos."
+              ],
+              [
+                "Después del cambio",
+                "0 errores en 20 solicitudes en 2 minutos.",
+                "Deje la decisión pendiente: la muestra más breve no es comparable. Registre ambas muestras y revise una ventana completa antes de ampliar el cambio."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -468,6 +596,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Revise cobertura y escalado con disponibilidad acordada, funciones y reglas de relevo. Las personas aprueban las asignaciones; no deduzca salud, emociones ni rendimiento laboral a partir de datos de actividad.",
               "language": "en"
+            },
+            {
+              "name": "Compruebe la cobertura de guardia en horas punta",
+              "description": "El total de horas semanales puede ocultar un hueco en el periodo de mayor demanda. Antes de asignar el turno, confirme la disponibilidad, las competencias necesarias y quién puede atender un escalamiento.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-es.html#people-planning",
+              "linkLabel": "Abrir el ejemplo de cobertura en horas punta",
+              "language": "es"
             }
           ]
         },
@@ -495,10 +630,10 @@
               "language": "en"
             },
             {
-              "name": "Portal original de la red",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Inicio de la red",
+              "href": "https://ziontechgroup.com/zion-app-network/home-es.html",
               "description": "Vuelva al punto de entrada existente de la red y sus demás colecciones.",
-              "language": "en"
+              "language": "es"
             }
           ]
         }
@@ -516,7 +651,11 @@
         },
         {
           "title": "Répéter un scénario contrôlé",
-          "body": "Parcourez détection, communication, escalade et rétablissement lors d’un exercice sur table ou dans un environnement isolé. Vérifiez les prérequis et conditions d’arrêt sans modifier la production."
+          "body": "Parcourez détection, communication, escalade et rétablissement lors d’un exercice sur table ou dans un environnement isolé. Vérifiez les prérequis et conditions d’arrêt sans modifier la production.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-fr.html",
+            "label": "S’exercer sur six scénarios de panne"
+          }
         },
         {
           "title": "Approuver, consigner et réexaminer",
@@ -565,7 +704,17 @@
               "name": "Revenez à la planification du SLA",
               "description": "Reprenez la chronologie de l’incident, ouvrez le calculateur de SLA et vérifiez quelles minutes le contrat prend en compte.",
               "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
-              "linkLabel": "Revenir à la planification du SLA"
+              "linkLabel": "Revenir à la planification du SLA",
+              "relatedLinks": [
+                {
+                  "href": "/fr/sla-calculator/",
+                  "label": "Estimer l’indisponibilité et les crédits SLA à titre indicatif"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#support-deadlines",
+                  "label": "Revenir à l’exercice sur les délais de la demande"
+                }
+              ]
             },
             {
               "name": "Comparer les autres parcours de planification par secteur",
@@ -586,7 +735,11 @@
               "href": "https://ziontechgroup.com/deployment-guardian-ai/",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Examinez les exigences de déploiement : référence initiale, groupe de test limité, conditions d’arrêt et plan de rétablissement documenté. Cette description ne prouve pas une intégration de retour arrière automatique et n’autorise aucun déploiement.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/home-fr.html#operations-reliability-2026",
+                "label": "Revenir à l’exemple d’arrêt du déploiement"
+              }
             },
             {
               "name": "Release Risk Radar",
@@ -609,7 +762,27 @@
               "language": "fr",
               "linkLabel": "Voir l’exemple de test de restauration"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Changement fictif CH-07 : un tableau vert ne valide pas la comparaison",
+            "columns": [
+              "Élément probant",
+              "Observation",
+              "Décision"
+            ],
+            "rows": [
+              [
+                "Avant le changement",
+                "2 erreurs sur 200 requêtes (1 %) en 15 minutes.",
+                "La personne chargée de la revue retient le même type de requête et une fenêtre complète de 15 minutes."
+              ],
+              [
+                "Après le changement",
+                "0 erreur sur 20 requêtes en 2 minutes.",
+                "Laissez la décision en suspens : l’échantillon plus court n’est pas comparable. Consignez les deux échantillons et examinez une fenêtre complète avant d’étendre le changement."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -622,6 +795,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Examinez la couverture et l’escalade à partir des disponibilités convenues, des rôles et des règles de relève. Les affectations sont validées par des personnes ; ne déduisez pas la santé, les émotions ou la performance professionnelle de données d’activité.",
               "language": "en"
+            },
+            {
+              "name": "Vérifier la couverture d’astreinte en heure de pointe",
+              "description": "Le total d’heures de la semaine peut masquer un manque de couverture au moment le plus chargé. Avant d’attribuer le créneau, vérifiez les disponibilités confirmées, les compétences requises et la personne qui peut prendre en charge une escalade.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-fr.html#people-planning",
+              "linkLabel": "Ouvrir l’exemple de couverture en heure de pointe",
+              "language": "fr"
             }
           ]
         },
@@ -649,10 +829,10 @@
               "language": "en"
             },
             {
-              "name": "Portail original du réseau",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Accueil du réseau",
+              "href": "https://ziontechgroup.com/zion-app-network/home-fr.html",
               "description": "Revenez au point d’entrée existant du réseau et à ses autres collections.",
-              "language": "en"
+              "language": "fr"
             }
           ]
         }
@@ -670,7 +850,11 @@
         },
         {
           "title": "Ein kontrolliertes Szenario proben",
-          "body": "Gehen Sie Erkennung, Kommunikation, Eskalation und Wiederherstellung in einer Plansimulation oder isolierten Umgebung durch. Prüfen Sie Voraussetzungen und Abbruchkriterien, ohne den Produktivbetrieb zu verändern."
+          "body": "Gehen Sie Erkennung, Kommunikation, Eskalation und Wiederherstellung in einer Plansimulation oder isolierten Umgebung durch. Prüfen Sie Voraussetzungen und Abbruchkriterien, ohne den Produktivbetrieb zu verändern.",
+          "link": {
+            "href": "/zion-app-network/practice/operations-de.html",
+            "label": "Sechs Ausfallszenarien durchspielen"
+          }
         },
         {
           "title": "Freigeben, dokumentieren und erneut prüfen",
@@ -719,7 +903,17 @@
               "name": "Zurück zur SLA-Planung",
               "description": "Öffnen Sie mit dem Vorfallzeitplan erneut den SLA-Rechner und prüfen Sie, welche Minuten der Vertrag berücksichtigt.",
               "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
-              "linkLabel": "Zurück zur SLA-Planung"
+              "linkLabel": "Zurück zur SLA-Planung",
+              "relatedLinks": [
+                {
+                  "href": "/de/sla-calculator/",
+                  "label": "Ausfallzeit und beispielhafte SLA-Gutschriften berechnen"
+                },
+                {
+                  "href": "/zion-app-network/app-network-ai-customer-support-2026-de.html#support-deadlines",
+                  "label": "Zurück zur Übung zu den Supportfristen"
+                }
+              ]
             },
             {
               "name": "Weitere Planungswege nach Branche vergleichen",
@@ -740,7 +934,11 @@
               "href": "https://ziontechgroup.com/deployment-guardian-ai/",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Prüfen Sie Auslieferungsanforderungen anhand eines Ausgangswerts, einer begrenzten Testgruppe, Abbruchkriterien und eines dokumentierten Wiederherstellungsplans. Die Beschreibung belegt keine automatische Rücksetzung und erteilt keine Freigabe.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/home-de.html#operations-reliability-2026",
+                "label": "Zum Beispiel für den Stopp der Einführung zurückkehren"
+              }
             },
             {
               "name": "Release Risk Radar",
@@ -763,7 +961,27 @@
               "language": "de",
               "linkLabel": "Beispiel zum Wiederherstellungstest öffnen"
             }
-          ]
+          ],
+          "table": {
+            "caption": "Fiktive Änderung CH-07: Ein grünes Dashboard macht den Vergleich nicht gültig",
+            "columns": [
+              "Nachweis",
+              "Beobachtung",
+              "Entscheidung"
+            ],
+            "rows": [
+              [
+                "Vor der Änderung",
+                "2 Fehler bei 200 Anfragen (1 %) in 15 Minuten.",
+                "Die prüfende Person vereinbart denselben Anfragetyp und ein vollständiges Zeitfenster von 15 Minuten."
+              ],
+              [
+                "Nach der Änderung",
+                "0 Fehler bei 20 Anfragen in 2 Minuten.",
+                "Lassen Sie die Entscheidung offen: Die kürzere Stichprobe ist nicht vergleichbar. Halten Sie beide Stichproben fest und prüfen Sie ein vollständiges Zeitfenster, bevor Sie die Änderung ausweiten."
+              ]
+            ]
+          }
         },
         {
           "id": "on-call-planning",
@@ -776,6 +994,13 @@
               "source": "https://github.com/Zion-support/oncall-optimizer-ai",
               "description": "Prüfen Sie Abdeckung und Eskalation anhand vereinbarter Verfügbarkeit, Rollen und Übergaberegeln. Menschen genehmigen die Einteilung; leiten Sie aus Aktivitätsdaten weder Gesundheit noch Emotionen oder Arbeitsleistung ab.",
               "language": "en"
+            },
+            {
+              "name": "Bereitschaft zur Spitzenzeit prüfen",
+              "description": "Die Summe der Wochenstunden kann eine Lücke zur arbeitsreichsten Zeit verdecken. Prüfen Sie vor der Schichtplanung die bestätigte Verfügbarkeit, die nötigen Fachkenntnisse und wer Eskalationen übernehmen kann.",
+              "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-de.html#people-planning",
+              "linkLabel": "Beispiel zur Abdeckung in der Spitzenzeit öffnen",
+              "language": "de"
             }
           ]
         },
@@ -803,10 +1028,10 @@
               "language": "en"
             },
             {
-              "name": "Ursprünglicher Netzwerkzugang",
-              "href": "https://ziontechgroup.com/zion-app-network/",
+              "name": "Startseite des App-Netzwerks",
+              "href": "https://ziontechgroup.com/zion-app-network/home-de.html",
               "description": "Kehren Sie zum bestehenden Netzwerkzugang und seinen weiteren Sammlungen zurück.",
-              "language": "en"
+              "language": "de"
             }
           ]
         }

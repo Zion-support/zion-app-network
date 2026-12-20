@@ -16,6 +16,26 @@
           "id": "services",
           "title": "Service information and document review",
           "intro": "Keep the official source, responsible department and next human action visible.",
+          "table": {
+            "caption": "Fictional example: a missing document is not a denial",
+            "columns": [
+              "Case",
+              "Evidence",
+              "Next step"
+            ],
+            "rows": [
+              [
+                "GV-01",
+                "A listed document is missing.",
+                "Ask for that document. Eligibility is not assessed."
+              ],
+              [
+                "GV-02",
+                "The document was received but has not been checked.",
+                "Send it for human review. Receipt is not approval."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Digital Service Navigator",
@@ -125,6 +145,26 @@
           "id": "services",
           "title": "Informações de serviços e revisão documental",
           "intro": "Mantenha visíveis a fonte oficial, o órgão responsável e a próxima ação humana.",
+          "table": {
+            "caption": "Exemplo fictício: a falta de um documento não é indeferimento",
+            "columns": [
+              "Caso",
+              "Evidência",
+              "Próximo passo"
+            ],
+            "rows": [
+              [
+                "GV-01",
+                "Falta um documento da lista.",
+                "Peça esse documento. A elegibilidade não foi avaliada."
+              ],
+              [
+                "GV-02",
+                "O documento foi recebido, mas ainda não foi conferido.",
+                "Encaminhe para revisão humana. Receber não é aprovar."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Digital Service Navigator",
@@ -234,6 +274,26 @@
           "id": "services",
           "title": "Información de servicios y revisión documental",
           "intro": "Mantenga visibles la fuente oficial, el departamento responsable y la siguiente acción humana.",
+          "table": {
+            "caption": "Ejemplo ficticio: la falta de un documento no equivale a una denegación",
+            "columns": [
+              "Caso",
+              "Evidencia",
+              "Próximo paso"
+            ],
+            "rows": [
+              [
+                "GV-01",
+                "Falta un documento de la lista.",
+                "Solicite ese documento. No se ha evaluado la elegibilidad."
+              ],
+              [
+                "GV-02",
+                "El documento se recibió, pero aún no se ha comprobado.",
+                "Envíelo a revisión humana. Recibir no significa aprobar."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Digital Service Navigator",
@@ -343,6 +403,26 @@
           "id": "services",
           "title": "Information sur les services et examen documentaire",
           "intro": "Gardez visibles la source officielle, le service responsable et la prochaine intervention humaine.",
+          "table": {
+            "caption": "Exemple fictif : un document manquant ne signifie pas un refus",
+            "columns": [
+              "Cas",
+              "Élément constaté",
+              "Étape suivante"
+            ],
+            "rows": [
+              [
+                "GV-01",
+                "Un document de la liste manque.",
+                "Demandez ce document. L’admissibilité n’a pas été évaluée."
+              ],
+              [
+                "GV-02",
+                "Le document a été reçu, mais n’a pas encore été vérifié.",
+                "Transmettez-le pour une vérification humaine. Réception ne vaut pas approbation."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Digital Service Navigator",
@@ -452,6 +532,26 @@
           "id": "services",
           "title": "Dienstleistungsinformationen und Dokumentenprüfung",
           "intro": "Halten Sie amtliche Quelle, zuständige Stelle und nächsten menschlichen Arbeitsschritt sichtbar.",
+          "table": {
+            "caption": "Fiktives Beispiel: Ein fehlendes Dokument ist keine Ablehnung",
+            "columns": [
+              "Fall",
+              "Nachweis",
+              "Nächster Schritt"
+            ],
+            "rows": [
+              [
+                "GV-01",
+                "Ein Dokument auf der Liste fehlt.",
+                "Fordern Sie genau dieses Dokument an. Die Voraussetzungen wurden noch nicht geprüft."
+              ],
+              [
+                "GV-02",
+                "Das Dokument ist eingegangen, wurde aber noch nicht geprüft.",
+                "Leiten Sie es zur menschlichen Prüfung weiter. Eingang bedeutet keine Genehmigung."
+              ]
+            ]
+          },
           "resources": [
             {
               "name": "Digital Service Navigator",

@@ -19,7 +19,7 @@
           "title": "Choose a starting point",
           "intro": "Choose one request type. Identify who reviews each submission and what evidence shows it reached the correct queue.",
           "table": {
-            "caption": "Fictional acceptance test: three cases before connecting a live queue",
+            "caption": "Fictional acceptance test: four cases before connecting a live queue",
             "columns": [
               "Synthetic case",
               "Expected evidence",
@@ -40,6 +40,11 @@
                 "R-01 · Same request repeated",
                 "The reviewer can see the repeat and there is still just one work item.",
                 "It opens a second task."
+              ],
+              [
+                "R-01 · Quantity changed from 1 to 2 laptops",
+                "Keep the original draft and both versions. Ask the requester to confirm the quantity before updating the existing task.",
+                "It overwrites the original, creates a second task or proceeds without confirmation."
               ]
             ]
           },
@@ -117,7 +122,18 @@
               "description": "Keep the request identifier with the approved scope, work performed, evidence and customer acceptance.",
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
               "language": "en",
-              "linkLabel": "Open the completion report template"
+              "linkLabel": "Open the completion report template",
+              "relatedLink": {
+                "href": "/zion-app-network/#form-builder-planning",
+                "label": "Return to the Form Builder card on the App Network"
+              }
+            },
+            {
+              "name": "Prepare the field visit intake",
+              "description": "Carry the approved task and request ID into the same service record. Check the confirmed site, access window and test owner before requesting availability.",
+              "href": "/zion-app-network/app/network-field-service-showcase.html#service-intake",
+              "language": "en",
+              "linkLabel": "Open the field visit intake checklist"
             }
           ]
         },
@@ -206,12 +222,16 @@
         },
         {
           "title": "Check the handoff",
-          "body": "Test a valid submission, an incomplete request and a submission that should be escalated."
+          "body": "In the test queue, check four cases: complete R-01, incomplete R-02, an identical repeat of R-01, and R-01 with a changed quantity. Before connecting a live queue, name the reviewer, keep the test evidence and agree when to stop.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-privacy-title",
+            "label": "Review the pilot privacy and acceptance checklist"
+          }
         }
       ],
       "example": {
         "title": "Example: equipment request",
-        "body": "Use a fictional laptop request to check that complete submissions reach IT and incomplete ones get clear feedback."
+        "body": "In this fictional laptop example, complete R-01 creates one draft for IT review. R-02 is missing a required field, so it stays pending with a clear request for that information. Resend the same R-01: the reviewer should see the repeat, but only one task should exist for R-01. If R-01 changes from 1 to 2 laptops, keep the original draft and both versions visible to the reviewer. Ask the requester to confirm the quantity before updating the same task; do not release it for fulfillment."
       }
     },
     "pt": {
@@ -226,7 +246,7 @@
           "title": "Escolha um ponto de partida",
           "intro": "Escolha um tipo de solicitação. Identifique quem revisa cada envio e como comprovar que ele chegou à fila correta.",
           "table": {
-            "caption": "Teste de aceite fictício: três casos antes de conectar uma fila real",
+            "caption": "Teste de aceite fictício: quatro casos antes de conectar uma fila real",
             "columns": [
               "Caso fictício",
               "Evidência esperada",
@@ -247,6 +267,11 @@
                 "R-01 · Mesma solicitação repetida",
                 "Quem revisa vê a repetição; continua existindo só uma tarefa.",
                 "É criada uma segunda tarefa."
+              ],
+              [
+                "R-01 · Quantidade mudou de 1 para 2 notebooks",
+                "Mantenha o rascunho original e as duas versões. Peça a quem fez a solicitação que confirme a quantidade antes de atualizar a tarefa existente.",
+                "O rascunho original é sobrescrito, surge outra tarefa ou o pedido segue sem confirmação."
               ]
             ]
           },
@@ -324,7 +349,18 @@
               "description": "Mantenha o identificador do pedido junto ao escopo aprovado, ao trabalho realizado, às evidências e ao aceite do cliente.",
               "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "language": "pt",
-              "linkLabel": "Abrir o modelo de relatório de conclusão"
+              "linkLabel": "Abrir o modelo de relatório de conclusão",
+              "relatedLink": {
+                "href": "/zion-app-network/home-pt.html#form-builder-planning",
+                "label": "Voltar ao cartão do Form Builder na Rede de Apps"
+              }
+            },
+            {
+              "name": "Prepare a solicitação de visita técnica",
+              "description": "Leve a tarefa aprovada e o identificador do pedido para o mesmo registro de atendimento. Confira o local confirmado, a janela de acesso e quem fará os testes antes de consultar a disponibilidade.",
+              "href": "/zion-app-network/app/network-field-service-showcase-pt-br.html#service-intake",
+              "language": "pt",
+              "linkLabel": "Abra a lista de verificação da visita técnica"
             }
           ]
         },
@@ -413,12 +449,16 @@
         },
         {
           "title": "Teste o encaminhamento",
-          "body": "Teste um envio válido, um pedido incompleto e um pedido que precise ser escalado."
+          "body": "Na fila de teste, verifique quatro casos: R-01 completo, R-02 incompleto, repetição idêntica do R-01 e R-01 com quantidade alterada. Antes de conectar uma fila real, defina quem revisa, guarde as evidências do teste e combine quando interromper.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-privacy-title",
+            "label": "Conferir a checklist de privacidade e aceite do piloto"
+          }
         }
       ],
       "example": {
         "title": "Exemplo: solicitação de equipamento",
-        "body": "Use um pedido fictício de notebook para verificar se solicitações completas chegam à TI e se pedidos incompletos recebem instruções claras."
+        "body": "Neste exemplo fictício de solicitação de notebook, o R-01 completo cria um rascunho para revisão pela TI. No R-02, falta um campo obrigatório: a solicitação fica pendente e indica o dado que falta. Envie o mesmo R-01 de novo: quem revisa deve ver a repetição, mas só deve haver uma tarefa para o R-01. Se o R-01 mudar de 1 para 2 notebooks, mantenha o rascunho original e as duas versões visíveis para revisão. Peça a quem fez a solicitação que confirme a quantidade antes de atualizar a mesma tarefa; não libere o pedido para execução."
       }
     },
     "es": {
@@ -433,7 +473,7 @@
           "title": "Elige un punto de partida",
           "intro": "Elige un tipo de solicitud. Identifica quién revisa cada envío y cómo comprobar que llegó a la cola correcta.",
           "table": {
-            "caption": "Prueba de aceptación ficticia: tres casos antes de conectar una cola real",
+            "caption": "Prueba de aceptación ficticia: cuatro casos antes de conectar una cola real",
             "columns": [
               "Caso ficticio",
               "Evidencia esperada",
@@ -454,6 +494,11 @@
                 "R-01 · Misma solicitud repetida",
                 "Quien revisa ve la repetición y sigue habiendo una sola tarea.",
                 "Se abre una segunda tarea."
+              ],
+              [
+                "R-01 · La cantidad cambia de 1 a 2 portátiles",
+                "Conserva el borrador original y ambas versiones. Pide a quien hizo la solicitud que confirme la cantidad antes de actualizar la tarea existente.",
+                "Se sobrescribe el borrador original, se abre otra tarea o se tramita sin confirmación."
               ]
             ]
           },
@@ -531,7 +576,18 @@
               "description": "Conserva el identificador de la solicitud junto con el alcance aprobado, el trabajo realizado, las evidencias y la aceptación.",
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "language": "es",
-              "linkLabel": "Abrir el modelo de informe de finalización"
+              "linkLabel": "Abrir el modelo de informe de finalización",
+              "relatedLink": {
+                "href": "/zion-app-network/home-es.html#form-builder-planning",
+                "label": "Volver a la tarjeta de Form Builder en la red de aplicaciones"
+              }
+            },
+            {
+              "name": "Prepare la solicitud de visita técnica",
+              "description": "Conserve la tarea aprobada y el identificador de la solicitud en el mismo registro de servicio. Compruebe el lugar confirmado, el horario de acceso y quién realizará las pruebas antes de consultar la disponibilidad.",
+              "href": "/zion-app-network/app/network-field-service-showcase-es.html#service-intake",
+              "language": "es",
+              "linkLabel": "Abra la lista de verificación para la visita técnica"
             }
           ]
         },
@@ -620,12 +676,16 @@
         },
         {
           "title": "Prueba la derivación",
-          "body": "Prueba un envío válido, una solicitud incompleta y un caso que deba escalarse."
+          "body": "En la cola de pruebas, comprueba cuatro casos: R-01 completo, R-02 incompleto, repetición idéntica de R-01 y R-01 con un cambio de cantidad. Antes de conectar una cola real, asigna a la persona revisora, conserva las evidencias de la prueba y acuerda cuándo detenerla.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-privacy-title",
+            "label": "Consultar la lista de privacidad y aceptación del piloto"
+          }
         }
       ],
       "example": {
         "title": "Ejemplo: solicitud de equipo",
-        "body": "Utiliza una solicitud ficticia de un portátil para comprobar que los casos completos llegan a TI y que los incompletos reciben indicaciones claras."
+        "body": "En este ejemplo ficticio de solicitud de un portátil, el R-01 completo crea un borrador para que lo revise TI. Al R-02 le falta un campo obligatorio, así que queda pendiente e indica qué dato falta. Envía de nuevo el mismo R-01: quien revisa debe ver la repetición, pero debe haber una sola tarea para el R-01. Si R-01 cambia de 1 a 2 portátiles, conserva el borrador original y deja ambas versiones visibles para la revisión. Pide a quien hizo la solicitud que confirme la cantidad antes de actualizar la misma tarea; no la autorices para su ejecución."
       }
     },
     "fr": {
@@ -640,7 +700,7 @@
           "title": "Choisir un point de départ",
           "intro": "Choisissez un type de demande. Identifiez qui examine chaque formulaire et comment vérifier qu’il arrive dans la bonne file.",
           "table": {
-            "caption": "Test d’acceptation fictif : trois cas avant de connecter une file réelle",
+            "caption": "Test d’acceptation fictif : quatre cas avant de connecter une file réelle",
             "columns": [
               "Cas fictif",
               "Preuve attendue",
@@ -661,6 +721,11 @@
                 "R-01 · Même demande reçue deux fois",
                 "La personne chargée de la revue voit le doublon et il n’existe toujours qu’une tâche.",
                 "Une seconde tâche est créée."
+              ],
+              [
+                "R-01 · La quantité passe de 1 à 2 ordinateurs portables",
+                "Conservez le brouillon initial et les deux versions. Demandez à la personne à l’origine de la demande de confirmer la quantité avant de mettre à jour la tâche existante.",
+                "Le brouillon initial est écrasé, une seconde tâche est créée ou la demande est transmise sans confirmation."
               ]
             ]
           },
@@ -738,7 +803,18 @@
               "description": "Conservez l’identifiant de la demande avec le périmètre approuvé, le travail effectué, les preuves et l’acceptation du client.",
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "language": "fr",
-              "linkLabel": "Ouvrir le modèle de compte rendu de réalisation"
+              "linkLabel": "Ouvrir le modèle de compte rendu de réalisation",
+              "relatedLink": {
+                "href": "/zion-app-network/home-fr.html#form-builder-planning",
+                "label": "Revenir à la fiche Form Builder du réseau d’applications"
+              }
+            },
+            {
+              "name": "Préparer la demande d’intervention sur site",
+              "description": "Conservez la tâche approuvée et la référence de la demande dans le même dossier. Vérifiez le site confirmé, le créneau d’accès et la personne chargée des tests avant de demander les disponibilités.",
+              "href": "/zion-app-network/app/network-field-service-showcase-fr.html#service-intake",
+              "language": "fr",
+              "linkLabel": "Ouvrir la liste de contrôle avant intervention"
             }
           ]
         },
@@ -827,12 +903,16 @@
         },
         {
           "title": "Tester la transmission",
-          "body": "Testez une demande valide, une demande incomplète et un cas qui doit être transmis à un niveau supérieur."
+          "body": "Dans la file de test, vérifiez quatre cas : R-01 complet, R-02 incomplet, un doublon à l’identique de R-01 et R-01 avec une quantité modifiée. Avant de connecter une file réelle, désignez la personne chargée de la revue, gardez les preuves du test et convenez du moment où l’arrêter.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-privacy-title",
+            "label": "Consulter la liste de contrôle de confidentialité et de validation du pilote"
+          }
         }
       ],
       "example": {
         "title": "Exemple de demande de matériel",
-        "body": "Utilisez une demande fictive d’ordinateur portable pour vérifier que les dossiers complets arrivent au service informatique et que les autres reçoivent des instructions claires."
+        "body": "Dans cet exemple fictif de demande d’ordinateur portable, le dossier complet R-01 crée un brouillon à vérifier par le service informatique. Un champ obligatoire manque dans R-02 : la demande reste en attente et le champ à renseigner est indiqué. Soumettez à nouveau le même R-01 : la personne chargée de la revue doit voir le doublon, sans qu’une seconde tâche soit créée pour R-01. Si R-01 passe de 1 à 2 ordinateurs portables, gardez le brouillon initial et les deux versions visibles pour la revue. Demandez à la personne à l’origine de la demande de confirmer la quantité avant de modifier la même tâche ; ne la transmettez pas pour exécution."
       }
     },
     "de": {
@@ -847,7 +927,7 @@
           "title": "Einen Einstieg wählen",
           "intro": "Wählen Sie eine Anfrageart. Legen Sie fest, wer jede Einreichung prüft und wie sich die korrekte Zuordnung nachweisen lässt.",
           "table": {
-            "caption": "Fiktiver Abnahmetest: drei Fälle vor Anbindung einer produktiven Warteschlange",
+            "caption": "Fiktiver Abnahmetest: vier Fälle vor Anbindung einer produktiven Warteschlange",
             "columns": [
               "Fiktiver Fall",
               "Erwarteter Nachweis",
@@ -868,6 +948,11 @@
                 "R-01 · Dieselbe Anfrage erneut",
                 "Die prüfende Person sieht die Wiederholung. Es bleibt bei einer Aufgabe.",
                 "Eine zweite Aufgabe entsteht."
+              ],
+              [
+                "R-01 · Menge von 1 auf 2 Notebooks geändert",
+                "Bewahren Sie den ursprünglichen Entwurf und beide Fassungen auf. Lassen Sie die anfragende Person die Menge bestätigen, bevor die bestehende Aufgabe aktualisiert wird.",
+                "Der ursprüngliche Entwurf wird überschrieben, eine zweite Aufgabe entsteht oder die Anfrage wird ohne Bestätigung weitergeleitet."
               ]
             ]
           },
@@ -945,7 +1030,18 @@
               "description": "Bewahren Sie die Anfragekennung zusammen mit freigegebenem Umfang, ausgeführten Arbeiten, Nachweisen und Kundenabnahme auf.",
               "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "language": "de",
-              "linkLabel": "Vorlage für den Abschlussbericht öffnen"
+              "linkLabel": "Vorlage für den Abschlussbericht öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/home-de.html#form-builder-planning",
+                "label": "Zur Form-Builder-Karte im App-Netzwerk zurückkehren"
+              }
+            },
+            {
+              "name": "Den Vor-Ort-Einsatz vorbereiten",
+              "description": "Halten Sie die freigegebene Aufgabe und die Vorgangsnummer im selben Servicevorgang fest. Prüfen Sie den bestätigten Standort, das Zutrittszeitfenster und die Zuständigkeit für die Tests, bevor Sie die Verfügbarkeit anfragen.",
+              "href": "/zion-app-network/app/network-field-service-showcase-de.html#service-intake",
+              "language": "de",
+              "linkLabel": "Checkliste für den Vor-Ort-Einsatz öffnen"
             }
           ]
         },
@@ -1034,12 +1130,16 @@
         },
         {
           "title": "Übergabe testen",
-          "body": "Testen Sie eine vollständige Anfrage, eine unvollständige Anfrage und einen Fall, der eskaliert werden muss."
+          "body": "Prüfen Sie in der Testwarteschlange vier Fälle: R-01 vollständig, R-02 unvollständig, R-01 unverändert erneut und R-01 mit geänderter Menge. Benennen Sie vor der Anbindung einer produktiven Warteschlange die prüfende Person, bewahren Sie Testnachweise auf und vereinbaren Sie, wann der Test abgebrochen wird.",
+          "link": {
+            "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-privacy-title",
+            "label": "Checkliste zu Datenschutz und Pilotabnahme prüfen"
+          }
         }
       ],
       "example": {
         "title": "Beispiel für eine Geräteanfrage",
-        "body": "Prüfen Sie mit einer fiktiven Notebook-Anfrage, ob vollständige Vorgänge bei der IT landen und fehlende Angaben verständlich zurückgemeldet werden."
+        "body": "In diesem fiktiven Notebook-Beispiel entsteht aus der vollständigen Anfrage R-01 ein Entwurf für die IT-Prüfung. Bei R-02 fehlt eine Pflichtangabe: Die Anfrage bleibt offen und weist auf die fehlende Angabe hin. Senden Sie dieselbe Anfrage R-01 erneut. Die prüfende Person soll die Wiederholung sehen, aber für R-01 darf es nur eine Aufgabe geben. Wenn bei R-01 die Menge von 1 auf 2 Notebooks steigt, halten Sie den ursprünglichen Entwurf und beide Fassungen zur Prüfung bereit. Lassen Sie die anfragende Person die Menge bestätigen, bevor Sie dieselbe Aufgabe aktualisieren. Geben Sie den Auftrag nicht zur Ausführung frei."
       }
     }
   }

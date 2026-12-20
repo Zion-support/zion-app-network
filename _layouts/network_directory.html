@@ -1,6 +1,16 @@
 {% assign c = page %}{% assign discovery_path = c.prefix | append: 'discovery/' %}{% if c.locale == 'en' %}{% assign discovery_path = '/en/discovery/' %}{% elsif c.locale == 'pt' %}{% assign discovery_path = '/discovery/' %}{% endif %}
 {% assign languages = 'en,pt,es,fr,de' | split: ',' %}
 {% assign names = 'English,Português,Español,Français,Deutsch' | split: ',' %}
+{% capture section_languages %}
+<details class="section-languages" data-directory-section="SECTION_FRAGMENT">
+  <summary>{{ c.nav[4] | escape }}</summary>
+  <ul>
+  {% for l in languages %}{% unless l == c.locale %}{% assign tag = l %}{% if l == 'pt' %}{% assign tag = 'pt-BR' %}{% endif %}
+    <li><a lang="{{ tag }}" hreflang="{{ tag }}" href="/zion-app-network/directory-{{ l }}.html#SECTION_FRAGMENT">{{ names[forloop.index0] }}</a></li>
+  {% endunless %}{% endfor %}
+  </ul>
+</details>
+{% endcapture %}
 <!doctype html>
 <html lang="{{ c.lang | escape }}">
 <head>
@@ -48,6 +58,7 @@
     .card{min-width:0;display:flex;flex-direction:column;background:linear-gradient(160deg,#101a31,#0c1222);border:1px solid var(--line);border-radius:16px;padding:22px}
     .card p{color:var(--muted);margin-bottom:18px}
     .card>a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+    .card>.model-cost-calculator,.card>.readiness-assessment,.card>.field-documentation-timestamp-link{margin-top:0}
     .intent{color:#c4b5fd;font-size:.8rem;font-weight:750;letter-spacing:.025em}
     .scope{font-size:.95rem;color:var(--muted);border-left:3px solid #a78bfa;padding:10px 16px;margin-top:20px}
     .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;padding-left:24px}
@@ -56,12 +67,17 @@
     footer{border-top:1px solid var(--line);margin-top:32px;padding:16px 0 32px;color:var(--muted);font-size:.95rem}
     @media(max-width:720px){.wrap{padding:0 16px}.steps{grid-template-columns:1fr}.hero{border-radius:12px}.actions{gap:10px}.actions .button{flex:1 1 220px}}
     @media print{body{background:white;color:#111}.wrap{max-width:none;padding:0}.card,.hero{background:white;box-shadow:none;break-inside:avoid}h1,h2,h3,p,.card p,.steps li,.intent,.scope,.section-intro,.notice{color:#111}nav,.actions,.skip{display:none}a{color:inherit}.grid{display:block}.card{margin:12px 0}}
-    #more-guides details{padding:.25rem 1rem;border:1px solid var(--line);border-radius:12px;margin:.65rem 0;background:var(--panel)}
-    #more-guides summary{cursor:pointer;padding:.7rem 0;min-height:44px;font-weight:650;overflow-wrap:anywhere}
-    #more-guides summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-    #more-guides summary::marker{color:var(--accent)}
-    #more-guides ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.4rem 1.2rem}
-    #more-guides li a{display:block;min-height:44px;padding:.6rem 0}
+    #more-guides > details:not(.section-languages){padding:.25rem 1rem;border:1px solid var(--line);border-radius:12px;margin:.65rem 0;background:var(--panel)}
+    #more-guides > details:not(.section-languages) summary{cursor:pointer;padding:.7rem 0;min-height:44px;font-weight:650;overflow-wrap:anywhere}
+    #more-guides > details:not(.section-languages) summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    #more-guides > details:not(.section-languages) summary::marker{color:var(--accent)}
+    #more-guides > details:not(.section-languages) ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.4rem 1.2rem}
+    #more-guides > details:not(.section-languages) li a{display:block;min-height:44px;padding:.6rem 0}
+    .section-languages{margin:.6rem 0;color:var(--muted);font-size:.9rem}
+    .section-languages summary{cursor:pointer;min-height:44px;width:fit-content;padding:.55rem 0}
+    .section-languages summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    .section-languages ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.15rem .75rem}
+    .section-languages li a{display:inline-flex;align-items:center;min-height:44px}
   </style>
 </head>
 <body>
@@ -88,12 +104,14 @@
       <p>{{ c.intro | escape }}</p>
       <div class="actions">
         <a class="button" href="{{ discovery_path | escape }}">{{ c.nav[1] | escape }}</a>
+        <a class="button secondary" href="#resource-paths-title">{{ c.entry.resources_heading | escape }}</a>
         {% if site.data.more_guides %}<a class="button secondary" href="#more-guides">{{ site.data.more_guides.heading[c.locale] | escape }}</a>{% endif %}
         <a class="button secondary" href="{{ c.entry.scorecard_route | escape }}">{{ c.entry.scorecard_label | escape }}</a>
       </div>
     </section>
     <section aria-labelledby="resource-paths-title">
-      <h2 id="resource-paths-title">{{ c.entry.resources_heading | escape }}</h2>
+      <h2 id="resource-paths-title" tabindex="-1">{{ c.entry.resources_heading | escape }}</h2>
+      {{ section_languages | replace: 'SECTION_FRAGMENT', 'resource-paths-title' }}
       <p class="section-intro">{{ c.entry.resources_intro | escape }}</p>
       <div class="grid">
         {% assign routes = c.routes %}{% for card in c.cards %}
@@ -102,6 +120,22 @@
           <h3>{{ card[0] | escape }}</h3>
           <p>{{ card[1] | escape }}</p>
           <a href="{{ routes[forloop.index0] | escape }}">{{ card[2] | escape }}</a>
+          {% assign shortcut_slug = '' %}{% assign shortcut_class = '' %}
+          {% case forloop.index %}
+          {% when 1 %}{% assign shortcut_slug = 'ai-model-cost-calculator' %}{% assign shortcut_class = 'model-cost-calculator' %}
+          {% when 3 %}{% assign shortcut_slug = 'ai-readiness-assessment' %}{% assign shortcut_class = 'readiness-assessment' %}
+          {% endcase %}
+          {% if shortcut_slug != '' and site.data.project_map and site.data.collection_index %}
+            {% assign shortcut_project = site.data.project_map[shortcut_slug] %}
+            {% assign shortcut_group_index = shortcut_project.ref[0] %}
+            {% assign shortcut_project_index = shortcut_project.ref[1] %}
+            {% assign shortcut_group = site.data.collection_index[shortcut_group_index] %}
+            {% assign shortcut_row = shortcut_group.projects[shortcut_project_index] %}
+            {% assign shortcut = shortcut_row[c.locale] | default: shortcut_row.base %}
+            {% if shortcut.url %}
+              <a class="{{ shortcut_class }}" href="{{ shortcut.url | escape }}" hreflang="{{ shortcut.lang | escape }}">{{ shortcut.name | escape }}</a>
+            {% endif %}
+          {% endif %}
         </article>
         {% endfor %}
       </div>
@@ -114,14 +148,18 @@
     </section>
     {% if c.services %}
     <section aria-labelledby="service-planning-title">
-      <h2 id="service-planning-title">{{ c.services.heading | escape }}</h2>
+      <h2 id="service-planning-title" tabindex="-1">{{ c.services.heading | escape }}</h2>
+      {{ section_languages | replace: 'SECTION_FRAGMENT', 'service-planning-title' }}
       <p class="section-intro">{{ c.services.intro | escape }}</p>
       <div class="grid">
         {% for service in c.services.cards %}
-        <article class="card">
-          <h3>{{ service[0] | escape }}</h3>
+        {% assign is_field_documentation = false %}{% if service[3] contains '/field-documentation-readiness' %}{% assign is_field_documentation = true %}{% endif %}
+        <article class="card"{% if is_field_documentation %} aria-labelledby="field-documentation-card"{% endif %}>
+          <h3{% if is_field_documentation %} id="field-documentation-card" tabindex="-1"{% endif %}>{{ service[0] | escape }}</h3>
+          {% if is_field_documentation %}{{ section_languages | replace: 'SECTION_FRAGMENT', 'field-documentation-card' }}{% endif %}
           <p>{{ service[1] | escape }}</p>
-          <a href="{{ service[3] | escape }}">{{ service[2] | escape }}</a>
+          <a href="{{ service[3] | escape }}{% if is_field_documentation %}#pedido-titulo{% endif %}"{% if is_field_documentation %} class="field-documentation-card-link" hreflang="{{ c.lang | escape }}"{% endif %}>{{ service[2] | escape }}</a>
+          {% if is_field_documentation and c.services.field_documentation_timestamp_label %}<a href="{{ service[3] | escape }}#timestamp-reconciliation-example" class="field-documentation-timestamp-link" hreflang="{{ c.lang | escape }}">{{ c.services.field_documentation_timestamp_label | escape }}</a>{% endif %}
         </article>
         {% endfor %}
       </div>
@@ -134,8 +172,9 @@
     {% endif %}
     {% assign more = site.data.more_guides %}
     {% if more %}
-    <section id="more-guides" aria-labelledby="more-guides-title">
+    <section id="more-guides" tabindex="-1" aria-labelledby="more-guides-title">
       <h2 id="more-guides-title">{{ more.heading[c.locale] | escape }}</h2>
+      {{ section_languages | replace: 'SECTION_FRAGMENT', 'more-guides' }}
       <div class="actions">
         <a class="button" href="/zion-app-network/practice/field-{{ c.locale }}.html#topics">{{ site.data.practice_ui[c.locale].heading | escape }}</a>
         {% for pair in site.data.sectors %}{% assign sector = pair[1] %}

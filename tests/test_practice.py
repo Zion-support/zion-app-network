@@ -82,5 +82,6 @@ class Practice(unittest.TestCase):
                         self.assertTrue(name)
                         self.assertIn(url + '#task-example', page.links)
                         profiles.append(url)
-            self.assertEqual(len(profiles), 70)
-            self.assertEqual(len(set(profiles)), 70)
+            self.assertIn(BASE + f'brief/{code}/ai-content-translator.html', profiles)
+            self.assertEqual(len(profiles), 71)
+            self.assertEqual(len(set(profiles)), 71)

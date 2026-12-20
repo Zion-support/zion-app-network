@@ -24,7 +24,7 @@
 <nav class="modes" aria-label="Simulateurs d’intervention sur site"><a href="/zion-app-network/app-network-batch67-sept27-fr.html">Retard de livraison</a><a href="/zion-app-network/app-network-batch55-sept27-fr.html">Couverture du créneau</a><a href="/zion-app-network/app-network-batch73-oct03-fr.html" aria-current="page">Stock avant livraison</a><a href="/zion-app-network/app-network-batch59-sept27-fr.html">Disponibilité de la ligne</a></nav>
 <section class="hero"><p class="eyebrow">Infrastructure, achats et continuité</p>
 <h1>Les pièces suffiront-elles jusqu’au réapprovisionnement ?</h1><p class="lead">Utilisez la consommation moyenne par jour et les jours entiers avant de pouvoir utiliser la prochaine livraison. Excluez les pièces réservées ou endommagées. Incluez le stock de sécurité dans le solde disponible.</p></section>
-<section class="workbench" id="calculator" aria-label="Simulateurs d’intervention sur site">
+<section class="workbench" id="calculator" tabindex="-1" aria-label="Simulateurs d’intervention sur site">
 <div class="sample"><h2>Exemple pratique</h2><p>Trois pièces par jour pendant cinq jours représentent 15 unités. Avec quatre en réserve, il en faut 19. Si vous en avez 17, il en manque deux. Essayez une livraison en quatre jours.</p></div>
 <div class="controls" hidden data-calculator="stock">
 <h2>Modifiez les valeurs</h2>
@@ -32,10 +32,14 @@
 <div class="reading"><output for="v0 v1 v2 v3" aria-label="Résultat" data-metric="Besoin avec réserve · {n}" data-zero="Il restera exactement la réserve." data-positive="Excédent après réserve · {d}" data-negative="Pour maintenir la réserve, il manque {d} pièces. Vérifiez la date de livraison." data-error="Saisissez des entiers de 0 à 99 999 et un délai de 365 jours au maximum." aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
 <button type="button">Rétablir l’exemple</button></div></div></section>
 <p class="scope">Le calcul se fait dans ce navigateur. Confirmez le périmètre et le bon de commande avant de mobiliser une équipe ou de commander des pièces.</p>
+<p class="scope">Une pièce réservée par le fournisseur ne fait pas encore partie du stock utilisable. Avant de la compter, comparez la pièce reçue à la référence approuvée. <a href="/zion-app-network/storage-maintenance-briefing-2026-fr.html#spare-readiness" hreflang="fr">Voir comment vérifier la pièce reçue</a></p>
+<p class="scope">Consignez la quantité confirmée, la référence du justificatif et la personne chargée de vérifier le reste. Ne commandez rien sans l’accord écrit du client et un bon de commande. <a href="/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-purchase-lot" hreflang="fr" data-stock-request-example>Voyez comment demander des précisions sur un lot partiellement confirmé</a></p>
+<p class="scope"><a href="/zion-app-network/practice/costs-fr.html#batch73-oct03" hreflang="fr">Revenir à la question de l’exercice</a></p>
 <details class="answer"><summary>La livraison prend cinq jours à raison de trois unités consommées par jour. Quel stock prévoir ?</summary><p>Quinze unités hors stock de sécurité.</p></details>
-<section class="workbench" id="returns" aria-labelledby="returns-title">
+<section class="workbench" id="returns" tabindex="-1" aria-labelledby="returns-title">
 <div class="sample"><h2 id="returns-title">Vérifier les retours de matériel</h2><p>Un stand a reçu dix articles. Huit sont revenus au dépôt et deux ont été transférés à un autre stand avec un justificatif. Les dix sont localisés, mais seuls huit sont revenus en stock. Remplacez deux par un dans les transferts pour voir ce qui reste à vérifier.</p>
-<p><a href="/zion-app-network/asset-return-verification-guide-fr.html">Vérifier un numéro de série</a></p></div>
+<p><a href="/zion-app-network/asset-return-verification-guide-fr.html#rental-kit" hreflang="fr">Contrôler les accessoires du kit de location</a></p>
+<p>Un décompte équilibré indique où se trouvent les articles, pas s’ils peuvent être réutilisés. Vérifiez séparément leur état et les accessoires manquants.</p></div>
 <div class="controls" hidden data-calculator="returns">
 <h2>Modifiez les valeurs</h2><div class="values"><label>Articles expédiés<input type="number" id="r0" inputmode="numeric" required min="0" max="99999" step="1" value="10"></label><label>Retours au dépôt<input type="number" id="r1" inputmode="numeric" required min="0" max="99999" step="1" value="8"></label><label>Transferts justifiés<input type="number" id="r2" inputmode="numeric" required min="0" max="99999" step="1" value="2"></label></div>
 <div class="reading"><output for="r0 r1 r2" aria-label="Résultat" data-metric="Articles localisés · {n}" data-zero="Tous les articles sont localisés. Vérifiez leur état avant toute réutilisation." data-positive="Le registre indique un excédent de {d}. Recherchez les doublons." data-negative="Articles à localiser · {d}. Vérifiez les justificatifs avant de déclarer une perte." data-error="Saisissez des nombres entiers de 0 à 99 999." aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>

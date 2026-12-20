@@ -22,11 +22,12 @@ def html(family,i):
     if family=='evidence':
         overview='/discovery/' if mod.LANGS[i]=='pt-BR' else mod.localized_discovery(i)
         links+=f'<a href="{overview}">Discovery nav</a><a href="{overview}#dq">Discovery body</a>'
-    elif mod.LANGS[i]=='pt-BR':
-        labels=('Discovery nav','Discovery body','Discovery pilot')
-        links+=''.join(f'<a href="/discovery/">{label}</a>' for label in labels)
     else:
-        links+=f'<a href="{mod.localized_discovery(i)}">Discovery</a>'
+        overview='/discovery/' if mod.LANGS[i]=='pt-BR' else mod.localized_discovery(i)
+        links+=f'<a href="{overview}">Discovery nav</a>'
+        if mod.LANGS[i] in {'en','pt-BR'}:
+            links+=f'<a href="{overview}">Discovery pilot</a>'
+        links+=f'<a href="{overview}#dq">Discovery action</a>'
     if family=='ops' and mod.LANGS[i]=='pt-BR':
         links+='<a href="/zion-app-network/home-pt.html">Network nav</a><a href="/zion-app-network/home-pt.html">Explore network</a>'
     if family=='ops' and mod.LANGS[i] in ('es','fr','de'):
@@ -60,8 +61,17 @@ class SourceContractTests(TestCase):
             path=mod.diagnostic_baseline(lang).split('/')[-1].split('#',1)[0]
             route=mod.FAMILIES['ops'][index][1]
             return_link=f'<a href="{route}#{mod.OPERATIONS_EVIDENCE_ANCHOR}" hreflang="{lang}">Return to evidence</a>'
-            (root/path).write_text(f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2>{return_link}</html>',
-                                   encoding='utf-8')
+            prefix=mod.catalog_prefix(lang)
+            dest_home='/zion-app-network/'+('' if not prefix else f'home-{prefix.lstrip("/")}.html')
+            tool=f'<a href="{prefix}/roi-calc/" hreflang="{lang}" data-diagnostic-cost-tool>Cost tool</a>'
+            rework=f'<a href="{prefix}/roi-calc/" hreflang="{lang}" data-diagnostic-rework-cost>Rework cost</a>'
+            home=f'<a href="{dest_home}" hreflang="{lang}" data-diagnostic-network>App Network home</a>'
+            footer=(f'<a href="{dest_home}#operations-reliability-2026" hreflang="{lang}" '
+                    'data-diagnostic-footer-network>Return to Operations</a>')
+            baseline='<a href="#diagnostic-baseline-title">Review the baseline</a>'
+            (root/path).write_text(
+                f'<html lang="{lang}"><h2 id="diagnostic-baseline-title">Baseline</h2>'
+                f'{baseline}{tool}{return_link}{rework}{home}{footer}</html>', encoding='utf-8')
         return td,root
     def test_operations_rejects_wrong_diagnostic_locale_and_missing_fragment(self):
         for lang in mod.LANGS:
@@ -104,6 +114,41 @@ class SourceContractTests(TestCase):
                     finally:
                         td.cleanup()
 
+    def test_diagnostic_rejects_english_home_and_dead_link_on_localized_guide(self):
+        td,root=self.fixture()
+        try:
+            page=root/'app-network-operations-diagnostic-2026-pt.html'
+            body=page.read_text(encoding='utf-8')
+            page.write_text(body.replace('/zion-app-network/home-pt.html','/zion-app-network/')
+                            .replace('</html>','<a href="/ops-diagnostic-sprint/">Live</a></html>'), encoding='utf-8')
+            errors=mod.verify(root)
+            self.assertTrue(any('same-language cost tool and App Network home' in e for e in errors))
+            self.assertTrue(any('unavailable diagnostic app or source URL' in e for e in errors))
+        finally:
+            td.cleanup()
+
+    def test_diagnostic_rejects_wrong_rework_roles_and_footer_return(self):
+        mutations = (
+            ('hreflang="pt-BR" data-diagnostic-rework-cost', 'hreflang="en" data-diagnostic-rework-cost'),
+            ('href="/pt/roi-calc/" hreflang="pt-BR" data-diagnostic-rework-cost',
+             'href="/roi-calc/" hreflang="pt-BR" data-diagnostic-rework-cost'),
+            ('data-diagnostic-rework-cost', 'data-diagnostic-cost-tool'),
+            ('#operations-reliability-2026', '#resources'),
+            ('</html>', '<a href="/pt/roi-calc/" hreflang="pt-BR">Extra copy</a></html>'),
+        )
+        for original, replacement in mutations:
+            with self.subTest(replacement=replacement):
+                td,root=self.fixture()
+                try:
+                    page=root/'app-network-operations-diagnostic-2026-pt.html'
+                    body=page.read_text(encoding='utf-8')
+                    self.assertIn(original, body)
+                    page.write_text(body.replace(original,replacement), encoding='utf-8')
+                    errors=mod.verify(root)
+                    self.assertTrue(any('same-language cost tool and App Network home' in e for e in errors))
+                finally:
+                    td.cleanup()
+
     def test_valid_family_passes(self):
         td,root=self.fixture()
         try: self.assertEqual(mod.verify(root),[])
@@ -133,16 +178,32 @@ class SourceContractTests(TestCase):
                     try: self.assertTrue(any('canonical Discovery overview and its #dq questionnaire' in e for e in mod.verify(root)))
                     finally: td.cleanup()
 
-    def test_portuguese_operations_hub_rejects_alias_in_any_link(self):
-        for label in ('Discovery nav', 'Discovery body', 'Discovery pilot'):
-            with self.subTest(label=label):
-                def mutate(family,i,filename,body):
-                    if family=='ops' and mod.LANGS[i]=='pt-BR':
-                        return body.replace(f'href="/discovery/">{label}', f'href="/pt/discovery/">{label}')
-                    return body
-                td,root=self.fixture(mutate)
-                try: self.assertTrue(any('all 3 links must link directly to the canonical Discovery' in e for e in mod.verify(root)))
-                finally: td.cleanup()
+    def test_operations_hub_rejects_alias_wrong_locale_and_wrong_fragment(self):
+        for index,lang in enumerate(mod.LANGS):
+            overview='/discovery/' if lang=='pt-BR' else mod.localized_discovery(index)
+            wrong_locale='/fr/discovery/' if lang=='en' else '/en/discovery/'
+            cases=[
+                ('Discovery nav','',wrong_locale),
+                ('Discovery action','#dq',overview),
+                ('Discovery action','#dq',overview+'#other'),
+                ('Discovery action','#dq',wrong_locale+'#dq'),
+            ]
+            if lang=='pt-BR':
+                cases += [
+                    ('Discovery nav','','/pt/discovery/'),
+                    ('Discovery pilot','','/pt/discovery/'),
+                    ('Discovery action','#dq','/pt/discovery/#dq'),
+                ]
+            for label,fragment,replacement in cases:
+                with self.subTest(lang=lang,label=label,replacement=replacement):
+                    def mutate(family,i,filename,body):
+                        if family=='ops' and i==index:
+                            return body.replace(f'href="{overview}{fragment}">{label}',
+                                                f'href="{replacement}">{label}')
+                        return body
+                    td,root=self.fixture(mutate)
+                    try: self.assertTrue(any('and one #dq action' in e for e in mod.verify(root)))
+                    finally: td.cleanup()
 
     def test_portuguese_operations_hub_rejects_english_network_in_either_link(self):
         for label in ('Network nav', 'Explore network'):

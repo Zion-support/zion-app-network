@@ -1461,22 +1461,42 @@
     "pt": {
      "url": "/zion-app-network/field/pt/ticket-triage-ai.html",
      "name": "Prioridade e destino do chamado",
-     "lang": "pt-BR"
+     "lang": "pt-BR",
+     "standalone": {
+      "url": "/ticket-triage-ai/index-pt-br.html#triage-example",
+      "name": "Exemplo original de triagem de chamados de campo",
+      "lang": "pt-BR"
+     }
     },
     "es": {
      "url": "/zion-app-network/field/es/ticket-triage-ai.html",
      "name": "Prioridad y asignación de incidencias",
-     "lang": "es"
+     "lang": "es",
+     "standalone": {
+      "url": "/ticket-triage-ai/index-es.html#triage-example",
+      "name": "Ejemplo original de clasificación de incidencias de campo",
+      "lang": "es"
+     }
     },
     "fr": {
      "url": "/zion-app-network/field/fr/ticket-triage-ai.html",
      "name": "Priorité et attribution des tickets",
-     "lang": "fr"
+     "lang": "fr",
+     "standalone": {
+      "url": "/ticket-triage-ai/index-fr.html#triage-example",
+      "name": "Exemple original de tri des tickets terrain",
+      "lang": "fr"
+     }
     },
     "de": {
      "url": "/zion-app-network/field/de/ticket-triage-ai.html",
      "name": "Tickets priorisieren und zuweisen",
-     "lang": "de"
+     "lang": "de",
+     "standalone": {
+      "url": "/ticket-triage-ai/index-de.html#triage-example",
+      "name": "Originalbeispiel zur Sichtung von Außendienst-Tickets",
+      "lang": "de"
+     }
     }
    },
    {
@@ -2404,10 +2424,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/knowledge-gap-finder/",
      "name": "Knowledge Gap Finder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/knowledge-gap-finder/pt/",
+     "name": "Lacunas na base de conhecimento",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/knowledge-gap-finder/es/",
+     "name": "Brechas en la base de conocimiento",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/knowledge-gap-finder/fr/",
+     "name": "Lacunes de la base de connaissances",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/knowledge-gap-finder/de/",
+     "name": "Lücken in der Wissensdatenbank",
+     "lang": "de"
     }
    },
    {
@@ -3114,22 +3154,42 @@
     "pt": {
      "url": "/zion-app-network/field/pt/smart-dispatch-optimizer.html",
      "name": "Escolha do técnico para a visita",
-     "lang": "pt-BR"
+     "lang": "pt-BR",
+     "standalone": {
+      "url": "/smart-dispatch-optimizer/index-pt-br.html",
+      "name": "Guia original de planejamento de visitas técnicas",
+      "lang": "pt-BR"
+     }
     },
     "es": {
      "url": "/zion-app-network/field/es/smart-dispatch-optimizer.html",
      "name": "Selección del técnico para la visita",
-     "lang": "es"
+     "lang": "es",
+     "standalone": {
+      "url": "/smart-dispatch-optimizer/index-es.html",
+      "name": "Guía original para planificar visitas técnicas",
+      "lang": "es"
+     }
     },
     "fr": {
      "url": "/zion-app-network/field/fr/smart-dispatch-optimizer.html",
      "name": "Choix du technicien pour la visite",
-     "lang": "fr"
+     "lang": "fr",
+     "standalone": {
+      "url": "/smart-dispatch-optimizer/index-fr.html",
+      "name": "Guide original de planification des interventions",
+      "lang": "fr"
+     }
     },
     "de": {
      "url": "/zion-app-network/field/de/smart-dispatch-optimizer.html",
      "name": "Fachkraft für den Vor-Ort-Termin auswählen",
-     "lang": "de"
+     "lang": "de",
+     "standalone": {
+      "url": "/smart-dispatch-optimizer/index-de.html",
+      "name": "Originalleitfaden zur Planung von Technikeinsätzen",
+      "lang": "de"
+     }
     }
    },
    {
@@ -3257,23 +3317,23 @@
   "practice": {
    "en": {
     "question": "Both systems have 500 rows. Did the migration work?",
-    "answer": "Compare unique IDs and totals to detect missing or repeated records."
+    "answer": "Compare unique IDs and totals to detect missing or repeated records. In a fictional sample the source has R-01, R-02 and R-03; the destination has R-01, R-02 and R-02. Both have three rows, but R-03 is missing and R-02 is duplicated."
    },
    "pt": {
     "question": "Ambos os sistemas têm 500 linhas. A migração funcionou?",
-    "answer": "Compare identificadores únicos e totais para detectar omissões ou duplicações."
+    "answer": "Compare identificadores únicos e totais para detectar omissões ou duplicações. Em uma amostra fictícia, a origem tem R-01, R-02 e R-03; o destino tem R-01, R-02 e R-02. Os dois lados têm três linhas, mas falta R-03 e R-02 aparece duas vezes."
    },
    "es": {
     "question": "Ambos sistemas tienen 500 filas. ¿Funcionó la migración?",
-    "answer": "Compara identificadores únicos y totales para detectar ausencias o duplicados."
+    "answer": "Compara identificadores únicos y totales para detectar ausencias o duplicados. En una muestra ficticia, el origen tiene R-01, R-02 y R-03; el destino tiene R-01, R-02 y R-02. Ambos tienen tres filas, pero falta R-03 y R-02 está duplicado."
    },
    "fr": {
     "question": "Les deux systèmes ont 500 lignes. La migration est-elle réussie ?",
-    "answer": "Comparez les identifiants uniques et les totaux pour repérer les oublis ou doublons."
+    "answer": "Comparez les identifiants uniques et les totaux pour repérer les oublis ou doublons. Dans un échantillon fictif, la source contient R-01, R-02 et R-03 ; la destination contient R-01, R-02 et R-02. Les deux ont trois lignes, mais R-03 manque et R-02 est en double."
    },
    "de": {
     "question": "Beide Systeme enthalten 500 Zeilen. War die Migration erfolgreich?",
-    "answer": "Prüfen Sie eindeutige IDs und Summen auf Lücken und Duplikate."
+    "answer": "Prüfen Sie eindeutige IDs und Summen auf Lücken und Duplikate. In einer fiktiven Stichprobe enthält die Quelle R-01, R-02 und R-03; das Ziel enthält R-01, R-02 und R-02. Beide haben drei Zeilen, aber R-03 fehlt und R-02 ist doppelt vorhanden."
    }
   },
   "next": "batch51-sept26",
@@ -3323,6 +3383,26 @@
      "url": "/deployment-guardian-ai/",
      "name": "Deployment Guardian",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/deployment-guardian-ai/index-pt-br.html",
+     "name": "Revisão de implantação gradual",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/deployment-guardian-ai/index-es.html",
+     "name": "Revisión del despliegue gradual",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/deployment-guardian-ai/index-fr.html",
+     "name": "Revue d’un déploiement progressif",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/deployment-guardian-ai/index-de.html",
+     "name": "Prüfung einer schrittweisen Einführung",
+     "lang": "de"
     }
    },
    {
@@ -3563,6 +3643,26 @@
      "url": "/ai-readiness-assessment/",
      "name": "AI Readiness Assessment",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/ai-readiness-assessment/index-pt-br.html",
+     "name": "Avaliação de prontidão para IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/ai-readiness-assessment/index-es.html",
+     "name": "Evaluación de preparación para la IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/ai-readiness-assessment/index-fr.html",
+     "name": "Évaluation de la maturité en IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/ai-readiness-assessment/index-de.html",
+     "name": "KI-Reifegradbewertung",
+     "lang": "de"
     }
    },
    {
@@ -5834,10 +5934,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/ai-vendor-comparator/",
      "name": "AI Vendor Comparator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/ai-vendor-comparator/pt/",
+     "name": "Comparação de fornecedores de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/ai-vendor-comparator/es/",
+     "name": "Comparación de proveedores de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/ai-vendor-comparator/fr/",
+     "name": "Comparaison de fournisseurs d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/ai-vendor-comparator/de/",
+     "name": "KI-Anbieter vergleichen",
+     "lang": "de"
     }
    },
    {
@@ -6986,6 +7106,26 @@
      "url": "/ai-model-cost-calculator/",
      "name": "AI Model Cost Calculator",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/ai-model-cost-calculator/?lang=pt-br",
+     "name": "Calculadora de custos de modelos de IA",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/ai-model-cost-calculator/?lang=es",
+     "name": "Calculadora de costes de modelos de IA",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/ai-model-cost-calculator/?lang=fr",
+     "name": "Calculateur de coûts des modèles d’IA",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/ai-model-cost-calculator/?lang=de",
+     "name": "Kostenrechner für KI-Modelle",
+     "lang": "de"
     }
    },
    {
@@ -6993,6 +7133,26 @@
      "url": "/llm-cost-optimizer/",
      "name": "LLM Cost Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/llm-cost-optimizer/index-pt-br.html",
+     "name": "Comparação ilustrativa de custos de modelos em 30 dias",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/llm-cost-optimizer/index-es.html",
+     "name": "Comparación ilustrativa de costes de modelos en 30 días",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/llm-cost-optimizer/index-fr.html",
+     "name": "Comparaison indicative des coûts des modèles sur 30 jours",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/llm-cost-optimizer/index-de.html",
+     "name": "Beispielhafter Modellkostenvergleich über 30 Tage",
+     "lang": "de"
     }
    },
    {
@@ -9911,8 +10071,28 @@
    {
     "base": {
      "url": "/proposal-builder-ai/",
-     "name": "Proposal Builder AI",
+     "name": "Proposal Builder: review example",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/proposal-builder-ai/pt/",
+     "name": "Elaboração de propostas: exemplo de revisão",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/proposal-builder-ai/es/",
+     "name": "Preparación de propuestas: ejemplo de revisión",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/proposal-builder-ai/fr/",
+     "name": "Préparation d’une proposition : exemple de relecture",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/proposal-builder-ai/de/",
+     "name": "Angebotserstellung: Beispiel zur Prüfung",
+     "lang": "de"
     }
    },
    {
@@ -9927,6 +10107,26 @@
      "url": "/seo-content-optimizer/",
      "name": "SEO Content Optimizer",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/seo-content-optimizer/pt/",
+     "name": "Otimizador de conteúdo para SEO",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/seo-content-optimizer/es/",
+     "name": "Optimizador de contenidos para SEO",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/seo-content-optimizer/fr/",
+     "name": "Optimiseur de contenu SEO",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/seo-content-optimizer/de/",
+     "name": "SEO-Textoptimierung",
+     "lang": "de"
     }
    },
    {
@@ -10129,8 +10329,28 @@
    {
     "base": {
      "url": "/cloud-budget-guard/",
-     "name": "Cloud Budget Guard",
+     "name": "Cloud Budget Guard: review example",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/cloud-budget-guard/pt/",
+     "name": "Cloud Budget Guard: exemplo de revisão",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/cloud-budget-guard/es/",
+     "name": "Cloud Budget Guard: ejemplo de revisión",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/cloud-budget-guard/fr/",
+     "name": "Cloud Budget Guard : exemple de revue",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/cloud-budget-guard/de/",
+     "name": "Cloud Budget Guard: Prüfbeispiel",
+     "lang": "de"
     }
    },
    {
@@ -10145,6 +10365,26 @@
      "url": "/it-asset-lifecycle-tracker/",
      "name": "IT Asset Lifecycle Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/it-asset-lifecycle-tracker/pt/",
+     "name": "Controle do ciclo de vida de ativos de TI",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/it-asset-lifecycle-tracker/es/",
+     "name": "Seguimiento del ciclo de vida de activos de TI",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/it-asset-lifecycle-tracker/fr/",
+     "name": "Suivi du cycle de vie des actifs informatiques",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/it-asset-lifecycle-tracker/de/",
+     "name": "Lebenszyklus-Übersicht für IT-Assets",
+     "lang": "de"
     }
    },
    {
@@ -10152,6 +10392,26 @@
      "url": "/contract-obligation-tracker/",
      "name": "Contract Obligation Tracker",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/contract-obligation-tracker/index-pt-br.html",
+     "name": "Revisão de obrigações contratuais fictícias",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/contract-obligation-tracker/index-es.html",
+     "name": "Revisión de obligaciones contractuales ficticias",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/contract-obligation-tracker/index-fr.html",
+     "name": "Revue d’obligations contractuelles fictives",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/contract-obligation-tracker/index-de.html",
+     "name": "Fiktive Prüfung von Vertragsverpflichtungen",
+     "lang": "de"
     }
    },
    {
@@ -10216,10 +10476,30 @@
     }
    },
    {
-    "base": {
+    "en": {
      "url": "/knowledge-gap-finder/",
      "name": "Knowledge Gap Finder",
      "lang": "en"
+    },
+    "pt": {
+     "url": "/knowledge-gap-finder/pt/",
+     "name": "Lacunas na base de conhecimento",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/knowledge-gap-finder/es/",
+     "name": "Brechas en la base de conocimiento",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/knowledge-gap-finder/fr/",
+     "name": "Lacunes de la base de connaissances",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/knowledge-gap-finder/de/",
+     "name": "Lücken in der Wissensdatenbank",
+     "lang": "de"
     }
    },
    {
@@ -10341,6 +10621,33 @@
     "de": {
      "url": "/quote-builder-ai/de/",
      "name": "Planer für Servicekosten",
+     "lang": "de"
+    }
+   },
+   {
+    "en": {
+     "url": "/dispatch-window-optimizer/",
+     "name": "Dispatch Window Optimizer: estimate weekly workload",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/dispatch-window-optimizer/index-pt-br.html",
+     "name": "Dispatch Window Optimizer: estime a carga semanal",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/dispatch-window-optimizer/index-es.html",
+     "name": "Dispatch Window Optimizer: estime la carga semanal",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/dispatch-window-optimizer/index-fr.html",
+     "name": "Dispatch Window Optimizer : estimez la charge hebdomadaire",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/dispatch-window-optimizer/index-de.html",
+     "name": "Dispatch Window Optimizer: wöchentliche Auslastung schätzen",
      "lang": "de"
     }
    }

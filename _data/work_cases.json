@@ -36,6 +36,20 @@
       "es": "El borrador dice «sustituido». El informe firmado del lector S7 dice «limpio, falta repetir la prueba». Mantén abierto el caso y asigna la prueba al equipo local.",
       "fr": "Le brouillon indique « remplacé ». Le rapport signé du lecteur S7 indique « nettoyé, nouveau test en attente ». Gardez le ticket ouvert et confiez le test à l’équipe locale.",
       "de": "Im Entwurf steht „ersetzt“. Im unterschriebenen Bericht für Scanner S7 steht „gereinigt, Nachtest offen“. Lassen Sie das Ticket offen und beauftragen Sie das Team vor Ort mit dem Test."
+    },
+    "pendingTestLabel": {
+      "en": "See how to record a test that is still pending",
+      "pt": "Veja como registrar um teste que ainda está pendente",
+      "es": "Vea cómo registrar una prueba que sigue pendiente",
+      "fr": "Voyez comment consigner un test encore en attente",
+      "de": "Lesen Sie, wie ein noch ausstehender Test dokumentiert wird"
+    },
+    "homepageReportLabel": {
+      "en": "See the scanner report example on the Zion homepage",
+      "pt": "Ver o exemplo do laudo na página inicial da Zion",
+      "es": "Ver el caso del informe en la página de inicio de Zion",
+      "fr": "Voir le cas du rapport sur la page d’accueil de Zion",
+      "de": "Das Beispiel zum Einsatzbericht auf der Zion-Startseite ansehen"
     }
   },
   "dispatch": {
@@ -75,6 +89,13 @@
       "es": "«Visita urgente» no indica dirección. Clasifica la solicitud, pide la ubicación y espera la aprobación por escrito antes de programarla.",
       "fr": "« Intervention urgente » arrive sans adresse. Classez la demande, demandez le lieu et attendez l’accord écrit avant de planifier la visite.",
       "de": "Bei „Dringender Einsatz“ fehlt die Adresse. Erfassen Sie die Anfrage, erfragen Sie den Ort und warten Sie vor der Planung auf die schriftliche Freigabe."
+    },
+    "visitApprovalLabel": {
+      "en": "See what must be approved before scheduling",
+      "pt": "Confira o que deve ser aprovado antes de agendar",
+      "es": "Consulta qué debe aprobarse antes de programar la visita",
+      "fr": "Voir ce qui doit être validé avant la planification",
+      "de": "Erforderliche Freigaben vor der Terminplanung prüfen"
     }
   },
   "agents": {
@@ -109,11 +130,18 @@
       }
     },
     "result": {
-      "en": "Two agents read 12 devices and one reads 21. Check the inventory sheet before assigning work. A majority vote can repeat a transcription error.",
-      "pt": "Dois agentes leem 12 equipamentos e um lê 21. Confira o inventário antes de distribuir o trabalho. A maioria pode repetir um erro de digitação.",
-      "es": "Dos agentes leen 12 equipos y otro lee 21. Revisa el inventario antes de repartir el trabajo. La mayoría puede repetir un error de transcripción.",
-      "fr": "Deux agents lisent 12 appareils, un autre en lit 21. Vérifiez l’inventaire avant de répartir le travail. La majorité peut reproduire une erreur de saisie.",
-      "de": "Zwei Agenten zählen 12 Geräte, einer 21. Prüfen Sie vor der Zuteilung die Inventarliste. Auch die Mehrheit kann einen Tippfehler übernehmen."
+      "en": "Fictional example: Two agents report 12 devices from the same scan; a third reads 21. Two readings of one scan are not independent evidence. Hold only the disputed inventory line, assign a stockroom owner to confirm the count against the original register, and let unaffected jobs continue.",
+      "pt": "Exemplo fictício: dois agentes informam 12 equipamentos a partir da mesma digitalização; um terceiro lê 21. Duas leituras da mesma imagem não são evidências independentes. Mantenha em espera só o item em disputa, peça ao responsável pelo estoque que confirme a quantidade no registro original e siga com as tarefas não afetadas.",
+      "es": "Ejemplo ficticio: dos agentes informan de 12 equipos a partir de la misma imagen escaneada; un tercero lee 21. Dos lecturas de una misma imagen no son pruebas independientes. Deje en espera solo el artículo en disputa, pida a la persona responsable del almacén que confirme la cantidad en el registro original y continúe con las tareas no afectadas.",
+      "fr": "Exemple fictif : deux agents indiquent 12 appareils à partir de la même image numérisée ; un troisième en lit 21. Deux lectures d’une même image ne constituent pas des preuves indépendantes. Mettez en attente uniquement la ligne contestée, demandez au responsable du stock de vérifier la quantité dans le registre d’origine et poursuivez les tâches non concernées.",
+      "de": "Fiktives Beispiel: Zwei Agenten melden anhand desselben Scans 12 Geräte, ein dritter liest 21. Zwei Auswertungen desselben Scans sind keine unabhängigen Belege. Halten Sie nur die strittige Position zurück. Die Lagerverantwortlichen prüfen die Stückzahl im Originalverzeichnis; die übrigen Aufgaben laufen weiter."
+    },
+    "partialLotLabel": {
+      "en": "See how to report confirmed and pending quantities in a quote",
+      "pt": "Veja como separar quantidades confirmadas e pendentes numa cotação",
+      "es": "Vea cómo separar cantidades confirmadas y pendientes en una cotización",
+      "fr": "Voir comment distinguer dans un devis les quantités confirmées et en attente",
+      "de": "So trennen Sie bestätigte und offene Stückzahlen in einem Angebot"
     }
   },
   "quality": {
@@ -153,6 +181,13 @@
       "es": "Una hoja convierte 007 en 7. Importa los códigos como texto y revisa las etiquetas antes de unir las filas.",
       "fr": "Le tableur transforme 007 en 7. Importez les codes comme texte et vérifiez les étiquettes avant de fusionner les lignes.",
       "de": "Die Tabelle wandelt 007 in 7 um. Importieren Sie beide Nummern als Text und prüfen Sie die Etiketten, bevor Sie die Zeilen zusammenführen."
+    },
+    "verifyReturnLabel": {
+      "en": "Check a returned asset with a serial-number mismatch",
+      "pt": "Conferir um ativo devolvido com série divergente",
+      "es": "Verificar un activo devuelto con un número de serie discrepante",
+      "fr": "Vérifier un actif retourné dont le numéro de série ne correspond pas",
+      "de": "Zurückgegebenes Gerät mit abweichender Seriennummer prüfen"
     }
   },
   "capacity": {
@@ -192,6 +227,13 @@
       "es": "Un lote usa 40 kWh para 200 tareas y otro 36 kWh para 150. El consumo por tarea sube de 0,20 a 0,24 kWh. Revisa por qué terminaron menos tareas.",
       "fr": "Un lot consomme 40 kWh pour 200 tâches, puis 36 kWh pour 150. La consommation par tâche passe de 0,20 à 0,24 kWh. Cherchez pourquoi moins de tâches ont abouti.",
       "de": "Ein Lauf braucht 40 kWh für 200 Aufgaben, der nächste 36 kWh für 150. Der Verbrauch je Aufgabe steigt von 0,20 auf 0,24 kWh. Prüfen Sie, warum weniger Aufgaben fertig wurden."
+    },
+    "energyBaselineLabel": {
+      "en": "Check how to define a comparable energy baseline",
+      "pt": "Veja como definir uma linha de base de energia comparável",
+      "es": "Vea cómo establecer una línea base energética comparable",
+      "fr": "Voyez comment définir une référence énergétique comparable",
+      "de": "Lesen Sie, wie Sie eine vergleichbare Energiebasis festlegen"
     }
   },
   "models": {
@@ -231,6 +273,13 @@
       "es": "La versión B acierta 94 de 100 preguntas frente a 91 de la anterior. Ambas fallan en los mismos dos casos prioritarios. Destácalos en el informe.",
       "fr": "La version B réussit 94 tests sur 100 contre 91 auparavant. Les deux versions échouent sur les mêmes deux cas prioritaires. Signalez-les dans le bilan.",
       "de": "Version B löst 94 von 100 Aufgaben richtig, zuvor waren es 91. Beide Versionen scheitern an denselben zwei wichtigen Fällen. Heben Sie diese im Bericht hervor."
+    },
+    "pilotAcceptanceLabel": {
+      "en": "See when to keep a pilot on hold",
+      "pt": "Veja quando manter um piloto em espera",
+      "es": "Vea cuándo mantener un piloto en pausa",
+      "fr": "Voyez quand maintenir un pilote en pause",
+      "de": "Lesen Sie, wann ein Pilotversuch pausiert bleiben sollte"
     }
   },
   "review": {
@@ -270,6 +319,13 @@
       "es": "Dos importes iguales generan una alerta. Los recibos son distintos. Conserva ambos registros hasta verificar los pedidos.",
       "fr": "Deux montants identiques déclenchent une alerte. Les reçus sont différents. Conservez les deux écritures jusqu’à la vérification des commandes.",
       "de": "Zwei gleiche Beträge lösen eine Prüfung aus. Die Belegnummern unterscheiden sich. Behalten Sie beide Buchungen bis zur Prüfung der Bestellungen."
+    },
+    "receiptEvidenceLabel": {
+      "en": "See how to check evidence against its source",
+      "pt": "Veja como conferir a evidência na fonte",
+      "es": "Mira cómo comprobar la evidencia en su fuente",
+      "fr": "Voir comment vérifier une preuve à sa source",
+      "de": "Nachweise anhand der Quelle prüfen"
     }
   },
   "station": {
@@ -348,6 +404,13 @@
       "es": "El informe anterior muestra 31 visitas y el nuevo, 30. Una visita a medianoche cambió de fecha. Alinea los husos horarios antes de aprobarlo.",
       "fr": "L’ancien rapport compte 31 visites et le nouveau 30. Une visite à minuit a changé de date. Harmonisez les fuseaux horaires avant validation.",
       "de": "Der alte Bericht zeigt 31 Besuche, der neue 30. Ein Besuch um Mitternacht ist auf einen anderen Tag gerutscht. Gleichen Sie vor der Freigabe die Zeitzonen ab."
+    },
+    "reportCutoffLabel": {
+      "en": "Practice checking reporting cut-off times",
+      "pt": "Pratique a conferência dos horários de corte",
+      "es": "Practica la comprobación de horarios de corte",
+      "fr": "S’entraîner à vérifier les heures de clôture",
+      "de": "Stichtagszeiten in Berichten prüfen üben"
     }
   },
   "expenses": {
@@ -387,6 +450,13 @@
       "es": "Los gastos pasan de 600 a 720 con 10 y 12 visitas. Cada visita sigue costando 60. Muestra las visitas adicionales en el gráfico.",
       "fr": "Les frais passent de 600 à 720 pour 10 puis 12 visites. Le coût reste à 60 par visite. Indiquez les visites supplémentaires sur le graphique.",
       "de": "Die Reisekosten steigen von 600 auf 720 bei 10 bzw. 12 Einsätzen. Je Einsatz bleiben es 60. Zeigen Sie die zusätzlichen Einsätze im Diagramm."
+    },
+    "quoteEvidenceLabel": {
+      "en": "See what to verify before quoting field costs",
+      "pt": "Veja o que confirmar antes de cotar custos de campo",
+      "es": "Vea qué confirmar antes de cotizar los costes de campo",
+      "fr": "Voyez quoi confirmer avant de chiffrer une intervention",
+      "de": "Prüfen Sie, welche Kosten vor einem Einsatzangebot zu klären sind"
     }
   },
   "voice": {
@@ -426,6 +496,20 @@
       "es": "El técnico dijo «quince», pero la transcripción indica «cincuenta». Comprueba la lista de piezas antes de traducir.",
       "fr": "Le technicien a dit « quinze », la transcription indique « cinquante ». Vérifiez la quantité dans la liste des pièces avant de traduire.",
       "de": "Der Techniker sagte „fünfzehn“, im Text steht „fünfzig“. Prüfen Sie die Stückzahl vor der Übersetzung anhand der Teileliste."
+    },
+    "handoffNext": {
+      "en": "In the handoff, name who will check the parts list and when. If the quantity is still uncertain, mark it as pending rather than confirmed.",
+      "pt": "No repasse, informe quem vai conferir a lista de peças e quando. Se ainda houver dúvida sobre a quantidade, registre-a como pendente, não como confirmada.",
+      "es": "En el traspaso, indica quién revisará la lista de piezas y cuándo. Si la cantidad sigue siendo incierta, márcala como pendiente, no como confirmada.",
+      "fr": "Lors du transfert du ticket, indiquez qui vérifiera la liste des pièces et à quel moment. Si la quantité reste incertaine, signalez-la comme non confirmée.",
+      "de": "Halten Sie bei der Übergabe fest, wer die Teileliste wann prüft. Ist die Stückzahl noch unklar, kennzeichnen Sie sie als offen, nicht als bestätigt."
+    },
+    "handoffNextLabel": {
+      "en": "See an example of a support handoff with an open item",
+      "pt": "Veja um exemplo de repasse de chamado com uma pendência",
+      "es": "Consulta un ejemplo de traspaso de una incidencia con una tarea pendiente",
+      "fr": "Voir un exemple de transmission d’un ticket avec un point en suspens",
+      "de": "Beispiel für eine Ticketübergabe mit offenem Punkt ansehen"
     }
   },
   "media": {
@@ -543,6 +627,13 @@
       "es": "De 12 adaptadores hay 9 reservados. Quedan 3. Para entregar 4 hace falta otra fuente o una nueva fecha.",
       "fr": "Sur 12 adaptateurs, 9 sont réservés. Il en reste 3. Pour en livrer 4, cherchez une autre source ou revoyez la date.",
       "de": "Von 12 Adaptern sind 9 reserviert. Es bleiben 3. Für 4 Stück brauchen Sie eine andere Quelle oder einen neuen Termin."
+    },
+    "stockPracticeLabel": {
+      "en": "Practice calculating available stock",
+      "pt": "Pratique o cálculo de estoque disponível",
+      "es": "Practique el cálculo de existencias disponibles",
+      "fr": "S’entraîner à calculer le stock disponible",
+      "de": "Verfügbaren Bestand berechnen üben"
     }
   },
   "routine": {
@@ -706,6 +797,20 @@
       "es": "Cuatro de cinco informes omiten el número de serie. Muestra un informe completo y revisa el campo en cinco nuevos informes.",
       "fr": "Quatre rapports sur cinq omettent le numéro de série. Montrez un rapport complet puis contrôlez ce champ dans cinq nouveaux rapports.",
       "de": "Vier von fünf Berichten enthalten keine Seriennummer. Zeigen Sie ein vollständiges Beispiel und prüfen Sie das Feld in fünf neuen Berichten."
+    },
+    "serialReportLabel": {
+      "en": "Open the report template with the equipment serial number field",
+      "pt": "Abra o modelo de laudo com o campo de número de série",
+      "es": "Abre la plantilla de informe con el campo del número de serie",
+      "fr": "Ouvrir le modèle de rapport avec le champ du numéro de série",
+      "de": "Berichtsvorlage mit Feld für die Seriennummer öffnen"
+    },
+    "educationGuideLabel": {
+      "en": "Back to the teaching and learning guide",
+      "pt": "Voltar ao guia de ensino e aprendizagem",
+      "es": "Volver a la guía de enseñanza y aprendizaje",
+      "fr": "Revenir au guide d’enseignement et d’apprentissage",
+      "de": "Zurück zum Leitfaden für Lehren und Lernen"
     }
   },
   "crew": {
@@ -745,6 +850,13 @@
       "es": "Dos sedes necesitan un técnico a las 9. Solo uno de tres tiene acceso a ambas. Resérvalo para la sede restringida y confirma el acceso para la otra visita.",
       "fr": "Deux sites demandent un technicien à 9 h. Un seul des trois accède aux deux. Réservez-le au site restreint et vérifiez l’accès pour l’autre visite.",
       "de": "Zwei Standorte brauchen um 9 Uhr Hilfe. Nur eine von drei Fachkräften hat Zugang zu beiden. Planen Sie diese für den gesperrten Bereich ein und prüfen Sie den Zugang am anderen Standort."
+    },
+    "shiftCalculatorLabel": {
+      "en": "Try the shift coverage calculator",
+      "pt": "Teste o simulador de cobertura do turno",
+      "es": "Pruebe el simulador de cobertura del turno",
+      "fr": "Essayez le simulateur de couverture du service",
+      "de": "Rechner zur Schichtabdeckung testen"
     }
   },
   "line": {
@@ -784,6 +896,13 @@
       "es": "A 60 unidades por hora, una parada de 20 minutos reduce en 20 unidades la capacidad prevista. Revisa el plazo antes de liberar el siguiente lote.",
       "fr": "À 60 unités par heure, un arrêt de 20 minutes réduit la capacité prévue de 20 unités. Revoyez le délai avant de lancer le lot suivant.",
       "de": "Bei 60 Stück pro Stunde sinkt die geplante Kapazität durch 20 Minuten Stillstand um 20 Stück. Prüfen Sie den Liefertermin vor der nächsten Charge."
+    },
+    "lineAvailabilityLabel": {
+      "en": "See how line downtime affects availability",
+      "pt": "Veja como o tempo de parada afeta a disponibilidade da linha",
+      "es": "Consulta cómo la parada afecta a la disponibilidad de la línea",
+      "fr": "Voir l’effet du temps d’arrêt sur la disponibilité de la ligne",
+      "de": "Erfahren, wie Stillstand die Verfügbarkeit der Linie beeinflusst"
     }
   },
   "window": {
@@ -818,11 +937,18 @@
       }
     },
     "result": {
-      "en": "The site closes at 17:00. A part arrives at 16:30 and the job takes 45 minutes. Report the 15-minute gap and request a new window.",
-      "pt": "O local fecha às 17h. A peça chega às 16h30 e o serviço leva 45 minutos. Informe que faltam 15 minutos e solicite outra janela.",
-      "es": "La sede cierra a las 17 h. El repuesto llega a las 16:30 y el trabajo dura 45 minutos. Informa de los 15 minutos que faltan y pide otro horario.",
-      "fr": "Le site ferme à 17 h. La pièce arrive à 16 h 30 et le travail dure 45 minutes. Signalez les 15 minutes manquantes et demandez un autre créneau.",
-      "de": "Der Standort schließt um 17 Uhr. Das Teil kommt um 16.30 Uhr, die Arbeit dauert 45 Minuten. Melden Sie die fehlenden 15 Minuten und bitten Sie um einen neuen Termin."
+      "en": "The site closes at 17:00. A part arrives at 16:30 and the job takes 45 minutes. Report the 15-minute gap and request a new window. Ask for written confirmation of the revised access and start/end times; keep the original visit unconfirmed.",
+      "pt": "O local fecha às 17h. A peça chega às 16h30 e o serviço leva 45 minutos. Informe que faltam 15 minutos e solicite outra janela. Peça confirmação por escrito das novas condições de acesso e dos horários de início e fim. Mantenha a visita original sem confirmação.",
+      "es": "La sede cierra a las 17 h. El repuesto llega a las 16:30 y el trabajo dura 45 minutos. Informa de los 15 minutos que faltan y pide otro horario. Pida confirmación escrita de las nuevas condiciones de acceso y de los horarios de inicio y fin. Mantenga la visita original sin confirmar.",
+      "fr": "Le site ferme à 17 h. La pièce arrive à 16 h 30 et le travail dure 45 minutes. Signalez les 15 minutes manquantes et demandez un autre créneau. Demandez une confirmation écrite des nouvelles conditions d’accès et des horaires de début et de fin. Laissez la visite initiale non confirmée.",
+      "de": "Der Standort schließt um 17 Uhr. Das Teil kommt um 16.30 Uhr, die Arbeit dauert 45 Minuten. Melden Sie die fehlenden 15 Minuten und bitten Sie um einen neuen Termin. Bitten Sie um eine schriftliche Bestätigung des neuen Zugangs sowie der Start- und Endzeit. Lassen Sie den ursprünglichen Einsatz unbestätigt."
+    },
+    "intakeReturnLabel": {
+      "en": "Return to the field service request checklist",
+      "pt": "Voltar à preparação da solicitação de serviço em campo",
+      "es": "Volver a la preparación de la solicitud de servicio en campo",
+      "fr": "Revenir à la préparation de la demande d’intervention",
+      "de": "Zurück zur Vorbereitung der Einsatzanfrage"
     }
   },
   "restore": {
@@ -862,6 +988,13 @@
       "es": "El servicio vuelve en 20 minutos, pero faltan 8 de 500 registros. Anota ambos resultados y concilia los ocho registros antes de cerrar la prueba.",
       "fr": "Le service revient en 20 minutes, mais il manque 8 fiches sur 500. Notez les deux résultats et vérifiez les huit fiches avant de clore l’exercice.",
       "de": "Der Dienst läuft nach 20 Minuten wieder, aber 8 von 500 Datensätzen fehlen. Halten Sie beides fest und klären Sie die acht Fälle vor Abschluss des Tests."
+    },
+    "recoveryEvidenceLabel": {
+      "en": "Review the infrastructure guide for recovery evidence",
+      "pt": "Revisar o guia de infraestrutura para preparar as evidências da recuperação",
+      "es": "Revisar la guía de infraestructura para preparar las evidencias de recuperación",
+      "fr": "Consulter le guide d’infrastructure pour préparer les preuves de restauration",
+      "de": "Infrastrukturleitfaden für Wiederherstellungsnachweise ansehen"
     }
   }
 }

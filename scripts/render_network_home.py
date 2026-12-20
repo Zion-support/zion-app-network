@@ -40,23 +40,48 @@ class PageContract(HTMLParser):
 def render(data: dict, language: dict) -> str:
     code = language["code"]
     copy = data["locales"][code]
-    routes = data["routes"][code]
+    routes = dict(data["routes"][code])
+    routes["discovery_form"] = routes["discovery"] + "#dq"
     practice = json.loads((ROOT / "_data/practice_ui.json").read_text(encoding="utf-8"))[code]
     canonical = ORIGIN + language["path"]
     finder = json.loads((ROOT / "_data/finder_copy.json").read_text())[code]["title"]
 
-    def link(route: str, label: str, css_class: str = "") -> str:
+    def link(route: str, label: str, css_class: str = "", hreflang: str = "") -> str:
         class_attr = f' class="{esc(css_class)}"' if css_class else ""
-        return f'<a{class_attr} href="{esc(routes[route])}">{esc(label)}</a>'
+        lang_attr = f' hreflang="{esc(hreflang)}"' if hreflang else ""
+        return f'<a{class_attr} href="{esc(routes[route])}"{lang_attr}>{esc(label)}</a>'
 
     def resource_card(item: dict) -> str:
         heading_id = item.get("heading_id", item["id"] + "-heading")
+        # These cards are direct fragment destinations. Focus the named target
+        # without adding another stop to the normal Tab sequence.
+        focus = ' tabindex="-1"' if item["id"] in {
+            "field-quote-readiness-2026", "operations-reliability-2026", "form-builder-planning",
+            "operational-planning-collection", "sla-planning-calculator", "communications-suite",
+        } else ""
+        examples = [item["related_example"]] if item.get("related_example") else []
+        examples.extend(item.get("additional_examples", []))
+        related = "".join(
+            link(example["route"], example["label"], example.get("class", "support-handoff-home-example"), language["lang"])
+            for example in examples
+        )
+        comparison = item.get("comparison")
+        choice = ""
+        if comparison:
+            options = "".join(
+                f'<li><strong>{esc(name)}:</strong> {esc(criterion)}</li>'
+                for name, criterion in comparison["items"]
+            )
+            choice = (
+                f'<details><summary>{esc(comparison["summary"])}</summary>'
+                f'<ul>{options}</ul><p>{esc(comparison["example"])}</p></details>'
+            )
         return (
-            f'<article class="card resource-card" id="{esc(item["id"])}" '
+            f'<article class="card resource-card" id="{esc(item["id"])}"{focus} '
             f'aria-labelledby="{esc(heading_id)}">'
             f'<h3 id="{esc(heading_id)}">{esc(item["title"])}</h3>'
-            f'<p>{esc(item["description"])}</p>'
-            f'<div class="card-links">{link(item["route"], item["label"])}</div></article>'
+            f'<p>{esc(item["description"])}</p>{choice}'
+            f'<div class="card-links">{link(item["route"], item["label"])}{related}</div></article>'
         )
 
     alternates = "\n".join(
@@ -150,14 +175,14 @@ def render(data: dict, language: dict) -> str:
 <main class="wrap" id="main" tabindex="-1">
 <section class="home-hero" id="network-start-here" aria-labelledby="network-start-title">
 <div class="hero-copy"><p class="eyebrow">{esc(copy['eyebrow'])}</p><h1 id="network-start-title">{esc(copy['title'])}</h1>
-<p class="lead">{esc(copy['intro'])}</p><div class="actions">{link('catalog', copy['primary'], 'button')}{link('discovery', copy['secondary'], 'secondary-button')}</div></div>
+<p class="lead">{esc(copy['intro'])}</p><div class="actions">{link('catalog', copy['primary'], 'button')}{link('discovery_form', copy['secondary'], 'secondary-button')}</div></div>
 <aside class="hero-panel" aria-labelledby="hero-panel-title"><h2 id="hero-panel-title">{esc(copy['hero_panel_title'])}</h2><ol class="hero-steps">{steps}</ol></aside>
 </section>
 <nav class="section-nav" aria-label="{esc(copy['page_nav_label'])}"><a href="#app-network-start-here-2026">{esc(copy['paths_nav'])}</a>{link('visit_planner', visit['nav'])}<a href="#resources">{esc(copy['resources_nav'])}</a><a href="#showcases-2026">{esc(copy['collections_nav'])}</a><a href="#network-languages">{esc(copy['start_guide_nav'])}</a></nav>
 <section class="section" id="app-network-start-here-2026" aria-labelledby="app-network-start-here-heading">
 <div class="section-heading"><p class="eyebrow">{esc(copy['paths_eyebrow'])}</p><h2 id="app-network-start-here-heading">{esc(copy['paths_title'])}</h2><p class="section-intro">{esc(copy['paths_intro'])}</p></div>
 <div class="path-grid">{paths}</div></section>
-<section class="section visit-planner" id="visit-window" aria-labelledby="visit-title">
+<section class="section visit-planner" id="visit-window" tabindex="-1" aria-labelledby="visit-title">
 <div class="section-heading"><p class="eyebrow">{esc(visit['nav'])}</p>
 <h2 id="visit-title">{esc(visit['title'])}</h2><p>{esc(visit['intro'])}</p></div>
 <p class="visit-example">{esc(visit['example'])}</p>
@@ -186,7 +211,7 @@ def render(data: dict, language: dict) -> str:
 <section class="section" id="showcases-2026" aria-labelledby="collections-title"><div class="section-heading"><p class="eyebrow">{esc(copy['collections_eyebrow'])}</p><h2 id="collections-title">{esc(copy['collections_title'])}</h2><p class="section-intro">{esc(copy['collections_intro'])}</p></div>
 <div class="collection-grid">{collections}</div><div class="actions"><a href="/zion-app-network/practice/field-{code}.html">{esc(practice['start'])}</a>{link('all_apps', copy['labels']['all_apps'], 'secondary-button')}{link('guides', copy['all_guides'])}{link('directory', copy['labels']['directory'])}</div></section>
 <section class="section language-section" id="network-languages" aria-labelledby="network-languages-title"><div><h2 id="network-languages-title">{esc(copy['language_title'])}</h2><p>{esc(copy['language_intro'])}</p></div><nav class="directory-languages" aria-label="{esc(copy['start_languages_label'])}">{starting_links}</nav></section>
-<section class="section discovery-banner" aria-labelledby="discovery-title"><div><p class="eyebrow">{esc(copy['labels']['discovery'])}</p><h2 id="discovery-title">{esc(copy['discovery_title'])}</h2><p>{esc(copy['discovery_intro'])}</p><p class="delivery-note">{esc(copy['discovery_note'])}</p></div><div class="actions">{link('discovery', copy['secondary'], 'button')}</div></section>
+<section class="section discovery-banner" aria-labelledby="discovery-title"><div><p class="eyebrow">{esc(copy['labels']['discovery'])}</p><h2 id="discovery-title">{esc(copy['discovery_title'])}</h2><p>{esc(copy['discovery_intro'])} {link('discovery_example', copy['discovery_example_label'], 'discovery-home-example', language['lang'])}</p><p class="delivery-note">{esc(copy['discovery_note'])}</p></div><div class="actions">{link('discovery_form', copy['secondary'], 'button')}</div></section>
 </main>
 <footer><div class="wrap"><p>{esc(copy['footer_summary'])}</p><nav aria-label="{esc(copy['footer_nav_label'])}">{link('home', copy['labels']['home'])}{link('catalog', copy['labels']['catalog'])}{link('guides', copy['labels']['guides'])}{link('directory', copy['labels']['directory'])}</nav><div class="footer-bottom"><span>Zion Tech Group</span>{link('history', copy['history_label'])}</div></div></footer>
 </body>

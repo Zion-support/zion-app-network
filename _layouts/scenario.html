@@ -2,7 +2,7 @@
 {% assign ui = site.data.guide-ui[c] %}{% assign lab = site.data.scenarios %}
 {% assign t = lab.ui[c] %}{% assign row = lab.projects[slug] %}
 {% assign model = lab.models[row.model] %}{% assign copy = model[c] %}
-{% assign title = row.titles[c] %}{% assign finder = site.data.finder_copy[c] %}
+{% assign title = row.titles[c] %}
 {% assign base = '/zion-app-network/' %}{% assign root = 'https://ziontechgroup.com/zion-app-network/lab/' %}
 {% assign actions = site.data.field_calculators[c].ui %}
 <!doctype html>
@@ -20,7 +20,7 @@
 <a class="skip" href="#main">{{ ui.skip | escape }}</a>
 <header><div class="wrap top"><a class="brand" href="/{{ c }}/">Zion Tech Group</a>
 <nav aria-label="{{ ui.directory | escape }}">
-<a href="{{ base }}projects-{{ c }}.html#p-{{ slug }}">{{ finder.title | escape }}</a>
+<a href="{{ base }}projects-{{ c }}.html?labs=1#p-{{ slug }}">{{ t.finder_return | escape }}</a>
 <a href="{% unless c == 'en' %}/{{ c }}{% endunless %}/apps-network/">{{ ui.catalog | escape }}</a>
 <a href="{% unless c == 'pt' %}/{{ c }}{% endunless %}/discovery/#dq">{{ ui.discovery | escape }}</a>
 </nav></div>
@@ -30,7 +30,8 @@
 <main class="wrap" id="main" tabindex="-1">
 <div class="lab-heading"><p class="eyebrow">{{ t.group | escape }}</p>
 <h1>{{ title | escape }}</h1>
-<p class="lead">{{ row.task[c] | default: copy.lead | escape }}</p></div>
+<p class="lead">{{ row.task[c] | default: copy.lead | escape }}</p>
+<p><a href="#task-example">{{ ui.example | escape }} <span aria-hidden="true">↓</span></a></p></div>
 <div class="lab-grid">
 <form hidden data-model="{{ row.model }}" novalidate>
 <h2>{{ actions.try | escape }}</h2>
@@ -46,16 +47,21 @@
 <thead><tr><th scope="col">{{ t.year | escape }}</th>{% for label in copy.metrics %}<th scope="col">{{ label | escape }}</th>{% endfor %}</tr></thead>
 <tbody></tbody></table>{% endif %}
 </form>
-<aside id="task-example"><h2>{{ ui.example | escape }}</h2><p>{{ copy.example | escape }}</p>
+<aside id="task-example" tabindex="-1"><h2>{{ ui.example | escape }}</h2><p>{{ row.example[c] | default: copy.example | escape }}</p>
+{% assign exit_example = row.exitExample[c] %}
+{% if exit_example %}<p>{{ exit_example.text | escape }} {% assign pilot_suffix = '' %}{% if c == 'pt' %}{% assign pilot_suffix = '-pt-br' %}{% elsif c != 'en' %}{% assign pilot_suffix = c | prepend: '-' %}{% endif %}<a href="{{ base }}app-to-pilot-paths-2026{{ pilot_suffix }}.html#pilot-acceptance-example" hreflang="{{ ui.lang | escape }}">{{ exit_example.label | escape }}</a></p>{% endif %}
+{% assign coverage = row.coverageExample[c] %}
+{% if coverage %}<p>{{ coverage.text | escape }} <a href="{{ base }}app-network-ai-data-analytics-2026{% unless c == 'en' %}-{{ c }}{% endunless %}.html#metric-coverage" hreflang="{{ ui.lang | escape }}">{{ coverage.label | escape }}</a></p>{% endif %}
 <h2>{{ t.method | escape }}</h2><p>{{ copy.method | escape }}</p>
+{% if row.stockPractice[c] %}<p><a href="{{ base }}practice/shop-{{ c }}.html#batch44-sept26" hreflang="{{ ui.lang | escape }}">{{ row.stockPractice[c] | escape }}</a></p>{% endif %}
 <p class="local">{{ t.privacy | escape }}</p></aside>
 </div>
 <section class="lab-more"><h2>{{ t.more | escape }}</h2>
 <nav>{% for id in row.links %}{% assign other = lab.projects[id] %}
-<a href="{{ base }}lab/{{ c }}/{{ id }}.html">{{ other.titles[c] | escape }} →</a>{% endfor %}</nav>
+<a href="{{ base }}lab/{{ c }}/{{ id }}.html{% if row.compare.slug == id %}#task-example{% endif %}">{% if row.compare.slug == id %}{{ row.compare.labels[c] | escape }}{% else %}{{ other.titles[c] | escape }}{% endif %} →</a>{% endfor %}</nav>
 </section></main>
 <footer><div class="wrap"><nav>
-<a href="{{ base }}projects-{{ c }}.html#p-{{ slug }}">{{ finder.title | escape }}</a>
+<a href="{{ base }}projects-{{ c }}.html?labs=1#p-{{ slug }}">{{ t.finder_return | escape }}</a>
 {% for idx in site.data.project_map[slug].groups %}{% assign group = site.data.collection_index[idx] %}
 <a href="{{ base }}collections-{{ c }}.html#{{ group.id }}">{{ group.titles[c] | escape }}</a>{% endfor %}
 {% if site.data.project_map[slug].example %}

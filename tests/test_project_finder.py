@@ -18,10 +18,13 @@ class Links(HTMLParser):
         super().__init__()
         self.projects, self.edges, self.examples = {}, {}, set()
         self.back = {}
+        self.walkthroughs = {}
         self.groups, self.ids, self.links = [], [], set()
         self.feed(source)
 
     def handle_endtag(self, tag):
+        if tag == 'h2':
+            self.in_title = False
         if tag == 'article':
             del self.current
 
@@ -31,12 +34,16 @@ class Links(HTMLParser):
             self.ids.append(a['id'])
         if tag == 'article':
             self.current = a['id']
+        if tag == 'h2' and hasattr(self, 'current'):
+            self.in_title = True
         if tag != 'a':
             return
         url = a['href']
         self.links.add(url)
-        if 'hreflang' in a and hasattr(self, 'current'):
+        if 'hreflang' in a and getattr(self, 'in_title', False) and hasattr(self, 'current'):
             self.projects[self.current] = (url, a['hreflang'])
+        if a.get('class') == 'standalone-guide':
+            self.walkthroughs.setdefault(self.current, []).append((url, a['hreflang']))
         if a.get('class') == 'previous':
             self.back[self.current] = url[1:]
         if a.get('class') == 'next':
@@ -94,8 +101,14 @@ class Finder(unittest.TestCase):
                 html = template.render(site={'data': DATA}, page=page)
                 parsed = Links(html)
                 self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
-                self.assertEqual(len(parsed.projects), 478)
-                self.assertEqual(len(set(parsed.projects.values())), 478)
+                self.assertEqual(len(parsed.projects), 482)
+                self.assertEqual(len(set(parsed.projects.values())), 482)
+                forecast = 'p-forecast-accuracy-ai'
+                self.assertEqual(parsed.projects[forecast], ('/forecast-accuracy-ai/', 'en'))
+                suffix = '' if code == 'en' else f'index-{ui["lang"].lower()}.html'
+                self.assertEqual(parsed.walkthroughs[forecast], [
+                    (f'/forecast-accuracy-ai/{suffix}#accuracy-example', ui['lang']),
+                ])
                 self.assertEqual(sum("/lab/" not in link for link in parsed.examples), 76 + len(DATA["project_briefs"]["items"]))
                 self.assertEqual(sum('/lab/' in link for link in parsed.examples), 24)
                 self.assertIn(f'<html lang="{ui["lang"]}">', html)
@@ -116,15 +129,26 @@ class Finder(unittest.TestCase):
                         ref = next(k for k, v in parsed.projects.items() if v == dest)
                         assigned.append((ref, f'/zion-app-network/collections-{code}.html#{row["id"]}'))
                 self.assertEqual(Counter(assigned), Counter(parsed.groups))
+                direct = {"p-rto-rpo-planner", "p-green-cloud-picker"}
+                energy = "p-energy-usage-optimizer"
+                self.assertEqual(list(parsed.projects)[-3:], ["p-rto-rpo-planner", "p-green-cloud-picker", energy])
+                self.assertNotIn(energy, parsed.edges)
+                self.assertNotIn(energy, parsed.back)
+                for project in direct:
+                    other, = direct - {project}
+                    self.assertEqual(parsed.edges[project], other)
+                    self.assertEqual(parsed.back[project], other)
+                original = set(parsed.projects) - direct - {energy}
+                self.assertEqual(len(original), 479)
                 first = current = next(iter(parsed.projects))
                 seen = set()
-                for _ in parsed.projects:
+                for _ in original:
                     self.assertNotIn(current, seen)
                     seen.add(current)
                     self.assertEqual(parsed.back[parsed.edges[current]], current)
                     current = parsed.edges[current]
                 self.assertEqual(first, current)
-                self.assertEqual(seen, set(parsed.projects))
+                self.assertEqual(seen, original)
 
     def test_pages_compatible_lookups(self):
         # Nested lookup expressions pass python-liquid but fail on GitHub Pages.

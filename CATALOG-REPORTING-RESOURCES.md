@@ -3,11 +3,11 @@
 Approved release, 9 October 2026. No new app-count claim.
 
 - [Five-language network guide](https://ziontechgroup.com/zion-app-network/reporting-resources.html)
-- [English](https://ziontechgroup.com/apps/reporting-resource-guide.html)
-- [Português](https://ziontechgroup.com/pt/apps/reporting-resource-guide.html)
-- [Español](https://ziontechgroup.com/es/apps/reporting-resource-guide.html)
-- [Français](https://ziontechgroup.com/fr/apps/reporting-resource-guide.html)
-- [Deutsch](https://ziontechgroup.com/de/apps/reporting-resource-guide.html)
+- [English](https://ziontechgroup.com/zion-app-network/reporting-resources.html#en)
+- [Português](https://ziontechgroup.com/zion-app-network/reporting-resources.html#pt)
+- [Español](https://ziontechgroup.com/zion-app-network/reporting-resources.html#es)
+- [Français](https://ziontechgroup.com/zion-app-network/reporting-resources.html#fr)
+- [Deutsch](https://ziontechgroup.com/zion-app-network/reporting-resources.html#de)
 
 ## Honest capabilities
 

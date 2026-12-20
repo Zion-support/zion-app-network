@@ -22,7 +22,7 @@ Use Discovery to organize the problem, or go straight to a pilot or evidence rev
 - [First measured win guide](https://ziontechgroup.com/apps/discovery-first-win-guide.html): Set a baseline, an owner and a small experiment before widening the scope.
 - [App selection evidence scorecard](https://ziontechgroup.com/zion-app-network/app-selection-evidence-scorecard-2026.html): Compare the evidence behind a resource and identify what still needs review.
 
-<a id="resource-path-en"></a>
+<a id="resource-path-en" lang="en" hreflang="en" href="https://ziontechgroup.com/zion-app-network/catalog-navigation.html#resource-path-en">Open the current guide at “Prepare work and review it”</a>
 
 ### Prepare work and review it
 
@@ -97,7 +97,7 @@ Use o Discovery para organizar o problema ou siga diretamente para um piloto ou 
 - [Guia do primeiro resultado mensurável](https://ziontechgroup.com/pt/apps/discovery-first-win-guide.html): Defina referência inicial, responsável e um experimento pequeno antes de ampliar o escopo.
 - [Matriz de evidências para escolher um app](https://ziontechgroup.com/zion-app-network/app-selection-evidence-scorecard-2026-pt-br.html): Compare as evidências de um recurso e identifique o que ainda precisa de revisão.
 
-<a id="resource-path-pt"></a>
+<a id="resource-path-pt" lang="pt-BR" hreflang="pt-BR" href="https://ziontechgroup.com/zion-app-network/catalog-navigation-pt-br.html#resource-path-pt">Abrir “Prepare o trabalho e revise” no guia atual</a>
 
 ### Prepare o trabalho e revise
 
@@ -172,7 +172,7 @@ Use Discovery para organizar el problema o vaya directamente a un piloto o una r
 - [Guía del primer resultado medible](https://ziontechgroup.com/es/apps/discovery-first-win-guide.html): Defina una referencia inicial, un responsable y un experimento pequeño antes de ampliar el alcance.
 - [Evaluación de apps por evidencias](https://ziontechgroup.com/zion-app-network/app-selection-evidence-scorecard-2026-es.html): Compare las evidencias de un recurso e identifique lo que aún requiere revisión.
 
-<a id="resource-path-es"></a>
+<a id="resource-path-es" lang="es" hreflang="es" href="https://ziontechgroup.com/zion-app-network/catalog-navigation-es.html#resource-path-es">Abrir «Prepare y revise el trabajo» en la guía actual</a>
 
 ### Prepare y revise el trabajo
 
@@ -247,7 +247,7 @@ Utilisez Discovery pour structurer le problème, ou passez directement à un pil
 - [Guide du premier résultat mesurable](https://ziontechgroup.com/fr/apps/discovery-first-win-guide.html): Définissez une référence initiale, un responsable et une petite expérimentation avant d’élargir le périmètre.
 - [Évaluation des apps par les preuves](https://ziontechgroup.com/zion-app-network/app-selection-evidence-scorecard-2026-fr.html): Comparez les preuves d’une ressource et repérez les points à revoir.
 
-<a id="resource-path-fr"></a>
+<a id="resource-path-fr" lang="fr" hreflang="fr" href="https://ziontechgroup.com/zion-app-network/catalog-navigation-fr.html#resource-path-fr">Ouvrir « Préparez et relisez le travail » dans le guide actuel</a>
 
 ### Préparez et relisez le travail
 
@@ -322,7 +322,7 @@ Strukturieren Sie das Problem mit Discovery oder beginnen Sie direkt mit einem P
 - [Leitfaden zum ersten messbaren Ergebnis](https://ziontechgroup.com/de/apps/discovery-first-win-guide.html): Definieren Sie Ausgangswert, Verantwortung und einen kleinen Versuch, bevor Sie den Umfang erweitern.
 - [App-Bewertung anhand von Nachweisen](https://ziontechgroup.com/zion-app-network/app-selection-evidence-scorecard-2026-de.html): Vergleichen Sie die Nachweise einer Ressource und erkennen Sie offene Prüfpunkte.
 
-<a id="resource-path-de"></a>
+<a id="resource-path-de" lang="de" hreflang="de" href="https://ziontechgroup.com/zion-app-network/catalog-navigation-de.html#resource-path-de">„Arbeit vorbereiten und prüfen“ im aktuellen Leitfaden öffnen</a>
 
 ### Arbeit vorbereiten und prüfen
 

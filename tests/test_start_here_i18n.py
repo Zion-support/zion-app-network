@@ -115,6 +115,37 @@ class StartHereI18nTest(unittest.TestCase):
                 self.assertIn(f'<html lang="{locale}">', destination)
                 self.assertEqual(destination.count('id="quote-cost-evidence-example"'), 1)
 
+    def test_quote_journey_describes_field_costs_in_the_readers_language(self):
+        labels = {
+            "pt-BR": ("Prepare os custos do atendimento em campo", "Preparar a cotação de atendimento em campo",
+                      "acréscimo mínimo de 40%", "Atendimento em campo"),
+            "es": ("Prepare los costes del servicio en campo", "Preparar la cotización del servicio en campo",
+                   "recargo mínimo del 40%", "Servicios en campo"),
+            "fr": ("Évaluez les coûts de l’intervention sur site", "Préparer un devis d’intervention sur site",
+                   "majoration minimale de 40%", "Interventions sur site"),
+            "de": ("Kosten für den Vor-Ort-Einsatz ermitteln", "Angebotsprüfung für Vor-Ort-IT-Service",
+                   "Mindestaufschlag von 40%", "Vor-Ort-Service"),
+        }
+        for locale, (heading, cta, rate, eyebrow) in labels.items():
+            with self.subTest(locale=locale):
+                name = PAGES[locale]
+                suffix = name.removeprefix("app-network-start-here-2026").removesuffix(".html")
+                target = f"field-quote-readiness-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                cards = re.findall(r'<article class="card step">.*?</article>', source, flags=re.S)
+                card, = (card for card in cards if f'href="/zion-app-network/{target}"' in card)
+                self.assertIn(f'<h2>{heading}</h2>', card)
+                self.assertIn(rate, card)
+                self.assertNotRegex(card, r'(?i)\b(?:onsite|field[- ]service|markup)\b')
+                self.assertIn((cta + " →", "/zion-app-network/" + target), JourneyLinks(card).anchors)
+                quote = (ROOT / target).read_text(encoding="utf-8")
+                self.assertIn(f'<p class="eyebrow">Zion Tech Group · {eyebrow}</p>', quote)
+                if locale == "pt-BR":
+                    title = "Preparação de cotação para atendimento em campo"
+                    self.assertIn(f'<h1>{title}</h1>', quote)
+                    self.assertIn(f'"title":"{title}"', quote)
+                    self.assertNotIn("Field Service", quote)
+
     def test_visit_checklist_follows_quote_in_matching_locale(self):
         for locale, filename in PAGES.items():
             with self.subTest(locale=locale):

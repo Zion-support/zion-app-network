@@ -1,171 +1,81 @@
-import os
+"""Render the five public software-subscription planning guides."""
+from argparse import ArgumentParser
+from pathlib import Path
+from string import Template
 
-WORK = '/Users/miami2/.hermes/profiles/agent-finops-ops/cache/apphub'
-os.makedirs(WORK, exist_ok=True)
+ROOT = Path(__file__).resolve().parent
 
-BASE = 'https://ziontechgroup.com/zion-app-network/app'
-CANON = f'{BASE}/app-network-saas-optimization-2026.html'
-L = {
-    'pt': f'{BASE}/app-network-saas-optimization-2026-pt.html',
-    'es': f'{BASE}/app-network-saas-optimization-2026-es.html',
-    'fr': f'{BASE}/app-network-saas-optimization-2026-fr.html',
-    'de': f'{BASE}/app-network-saas-optimization-2026-de.html',
-}
-LANGS = [('en', CANON), ('pt-BR', L['pt']), ('es', L['es']), ('fr', L['fr']), ('de', L['de'])]
-
-BODY = {
-    'en': {
-        'langbar': '<nav class="langbar">🌐 <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-de.html">Deutsch</a></nav>',
-        'title': 'SaaS Optimization & ROI Calculator — Save Your Cloud & SaaS Spend — Zion Tech Group',
-        'description': 'Free SaaS Optimization & ROI Calculator: find unutilized seats, idle cloud spend and redundant subscriptions — model the payback of right-sizing in minutes.',
-        'h1': '💰 SaaS Optimization & ROI Calculator',
-        'pitch': 'Free, always-online FinOps calculator: find the cost waste in your software and AI stack — unutilized seats, idle cloud spend, redundant subscriptions — and model the payback of right-sizing. Export a ROI PDF (Zion logo) to share with your CFO.',
-        'cards': [
-            ('🔍 License Waster Audit', 'Unutilized seats, SSO inactivity, redundant subscriptions — quantified in one click.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('☁️ Cloud Spend Modeler', 'Idle instances, over-provisioned agents, commitment gaps — modeled per workload.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📉 Payback Estimator', 'Right-sizing + deprovisioning ROI with 90-day quick-win targets.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🤖 LLM Cost Optimizer', 'Prompt caching, token efficiency, run cost per 1,000 calls.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📄 ROI Export (Zion logo)', 'Export your waste report as a cleaned ROI PDF to share with CFOs/ops leads.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🧭 Discovery Handoff', 'Waste report → free diagnostic sprint (Batch 116) → agent marketplace (Batch 117) → optimization.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-        ],
-        'discovery_h2': '🧭 Free Discovery — always online, always free',
-        'discovery_p': 'Find the $ you\'re leaking in subscriptions and cloud — before we fix it. Your waste report is generated instantly and emailed to you and our commercial team (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Start Free Discovery',
-        'discovery_cta2': 'Browse the App Network',
-    },
-    'pt': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-de.html">Deutsch</a></nav>',
-        'title': 'Calculadora de Otimização de SaaS e ROI — Economize no seu Cloud e SaaS — Zion Tech Group',
-        'description': 'Calculadora gratuita de Otimização de SaaS e ROI: encontre assentos não utilizados, desperdício de cloud e assinaturas redundantes — modelle o retorno da redimensionamento em minutos.',
-        'h1': '💰 Calculadora de Otimização de SaaS e ROI',
-        'pitch': 'Calculadora FinOps gratuita e sempre online: encontre o desperdício de custos na sua stack de software e IA — assentos não utilizados, desperdício de cloud, assinaturas redundantes — e modelle o retorno do redimensionamento. Exporte um PDF ROI (logo Zion) para compartilhar com seu CFO.',
-        'cards': [
-            ('🔍 Auditoria de Assentos', 'Assentos não utilizados, inatividade SSO, assinaturas redundantes — quantificados em um clique.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('☁️ Modelador de Custo Cloud', 'Instâncias em estado de inatividade, agentes sobre-dimensionados, lacunas de commit — modelados por carga de trabalho.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📉 Estimador de Retorno', 'ROI de redimensionamento + despacho com metas de ganhos rápidos de 90 dias.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🤖 Otimizador de Custo LLM', 'Aproveitamento de prompt, eficiência de tokens, custo de execução por 1.000 chamadas.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📄 Exportação ROI (logo Zion)', 'Exporte seu relatório de desperdício como um PDF ROI limpo para compartilhar com CFOs e líderes de operações.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🧭 Mão de Obra de Descoberta', 'Relatório de desperdício → sprint diagnóstico gratuito (Lote 116) → marketplace de agentes (Lote 117) → otimização.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-        ],
-        'discovery_h2': '🧭 Descoberta Gratuita — sempre online, sempre gratuita',
-        'discovery_p': 'Encontre o $ que você está vinhando em assinaturas e cloud — antes que a gente arrume. Seu relatório de desperdício é gerado instantaneamente e enviado por e-mail para você e nossa equipe comercial (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Iniciar Descoberta Gratuita',
-        'discovery_cta2': 'Navegar pela Rede de Aplicativos',
-    },
-    'es': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-de.html">Deutsch</a></nav>',
-        'title': 'Calculadora de Optimización de SaaS y ROI — Ahorre en su Cloud y SaaS — Zion Tech Group',
-        'description': 'Calculadora gratuita de Optimización de SaaS y ROI: encuentre assentos no utilizados, gastos de cloud inactivos y suscripciones redundantes — modelice el retorno de la redimensión en minutos.',
-        'h1': '💰 Calculadora de Optimización de SaaS y ROI',
-        'pitch': 'Calculadora FinOps gratuita y siempre en línea: encontre el desperdicio de costos en su stack de software e IA — assentos no utilizados, gastos de cloud inactivos, suscripciones redundantes — y modelice el retorno de la redimensión. Imprima un PDF ROI (logo Zion) para compartir con su CFO.',
-        'cards': [
-            ('🔍 Auditoría de Asientos', 'Assentos no utilizados, inactividad SSO, suscripciones redundantes — cuantificados en un clic.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('☁️ Modelador de Costo Cloud', 'Instancias en estado de inactividad, agentes sobre-dimensionados, brechas de compromiso — modelados por carga de trabajo.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📉 Estimador de Retorno', 'ROI de redimensionamiento + despacho con metas de ganhos rápidos de 90 días.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🤖 Optimizador de Costo LLM', 'Aproveitamento de prompt, eficiência de tokens, custo de execução por 1.000 chamadas.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📄 Exportação ROI (logo Zion)', 'Exporte seu relatório de desperdício como um PDF ROI limpo para compartilhar com CFOs e líderes de operações.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🧭 Mão de Obra de Descoberta', 'Relatório de desperdício → sprint diagnóstico gratuito (Lote 116) → marketplace de agentes (Lote 117) → otimização.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-        ],
-        'discovery_h2': '🧭 Descubrimiento Gratuito — siempre en línea, siempre gratuito',
-        'discovery_p': 'Encuentre el $ que está perdiendo en suscripciones y cloud — antes de que lo arreglemos. Su informe de desperdicio se genera instantáneamente y se envía por correo a usted y a nuestro equipo comercial (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Comenzar Descubrimiento Gratuito',
-        'discovery_cta2': 'Explorar la Red de Aplicaciones',
-    },
-    'fr': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-fr.html">Français</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-de.html">Deutsch</a></nav>',
-        'title': 'Calculatrice d\'Optimisation SaaS et ROI — Économisez votre Cloud et SaaS — Zion Tech Group',
-        'description': 'Calculatrice gratuite d\'optimisation SaaS et ROI : trouvez les assentos non utilisés, les dépenses cloud inactives et les abonnements redondants — modélisez le retour de la réduction en minutes.',
-        'h1': '💰 Calculatrice d\'Optimisation SaaS et ROI',
-        'pitch': 'Calculatrice FinOps gratuite et toujours en ligne : trouvez le gaspillage de coûts dans votre stack logicielle et IA — assentos non utilisés, dépenses cloud inactives, abonnements redondants — et modélisez le retour de la réduction. Exportez un PDF ROI (logo Zion) à partager avec votre CFO.',
-        'cards': [
-            ('🔍 Audit d\'Assentos', 'Assentos non utilisés, inactivité SSO, abonnements redondants — quantifiés en un clic.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('☁️ Modeliseur de Coût Cloud', 'Instances en état d\'inactivité, agents sur-dimensionnés, lacunes de commit — modélisés par charge de travail.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📉 Estimateur de Retour', 'ROI de réduction + expédition avec des cibles de gains rapides de 90 jours.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🤖 Optimiseur de Coût LLM', 'Aptitude à l\'usage des prompts, efficacité des tokens, coût d\'exécution par 1.000 appels.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📄 Exportation ROI (logo Zion)', 'Exportez votre rapport de gaspillage en un PDF ROI nettoyé à partager avec vos CMS et chefs d\'équipe.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🧭 Main d\'œuvre de Découverte', 'Rapport de gaspillage → sprint diagnostique gratuit (Lot 116) → marketplace d\'agents (Lot 117) → optimisation.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-        ],
-        'discovery_h2': '🧭 Découverte Gratuite — toujours en ligne, toujours gratuite',
-        'discovery_p': 'Trouvez le $ que vous perdez en abonnements et cloud — avant que nous ne le réparions. Votre rapport de gaspillage est généré instantanément et envoyé par e-mail à vous et à notre équipe commerciale (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Commencer la Découverte Gratuite',
-        'discovery_cta2': 'Parcourir le Réseau d\'Applications',
-    },
-    'de': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-de.html">Deutsch</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-saas-optimization-2026-fr.html">Français</a></nav>',
-        'title': 'SaaS-Optimierungs- & ROI-Kalkulator — Spare Sie auf Ihrem Cloud und SaaS — Zion Tech Group',
-        'description': 'Kostenloser SaaS-Optimierungs- und ROI-Kalkulator: finden Sie nicht genutzte Plätze, inaktive Cloud-Ausgaben und redundante Abonnements — modellieren Sie den Rückfluss der Reduzierung in Minuten.',
-        'h1': '💰 SaaS-Optimierungs- & ROI-Kalkulator',
-        'pitch': 'Kostenloser FinOps-Kalkulator: finden Sie die Kostenverschwendung in Ihrer Software- und KI-Stapel — nicht genutzte Plätze, inaktive Cloud-Ausgaben, redundante Abonnements — und modellieren Sie den Rückfluss der Reduzierung. Exportieren Sie ein PDF mit ROI (Zion-Logo), um es Ihrem CFO zu teilen.',
-        'cards': [
-            ('🔍 Lizenzzerstörungsprobe', 'Nicht genutzte Plätze, inaktive SSO, redundante Abonnements — quantifiziert in einem Klick.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('☁️ Cloud-Kostenvorhalt', 'Inaktive Instanzen, überdimensionierte Agenten, Zusicherungs-Lücken — pro Arbeitslast modelliert.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📉 Rückfluss-Schätzer', 'Reduzierungs-Rückfluss + Export mit 90-Tage-Schnellgewinn-Zielen.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🤖 KI-Kostenschätzer', 'Prompt-Caching, Token-Effizienz, Laufkosten pro 1.000 Aufrufe.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('📄 ROI-Export (Zion-Logo)', 'Exportieren Sie Ihren Verschwendungbericht als ein bereinigtes ROI-PDF, um es Ihrem CFO zu teilen.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-            ('🧭 Entdeckungs-Handoff', 'Verschwendungbericht → kostenloser Diagnose-Sprint (Nummer 116) → Agenten-Marktplatz (Nummer 117) → Optimierung.', 'https://ziontechgroup.com/saas-optimization/', 'https://github.com/Zion-support/zion-saas-optimization'),
-        ],
-        'discovery_h2': '🧭 Kostenloser Entdeckung — immer online, immer kostenlos',
-        'discovery_p': 'Finden Sie das $, das Sie in Abonnements und Cloud verlieren — bevor wir es reparieren. Ihr Verschwendungbericht wird augenblicklich generiert und per E-Mail an Sie und unser Vertriebsteam (commercial@ziontechgroup.com) gesendet.',
-        'discovery_cta1': 'Kostenlosen Entdeckung starten',
-        'discovery_cta2': 'App-Netzwerk durchsuchen',
-    },
+PAGES = {
+    "en": {"language":"en","title":"Software subscriptions: a safer renewal review | Zion Tech Group","heading":"Software subscriptions: a safer renewal review","intro":"Review license use before renewal. This is a planning guide, not an app that reads subscriptions, changes access, or generates a savings report.","canonical":"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html","nav":"<nav class=\"langbar\" aria-label=\"Language\"><a class=\"active\" aria-current=\"page\" href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html\" lang=\"en\" hreflang=\"en\">English</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-pt.html\" lang=\"pt-BR\" hreflang=\"pt-BR\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-es.html\" lang=\"es\" hreflang=\"es\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-fr.html\" lang=\"fr\" hreflang=\"fr\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-de.html\" lang=\"de\" hreflang=\"de\">Deutsch</a></nav>","example_title":"Fictional example: four seats with no recorded use","example_steps":["A renewal invoice lists 20 seats. Four show no activity in the last 30 days; two of those belong to seasonal roles with confirmed upcoming work.","Keep those two seasonal seats. Ask the other two owners to confirm non-use and check the contract’s notice deadline and minimum seat count before asking procurement to change the renewal.","Reduce to 18 only after written approval and supplier confirmation. Record the estimate separately; count realized savings only when a comparable renewal invoice shows 18 charged seats."],"example_link":"See the fictional renewal example","evidence":"<section class=\"card\" aria-labelledby=\"saas-savings-evidence-title\"><h2 id=\"saas-savings-evidence-title\">Treat estimated savings as a hypothesis</h2><p>Record the billing period and the workloads in scope. Measure spending and service quality during the pilot, then compare like-for-like results. Do not report forecast savings as realized savings.</p><p><a href=\"/zion-app-network/finops-pilot-path.html\" hreflang=\"en\" data-finops-pilot-guide>Open the FinOps pilot guide</a></p></section>","disc":"<div class=\"disc\"><h2>🧭 Free Discovery — always online, always free</h2><p>Use Free Discovery to discuss a software or cloud spending question. This guide does not send information or change a subscription.</p><a class=\"cta green\" href=\"https://ziontechgroup.com/en/discovery/\">Start Free Discovery</a><a class=\"cta alt\" href=\"/zion-app-network/directory-en.html#more-guides\" hreflang=\"en\">Return to the app directory</a></div>","docs":"<p style=\"margin-top:24px\"><a href=\"https://ziontechgroup.com\">← ziontechgroup.com</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-saas-optimization-2026.md\" hreflang=\"en\">Concept notes (English)</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH119-FINOPS.md\" hreflang=\"en\">Batch notes (English)</a></p>","disco":"https://ziontechgroup.com/en/discovery/"},
+    "pt": {"language":"pt-BR","title":"Assinaturas de software: como revisar a renovação | Zion Tech Group","heading":"Assinaturas de software: como revisar a renovação","intro":"Revise o uso das licenças antes de renovar. Este é um guia de planejamento. Ele não consulta assinaturas, altera acessos nem gera relatórios de economia.","canonical":"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-pt.html","nav":"<nav class=\"langbar\" aria-label=\"Idioma\"><a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html\" lang=\"en\" hreflang=\"en\">English</a> · <a class=\"active\" aria-current=\"page\" href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-pt.html\" lang=\"pt-BR\" hreflang=\"pt-BR\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-es.html\" lang=\"es\" hreflang=\"es\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-fr.html\" lang=\"fr\" hreflang=\"fr\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-de.html\" lang=\"de\" hreflang=\"de\">Deutsch</a></nav>","example_title":"Exemplo fictício: quatro licenças sem uso registrado","example_steps":["A fatura de renovação lista 20 licenças. Quatro não têm atividade registrada nos últimos 30 dias. Duas dessas quatro atendem funções sazonais com trabalho previsto e confirmado.","Mantenha as duas licenças sazonais. Peça aos responsáveis pelas outras duas que confirmem o desuso e confira o prazo de aviso e a quantidade mínima do contrato antes de solicitar qualquer mudança a Compras.","Reduza para 18 somente após aprovação por escrito e confirmação do fornecedor. Registre a estimativa em separado. Só conte a economia realizada quando uma fatura de renovação comparável mostrar 18 licenças cobradas."],"example_link":"Veja o exemplo fictício de renovação","evidence":"<section class=\"card\" aria-labelledby=\"saas-savings-evidence-title\"><h2 id=\"saas-savings-evidence-title\">Trate a economia estimada como hipótese</h2><p>Registre o período de cobrança e as cargas de trabalho incluídas. Meça os gastos e a qualidade do serviço no piloto e compare resultados em condições equivalentes. Não apresente uma previsão como economia realizada.</p><p><a href=\"/zion-app-network/finops-pilot-path.pt-br.html\" hreflang=\"pt-BR\" data-finops-pilot-guide>Abra o guia de piloto FinOps</a></p></section>","disc":"<div class=\"disc\"><h2>🧭 Descoberta Gratuita — sempre online, sempre gratuita</h2><p>Use o Discovery gratuito para discutir uma dúvida sobre gastos de software ou nuvem. Este guia não envia informações nem altera assinaturas.</p><a class=\"cta green\" href=\"https://ziontechgroup.com/discovery/\">Iniciar Descoberta Gratuita</a><a class=\"cta alt\" href=\"/zion-app-network/directory-pt.html#more-guides\" hreflang=\"pt-BR\">Voltar ao diretório de apps</a></div>","docs":"<p style=\"margin-top:24px\"><a href=\"https://ziontechgroup.com\">← ziontechgroup.com</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-saas-optimization-2026.md\" hreflang=\"en\">Notas do conceito (em inglês)</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH119-FINOPS.md\" hreflang=\"en\">Notas da coleção (em inglês)</a></p>","disco":"https://ziontechgroup.com/discovery/"},
+    "es": {"language":"es","title":"Suscripciones de software: cómo revisar una renovación | Zion Tech Group","heading":"Suscripciones de software: cómo revisar una renovación","intro":"Revisa el uso de las licencias antes de renovar. Esta guía de planificación no consulta suscripciones, cambia accesos ni genera informes de ahorro.","canonical":"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-es.html","nav":"<nav class=\"langbar\" aria-label=\"Idioma\"><a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html\" lang=\"en\" hreflang=\"en\">English</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-pt.html\" lang=\"pt-BR\" hreflang=\"pt-BR\">Português</a> · <a class=\"active\" aria-current=\"page\" href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-es.html\" lang=\"es\" hreflang=\"es\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-fr.html\" lang=\"fr\" hreflang=\"fr\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-de.html\" lang=\"de\" hreflang=\"de\">Deutsch</a></nav>","example_title":"Ejemplo ficticio: cuatro licencias sin uso registrado","example_steps":["Una factura de renovación incluye 20 licencias. Cuatro no registran actividad en los últimos 30 días; dos de esas cuatro corresponden a puestos de temporada con trabajo próximo confirmado.","Mantén esas dos licencias de temporada. Pide a las otras dos personas responsables que confirmen la falta de uso y comprueba el plazo de preaviso y el mínimo contractual antes de solicitar cambios a Compras.","Reduce a 18 solo después de recibir la aprobación por escrito y la confirmación del proveedor. Registra la estimación por separado. Cuenta el ahorro real solo cuando una factura de renovación comparable muestre 18 licencias cobradas."],"example_link":"Ver el ejemplo ficticio de renovación","evidence":"<section class=\"card\" aria-labelledby=\"saas-savings-evidence-title\"><h2 id=\"saas-savings-evidence-title\">Trata el ahorro estimado como una hipótesis</h2><p>Registra el período de facturación y las cargas de trabajo incluidas. Mide el gasto y la calidad del servicio durante el piloto y compara resultados en condiciones equivalentes. No presentes una previsión como ahorro real.</p><p><a href=\"/zion-app-network/finops-pilot-path.es.html\" hreflang=\"es\" data-finops-pilot-guide>Abre la guía del piloto de FinOps</a></p></section>","disc":"<div class=\"disc\"><h2>🧭 Descubrimiento Gratuito — siempre en línea, siempre gratuito</h2><p>Usa el Discovery gratuito para hablar de un gasto en software o nube. Esta guía no envía información ni modifica suscripciones.</p><a class=\"cta green\" href=\"https://ziontechgroup.com/es/discovery/\">Comenzar Descubrimiento Gratuito</a><a class=\"cta alt\" href=\"/zion-app-network/directory-es.html#more-guides\" hreflang=\"es\">Volver al directorio de apps</a></div>","docs":"<p style=\"margin-top:24px\"><a href=\"https://ziontechgroup.com\">← ziontechgroup.com</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-saas-optimization-2026.md\" hreflang=\"en\">Notas del concepto (en inglés)</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH119-FINOPS.md\" hreflang=\"en\">Notas de la colección (en inglés)</a></p>","disco":"https://ziontechgroup.com/es/discovery/"},
+    "fr": {"language":"fr","title":"Abonnements logiciels : préparer le renouvellement | Zion Tech Group","heading":"Abonnements logiciels : préparer le renouvellement","intro":"Vérifiez l’utilisation des licences avant de renouveler. Ce guide de préparation ne consulte pas les abonnements, ne modifie pas les accès et ne génère pas de rapport d’économies.","canonical":"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-fr.html","nav":"<nav class=\"langbar\" aria-label=\"Langue\"><a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html\" lang=\"en\" hreflang=\"en\">English</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-pt.html\" lang=\"pt-BR\" hreflang=\"pt-BR\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-es.html\" lang=\"es\" hreflang=\"es\">Español</a> · <a class=\"active\" aria-current=\"page\" href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-fr.html\" lang=\"fr\" hreflang=\"fr\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-de.html\" lang=\"de\" hreflang=\"de\">Deutsch</a></nav>","example_title":"Exemple fictif : quatre licences sans utilisation enregistrée","example_steps":["Une facture de renouvellement indique 20 licences. Quatre n’ont enregistré aucune activité depuis 30 jours ; deux concernent des fonctions saisonnières dont la reprise est confirmée.","Conservez ces deux licences saisonnières. Demandez aux responsables des deux autres de confirmer l’absence d’utilisation, puis vérifiez le délai de préavis et le minimum contractuel avant de demander une modification aux achats.","Réduisez à 18 uniquement après approbation écrite et confirmation du fournisseur. Notez l’estimation à part. Ne comptez l’économie réelle que lorsqu’une facture de renouvellement comparable indique 18 licences facturées."],"example_link":"Voir l’exemple fictif de renouvellement","evidence":"<section class=\"card\" aria-labelledby=\"saas-savings-evidence-title\"><h2 id=\"saas-savings-evidence-title\">Traiter les économies estimées comme une hypothèse</h2><p>Notez la période de facturation et les charges de travail incluses. Mesurez les dépenses et la qualité du service pendant le pilote, puis comparez les résultats à périmètre équivalent. Ne présentez pas une prévision comme une économie réalisée.</p><p><a href=\"/zion-app-network/finops-pilot-path.fr.html\" hreflang=\"fr\" data-finops-pilot-guide>Ouvrir le guide du pilote FinOps</a></p></section>","disc":"<div class=\"disc\"><h2>🧭 Découverte Gratuite — toujours en ligne, toujours gratuite</h2><p>Utilisez le Discovery gratuit pour discuter d’une dépense logicielle ou cloud. Ce guide n’envoie aucune information et ne modifie aucun abonnement.</p><a class=\"cta green\" href=\"https://ziontechgroup.com/fr/discovery/\">Commencer la Découverte Gratuite</a><a class=\"cta alt\" href=\"/zion-app-network/directory-fr.html#more-guides\" hreflang=\"fr\">Revenir au répertoire des applications</a></div>","docs":"<p style=\"margin-top:24px\"><a href=\"https://ziontechgroup.com\">← ziontechgroup.com</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-saas-optimization-2026.md\" hreflang=\"en\">Notes du concept (en anglais)</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH119-FINOPS.md\" hreflang=\"en\">Notes de la collection (en anglais)</a></p>","disco":"https://ziontechgroup.com/fr/discovery/"},
+    "de": {"language":"de","title":"Software-Abos: eine Verlängerung prüfen | Zion Tech Group","heading":"Software-Abos: eine Verlängerung prüfen","intro":"Prüfen Sie die Nutzung der Lizenzen vor der Verlängerung. Dieser Leitfaden liest keine Abos aus, ändert keine Zugriffsrechte und erstellt keinen Einsparbericht.","canonical":"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-de.html","nav":"<nav class=\"langbar\" aria-label=\"Sprache\"><a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026.html\" lang=\"en\" hreflang=\"en\">English</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-pt.html\" lang=\"pt-BR\" hreflang=\"pt-BR\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-es.html\" lang=\"es\" hreflang=\"es\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-fr.html\" lang=\"fr\" hreflang=\"fr\">Français</a> · <a class=\"active\" aria-current=\"page\" href=\"https://ziontechgroup.com/zion-app-network/app-network-saas-optimization-2026-de.html\" lang=\"de\" hreflang=\"de\">Deutsch</a></nav>","example_title":"Fiktives Beispiel: vier Lizenzen ohne erfasste Nutzung","example_steps":["Eine Verlängerungsrechnung enthält 20 Lizenzen. Für vier wurde in den letzten 30 Tagen keine Nutzung erfasst. Zwei davon betreffen saisonale Aufgaben, deren Wiederaufnahme bestätigt ist.","Behalten Sie die beiden saisonalen Lizenzen. Lassen Sie die anderen beiden Verantwortlichen die Nichtnutzung bestätigen. Prüfen Sie Frist und vertragliche Mindestmenge, bevor Sie den Einkauf um eine Änderung bitten.","Reduzieren Sie erst nach schriftlicher Freigabe und Bestätigung durch den Anbieter auf 18. Halten Sie die Schätzung separat fest. Erst eine vergleichbare Verlängerungsrechnung mit 18 berechneten Lizenzen belegt die tatsächliche Einsparung."],"example_link":"Fiktives Verlängerungsbeispiel ansehen","evidence":"<section class=\"card\" aria-labelledby=\"saas-savings-evidence-title\"><h2 id=\"saas-savings-evidence-title\">Geschätzte Einsparungen als Hypothese behandeln</h2><p>Halten Sie Abrechnungszeitraum und berücksichtigte Workloads fest. Messen Sie Ausgaben und Servicequalität im Pilotprojekt und vergleichen Sie Ergebnisse unter gleichen Bedingungen. Weisen Sie prognostizierte Einsparungen nicht als realisiert aus.</p><p><a href=\"/zion-app-network/finops-pilot-path.de.html\" hreflang=\"de\" data-finops-pilot-guide>FinOps-Pilotenleitfaden öffnen</a></p></section>","disc":"<div class=\"disc\"><h2>🧭 Kostenloser Entdeckung — immer online, immer kostenlos</h2><p>Im kostenlosen Discovery können Sie Fragen zu Software- oder Cloud-Ausgaben besprechen. Dieser Leitfaden versendet keine Informationen und ändert keine Abos.</p><a class=\"cta green\" href=\"https://ziontechgroup.com/de/discovery/\">Kostenlosen Entdeckung starten</a><a class=\"cta alt\" href=\"/zion-app-network/directory-de.html#more-guides\" hreflang=\"de\">Zum App-Verzeichnis zurückkehren</a></div>","docs":"<p style=\"margin-top:24px\"><a href=\"https://ziontechgroup.com\">← ziontechgroup.com</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-saas-optimization-2026.md\" hreflang=\"en\">Konzeptnotizen (Englisch)</a> · <a href=\"https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH119-FINOPS.md\" hreflang=\"en\">Sammlungsnotizen (Englisch)</a></p>","disco":"https://ziontechgroup.com/de/discovery/"},
 }
 
-def alternate_links():
-    out = []
-    for l2, u in LANGS:
-        out.append(f'<link rel="alternate" hreflang="{l2}" href="{u}" />')
-    return ''.join(out)
-
-CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.card a{color:#2563eb;font-weight:600;text-decoration:none}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#059669;color:#fff}.disc .cta.alt{background:#0f1720;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#64748b}\n"
-
-def assemble(lang):
-    url_map = {'en': CANON, 'pt': L['pt'], 'es': L['es'], 'fr': L['fr'], 'de': L['de']}
-    body = BODY[lang]
-    urls = dict(LANGS); urls['en'] = CANON
-    al = alternate_links()
-    cards_groups = [g for g in (body['cards'][:3], body['cards'][3:6], body['cards'][6:9]) if g]
-    labels = ['🔍 License Waster Audit', '☁️ Cloud Spend Modeler', '📉 Payback Estimator + Export', '🆕 Open-Source Engine']
-    section_html = ''
-    for grp, label in zip(cards_groups, labels):
-        gh = ''.join(f'<div class="card"><h3>{h}</h3><p>{d}</p><a href="{live}">Live app →</a> · <a href="{repo}">Repo</a></div>' for h, d, live, repo in grp)
-        section_html += f'<section><h2>{label}</h2><div class="cards">{gh}</div></section>'
-    disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="https://ziontechgroup.com/discovery/">{body["discovery_cta1"]}</a><a class="cta alt" href="https://ziontechgroup.com/zion-app-network/">{body["discovery_cta2"]}</a></div>'
-    closing = '<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-saas-optimization-2026.md">Spotlight doc</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH119-FINOPS.md">Batch rollup</a></p>'
-    footer = '<footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>'
-    t = f'''<!DOCTYPE html>
-<html>
+TEMPLATE = Template('''<!DOCTYPE html>
+<html lang="$language">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{body['title']}</title>
-  <meta name="description" content="[{body['description']}] — Zion Tech Group · Part of the Zion AI App Network" />
-  <link rel="canonical" href="{url_map[lang]}" />
-  <meta property="og:title" content="[{body['title']}]" />
-  <meta property="og:description" content="[{body['description']}]" />
-  <meta property="og:url" content="{url_map[lang]}" />
-  {al}
-  <style>__CSS__</style>
+  <title>$title</title>
+  <meta name="description" content="$intro" />
+  <link rel="canonical" href="$canonical" />
+  <meta property="og:title" content="$title" />
+  <meta property="og:description" content="$intro" />
+  <meta property="og:url" content="$canonical" />
+  $alternates
+  <style>body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.card a{color:#2563eb;font-weight:600;text-decoration:none}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#059669;color:#fff}.disc .cta.alt{background:#0f1720;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#64748b}
+.renewal-entry{color:#e0e7ff}.renewal-entry:focus-visible,#saas-renewal-example:focus-visible{outline:3px solid #2563eb;outline-offset:3px}</style>
 </head>
 <body>
-  {body['langbar']}
+  $nav
   <header>
-    <h1>{body['h1']}</h1>
-    <p>{body['pitch']}</p>
+    <h1>$heading</h1>
+    <p>$intro</p>
+    <p><a class="renewal-entry" href="#saas-renewal-example">$example_link</a></p>
   </header>
   <main>
-    {section_html}
-    {disc}
-    {closing}
+    $example
+    $evidence
+    $disc
+    $docs
   </main>
-  {footer}
+  <footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>
 </body>
-</html>'''
-    return t.replace('__CSS__', CSS)
+</html>''')
 
-for lang, ext in [('en',''), ('pt','pt'), ('es','es'), ('fr','fr'), ('de','de')]:
-    content = assemble(lang)
-    path = os.path.join(WORK, f'app-network-saas-optimization-2026{"-"+ext if ext else ""}.html')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(content)
-    print("wrote", path, "len", len(content))
+
+def render(locale):
+    data = dict(PAGES[locale])
+    data["alternates"] = "".join(
+        f'<link rel="alternate" hreflang="{page["language"]}" href="{page["canonical"]}" />'
+        for page in PAGES.values()
+    )
+    steps = "".join(f'<li>{step}</li>' for step in data["example_steps"])
+    data["example"] = (
+        '<section class="card" id="saas-renewal-example" tabindex="-1" aria-labelledby="saas-renewal-title">'
+        f'<h2 id="saas-renewal-title">{data["example_title"]}</h2><ol>{steps}</ol></section>'
+    )
+    return TEMPLATE.substitute(data)
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check committed pages without writing")
+    args = parser.parse_args()
+    stale = []
+    for locale, page in PAGES.items():
+        path = ROOT / page["canonical"].rsplit("/", 1)[1]
+        content = render(locale)
+        if args.check:
+            if not path.exists() or path.read_text(encoding="utf-8") != content:
+                stale.append(path.name)
+        else:
+            path.write_text(content, encoding="utf-8")
+    if stale:
+        parser.exit(1, "Out of date: " + ", ".join(stale) + "\n")
+
+
+if __name__ == "__main__":
+    main()

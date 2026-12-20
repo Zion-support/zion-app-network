@@ -41,6 +41,7 @@ class Page(HTMLParser):
         self.alternates={}
         self.links=[]
         self.localized_links=[]
+        self.link_attributes=[]
         self.current_languages=[]
         self.language_fragment=None
         self.ids=[]
@@ -55,6 +56,7 @@ class Page(HTMLParser):
             self.lang=a.get('lang','')
         elif tag=='a' and a.get('href'):
             self.links.append(a['href'])
+            self.link_attributes.append(a)
             if a.get('lang') or a.get('hreflang'):
                 self.language_fragment=(tag,a,[])
         elif tag=='span' and a.get('aria-current')=='page' and a.get('lang'):
@@ -143,16 +145,13 @@ def verify(root:Path):
                                  if urlsplit(url).path.rstrip('/').endswith('/discovery')]
                 if discovery_links != [canonical, canonical+'#dq']:
                     errors.append(f'{filename}: use the canonical Discovery overview and its #dq questionnaire')
-            elif LANGS[i]=='pt-BR':
-                canonical=SITE+'/discovery/'
-                alias=SITE+localized_discovery(i)
+            else:
+                canonical=SITE+('/discovery/' if LANGS[i]=='pt-BR' else localized_discovery(i))
                 discovery_links=[url for url in (urljoin(expected,href) for href in page.links)
-                                 if url in {canonical, alias}]
-                want=3
-                if discovery_links != [canonical]*want:
-                    errors.append(f'{filename}: all {want} links must link directly to the canonical Discovery')
-            elif SITE+localized_discovery(i) not in absolute:
-                errors.append(f'{filename}: missing localized Discovery link')
+                                 if urlsplit(url).path.rstrip('/').endswith('/discovery')]
+                overview_count=2 if LANGS[i] in {'en','pt-BR'} else 1
+                if discovery_links != [canonical]*overview_count + [canonical+'#dq']:
+                    errors.append(f'{filename}: use {overview_count} canonical Discovery overview link(s) and one #dq action')
             if family=='ops':
                 catalog_paths={
                     f'{prefix}/{kind}/'
@@ -191,6 +190,34 @@ def verify(root:Path):
                                  if 'app-network-operations-reliability-2026' in urlsplit(href).path]
                     if returns != [(expected+'#'+OPERATIONS_EVIDENCE_ANCHOR,LANGS[i])] or len(all_returns)!=1:
                         errors.append(f'{path}: expected one same-language return to SLA and service evidence')
+                    lang=LANGS[i]
+                    prefix=catalog_prefix(lang)
+                    home='/zion-app-network/'+('' if not prefix else f'home-{prefix.lstrip("/")}.html')
+                    tool=prefix+'/roi-calc/'
+                    scoped_paths={'/zion-app-network/', tool} | {
+                        '/zion-app-network/home-'+catalog_prefix(loc).lstrip('/')+'.html'
+                        for loc in LANGS if catalog_prefix(loc)
+                    } | {catalog_prefix(loc)+'/roi-calc/' for loc in LANGS}
+                    expected_resources=[
+                        (tool, lang, ('data-diagnostic-cost-tool',)),
+                        (tool, lang, ('data-diagnostic-rework-cost',)),
+                        (home, lang, ('data-diagnostic-network',)),
+                        (home+'#operations-reliability-2026', lang, ('data-diagnostic-footer-network',)),
+                    ]
+                    resource_roles={role for _,_,roles in expected_resources for role in roles}
+                    actual_resources=[]
+                    for attrs in destination.link_attributes:
+                        roles=tuple(sorted(resource_roles.intersection(attrs)))
+                        if roles or urlsplit(attrs['href']).path in scoped_paths:
+                            actual_resources.append((attrs['href'],attrs.get('hreflang'),roles))
+                    if actual_resources!=expected_resources:
+                        errors.append(f'{path}: expected the exact same-language cost tool and App Network home routes '
+                                      'for the baseline, rework and footer links')
+                    broken={'/ops-diagnostic-sprint/','/Zion-support/zion-ops-diagnostic-sprint'}
+                    if any(urlsplit(href).path in broken for href in destination.links):
+                        errors.append(f'{path}: do not reintroduce the unavailable diagnostic app or source URL')
+                    if destination.links.count('#diagnostic-baseline-title')!=1:
+                        errors.append(f'{path}: expected one link to the on-page diagnostic baseline')
             if family=='ops' and LANGS[i] in OPERATIONS_NETWORK_LINKS:
                 locale,want=OPERATIONS_NETWORK_LINKS[LANGS[i]]
                 network_root=SITE+'/zion-app-network/'

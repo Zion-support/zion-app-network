@@ -85,6 +85,12 @@
               "linkLabel": "Review incident evidence"
             },
             {
+              "name": "Practice reliability decisions",
+              "description": "Try three fictional scenarios: compare sensor readings under the same load, check parts not flagged by inspection, and measure data loss after recovery.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026.html#operations-worked-examples",
+              "linkLabel": "Open the reliability examples"
+            },
+            {
               "name": "AI governance self-assessment",
               "href": "https://ziontechgroup.com/ai-governance-checklist/",
               "description": "Review ten self-reported controls and identify questions to discuss before a pilot. The count does not certify compliance.",
@@ -108,7 +114,12 @@
               "description": "Build a local planning scenario from supplier fees, labor, equipment, taxes, travel, freight and import costs. Compare markup and margin, then review the supporting evidence before a quotation.",
               "href": "https://ziontechgroup.com/quote-builder-ai/",
               "language": "en",
-              "source": "https://github.com/Zion-support/quote-builder-ai"
+              "source": "https://github.com/Zion-support/quote-builder-ai",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026.html#quote-cost-evidence-example",
+                "label": "See the example: unknown costs are not zero"
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Plan who can cover a shift",
@@ -155,6 +166,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase.html",
               "description": "Connect a communications problem to a resource and a reviewable next step.",
               "language": "en"
+            },
+            {
+              "name": "Hand over a delivery with evidence still pending",
+              "description": "A shipment was reported delivered, but the signed proof is missing. See how to pass the pending check to the next shift with an owner and a review time, without marking the delivery as verified.",
+              "href": "/zion-app-network/app/network-industry-planning.html#logistics-shift-handoff",
+              "language": "en",
+              "linkLabel": "Open the logistics shift-handoff example"
             }
           ]
         },
@@ -213,7 +231,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#report",
               "linkLabel": "Open the completion report",
               "description": "Record completed work, exceptions, test results and separate customer acceptance.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#partial-verification",
+                "label": "See the partial completion example"
+              }
             },
             {
               "name": "Record two tickets from one site visit",
@@ -221,6 +243,13 @@
               "description": "If one job is complete and another awaits a shutdown window, record each separately and give the open ticket a named owner.",
               "language": "en",
               "linkLabel": "Open the two-ticket example"
+            },
+            {
+              "name": "Field service practice",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-en.html",
+              "description": "Work through six fictional cases on access, evidence and when to escalate.",
+              "language": "en",
+              "linkLabel": "Try six field decisions"
             }
           ]
         },
@@ -426,6 +455,12 @@
               "linkLabel": "Conferir evidências do incidente"
             },
             {
+              "name": "Pratique decisões de confiabilidade",
+              "description": "Explore três cenários fictícios: compare leituras de sensores sob a mesma carga, confira peças não sinalizadas pela inspeção e meça a perda de dados após a recuperação.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026-pt-br.html#operations-worked-examples",
+              "linkLabel": "Abrir os exemplos de confiabilidade"
+            },
+            {
               "name": "Autoavaliação de governança de IA",
               "href": "https://ziontechgroup.com/pt/ai-governance-checklist/",
               "description": "Revise dez controles declarados e identifique perguntas para discutir antes de um piloto. A contagem não certifica conformidade.",
@@ -449,7 +484,12 @@
               "description": "Monte um cenário local com custos de fornecedor, mão de obra, equipamentos, impostos, deslocamento, frete e importação. Compare acréscimo sobre custo e margem e revise as evidências antes de uma cotação.",
               "href": "https://ziontechgroup.com/quote-builder-ai/pt/",
               "language": "pt",
-              "source": "https://github.com/Zion-support/quote-builder-ai"
+              "source": "https://github.com/Zion-support/quote-builder-ai",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-cost-evidence-example",
+                "label": "Ver exemplo: custo não confirmado não é zero"
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Planeje quem pode cobrir cada turno",
@@ -496,6 +536,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase-pt.html",
               "description": "Conecte um problema de comunicação a um recurso e a uma próxima etapa que possa ser revisada.",
               "language": "pt"
+            },
+            {
+              "name": "Passe ao próximo turno uma entrega com comprovante pendente",
+              "description": "A entrega foi informada, mas falta o comprovante assinado. Veja como indicar quem vai buscar o documento e quando conferir o retorno, sem marcar a entrega como verificada.",
+              "href": "/zion-app-network/app/network-industry-planning-pt-br.html#logistics-shift-handoff",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo de passagem de turno em logística"
             }
           ]
         },
@@ -554,7 +601,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "linkLabel": "Abrir o relatório de conclusão",
               "description": "Registre trabalho concluído, exceções, resultados dos testes e o aceite separado do cliente.",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#partial-verification",
+                "label": "Ver o exemplo de conclusão parcial"
+              }
             },
             {
               "name": "Registre dois chamados da mesma visita",
@@ -562,6 +613,13 @@
               "description": "Se uma tarefa terminou e a outra aguarda janela de desligamento, registre cada situação no chamado correspondente e indique o responsável pela pendência.",
               "language": "pt",
               "linkLabel": "Abrir o exemplo de dois chamados"
+            },
+            {
+              "name": "Simulador de atendimento em campo",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-pt.html",
+              "description": "Pratique decisões sobre acesso, evidências e quando escalar em seis casos fictícios.",
+              "language": "pt",
+              "linkLabel": "Praticar seis decisões de campo"
             }
           ]
         },
@@ -766,6 +824,12 @@
               "linkLabel": "Revisar las evidencias del incidente"
             },
             {
+              "name": "Practica decisiones de fiabilidad",
+              "description": "Explora tres casos ficticios: compara lecturas de sensores con la misma carga, revisa piezas no señaladas en la inspección y mide la pérdida de datos tras la recuperación.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026-es.html#operations-worked-examples",
+              "linkLabel": "Abrir los ejemplos de fiabilidad"
+            },
+            {
               "name": "Autoevaluación de gobernanza de IA",
               "href": "https://ziontechgroup.com/es/ai-governance-checklist/",
               "description": "Revise diez controles declarados e identifique preguntas para discutir antes de un piloto. El recuento no certifica el cumplimiento normativo.",
@@ -789,7 +853,12 @@
               "description": "Prepare un escenario local con costes de proveedor, mano de obra, equipos, impuestos, desplazamiento, transporte e importación. Compare recargo sobre coste y margen y revise las evidencias antes de cotizar.",
               "href": "https://ziontechgroup.com/quote-builder-ai/es/",
               "language": "es",
-              "source": "https://github.com/Zion-support/quote-builder-ai"
+              "source": "https://github.com/Zion-support/quote-builder-ai",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-cost-evidence-example",
+                "label": "Ver el ejemplo: un coste no confirmado no es cero"
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Planifique quién puede cubrir cada turno",
@@ -836,6 +905,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase-es.html",
               "description": "Conecte un problema de comunicación con un recurso y un siguiente paso que pueda revisar.",
               "language": "es"
+            },
+            {
+              "name": "Entrega al siguiente turno un envío con el justificante pendiente",
+              "description": "Se informó de la entrega, pero falta el justificante firmado. Mira cómo dejar la comprobación pendiente con un responsable y una hora de revisión, sin marcar la entrega como verificada.",
+              "href": "/zion-app-network/app/network-industry-planning-es.html#logistics-shift-handoff",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo de relevo de turno en logística"
             }
           ]
         },
@@ -894,7 +970,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "linkLabel": "Abrir el informe de finalización",
               "description": "Registre trabajo completado, excepciones, resultados de pruebas y aceptación separada del cliente.",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#partial-verification",
+                "label": "Ver el ejemplo de avance parcial"
+              }
             },
             {
               "name": "Registre dos incidencias de una misma visita",
@@ -902,6 +982,13 @@
               "description": "Si un trabajo ha terminado y otro espera una ventana de apagado, registre los estados por separado e identifique a la persona responsable de lo pendiente.",
               "language": "es",
               "linkLabel": "Abrir el ejemplo de dos incidencias"
+            },
+            {
+              "name": "Simulador de visitas técnicas",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-es.html",
+              "description": "Practique decisiones sobre acceso, evidencias y cuándo escalar en seis casos ficticios.",
+              "language": "es",
+              "linkLabel": "Practicar seis decisiones de campo"
             }
           ]
         },
@@ -1106,6 +1193,12 @@
               "linkLabel": "Examiner les preuves de l’incident"
             },
             {
+              "name": "Entraînez-vous à prendre des décisions de fiabilité",
+              "description": "Explorez trois cas fictifs : comparez des relevés de capteurs à charge identique, vérifiez les pièces non signalées par l’inspection et mesurez la perte de données après le rétablissement.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026-fr.html#operations-worked-examples",
+              "linkLabel": "Ouvrir les exemples de fiabilité"
+            },
+            {
               "name": "Autoévaluation de gouvernance IA",
               "href": "https://ziontechgroup.com/fr/ai-governance-checklist/",
               "description": "Examinez dix contrôles déclarés et repérez les questions à discuter avant un pilote. Le décompte ne certifie pas la conformité.",
@@ -1129,7 +1222,12 @@
               "description": "Préparez un scénario local avec les coûts du fournisseur, de main-d’œuvre, de matériel, de taxes, de déplacement, de transport et d’importation. Comparez majoration et marge, puis examinez les justificatifs avant un devis.",
               "href": "https://ziontechgroup.com/quote-builder-ai/fr/",
               "language": "fr",
-              "source": "https://github.com/Zion-support/quote-builder-ai"
+              "source": "https://github.com/Zion-support/quote-builder-ai",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-cost-evidence-example",
+                "label": "Voir l’exemple : un coût non confirmé n’est pas nul"
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Identifier qui peut assurer chaque créneau",
@@ -1176,6 +1274,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase-fr.html",
               "description": "Reliez un problème de communication à une ressource et à une prochaine étape vérifiable.",
               "language": "fr"
+            },
+            {
+              "name": "Transmettre à l’équipe suivante une livraison dont le justificatif manque",
+              "description": "La livraison est signalée, mais le justificatif signé manque. Voyez comment désigner un responsable et fixer une heure de vérification sans marquer la livraison comme vérifiée.",
+              "href": "/zion-app-network/app/network-industry-planning-fr.html#logistics-shift-handoff",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de passage de relais en logistique"
             }
           ]
         },
@@ -1234,7 +1339,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "linkLabel": "Ouvrir le compte rendu de réalisation",
               "description": "Consignez travaux réalisés, exceptions, résultats des tests et acceptation distincte du client.",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#partial-verification",
+                "label": "Voir l’exemple de réalisation partielle"
+              }
             },
             {
               "name": "Consigner deux interventions réalisées lors d’une visite",
@@ -1242,6 +1351,13 @@
               "description": "Si un travail est terminé et qu’un autre attend un créneau d’arrêt, consignez chaque état dans son dossier et nommez un responsable pour le point en attente.",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple de deux interventions"
+            },
+            {
+              "name": "Simulateur d’interventions sur le terrain",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-fr.html",
+              "description": "Entraînez-vous à décider des accès, des preuves à recueillir et des situations à faire remonter dans six cas fictifs.",
+              "language": "fr",
+              "linkLabel": "Tester six décisions sur le terrain"
             }
           ]
         },
@@ -1446,6 +1562,12 @@
               "linkLabel": "Vorfallnachweise prüfen"
             },
             {
+              "name": "Entscheidungen zur Zuverlässigkeit üben",
+              "description": "Erkunden Sie drei fiktive Fälle: Sensordaten bei gleicher Last vergleichen, nicht markierte Teile nachprüfen und den Datenverlust nach der Wiederherstellung messen.",
+              "href": "/zion-app-network/app-network-operations-reliability-2026-de.html#operations-worked-examples",
+              "linkLabel": "Beispiele zur Zuverlässigkeit öffnen"
+            },
+            {
               "name": "KI-Governance-Selbsteinschätzung",
               "href": "https://ziontechgroup.com/de/ai-governance-checklist/",
               "description": "Prüfen Sie zehn selbst angegebene Kontrollen und sammeln Sie offene Fragen vor einem Piloten. Die Anzahl bestätigt keine Regelkonformität.",
@@ -1469,7 +1591,12 @@
               "description": "Erstellen Sie ein lokales Szenario aus Lieferanten-, Arbeits-, Geräte-, Steuer-, Reise-, Fracht- und Importkosten. Vergleichen Sie Kostenaufschlag und Marge und prüfen Sie die Nachweise vor einem Angebot.",
               "href": "https://ziontechgroup.com/quote-builder-ai/de/",
               "language": "de",
-              "source": "https://github.com/Zion-support/quote-builder-ai"
+              "source": "https://github.com/Zion-support/quote-builder-ai",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-cost-evidence-example",
+                "label": "Beispiel ansehen: Unbestätigte Kosten sind nicht null"
+              },
+              "anchorId": "service-cost-planner-card"
             },
             {
               "name": "Planen, wer eine Schicht abdecken kann",
@@ -1516,6 +1643,13 @@
               "href": "https://ziontechgroup.com/apps/discovery-showcase-de.html",
               "description": "Verbinden Sie eine Kommunikationsaufgabe mit einer Ressource und einem überprüfbaren nächsten Schritt.",
               "language": "de"
+            },
+            {
+              "name": "Eine gemeldete Lieferung ohne Nachweis an die nächste Schicht übergeben",
+              "description": "Die Lieferung wurde gemeldet, aber der unterschriebene Beleg fehlt. Legen Sie Zuständigkeit und Prüftermin fest, ohne die Lieferung als bestätigt zu markieren.",
+              "href": "/zion-app-network/app/network-industry-planning-de.html#logistics-shift-handoff",
+              "language": "de",
+              "linkLabel": "Beispiel zur Schichtübergabe in der Logistik öffnen"
             }
           ]
         },
@@ -1574,7 +1708,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "linkLabel": "Abschlussbericht öffnen",
               "description": "Erfassen Sie erledigte Arbeiten, Ausnahmen, Testergebnisse und die getrennte Kundenabnahme.",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#partial-verification",
+                "label": "Beispiel für teilweise erledigte Arbeiten ansehen"
+              }
             },
             {
               "name": "Zwei Aufträge aus einem Vor-Ort-Termin erfassen",
@@ -1582,6 +1720,13 @@
               "description": "Ist ein Auftrag abgeschlossen und wartet der andere auf ein Abschaltfenster, dokumentieren Sie beide Zustände getrennt und benennen Sie eine zuständige Person für den offenen Auftrag.",
               "language": "de",
               "linkLabel": "Beispiel mit zwei Aufträgen öffnen"
+            },
+            {
+              "name": "Übung für Vor-Ort-Einsätze",
+              "href": "https://ziontechgroup.com/zion-app-network/practice/field-de.html",
+              "description": "Üben Sie anhand von sechs fiktiven Fällen, wie Sie über Zugang, Nachweise und Eskalation entscheiden.",
+              "language": "de",
+              "linkLabel": "Sechs Entscheidungen für Vor-Ort-Einsätze üben"
             }
           ]
         },

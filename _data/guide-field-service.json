@@ -67,6 +67,33 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html#prepare-quote",
               "language": "en",
               "linkLabel": "Open the quote preparation section"
+            },
+            {
+              "name": "Recheck the visit window when parts arrive late",
+              "description": "Compare the time remaining before access closes with the full duration of the work. If the work no longer fits, record the shortfall and request a new window instead of treating the original visit as confirmed.",
+              "href": "/zion-app-network/cases-en.html#window",
+              "linkLabel": "Open the delayed spare part example",
+              "language": "en"
+            },
+            {
+              "name": "Check equipment availability before setting a visit date",
+              "description": "If equipment will not be ready on time, compare the time needed for repair with the delivery and return dates for a rental. Consider purchase only for a confirmed ongoing need.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-availability-example",
+              "linkLabel": "Open the repair, rental and purchase example",
+              "language": "en"
+            },
+            {
+              "name": "Confirm the calibration evidence for each instrument",
+              "description": "Fictional example: gauges A07 and B14 are the same model. The request specifies a calibration certificate from a laboratory accredited for the requested scope for A07 only. For B14, ask in writing which certificate is required and keep that item pending. The responsible technician must review the written requirement and the laboratory’s accredited scope before approving the quote details.",
+              "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+              "linkLabel": "Open the written request for missing evidence"
+            },
+            {
+              "name": "Define the request before handing it off",
+              "description": "Use a fictional switch replacement to see what to do when the scope and label identify different devices. Keep the request pending until the responsible person confirms the asset.",
+              "href": "/zion-app-network/form-builder-planning-guide.html#request-to-completion",
+              "language": "en",
+              "linkLabel": "Open the Form Builder request example"
             }
           ]
         },
@@ -90,8 +117,9 @@
             {
               "name": "3. Service Completion Pack",
               "description": "Static, copyable report template for your approved service thread or reporting system. Record technician findings and client acceptance separately; the page does not submit a report.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html",
-              "language": "en"
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#report",
+              "language": "en",
+              "linkLabel": "Open the copyable report template"
             },
             {
               "name": "If field evidence is missing",
@@ -222,10 +250,11 @@
               "linkLabel": "Open the industry planning guide"
             },
             {
-              "name": "Industry suites showcase",
+              "name": "Industries and business functions",
               "description": "Explore the existing industry collections and choose a relevant planning reference.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en"
+              "href": "/zion-app-network/read/en/guide-industry-suites-showcase.html#projects",
+              "language": "en",
+              "linkLabel": "Browse the industry collection"
             },
             {
               "name": "Zion Agents",
@@ -338,6 +367,33 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#prepare-quote",
               "language": "pt",
               "linkLabel": "Abrir a seção de preparação da cotação"
+            },
+            {
+              "name": "Reavalie a janela da visita se a peça atrasar",
+              "description": "Compare o tempo restante até o fechamento do local com a duração total do serviço. Se o trabalho não couber na janela, registre quanto tempo falta e solicite uma nova janela, sem dar a visita original por confirmada.",
+              "href": "/zion-app-network/cases-pt.html#window",
+              "linkLabel": "Abrir o exemplo de atraso de peça",
+              "language": "pt"
+            },
+            {
+              "name": "Confira a disponibilidade do equipamento antes de definir a visita",
+              "description": "Se o equipamento não estiver pronto a tempo, compare o prazo do reparo com as datas de entrega e devolução de uma locação. Considere a compra só se a necessidade contínua estiver confirmada.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
+              "linkLabel": "Abrir o exemplo de reparo, locação e compra",
+              "language": "pt"
+            },
+            {
+              "name": "Confirme a evidência de calibração de cada instrumento",
+              "description": "Exemplo fictício: os manômetros A07 e B14 são do mesmo modelo. O pedido exige, só para o A07, um certificado de calibração emitido por um laboratório acreditado para o escopo solicitado. Para o B14, pergunte por escrito qual certificado é necessário e mantenha o item pendente. O responsável técnico deve conferir o requisito escrito e o escopo da acreditação do laboratório antes de aprovar as informações da cotação.",
+              "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+              "linkLabel": "Abra o modelo de pedido de evidência por escrito"
+            },
+            {
+              "name": "Defina a solicitação antes de encaminhá-la",
+              "description": "Veja, em uma troca fictícia de switch, o que fazer quando o escopo e a etiqueta indicam equipamentos diferentes. Mantenha o pedido pendente até que o responsável confirme o equipamento.",
+              "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#request-to-completion",
+              "language": "pt",
+              "linkLabel": "Abra o exemplo de solicitação no Form Builder"
             }
           ]
         },
@@ -361,8 +417,9 @@
             {
               "name": "3. Registro de Conclusão de Serviço",
               "description": "Modelo estático e copiável para a thread de serviço ou sistema de registro autorizado. Separe o relato do técnico do aceite do cliente; a página não envia um relatório.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html",
-              "language": "pt"
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "language": "pt",
+              "linkLabel": "Abrir o modelo copiável do relatório"
             },
             {
               "name": "Se faltarem evidências da visita",
@@ -493,11 +550,11 @@
               "linkLabel": "Abrir o guia de planejamento por setor"
             },
             {
-              "name": "Mostra de soluções por setor",
+              "name": "Setores e áreas de negócio",
               "description": "Explore as coleções existentes por setor e escolha uma referência de planejamento pertinente.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en",
-              "linkLabel": "Abrir a mostra de soluções por setor (em inglês)"
+              "href": "/zion-app-network/read/pt/guide-industry-suites-showcase.html#projects",
+              "language": "pt",
+              "linkLabel": "Explorar a coleção por setor"
             },
             {
               "name": "Zion Agents",
@@ -609,6 +666,33 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html#prepare-quote",
               "language": "es",
               "linkLabel": "Abrir la sección de preparación de la cotización"
+            },
+            {
+              "name": "Revise el horario de la visita si el repuesto se retrasa",
+              "description": "Compare el tiempo hasta el cierre del sitio con la duración total del trabajo. Si el servicio ya no cabe, indique cuánto tiempo falta y solicite otro horario sin dar por confirmada la visita original.",
+              "href": "/zion-app-network/cases-es.html#window",
+              "linkLabel": "Abrir el ejemplo del repuesto retrasado",
+              "language": "es"
+            },
+            {
+              "name": "Compruebe la disponibilidad del equipo antes de fijar la visita",
+              "description": "Si el equipo no va a estar listo a tiempo, compare el plazo de reparación con las fechas de entrega y devolución de un alquiler. Considere la compra solo si se ha confirmado una necesidad continua.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-availability-example",
+              "linkLabel": "Abrir el ejemplo de reparación, alquiler y compra",
+              "language": "es"
+            },
+            {
+              "name": "Confirme la evidencia de calibración de cada instrumento",
+              "description": "Ejemplo ficticio: los manómetros A07 y B14 son del mismo modelo. Solo para A07, la solicitud exige un certificado de calibración emitido por un laboratorio acreditado para el alcance solicitado. Para B14, pregunte por escrito qué certificado se requiere y deje el punto pendiente. El responsable técnico debe revisar el requisito escrito y el alcance de la acreditación del laboratorio antes de aprobar los detalles de la cotización.",
+              "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+              "linkLabel": "Abra el modelo de solicitud escrita de evidencia"
+            },
+            {
+              "name": "Defina la solicitud antes de derivarla",
+              "description": "Un ejemplo ficticio de sustitución de un switch muestra qué hacer si el alcance y la etiqueta indican equipos distintos. Mantenga la solicitud pendiente hasta que la persona responsable confirme el equipo.",
+              "href": "/zion-app-network/form-builder-planning-guide-es.html#request-to-completion",
+              "language": "es",
+              "linkLabel": "Abra el ejemplo de solicitud en Form Builder"
             }
           ]
         },
@@ -632,8 +716,9 @@
             {
               "name": "3. Registro de Cierre del Servicio",
               "description": "Plantilla estática que puede copiarse en el hilo de servicio o sistema autorizado. Separe el informe del técnico de la aceptación del cliente; la página no envía informes.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html",
-              "language": "es"
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "language": "es",
+              "linkLabel": "Abrir la plantilla de informe para copiar"
             },
             {
               "name": "Si faltan evidencias de la visita",
@@ -764,11 +849,11 @@
               "linkLabel": "Abra la guía de planificación por sector"
             },
             {
-              "name": "Muestra de soluciones por sector",
+              "name": "Sectores y áreas de negocio",
               "description": "Explore las colecciones sectoriales existentes y elija una referencia de planificación pertinente.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en",
-              "linkLabel": "Abrir la muestra de soluciones por sector (en inglés)"
+              "href": "/zion-app-network/read/es/guide-industry-suites-showcase.html#projects",
+              "language": "es",
+              "linkLabel": "Explorar la colección por sectores"
             },
             {
               "name": "Zion Agents",
@@ -880,6 +965,33 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html#prepare-quote",
               "language": "fr",
               "linkLabel": "Ouvrir la section de préparation du devis"
+            },
+            {
+              "name": "Revoir le créneau si la pièce de rechange arrive en retard",
+              "description": "Comparez le temps restant avant la fermeture du site à la durée totale de l’intervention. Si le créneau ne suffit plus, consignez le temps manquant et demandez un autre créneau sans considérer la visite initiale comme confirmée.",
+              "href": "/zion-app-network/cases-fr.html#window",
+              "linkLabel": "Ouvrir l’exemple du retard d’une pièce",
+              "language": "fr"
+            },
+            {
+              "name": "Vérifier la disponibilité du matériel avant de fixer l’intervention",
+              "description": "Si le matériel ne sera pas prêt à temps, comparez le délai de réparation aux dates de livraison et de retour d’une location. N’envisagez l’achat que si un besoin durable est confirmé.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-availability-example",
+              "linkLabel": "Ouvrir l’exemple de réparation, de location et d’achat",
+              "language": "fr"
+            },
+            {
+              "name": "Confirmer la preuve d’étalonnage pour chaque instrument",
+              "description": "Exemple fictif : les manomètres A07 et B14 sont du même modèle. Pour A07 uniquement, la demande exige un certificat d’étalonnage délivré par un laboratoire accrédité pour le périmètre demandé. Pour B14, demandez par écrit quel certificat est requis et laissez ce point en suspens. Le responsable technique doit vérifier l’exigence écrite et le périmètre de l’accréditation du laboratoire avant de valider les éléments du devis.",
+              "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+              "linkLabel": "Ouvrir le modèle de demande écrite des preuves manquantes"
+            },
+            {
+              "name": "Préciser la demande avant de la transmettre",
+              "description": "Un exemple fictif de remplacement d’un commutateur montre quoi faire si le périmètre et l’étiquette désignent des appareils différents. Laissez la demande en attente jusqu’à la confirmation de l’équipement par la personne responsable.",
+              "href": "/zion-app-network/form-builder-planning-guide-fr.html#request-to-completion",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple de demande dans Form Builder"
             }
           ]
         },
@@ -903,8 +1015,9 @@
             {
               "name": "3. Dossier de Clôture d’Intervention",
               "description": "Modèle statique à copier dans le fil de service ou le système autorisé. Séparez le compte rendu du technicien de l’acceptation du client ; la page n’envoie aucun rapport.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html",
-              "language": "fr"
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "language": "fr",
+              "linkLabel": "Ouvrir le modèle de compte rendu à copier"
             },
             {
               "name": "S’il manque des éléments de preuve après l’intervention",
@@ -1035,11 +1148,11 @@
               "linkLabel": "Ouvrir le guide de planification par secteur"
             },
             {
-              "name": "Présentation des solutions sectorielles",
+              "name": "Secteurs et fonctions de l’entreprise",
               "description": "Explorez les collections sectorielles existantes et choisissez une référence de préparation pertinente.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en",
-              "linkLabel": "Ouvrir la présentation des solutions sectorielles (en anglais)"
+              "href": "/zion-app-network/read/fr/guide-industry-suites-showcase.html#projects",
+              "language": "fr",
+              "linkLabel": "Parcourir la collection sectorielle"
             },
             {
               "name": "Zion Agents",
@@ -1151,6 +1264,33 @@
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html#prepare-quote",
               "language": "de",
               "linkLabel": "Abschnitt zur Angebotsvorbereitung öffnen"
+            },
+            {
+              "name": "Einsatzfenster bei verspätetem Ersatzteil neu prüfen",
+              "description": "Vergleichen Sie die verbleibende Zutrittszeit mit der gesamten Arbeitsdauer. Reicht die Zeit nicht aus, notieren Sie die fehlenden Minuten und fragen Sie nach einem neuen Zeitfenster, statt den ursprünglichen Termin als bestätigt anzusehen.",
+              "href": "/zion-app-network/cases-de.html#window",
+              "linkLabel": "Beispiel zum verspäteten Ersatzteil öffnen",
+              "language": "de"
+            },
+            {
+              "name": "Geräteverfügbarkeit vor der Terminplanung prüfen",
+              "description": "Wenn das Gerät nicht rechtzeitig bereitsteht, vergleichen Sie die Reparaturdauer mit Liefer- und Rückgabetermin einer Miete. Ziehen Sie einen Kauf nur bei bestätigtem dauerhaftem Bedarf in Betracht.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
+              "linkLabel": "Beispiel zu Reparatur, Miete und Kauf öffnen",
+              "language": "de"
+            },
+            {
+              "name": "Den Kalibriernachweis für jedes Messgerät klären",
+              "description": "Fiktives Beispiel: Die Manometer A07 und B14 sind baugleich. Nur für A07 verlangt die Anfrage einen Kalibrierschein von einem Labor, das für den geforderten Umfang akkreditiert ist. Fragen Sie für B14 schriftlich nach dem benötigten Nachweis und lassen Sie den Punkt offen. Die technisch verantwortliche Person muss die schriftliche Anforderung und den Akkreditierungsumfang des Labors prüfen, bevor sie die Angebotsangaben freigibt.",
+              "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+              "linkLabel": "Vorlage für eine schriftliche Anforderung fehlender Nachweise öffnen"
+            },
+            {
+              "name": "Die Anfrage vor der Übergabe präzisieren",
+              "description": "Ein fiktiver Switch-Tausch zeigt, was zu tun ist, wenn Arbeitsumfang und Geräteetikett unterschiedliche Geräte nennen. Lassen Sie die Anfrage offen, bis die zuständige Person das Gerät bestätigt.",
+              "href": "/zion-app-network/form-builder-planning-guide-de.html#request-to-completion",
+              "language": "de",
+              "linkLabel": "Beispielanfrage im Form Builder öffnen"
             }
           ]
         },
@@ -1174,8 +1314,9 @@
             {
               "name": "3. Dokumentation des Serviceabschlusses",
               "description": "Statische, kopierbare Berichtsvorlage für den genehmigten Serviceverlauf oder das Berichtssystem. Trennen Sie Technikerbericht und Kundenabnahme; die Seite versendet keinen Bericht.",
-              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html",
-              "language": "de"
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "language": "de",
+              "linkLabel": "Kopierbare Berichtsvorlage öffnen"
             },
             {
               "name": "Wenn Nachweise vom Vor-Ort-Einsatz fehlen",
@@ -1306,11 +1447,11 @@
               "linkLabel": "Planungsleitfaden nach Branche öffnen"
             },
             {
-              "name": "Übersicht der Branchenlösungen",
+              "name": "Branchen und Geschäftsbereiche",
               "description": "Entdecken Sie bestehende Branchensammlungen und wählen Sie eine passende Planungsreferenz.",
-              "href": "https://ziontechgroup.com/zion-app-network/app/network-industry-suites-showcase.html",
-              "language": "en",
-              "linkLabel": "Übersicht der Branchenlösungen öffnen (auf Englisch)"
+              "href": "/zion-app-network/read/de/guide-industry-suites-showcase.html#projects",
+              "language": "de",
+              "linkLabel": "Die Branchensammlung durchsuchen"
             },
             {
               "name": "Zion Agents",

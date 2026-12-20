@@ -39,7 +39,7 @@ output{margin-left:auto;font-weight:700;color:var(--accent)}
 .move .self{width:44px;font-size:1.2rem;color:var(--accent);justify-content:center}
 .back{position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));right:1rem;font-size:.93rem;padding:.65rem 1rem;background:#102e45;border:1px solid #548da1;border-radius:2rem;box-shadow:0 3px 14px #020617aa}
 footer{padding-bottom:5rem}
-summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#search:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:760px){
  main{display:flex;flex-direction:column}
  .finder-head{display:contents}

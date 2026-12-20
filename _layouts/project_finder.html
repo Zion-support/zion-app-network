@@ -15,8 +15,8 @@
 {% for pair in site.data.guide-ui %}<link rel="alternate" hreflang="{{ pair[1].lang }}" href="{{ root }}projects-{{ pair[0] }}.html">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ root }}projects-en.html">
 <link rel="stylesheet" href="{{ base }}assets/network-guides.css">
-<link rel="stylesheet" href="{{ base }}assets/project-finder.css">
-<script defer src="{{ base }}assets/project-finder.js"></script>
+<link rel="stylesheet" href="{{ base }}assets/project-finder.css?v=search-focus-1">
+<script defer src="{{ base }}assets/project-finder.js?v=finder-standalone-navigation"></script>
 </head><body>
 <a class="skip" href="#main">{{ ui.skip | escape }}</a>
 <header>
@@ -32,15 +32,19 @@
 <main class="wrap" id="main" tabindex="-1">
 <div class="finder-head">
 <div><h1>{{ copy.title | escape }}</h1><p class="lead">{{ copy.intro | escape }}</p>
-<a class="case-index" href="{{ base }}cases-{{ code }}.html">{{ site.data.project_briefs.ui[code].paths | escape }} →</a></div>
+<a class="case-index" href="{{ base }}cases-{{ code }}.html">{{ site.data.project_briefs.ui[code].paths | escape }} →</a>
+{% assign guide_section_id = 'translated-collections-' | append: code %}
+{% assign guide_section = site.data.guide-catalog-navigation.locales[code].sections | where: 'id', guide_section_id | first %}
+{% assign guide_suffix = code | prepend: '-' %}{% if code == 'en' %}{% assign guide_suffix = '' %}{% elsif code == 'pt' %}{% assign guide_suffix = '-pt-br' %}{% endif %}
+<p><a class="case-index" href="{{ base }}catalog-navigation{{ guide_suffix }}.html#{{ guide_section_id }}" hreflang="{{ ui.lang }}">{{ guide_section.title | escape }} →</a></p></div>
 <aside aria-labelledby="examples"><h2 id="examples">{{ copy.cases | escape }}</h2>
 {% for story in copy.cards %}{% assign path = site.data.finder_copy.paths[forloop.index0] %}
-<details id="case-{{ forloop.index }}"><summary>{{ story[0] | escape }}</summary>
+<details><summary id="case-{{ forloop.index }}" tabindex="0">{{ story[0] | escape }}</summary>
 <p>{{ story[1] | escape }}</p><ol>
 {% for id in path %}{% assign idx = forloop.index | plus: 1 %}
 <li><a href="{% unless code == 'en' and projects[id].root %}/{{ code }}{% endunless %}/{{ id }}/#task-example">{{ story[idx] | escape }}</a></li>
 {% endfor %}</ol></details>{% endfor %}</aside></div>
-<div id="search" hidden role="search">
+<div id="search" hidden role="search" aria-label="{{ copy.title | escape }}" tabindex="-1">
 <label for="find">{{ copy.find | escape }}</label>
 <div class="query"><input id="find" type="search" maxlength="120" autocomplete="off" placeholder="{{ copy.hint | escape }}" aria-controls="projects">
 <button type="button">{{ copy.clear | escape }}</button></div>
@@ -53,10 +57,16 @@
 </div>
 <p class="note">{{ copy.notice | escape }}</p>
 <section id="projects" aria-label="{{ copy.count | escape }}">
-{% for pair in projects %}{% if forloop.last %}{% assign previous_slug = pair[0] %}{% endif %}{% endfor %}
+{% for pair in projects %}{% unless pair[1].direct %}{% assign previous_slug = pair[0] %}{% endunless %}{% endfor %}
 {% for pair in projects %}
 {%- assign slug = pair[0] -%}{%- assign item = pair[1] -%}
-{%- if item.names -%}
+{%- assign standalone = nil -%}
+{%- if item.direct -%}
+{%- assign dest = item.direct[code] -%}
+{%- assign title = dest.name -%}{%- assign lang = dest.lang -%}{%- assign url = dest.url -%}
+{%- assign original = '' -%}
+{%- elsif item.names -%}
+{%- assign standalone = item.standalone[code] -%}
 {%- assign title = item.names[code] -%}{%- assign lang = page.lang -%}
 {%- capture url -%}{% unless code == 'en' and item.root %}/{{ code }}{% endunless %}/{{ slug }}/{%- endcapture -%}
 {%- assign original = '' -%}
@@ -67,6 +77,8 @@
 {%- assign collection = groups[group_index] -%}
 {%- assign source = collection.projects[project_index] -%}
 {%- assign dest = source[code] | default: source.base -%}
+{%- assign standalone = dest.standalone -%}
+{%- unless standalone -%}{%- assign standalone = item.standalone[code] -%}{%- endunless -%}
 {%- assign lang = dest.lang -%}{%- assign url = dest.url -%}
 {%- assign name = site.data.project_topics[url][code] -%}
 {%- assign title = name | default: dest.name -%}
@@ -76,14 +88,19 @@
 <div class="item"><h2><a href="{{ url | escape }}" hreflang="{{ lang }}">{{ title | escape }}</a></h2>
 <span class="tag" lang="{{ lang }}">{{ lang | split: '-' | first | upcase }}</span></div>
 {% if original != '' %}<span class="original" lang="{{ lang }}">{{ original | escape }}</span>{% endif %}
+{% assign search_label = site.data.project_search_labels[slug][code] %}
+{% if search_label %}<span class="original" lang="{{ page.lang }}">{{ search_label | escape }}</span>{% endif %}
 <div class="context">
-{% if url contains '/zion-app-network/lab/' %}<a class="sample scenario" href="{{ url }}#task-example">{{ copy.scenarios | escape }}</a>
+{% if url contains '/zion-app-network/lab/' %}<a class="sample scenario" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>
 {% elsif item.names or item.example or url contains '/zion-app-network/brief/' %}<a class="sample" href="{{ url }}#task-example">{{ copy.sample | escape }}</a>{% endif %}
 {% for idx in item.groups %}{% assign group = groups[idx] %}<a href="{{ base }}collections-{{ code }}.html#{{ group.id }}">{{ group.titles[code] | escape }}</a>{% endfor %}
+{%- if standalone.url and standalone.lang == page.lang %}
+<a class="standalone-guide" href="{{ standalone.url | escape }}" hreflang="{{ standalone.lang | escape }}">{{ standalone.name | escape }}</a>
+{%- endif %}
 </div>
-<div class="move"><a class="previous" href="#p-{{ previous_slug }}">← {{ copy.previous | escape }}</a>
+{% assign row_previous = item.previous %}{% unless item.direct %}{% assign row_previous = previous_slug %}{% endunless %}<div class="move">{% if row_previous %}<a class="previous" href="#p-{{ row_previous }}">← {{ copy.previous | escape }}</a>{% endif %}
 <a class="self" href="#p-{{ slug }}" aria-label="{{ copy.link | escape }} · {{ title | escape }}">#</a>
-<a href="#p-{{ item.next }}" class="next">{{ copy.next | escape }} →</a></div></article>{% assign previous_slug = slug %}
+{% if item.next %}<a href="#p-{{ item.next }}" class="next">{{ copy.next | escape }} →</a>{% endif %}</div></article>{% assign previous_slug = slug %}
 {% endfor %}
 </section></main>
 <footer><div class="wrap"><a href="https://github.com/Zion-support/zion-app-network" hreflang="en">{{ ui.source | escape }}</a></div></footer>

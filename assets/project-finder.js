@@ -31,10 +31,14 @@
     }
     // A filtered next or previous link must never clear the search.
     const count = visible.length;
-    visible.forEach((row, i) => {
-      row.prev.hidden = row.next.hidden = count < 2;
+    // Direct standalone cards without a previous/next pair still count as results;
+    // keep the existing navigation ring among the visible navigable cards.
+    const navigable = visible.filter(row => row.prev && row.next);
+    const navigationCount = navigable.length;
+    navigable.forEach((row, i) => {
+      row.prev.hidden = row.next.hidden = navigationCount < 2;
       for (const [link, offset] of [[row.prev, -1], [row.next, 1]]) {
-        const hash = '#' + visible[(i + count + offset) % count].card.id;
+        const hash = '#' + navigable[(i + navigationCount + offset) % navigationCount].card.id;
         if (link.hash !== hash) link.hash = hash;
       }
     });
@@ -61,17 +65,28 @@
     term.value = '';
     briefs.checked = labs.checked = samples.checked = local.checked = false;
     filter();
+    showTarget(false);
   }
 
-  function showTarget() {
+  function showTarget(reveal = true) {
     const target = document.getElementById(location.hash.slice(1));
-    const selected = target && target.matches('#projects article, details');
-    if (selected && target.hidden) reset();
-    if (selected && target.matches('details')) target.open = true;
-    if (selected) target.scrollIntoView();
+    // A shared project may not satisfy the same filters in another language.
+    // Drop the incompatible anchor, not the filters the visitor selected.
+    if (target && target.matches('#projects article') && target.hidden) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+      if (reveal) form.scrollIntoView();
+    }
+    // Keep homepage shortcuts at the filter controls or the same worked example after a language change.
+    const story = target?.matches('.finder-head summary[id^="case-"]');
+    const selected = target && !target.hidden && (story || target.matches('#search, #projects article'));
+    if (reveal && selected) {
+      if (story) target.closest('details').open = true;
+      target.scrollIntoView();
+    }
     for (const link of document.querySelectorAll('.languages a')) {
       link.hash = selected ? target.id : '';
     }
+    return selected ? target : null;
   }
 
   const flags = new URLSearchParams(location.search);
@@ -81,6 +96,8 @@
     if (event.target === briefs && briefs.checked) labs.checked = false;
     if (event.target === labs && labs.checked) briefs.checked = false;
     filter();
+    // Updating a filter must not leave a hidden card selected or scroll away from the controls.
+    showTarget(false);
   });
   form.querySelector('button').addEventListener('click', () => { reset(); term.focus(); });
   const back = document.querySelector('.back');
@@ -93,14 +110,24 @@
   back.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    history.replaceState(null, '', location.pathname + location.search);
-    showTarget();
-    form.scrollIntoView();
-    term.focus({preventScroll: true});
+    const search = new URL(location.href);
+    search.hash = form.id;
+    history.replaceState(history.state, '', search);
+    followFragment();
   });
-  window.addEventListener('hashchange', showTarget);
+  function followFragment() {
+    const target = showTarget();
+    // Focus the search landmark, not the input: Tab enters the field without opening a touch keyboard.
+    if (target === form) form.focus({preventScroll: true});
+    // The native fragment is focusable at document load; focus it here on later hash changes as well.
+    else if (target?.matches('.finder-head summary[id^="case-"]')) {
+      target.focus({preventScroll: true});
+    }
+  }
+
+  window.addEventListener('hashchange', followFragment);
   window.addEventListener('pageshow', () => { filter(); showTarget(); });
   form.hidden = false;
   filter();
-  showTarget();
+  followFragment();
 })();

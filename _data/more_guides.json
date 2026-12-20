@@ -139,6 +139,102 @@
         },
         {
           "label": {
+            "en": "Fictional asset renewal example",
+            "pt": "Exemplo fictício de renovação de ativos",
+            "es": "Ejemplo ficticio de renovación de activos",
+            "fr": "Exemple fictif de renouvellement des actifs",
+            "de": "Fiktives Beispiel zur Erneuerung von IT-Assets"
+          },
+          "href": {
+            "en": "/it-asset-lifecycle-tracker/",
+            "pt": "/it-asset-lifecycle-tracker/pt/",
+            "es": "/it-asset-lifecycle-tracker/es/",
+            "fr": "/it-asset-lifecycle-tracker/fr/",
+            "de": "/it-asset-lifecycle-tracker/de/"
+          }
+        },
+        {
+          "label": {
+            "en": "Original dispatch planning guide",
+            "pt": "Guia original de planejamento de visitas técnicas",
+            "es": "Guía original para planificar visitas técnicas",
+            "fr": "Guide original de planification des interventions",
+            "de": "Originalleitfaden zur Planung von Technikeinsätzen"
+          },
+          "href": {
+            "en": "/smart-dispatch-optimizer/",
+            "pt": "/smart-dispatch-optimizer/index-pt-br.html",
+            "es": "/smart-dispatch-optimizer/index-es.html",
+            "fr": "/smart-dispatch-optimizer/index-fr.html",
+            "de": "/smart-dispatch-optimizer/index-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Fictional RMA case in the original guide",
+            "pt": "Exemplo fictício de devolução (RMA) no guia original",
+            "es": "Caso ficticio de devolución (RMA) en la guía original",
+            "fr": "Cas fictif de retour (RMA) dans le guide d’origine",
+            "de": "Fiktiver Rücksendefall (RMA) im Originalleitfaden"
+          },
+          "href": {
+            "en": "/zion-ai-rma-tracker/#rma-example",
+            "pt": "/zion-ai-rma-tracker/index-pt-br.html#rma-example",
+            "es": "/zion-ai-rma-tracker/index-es.html#rma-example",
+            "fr": "/zion-ai-rma-tracker/index-fr.html#rma-example",
+            "de": "/zion-ai-rma-tracker/index-de.html#rma-example"
+          }
+        },
+        {
+          "label": {
+            "en": "Replacement-part visit checklist",
+            "pt": "Checklist para visita de substituição de peça",
+            "es": "Lista de control para una visita de sustitución de pieza",
+            "fr": "Liste de contrôle pour une visite de remplacement de pièce",
+            "de": "Checkliste für den Austausch eines Ersatzteils"
+          },
+          "href": {
+            "en": "/zion-ai-site-survey-planner/#visit-checklist",
+            "pt": "/zion-ai-site-survey-planner/index-pt-br.html#visit-checklist",
+            "es": "/zion-ai-site-survey-planner/index-es.html#visit-checklist",
+            "fr": "/zion-ai-site-survey-planner/index-fr.html#visit-checklist",
+            "de": "/zion-ai-site-survey-planner/index-de.html#visit-checklist"
+          }
+        },
+        {
+          "label": {
+            "en": "Fictional supplier qualification example",
+            "pt": "Exemplo fictício de qualificação de fornecedores",
+            "es": "Ejemplo ficticio de cualificación de proveedores",
+            "fr": "Exemple fictif de qualification de fournisseurs",
+            "de": "Fiktives Beispiel zur Lieferantenqualifizierung"
+          },
+          "href": {
+            "en": "/vendor-onboarding-copilot/#onboarding-example",
+            "pt": "/vendor-onboarding-copilot/index-pt-br.html#onboarding-example",
+            "es": "/vendor-onboarding-copilot/index-es.html#onboarding-example",
+            "fr": "/vendor-onboarding-copilot/index-fr.html#onboarding-example",
+            "de": "/vendor-onboarding-copilot/index-de.html#onboarding-example"
+          }
+        },
+        {
+          "label": {
+            "en": "Guide to verifying a depot transfer (fictional example)",
+            "pt": "Guia para conferir transferências entre depósitos (exemplo fictício)",
+            "es": "Guía para verificar un traslado entre almacenes (ejemplo ficticio)",
+            "fr": "Guide de vérification des transferts entre dépôts (exemple fictif)",
+            "de": "Leitfaden zur Prüfung von Umlagerungen zwischen Lagern (fiktives Beispiel)"
+          },
+          "href": {
+            "en": "/depot-stock-balancer/transfer-readiness.html#transfer-example",
+            "pt": "/depot-stock-balancer/transfer-readiness-pt-br.html#transfer-example",
+            "es": "/depot-stock-balancer/transfer-readiness-es.html#transfer-example",
+            "fr": "/depot-stock-balancer/transfer-readiness-fr.html#transfer-example",
+            "de": "/depot-stock-balancer/transfer-readiness-de.html#transfer-example"
+          }
+        },
+        {
+          "label": {
             "en": "Power service readiness",
             "pt": "Preparação de atendimento de nobreak",
             "es": "Preparación del servicio de SAI",
@@ -151,6 +247,22 @@
             "es": "/zion-app-network/power-service-readiness-es.html",
             "fr": "/zion-app-network/power-service-readiness-fr.html",
             "de": "/zion-app-network/power-service-readiness-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Estimate weekly field workload",
+            "pt": "Estimar a carga semanal de atendimento",
+            "es": "Estimar la carga semanal de atención",
+            "fr": "Estimer la charge hebdomadaire des interventions",
+            "de": "Wöchentliche Einsatzauslastung schätzen"
+          },
+          "href": {
+            "en": "/dispatch-window-optimizer/",
+            "pt": "/dispatch-window-optimizer/index-pt-br.html",
+            "es": "/dispatch-window-optimizer/index-es.html",
+            "fr": "/dispatch-window-optimizer/index-fr.html",
+            "de": "/dispatch-window-optimizer/index-de.html"
           }
         }
       ]
@@ -275,6 +387,54 @@
             "fr": "/zion-app-network/app-network-sales-leadgen-2026-fr.html",
             "de": "/zion-app-network/app-network-sales-leadgen-2026-de.html"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional proposal review checklist",
+            "pt": "Lista fictícia de revisão de propostas",
+            "es": "Lista ficticia de revisión de propuestas",
+            "fr": "Liste de relecture d’une proposition fictive",
+            "de": "Checkliste zur Prüfung eines fiktiven Angebots"
+          },
+          "href": {
+            "en": "/proposal-builder-ai/",
+            "pt": "/proposal-builder-ai/pt/",
+            "es": "/proposal-builder-ai/es/",
+            "fr": "/proposal-builder-ai/fr/",
+            "de": "/proposal-builder-ai/de/"
+          }
+        },
+        {
+          "label": {
+            "en": "Original example: field ticket triage",
+            "pt": "Exemplo original de triagem de chamados de campo",
+            "es": "Ejemplo original de clasificación de incidencias de campo",
+            "fr": "Exemple original de tri des tickets terrain",
+            "de": "Originalbeispiel zur Sichtung von Außendienst-Tickets"
+          },
+          "href": {
+            "en": "/ticket-triage-ai/#triage-example",
+            "pt": "/ticket-triage-ai/index-pt-br.html#triage-example",
+            "es": "/ticket-triage-ai/index-es.html#triage-example",
+            "fr": "/ticket-triage-ai/index-fr.html#triage-example",
+            "de": "/ticket-triage-ai/index-de.html#triage-example"
+          }
+        },
+        {
+          "label": {
+            "en": "Illustrative workload calculator",
+            "pt": "Calculadora ilustrativa de carga de trabalho",
+            "es": "Calculadora ilustrativa de carga de trabajo",
+            "fr": "Calculateur illustratif de charge de travail",
+            "de": "Beispielrechner für die Arbeitslast"
+          },
+          "href": {
+            "en": "/sla-risk-forecaster/#workload-calculator",
+            "pt": "/sla-risk-forecaster/index-pt-br.html#workload-calculator",
+            "es": "/sla-risk-forecaster/index-es.html#workload-calculator",
+            "fr": "/sla-risk-forecaster/index-fr.html#workload-calculator",
+            "de": "/sla-risk-forecaster/index-de.html#workload-calculator"
+          }
         }
       ]
     },
@@ -398,6 +558,86 @@
             "fr": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#fr",
             "de": "/zion-app-network/CATALOG-BATCH91-REVIEW.html#de"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional staged-rollout evidence checklist",
+            "pt": "Checklist fictício de evidências para implantação gradual",
+            "es": "Lista ficticia de evidencias para un despliegue gradual",
+            "fr": "Liste fictive des preuves pour un déploiement progressif",
+            "de": "Fiktive Checkliste zur Nachweisprüfung bei schrittweiser Einführung"
+          },
+          "href": {
+            "en": "/deployment-guardian-ai/#rollout-example",
+            "pt": "/deployment-guardian-ai/index-pt-br.html#rollout-example",
+            "es": "/deployment-guardian-ai/index-es.html#rollout-example",
+            "fr": "/deployment-guardian-ai/index-fr.html#rollout-example",
+            "de": "/deployment-guardian-ai/index-de.html#rollout-example"
+          }
+        },
+        {
+          "label": {
+            "en": "RTO/RPO Disaster Recovery Planner",
+            "pt": "Planejador de recuperação de desastres (RTO/RPO)",
+            "es": "Planificador de recuperación ante desastres (RTO/RPO)",
+            "fr": "Planificateur de reprise après sinistre (RTO/RPO)",
+            "de": "Notfallwiederherstellung planen (RTO/RPO)"
+          },
+          "href": {
+            "en": "/rto-rpo-planner/#planner-title",
+            "pt": "/rto-rpo-planner/index-pt-br.html#planner-title",
+            "es": "/rto-rpo-planner/index-es.html#planner-title",
+            "fr": "/rto-rpo-planner/index-fr.html#planner-title",
+            "de": "/rto-rpo-planner/index-de.html#planner-title"
+          }
+        },
+        {
+          "label": {
+            "en": "Green Cloud Picker",
+            "pt": "Seletor de regiões de nuvem por emissões",
+            "es": "Selector de regiones de nube por emisiones",
+            "fr": "Sélecteur de régions cloud par émissions",
+            "de": "Cloud-Regionswahl nach Emissionen"
+          },
+          "href": {
+            "en": "/green-cloud-picker/",
+            "pt": "/green-cloud-picker/index-pt-br.html",
+            "es": "/green-cloud-picker/index-es.html",
+            "fr": "/green-cloud-picker/index-fr.html",
+            "de": "/green-cloud-picker/index-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Energy Usage Optimizer",
+            "pt": "Otimizador do consumo de energia",
+            "es": "Optimizador del consumo de energía",
+            "fr": "Optimiseur de consommation d’énergie",
+            "de": "Optimierer für den Energieverbrauch"
+          },
+          "href": {
+            "en": "/energy-usage-optimizer/#energy-title",
+            "pt": "/energy-usage-optimizer/index-pt-br.html#energy-title",
+            "es": "/energy-usage-optimizer/index-es.html#energy-title",
+            "fr": "/energy-usage-optimizer/index-fr.html#energy-title",
+            "de": "/energy-usage-optimizer/index-de.html#energy-title"
+          }
+        },
+        {
+          "label": {
+            "en": "Kubernetes CPU requests guide (fictional example)",
+            "pt": "Guia de solicitações de CPU no Kubernetes (exemplo fictício)",
+            "es": "Guía de solicitudes de CPU en Kubernetes (ejemplo ficticio)",
+            "fr": "Guide des demandes de CPU dans Kubernetes (exemple fictif)",
+            "de": "Leitfaden zu CPU-Anforderungen in Kubernetes (fiktives Beispiel)"
+          },
+          "href": {
+            "en": "/k8s-rightsizer-ai/cpu-requests.html#cpu-request-example",
+            "pt": "/k8s-rightsizer-ai/cpu-requests-pt-br.html#cpu-request-example",
+            "es": "/k8s-rightsizer-ai/cpu-requests-es.html#cpu-request-example",
+            "fr": "/k8s-rightsizer-ai/cpu-requests-fr.html#cpu-request-example",
+            "de": "/k8s-rightsizer-ai/cpu-requests-de.html#cpu-request-example"
+          }
         }
       ]
     },
@@ -520,6 +760,86 @@
             "es": "/zion-app-network/app/network-merged-release-2026-showcase-es.html",
             "fr": "/zion-app-network/app/network-merged-release-2026-showcase-fr.html",
             "de": "/zion-app-network/app/network-merged-release-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Fictional cloud budget review",
+            "pt": "Revisão fictícia de orçamento de nuvem",
+            "es": "Revisión ficticia de un presupuesto de nube",
+            "fr": "Revue fictive d’un budget cloud",
+            "de": "Fiktive Prüfung eines Cloud-Budgets"
+          },
+          "href": {
+            "en": "/cloud-budget-guard/",
+            "pt": "/cloud-budget-guard/pt/",
+            "es": "/cloud-budget-guard/es/",
+            "fr": "/cloud-budget-guard/fr/",
+            "de": "/cloud-budget-guard/de/"
+          }
+        },
+        {
+          "label": {
+            "en": "Illustrative 30-day model cost comparison",
+            "pt": "Comparação ilustrativa de custos de modelos em 30 dias",
+            "es": "Comparación ilustrativa de costes de modelos en 30 días",
+            "fr": "Comparaison indicative des coûts des modèles sur 30 jours",
+            "de": "Beispielhafter Modellkostenvergleich über 30 Tage"
+          },
+          "href": {
+            "en": "/llm-cost-optimizer/#cost-comparison",
+            "pt": "/llm-cost-optimizer/index-pt-br.html#cost-comparison",
+            "es": "/llm-cost-optimizer/index-es.html#cost-comparison",
+            "fr": "/llm-cost-optimizer/index-fr.html#cost-comparison",
+            "de": "/llm-cost-optimizer/index-de.html#cost-comparison"
+          }
+        },
+        {
+          "label": {
+            "en": "Terraform cost review guide (fictional example)",
+            "pt": "Guia de revisão de custos do Terraform (exemplo fictício)",
+            "es": "Guía de revisión de costes de Terraform (ejemplo ficticio)",
+            "fr": "Guide de revue des coûts Terraform (exemple fictif)",
+            "de": "Leitfaden zur Terraform-Kostenprüfung (fiktives Beispiel)"
+          },
+          "href": {
+            "en": "/terraform-cost-guard/cost-review.html#cost-example",
+            "pt": "/terraform-cost-guard/cost-review-pt-br.html#cost-example",
+            "es": "/terraform-cost-guard/cost-review-es.html#cost-example",
+            "fr": "/terraform-cost-guard/cost-review-fr.html#cost-example",
+            "de": "/terraform-cost-guard/cost-review-de.html#cost-example"
+          }
+        },
+        {
+          "label": {
+            "en": "Report freshness guide (fictional example)",
+            "pt": "Guia de atualização de relatórios (exemplo fictício)",
+            "es": "Guía de vigencia de los informes (ejemplo ficticio)",
+            "fr": "Guide sur l’actualité des données des rapports (exemple fictif)",
+            "de": "Leitfaden zur Aktualität von Berichten (fiktives Beispiel)"
+          },
+          "href": {
+            "en": "/report-scheduler-ai/report-freshness.html#freshness-example",
+            "pt": "/report-scheduler-ai/report-freshness-pt-br.html#freshness-example",
+            "es": "/report-scheduler-ai/report-freshness-es.html#freshness-example",
+            "fr": "/report-scheduler-ai/report-freshness-fr.html#freshness-example",
+            "de": "/report-scheduler-ai/report-freshness-de.html#freshness-example"
+          }
+        },
+        {
+          "label": {
+            "en": "Estimate monthly cloud costs (USD)",
+            "pt": "Estimar o custo mensal de nuvem (USD)",
+            "es": "Estimar el coste mensual de la nube (USD)",
+            "fr": "Estimer le coût mensuel du cloud (USD)",
+            "de": "Monatliche Cloud-Kosten schätzen (USD)"
+          },
+          "href": {
+            "en": "/cloud-cost-estimator/#estimator-title",
+            "pt": "/cloud-cost-estimator/index-pt-br.html#estimator-title",
+            "es": "/cloud-cost-estimator/index-es.html#estimator-title",
+            "fr": "/cloud-cost-estimator/index-fr.html#estimator-title",
+            "de": "/cloud-cost-estimator/index-de.html#estimator-title"
           }
         }
       ]
@@ -799,6 +1119,22 @@
             "fr": "/zion-app-network/insurance-evidence-network.html#fr",
             "de": "/zion-app-network/insurance-evidence-network.html#de"
           }
+        },
+        {
+          "label": {
+            "en": "Fictional contract obligation review",
+            "pt": "Revisão de obrigações contratuais fictícias",
+            "es": "Revisión de obligaciones contractuales ficticias",
+            "fr": "Revue d’obligations contractuelles fictives",
+            "de": "Fiktive Prüfung von Vertragsverpflichtungen"
+          },
+          "href": {
+            "en": "/contract-obligation-tracker/#obligation-example",
+            "pt": "/contract-obligation-tracker/index-pt-br.html#obligation-example",
+            "es": "/contract-obligation-tracker/index-es.html#obligation-example",
+            "fr": "/contract-obligation-tracker/index-fr.html#obligation-example",
+            "de": "/contract-obligation-tracker/index-de.html#obligation-example"
+          }
         }
       ]
     },
@@ -889,6 +1225,22 @@
             "es": "/zion-app-network/app/network-growth-media-experience-2026-showcase-es.html",
             "fr": "/zion-app-network/app/network-growth-media-experience-2026-showcase-fr.html",
             "de": "/zion-app-network/app/network-growth-media-experience-2026-showcase-de.html"
+          }
+        },
+        {
+          "label": {
+            "en": "Basic on-page SEO checks (no ranking prediction)",
+            "pt": "Verificações básicas de SEO na página (sem prever posicionamento)",
+            "es": "Comprobaciones básicas de SEO en la página (sin predecir posiciones)",
+            "fr": "Vérifications SEO de base sur la page (sans prédire le classement)",
+            "de": "Einfache Onpage-SEO-Prüfung (keine Rankingprognose)"
+          },
+          "href": {
+            "en": "/seo-content-optimizer/",
+            "pt": "/seo-content-optimizer/pt/",
+            "es": "/seo-content-optimizer/es/",
+            "fr": "/seo-content-optimizer/fr/",
+            "de": "/seo-content-optimizer/de/"
           }
         }
       ]
