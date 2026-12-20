@@ -2799,6 +2799,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertTrue(all(a.get('tabindex') == '-1' for a in sections))
 
 
+    def test_field_documentation_reconciles_one_test_across_two_local_dates(self):
+        from datetime import datetime
+
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                source = (ROOT / f'field-documentation-readiness{suffix}.html').read_text(encoding='utf-8')
+                wrapper = ('<section class="card" id="timestamp-reconciliation-example" tabindex="-1" '
+                           'aria-labelledby="timestamp-reconciliation-title">')
+                self.assertEqual(source.count(wrapper), 1)
+                example = source.split(wrapper, 1)[1].split('</section>', 1)[0]
+                self.assertIn('DEMO-T17', example)
+                panel = Page(example)
+                self.assertEqual(panel.find('h2'), [{'id': 'timestamp-reconciliation-title'}])
+                times = [x['datetime'] for x in panel.find('time')]
+                self.assertEqual(times, ['2026-05-12T23:40:00-03:00', '2026-05-13T02:40:00Z'])
+                self.assertEqual(datetime.fromisoformat(times[0]), datetime.fromisoformat(times[1].replace('Z', '+00:00')))
+                self.assertEqual(panel.find('form'), [])
+                destination = f'field-service-completion-pack-2026{suffix}.html'
+                self.assertEqual(panel.find('a'), [{'href': destination + '#report', 'hreflang': lang,
+                                                    'data-timestamp-completion-report': None}])
+                report = Page((ROOT / destination).read_text(encoding='utf-8'))
+                self.assertEqual(report.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in report.find('section') if s.get('id') == 'report'], ['-1'])
+
     def test_site_photo_restriction_round_trips_to_the_local_completion_report(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
