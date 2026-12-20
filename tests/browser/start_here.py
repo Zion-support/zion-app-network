@@ -4733,6 +4733,8 @@ class StartHereBrowserTests(unittest.TestCase):
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=lang, width=width):
                     page.set_viewport_size({"width": width, "height": height})
+                    # Reset after the previous viewport's return; a hash-only navigation has no HTTP response.
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(guide + "#split-custody").status, 200)
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     section = page.locator("#split-custody")
@@ -4760,6 +4762,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#asset-return-guide")).to_be_focused()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(guide)
+                    print(f"{lang} {width}px: both receipt and return keyboard routes passed")
 
     def test_split_custody_written_evidence_request_round_trip_by_keyboard(self):
         page = self.page
