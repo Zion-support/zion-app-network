@@ -2856,10 +2856,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     summary.press("Enter")
                     expect(summary).to_be_focused()
                     expect(category).to_have_attribute("open", "")
-                    for entry in cost_group["links"]:
+                    # The model-cost example stays at the ninth Tab stop.
+                    for entry in cost_group["links"][:9]:
                         page.keyboard.press("Tab")
                         expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
-                    expect(link).to_have_text(cost_group["links"][-1]["label"][code])
+                    expect(link).to_have_text(cost_group["links"][8]["label"][code])
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(example_url)
@@ -8131,6 +8132,86 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(locator).to_have_attribute("hreflang", lang)
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(estimator)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+
+
+    def test_directory_and_finder_open_the_localized_cloud_cost_estimator_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "finder_copy", "field_calculators", "project_map", "collection_index",
+                 "project_topics", "project_search_labels", "project_briefs", "guide-catalog-navigation",
+                 "more_guides", "practice_ui", "sectors")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        env = Environment()
+        directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
+        finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
+        for asset, version, mime in (
+            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.css", "?v=search-focus-1", "text/css"),
+        ):
+            page.route(root + "assets/" + asset + version, lambda route, *, path=ROOT / "assets" / asset, mime=mime:
+                       route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
+        pilot_group = next(group for group in data["more_guides"]["groups"]
+                           if group["title"]["en"] == "Pilots, costs and reporting")
+        for lang in LOCALES:
+            code = lang[:2]
+            directory_file, finder_file = f"directory-{code}.html", f"projects-{code}.html"
+            directory, finder = root + directory_file, root + finder_file
+            suffix = "" if code == "en" else f"index-{lang.lower()}.html"
+            target_path = "/cloud-cost-estimator/" + suffix
+            target_url = ORIGIN + target_path
+            target_fragment = "#estimator-title"
+            for filename, template in ((directory_file, directory_layout), (finder_file, finder_layout)):
+                metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+                rendered = template.render(page=metadata, site={"data": data})
+                page.route(root + filename, lambda route, *, html=rendered: route.fulfill(
+                    body=html, content_type="text/html; charset=utf-8"))
+            # Published calculator lives in another repository. Only its language and
+            # focusable heading are stubbed; the browser dispatches native navigation.
+            page.route(target_url, lambda route, *, lang=lang: route.fulfill(
+                body=f'<html lang="{lang}"><h1 id="estimator-title" tabindex="-1">Calculator fixture</h1></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(directory + "#more-guides").status, 200)
+                    category = page.locator("#more-guides > details:not(.section-languages)").filter(
+                        has_text=pilot_group["title"][code])
+                    link = category.locator(f'a[href="{target_path + target_fragment}"]')
+                    expect(link).to_have_count(1)
+                    expect(link).not_to_be_visible()
+                    category.locator("summary").press("Enter")
+                    for entry in pilot_group["links"]:
+                        page.keyboard.press("Tab")
+                        expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target_url + target_fragment)
+                    expect(page.locator("#estimator-title")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+
+                    anchor = "#p-cloud-cost-estimator"
+                    self.assertEqual(page.goto(finder + anchor).status, 200)
+                    result = page.locator(anchor)
+                    expect(result).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(result.locator("h2 a")).to_be_focused()
+                    expect(result.locator("h2 a")).to_have_attribute("href", f"/{code}/cloud-cost-estimator/")
+                    for existing in result.locator(".context a:not(.standalone-guide)").all():
+                        page.keyboard.press("Tab")
+                        expect(existing).to_be_focused()
+                    direct = result.locator("a.standalone-guide")
+                    page.keyboard.press("Tab")
+                    expect(direct).to_be_focused()
+                    expect(direct).to_have_attribute("hreflang", lang)
+                    expect(direct).to_have_attribute("href", target_path + target_fragment)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target_url + target_fragment)
+                    expect(page.locator("#estimator-title")).to_be_focused()
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
 
