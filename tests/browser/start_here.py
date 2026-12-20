@@ -7878,6 +7878,56 @@ class StartHereBrowserTests(unittest.TestCase):
                             expect(page.locator("html")).to_have_attribute("lang", locale)
 
 
+    def test_rented_equipment_site_change_keeps_local_release_and_report_links(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            name = f"field-visit-handoff-2026{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            url = root + name
+            sample = url + "#rented-equipment-site-change"
+            for path in (name, report):
+                page.route(root + path, lambda route, *, source=ROOT / path:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(sample).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#rented-equipment-site-change")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(section.locator("p").first).to_contain_text("DEMO-R22")
+                    expect(section.locator("ol li")).to_have_count(3)
+                    expect(section.locator("ol li").first).to_contain_text("DEMO-R22")
+                    expect(section.locator("ol li").nth(1)).to_contain_text("(PO)")
+                    expect(section.locator("form,input,button")).to_have_count(0)
+                    expect(page.locator('input[type="checkbox"]')).to_have_count(12)
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    find_checklist = section.get_by_role("link").first
+                    expect(find_checklist).to_have_attribute("href", "#main")
+                    page.keyboard.press("Tab")
+                    expect(find_checklist).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#main")
+                    expect(page.locator("#main")).to_be_focused()
+                    expect(page.locator("#checklist-title")).to_be_in_viewport()
+
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(sample).status, 200)
+                    expect(section).to_be_focused()
+                    page.keyboard.press("Tab")
+                    page.keyboard.press("Tab")
+                    find_report = section.get_by_role("link").last
+                    expect(find_report).to_be_focused()
+                    expect(find_report).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#report")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(page.locator("#report-title")).to_be_in_viewport()
+
     def test_field_completion_rollback_example_returns_to_local_report(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
