@@ -219,6 +219,22 @@
         },
         {
           "label": {
+            "en": "Guide to verifying a depot transfer (fictional example)",
+            "pt": "Guia para conferir transferências entre depósitos (exemplo fictício)",
+            "es": "Guía para verificar un traslado entre almacenes (ejemplo ficticio)",
+            "fr": "Guide de vérification des transferts entre dépôts (exemple fictif)",
+            "de": "Leitfaden zur Prüfung von Umlagerungen zwischen Lagern (fiktives Beispiel)"
+          },
+          "href": {
+            "en": "/depot-stock-balancer/transfer-readiness.html#transfer-example",
+            "pt": "/depot-stock-balancer/transfer-readiness-pt-br.html#transfer-example",
+            "es": "/depot-stock-balancer/transfer-readiness-es.html#transfer-example",
+            "fr": "/depot-stock-balancer/transfer-readiness-fr.html#transfer-example",
+            "de": "/depot-stock-balancer/transfer-readiness-de.html#transfer-example"
+          }
+        },
+        {
+          "label": {
             "en": "Estimate weekly field workload",
             "pt": "Estimar a carga semanal de atendimento",
             "es": "Estimar la carga semanal de atención",

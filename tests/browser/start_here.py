@@ -8358,6 +8358,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
 
+    def test_directory_and_finder_open_localized_depot_transfer_preserving_overview_and_example(self):
+        self._check_localized_secondary_guide(
+            "depot-stock-balancer", "transfer-readiness", "transfer-example", "Field services and suppliers",
+            localized_overview=True, collection_ids=())
+
     def test_directory_and_finder_open_localized_report_freshness_preserving_brief_and_example(self):
         self._check_localized_secondary_guide(
             "report-scheduler-ai", "report-freshness", "freshness-example", "Pilots, costs and reporting",
@@ -8372,7 +8377,7 @@ class StartHereBrowserTests(unittest.TestCase):
             "terraform-cost-guard", "cost-review", "cost-example", "Pilots, costs and reporting")
 
     def _check_localized_secondary_guide(
-            self, slug, guide_stem, fragment, group_title, *, localized_brief=False,
+            self, slug, guide_stem, fragment, group_title, *, localized_brief=False, localized_overview=False,
             collection_ids=("guide-blog-october-2026-app-network", "guide-data-quantum-devops-showcase",
                             "batch64-sept27", "spotlight")):
         import json
@@ -8394,6 +8399,7 @@ class StartHereBrowserTests(unittest.TestCase):
             path=ROOT / "assets/project-finder.css", content_type="text/css; charset=utf-8"))
         group = next(g for g in data["more_guides"]["groups"] if g["title"]["en"] == group_title)
         total = len(data["project_map"])
+        localized_primary = localized_brief or localized_overview
         for lang, (suffix, _) in LOCALES.items():
             code = lang[:2]
             directory_file, finder_file = f"directory-{code}.html", f"projects-{code}.html"
@@ -8401,7 +8407,9 @@ class StartHereBrowserTests(unittest.TestCase):
             target_path = f"/{slug}/{guide_stem}{suffix}.html"
             target = f"{target_path}#{fragment}"
             primary_path = GUIDE_ROOT + f"brief/{code}/{slug}.html" if localized_brief else f"/{slug}/"
-            primary_language = lang if localized_brief else "en"
+            if localized_overview:
+                primary_path = f"/{code}/{slug}/"
+            primary_language = lang if localized_primary else "en"
             for filename, template in ((directory_file, directory_layout), (finder_file, finder_layout)):
                 metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
                 rendered = template.render(page=metadata, site={"data": data})
@@ -8447,14 +8455,14 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(result.locator(".tag")).to_have_text(primary_language.split("-")[0].upper())
                     expect(result.locator(".tag")).to_have_attribute("lang", primary_language)
                     sample = result.locator(".sample")
-                    expect(sample).to_have_count(1 if localized_brief else 0)
+                    expect(sample).to_have_count(1 if localized_primary else 0)
                     expect(result.locator("a.scenario")).to_have_count(0)
-                    if localized_brief:
+                    if localized_primary:
                         expect(sample).to_have_attribute("href", primary_path + "#task-example")
                     expect(page.locator("#search output")).to_contain_text(f"{total} / {total}")
                     page.keyboard.press("Tab")
                     expect(primary).to_be_focused()
-                    if localized_brief:
+                    if localized_primary:
                         page.keyboard.press("Tab")
                         expect(sample).to_be_focused()
                     existing = result.locator(".context a:not(.standalone-guide):not(.sample)")
@@ -8478,12 +8486,12 @@ class StartHereBrowserTests(unittest.TestCase):
 
                     self.assertEqual(page.goto(finder + "?local=1#search").status, 200)
                     expect(page.locator("#local")).to_be_checked()
-                    if localized_brief or lang == "en":
+                    if localized_primary or lang == "en":
                         expect(result).to_be_visible()
                     else:
                         expect(result).to_be_hidden()
                     page.locator("#samples").check()
-                    if localized_brief:
+                    if localized_primary:
                         expect(result).to_be_visible()
                     else:
                         expect(result).to_be_hidden()
