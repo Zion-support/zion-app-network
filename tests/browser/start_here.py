@@ -8392,6 +8392,9 @@ class StartHereBrowserTests(unittest.TestCase):
                 rendered = template.render(page=metadata, site={"data": data})
                 page.route(root + filename, lambda route, *, html=rendered: route.fulfill(
                     body=html, content_type="text/html; charset=utf-8"))
+                if filename == finder_file:
+                    page.route(finder + "?local=1", lambda route, *, html=rendered: route.fulfill(
+                        body=html, content_type="text/html; charset=utf-8"))
             # The native guide deploys independently. Its live language and fragment are checked after Pages.
             page.route(ORIGIN + target_path, lambda route, *, lang=lang: route.fulfill(
                 body=f'<html lang="{lang}"><h2 id="cost-example" tabindex="-1">Fictional costs</h2></html>',
