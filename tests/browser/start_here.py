@@ -8358,15 +8358,23 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
 
+    def test_directory_and_finder_open_localized_report_freshness_preserving_brief_and_example(self):
+        self._check_localized_secondary_guide(
+            "report-scheduler-ai", "report-freshness", "freshness-example", "Pilots, costs and reporting",
+            localized_brief=True, collection_ids=("guide-data-quantum-devops-showcase", "batch67-sept27"))
+
     def test_directory_and_finder_open_the_localized_kubernetes_guide_preserving_english_app(self):
-        self._check_localized_guide_preserving_english_app(
+        self._check_localized_secondary_guide(
             "k8s-rightsizer-ai", "cpu-requests", "cpu-request-example", "AI and technology")
 
     def test_directory_and_finder_open_the_localized_terraform_guide_preserving_english_app(self):
-        self._check_localized_guide_preserving_english_app(
+        self._check_localized_secondary_guide(
             "terraform-cost-guard", "cost-review", "cost-example", "Pilots, costs and reporting")
 
-    def _check_localized_guide_preserving_english_app(self, slug, guide_stem, fragment, group_title):
+    def _check_localized_secondary_guide(
+            self, slug, guide_stem, fragment, group_title, *, localized_brief=False,
+            collection_ids=("guide-blog-october-2026-app-network", "guide-data-quantum-devops-showcase",
+                            "batch64-sept27", "spotlight")):
         import json
         from liquid import Environment
         import yaml
@@ -8386,14 +8394,14 @@ class StartHereBrowserTests(unittest.TestCase):
             path=ROOT / "assets/project-finder.css", content_type="text/css; charset=utf-8"))
         group = next(g for g in data["more_guides"]["groups"] if g["title"]["en"] == group_title)
         total = len(data["project_map"])
-        collection_ids = ("guide-blog-october-2026-app-network", "guide-data-quantum-devops-showcase",
-                          "batch64-sept27", "spotlight")
         for lang, (suffix, _) in LOCALES.items():
             code = lang[:2]
             directory_file, finder_file = f"directory-{code}.html", f"projects-{code}.html"
             directory, finder = root + directory_file, root + finder_file
             target_path = f"/{slug}/{guide_stem}{suffix}.html"
             target = f"{target_path}#{fragment}"
+            primary_path = GUIDE_ROOT + f"brief/{code}/{slug}.html" if localized_brief else f"/{slug}/"
+            primary_language = lang if localized_brief else "en"
             for filename, template in ((directory_file, directory_layout), (finder_file, finder_layout)):
                 metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
                 rendered = template.render(page=metadata, site={"data": data})
@@ -8434,15 +8442,22 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(result).to_have_count(1)
                     expect(result).to_be_focused()
                     primary = result.locator("h2 a")
-                    expect(primary).to_have_attribute("href", f"/{slug}/")
-                    expect(primary).to_have_attribute("hreflang", "en")
-                    expect(result.locator(".tag")).to_have_text("EN")
-                    expect(result.locator(".tag")).to_have_attribute("lang", "en")
-                    expect(result.locator(".sample, a.scenario")).to_have_count(0)
+                    expect(primary).to_have_attribute("href", primary_path)
+                    expect(primary).to_have_attribute("hreflang", primary_language)
+                    expect(result.locator(".tag")).to_have_text(primary_language.split("-")[0].upper())
+                    expect(result.locator(".tag")).to_have_attribute("lang", primary_language)
+                    sample = result.locator(".sample")
+                    expect(sample).to_have_count(1 if localized_brief else 0)
+                    expect(result.locator("a.scenario")).to_have_count(0)
+                    if localized_brief:
+                        expect(sample).to_have_attribute("href", primary_path + "#task-example")
                     expect(page.locator("#search output")).to_contain_text(f"{total} / {total}")
                     page.keyboard.press("Tab")
                     expect(primary).to_be_focused()
-                    existing = result.locator(".context a:not(.standalone-guide)")
+                    if localized_brief:
+                        page.keyboard.press("Tab")
+                        expect(sample).to_be_focused()
+                    existing = result.locator(".context a:not(.standalone-guide):not(.sample)")
                     expect(existing).to_have_count(len(collection_ids))
                     for index, section in enumerate(collection_ids):
                         page.keyboard.press("Tab")
@@ -8463,12 +8478,15 @@ class StartHereBrowserTests(unittest.TestCase):
 
                     self.assertEqual(page.goto(finder + "?local=1#search").status, 200)
                     expect(page.locator("#local")).to_be_checked()
-                    if lang == "en":
+                    if localized_brief or lang == "en":
                         expect(result).to_be_visible()
                     else:
                         expect(result).to_be_hidden()
                     page.locator("#samples").check()
-                    expect(result).to_be_hidden()
+                    if localized_brief:
+                        expect(result).to_be_visible()
+                    else:
+                        expect(result).to_be_hidden()
 
 
     def test_directory_and_finder_open_the_localized_cloud_cost_estimator_by_keyboard(self):
