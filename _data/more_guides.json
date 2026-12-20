@@ -235,6 +235,22 @@
         },
         {
           "label": {
+            "en": "Power service readiness",
+            "pt": "Preparação de atendimento de nobreak",
+            "es": "Preparación del servicio de SAI",
+            "fr": "Préparer une intervention sur onduleur",
+            "de": "USV-Service vorbereiten"
+          },
+          "href": {
+            "en": "/zion-app-network/power-service-readiness.html",
+            "pt": "/zion-app-network/power-service-readiness-pt-br.html",
+            "es": "/zion-app-network/power-service-readiness-es.html",
+            "fr": "/zion-app-network/power-service-readiness-fr.html",
+            "de": "/zion-app-network/power-service-readiness-de.html"
+          }
+        },
+        {
+          "label": {
             "en": "Estimate weekly field workload",
             "pt": "Estimar a carga semanal de atendimento",
             "es": "Estimar la carga semanal de atención",
