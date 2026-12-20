@@ -57,11 +57,15 @@
 </div>
 <p class="note">{{ copy.notice | escape }}</p>
 <section id="projects" aria-label="{{ copy.count | escape }}">
-{% for pair in projects %}{% if forloop.last %}{% assign previous_slug = pair[0] %}{% endif %}{% endfor %}
+{% for pair in projects %}{% unless pair[1].direct %}{% assign previous_slug = pair[0] %}{% endunless %}{% endfor %}
 {% for pair in projects %}
 {%- assign slug = pair[0] -%}{%- assign item = pair[1] -%}
 {%- assign standalone = nil -%}
-{%- if item.names -%}
+{%- if item.direct -%}
+{%- assign dest = item.direct[code] -%}
+{%- assign title = dest.name -%}{%- assign lang = dest.lang -%}{%- assign url = dest.url -%}
+{%- assign original = '' -%}
+{%- elsif item.names -%}
 {%- assign standalone = item.standalone[code] -%}
 {%- assign title = item.names[code] -%}{%- assign lang = page.lang -%}
 {%- capture url -%}{% unless code == 'en' and item.root %}/{{ code }}{% endunless %}/{{ slug }}/{%- endcapture -%}
@@ -94,7 +98,7 @@
 <a class="standalone-guide" href="{{ standalone.url | escape }}" hreflang="{{ standalone.lang | escape }}">{{ standalone.name | escape }}</a>
 {%- endif %}
 </div>
-<div class="move"><a class="previous" href="#p-{{ previous_slug }}">← {{ copy.previous | escape }}</a>
+{% assign row_previous = item.previous | default: previous_slug %}<div class="move"><a class="previous" href="#p-{{ row_previous }}">← {{ copy.previous | escape }}</a>
 <a class="self" href="#p-{{ slug }}" aria-label="{{ copy.link | escape }} · {{ title | escape }}">#</a>
 <a href="#p-{{ item.next }}" class="next">{{ copy.next | escape }} →</a></div></article>{% assign previous_slug = slug %}
 {% endfor %}

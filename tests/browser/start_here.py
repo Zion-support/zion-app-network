@@ -2948,7 +2948,10 @@ class StartHereBrowserTests(unittest.TestCase):
                     for entry in rollout_group["links"]:
                         page.keyboard.press("Tab")
                         expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
-                    expect(link).to_have_text(rollout_group["links"][-1]["label"][code])
+                        if entry["href"][code] == example_path:
+                            expect(link).to_have_text(entry["label"][code])
+                            break
+                    expect(link).to_be_focused()
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(example_url)
@@ -8214,6 +8217,84 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#estimator-title")).to_be_focused()
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
+
+
+    def test_directory_and_finder_open_recovery_and_green_tools_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "finder_copy", "field_calculators", "project_map", "collection_index",
+                 "project_topics", "project_search_labels", "project_briefs", "guide-catalog-navigation",
+                 "more_guides", "practice_ui", "sectors")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        env = Environment()
+        templates = {"directory": env.from_string((ROOT / "_layouts/network_directory.html").read_text()),
+                     "projects": env.from_string((ROOT / "_layouts/project_finder.html").read_text())}
+        for asset, version, mime in (
+            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.css", "?v=search-focus-1", "text/css"),
+        ):
+            page.route(root + "assets/" + asset + version, lambda route, *, path=ROOT / "assets" / asset, mime=mime:
+                       route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
+        group = next(item for item in data["more_guides"]["groups"] if item["title"]["en"] == "AI and technology")
+        for lang in LOCALES:
+            code = lang[:2]
+            for surface, template in templates.items():
+                filename = f"{surface}-{code}.html"
+                metadata = yaml.safe_load((ROOT / filename).read_text().split("---")[1])
+                rendered = template.render(page=metadata, site={"data": data})
+                page.route(root + filename, lambda route, *, html=rendered:
+                           route.fulfill(body=html, content_type="text/html; charset=utf-8"))
+            suffix = "" if code == "en" else f"index-{lang.lower()}.html"
+            tools = (("rto-rpo-planner", "planner-title"), ("green-cloud-picker", ""))
+            for slug, fragment in tools:
+                page.route(ORIGIN + f"/{slug}/" + suffix,
+                           lambda route, *, lang=lang, fragment=fragment: route.fulfill(
+                               body=f'<html lang="{lang}"><h1 id="{fragment}" tabindex="-1">Tool fixture</h1></html>',
+                               content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                for slug, fragment in tools:
+                    with self.subTest(locale=lang, width=width, tool=slug):
+                        target = f"/{slug}/" + suffix + (f"#{fragment}" if fragment else "")
+                        page.set_viewport_size({"width": width, "height": height})
+                        self.assertEqual(page.goto(root + f"directory-{code}.html#more-guides").status, 200)
+                        category = page.locator("#more-guides > details:not(.section-languages)").filter(
+                            has_text=group["title"][code])
+                        link = category.locator(f'a[href="{target}"]')
+                        expect(link).to_have_count(1)
+                        expect(link).not_to_be_visible()
+                        category.locator("summary").press("Enter")
+                        for entry in group["links"]:
+                            page.keyboard.press("Tab")
+                            expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
+                            if entry["href"][code] == target:
+                                break
+                        expect(link).to_be_focused()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(ORIGIN + target)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        if fragment:
+                            expect(page.locator("#" + fragment)).to_be_focused()
+
+                        finder = root + f"projects-{code}.html"
+                        anchor = "#p-" + slug
+                        self.assertEqual(page.goto(finder + anchor).status, 200)
+                        result = page.locator(anchor)
+                        expect(result).to_be_focused()
+                        page.keyboard.press("Tab")
+                        primary = result.locator("h2 a")
+                        expect(primary).to_be_focused()
+                        expect(primary).to_have_attribute("href", target)
+                        expect(primary).to_have_attribute("hreflang", lang)
+                        expect(result.locator("a.sample")).to_have_count(0)
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(ORIGIN + target)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        if fragment:
+                            expect(page.locator("#" + fragment)).to_be_focused()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
