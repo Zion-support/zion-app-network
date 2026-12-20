@@ -31,10 +31,14 @@
     }
     // A filtered next or previous link must never clear the search.
     const count = visible.length;
-    visible.forEach((row, i) => {
-      row.prev.hidden = row.next.hidden = count < 2;
+    // Direct standalone cards without a previous/next pair still count as results;
+    // keep the existing navigation ring among the visible navigable cards.
+    const navigable = visible.filter(row => row.prev && row.next);
+    const navigationCount = navigable.length;
+    navigable.forEach((row, i) => {
+      row.prev.hidden = row.next.hidden = navigationCount < 2;
       for (const [link, offset] of [[row.prev, -1], [row.next, 1]]) {
-        const hash = '#' + visible[(i + count + offset) % count].card.id;
+        const hash = '#' + navigable[(i + navigationCount + offset) % navigationCount].card.id;
         if (link.hash !== hash) link.hash = hash;
       }
     });

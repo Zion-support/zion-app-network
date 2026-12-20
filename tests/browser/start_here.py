@@ -1558,8 +1558,8 @@ class StartHereBrowserTests(unittest.TestCase):
     def test_finder_search_shortcut_retains_filters_and_keyboard_focus(self):
         script = ROOT / "assets/project-finder.js"
         layout = (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8")
-        asset = "/zion-app-network/assets/project-finder.js?v=finder-search-return"
-        self.assertIn('assets/project-finder.js?v=finder-search-return', layout)
+        asset = "/zion-app-network/assets/project-finder.js?v=finder-standalone-navigation"
+        self.assertIn('assets/project-finder.js?v=finder-standalone-navigation', layout)
         self.assertIn('id="search" hidden role="search" aria-label="{{ copy.title | escape }}" tabindex="-1"', layout)
         css = (ROOT / "assets/project-finder.css").read_text(encoding="utf-8")
         self.assertIn("#search:focus-visible", css)
@@ -1790,7 +1790,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -1873,7 +1873,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -1958,7 +1958,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2043,7 +2043,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2128,7 +2128,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2223,7 +2223,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2324,7 +2324,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2424,7 +2424,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2524,7 +2524,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2627,7 +2627,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2726,7 +2726,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2814,7 +2814,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2903,7 +2903,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -2994,7 +2994,7 @@ class StartHereBrowserTests(unittest.TestCase):
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         scenario_layout = env.from_string((ROOT / "_layouts/scenario.html").read_text(encoding="utf-8"))
         for selector, asset, kind in (
-            ("project-finder.js?v=finder-search-return", "project-finder.js", "text/javascript"),
+            ("project-finder.js?v=finder-standalone-navigation", "project-finder.js", "text/javascript"),
             ("project-finder.css?v=search-focus-1", "project-finder.css", "text/css"),
             ("scenario.js", "scenario.js", "text/javascript"),
             ("scenario.css", "scenario.css", "text/css"),
@@ -3051,7 +3051,7 @@ class StartHereBrowserTests(unittest.TestCase):
 
         page = self.page
         base = ORIGIN + GUIDE_ROOT
-        asset = "assets/project-finder.js?v=finder-search-return"
+        asset = "assets/project-finder.js?v=finder-standalone-navigation"
         page.route(base + asset, lambda route: route.fulfill(path=ROOT / "assets/project-finder.js",
                        content_type="text/javascript"))
         page.route(base + "assets/project-finder.css?v=search-focus-1",
@@ -8083,7 +8083,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, content_type in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version,
@@ -8153,7 +8153,7 @@ class StartHereBrowserTests(unittest.TestCase):
         directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(encoding="utf-8"))
         finder_layout = env.from_string((ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
         for asset, version, mime in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version, lambda route, *, path=ROOT / "assets" / asset, mime=mime:
@@ -8234,7 +8234,7 @@ class StartHereBrowserTests(unittest.TestCase):
         templates = {"directory": env.from_string((ROOT / "_layouts/network_directory.html").read_text()),
                      "projects": env.from_string((ROOT / "_layouts/project_finder.html").read_text())}
         for asset, version, mime in (
-            ("project-finder.js", "?v=finder-search-return", "text/javascript"),
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
             ("project-finder.css", "?v=search-focus-1", "text/css"),
         ):
             page.route(root + "assets/" + asset + version, lambda route, *, path=ROOT / "assets" / asset, mime=mime:
@@ -8296,6 +8296,29 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", lang)
                         if fragment:
                             expect(page.locator("#" + fragment)).to_be_focused()
+
+
+                        if slug == "energy-usage-optimizer":
+                            # Exercise the real JS with an isolated result and no navigation anchors.
+                            self.assertEqual(page.goto(finder).status, 200)
+                            status = page.locator("#search output")
+                            expect(status).to_contain_text("482 / 482")
+                            legacy_first = page.locator("#p-cloud-cost-estimator .previous")
+                            legacy_last = page.locator("#p-green-cloud-picker .next")
+                            self.assertEqual(legacy_first.evaluate("(link) => link.hash"), "#p-green-cloud-picker")
+                            self.assertEqual(legacy_last.evaluate("(link) => link.hash"), "#p-cloud-cost-estimator")
+                            energy = page.locator(anchor)
+                            expect(energy.locator(".previous, .next")).to_have_count(0)
+                            query = page.locator("#find")
+                            query.fill(energy.locator("h2 a").inner_text())
+                            expect(page.locator("#projects article:not([hidden])")).to_have_count(1)
+                            expect(energy).to_be_visible()
+                            expect(status).to_contain_text("1 / 482")
+                            query.fill("")
+                            expect(status).to_contain_text("482 / 482")
+                            self.assertEqual(legacy_first.evaluate("(link) => link.hash"), "#p-green-cloud-picker")
+                            self.assertEqual(legacy_last.evaluate("(link) => link.hash"), "#p-cloud-cost-estimator")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
