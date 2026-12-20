@@ -411,7 +411,7 @@
 "social-listening-radar":{"ref":[52,8],"groups":[52],"next":"demand-sensing-hub"},
 "demand-sensing-hub":{"ref":[52,10],"groups":[52],"next":"data-contract-validator"},
 "data-contract-validator":{"ref":[52,12],"groups":[52,54],"next":"forecast-accuracy-ai"},
-"forecast-accuracy-ai":{"ref":[53,3],"groups":[53],"next":"data-catalog-copilot"},
+"forecast-accuracy-ai":{"ref":[53,3],"groups":[53],"next":"data-catalog-copilot","standalone":{"en":{"url":"/forecast-accuracy-ai/#accuracy-example","name":"Read the fictional forecast-error example","lang":"en"},"pt":{"url":"/forecast-accuracy-ai/index-pt-br.html#accuracy-example","name":"Veja o exemplo fictício de erros de previsão","lang":"pt-BR"},"es":{"url":"/forecast-accuracy-ai/index-es.html#accuracy-example","name":"Consulta el ejemplo ficticio de errores de previsión","lang":"es"},"fr":{"url":"/forecast-accuracy-ai/index-fr.html#accuracy-example","name":"Voir l’exemple fictif d’erreurs de prévision","lang":"fr"},"de":{"url":"/forecast-accuracy-ai/index-de.html#accuracy-example","name":"Fiktives Beispiel zu Prognosefehlern lesen","lang":"de"}}},
 "data-catalog-copilot":{"ref":[54,3],"groups":[54],"next":"zion-ai-drift-detector"},
 "zion-ai-drift-detector":{"ref":[54,7],"groups":[54],"next":"api-health-probe"},
 "api-health-probe":{"ref":[54,9],"groups":[54],"next":"ai-agent-fleet"},
