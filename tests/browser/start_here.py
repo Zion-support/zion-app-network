@@ -219,6 +219,29 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.wait_for_url(root + handoff + "#sample-handoff")
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#sample-handoff")).to_be_focused()
+                    sample = page.locator('aside[aria-labelledby="sample-handoff"]')
+                    links = sample.locator("a")
+                    expect(links).to_have_count(5)
+                    legacy_suffix = "" if locale == "en" else f"-{locale[:2]}"
+                    previous_hrefs = (
+                        f"app-network-batch67-sept27{legacy_suffix}.html#calculator",
+                        f"field-documentation-readiness{suffix}.html#pedido-titulo",
+                        f"app-network-ai-customer-support-2026{legacy_suffix}.html#support-handoff-worked-example",
+                        f"equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-destination-example",
+                    )
+                    for old_href in previous_hrefs:
+                        page.keyboard.press("Tab")
+                        expect(page.locator(":focus")).to_have_attribute("href", old_href)
+                    page.keyboard.press("Tab")
+                    return_link = sample.locator("[data-expired-hold-example]")
+                    expect(return_link).to_be_focused()
+                    expect(return_link).to_be_in_viewport()
+                    expect(return_link).to_have_attribute("href", checklist + "#late-po-window-example")
+                    expect(return_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    page.wait_for_url(root + checklist + "#late-po-window-example", wait_until="commit")
+                    expect(heading).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
 
     def test_scope_change_and_confirmed_quote_round_trip_by_keyboard(self):
         page = self.page
