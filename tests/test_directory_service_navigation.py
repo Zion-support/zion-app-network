@@ -906,6 +906,13 @@ class StandaloneStagedRolloutEvidenceTests(unittest.TestCase):
             "fr": "Liste fictive des preuves pour un déploiement progressif",
             "de": "Fiktive Checkliste zur Nachweisprüfung bei schrittweiser Einführung"
         }
+        finder_labels = {
+            "en": "Fictional example: incomplete observation is not approval",
+            "pt": "Exemplo fictício: observação incompleta não é aprovação",
+            "es": "Ejemplo ficticio: una observación incompleta no es una aprobación",
+            "fr": "Exemple fictif : une observation incomplète ne vaut pas approbation",
+            "de": "Fiktives Beispiel: Eine unvollständige Beobachtung ist keine Freigabe",
+        }
         category = next(group for group in more_guides["groups"]
                         if group["title"]["en"] == "AI and technology")
         for locale, label in cases.items():
@@ -927,7 +934,17 @@ class StandaloneStagedRolloutEvidenceTests(unittest.TestCase):
                 self.assertEqual(parsed.projects["p-deployment-guardian-ai"], (original, expected_lang))
                 row = page.split('id="p-deployment-guardian-ai"', 1)[1].split("</article>", 1)[0]
                 links = Document(row).attrs("a")
-                self.assertFalse(any(link.get("class") == "standalone-guide" for link in links))
+                self.assertEqual(len(parsed.projects), len(DATA["project_map"]))
+                self.assertEqual([a["href"] for a in links], [
+                    original, f"/zion-app-network/collections-{locale}.html#batch50-sept26", route,
+                    "#p-oncall-optimizer-ai", "#p-deployment-guardian-ai", "#p-sli-slo-tracker",
+                ])
+                self.assertEqual([a for a in links if a.get("class") == "standalone-guide"], [
+                    {"class": "standalone-guide", "href": route, "hreflang": expected_lang},
+                ])
+                self.assertIn(f'>{finder_labels[locale]}</a>', row)
+                self.assertFalse(any("sample" in a.get("class", "").split() for a in links))
+                self.assertEqual(page.count(f'href="{route}"'), 1)
 
 
 

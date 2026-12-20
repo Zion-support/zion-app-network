@@ -236,7 +236,7 @@
 "release-risk-radar":{"ref":[22,1],"groups":[22],"next":"chaos-engineering-ai"},
 "chaos-engineering-ai":{"ref":[22,2],"groups":[22],"next":"oncall-optimizer-ai"},
 "oncall-optimizer-ai":{"ref":[22,3],"groups":[22],"next":"deployment-guardian-ai"},
-"deployment-guardian-ai":{"ref":[22,4],"groups":[22],"next":"sli-slo-tracker"},
+"deployment-guardian-ai":{"ref":[22,4],"groups":[22],"next":"sli-slo-tracker","standalone":{"en":{"lang":"en","url":"/deployment-guardian-ai/#rollout-example","name":"Fictional example: incomplete observation is not approval"},"pt":{"lang":"pt-BR","url":"/deployment-guardian-ai/index-pt-br.html#rollout-example","name":"Exemplo fictício: observação incompleta não é aprovação"},"es":{"lang":"es","url":"/deployment-guardian-ai/index-es.html#rollout-example","name":"Ejemplo ficticio: una observación incompleta no es una aprobación"},"fr":{"lang":"fr","url":"/deployment-guardian-ai/index-fr.html#rollout-example","name":"Exemple fictif : une observation incomplète ne vaut pas approbation"},"de":{"lang":"de","url":"/deployment-guardian-ai/index-de.html#rollout-example","name":"Fiktives Beispiel: Eine unvollständige Beobachtung ist keine Freigabe"}}},
 "sli-slo-tracker":{"ref":[22,5],"groups":[22],"next":"ai-infrastructure-monitor"},
 "ai-infrastructure-monitor":{"ref":[22,6],"groups":[22,41,55],"example":true,"next":"ai-cluster-manager"},
 "ai-cluster-manager":{"ref":[22,7],"groups":[22,41,55],"next":"zion-ai-incident-runbook"},
