@@ -861,7 +861,7 @@ class StandaloneStagedRolloutEvidenceTests(unittest.TestCase):
                 details = html.split('<summary>' + category["title"][locale] + ' (', 1)[1].split("</details>", 1)[0]
                 self.assertEqual([a["href"] for a in Document(details).attrs("a")].index(route), 7)
                 paths = [a["href"] for a in Document(details).attrs("a")]
-                self.assertEqual(paths[-2:], [f"/zion-app-network/CATALOG-BATCH91-REVIEW.html#{locale}", route])
+                self.assertEqual(paths[6:8], [f"/zion-app-network/CATALOG-BATCH91-REVIEW.html#{locale}", route])
                 self.assertEqual(html.count(f'href="{route}"'), 1)
                 self.assertIn(f'href="{route}">{label}</a>', details)
                 page = finder.render(page=finder_meta, site={"data": DATA})
@@ -941,10 +941,42 @@ class StandaloneCloudCostEstimatorLocaleTests(unittest.TestCase):
                 finder_meta = yaml.safe_load((ROOT / f"projects-{code}.html").read_text().split("---")[1])
                 finder_html = finder.render(page=finder_meta, site={"data": DATA})
                 parsed = Links(finder_html)
-                self.assertEqual(len(parsed.projects), 479)
+                self.assertEqual(len(parsed.projects), len(DATA["project_map"]))
                 self.assertEqual(parsed.projects["p-cloud-cost-estimator"], (profile, language))
                 self.assertIn(profile + "#task-example", parsed.examples)
                 row = finder_html.split('id="p-cloud-cost-estimator"', 1)[1].split("</article>", 1)[0]
                 secondary = [link for link in Document(row).attrs("a") if link.get("class") == "standalone-guide"]
                 self.assertEqual(secondary, [{"class": "standalone-guide", "href": target, "hreflang": language}])
                 self.assertIn(f'hreflang="{language}">{label}</a>', row)
+
+class StandaloneRecoveryAndCloudPickerTests(unittest.TestCase):
+    def test_new_tools_are_not_aliases_or_examples_of_historical_projects(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        env = Environment()
+        directory = env.from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = env.from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more = json.loads((ROOT / "_data/more_guides.json").read_text())
+        tools = (("rto-rpo-planner", "#planner-title"), ("green-cloud-picker", ""))
+        category = next(group for group in more["groups"] if group["title"]["en"] == "AI and technology")
+        self.assertEqual(len(category["links"]), 10)
+        for code, language in {"en":"en", "pt":"pt-BR", "es":"es", "fr":"fr", "de":"de"}.items():
+            with self.subTest(locale=code):
+                directory_meta = yaml.safe_load((ROOT / f"directory-{code}.html").read_text().split("---")[1])
+                finder_meta = yaml.safe_load((ROOT / f"projects-{code}.html").read_text().split("---")[1])
+                directory_html = directory.render(page=directory_meta, site={"data": {**DATA, "more_guides": more}})
+                finder_html = finder.render(page=finder_meta, site={"data": DATA})
+                details = directory_html.split("<summary>" + category["title"][code] + " (", 1)[1].split("</details>", 1)[0]
+                directory_links = [link["href"] for link in Document(details).attrs("a")]
+                projects = Links(finder_html)
+                for offset, (slug, anchor) in enumerate(tools):
+                    path = f"/{slug}/" + (f"index-{language.lower()}.html" if code != "en" else "")
+                    target = path + anchor
+                    self.assertEqual(directory_links[8 + offset], target)
+                    self.assertEqual(directory_html.count(f'href="{target}"'), 1)
+                    self.assertEqual(projects.projects["p-" + slug], (target, language))
+                    row = finder_html.split(f'id="p-{slug}"', 1)[1].split("</article>", 1)[0]
+                    self.assertFalse(any("sample" in link.get("class", "").split()
+                                         for link in Document(row).attrs("a")))
+                    self.assertNotIn(path + "#task-example", projects.examples)

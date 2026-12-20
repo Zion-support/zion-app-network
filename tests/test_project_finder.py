@@ -98,8 +98,8 @@ class Finder(unittest.TestCase):
                 html = template.render(site={'data': DATA}, page=page)
                 parsed = Links(html)
                 self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
-                self.assertEqual(len(parsed.projects), 479)
-                self.assertEqual(len(set(parsed.projects.values())), 479)
+                self.assertEqual(len(parsed.projects), 481)
+                self.assertEqual(len(set(parsed.projects.values())), 481)
                 self.assertEqual(sum("/lab/" not in link for link in parsed.examples), 76 + len(DATA["project_briefs"]["items"]))
                 self.assertEqual(sum('/lab/' in link for link in parsed.examples), 24)
                 self.assertIn(f'<html lang="{ui["lang"]}">', html)
@@ -120,15 +120,23 @@ class Finder(unittest.TestCase):
                         ref = next(k for k, v in parsed.projects.items() if v == dest)
                         assigned.append((ref, f'/zion-app-network/collections-{code}.html#{row["id"]}'))
                 self.assertEqual(Counter(assigned), Counter(parsed.groups))
+                direct = {"p-rto-rpo-planner", "p-green-cloud-picker"}
+                self.assertEqual(set(list(parsed.projects)[-2:]), direct)
+                for project in direct:
+                    other, = direct - {project}
+                    self.assertEqual(parsed.edges[project], other)
+                    self.assertEqual(parsed.back[project], other)
+                original = set(parsed.projects) - direct
+                self.assertEqual(len(original), 479)
                 first = current = next(iter(parsed.projects))
                 seen = set()
-                for _ in parsed.projects:
+                for _ in original:
                     self.assertNotIn(current, seen)
                     seen.add(current)
                     self.assertEqual(parsed.back[parsed.edges[current]], current)
                     current = parsed.edges[current]
                 self.assertEqual(first, current)
-                self.assertEqual(seen, set(parsed.projects))
+                self.assertEqual(seen, original)
 
     def test_pages_compatible_lookups(self):
         # Nested lookup expressions pass python-liquid but fail on GitHub Pages.

@@ -542,6 +542,38 @@
             "fr": "/deployment-guardian-ai/index-fr.html#rollout-example",
             "de": "/deployment-guardian-ai/index-de.html#rollout-example"
           }
+        },
+        {
+          "label": {
+            "en": "RTO/RPO Disaster Recovery Planner",
+            "pt": "Planejador de recuperação de desastres (RTO/RPO)",
+            "es": "Planificador de recuperación ante desastres (RTO/RPO)",
+            "fr": "Planificateur de reprise après sinistre (RTO/RPO)",
+            "de": "Notfallwiederherstellung planen (RTO/RPO)"
+          },
+          "href": {
+            "en": "/rto-rpo-planner/#planner-title",
+            "pt": "/rto-rpo-planner/index-pt-br.html#planner-title",
+            "es": "/rto-rpo-planner/index-es.html#planner-title",
+            "fr": "/rto-rpo-planner/index-fr.html#planner-title",
+            "de": "/rto-rpo-planner/index-de.html#planner-title"
+          }
+        },
+        {
+          "label": {
+            "en": "Green Cloud Picker",
+            "pt": "Seletor de regiões de nuvem por emissões",
+            "es": "Selector de regiones de nube por emisiones",
+            "fr": "Sélecteur de régions cloud par émissions",
+            "de": "Cloud-Regionswahl nach Emissionen"
+          },
+          "href": {
+            "en": "/green-cloud-picker/",
+            "pt": "/green-cloud-picker/index-pt-br.html",
+            "es": "/green-cloud-picker/index-es.html",
+            "fr": "/green-cloud-picker/index-fr.html",
+            "de": "/green-cloud-picker/index-de.html"
+          }
         }
       ]
     },

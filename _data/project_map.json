@@ -477,5 +477,7 @@
 "zion-ai-dispatch-orchestrator":{"ref":[58,34],"groups":[58],"next":"zion-ai-ticket-sentinel"},
 "zion-ai-ticket-sentinel":{"ref":[58,35],"groups":[58],"next":"quote-builder-ai"},
 "quote-builder-ai":{"ref":[58,36],"groups":[58],"next":"dispatch-window-optimizer"},
-"dispatch-window-optimizer":{"ref":[58,37],"groups":[58],"next":"cloud-cost-estimator"}
+"dispatch-window-optimizer":{"ref":[58,37],"groups":[58],"next":"cloud-cost-estimator"},
+"rto-rpo-planner":{"direct":{"en":{"name":"RTO/RPO Disaster Recovery Planner","lang":"en","url":"/rto-rpo-planner/#planner-title"},"pt":{"name":"Planejador de recuperação de desastres (RTO/RPO)","lang":"pt-BR","url":"/rto-rpo-planner/index-pt-br.html#planner-title"},"es":{"name":"Planificador de recuperación ante desastres (RTO/RPO)","lang":"es","url":"/rto-rpo-planner/index-es.html#planner-title"},"fr":{"name":"Planificateur de reprise après sinistre (RTO/RPO)","lang":"fr","url":"/rto-rpo-planner/index-fr.html#planner-title"},"de":{"name":"Notfallwiederherstellung planen (RTO/RPO)","lang":"de","url":"/rto-rpo-planner/index-de.html#planner-title"}},"previous":"green-cloud-picker","next":"green-cloud-picker"},
+"green-cloud-picker":{"direct":{"en":{"name":"Green Cloud Picker","lang":"en","url":"/green-cloud-picker/"},"pt":{"name":"Seletor de regiões de nuvem por emissões","lang":"pt-BR","url":"/green-cloud-picker/index-pt-br.html"},"es":{"name":"Selector de regiones de nube por emisiones","lang":"es","url":"/green-cloud-picker/index-es.html"},"fr":{"name":"Sélecteur de régions cloud par émissions","lang":"fr","url":"/green-cloud-picker/index-fr.html"},"de":{"name":"Cloud-Regionswahl nach Emissionen","lang":"de","url":"/green-cloud-picker/index-de.html"}},"previous":"rto-rpo-planner","next":"rto-rpo-planner"}
 }
