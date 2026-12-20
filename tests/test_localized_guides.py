@@ -287,6 +287,20 @@ class LocalizedGuideTests(unittest.TestCase):
                                    "data-finops-pilot-guide": None}])
                 self.assertEqual(Page((ROOT / guide_path).read_text()).find("html")[0]["lang"], tag)
 
+    def test_finops_pilot_header_and_footer_link_to_apps_in_the_same_language(self):
+        locales = {"en": ("", "/apps/"), "pt-BR": (".pt-br", "/pt/apps/"),
+                   "es": (".es", "/es/apps/"), "fr": (".fr", "/fr/apps/"),
+                   "de": (".de", "/de/apps/")}
+        for lang, (suffix, target) in locales.items():
+            with self.subTest(locale=lang):
+                source = (ROOT / f"finops-pilot-path{suffix}.html").read_text(encoding="utf-8")
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                for element in ("header", "footer"):
+                    region = source.split(f"<{element}>", 1)[1].split(f"</{element}>", 1)[0]
+                    links = [a["href"] for a in Page(region).find("a")
+                             if a.get("href", "").endswith("/apps/")]
+                    self.assertEqual(links, [target])
+
     def test_customer_success_links_to_local_pending_acceptance_evidence(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-customer-success-suite-2026"
