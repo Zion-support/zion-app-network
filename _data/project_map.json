@@ -343,7 +343,7 @@
 "energy-optimizer-ai":{"ref":[39,9],"groups":[39,59],"next":"healthcare-it-hipaa"},
 "healthcare-it-hipaa":{"ref":[40,6],"groups":[40],"next":"ai-carbon-tracker"},
 "ai-carbon-tracker":{"ref":[41,0],"groups":[41,55],"next":"ai-procurement-copilot"},
-"ai-procurement-copilot":{"ref":[41,3],"groups":[41],"next":"ai-capacity-planner"},
+"ai-procurement-copilot":{"ref":[41,3],"groups":[41],"next":"ai-capacity-planner","standalone":{"en":{"url":"/ai-procurement-copilot/#scope-example","name":"Fictional example: compare quotes with the same scope","lang":"en"},"pt":{"url":"/ai-procurement-copilot/index-pt-br.html#scope-example","name":"Exemplo fictício: compare propostas com o mesmo escopo","lang":"pt-BR"},"es":{"url":"/ai-procurement-copilot/index-es.html#scope-example","name":"Ejemplo ficticio: compara ofertas con el mismo alcance","lang":"es"},"fr":{"url":"/ai-procurement-copilot/index-fr.html#scope-example","name":"Exemple fictif : comparez des offres à périmètre identique","lang":"fr"},"de":{"url":"/ai-procurement-copilot/index-de.html#scope-example","name":"Fiktives Beispiel: Angebote mit demselben Leistungsumfang vergleichen","lang":"de"}}},
 "ai-capacity-planner":{"ref":[41,4],"groups":[41,55],"example":true,"next":"ai-vendor-comparator"},
 "ai-vendor-comparator":{"ref":[41,6],"groups":[41],"next":"ai-backup-integrity"},
 "ai-backup-integrity":{"ref":[41,7],"groups":[41],"next":"contract-clause-analyzer"},

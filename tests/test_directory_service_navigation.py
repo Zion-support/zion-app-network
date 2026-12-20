@@ -740,6 +740,39 @@ class StandaloneContractObligationLocaleTests(unittest.TestCase):
                 self.assertFalse(any(link.get("class") == "standalone-guide" for link in links))
 
 
+class StandaloneProcurementScopeExampleTests(unittest.TestCase):
+    def test_finder_links_to_the_local_quote_scope_example_without_replacing_primary(self):
+        from test_project_finder import DATA, Links
+
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        labels = {
+            "en": "Fictional example: compare quotes with the same scope",
+            "pt": "Exemplo fictício: compare propostas com o mesmo escopo",
+            "es": "Ejemplo ficticio: compara ofertas con el mismo alcance",
+            "fr": "Exemple fictif : comparez des offres à périmètre identique",
+            "de": "Fiktives Beispiel: Angebote mit demselben Leistungsumfang vergleichen",
+        }
+        slug = "p-ai-procurement-copilot"
+        primary = "/ai-procurement-copilot/"
+        for code, label in labels.items():
+            with self.subTest(locale=code):
+                lang = DATA["guide-ui"][code]["lang"]
+                route = primary + ("" if code == "en" else f"index-{lang.lower()}.html") + "#scope-example"
+                meta = yaml.safe_load((ROOT / f"projects-{code}.html").read_text().split("---")[1])
+                html = finder.render(page=meta, site={"data": DATA})
+                projects = Links(html).projects
+                self.assertEqual(len(projects), len(DATA["project_map"]))
+                self.assertEqual(projects[slug], (primary, "en"))
+                section = html.split(f'id="{slug}"', 1)[1].split("</article>", 1)[0]
+                links = Document(section).attrs("a")
+                self.assertEqual([a for a in links if a.get("class") == "standalone-guide"], [
+                    {"class": "standalone-guide", "href": route, "hreflang": lang},
+                ])
+                self.assertIn(f'>{label}</a>', section)
+                self.assertFalse(any("sample" in a.get("class", "").split() for a in links))
+                self.assertEqual(html.count(f'href="{route}"'), 1)
+
+
 class StandaloneVendorQualificationExampleLocaleTests(unittest.TestCase):
     def test_directory_and_finder_open_the_same_local_vendor_qualification_example(self):
         import json
