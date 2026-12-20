@@ -1483,6 +1483,47 @@ class StartHereBrowserTests(unittest.TestCase):
                 "href", target.removeprefix(ORIGIN) + "#projects"
             )
 
+    def test_visit_quote_extra_opens_local_versioned_approval_evidence_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for suffix, _ in LOCALES.values():
+            filename = f"datacenter-service-request-guide-2026{suffix}.html"
+            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1280, 800)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(locale=locale, width=width):
+                    quote = f"field-quote-readiness-2026{suffix}.html#quote-fixed-and-extra"
+                    handoff = f"datacenter-service-request-guide-2026{suffix}.html#review-handoff"
+                    home = "" if locale == "en" else f"home-{locale[:2]}.html"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + quote).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    links = page.locator("#quote-fixed-and-extra a")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("href", GUIDE_ROOT + home + "#visit-window")
+                    expect(links.nth(1)).to_have_attribute(
+                        "href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    added = links.nth(2)
+                    expect(added).to_have_attribute("data-revised-quote-evidence", "")
+                    expect(added).to_have_attribute("href", handoff)
+                    expect(added).to_have_attribute("hreflang", locale)
+                    links.nth(0).press("Tab")
+                    expect(links.nth(1)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(added).to_be_focused()
+                    expect(added).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    destination = page.locator("#review-handoff")
+                    expect(destination).to_be_focused()
+                    expect(destination.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(destination.locator("tbody tr")).to_have_count(2)
+                    expect(destination.locator("tbody tr").nth(0)).to_contain_text("V2")
+                    expect(destination.locator("tbody tr").nth(1)).to_contain_text("V3")
+
     def test_visit_quote_extra_time_opens_local_calculator_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

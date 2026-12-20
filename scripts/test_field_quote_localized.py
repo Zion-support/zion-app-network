@@ -278,6 +278,9 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     {"href": guidance, "hreflang": lang},
                     {"class": "field-support-handoff-example", "href": support, "hreflang": lang},
                     {"href": lifecycle, "hreflang": lang},
+                    {"data-expired-hold-example": None,
+                     "href": f"app-network-operations-evidence-checklist-2026{guide_suffix}.html#late-po-window-example",
+                     "hreflang": lang},
                 ])
                 simulator = (ROOT / dest).read_text(encoding="utf-8")
                 target = Tags()
