@@ -10623,6 +10623,33 @@
      "name": "Planer für Servicekosten",
      "lang": "de"
     }
+   },
+   {
+    "en": {
+     "url": "/dispatch-window-optimizer/",
+     "name": "Dispatch Window Optimizer: estimate weekly workload",
+     "lang": "en"
+    },
+    "pt": {
+     "url": "/dispatch-window-optimizer/index-pt-br.html",
+     "name": "Dispatch Window Optimizer: estime a carga semanal",
+     "lang": "pt-BR"
+    },
+    "es": {
+     "url": "/dispatch-window-optimizer/index-es.html",
+     "name": "Dispatch Window Optimizer: estime la carga semanal",
+     "lang": "es"
+    },
+    "fr": {
+     "url": "/dispatch-window-optimizer/index-fr.html",
+     "name": "Dispatch Window Optimizer : estimez la charge hebdomadaire",
+     "lang": "fr"
+    },
+    "de": {
+     "url": "/dispatch-window-optimizer/index-de.html",
+     "name": "Dispatch Window Optimizer: wöchentliche Auslastung schätzen",
+     "lang": "de"
+    }
    }
   ],
   "practice": {

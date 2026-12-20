@@ -872,5 +872,39 @@ class StandaloneStagedRolloutEvidenceTests(unittest.TestCase):
                 self.assertFalse(any(link.get("class") == "standalone-guide" for link in links))
 
 
+
+class StandaloneDispatchWindowLocaleTests(unittest.TestCase):
+    def test_directory_and_finder_open_the_published_native_workload_estimator(self):
+        import json
+        from test_project_finder import DATA, Links
+
+        directory = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        finder = Environment().from_string((ROOT / "_layouts/project_finder.html").read_text())
+        more_guides = json.loads((ROOT / "_data/more_guides.json").read_text())
+        directory_data = {**DATA, "more_guides": more_guides}
+        group = next(g for g in more_guides["groups"] if g["title"]["en"] == "Field services and suppliers")
+        expected = {
+            "en": ("", "Estimate weekly field workload"),
+            "pt": ("index-pt-br.html", "Estimar a carga semanal de atendimento"),
+            "es": ("index-es.html", "Estimar la carga semanal de atención"),
+            "fr": ("index-fr.html", "Estimer la charge hebdomadaire des interventions"),
+            "de": ("index-de.html", "Wöchentliche Einsatzauslastung schätzen"),
+        }
+        for locale, (route, label) in expected.items():
+            with self.subTest(locale=locale):
+                expected_url = "/dispatch-window-optimizer/" + route
+                expected_lang = DATA["guide-ui"][locale]["lang"]
+                dir_page = yaml.safe_load((ROOT / f"directory-{locale}.html").read_text().split("---")[1])
+                finder_page = yaml.safe_load((ROOT / f"projects-{locale}.html").read_text().split("---")[1])
+                html = directory.render(page=dir_page, site={"data": directory_data})
+                details = html.split('<summary>' + group["title"][locale] + " (", 1)[1].split("</details>", 1)[0]
+                self.assertEqual([a["href"] for a in Document(details).attrs("a")][-1], expected_url)
+                self.assertIn(f'href="{expected_url}">{label}</a>', details)
+                self.assertEqual(html.count(f'href="{expected_url}"'), 1)
+                matches = Links(finder.render(page=finder_page, site={"data": DATA})).projects
+                self.assertEqual(matches["p-dispatch-window-optimizer"], (expected_url, expected_lang))
+                self.assertEqual(list(matches.values()).count((expected_url, expected_lang)), 1)
+
+
 if __name__=='__main__': unittest.main(verbosity=2)
 

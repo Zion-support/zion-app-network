@@ -216,6 +216,22 @@
             "fr": "/vendor-onboarding-copilot/index-fr.html#onboarding-example",
             "de": "/vendor-onboarding-copilot/index-de.html#onboarding-example"
           }
+        },
+        {
+          "label": {
+            "en": "Estimate weekly field workload",
+            "pt": "Estimar a carga semanal de atendimento",
+            "es": "Estimar la carga semanal de atención",
+            "fr": "Estimer la charge hebdomadaire des interventions",
+            "de": "Wöchentliche Einsatzauslastung schätzen"
+          },
+          "href": {
+            "en": "/dispatch-window-optimizer/",
+            "pt": "/dispatch-window-optimizer/index-pt-br.html",
+            "es": "/dispatch-window-optimizer/index-es.html",
+            "fr": "/dispatch-window-optimizer/index-fr.html",
+            "de": "/dispatch-window-optimizer/index-de.html"
+          }
         }
       ]
     },
