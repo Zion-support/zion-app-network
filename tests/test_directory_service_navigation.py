@@ -107,6 +107,31 @@ class DirectoryTests(unittest.TestCase):
         for index in (0, 1, 2):
             self.assertEqual(len({p['services']['cards'][3][index] for p in self.pages.values()}), 5)
 
+    def test_field_documentation_card_has_a_local_timestamp_example_after_the_original_guide(self):
+        label_by_locale = {"en":"See the example: one test, two dates","pt":"Veja o exemplo: um teste, duas datas","es":"Ver el ejemplo: una prueba, dos fechas","fr":"Voir l’exemple : un test, deux dates","de":"Zum Beispiel: ein Test, zwei Datumsangaben"}
+        for locale, page in self.pages.items():
+            with self.subTest(locale=locale):
+                published = self.render(page)
+                card = published.split('<article class="card" aria-labelledby="field-documentation-card">', 1)[1].split('</article>', 1)[0]
+                suffix = '' if locale == 'en' else '-' + ('pt-br' if locale == 'pt' else locale)
+                filename = f'field-documentation-readiness{suffix}.html'
+                destination = '/zion-app-network/' + filename
+                guide_class = 'field-documentation-card-link'
+                example_class = 'field-documentation-timestamp-link'
+                actions = [a for a in Document(card).attrs('a') if a.get('class') in (guide_class, example_class)]
+                self.assertEqual(actions, [
+                    {'href': destination + '#pedido-titulo', 'class': guide_class, 'hreflang': page['lang']},
+                    {'href': destination + '#timestamp-reconciliation-example', 'class': example_class, 'hreflang': page['lang']},
+                ])
+                self.assertEqual(page['services']['field_documentation_timestamp_label'], label_by_locale[locale])
+                self.assertIn(label_by_locale[locale], card)
+                self.assertEqual(len(page['services']['cards']), 5)
+                example = Document((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(example.attrs('html')[0]['lang'], page['lang'])
+                section = [a for a in example.attrs('section') if a.get('id') == 'timestamp-reconciliation-example']
+                self.assertEqual(len(section), 1)
+                self.assertEqual(section[0].get('tabindex'), '-1')
+
     def test_reversible_experiment_opens_the_localized_planner(self):
         expected = {
             'en': '/en/automation-pilot-planner/',
