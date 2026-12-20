@@ -476,5 +476,6 @@
 "ai-meeting-notes-copilot":{"ref":[58,31],"groups":[58],"next":"zion-ai-dispatch-orchestrator"},
 "zion-ai-dispatch-orchestrator":{"ref":[58,34],"groups":[58],"next":"zion-ai-ticket-sentinel"},
 "zion-ai-ticket-sentinel":{"ref":[58,35],"groups":[58],"next":"quote-builder-ai"},
-"quote-builder-ai":{"ref":[58,36],"groups":[58],"next":"cloud-cost-estimator"}
+"quote-builder-ai":{"ref":[58,36],"groups":[58],"next":"dispatch-window-optimizer"},
+"dispatch-window-optimizer":{"ref":[58,37],"groups":[58],"next":"cloud-cost-estimator"}
 }
