@@ -169,6 +169,11 @@
           "returnLink": {
             "href": "/zion-app-network/field-visit-handoff-2026.html#rack-readiness-title",
             "label": "Back to the rack installation checklist"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
+            "label": "Open the post-installation report template",
+            "note": "After authorized work, record what was installed and which checks were run; keep client acceptance separate."
           }
         },
         {
@@ -414,6 +419,11 @@
           "returnLink": {
             "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rack-readiness-title",
             "label": "Voltar ao checklist de instalação em rack"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+            "label": "Abrir o modelo de relatório pós-instalação",
+            "note": "Após o trabalho autorizado, registre o que foi instalado e quais testes foram executados. Mantenha o aceite do cliente separado."
           }
         },
         {
@@ -663,6 +673,11 @@
           "returnLink": {
             "href": "/zion-app-network/field-visit-handoff-2026-es.html#rack-readiness-title",
             "label": "Volver a la lista de instalación en rack"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
+            "label": "Abrir la plantilla del informe posterior a la instalación",
+            "note": "Tras el trabajo autorizado, registra qué se instaló y qué pruebas se realizaron. Mantén aparte la aceptación del cliente."
           }
         },
         {
@@ -908,6 +923,11 @@
           "returnLink": {
             "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rack-readiness-title",
             "label": "Revenir à la liste de vérification pour l’installation en baie"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+            "label": "Ouvrir le modèle de compte rendu après installation",
+            "note": "Après les travaux autorisés, notez ce qui a été installé et quels essais ont été réalisés. Consignez séparément la validation du client."
           }
         },
         {
@@ -1153,6 +1173,11 @@
           "returnLink": {
             "href": "/zion-app-network/field-visit-handoff-2026-de.html#rack-readiness-title",
             "label": "Zur Checkliste für den Rackeinbau zurück"
+          },
+          "followUpLink": {
+            "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
+            "label": "Berichtsvorlage für die Zeit nach der Installation öffnen",
+            "note": "Halten Sie nach den freigegebenen Arbeiten fest, was installiert und welche Prüfungen durchgeführt wurden. Dokumentieren Sie die Kundenabnahme separat."
           }
         },
         {
