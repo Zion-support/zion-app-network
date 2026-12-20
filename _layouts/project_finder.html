@@ -98,9 +98,9 @@
 <a class="standalone-guide" href="{{ standalone.url | escape }}" hreflang="{{ standalone.lang | escape }}">{{ standalone.name | escape }}</a>
 {%- endif %}
 </div>
-{% assign row_previous = item.previous | default: previous_slug %}<div class="move"><a class="previous" href="#p-{{ row_previous }}">← {{ copy.previous | escape }}</a>
+{% assign row_previous = item.previous %}{% unless item.direct %}{% assign row_previous = previous_slug %}{% endunless %}<div class="move">{% if row_previous %}<a class="previous" href="#p-{{ row_previous }}">← {{ copy.previous | escape }}</a>{% endif %}
 <a class="self" href="#p-{{ slug }}" aria-label="{{ copy.link | escape }} · {{ title | escape }}">#</a>
-<a href="#p-{{ item.next }}" class="next">{{ copy.next | escape }} →</a></div></article>{% assign previous_slug = slug %}
+{% if item.next %}<a href="#p-{{ item.next }}" class="next">{{ copy.next | escape }} →</a>{% endif %}</div></article>{% assign previous_slug = slug %}
 {% endfor %}
 </section></main>
 <footer><div class="wrap"><a href="https://github.com/Zion-support/zion-app-network" hreflang="en">{{ ui.source | escape }}</a></div></footer>

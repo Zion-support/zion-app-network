@@ -98,8 +98,8 @@ class Finder(unittest.TestCase):
                 html = template.render(site={'data': DATA}, page=page)
                 parsed = Links(html)
                 self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
-                self.assertEqual(len(parsed.projects), 481)
-                self.assertEqual(len(set(parsed.projects.values())), 481)
+                self.assertEqual(len(parsed.projects), 482)
+                self.assertEqual(len(set(parsed.projects.values())), 482)
                 self.assertEqual(sum("/lab/" not in link for link in parsed.examples), 76 + len(DATA["project_briefs"]["items"]))
                 self.assertEqual(sum('/lab/' in link for link in parsed.examples), 24)
                 self.assertIn(f'<html lang="{ui["lang"]}">', html)
@@ -121,12 +121,15 @@ class Finder(unittest.TestCase):
                         assigned.append((ref, f'/zion-app-network/collections-{code}.html#{row["id"]}'))
                 self.assertEqual(Counter(assigned), Counter(parsed.groups))
                 direct = {"p-rto-rpo-planner", "p-green-cloud-picker"}
-                self.assertEqual(set(list(parsed.projects)[-2:]), direct)
+                energy = "p-energy-usage-optimizer"
+                self.assertEqual(list(parsed.projects)[-3:], ["p-rto-rpo-planner", "p-green-cloud-picker", energy])
+                self.assertNotIn(energy, parsed.edges)
+                self.assertNotIn(energy, parsed.back)
                 for project in direct:
                     other, = direct - {project}
                     self.assertEqual(parsed.edges[project], other)
                     self.assertEqual(parsed.back[project], other)
-                original = set(parsed.projects) - direct
+                original = set(parsed.projects) - direct - {energy}
                 self.assertEqual(len(original), 479)
                 first = current = next(iter(parsed.projects))
                 seen = set()

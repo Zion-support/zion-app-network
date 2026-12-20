@@ -8219,7 +8219,7 @@ class StartHereBrowserTests(unittest.TestCase):
 
 
 
-    def test_directory_and_finder_open_recovery_and_green_tools_by_keyboard(self):
+    def test_directory_and_finder_open_standalone_recovery_and_energy_tools_by_keyboard(self):
         import json
         from liquid import Environment
         import yaml
@@ -8249,7 +8249,8 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.route(root + filename, lambda route, *, html=rendered:
                            route.fulfill(body=html, content_type="text/html; charset=utf-8"))
             suffix = "" if code == "en" else f"index-{lang.lower()}.html"
-            tools = (("rto-rpo-planner", "planner-title"), ("green-cloud-picker", ""))
+            tools = (("rto-rpo-planner", "planner-title"), ("green-cloud-picker", ""),
+                     ("energy-usage-optimizer", "energy-title"))
             for slug, fragment in tools:
                 page.route(ORIGIN + f"/{slug}/" + suffix,
                            lambda route, *, lang=lang, fragment=fragment: route.fulfill(

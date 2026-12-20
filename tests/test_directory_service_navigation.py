@@ -958,9 +958,10 @@ class StandaloneRecoveryAndCloudPickerTests(unittest.TestCase):
         directory = env.from_string((ROOT / "_layouts/network_directory.html").read_text())
         finder = env.from_string((ROOT / "_layouts/project_finder.html").read_text())
         more = json.loads((ROOT / "_data/more_guides.json").read_text())
-        tools = (("rto-rpo-planner", "#planner-title"), ("green-cloud-picker", ""))
+        tools = (("rto-rpo-planner", "#planner-title"), ("green-cloud-picker", ""),
+                 ("energy-usage-optimizer", "#energy-title"))
         category = next(group for group in more["groups"] if group["title"]["en"] == "AI and technology")
-        self.assertEqual(len(category["links"]), 10)
+        self.assertEqual(len(category["links"]), 11)
         for code, language in {"en":"en", "pt":"pt-BR", "es":"es", "fr":"fr", "de":"de"}.items():
             with self.subTest(locale=code):
                 directory_meta = yaml.safe_load((ROOT / f"directory-{code}.html").read_text().split("---")[1])
