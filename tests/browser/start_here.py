@@ -4711,6 +4711,59 @@ class StartHereBrowserTests(unittest.TestCase):
                     reverse = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{current}"]')
                     expect(reverse).to_have_attribute("href", GUIDE_ROOT + names[current])
 
+    def test_asset_return_receipt_opens_local_rma_example_by_keyboard(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+
+        for lang, (suffix, _) in LOCALES.items():
+            filename = f"asset-return-verification-guide{suffix}.html"
+            guide = base + filename
+            rma = ORIGIN + "/zion-ai-rma-tracker/" + (f"index{suffix}.html" if suffix else "")
+            page.route(guide, lambda route, *, file=ROOT / filename: route.fulfill(
+                path=file, content_type="text/html; charset=utf-8"))
+            for asset, mime in (("network-guides.css", "text/css"), ("preserve-return-guide-v2.js", "text/javascript")):
+                page.route(base + "assets/" + asset, lambda route, *, file=ROOT / "assets" / asset, mime=mime:
+                           route.fulfill(path=file, content_type=mime + "; charset=utf-8"))
+            # The RMA project publishes independently. Model its verified heading and guide link,
+            # without requesting production pages in CI.
+            page.route(rma, lambda route, *, lang=lang, guide=guide: route.fulfill(
+                body=f'<!doctype html><html lang="{lang}"><main><h2 id="rma-example" tabindex="-1">RMA example</h2><a href="{guide}" id="asset-return-guide">Asset return guide</a></main></html>',
+                content_type="text/html; charset=utf-8"))
+
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    # Reset after the previous viewport's return; a hash-only navigation has no HTTP response.
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(guide + "#split-custody").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#split-custody")
+                    expect(section).to_be_focused()
+                    expected = rma + "#rma-example"
+                    target = section.locator(f'a[href="{expected.removeprefix(ORIGIN)}"]')
+                    expect(target).to_have_count(1)
+                    expect(page.locator('a[href^="/zion-ai-rma-tracker/"]')).to_have_count(1)
+                    expect(target).to_have_attribute("hreflang", lang)
+                    links = section.locator("a")
+                    expect(links).to_have_count(6)
+                    # The original evidence and completion links still come first.
+                    for index in range(links.count()):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(target).to_be_focused()
+                    expect(target).to_be_in_viewport()
+                    self.assertTrue(target.evaluate(
+                        "link => link.getBoundingClientRect().left >= 0 && link.getBoundingClientRect().right <= innerWidth"))
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(expected)
+                    expect(page.locator("#rma-example")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    page.keyboard.press("Tab")
+                    expect(page.locator("#asset-return-guide")).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(guide)
+                    print(f"{lang} {width}px: both receipt and return keyboard routes passed")
+
     def test_split_custody_written_evidence_request_round_trip_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

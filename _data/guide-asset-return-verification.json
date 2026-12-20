@@ -188,6 +188,10 @@
                 {
                   "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-destination-example",
                   "label": "Compare pickup and destination evidence"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/#rma-example",
+                  "label": "See why delivery is not vendor acceptance (RMA)"
                 }
               ]
             }
@@ -398,6 +402,10 @@
                 {
                   "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-destination-example",
                   "label": "Comparar as evidências de coleta e destino"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/index-pt-br.html#rma-example",
+                  "label": "Veja por que entrega não é aceite do fornecedor (RMA)"
                 }
               ]
             }
@@ -608,6 +616,10 @@
                 {
                   "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-destination-example",
                   "label": "Comparar las pruebas de recogida y destino"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/index-es.html#rma-example",
+                  "label": "Por qué la entrega no equivale a la aceptación del proveedor (RMA)"
                 }
               ]
             }
@@ -818,6 +830,10 @@
                 {
                   "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-destination-example",
                   "label": "Comparer les justificatifs d’enlèvement et de destination"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/index-fr.html#rma-example",
+                  "label": "Pourquoi la livraison ne vaut pas acceptation du fournisseur (RMA)"
                 }
               ]
             }
@@ -1028,6 +1044,10 @@
                 {
                   "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-destination-example",
                   "label": "Nachweise für Abholung und Ziel vergleichen"
+                },
+                {
+                  "href": "/zion-ai-rma-tracker/index-de.html#rma-example",
+                  "label": "Warum Zustellung keine Annahme durch den Lieferanten ist (RMA)"
                 }
               ]
             }
