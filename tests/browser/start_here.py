@@ -871,7 +871,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=service-request",
+        page.route(root + helper + "?v=service-request-rescheduled",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for suffix, _ in LOCALES.values():
             name = f"datacenter-service-request-guide-2026{suffix}.html"
@@ -883,7 +883,7 @@ class StartHereBrowserTests(unittest.TestCase):
             suffix, target_suffix = LOCALES[locale][0], LOCALES[destination][0]
             source = f"datacenter-service-request-guide-2026{suffix}.html"
             target = f"datacenter-service-request-guide-2026{target_suffix}.html"
-            for section in ("define-request", "prepare-quote", "review-handoff"):
+            for section in ("define-request", "prepare-quote", "rescheduled-installation", "review-handoff"):
                 with self.subTest(locale=locale, destination=destination, section=section):
                     page.goto("about:blank")
                     anchor = "#" + section
@@ -900,6 +900,39 @@ class StartHereBrowserTests(unittest.TestCase):
         page.goto(root + "datacenter-service-request-guide-2026-pt-br.html#practice")
         expect(page.locator('nav[data-field-guide-fragment] a[hreflang="en"]')).to_have_attribute(
             "href", GUIDE_ROOT + "datacenter-service-request-guide-2026.html")
+
+    def test_rescheduled_installation_opens_local_completion_report_with_native_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    request = f"datacenter-service-request-guide-2026{suffix}.html"
+                    report = f"field-service-completion-pack-2026{suffix}.html"
+                    for name in (request, report):
+                        page.route(root + name, lambda route, *, path=ROOT / name:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + request).status, 200)
+                    toc = page.locator('.guide-contents a[href="#rescheduled-installation"]')
+                    toc.press("Enter")
+                    expect(page).to_have_url(root + request + "#rescheduled-installation")
+                    exercise = page.locator("#rescheduled-installation")
+                    expect(exercise).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(exercise.locator("[data-guide-section-return]")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    follow_up = exercise.locator("[data-guide-section-follow-up]")
+                    expect(follow_up).to_be_focused()
+                    expect(follow_up).to_be_in_viewport()
+                    expect(follow_up).to_have_attribute("hreflang", locale)
+                    self.assertLessEqual(page.locator("html").evaluate("(el) => el.scrollWidth"), width)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#report")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(page.locator("#report-title")).to_be_in_viewport()
 
     def test_datacenter_move_and_asset_custody_have_local_keyboard_round_trips(self):
         page = self.page

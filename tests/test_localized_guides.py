@@ -2782,6 +2782,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 self.assertIn(backlink, [a['href'] for a in Page(before_card + after_card).find('a')])
 
+    def test_rescheduled_installation_keeps_rack_return_then_local_completion_report(self):
+        request = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                source = guides.render(request, locale, self.models)
+                exercise = source.split('id="rescheduled-installation"', 1)[1].split('</section>', 1)[0]
+                section = Page(exercise)
+                report = f'field-service-completion-pack-2026{suffix}.html'
+                self.assertEqual(section.find('a'), [
+                    {'href': f'/zion-app-network/field-visit-handoff-2026{suffix}.html#rack-readiness-title',
+                     'hreflang': lang, 'data-guide-section-return': None},
+                    {'href': f'/zion-app-network/{report}#report', 'hreflang': lang,
+                     'data-guide-section-follow-up': None},
+                ])
+                self.assertFalse(section.find('form'))
+                destination = Page((ROOT / report).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([a.get('tabindex') for a in destination.find('section')
+                                  if a.get('id') == 'report'], ['-1'])
+
     def test_datacenter_locale_switch_preserves_only_supported_focus_targets(self):
         request = next(g for g in self.models if g['id'] == 'service-request')
         for locale in guides.LOCALES:
@@ -2790,12 +2812,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a.get('data-field-guide-fragment') for a in rendered.find('nav')
                                   if 'data-field-guide-fragment' in a], ['review-handoff'])
                 self.assertIn({'defer': None,
-                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request'},
+                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-rescheduled'},
                               rendered.find('script'))
                 sections = [a for a in rendered.find('section') if a.get('id') in
-                            {'define-request', 'prepare-quote', 'review-handoff'}]
+                            {'define-request', 'prepare-quote', 'rescheduled-installation', 'review-handoff'}]
                 self.assertEqual([a.get('id') for a in sections],
-                                 ['define-request', 'prepare-quote', 'review-handoff'])
+                                 ['define-request', 'prepare-quote', 'rescheduled-installation', 'review-handoff'])
                 self.assertTrue(all(a.get('tabindex') == '-1' for a in sections))
 
 
@@ -5390,7 +5412,7 @@ class LocalizedGuideTests(unittest.TestCase):
                         'storage-maintenance': ('client-review', 'storage-review'),
                         'people-energy': ('people-planning', 'people-planning'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
-                        'service-request': ('review-handoff', 'service-request'),
+                        'service-request': ('review-handoff', 'service-request-rescheduled'),
                         'legal-ops': ('documents', 'legal-review-sections'),
                         'form-builder-planning': ('request-to-completion', 'form-builder-exercises'),
                     }[model['id']]

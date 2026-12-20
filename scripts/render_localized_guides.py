@@ -76,7 +76,7 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-return-guide-v2.js"></script>'
     if guide['id'] == 'service-request':
         language_nav_attrs = ' data-field-guide-fragment="review-handoff"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-rescheduled"></script>'
     if guide['id'] == 'legal-ops':
         language_nav_attrs = ' data-field-guide-fragment="documents"'
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=legal-review-sections"></script>'

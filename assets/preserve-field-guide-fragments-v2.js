@@ -39,7 +39,7 @@
     documents: ['review-status'],
     'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example'],
     'controlled-change': ['incident-evidence'],
-    'review-handoff': ['define-request', 'prepare-quote'],
+    'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation'],
     'request-to-completion': ['tray-fit', 'return-intake'],
     'representative-test': ['partial-verification', 'departure-example-title'],
     'sample-handoff': [
