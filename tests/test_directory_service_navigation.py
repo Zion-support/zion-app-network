@@ -959,7 +959,14 @@ class StandaloneCloudCostEstimatorLocaleTests(unittest.TestCase):
                 directory_meta = yaml.safe_load(directory_source.split("---")[1])
                 directory_html = directory.render(page=directory_meta, site={"data": {**DATA, "more_guides": more_guides}})
                 details = directory_html.split("<summary>" + category["title"][code] + " (", 1)[1].split("</details>", 1)[0]
-                self.assertEqual([link["href"] for link in Document(details).attrs("a")].index(target), 9)
+                links = [link["href"] for link in Document(details).attrs("a")]
+                suffix = "" if code == "en" else f"-{language.lower()}"
+                self.assertEqual(links[8:12], [
+                    "/llm-cost-optimizer/" + filename + "#cost-comparison",
+                    f"/terraform-cost-guard/cost-review{suffix}.html#cost-example",
+                    f"/report-scheduler-ai/report-freshness{suffix}.html#freshness-example",
+                    target,
+                ])
                 self.assertEqual(directory_html.count(f'href="{target}"'), 1)
                 self.assertIn(f'href="{target}">{label}</a>', details)
 
@@ -986,7 +993,7 @@ class StandaloneRecoveryAndCloudPickerTests(unittest.TestCase):
         tools = (("rto-rpo-planner", "#planner-title"), ("green-cloud-picker", ""),
                  ("energy-usage-optimizer", "#energy-title"))
         category = next(group for group in more["groups"] if group["title"]["en"] == "AI and technology")
-        self.assertEqual(len(category["links"]), 11)
+        self.assertEqual(len(category["links"]), 12)
         for code, language in {"en":"en", "pt":"pt-BR", "es":"es", "fr":"fr", "de":"de"}.items():
             with self.subTest(locale=code):
                 directory_meta = yaml.safe_load((ROOT / f"directory-{code}.html").read_text().split("---")[1])
@@ -995,6 +1002,11 @@ class StandaloneRecoveryAndCloudPickerTests(unittest.TestCase):
                 finder_html = finder.render(page=finder_meta, site={"data": DATA})
                 details = directory_html.split("<summary>" + category["title"][code] + " (", 1)[1].split("</details>", 1)[0]
                 directory_links = [link["href"] for link in Document(details).attrs("a")]
+                self.assertEqual(len(directory_links), 12)
+                suffix = "" if code == "en" else f"-{language.lower()}"
+                cpu_guide = f"/k8s-rightsizer-ai/cpu-requests{suffix}.html#cpu-request-example"
+                self.assertEqual(directory_links[11], cpu_guide)
+                self.assertEqual(directory_html.count(f'href="{cpu_guide}"'), 1)
                 projects = Links(finder_html)
                 for offset, (slug, anchor) in enumerate(tools):
                     path = f"/{slug}/" + (f"index-{language.lower()}.html" if code != "en" else "")
