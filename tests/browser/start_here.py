@@ -2540,6 +2540,11 @@ class StartHereBrowserTests(unittest.TestCase):
             guide_url = ORIGIN + guide_path
             example_path = guide_path + "#onboarding-example"
             example_url = ORIGIN + example_path
+            vendor_indexes = [index for index, entry in enumerate(field_group["links"])
+                              if entry["href"][code] == example_path]
+            self.assertEqual(len(vendor_indexes), 1, f"Expected one vendor example entry for {lang}")
+            vendor_index = vendor_indexes[0]
+            vendor_entry = field_group["links"][vendor_index]
             for filename, template in ((f"directory-{code}.html", directory_layout),
                                        (f"projects-{code}.html", finder_layout)):
                 metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
@@ -2566,10 +2571,10 @@ class StartHereBrowserTests(unittest.TestCase):
                     summary.press("Enter")
                     expect(summary).to_be_focused()
                     expect(category).to_have_attribute("open", "")
-                    for entry in field_group["links"]:
+                    for entry in field_group["links"][:vendor_index + 1]:
                         page.keyboard.press("Tab")
                         expect(category.locator(f'a[href="{entry["href"][code]}"]')).to_be_focused()
-                    expect(link).to_have_text(field_group["links"][-1]["label"][code])
+                    expect(link).to_have_text(vendor_entry["label"][code])
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(example_url)
