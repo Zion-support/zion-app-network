@@ -3332,7 +3332,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=field-written-request",
+        page.route(root + helper + "?v=field-timestamp-example",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         readers = {lang: f"field-documentation-readiness{suffix}.html"
                    for lang, (suffix, _) in LOCALES.items()}
@@ -3391,7 +3391,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         base = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(base + helper + "?v=field-written-request", lambda route:
+        page.route(base + helper + "?v=field-timestamp-example", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         locales = list(LOCALES)
         for index, (locale, (suffix, _)) in enumerate(LOCALES.items()):
@@ -3419,6 +3419,45 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(fragment)).to_be_focused()
                 page.goto(base + destination + "#preparar")
                 expect(page.locator(f'nav.lang a[lang="{locale}"]')).to_have_attribute("href", guide)
+
+    def test_field_documentation_keeps_the_timestamp_example_when_switching_language(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        fragment = "#timestamp-reconciliation-example"
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(base + helper + "?v=field-timestamp-example", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for suffix, _ in LOCALES.values():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(base + report, lambda route, *, report=report:
+                       route.fulfill(path=ROOT / report, content_type="text/html; charset=utf-8"))
+        locales = list(LOCALES)
+        for width in (390, 1366):
+            page.set_viewport_size({"width": width, "height": 720})
+            for index, source in enumerate(locales):
+                with self.subTest(width=width, source=source):
+                    destination = locales[(index + 1) % len(locales)]
+                    guide = f"field-documentation-readiness{LOCALES[source][0]}.html"
+                    suffix = LOCALES[destination][0]
+                    next_guide = f"field-documentation-readiness{suffix}.html"
+                    page.goto(base + guide + fragment)
+                    expect(page.locator(fragment)).to_be_focused()
+                    language = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]')
+                    expect(language).to_have_attribute("href", next_guide + fragment)
+                    language.press("Enter")
+                    expect(page).to_have_url(base + next_guide + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator(fragment)).to_be_focused()
+                    expect(page.locator(fragment + " h2")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    report_link = page.locator(fragment + " [data-timestamp-completion-report]")
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+                    expect(report_link).to_have_attribute("hreflang", destination)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(base + f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator("#report")).to_be_focused()
 
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
         page = self.page
