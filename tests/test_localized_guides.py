@@ -1844,6 +1844,34 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(main.get('id'), 'content')
                 self.assertEqual(main.get('tabindex'), '-1')
 
+    def test_visit_window_answer_opens_the_local_pending_test_report(self):
+        spec = importlib.util.spec_from_file_location('operations_cases', ROOT / 'scripts/render_operations_cases.py')
+        operations = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(operations)
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                visit_file = operations.path(operations.VISIT, locale).removeprefix(operations.BASE)
+                incident_file = operations.path(operations.INCIDENT, locale).removeprefix(operations.BASE)
+                visit = (ROOT / visit_file).read_text(encoding='utf-8')
+                incident = (ROOT / incident_file).read_text(encoding='utf-8')
+                self.assertEqual(visit, operations.render(operations.VISIT, locale))
+                self.assertNotIn('data-visit-report-handoff', operations.render(operations.INCIDENT, locale))
+                self.assertNotIn('data-visit-report-handoff', incident)
+                self.assertEqual(visit.count('data-visit-report-handoff'), 1)
+                answer = visit.split('<details class="answer">', 1)[1].split('</details>', 1)[0]
+                self.assertIn(operations.COPY[locale]['visitReportPending'], answer)
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                report_file = f'field-service-completion-pack-2026{suffix}.html'
+                self.assertEqual(Page(answer).find('a'), [{
+                    'href': f'/zion-app-network/{report_file}#report', 'hreflang': lang,
+                    'data-visit-report-handoff': None}])
+                report = Page((ROOT / report_file).read_text(encoding='utf-8'))
+                self.assertEqual(report.find('html')[0]['lang'], lang)
+                sections = [attrs for attrs in report.find('section') if attrs.get('id') == 'report']
+                self.assertEqual(len(sections), 1)
+                self.assertEqual(sections[0].get('tabindex'), '-1')
+
     def test_equipment_warranty_cost_example_uses_written_responsibility_and_local_scope(self):
         locales = [('en', '', 'in writing'), ('pt-BR', '-pt-br', 'confirmação por escrito'),
                    ('es', '-es', 'confirmación por escrito'), ('fr', '-fr', 'confirmation écrite'),

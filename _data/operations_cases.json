@@ -1,5 +1,7 @@
 {
   "en": {
+    "visitReportPending": "If access ends before the full test, record the work actually done and leave the test pending, with an owner and a time for the next update. That record does not mark the visit complete or authorize extending site access.",
+    "visitReportLink": "Use the completion report to record the pending test",
     "incident": "When did service actually return?",
     "intro": "A checkout stopped accepting orders. Reconstruct the interruption from three events, then choose which evidence belongs in the handoff.",
     "first": "The first order fails. The operator logs the time and the affected checkout.",
@@ -32,6 +34,8 @@
     "moreinfo": "From stock checks to service recovery, choose a question, check your answer and find related projects."
   },
   "pt": {
+    "visitReportPending": "Se o acesso terminar antes do teste completo, registre o trabalho efetivamente realizado e mantenha o teste pendente, com responsável e horário da próxima atualização. Esse registro não encerra a visita nem autoriza estender o acesso ao local.",
+    "visitReportLink": "Use o relatório de conclusão para registrar o teste pendente",
     "incident": "Quando o serviço voltou de fato?",
     "intro": "O caixa parou de aceitar pedidos. Reconstrua a interrupção a partir de três eventos e escolha o que registrar na passagem de turno.",
     "first": "O primeiro pedido falha. A equipe registra o horário e o caixa afetado.",
@@ -64,6 +68,8 @@
     "moreinfo": "Do estoque à recuperação de um serviço, escolha uma pergunta, confira a resposta e encontre projetos relacionados."
   },
   "es": {
+    "visitReportPending": "Si el acceso termina antes de completar la prueba, registra el trabajo realizado y deja la prueba pendiente, con una persona responsable y la hora de la próxima actualización. Ese registro no da por terminada la visita ni autoriza ampliar el acceso al lugar.",
+    "visitReportLink": "Usa el informe de cierre para registrar la prueba pendiente",
     "incident": "¿Cuándo se restableció el servicio?",
     "intro": "La caja dejó de aceptar pedidos. Reconstruye el corte a partir de tres hechos y decide qué registrar en el cambio de turno.",
     "first": "Falla el primer pedido. El equipo registra la hora y la caja afectada.",
@@ -96,6 +102,8 @@
     "moreinfo": "Del inventario a la recuperación de un servicio, elige una pregunta, comprueba tu respuesta y encuentra proyectos relacionados."
   },
   "fr": {
+    "visitReportPending": "Si l’accès prend fin avant le test complet, consignez le travail effectué et indiquez que le test reste en attente, avec un responsable et l’heure du prochain point. Ce compte rendu ne clôt pas l’intervention et n’autorise pas à prolonger l’accès au site.",
+    "visitReportLink": "Utilisez le rapport de fin d’intervention pour consigner le test en attente",
     "incident": "Quand le service a-t-il vraiment repris ?",
     "intro": "La caisse n’accepte plus les commandes. Reconstituez la panne à partir de trois faits et choisissez les éléments à transmettre à la relève.",
     "first": "La première commande échoue. L’équipe note l’heure et la caisse concernée.",
@@ -128,6 +136,8 @@
     "moreinfo": "Du stock au rétablissement d’un service, choisissez une question, vérifiez votre réponse et explorez les projets associés."
   },
   "de": {
+    "visitReportPending": "Endet der Zugang vor dem vollständigen Test, dokumentieren Sie die erledigten Arbeiten und halten Sie den Test mit verantwortlicher Person und Zeitpunkt der nächsten Rückmeldung als offen fest. Dieser Eintrag schließt den Einsatz nicht ab und erlaubt keine Verlängerung des Standortzugangs.",
+    "visitReportLink": "Verwenden Sie den Abschlussbericht, um den offenen Test zu dokumentieren",
     "incident": "Wann war der Dienst wieder verfügbar?",
     "intro": "Die Kasse nahm keine Bestellungen mehr an. Rekonstruieren Sie den Ausfall anhand von drei Ereignissen und wählen Sie die Belege für die Schichtübergabe aus.",
     "first": "Die erste Bestellung schlägt fehl. Das Team erfasst Uhrzeit und betroffene Kasse.",

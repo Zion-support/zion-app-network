@@ -67,6 +67,12 @@ def render(key, locale):
     discovery = ('' if locale == 'pt' else '/' + locale) + '/discovery/#dq'
     heading = escape(title)
     description = escape(intro)
+    visit_report = ''
+    if not incident:
+        report_suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+        report_href = BASE + 'field-service-completion-pack-2026' + report_suffix + '.html#report'
+        report_link = link(report_href, c['visitReportLink'], f' hreflang="{lang}" data-visit-report-handoff')
+        visit_report = f'\n<p>{escape(c["visitReportPending"])} {report_link}.</p>'
     return f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,7 +94,7 @@ def render(key, locale):
 <h1>{heading}</h1><p class="lead">{description}</p></section>
 <ol class="timeline">{sequence}</ol>
 <details class="answer"><summary>{escape(c['inspect'])}</summary>
-<p>{escape(c['finding' if incident else 'decision'])}</p></details>
+<p>{escape(c['finding' if incident else 'decision'])}</p>{visit_report}</details>
 <section class="section" id="tools"><h2>{escape(c['tools'])}</h2>
 <p class="section-intro">{escape(c['note'])}</p>
 <ul class="grid resources">{chr(10).join(cards)}</ul></section>
