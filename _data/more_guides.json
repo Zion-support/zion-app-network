@@ -574,6 +574,22 @@
             "fr": "/green-cloud-picker/index-fr.html",
             "de": "/green-cloud-picker/index-de.html"
           }
+        },
+        {
+          "label": {
+            "en": "Energy Usage Optimizer",
+            "pt": "Otimizador do consumo de energia",
+            "es": "Optimizador del consumo de energía",
+            "fr": "Optimiseur de consommation d’énergie",
+            "de": "Optimierer für den Energieverbrauch"
+          },
+          "href": {
+            "en": "/energy-usage-optimizer/#energy-title",
+            "pt": "/energy-usage-optimizer/index-pt-br.html#energy-title",
+            "es": "/energy-usage-optimizer/index-es.html#energy-title",
+            "fr": "/energy-usage-optimizer/index-fr.html#energy-title",
+            "de": "/energy-usage-optimizer/index-de.html#energy-title"
+          }
         }
       ]
     },
