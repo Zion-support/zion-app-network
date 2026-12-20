@@ -123,7 +123,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isLegal = family === 'app-network-batch80-oct05';
       const scriptName = isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
-        : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-written-request'
+        : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-timestamp-example'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
@@ -134,7 +134,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
       const sections = isAnalytics ? ['metric-coverage']
         : isLegal ? ['documents', 'review-status']
-        : isFieldDoc ? ['report-handoff-example', 'pedido-titulo']
+        : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
         : isSre ? ['controlled-change', 'incident-evidence']
         : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
@@ -203,7 +203,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isVoice ? 'transcript-review'
           : isSre ? 'incident-evidence'
           : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
-        const missingSections = isVoice ? [missing, ...sections.slice(1)] : [missing];
+        const missingSections = isVoice ? [missing, ...sections.slice(1)]
+          : isFieldDoc ? [missing, 'timestamp-reconciliation-example'] : [missing];
         for (const id of missingSections) {
           window.location.hash = '#' + id;
           available.delete(id);
