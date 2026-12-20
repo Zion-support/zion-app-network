@@ -2408,6 +2408,79 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(directory)
                     expect(page.locator("html")).to_have_attribute("lang", lang)
 
+    def test_spare_parts_finder_keeps_the_local_example_and_adds_the_original_guide(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        data_names = ("guide-ui", "finder_copy", "field_calculators", "project_map", "collection_index",
+                      "project_topics", "project_search_labels", "project_briefs", "guide-catalog-navigation")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in data_names}
+        finder_layout = Environment().from_string(
+            (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
+        for asset, version, content_type in (
+            ("project-finder.js", "?v=finder-standalone-navigation", "text/javascript"),
+            ("project-finder.css", "?v=search-focus-1", "text/css"),
+            ("network-guides.css", "", "text/css"),
+        ):
+            page.route(root + "assets/" + asset + version,
+                       lambda route, *, path=ROOT / "assets" / asset, mime=content_type:
+                       route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
+
+        slug = "zion-ai-spare-parts-matcher"
+        for lang in LOCALES:
+            code = lang[:2]
+            filename = f"projects-{code}.html"
+            finder = root + filename + "#p-" + slug
+            metadata = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+            html = finder_layout.render(page=metadata, site={"data": data})
+            page.route(root + filename, lambda route, *, html=html: route.fulfill(
+                body=html, content_type="text/html; charset=utf-8"))
+            primary_path = f"/{code}/{slug}/"
+            original_path = f"/{slug}/" + ("" if code == "en" else f"index-{lang.lower()}.html")
+            # These destinations are maintained separately. Fixtures keep the QA off the live site.
+            for path, fragment in ((primary_path, "task-example"), (original_path, "guide")):
+                page.route(ORIGIN + path, lambda route, *, lang=lang, fragment=fragment: route.fulfill(
+                    body=f'<html lang="{lang}"><main id="{fragment}" tabindex="-1">Verification</main></html>',
+                    content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(finder).status, 200)
+                    result = page.locator("#p-" + slug)
+                    expect(result).to_have_count(1)
+                    expect(result).to_be_focused()
+                    title, sample, guide = (result.locator(selector) for selector in
+                                            ("h2 a", "a.sample", "a.standalone-guide"))
+                    expect(title).to_have_attribute("href", primary_path)
+                    expect(title).to_have_attribute("hreflang", lang)
+                    expect(sample).to_have_attribute("href", primary_path + "#task-example")
+                    expect(guide).to_have_count(1)
+                    expect(guide).to_have_attribute("href", original_path + "#guide")
+                    expect(guide).to_have_attribute("hreflang", lang)
+                    expect(guide).to_have_text(data["project_map"][slug]["standalone"][code]["name"])
+                    for link in (title, sample, guide):
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    expect(guide).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + original_path + "#guide")
+                    expect(page.locator("#guide")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    page.goto(finder)
+                    expect(result).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(title).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(sample).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + primary_path + "#task-example")
+                    expect(page.locator("#task-example")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+
     def test_catalog_and_finder_open_the_same_language_site_survey_checklist_by_keyboard(self):
         import json
         from liquid import Environment
