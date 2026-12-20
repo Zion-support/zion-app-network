@@ -135,6 +135,16 @@ Próxima acción y responsable:</pre>
 <p><strong>Después de repetir la prueba:</strong> Si la prueba de carga autorizada resulta satisfactoria, anote la fecha y la referencia de la evidencia. Separe los dos estados: «prueba técnica superada» y «aceptación del cliente pendiente». <a class="representative-test-report-case" href="/zion-app-network/cases-es.html#reports" hreflang="es">Volver al caso de revisión del informe de campo</a>.</p>
 <p><a class="representative-test-s7-summary" href="/zion-app-network/brief/es/ai-document-summarizer.html#task-example" hreflang="es">Volver al resumen del informe del lector S7</a></p>
 </section>
+<section class="card" id="rollback-example" tabindex="-1" aria-labelledby="rollback-example-title">
+<h2 id="rollback-example-title">Ejemplo ficticio: el servicio volvió a su estado anterior</h2>
+<p>La orden de trabajo DEMO-27 prevé un cambio programado en un equipo de pruebas. La comprobación acordada exige 10 conexiones correctas en 10 intentos. A las 14:10 (UTC−03:00), tras el cambio, funcionaron 8 de 10 intentos. El técnico restauró la configuración anterior según el plan de recuperación aprobado.</p>
+<ul>
+<li><strong>Cambio intentado.</strong> No entregado: la prueba no cumplió el criterio acordado. Registra el resultado de 8 de 10 como DEMO-27-A.</li>
+<li><strong>Servicio tras revertir el cambio.</strong> A las 14:20 (UTC−03:00), el operador del sitio repitió la misma comprobación y registró 10 intentos correctos de 10 como DEMO-27-B. Esto verifica el estado anterior del servicio para esa prueba, no la entrega del nuevo cambio.</li>
+<li><strong>Responsable y próxima actualización.</strong> La persona responsable del cambio actualizará la conversación de servicio antes de las 15:00 (UTC−03:00). Mantén el cambio abierto. La actualización no es una cita ni autoriza otro intento.</li>
+</ul>
+<p><a href="#report">Registra ambos resultados en la plantilla del informe</a></p>
+</section>
 <aside class="notice" aria-labelledby="boundary"><h2 id="boundary">Finalización y aceptación son pasos distintos</h2><p>El informe del técnico registra la visita. La aceptación del cliente debe documentarse por separado. Esta guía no envía informes, aprueba trabajos, manda correos ni cierra incidencias.</p></aside>
 <section aria-labelledby="explore"><h2 id="explore">Continúe el flujo del servicio</h2><div class="links"><a href="app-network-operations-evidence-checklist-2026-es.html#before-closure" hreflang="es">Revisar las evidencias antes del cierre</a>
 <a href="field-documentation-readiness-es.html#pedido-titulo" hreflang="es">Abrir el modelo para solicitar evidencias de campo</a>

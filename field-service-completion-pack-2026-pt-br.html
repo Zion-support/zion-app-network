@@ -136,6 +136,16 @@ Próxima ação e responsável:</pre>
 <p><strong>Depois do reteste:</strong> Se o teste sob carga autorizado passar, registre a data e a referência da evidência. Mantenha os dois estados separados: “reteste técnico aprovado” e “aceite do cliente pendente”. <a class="representative-test-report-case" href="/zion-app-network/cases-pt.html#reports" hreflang="pt-BR">Voltar ao caso de conferência de laudos de campo</a>.</p>
 <p><a class="representative-test-s7-summary" href="/zion-app-network/brief/pt/ai-document-summarizer.html#task-example" hreflang="pt-BR">Voltar ao resumo do laudo do leitor S7</a></p>
 </section>
+<section class="card" id="rollback-example" tabindex="-1" aria-labelledby="rollback-example-title">
+<h2 id="rollback-example-title">Exemplo fictício: o serviço voltou ao estado anterior</h2>
+<p>A ordem de serviço DEMO-27 prevê uma alteração programada em uma estação de teste. A verificação combinada exige 10 conexões bem-sucedidas em 10 tentativas. Às 14:10 (UTC−03:00), após a alteração, 8 de 10 tentativas tiveram sucesso. O técnico restaurou a configuração anterior conforme o plano de recuperação aprovado.</p>
+<ul>
+<li><strong>Alteração tentada.</strong> Não entregue: o teste não atingiu o critério combinado. Registre o resultado de 8 em 10 como DEMO-27-A.</li>
+<li><strong>Serviço após a reversão.</strong> Às 14:20 (UTC−03:00), o operador do local repetiu a mesma verificação e registrou 10 tentativas bem-sucedidas em 10 como DEMO-27-B. Isso comprova o estado anterior do serviço nesse teste, não a entrega da nova alteração.</li>
+<li><strong>Responsável e próxima atualização.</strong> O responsável pela mudança atualizará o chamado no mesmo fio às 15:00 (UTC−03:00), no máximo. Mantenha a mudança em aberto. A atualização não é um agendamento nem autorização para tentar novamente.</li>
+</ul>
+<p><a href="#report">Registre os dois resultados no modelo de relatório</a></p>
+</section>
 <aside class="notice" aria-labelledby="boundary"><h2 id="boundary">Conclusão e aceite são etapas distintas</h2><p>O relatório do técnico registra a visita. O aceite do cliente deve ser documentado separadamente. Este guia não envia relatórios, aprova serviços, envia emails nem encerra chamados.</p></aside>
 <section aria-labelledby="explore"><h2 id="explore">Continue o fluxo do serviço</h2><div class="links"><a href="app-network-operations-evidence-checklist-2026-pt-br.html#before-closure" hreflang="pt-BR">Revisar evidências antes do fechamento</a>
 <a href="field-documentation-readiness-pt-br.html#pedido-titulo" hreflang="pt-BR">Abrir o modelo de pedido de evidências de campo</a>

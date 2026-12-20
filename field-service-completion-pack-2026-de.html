@@ -135,6 +135,16 @@ Nächste Maßnahme und verantwortliche Person:</pre>
 <p><strong>Nach der Wiederholungsprüfung:</strong> Wenn der genehmigte Lasttest erfolgreich ist, erfassen Sie das Datum und die Referenz zum Nachweis. Halten Sie beide Status getrennt fest: „technischer Test bestanden“ und „Kundenabnahme offen“. <a class="representative-test-report-case" href="/zion-app-network/cases-de.html#reports" hreflang="de">Zum Fall zur Prüfung des Einsatzberichts zurückkehren</a>.</p>
 <p><a class="representative-test-s7-summary" href="/zion-app-network/brief/de/ai-document-summarizer.html#task-example" hreflang="de">Zurück zur Zusammenfassung des Berichts zum Scanner S7</a></p>
 </section>
+<section class="card" id="rollback-example" tabindex="-1" aria-labelledby="rollback-example-title">
+<h2 id="rollback-example-title">Fiktives Beispiel: Der vorherige Dienstzustand wurde wiederhergestellt</h2>
+<p>Der Arbeitsauftrag DEMO-27 sieht eine geplante Änderung an einem Testarbeitsplatz vor. Für die vereinbarte Prüfung müssen 10 von 10 Verbindungsversuchen erfolgreich sein. Um 14:10 (UTC−03:00) waren nach der Änderung 8 von 10 Versuchen erfolgreich. Der Techniker stellte nach dem freigegebenen Wiederherstellungsplan die vorherige Einstellung wieder her.</p>
+<ul>
+<li><strong>Versuchte Änderung.</strong> Nicht geliefert: Die Prüfung erfüllte das vereinbarte Kriterium nicht. Erfassen Sie das Ergebnis 8 von 10 als DEMO-27-A.</li>
+<li><strong>Dienst nach der Rücknahme.</strong> Um 14:20 (UTC−03:00) wiederholte der Standortbetreiber dieselbe Prüfung und dokumentierte 10 erfolgreiche Versuche von 10 als DEMO-27-B. Das bestätigt den vorherigen Dienstzustand für diese Prüfung, nicht die Umsetzung der Änderung.</li>
+<li><strong>Verantwortung und nächste Rückmeldung.</strong> Die für die Änderung zuständige Person aktualisiert den bestehenden Serviceverlauf bis 15:00 (UTC−03:00). Die Änderung bleibt offen. Die Rückmeldung ist weder ein Termin noch eine Freigabe für einen weiteren Versuch.</li>
+</ul>
+<p><a href="#report">Beide Ergebnisse in der Berichtsvorlage dokumentieren</a></p>
+</section>
 <aside class="notice" aria-labelledby="boundary"><h2 id="boundary">Arbeitsabschluss und Abnahme sind getrennte Schritte</h2><p>Der Technikerbericht dokumentiert den Einsatz. Die Kundenabnahme muss gesondert festgehalten werden. Dieser Leitfaden übermittelt keine Berichte, genehmigt keine Arbeiten, versendet keine E-Mails und schließt keine Tickets.</p></aside>
 <section aria-labelledby="explore"><h2 id="explore">Den Serviceablauf fortsetzen</h2><div class="links"><a href="app-network-operations-evidence-checklist-2026-de.html#before-closure" hreflang="de">Nachweise vor dem Abschluss prüfen</a>
 <a href="field-documentation-readiness-de.html#pedido-titulo" hreflang="de">Musteranfrage für fehlende Nachweise vor Ort öffnen</a>
