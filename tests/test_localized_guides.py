@@ -1844,6 +1844,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(main.get('id'), 'content')
                 self.assertEqual(main.get('tabindex'), '-1')
 
+    def test_equipment_warranty_cost_example_uses_written_responsibility_and_local_scope(self):
+        locales = [('en', '', 'in writing'), ('pt-BR', '-pt-br', 'confirmação por escrito'),
+                   ('es', '-es', 'confirmación por escrito'), ('fr', '-fr', 'confirmation écrite'),
+                   ('de', '-de', 'schriftlich bestätigen')]
+        for lang, suffix, written in locales:
+            with self.subTest(lang=lang):
+                source = (ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8')
+                wrapper = ('<section class="panel" id="warranty-repair-cost-example" tabindex="-1" '
+                           'aria-labelledby="warranty-repair-cost-title">')
+                self.assertEqual(source.count(wrapper), 1)
+                self.assertIn('</section>' + wrapper, source)
+                panel = source.split(wrapper, 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(panel).find('h2'), [{'id': 'warranty-repair-cost-title'}])
+                responsibility = re.findall(r'<p>(.*?)</p>', panel)[1]
+                self.assertIn(written, responsibility)
+                destination = f'{guides.ORIGIN}/ai-procurement-copilot/'
+                if suffix:
+                    destination += f'index{suffix}.html'
+                self.assertEqual(Page(panel).find('a'), [{'href': destination + '#scope-example',
+                                                         'hreflang': lang, 'data-warranty-cost-example': None}])
+
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
             'en': ('', 'Skip to main content', 'Languages'),
