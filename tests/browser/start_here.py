@@ -6781,6 +6781,53 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + destination)
                 expect(page.locator(f'nav.langbar a[hreflang="{lang}"]')).to_have_attribute("href", GUIDE_ROOT + source)
 
+    def test_directory_timestamp_example_is_the_next_link_after_the_original_guide(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            name = f"directory-{lang[:2]}.html"
+            data = yaml.safe_load((ROOT / name).read_text().split("---")[1])
+            html = template.render(page=data, site=site)
+            page.route(root + name, lambda route, *, body=html:
+                       route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+        for width in (390, 1366):
+            page.set_viewport_size({"width": width, "height": 720})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang, width=width):
+                    directory = f"directory-{lang[:2]}.html#field-documentation-card"
+                    guide = f"field-documentation-readiness{suffix}.html"
+                    target = "#timestamp-reconciliation-example"
+                    page.goto(root + directory)
+                    expect(page.locator("#field-documentation-card")).to_be_focused()
+                    card = page.locator('article[aria-labelledby="field-documentation-card"]')
+                    self.assertEqual(page.locator('section[aria-labelledby="service-planning-title"] article').count(), 5)
+                    page.keyboard.press("Tab")
+                    expect(card.locator("summary")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    primary = card.locator(".field-documentation-card-link")
+                    expect(primary).to_be_focused()
+                    expect(primary).to_have_attribute("href", GUIDE_ROOT + guide + "#pedido-titulo")
+                    page.keyboard.press("Tab")
+                    shortcut = card.locator(".field-documentation-timestamp-link")
+                    expect(shortcut).to_be_focused()
+                    expect(shortcut).to_have_attribute("hreflang", lang)
+                    expect(shortcut).to_have_attribute("href", GUIDE_ROOT + guide + target)
+                    expect(shortcut).to_be_in_viewport()
+                    self.assertGreaterEqual(shortcut.bounding_box()["height"], 44)
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + target)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(target)).to_be_focused()
+                    expect(page.locator(target + " h2")).to_be_in_viewport()
+
     def test_directory_field_documentation_round_trip_at_390px(self):
         import json
         from liquid import Environment
