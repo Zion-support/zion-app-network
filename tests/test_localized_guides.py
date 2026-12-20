@@ -1844,21 +1844,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(main.get('id'), 'content')
                 self.assertEqual(main.get('tabindex'), '-1')
 
-    def test_equipment_warranty_cost_example_links_to_same_language_cost_evidence(self):
-        for lang, suffix in [('en', ''), ('pt-BR', '-pt-br'), ('es', '-es'), ('fr', '-fr'), ('de', '-de')]:
+    def test_equipment_warranty_cost_example_uses_written_responsibility_and_local_scope(self):
+        locales = [('en', '', 'in writing'), ('pt-BR', '-pt-br', 'confirmação por escrito'),
+                   ('es', '-es', 'confirmación por escrito'), ('fr', '-fr', 'confirmation écrite'),
+                   ('de', '-de', 'schriftlich bestätigen')]
+        for lang, suffix, written in locales:
             with self.subTest(lang=lang):
                 source = (ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8')
-                purchase = source.split('id="equipment-purchase-lot"', 1)[1].split('</section>', 1)[0]
-                example = purchase.split('<h3 id="warranty-repair-cost-example" tabindex="-1">', 1)[1]
-                self.assertEqual(source.count('id="warranty-repair-cost-example"'), 1)
-                destination = f'field-quote-readiness-2026{suffix}.html'
-                self.assertEqual(Page(example).find('a'), [{'href': destination + '#quote-cost-evidence-example',
-                                                          'hreflang': lang, 'data-warranty-cost-example': None}])
-                target = Page((ROOT / destination).read_text(encoding='utf-8'))
-                self.assertEqual(target.find('html')[0]['lang'], lang)
-                received = [section for section in target.find('section') if section.get('id') == 'quote-cost-evidence-example']
-                self.assertEqual(len(received), 1)
-                self.assertEqual(received[0].get('tabindex'), '-1')
+                wrapper = ('<section class="panel" id="warranty-repair-cost-example" tabindex="-1" '
+                           'aria-labelledby="warranty-repair-cost-title">')
+                self.assertEqual(source.count(wrapper), 1)
+                self.assertIn('</section>' + wrapper, source)
+                panel = source.split(wrapper, 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(panel).find('h2'), [{'id': 'warranty-repair-cost-title'}])
+                responsibility = re.findall(r'<p>(.*?)</p>', panel)[1]
+                self.assertIn(written, responsibility)
+                destination = f'{guides.ORIGIN}/ai-procurement-copilot/'
+                if suffix:
+                    destination += f'index{suffix}.html'
+                self.assertEqual(Page(panel).find('a'), [{'href': destination + '#scope-example',
+                                                         'hreflang': lang, 'data-warranty-cost-example': None}])
 
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
@@ -3749,6 +3754,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 worksheet = (ROOT / f'field-quote-readiness-2026{suffix}.html').read_text()
                 example = worksheet.split('id="quote-cost-evidence-example"', 1)[1].split('</section>', 1)[0]
                 target = guides.route(request, locale) + '#prepare-quote'
+                revised_quote = guides.local_path(request, locale) + '#review-handoff'
                 planner_file = 'index.html' if locale == 'en' else f'home-{locale}.html'
                 planner_path = '' if locale == 'en' else planner_file
                 itinerary = f'/zion-app-network/{planner_path}#visit-window'
@@ -3763,6 +3769,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': itinerary, 'hreflang': guides.UI[locale]['lang']},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'data-revised-quote-evidence': None, 'href': revised_quote,
+                     'hreflang': guides.UI[locale]['lang']},
                 ])
                 planner = Page((ROOT / planner_file).read_text(encoding='utf-8'))
                 self.assertEqual(planner.find('html')[0]['lang'], guides.UI[locale]['lang'])
@@ -3773,7 +3781,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(s.get('id') == 'equipment-availability-example' for s in lifecycle.find('section')), 1)
                 destination = (ROOT / guides.local_path(request, locale)).read_text()
                 self.assertIn('id="prepare-quote"', destination)
-                self.assertEqual(Page(destination).find('html')[0]['lang'], guides.UI[locale]['lang'])
+                destination_page = Page(destination)
+                self.assertEqual(destination_page.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([tag for tag, attrs in destination_page.tags
+                                  if attrs.get('id') == 'review-handoff'], ['section'])
 
     def test_quote_cost_example_links_to_the_local_second_technician_handoff(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -5624,16 +5635,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 delay_file = f'app-network-batch67-sept27{delay_suffix}.html'
                 delay = delay_file + '#calculator'
                 support = f'app-network-ai-customer-support-2026{delay_suffix}.html#support-handoff-worked-example'
+                hold_file = f'app-network-operations-evidence-checklist-2026{suffix}.html'
                 self.assertEqual(Page(sample).find('a'), [
                     {'href': delay, 'hreflang': lang},
                     {'href': request, 'hreflang': lang},
                     {'class': 'field-support-handoff-example', 'href': support, 'hreflang': lang},
                     {'href': href, 'hreflang': lang},
+                    {'data-expired-hold-example': None, 'href': hold_file + '#late-po-window-example',
+                     'hreflang': lang},
                 ])
                 delay_page = Page((ROOT / delay_file).read_text(encoding='utf-8'))
                 self.assertEqual(delay_page.find('html')[0]['lang'], lang)
                 self.assertEqual([a['id'] for a in delay_page.find('section')
                                   if a.get('id') == 'calculator'], ['calculator'])
+                hold = Page((ROOT / hold_file).read_text(encoding='utf-8'))
+                self.assertEqual(hold.find('html')[0]['lang'], lang)
+                self.assertEqual([tag for tag, attrs in hold.tags
+                                  if attrs.get('id') == 'late-po-window-example'], ['h3'])
                 target = Page((ROOT / target_name).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual(sum(section.get('id') == 'equipment-destination-example'
