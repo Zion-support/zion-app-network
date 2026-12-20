@@ -18,6 +18,7 @@ class Links(HTMLParser):
         super().__init__()
         self.projects, self.edges, self.examples = {}, {}, set()
         self.back = {}
+        self.walkthroughs = {}
         self.groups, self.ids, self.links = [], [], set()
         self.feed(source)
 
@@ -41,6 +42,8 @@ class Links(HTMLParser):
         self.links.add(url)
         if 'hreflang' in a and getattr(self, 'in_title', False) and hasattr(self, 'current'):
             self.projects[self.current] = (url, a['hreflang'])
+        if a.get('class') == 'standalone-guide':
+            self.walkthroughs.setdefault(self.current, []).append((url, a['hreflang']))
         if a.get('class') == 'previous':
             self.back[self.current] = url[1:]
         if a.get('class') == 'next':
@@ -100,6 +103,12 @@ class Finder(unittest.TestCase):
                 self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
                 self.assertEqual(len(parsed.projects), 482)
                 self.assertEqual(len(set(parsed.projects.values())), 482)
+                forecast = 'p-forecast-accuracy-ai'
+                self.assertEqual(parsed.projects[forecast], ('/forecast-accuracy-ai/', 'en'))
+                suffix = '' if code == 'en' else f'index-{ui["lang"].lower()}.html'
+                self.assertEqual(parsed.walkthroughs[forecast], [
+                    (f'/forecast-accuracy-ai/{suffix}#accuracy-example', ui['lang']),
+                ])
                 self.assertEqual(sum("/lab/" not in link for link in parsed.examples), 76 + len(DATA["project_briefs"]["items"]))
                 self.assertEqual(sum('/lab/' in link for link in parsed.examples), 24)
                 self.assertIn(f'<html lang="{ui["lang"]}">', html)
