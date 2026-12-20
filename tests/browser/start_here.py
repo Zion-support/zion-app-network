@@ -4117,6 +4117,67 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(home)
                         expect(page.locator("html")).to_have_attribute("lang", lang)
 
+    def test_field_visit_timing_exercise_opens_local_unperformed_test_report(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "field_calculators", "collection_index", "practice_ui", "practice_topics",
+                 "practice_cases", "practice_profiles", "project_topics", "reading_notes")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        practice = Environment().from_string((ROOT / "_layouts/practice.html").read_text(encoding="utf-8"))
+        page.route(root + "assets/practice.css", lambda route:
+                   route.fulfill(path=ROOT / "assets/practice.css", content_type="text/css"))
+        page.route(root + "assets/practice.js?v=topic-selector", lambda route:
+                   route.fulfill(path=ROOT / "assets/practice.js", content_type="text/javascript"))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang, width=width):
+                    code = lang[:2]
+                    path = f"practice/field-{code}.html"
+                    report = data["practice_ui"][code]["report"]["route"]
+                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                    rendered = practice.render(page=meta, site={"data": data})
+                    page.route(root + path, lambda route, *, body=rendered:
+                               route.fulfill(body=body, content_type="text/html; charset=utf-8"))
+                    page.route(root + report, lambda route, *, file=ROOT / report:
+                               route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + path + "#batch91-oct05").status, 200)
+                    exercise = page.locator("#batch91-oct05")
+                    expect(exercise).to_be_focused()
+                    expect(page.locator('nav.shortcuts a[href$="#report"]')).to_have_attribute(
+                        "href", GUIDE_ROOT + report + "#report")
+                    link = exercise.get_by_role("link", name=data["practice_ui"][code]["testNotRunReport"],
+                                                exact=True)
+                    expect(page.locator('a[href$="#representative-test"]')).to_have_count(1)
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + report + "#representative-test")
+                    expect(link).to_have_attribute("hreflang", lang)
+                    old_links = exercise.locator(".case-links a")
+                    read_suffix = "" if code == "en" else "-" + code
+                    self.assertEqual(old_links.evaluate_all("(xs) => xs.map(a => a.getAttribute('href'))"), [
+                        GUIDE_ROOT + f"app-network-batch91-oct05{read_suffix}.html",
+                        GUIDE_ROOT + report + "#representative-test",
+                        GUIDE_ROOT + f"collections-{code}.html#batch91-oct05",
+                        "#guide-batch91-showcase",
+                    ])
+                    for _ in range(12):
+                        page.keyboard.press("Tab")
+                        if page.locator(":focus").get_attribute("href") == old_links.first.get_attribute("href"):
+                            break
+                    expect(old_links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#representative-test")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#representative-test")).to_be_focused()
+                    expect(page.locator("#representative-test-title")).to_be_in_viewport()
+
     def test_stock_check_and_local_stock_reservation_exercise_round_trip_at_390px(self):
         import json
         from liquid import Environment

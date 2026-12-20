@@ -111,6 +111,9 @@
 <a href="{{ base }}cases-{{ locale }}.html#store" hreflang="{{ common.lang }}">{{ ui.stockReservations | escape }}</a>
 <a href="{{ base }}lab/{{ locale }}/ai-inventory-forecaster.html#task-example" hreflang="{{ common.lang }}">{{ ui.stockCheckReturn | escape }}</a>
 {% endif %}
+{% if page.topic == 'field' and key == 'batch91-oct05' %}
+<a href="{{ base }}{{ ui.report.route | escape }}#representative-test" hreflang="{{ common.lang | escape }}">{{ ui.testNotRunReport | escape }}</a>
+{% endif %}
 {% if key == 'batch74-oct04' %}
 {% assign role_suffix = locale | prepend: '-' %}{% if locale == 'en' %}{% assign role_suffix = '' %}{% elsif locale == 'pt' %}{% assign role_suffix = '-pt-br' %}{% endif %}
 <a href="{{ base }}app/network-industry-planning{{ role_suffix }}.html#logistics-shift-handoff" hreflang="{{ common.lang }}">{{ ui.handoffOwner | escape }}</a>
