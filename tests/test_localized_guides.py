@@ -5355,6 +5355,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), block)
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 report_path = f"field-service-completion-pack-2026{suffix}.html"
+                rma_file = f"index{suffix}.html" if suffix else ""
                 language = guides.UI[locale]["lang"]
                 self.assertEqual(Page(block).find("a"), [
                     {"href": guides.route(model, locale) + "#verify-return", "hreflang": language},
@@ -5364,6 +5365,7 @@ class LocalizedGuideTests(unittest.TestCase):
                      "hreflang": language},
                     {"href": f"/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-destination-example",
                      "hreflang": language},
+                    {"href": f"/zion-ai-rma-tracker/{rma_file}#rma-example", "hreflang": language},
                 ])
                 move = next(g for g in self.models if g["id"] == "service-request")
                 move_block = guides.render(move, locale, self.models).split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
