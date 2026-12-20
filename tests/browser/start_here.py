@@ -107,6 +107,46 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_signed_report_correction_opens_the_local_evidence_request(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width in (390, 1366):
+            page.set_viewport_size({"width": width, "height": 768})
+            for locale, (suffix, _) in LOCALES.items():
+                source = root + f"field-service-completion-pack-2026{suffix}.html"
+                request = root + f"field-documentation-readiness{suffix}.html#pedido-titulo"
+                filename = ROOT / Path(source).name
+                page.route(source, lambda route, *, path=filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+                with self.subTest(locale=locale, width=width):
+                    self.assertEqual(page.goto(source + "#report").status, 200)
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    self.assertTrue(page.evaluate(
+                        "() => document.documentElement.scrollWidth === document.documentElement.clientWidth"))
+                    links = page.locator("#report a")
+                    expect(links).to_have_count(14)
+                    for link in links.all():
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    prior = "pt" if locale == "pt-BR" else locale
+                    expect(links.nth(13)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"directory-{prior}.html#service-planning-title")
+                    example = page.locator('#report + section[aria-labelledby="signed-report-correction"]')
+                    expect(example.locator("h2")).to_have_attribute("tabindex", "-1")
+                    expect(example).to_contain_text("DEMO-41")
+                    expect(example).to_contain_text("F-08")
+                    action = example.locator(".report-correction-request")
+                    page.keyboard.press("Tab")
+                    expect(action).to_be_focused()
+                    expect(action).to_have_attribute("hreflang", locale)
+                    self.assertEqual(action.evaluate("a => a.href"), request)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(request)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    self.assertEqual(page.locator("form").count(), 0)
+
     def test_form_rehearsal_opens_the_local_pilot_checklist_by_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
