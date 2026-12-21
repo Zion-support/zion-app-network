@@ -9070,5 +9070,43 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#report-title")).to_be_in_viewport()
 
 
+    def test_crew_case_reaches_same_language_native_staffing_link_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        names = ("guide-ui", "project_briefs", "work_cases", "finder_copy")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        source = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")
+        layout = Environment().from_string(source)
+        routes = {"en": "", "pt-BR": "index-pt-br.html", "es": "index-es.html",
+                  "fr": "index-fr.html", "de": "index-de.html"}
+        for width, height in ((1280, 800), (390, 640)):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, filename in routes.items():
+                with self.subTest(lang=lang, width=width):
+                    case = f"cases-{lang[:2]}.html"
+                    meta = yaml.safe_load((ROOT / case).read_text(encoding="utf-8").split("---")[1])
+                    html = layout.render(page=meta, site={"data": data})
+                    page.unroute(root + case)
+                    page.route(root + case, lambda route, *, html=html: route.fulfill(
+                        body=html, content_type="text/html; charset=utf-8"))
+                    page.goto("about:blank")
+                    page.goto(root + case + "#crew")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    prior = page.locator('#crew a[href*="app-network-batch55-sept27"]')
+                    link = page.locator("#crew [data-staffing-example]")
+                    expect(prior).to_have_count(1)
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    expect(link).to_have_attribute("href",
+                        f"{ORIGIN}/it-staffing-calculator/{filename}#staffing-example")
+                    prior.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
