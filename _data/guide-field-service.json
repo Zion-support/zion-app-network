@@ -190,9 +190,13 @@
             },
             {
               "name": "Technician selection",
-              "description": "A nearby technician is ten minutes away. The site requires an access credential and experience with this scanner model.",
+              "description": "A nearby technician is ten minutes away. The site requires an access credential and experience with this scanner model. Before confirming the visit, check that the technician meets the site and equipment requirements and is available for the full window.",
               "href": "https://ziontechgroup.com/field-service-dispatch-ai/",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04.html#shift-qualification-example",
+                "label": "See why five names may not cover four slots"
+              }
             },
             {
               "name": "Visit scheduling",
@@ -498,9 +502,13 @@
             },
             {
               "name": "Escolha do técnico",
-              "description": "Um profissional próximo pode chegar em dez minutos. A unidade exige credenciamento e experiência com o modelo do leitor.",
+              "description": "Um profissional próximo pode chegar em dez minutos. A unidade exige credenciamento e experiência com o modelo do leitor. Antes de confirmar a visita, verifique se o técnico atende aos requisitos de acesso e do equipamento e tem disponibilidade para toda a janela.",
               "href": "https://ziontechgroup.com/field-service-dispatch-ai/pt/",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-pt-br.html#shift-qualification-example",
+                "label": "Veja por que cinco nomes podem não cobrir quatro vagas"
+              }
             },
             {
               "name": "Agenda da visita",
@@ -805,9 +813,13 @@
             },
             {
               "name": "Selección del técnico",
-              "description": "Un técnico está a diez minutos. El centro exige acreditación y experiencia con este modelo de lector.",
+              "description": "Un técnico está a diez minutos. El centro exige acreditación y experiencia con este modelo de lector. Antes de confirmar la visita, compruebe que el técnico cumple los requisitos de acceso y del equipo y está disponible durante toda la franja.",
               "href": "https://ziontechgroup.com/field-service-dispatch-ai/es/",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-es.html#shift-qualification-example",
+                "label": "Vea por qué cinco nombres quizá no cubran cuatro puestos"
+              }
             },
             {
               "name": "Agenda de la visita",
@@ -1112,9 +1124,13 @@
             },
             {
               "name": "Choix du technicien",
-              "description": "Un technicien se trouve à dix minutes. Le site exige une habilitation et une expérience de ce modèle de lecteur.",
+              "description": "Un technicien se trouve à dix minutes. Le site exige une habilitation et une expérience de ce modèle de lecteur. Avant de confirmer la visite, vérifiez que le technicien répond aux exigences d’accès et de compétence pour l’équipement et qu’il est disponible sur tout le créneau.",
               "href": "https://ziontechgroup.com/field-service-dispatch-ai/fr/",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-fr.html#shift-qualification-example",
+                "label": "Voir pourquoi cinq personnes peuvent ne pas suffire pour quatre postes"
+              }
             },
             {
               "name": "Planification de la visite",
@@ -1419,9 +1435,13 @@
             },
             {
               "name": "Fachkraft auswählen",
-              "description": "Eine Fachkraft ist zehn Minuten entfernt. Der Standort verlangt eine Zutrittsberechtigung und Erfahrung mit diesem Modell.",
+              "description": "Eine Fachkraft ist zehn Minuten entfernt. Der Standort verlangt eine Zutrittsberechtigung und Erfahrung mit diesem Modell. Prüfen Sie vor der Terminbestätigung, ob die Fachkraft die Zutritts- und Geräteanforderungen erfüllt und während des gesamten Zeitfensters verfügbar ist.",
               "href": "https://ziontechgroup.com/field-service-dispatch-ai/de/",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-de.html#shift-qualification-example",
+                "label": "Warum fünf Personen für vier Plätze nicht immer ausreichen"
+              }
             },
             {
               "name": "Termin planen",
