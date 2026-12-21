@@ -3100,7 +3100,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 guide = Page((ROOT / dest).read_text(encoding='utf-8'))
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
                 self.assertIn({'id': 'before-work', 'tabindex': '-1'}, guide.find('h2'))
-                self.assertIn('/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=scope-change-fragments',
+                self.assertIn('/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=handoff-worked-examples',
                               [script.get('src') for script in Page(source).find('script')])
 
     def test_rack_readiness_example_keeps_four_local_evidence_and_owner_pairs(self):

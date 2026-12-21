@@ -91,6 +91,7 @@ const equipmentSections = ['equipment-destination-example', 'equipment-availabil
 const handoffSections = [
   'sample-handoff', 'rack-access-evidence', 'scope-change-example',
   'scope-change-title', 'scope-change-message',
+  'replacement-serial-mismatch', 'rented-equipment-site-change',
 ];
 const fieldGuideCases = [
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
@@ -140,7 +141,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
-        : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=scope-change-fragments';
+        : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=handoff-worked-examples';
       const helpers = [...page.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag)
         .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
       assert.equal(helpers.length, 1);
@@ -225,7 +226,9 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isSre ? 'incident-evidence'
           : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
         const missingSections = isVoice ? [missing, ...sections.slice(1)]
-          : isFieldDoc ? [missing, 'timestamp-reconciliation-example'] : [missing];
+          : isFieldDoc ? [missing, 'timestamp-reconciliation-example']
+          : section === 'sample-handoff' ? [missing, 'replacement-serial-mismatch', 'rented-equipment-site-change']
+          : [missing];
         for (const id of missingSections) {
           window.location.hash = '#' + id;
           available.delete(id);
