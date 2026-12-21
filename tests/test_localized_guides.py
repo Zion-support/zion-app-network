@@ -5712,6 +5712,36 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn('R-02', example)
                     self.assertGreaterEqual(example.count('R-01'), 2)
 
+    def test_reliability_incident_evidence_links_to_the_local_timestamp_example(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                old_anchor = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
+                old = f'https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026{suffix}.html#{old_anchor}'
+                target = f'field-documentation-readiness{suffix}.html'
+                anchor = 'timestamp-reconciliation-example'
+                new = f'/zion-app-network/{target}#{anchor}'
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(len(Page(section).find('article')), 6)
+                    links = Page(section).find('a')
+                    self.assertEqual([a for a in links if a['href'] == old], [{'href': old, 'hreflang': lang}])
+                    card = next(part for part in section.split('</article>') if '#support-deadlines' in part)
+                    actions = Page(card).find('a')
+                    self.assertEqual(len(actions), 4)
+                    self.assertTrue(actions[0]['href'].endswith(f'#operational-planning-{locale}'))
+                    self.assertTrue(actions[2]['href'].endswith('#support-deadlines'))
+                    self.assertEqual(actions[3], {'href': new, 'hreflang': lang})
+                    self.assertEqual(section.count(new), 1)
+                destination = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                targets = [a for _, a in destination.tags if a.get('id') == anchor]
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0].get('tabindex'), '-1')
+
     def test_storage_execution_evidence_links_to_the_local_signed_report_example(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
