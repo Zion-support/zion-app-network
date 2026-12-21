@@ -190,27 +190,32 @@
         "en": {
           "title": "Field service and revenue analysis",
           "intro": "The 25 September 2026 catalog featured twelve field-service and revenue projects in a network of 772 repositories.",
-          "example": "To plan two visits on the same day, start with Dispatch Window Optimizer and Route Density Planner. Record each access window, the travel time between sites and who can accept the work."
+          "example": "To plan two visits on the same day, start with Dispatch Window Optimizer and Route Density Planner. Record each access window, the travel time between sites and who can accept the work.",
+          "exampleLink": {"label": "See a fictional example of overlapping visits", "href": "/dispatch-window-optimizer/#window-overlap-example"}
         },
         "pt": {
           "title": "Serviços de campo e análise de receita",
           "intro": "O catálogo de 25 de setembro de 2026 destacou doze projetos de serviços de campo e receita em uma rede de 772 repositórios.",
-          "example": "Para planejar duas visitas no mesmo dia, comece pelo Dispatch Window Optimizer e pelo Route Density Planner. Registre os horários de acesso, o tempo de deslocamento e quem pode dar o aceite em cada local."
+          "example": "Para planejar duas visitas no mesmo dia, comece pelo Dispatch Window Optimizer e pelo Route Density Planner. Registre os horários de acesso, o tempo de deslocamento e quem pode dar o aceite em cada local.",
+          "exampleLink": {"label": "Ver um exemplo fictício de duas visitas no mesmo horário", "href": "/dispatch-window-optimizer/index-pt-br.html#window-overlap-example"}
         },
         "es": {
           "title": "Servicios de campo y análisis de ingresos",
           "intro": "El catálogo del 25 de septiembre de 2026 presentó doce proyectos de servicios de campo e ingresos en una red de 772 repositorios.",
-          "example": "Para planificar dos visitas el mismo día, empiece por Dispatch Window Optimizer y Route Density Planner. Anote los horarios de acceso, el tiempo de traslado y quién puede aceptar el trabajo en cada sede."
+          "example": "Para planificar dos visitas el mismo día, empiece por Dispatch Window Optimizer y Route Density Planner. Anote los horarios de acceso, el tiempo de traslado y quién puede aceptar el trabajo en cada sede.",
+          "exampleLink": {"label": "Ver un ejemplo ficticio de dos visitas a la misma hora", "href": "/dispatch-window-optimizer/index-es.html#window-overlap-example"}
         },
         "fr": {
           "title": "Interventions sur site et analyse des revenus",
           "intro": "Le catalogue du 25 septembre 2026 présentait douze projets liés aux interventions sur site et aux revenus dans un réseau de 772 dépôts.",
-          "example": "Pour prévoir deux interventions le même jour, commencez par Dispatch Window Optimizer et Route Density Planner. Notez les créneaux d’accès, le temps de trajet et la personne qui peut réceptionner le travail sur chaque site."
+          "example": "Pour prévoir deux interventions le même jour, commencez par Dispatch Window Optimizer et Route Density Planner. Notez les créneaux d’accès, le temps de trajet et la personne qui peut réceptionner le travail sur chaque site.",
+          "exampleLink": {"label": "Voir un exemple fictif de deux interventions au même créneau", "href": "/dispatch-window-optimizer/index-fr.html#window-overlap-example"}
         },
         "de": {
           "title": "Außendienst und Erlösanalyse",
           "intro": "Der Katalog vom 25. September 2026 stellte zwölf Projekte für Außendienst und Erlösanalyse aus einem Netzwerk von 772 Repositories vor.",
-          "example": "Beginnen Sie bei zwei Einsätzen am selben Tag mit Dispatch Window Optimizer und Route Density Planner. Halten Sie die Zutrittszeiten, die Fahrtzeit zwischen den Standorten und die für die Abnahme zuständige Person fest."
+          "example": "Beginnen Sie bei zwei Einsätzen am selben Tag mit Dispatch Window Optimizer und Route Density Planner. Halten Sie die Zutrittszeiten, die Fahrtzeit zwischen den Standorten und die für die Abnahme zuständige Person fest.",
+          "exampleLink": {"label": "Ein fiktives Beispiel für zwei gleichzeitige Einsätze ansehen", "href": "/dispatch-window-optimizer/index-de.html#window-overlap-example"}
         }
       },
       "apps": [
