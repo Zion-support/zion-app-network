@@ -39,8 +39,8 @@
             },
             {
               "name": "IT staffing",
-              "description": "Estimate the staff time a team needs to cover its workload.",
-              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "description": "Review a fixed fictional staffing estimate and its assumptions. This example does not calculate your staffing needs.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/#staffing-example",
               "source": "https://github.com/Zion-support/it-staffing-calculator",
               "language": "en"
             },
@@ -241,10 +241,10 @@
             },
             {
               "name": "Dimensionamento da equipe de TI",
-              "description": "Estime as horas necessárias para a equipe atender à demanda.",
-              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "description": "Veja as premissas de uma estimativa fictícia de equipe. O exemplo é fixo e não calcula o tamanho da sua equipe.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/index-pt-br.html#staffing-example",
               "source": "https://github.com/Zion-support/it-staffing-calculator",
-              "language": "en"
+              "language": "pt"
             },
             {
               "name": "Transforme a análise de pico em um plano de cobertura",
@@ -443,10 +443,10 @@
             },
             {
               "name": "Dotación de personal de TI",
-              "description": "Estima las horas de personal necesarias para cubrir la carga de trabajo.",
-              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "description": "Revise una estimación ficticia y fija de personal y sus supuestos. El ejemplo no calcula su dotación de personal.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/index-es.html#staffing-example",
               "source": "https://github.com/Zion-support/it-staffing-calculator",
-              "language": "en"
+              "language": "es"
             },
             {
               "name": "Convierta el cálculo de horas punta en un plan de cobertura",
@@ -645,10 +645,10 @@
             },
             {
               "name": "Effectifs informatiques",
-              "description": "Estimez le nombre d’heures de travail nécessaires pour couvrir la charge de l’équipe.",
-              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "description": "Consultez une estimation fictive des effectifs et ses hypothèses. Cet exemple fixe ne calcule pas vos besoins en personnel.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/index-fr.html#staffing-example",
               "source": "https://github.com/Zion-support/it-staffing-calculator",
-              "language": "en"
+              "language": "fr"
             },
             {
               "name": "Transformez le calcul de pointe en plan de couverture",
@@ -847,10 +847,10 @@
             },
             {
               "name": "Personalbedarf in der IT",
-              "description": "Schätzen Sie die Arbeitsstunden, die ein Team für sein Aufgabenvolumen benötigt.",
-              "href": "https://ziontechgroup.com/it-staffing-calculator/",
+              "description": "Prüfen Sie die Annahmen einer fiktiven Personalschätzung. Das Beispiel ist fest vorgegeben und berechnet nicht Ihren Personalbedarf.",
+              "href": "https://ziontechgroup.com/it-staffing-calculator/index-de.html#staffing-example",
               "source": "https://github.com/Zion-support/it-staffing-calculator",
-              "language": "en"
+              "language": "de"
             },
             {
               "name": "Aus dem Spitzenbedarf einen Personalplan ableiten",
