@@ -4754,6 +4754,38 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s.get('id') for s in target.find('section')].count('quote-cost-evidence-example'), 1)
         self.assertEqual(len(captions), len(suffixes))
 
+    def test_datacenter_separates_acknowledgement_and_report_clocks(self):
+        model = next(g for g in self.models if g['id'] == 'service-request')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        disclaimers = {
+            'en': 'Neither deadline implies resolution or client acceptance.',
+            'pt': 'Nenhum prazo implica resolução ou aceite do cliente.',
+            'es': 'Ningún plazo implica resolución ni aceptación del cliente.',
+            'fr': 'Aucun de ces délais ne vaut résolution ni acceptation du client.',
+            'de': 'Keine der Fristen bedeutet, dass das Problem behoben ist oder der Kunde die Leistung abgenommen hat.',
+        }
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                section = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'prepare-quote')
+                report = f'field-service-completion-pack-2026{suffix}.html'
+                href = guides.ORIGIN + '/zion-app-network/' + report + '#report'
+                example = section['resources'][-1]
+                self.assertIn(disclaimers[locale], example['description'])
+                for clock in ('09:00', '11:00', '16:00', '24'):
+                    self.assertIn(clock, example['description'])
+                self.assertEqual(example['description'].count('16:00'), 2)
+                block = guides.render(model, locale, self.models).split('id="prepare-quote"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.esc(example['name']), block)
+                self.assertIn(guides.esc(example['description']), block)
+                links = Page(block).find('a')
+                self.assertEqual(len(links), 8)
+                self.assertEqual([a for a in links if a['href'] == href], [links[-1]])
+                self.assertEqual(links[-1], {'href': href, 'hreflang': lang})
+                target = Page((ROOT / report).read_text(encoding="utf-8"))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([a.get('tabindex') for a in target.find('section') if a.get('id') == 'report'], ['-1'])
+
     def test_govtech_inspection_opens_the_local_field_documentation_example(self):
         govtech = next(g for g in self.models if g['id'] == 'govtech')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
