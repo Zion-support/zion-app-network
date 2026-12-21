@@ -104,6 +104,7 @@ const fieldGuideCases = [
   ['mining-sample-planning-guide', 'sample-coverage', '#practice'],
   ['app-network-batch78-oct04', 'people-planning', '#practice'],
   ['network-batch96-showcase', 'property-resources', '#practice'],
+  ['network-q4-2026-showcase', 'property', '#practice'],
   ['storage-maintenance-briefing-2026', 'client-review', '#practice'],
   ['network-field-service-showcase', 'service-intake', '#practice'],
   ['app-network-batch80-oct05', 'documents', '#practice'],
@@ -114,9 +115,10 @@ for (const [family, section, unknown] of fieldGuideCases) {
   const isVoice = family === 'app-network-ai-voice-omnichannel-2026';
   const isFieldService = family === 'network-field-service-showcase';
   const isRealEstate = family === 'network-batch96-showcase';
-  const directory = isFieldService || isRealEstate ? 'app/' : '';
+  const isQuarterlyShowcase = family === 'network-q4-2026-showcase';
+  const directory = isFieldService || isRealEstate || isQuarterlyShowcase ? 'app/' : '';
   const isAnalytics = family === 'app-network-ai-data-analytics-2026';
-  const familySuffixes = isVoice || isAnalytics || isRealEstate ? suffixes.map((s) => s === '-pt-br' ? '-pt' : s) : suffixes;
+  const familySuffixes = isVoice || isAnalytics || isRealEstate || isQuarterlyShowcase ? suffixes.map((s) => s === '-pt-br' ? '-pt' : s) : suffixes;
   for (const sourceSuffix of familySuffixes) {
     test(`Preserve ${section} across every language from ${sourceSuffix || 'English'}`, () => {
       const file = `${family}${sourceSuffix}.html`;
@@ -139,6 +141,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isMining ? 'preserve-field-guide-fragments-v2.js?v=mining-sample-coverage'
         : isPeopleEnergy ? 'preserve-field-guide-fragments-v2.js?v=people-energy-baseline'
         : isRealEstate ? 'preserve-field-guide-fragments-v2.js?v=property-resources'
+        : isQuarterlyShowcase ? 'preserve-field-guide-fragments-v2.js?v=q4-showcase-sections'
         : isStorage ? 'preserve-field-guide-fragments-v2.js?v=storage-spare-readiness'
         : isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
@@ -156,6 +159,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isMining ? ['sample-coverage']
         : isPeopleEnergy ? ['people-planning', 'energy-water']
         : isRealEstate ? ['property-resources']
+        : isQuarterlyShowcase ? ['property', 'education', 'energy', 'space', 'platform', 'governance']
         : isStorage ? ['client-review', 'spare-readiness']
         : isAnalytics ? ['metric-coverage']
         : isLegal ? ['documents', 'review-status']
@@ -227,6 +231,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isMining ? 'sample-coverage'
           : isPeopleEnergy ? 'energy-water'
           : isRealEstate ? 'property-resources'
+          : isQuarterlyShowcase ? 'governance'
           : isStorage ? 'spare-readiness'
           : isAnalytics ? 'metric-coverage'
           : isLegal ? 'review-status'

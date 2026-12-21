@@ -5577,13 +5577,14 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([a.get('tabindex') for a in p.find('section')
                                       if a.get('id') in {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'}],
                                      ['-1', '-1', '-1'])
-                elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate'}:
+                elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate', 'q4-showcase'}:
                     fragment, version = {
                         'calculator-planning': ('planning-tools', 'calculator-planning-sections'),
                         'mining-planning': ('sample-coverage', 'mining-sample-coverage'),
                         'storage-maintenance': ('client-review', 'storage-spare-readiness'),
                         'people-energy': ('people-planning', 'people-energy-baseline'),
                         'real-estate': ('property-resources', 'property-resources'),
+                        'q4-showcase': ('property', 'q4-showcase-sections'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
                         'service-request': ('review-handoff', 'service-request-rescheduled'),
                         'field-service': ('service-intake', 'field-service-intake'),
@@ -5596,6 +5597,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([n['data-field-guide-fragment'] for n in p.find('nav')
                                       if 'data-field-guide-fragment' in n], [fragment])
                     self.assertIn(fragment, ids)
+                    if model['id'] == 'q4-showcase':
+                        sections = {'property', 'education', 'energy', 'space', 'platform', 'governance'}
+                        self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'}, sections)
                     if model['id'] == 'legal-ops':
                         self.assertEqual([a.get('tabindex') for a in p.find('section')
                                           if a.get('id') in {'documents', 'review-status'}], ['-1', '-1'])

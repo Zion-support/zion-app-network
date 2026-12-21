@@ -15,6 +15,7 @@
     ['client-review', /^storage-maintenance-briefing-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['people-planning', /^app-network-batch78-oct04(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['property-resources', /^network-batch96-showcase(?:-pt|-es|-fr|-de)?\.html$/],
+    ['property', /^network-q4-2026-showcase(?:-pt|-es|-fr|-de)?\.html$/],
     ['controlled-change', /^app-network-batch57-sept27(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['representative-test', /^field-service-completion-pack-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['equipment-destination-example', /^equipment-lifecycle-decision-guide-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
@@ -40,6 +41,7 @@
 
   const additionalSections = {
     'planning-tools': ['more-planning'],
+    property: ['education', 'energy', 'space', 'platform', 'governance'],
     'transcript-review': ['voice-appointments', 'voice-appointment-conflict'],
     documents: ['review-status'],
     'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example'],

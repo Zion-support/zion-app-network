@@ -6912,6 +6912,50 @@ class StartHereBrowserTests(unittest.TestCase):
                     with self.subTest(width=width, source=source, target=target, fragment=fragment):
                         switch_language(source, target, fragment, section if fragment == section else "")
 
+    def test_q4_showcase_language_switch_keeps_the_focused_topic(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        sections = ("#property", "#education", "#energy", "#space", "#platform", "#governance")
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=q4-showcase-sections", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        files = {lang: f"app/network-q4-2026-showcase{suffix.replace('-pt-br', '-pt')}.html"
+                 for lang, (suffix, _) in LOCALES.items()}
+        for name in files.values():
+            page.route(root + name, lambda route, *, name=name: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+
+        def switch_language(source, target, fragment, expected):
+            page.goto("about:blank")
+            self.assertEqual(page.goto(root + files[source] + fragment).status, 200)
+            expect(page.locator("html")).to_have_attribute("lang", source)
+            if fragment in sections:
+                expect(page.locator(fragment)).to_be_focused()
+            for lang, filename in files.items():
+                expect(page.locator(f'nav.languages a[hreflang="{lang}"]')).to_have_attribute(
+                    "href", GUIDE_ROOT + filename + expected, timeout=1000)
+            choice = page.locator(f'nav.languages a[hreflang="{target}"]')
+            choice.press("Shift+Tab")
+            page.keyboard.press("Tab")
+            expect(choice).to_be_focused()
+            page.keyboard.press("Enter")
+            expect(page).to_have_url(root + files[target] + expected)
+            expect(page.locator("html")).to_have_attribute("lang", target)
+            expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + files[target])
+            if expected:
+                expect(page.locator(fragment)).to_be_focused()
+                expect(page.locator(fragment + " h2")).to_be_in_viewport()
+            else:
+                self.assertEqual(page.evaluate("document.activeElement.tagName"), "BODY")
+
+        languages = list(files)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for source, target in zip(languages, languages[1:] + languages[:1]):
+                for fragment in (*sections, "", "#practice", "#property-unknown"):
+                    with self.subTest(width=width, source=source, target=target, fragment=fragment):
+                        switch_language(source, target, fragment, fragment if fragment in sections else "")
+
     def test_case_list_return_targets_the_menu_and_preserves_it_across_languages(self):
         import json
         from liquid import Environment
