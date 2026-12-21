@@ -99,6 +99,7 @@ const fieldGuideCases = [
   ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
   ['app-network-ai-voice-omnichannel-2026', 'transcript-review', '#support-handoff'],
   ['field-documentation-readiness', 'report-handoff-example', '#preparar'],
+  ['storage-maintenance-briefing-2026', 'client-review', '#practice'],
   ['network-field-service-showcase', 'service-intake', '#practice'],
   ['app-network-batch80-oct05', 'documents', '#practice'],
   ['app-network-ai-data-analytics-2026', 'metric-coverage', '#sample-coverage'],
@@ -123,8 +124,10 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
       const isSre = family === 'app-network-batch57-sept27';
       const isFieldDoc = family === 'field-documentation-readiness';
+      const isStorage = family === 'storage-maintenance-briefing-2026';
       const isLegal = family === 'app-network-batch80-oct05';
       const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-intake'
+        : isStorage ? 'preserve-field-guide-fragments-v2.js?v=storage-spare-readiness'
         : isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
         : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-timestamp-example'
@@ -137,6 +140,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.equal(helpers.length, 1);
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
       const sections = isFieldService ? ['service-intake']
+        : isStorage ? ['client-review', 'spare-readiness']
         : isAnalytics ? ['metric-coverage']
         : isLegal ? ['documents', 'review-status']
         : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example']
@@ -203,6 +207,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
           assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
         }
         const missing = isFieldService ? 'service-intake'
+          : isStorage ? 'spare-readiness'
           : isAnalytics ? 'metric-coverage'
           : isLegal ? 'review-status'
           : isFieldDoc ? 'report-handoff-example'

@@ -5333,7 +5333,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=storage-review",
+        page.route(root + helper + "?v=storage-spare-readiness",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         page.route(root + helper + "?v=completion-departure",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
@@ -5825,6 +5825,46 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(root + handoff + "#rack-readiness-title")
                     expect(heading).to_be_focused()
+
+    def test_storage_spare_language_switch_keeps_the_exact_focused_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=storage-spare-readiness", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        storage = {lang: f"storage-maintenance-briefing-2026{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        scope = {lang: f"datacenter-service-request-guide-2026{suffix}.html"
+                 for lang, (suffix, _) in LOCALES.items()}
+        for name in (*storage.values(), *scope.values()):
+            page.route(root + name, lambda route, *, name=name:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+        languages = list(storage)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for source, target in zip(languages, languages[1:] + languages[:1]):
+                with self.subTest(width=width, source=source, target=target):
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + scope[source] + "#define-request").status, 200)
+                    page.locator('#define-request a[href$="#spare-readiness"]').press("Enter")
+                    expect(page).to_have_url(root + storage[source] + "#spare-readiness")
+                    expect(page.locator("#spare-readiness")).to_be_focused()
+                    for code, path in storage.items():
+                        choice = page.locator(f'nav.languages a[hreflang="{code}"]')
+                        expect(choice).to_have_attribute("href", GUIDE_ROOT + path + "#spare-readiness")
+                    page.locator(f'nav.languages a[hreflang="{target}"]').press("Enter")
+                    expect(page).to_have_url(root + storage[target] + "#spare-readiness")
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator("#spare-readiness")).to_be_focused()
+                    expect(page.locator("#spare-readiness h2")).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + storage[target])
+                    page.keyboard.press("Tab")
+                    back = page.locator("#spare-readiness a[data-guide-section-return]")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("hreflang", target)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + scope[target] + "#define-request")
+                    expect(page.locator("#define-request")).to_be_focused()
 
     def test_datacenter_spare_readiness_round_trips_to_local_equipment_scope(self):
         page = self.page

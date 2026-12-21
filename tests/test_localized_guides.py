@@ -5480,7 +5480,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                      ['-1', '-1', '-1'])
                 elif model['id'] in {'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy'}:
                     fragment, version = {
-                        'storage-maintenance': ('client-review', 'storage-review'),
+                        'storage-maintenance': ('client-review', 'storage-spare-readiness'),
                         'people-energy': ('people-planning', 'people-planning'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
                         'service-request': ('review-handoff', 'service-request-rescheduled'),
