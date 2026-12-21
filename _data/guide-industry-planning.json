@@ -76,10 +76,14 @@
           "resources": [
             {
               "name": "Logistics workflow planning",
-              "description": "Use the logistics guide to choose one workflow and define a small, reviewable sample.",
+              "description": "Use the logistics guide to choose one workflow and define a small, reviewable sample. When items travel separately, confirm the receipt for each one before closing the handoff.",
               "href": "/logistics-ai-suite/",
               "language": "en",
-              "linkLabel": "Open the logistics guide"
+              "linkLabel": "Open the logistics guide",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide.html#split-custody",
+                "label": "See the fictional example of two items with separate receipts"
+              }
             },
             {
               "name": "Prepare the request record",
@@ -205,10 +209,14 @@
           "resources": [
             {
               "name": "Planejamento do fluxo logístico",
-              "description": "Use o guia de logística para escolher um fluxo e definir uma amostra pequena que possa ser revisada.",
+              "description": "Use o guia de logística para escolher um fluxo e definir uma amostra pequena que possa ser revisada. Se os itens seguirem separados, confira o comprovante de cada um antes de encerrar a passagem de turno.",
               "href": "/pt/logistics-ai-suite/",
               "language": "pt",
-              "linkLabel": "Abra o guia de logística"
+              "linkLabel": "Abra o guia de logística",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide-pt-br.html#split-custody",
+                "label": "Ver o exemplo fictício de dois itens com comprovantes separados"
+              }
             },
             {
               "name": "Prepare o registro da solicitação",
@@ -334,10 +342,14 @@
           "resources": [
             {
               "name": "Planificación del flujo logístico",
-              "description": "Use la guía de logística para elegir un flujo y definir una muestra pequeña que pueda revisarse.",
+              "description": "Use la guía de logística para elegir un flujo y definir una muestra pequeña que pueda revisarse. Si los artículos viajan por separado, compruebe el justificante de cada uno antes de cerrar el relevo.",
               "href": "/es/logistics-ai-suite/",
               "language": "es",
-              "linkLabel": "Abra la guía de logística"
+              "linkLabel": "Abra la guía de logística",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide-es.html#split-custody",
+                "label": "Ver el ejemplo ficticio de dos artículos con justificantes separados"
+              }
             },
             {
               "name": "Prepare el registro de la solicitud",
@@ -463,10 +475,14 @@
           "resources": [
             {
               "name": "Planifier le flux logistique",
-              "description": "Utilisez le guide logistique pour choisir un flux et définir un petit échantillon à examiner.",
+              "description": "Utilisez le guide logistique pour choisir un flux et définir un petit échantillon à examiner. Si les articles sont acheminés séparément, vérifiez le justificatif de réception de chacun avant de clôturer la relève.",
               "href": "/fr/logistics-ai-suite/",
               "language": "fr",
-              "linkLabel": "Ouvrir le guide logistique"
+              "linkLabel": "Ouvrir le guide logistique",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide-fr.html#split-custody",
+                "label": "Voir l’exemple fictif de deux articles avec des justificatifs distincts"
+              }
             },
             {
               "name": "Préparer la fiche de demande",
@@ -592,10 +608,14 @@
           "resources": [
             {
               "name": "Logistikablauf planen",
-              "description": "Wählen Sie mit dem Logistikleitfaden einen Ablauf und eine kleine, prüfbare Stichprobe.",
+              "description": "Wählen Sie mit dem Logistikleitfaden einen Ablauf und eine kleine, prüfbare Stichprobe. Werden die Gegenstände getrennt befördert, prüfen Sie den Empfangsbeleg für jeden einzelnen, bevor Sie die Übergabe abschließen.",
               "href": "/de/logistics-ai-suite/",
               "language": "de",
-              "linkLabel": "Logistikleitfaden öffnen"
+              "linkLabel": "Logistikleitfaden öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/asset-return-verification-guide-de.html#split-custody",
+                "label": "Fiktives Beispiel mit zwei Gegenständen und getrennten Empfangsbelegen öffnen"
+              }
             },
             {
               "name": "Anfrage erfassen",

@@ -711,12 +711,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn("L-204", source)
                 parsed = Page(source)
                 self.assertEqual(len(parsed.find("table")), 1)
+                self.assertEqual(len(parsed.find("article")), 3)
                 lang = guides.UI[locale]["lang"]
                 suffix = f"-{locale}"
                 guide_suffix = {"en": "", "pt": "-pt-br"}.get(locale, suffix)
                 prefix = f"/{locale}" if locale != "en" else ""
                 self.assertEqual(parsed.find("a"), [
                     {"href": prefix + "/logistics-ai-suite/", "hreflang": lang},
+                    {"href": f"/zion-app-network/asset-return-verification-guide{guide_suffix}.html#split-custody",
+                     "hreflang": lang},
                     {"href": f"/zion-app-network/form-builder-planning-guide{guide_suffix}.html", "hreflang": lang},
                     {"href": f"/zion-app-network/field-documentation-readiness{guide_suffix}.html#pedido-titulo",
                      "hreflang": lang},
@@ -724,6 +727,10 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-app-network/catalog-navigation{guide_suffix}.html#resource-path-{locale}",
                      "hreflang": lang},
                 ])
+                returned = Page((ROOT / f"asset-return-verification-guide{guide_suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(returned.find("html")[0]["lang"], lang)
+                self.assertEqual([section.get("tabindex") for section in returned.find("section")
+                                  if section.get("id") == "split-custody"], ["-1"])
                 requested = (ROOT / f"field-documentation-readiness{guide_suffix}.html").read_text(encoding="utf-8")
                 outgoing = Page(requested)
                 self.assertEqual(outgoing.find("html")[0]["lang"], lang)
