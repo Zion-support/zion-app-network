@@ -5747,6 +5747,54 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#operations-reliability-2026")).to_be_focused()
                 expect(page.locator("#operations-reliability-heading")).to_be_in_viewport()
 
+    def test_calculator_guide_opens_the_local_fixed_staffing_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        repo = "https://github.com/Zion-support/it-staffing-calculator"
+        for locale, (suffix, _) in LOCALES.items():
+            guide_file = f"app-network-batch40-sept25{suffix}.html"
+            people_file = f"app-network-batch78-oct04{suffix}.html"
+            guide = root + guide_file
+            checklist = root + people_file + "#people-planning"
+            page.route(guide, lambda route, *, path=ROOT / guide_file: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+            filename = "" if locale == "en" else f"index-{locale.lower()}.html"
+            target = f"{ORIGIN}/it-staffing-calculator/{filename}"
+            # The separately published app has this native heading; no app calls or inputs.
+            page.route(target, lambda route, *, locale=locale: route.fulfill(
+                body=f'<html lang="{locale}"><h2 id="staffing-example" tabindex="-1">Example</h2></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    page.locator('a[href="#planning-tools"]').press("Enter")
+                    section = page.locator("#planning-tools")
+                    expect(section).to_be_focused()
+                    card = section.locator('a[href*="/it-staffing-calculator/"]')
+                    source_link = section.locator(f'a[href="{repo}"]')
+                    old_checklist = section.locator(f'a[href="{checklist.removeprefix(ORIGIN)}"]')
+                    expect(card).to_have_count(1)
+                    expect(card).to_have_attribute("href", target + "#staffing-example")
+                    expect(card).to_have_attribute("hreflang", locale)
+                    for _ in range(section.locator("a").count()):
+                        page.keyboard.press("Tab")
+                        if card.evaluate("(link) => link === document.activeElement"):
+                            break
+                    expect(card).to_be_focused()
+                    expect(card).to_be_in_viewport()
+                    for action in (source_link, old_checklist):
+                        page.keyboard.press("Tab")
+                        expect(action).to_be_focused()
+                    for action in (source_link, card):
+                        page.keyboard.press("Shift+Tab")
+                        expect(action).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target + "#staffing-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#staffing-example")).to_be_focused()
+
     def test_calculator_guide_opens_the_local_recovery_planner_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

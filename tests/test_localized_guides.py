@@ -1484,8 +1484,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 return_href = guides.route(people, locale) + '#people-planning'
                 returns = [a for a in Page(rendered).find('a') if a['href'] == return_href]
                 self.assertEqual(returns, [{'href': return_href, 'hreflang': guides.UI[locale]['lang']}])
-                self.assertLess(rendered.index('https://ziontechgroup.com/it-staffing-calculator/'),
-                                rendered.index(return_href))
+                lang = guides.UI[locale]['lang']
+                suffix = '' if locale == 'en' else f'index-{lang.lower()}.html'
+                app_href = f'https://ziontechgroup.com/it-staffing-calculator/{suffix}#staffing-example'
+                expected_source = 'https://github.com/Zion-support/it-staffing-calculator'
+                links = Page(rendered).find('a')
+                destinations = [a['href'] for a in links]
+                staff_links = [a for a in links if '/it-staffing-calculator/' in a['href']]
+                self.assertEqual([(a['href'], a['hreflang']) for a in staff_links], [(app_href, lang)])
+                start = destinations.index(app_href)
+                self.assertEqual(destinations[start:start + 3], [app_href, expected_source, return_href])
+                self.assertEqual(rendered.count('<article class="card"'), 10)
+                card = next(part for part in rendered.split('</article>') if f'href="{app_href}"' in part)
+                self.assertNotIn('class="language-note"', card)
+                for phrase in {
+                    'en': ('fixed fictional', 'does not calculate'),
+                    'pt': ('estimativa fictícia', 'não calcula'),
+                    'es': ('estimación ficticia', 'no calcula'),
+                    'fr': ('estimation fictive', 'ne calcule pas'),
+                    'de': ('fiktiven Personalschätzung', 'berechnet nicht'),
+                }[locale]:
+                    self.assertIn(phrase, card)
                 self.assertLess(rendered.index(return_href),
                                 rendered.index('https://ziontechgroup.com/ai-model-cost-calculator/'))
                 self.assertEqual(guides.render(people, locale, self.models).count('id="people-planning"'), 1)
