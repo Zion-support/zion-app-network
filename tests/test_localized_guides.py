@@ -4838,7 +4838,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
                 return_link, *links = Page(section).find('a')
                 self.assertIn('data-guide-section-return', return_link)
-                self.assertEqual(len(links), 5)
+                self.assertEqual(len(links), 6)
                 self.assertIn('roi-calculator/', links[0]['href'])
                 self.assertTrue(links[1]['href'].endswith('/plans/'))
                 self.assertEqual(links[2], {'href': href, 'hreflang': guides.UI[locale]['lang']})
@@ -4854,6 +4854,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(resource['linkLabel'], section)
                 self.assertIn(guides.comparison_table(model['table']), section)
         self.assertEqual(len(labels), len(guides.LOCALES))
+
+    def test_finops_credit_example_preserves_recurring_cost_and_local_scenario(self):
+        guide = next(g for g in self.models if g['id'] == 'calculator-planning')
+        suffixes = {'en': '', 'pt': '.pt-br', 'es': '.es', 'fr': '.fr', 'de': '.de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                name = f'finops-pilot-path{suffix}.html'
+                target = f'{guides.ORIGIN}/zion-app-network/{name}'
+                section = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'more-planning')
+                card = section['resources'][-1]
+                amount = {'en': '1,000', 'fr': '1 000'}.get(locale, '1.000')
+                self.assertEqual(card['description'].count(amount), 2)
+                self.assertIn('200', card['description'])
+                self.assertIn('800', card['description'])
+                block = guides.render(guide, locale, self.models).split('id="more-planning"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(guides.esc(card['name']), block)
+                self.assertIn(guides.esc(card['description']), block)
+                links = Page(block).find('a')
+                self.assertEqual(len(links), 7)
+                self.assertEqual(links[-1], {'href': target, 'hreflang': lang})
+                self.assertEqual([link for link in links if link['href'] == target], [links[-1]])
+                destination = Page((ROOT / name).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertIn({'rel': 'canonical', 'href': target}, destination.find('link'))
 
     def test_planning_cost_example_compares_the_same_period_in_each_locale(self):
         guide = next(g for g in self.models if g['id'] == 'calculator-planning')

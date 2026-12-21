@@ -154,6 +154,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026.html#pilot-unit-cost-example",
               "language": "en",
               "linkLabel": "Open the worked cost-per-result example"
+            },
+            {
+              "name": "Fictional example: a one-time credit is not recurring savings",
+              "description": "At the same usage, regular cloud charges are USD 1,000 in both months. A one-time USD 200 credit makes the second invoice USD 800, but the recurring cost is still USD 1,000. Record the credit and its expiry separately. Compare equivalent usage before counting a recurring saving.",
+              "href": "https://ziontechgroup.com/zion-app-network/finops-pilot-path.html",
+              "language": "en",
+              "linkLabel": "Open the FinOps scenario guide"
             }
           ],
           "table": {
@@ -349,6 +356,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-unit-cost-example",
               "language": "pt",
               "linkLabel": "Abrir o exemplo de custo por acerto"
+            },
+            {
+              "name": "Exemplo fictício: crédito pontual não é economia recorrente",
+              "description": "Com o mesmo consumo, o custo regular de nuvem é de USD 1.000 nos dois meses. Um crédito pontual de USD 200 reduz a segunda fatura a USD 800, mas o custo recorrente continua em USD 1.000. Registre separadamente o crédito e a validade. Compare consumos equivalentes antes de contar uma economia recorrente.",
+              "href": "https://ziontechgroup.com/zion-app-network/finops-pilot-path.pt-br.html",
+              "language": "pt-BR",
+              "linkLabel": "Abrir o guia de cenários FinOps"
             }
           ],
           "table": {
@@ -544,6 +558,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-unit-cost-example",
               "language": "es",
               "linkLabel": "Abrir el ejemplo de coste por acierto"
+            },
+            {
+              "name": "Ejemplo ficticio: un crédito puntual no es un ahorro recurrente",
+              "description": "Con el mismo consumo, el coste habitual de la nube es de 1.000 USD en los dos meses. Un crédito puntual de 200 USD reduce la segunda factura a 800 USD, pero el coste recurrente sigue siendo de 1.000 USD. Registre por separado el crédito y su fecha de vencimiento. Compare consumos equivalentes antes de contabilizar un ahorro recurrente.",
+              "href": "https://ziontechgroup.com/zion-app-network/finops-pilot-path.es.html",
+              "language": "es",
+              "linkLabel": "Abrir la guía de escenarios FinOps"
             }
           ],
           "table": {
@@ -739,6 +760,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-unit-cost-example",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple de coût par résultat correct"
+            },
+            {
+              "name": "Exemple fictif : un avoir ponctuel n’est pas une économie récurrente",
+              "description": "À consommation identique, le coût habituel du cloud est de 1 000 USD pour chacun des deux mois. Un avoir ponctuel de 200 USD ramène la seconde facture à 800 USD, mais le coût récurrent reste de 1 000 USD. Consignez séparément l’avoir et sa date d’expiration. Comparez des usages équivalents avant de comptabiliser une économie récurrente.",
+              "href": "https://ziontechgroup.com/zion-app-network/finops-pilot-path.fr.html",
+              "language": "fr",
+              "linkLabel": "Ouvrir le guide des scénarios FinOps"
             }
           ],
           "table": {
@@ -934,6 +962,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-unit-cost-example",
               "language": "de",
               "linkLabel": "Beispiel zu Kosten pro richtigem Ergebnis öffnen"
+            },
+            {
+              "name": "Fiktives Beispiel: Eine einmalige Gutschrift ist keine laufende Einsparung",
+              "description": "Bei gleicher Nutzung betragen die regulären Cloudkosten in beiden Monaten 1.000 USD. Eine einmalige Gutschrift von 200 USD senkt die zweite Rechnung auf 800 USD, die laufenden Kosten bleiben jedoch bei 1.000 USD. Halten Sie die Gutschrift und ihr Ablaufdatum getrennt fest. Vergleichen Sie eine gleichwertige Nutzung, bevor Sie eine laufende Einsparung ansetzen.",
+              "href": "https://ziontechgroup.com/zion-app-network/finops-pilot-path.de.html",
+              "language": "de",
+              "linkLabel": "FinOps-Szenarioleitfaden öffnen"
             }
           ],
           "table": {
