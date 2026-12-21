@@ -99,18 +99,21 @@ const fieldGuideCases = [
   ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
   ['app-network-ai-voice-omnichannel-2026', 'transcript-review', '#support-handoff'],
   ['field-documentation-readiness', 'report-handoff-example', '#preparar'],
+  ['network-field-service-showcase', 'service-intake', '#practice'],
   ['app-network-batch80-oct05', 'documents', '#practice'],
   ['app-network-ai-data-analytics-2026', 'metric-coverage', '#sample-coverage'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
   const isVoice = family === 'app-network-ai-voice-omnichannel-2026';
+  const isFieldService = family === 'network-field-service-showcase';
+  const directory = isFieldService ? 'app/' : '';
   const isAnalytics = family === 'app-network-ai-data-analytics-2026';
   const familySuffixes = isVoice || isAnalytics ? suffixes.map((s) => s === '-pt-br' ? '-pt' : s) : suffixes;
   for (const sourceSuffix of familySuffixes) {
     test(`Preserve ${section} across every language from ${sourceSuffix || 'English'}`, () => {
       const file = `${family}${sourceSuffix}.html`;
-      const page = fs.readFileSync(path.join(root, file), 'utf8');
+      const page = fs.readFileSync(path.join(root, directory, file), 'utf8');
       const nav = page.match(new RegExp(`<nav\\s[^>]*\\bdata-field-guide-fragment="${section}"[^>]*>(.*?)</nav>`, 's'))[1];
       const original = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
       assert.equal(original.length, 5);
@@ -121,7 +124,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isSre = family === 'app-network-batch57-sept27';
       const isFieldDoc = family === 'field-documentation-readiness';
       const isLegal = family === 'app-network-batch80-oct05';
-      const scriptName = isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
+      const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-intake'
+        : isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
         : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-timestamp-example'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
@@ -132,7 +136,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
         .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
       assert.equal(helpers.length, 1);
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
-      const sections = isAnalytics ? ['metric-coverage']
+      const sections = isFieldService ? ['service-intake']
+        : isAnalytics ? ['metric-coverage']
         : isLegal ? ['documents', 'review-status']
         : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
@@ -161,7 +166,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const handlers = new Map();
       const origin = 'https://ziontechgroup.com';
       const window = {
-        location: { hash: '#' + section, origin, href: `${origin}/zion-app-network/${file}#${section}` },
+        location: { hash: '#' + section, origin, href: `${origin}/zion-app-network/${directory}${file}#${section}` },
         addEventListener(name, fn) { handlers.set(name, fn); },
       };
       vm.runInNewContext(multiSectionGuideScript, {
@@ -197,7 +202,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
           handlers.get('pageshow')();
           assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
         }
-        const missing = isAnalytics ? 'metric-coverage'
+        const missing = isFieldService ? 'service-intake'
+          : isAnalytics ? 'metric-coverage'
           : isLegal ? 'review-status'
           : isFieldDoc ? 'report-handoff-example'
           : isVoice ? 'transcript-review'
