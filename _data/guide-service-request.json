@@ -103,9 +103,13 @@
             },
             {
               "name": "Prepare the quotation review",
-              "description": "Use the local planning worksheet to identify labor, travel, parts, taxes, freight and applicable import costs. Verify supplier inputs separately and mark unknown costs as pending; an illustrative estimate is not a client quotation.",
+              "description": "Use the local planning worksheet to identify labor, travel, parts, taxes, freight and applicable import costs. Verify supplier inputs separately and mark unknown costs as pending; an illustrative estimate is not a client quotation. If the original request and an attachment show different deadlines, ask for written confirmation before treating either as final.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026.html",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026.html#quote-deadline-conflict-title",
+                "label": "See the fictional example of conflicting quotation deadlines"
+              }
             },
             {
               "name": "Define the evidence the visit should produce",
@@ -360,9 +364,13 @@
             },
             {
               "name": "Prepare a revisão da cotação",
-              "description": "Use a ferramenta local de planejamento para identificar mão de obra, deslocamento, peças, impostos, frete e custos de importação aplicáveis. Verifique os dados do fornecedor separadamente e marque custos desconhecidos como pendentes; uma estimativa ilustrativa não é uma proposta ao cliente.",
+              "description": "Use a ferramenta local de planejamento para identificar mão de obra, deslocamento, peças, impostos, frete e custos de importação aplicáveis. Verifique os dados do fornecedor separadamente e marque custos desconhecidos como pendentes; uma estimativa ilustrativa não é uma proposta ao cliente. Se o pedido original e um anexo indicarem prazos diferentes, peça confirmação por escrito antes de tratar um deles como definitivo.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-pt-br.html",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-deadline-conflict-title",
+                "label": "Ver o exemplo fictício de prazos divergentes para a cotação"
+              }
             },
             {
               "name": "Defina as evidências que a visita deve produzir",
@@ -621,9 +629,13 @@
             },
             {
               "name": "Prepare la revisión del presupuesto",
-              "description": "Use la herramienta local de planificación para identificar mano de obra, desplazamiento, piezas, impuestos, transporte y costes de importación aplicables. Verifique por separado los datos del proveedor y marque como pendientes los costes desconocidos; una estimación ilustrativa no es una oferta al cliente.",
+              "description": "Use la herramienta local de planificación para identificar mano de obra, desplazamiento, piezas, impuestos, transporte y costes de importación aplicables. Verifique por separado los datos del proveedor y marque como pendientes los costes desconocidos; una estimación ilustrativa no es una oferta al cliente. Si la solicitud original y un anexo indican plazos distintos, pida confirmación por escrito antes de dar uno por definitivo.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-es.html",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-deadline-conflict-title",
+                "label": "Ver el ejemplo ficticio de plazos contradictorios para el presupuesto"
+              }
             },
             {
               "name": "Defina las evidencias que debe producir la visita",
@@ -878,9 +890,13 @@
             },
             {
               "name": "Préparez l’examen du devis",
-              "description": "Utilisez l’outil local de planification pour identifier main-d’œuvre, déplacement, pièces, taxes, transport et frais d’importation applicables. Vérifiez séparément les données fournisseur et signalez les coûts inconnus comme en attente ; une estimation illustrative ne constitue pas un devis client.",
+              "description": "Utilisez l’outil local de planification pour identifier main-d’œuvre, déplacement, pièces, taxes, transport et frais d’importation applicables. Vérifiez séparément les données fournisseur et signalez les coûts inconnus comme en attente ; une estimation illustrative ne constitue pas un devis client. Si la demande initiale et une pièce jointe indiquent des échéances différentes, demandez une confirmation écrite avant de retenir l’une d’elles.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-fr.html",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-deadline-conflict-title",
+                "label": "Voir l’exemple fictif de deux échéances contradictoires pour un devis"
+              }
             },
             {
               "name": "Définissez les preuves attendues de la visite",
@@ -1135,9 +1151,13 @@
             },
             {
               "name": "Bereiten Sie die Angebotsprüfung vor",
-              "description": "Erfassen Sie mit dem lokalen Planungswerkzeug Arbeitszeit, Anreise, Teile, Steuern, Fracht und gegebenenfalls Importkosten. Prüfen Sie Lieferantenangaben gesondert und kennzeichnen Sie unbekannte Kosten als offen; eine beispielhafte Schätzung ist kein Kundenangebot.",
+              "description": "Erfassen Sie mit dem lokalen Planungswerkzeug Arbeitszeit, Anreise, Teile, Steuern, Fracht und gegebenenfalls Importkosten. Prüfen Sie Lieferantenangaben gesondert und kennzeichnen Sie unbekannte Kosten als offen; eine beispielhafte Schätzung ist kein Kundenangebot. Wenn die ursprüngliche Anfrage und ein Anhang unterschiedliche Fristen nennen, bitten Sie um schriftliche Bestätigung, bevor Sie eine davon als verbindlich behandeln.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-de.html",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-deadline-conflict-title",
+                "label": "Fiktives Beispiel mit widersprüchlichen Angebotsfristen öffnen"
+              }
             },
             {
               "name": "Legen Sie die erwarteten Nachweise des Besuchs fest",
