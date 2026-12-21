@@ -1325,11 +1325,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), section)
                 self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 3)
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 6)
+                self.assertEqual(len(links), 7)
+                self.assertEqual(len(Page(section).find('article')), 6)
                 suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
-                self.assertEqual([a['href'] for a in links[:5]], [
+                serial_example = '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#replacement-serial-mismatch'
+                self.assertEqual([a['href'] for a in links[:6]], [
                     guides.ORIGIN + '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html',
                     guides.ORIGIN + '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#checklist-title',
+                    serial_example,
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#report',
                     guides.ORIGIN + '/zion-app-network/field-documentation-readiness' + suffix + '.html#report-handoff-example',
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#departure-example-title',
@@ -1341,6 +1344,10 @@ class LocalizedGuideTests(unittest.TestCase):
                                  ['checklist-title'])
                 self.assertEqual(handoff.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual(links[1]['hreflang'], guides.UI[locale]['lang'])
+                self.assertEqual(links[2], {'href': serial_example, 'hreflang': guides.UI[locale]['lang']})
+                examples = [a for _, a in handoff.tags if a.get('id') == 'replacement-serial-mismatch']
+                self.assertEqual(len(examples), 1)
+                self.assertEqual(examples[0]['tabindex'], '-1')
 
     def test_field_intake_links_directly_to_localized_scope_and_quote_preparation(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
