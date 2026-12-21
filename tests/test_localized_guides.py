@@ -5514,7 +5514,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     fragment, version = {
                         'mining-planning': ('sample-coverage', 'mining-sample-coverage'),
                         'storage-maintenance': ('client-review', 'storage-spare-readiness'),
-                        'people-energy': ('people-planning', 'people-planning'),
+                        'people-energy': ('people-planning', 'people-energy-baseline'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
                         'service-request': ('review-handoff', 'service-request-rescheduled'),
                         'field-service': ('service-intake', 'field-service-intake'),

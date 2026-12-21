@@ -4042,7 +4042,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         asset = "preserve-field-guide-fragments-v2.js"
-        page.route(root + "assets/" + asset + "?v=people-planning",
+        page.route(root + "assets/" + asset + "?v=people-energy-baseline",
                    lambda route: route.fulfill(path=ROOT / "assets" / asset,
                                                content_type="text/javascript"))
         page.route(root + "assets/network-guides.css",
@@ -4083,12 +4083,63 @@ class StartHereBrowserTests(unittest.TestCase):
                                                                                   root + destination)
                     page.keyboard.press("Tab")
                     expect(section.get_by_role("link").first).to_be_focused()
-                    reset = page.locator('.guide-contents a[href="#energy-water"]')
+                    reset = page.locator('.guide-contents a[href="#practice"]')
                     reset.press("Enter")
                     prior = page.locator(f'nav.languages a[lang="{locale}"]')
                     expect(prior).to_have_attribute("href", GUIDE_ROOT + guide)
                     prior.press("Enter")
                     expect(page).to_have_url(root + guide)
+
+    def test_energy_baseline_language_switch_keeps_the_focused_worked_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=people-energy-baseline", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        baselines = {lang: f"app-network-batch78-oct04{suffix}.html"
+                     for lang, (suffix, _) in LOCALES.items()}
+        pilots = {lang: f"app/network-green-energy-education-showcase{suffix}.html"
+                  for lang, (suffix, _) in LOCALES.items()}
+        for name in (*baselines.values(), *pilots.values()):
+            page.route(root + name, lambda route, *, name=name:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+        languages = list(LOCALES)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for source, target in zip(languages, languages[1:] + languages[:1]):
+                with self.subTest(width=width, source=source, target=target):
+                    page.goto("about:blank")
+                    section = "#energy-water"
+                    self.assertEqual(page.goto(root + pilots[source] + "#energy").status, 200)
+                    forward = page.locator(f'#energy a[href$="{baselines[source]}{section}"]')
+                    expect(forward).to_have_attribute("hreflang", source)
+                    forward.press("Enter")
+                    expect(page).to_have_url(root + baselines[source] + section)
+                    expect(page.locator(section)).to_be_focused()
+                    for lang, guide in baselines.items():
+                        expect(page.locator(f'nav.languages a[hreflang="{lang}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + guide + section, timeout=1500)
+                    lang_switch = page.locator(f'nav.languages a[hreflang="{target}"]')
+                    lang_switch.press("Enter")
+                    expect(page).to_have_url(root + baselines[target] + section)
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator(section)).to_be_focused()
+                    expect(page.locator(section + " h2")).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + baselines[target])
+                    page.keyboard.press("Tab")
+                    expect(page.locator(section + " a").first).to_be_focused()
+                    back = page.locator(f'{section} a[href$="{pilots[target]}#pilot-decision"]')
+                    expect(back).to_have_attribute("hreflang", target)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + pilots[target] + "#pilot-decision")
+                    expect(page.locator("#pilot-decision")).to_be_focused()
+                    for fragment in ("", "#practice", "#energy-water-extra"):
+                        self.assertEqual(page.goto(root + baselines[source] + fragment).status, 200)
+                        expect(lang_switch).to_have_attribute("href", GUIDE_ROOT + baselines[target])
+                        lang_switch.press("Enter")
+                        expect(page).to_have_url(root + baselines[target])
+                        expect(page.locator("html")).to_have_attribute("lang", target)
+                        expect(page.locator(section)).not_to_be_focused()
 
     def test_storage_client_review_links_to_local_load_evidence_and_back_at_390px(self):
         page = self.page
