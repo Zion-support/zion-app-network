@@ -4977,7 +4977,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = html.split('id="more-planning"', 1)[1].split('</section>', 1)[0]
                 return_link, *links = Page(section).find('a')
                 self.assertIn('data-guide-section-return', return_link)
-                self.assertEqual(len(links), 6)
+                self.assertEqual(len(links), 7)
                 self.assertIn('roi-calculator/', links[0]['href'])
                 self.assertTrue(links[1]['href'].endswith('/plans/'))
                 self.assertEqual(links[2], {'href': href, 'hreflang': guides.UI[locale]['lang']})
@@ -4987,7 +4987,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(links[3], {'href': finops, 'hreflang': guides.UI[locale]['lang']})
                 suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
                 unit_cost = f'{guides.ORIGIN}/zion-app-network/app-to-pilot-paths-2026{suffix}.html#pilot-unit-cost-example'
-                self.assertEqual(links[4], {'href': unit_cost, 'hreflang': guides.UI[locale]['lang']})
+                self.assertEqual(links[5], {'href': unit_cost, 'hreflang': guides.UI[locale]['lang']})
                 resource = model['resources'][3]
                 self.assertEqual(resource['language'], locale)
                 self.assertIn(resource['linkLabel'], section)
@@ -5012,12 +5012,45 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.esc(card['name']), block)
                 self.assertIn(guides.esc(card['description']), block)
                 links = Page(block).find('a')
-                self.assertEqual(len(links), 7)
+                self.assertEqual(len(links), 8)
                 self.assertEqual(links[-1], {'href': target, 'hreflang': lang})
                 self.assertEqual([link for link in links if link['href'] == target], [links[-1]])
                 destination = Page((ROOT / name).read_text(encoding='utf-8'))
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
                 self.assertIn({'rel': 'canonical', 'href': target}, destination.find('link'))
+
+    def test_finops_pilot_opens_the_local_example_of_incomparable_samples(self):
+        guide = next(g for g in self.models if g['id'] == 'calculator-planning')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        labels = set()
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                name = f'app-to-pilot-paths-2026{suffix}.html'
+                path = '/zion-app-network/' + name
+                href = path + '#pilot-case-mix'
+                prefix = '/' if locale == 'en' else f'/{locale}/'
+                cards = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'more-planning')
+                card = cards['resources'][3]
+                labels.add(card['relatedLink']['label'])
+                self.assertEqual(card['relatedLink']['href'], href)
+                self.assertEqual(len(cards['resources']), 6)
+                html = guides.render(guide, locale, self.models).split('id="more-planning"', 1)[1].split('</section>', 1)[0]
+                links = Page(html).find('a')
+                finops = guides.ORIGIN + prefix + 'apps/finops-pilot-guide.html'
+                self.assertEqual(links[4], {'href': finops, 'hreflang': lang})
+                self.assertEqual(links[5], {'href': href, 'hreflang': lang})
+                self.assertIn('#pilot-unit-cost-example', links[6]['href'])
+                self.assertEqual([link for link in links if link['href'] == href], [links[5]])
+                self.assertIn(guides.esc(card['description']), html)
+                self.assertIn(guides.esc(card['relatedLink']['label']), html)
+                target = Page((ROOT / name).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                anchors = [attrs for attrs in target.find('section') if attrs.get('id') == 'pilot-case-mix']
+                self.assertEqual([(x.get('tabindex'), x.get('aria-labelledby')) for x in anchors],
+                                 [('-1', 'pilot-case-mix-title')])
+                self.assertEqual(sum(a.get('id') == 'pilot-case-mix-title' for a in target.find('h2')), 1)
+        self.assertEqual(len(labels), len(suffixes))
 
     def test_planning_cost_example_compares_the_same_period_in_each_locale(self):
         guide = next(g for g in self.models if g['id'] == 'calculator-planning')
@@ -6622,7 +6655,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 checked_in = (ROOT / guides.local_path(planner, locale)).read_text(encoding="utf-8")
                 self.assertEqual(checked_in, source)
                 more = source.split('id="more-planning"', 1)[1].split("</section>", 1)[0]
-                self.assertEqual([a for a in Page(more).find("a") if "app-to-pilot-paths-2026" in a["href"]],
+                self.assertEqual([a for a in Page(more).find("a") if a["href"].endswith("#pilot-unit-cost-example")],
                                  [{"href": route, "hreflang": lang}])
                 example = Page((ROOT / filename).read_text(encoding="utf-8"))
                 self.assertEqual(example.find("html")[0]["lang"], lang)
