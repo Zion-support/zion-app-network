@@ -133,6 +133,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#rack-readiness-title",
               "language": "en",
               "linkLabel": "Open the rack installation example"
+            },
+            {
+              "name": "Fictional example: acknowledgement is not the report deadline",
+              "description": "A ticket arrives Tuesday at 09:00. With a separately agreed 2-hour acknowledgement target, the reply is due by 11:00 on Tuesday. The visit ends Tuesday at 16:00. A report agreed to be due 24 hours after visit completion is due Wednesday at 16:00. All times are local. Neither deadline implies resolution or client acceptance.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#report",
+              "language": "en",
+              "linkLabel": "Open the completion report template"
             }
           ]
         },
@@ -383,6 +390,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html#rack-readiness-title",
               "language": "pt",
               "linkLabel": "Abrir o exemplo de instalação em rack"
+            },
+            {
+              "name": "Exemplo fictício: confirmar recebimento não é entregar o relatório",
+              "description": "Um chamado chega na terça-feira às 09:00. Se o prazo combinado para confirmar o recebimento for de 2 horas, a resposta vence às 11:00 de terça. A visita termina às 16:00 de terça. Se o relatório tiver prazo separado de 24 horas após o término da visita, deve ser entregue até quarta-feira às 16:00. Todos os horários são locais. Nenhum prazo implica resolução ou aceite do cliente.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
+              "language": "pt-BR",
+              "linkLabel": "Abrir o modelo de relatório de conclusão"
             }
           ]
         },
@@ -637,6 +651,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#rack-readiness-title",
               "language": "es",
               "linkLabel": "Abrir el ejemplo de instalación en rack"
+            },
+            {
+              "name": "Ejemplo ficticio: el acuse de recibo no es la entrega del informe",
+              "description": "Una solicitud llega el martes a las 09:00. Si se acuerdan 2 horas para acusar recibo, la respuesta vence el martes a las 11:00. La visita termina el martes a las 16:00. Si se pacta entregar el informe 24 horas después de finalizar la visita, vence el miércoles a las 16:00. Todas las horas son locales. Ningún plazo implica resolución ni aceptación del cliente.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#report",
+              "language": "es",
+              "linkLabel": "Abrir la plantilla del informe de cierre"
             }
           ]
         },
@@ -887,6 +908,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#rack-readiness-title",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple d’installation en baie"
+            },
+            {
+              "name": "Exemple fictif : l’accusé de réception n’est pas la remise du rapport",
+              "description": "Une demande arrive le mardi à 09:00. Si un délai de 2 heures est convenu pour accuser réception, la réponse est attendue le mardi à 11:00. La visite se termine le mardi à 16:00. Si le rapport est dû 24 heures après la fin de la visite, son échéance est le mercredi à 16:00. Toutes les heures sont locales. Aucun de ces délais ne vaut résolution ni acceptation du client.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#report",
+              "language": "fr",
+              "linkLabel": "Ouvrir le modèle de rapport d’intervention"
             }
           ]
         },
@@ -1137,6 +1165,13 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html#rack-readiness-title",
               "language": "de",
               "linkLabel": "Beispiel zum Rack-Einbau öffnen"
+            },
+            {
+              "name": "Fiktives Beispiel: Eingangsbestätigung und Berichtsfrist sind verschieden",
+              "description": "Eine Anfrage geht am Dienstag um 09:00 ein. Sind 2 Stunden für die Eingangsbestätigung vereinbart, ist die Antwort am Dienstag bis 11:00 fällig. Der Vor-Ort-Termin endet am Dienstag um 16:00. Ist der Bericht 24 Stunden nach Ende des Termins fällig, läuft seine Frist am Mittwoch um 16:00 ab. Alle Uhrzeiten sind Ortszeit. Keine der Fristen bedeutet, dass das Problem behoben ist oder der Kunde die Leistung abgenommen hat.",
+              "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#report",
+              "language": "de",
+              "linkLabel": "Vorlage für den Abschlussbericht öffnen"
             }
           ]
         },
