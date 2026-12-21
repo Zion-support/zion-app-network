@@ -81,7 +81,9 @@
 {% elsif pair[0] == 'crew' %}
 {% capture team_suffix %}{% unless c == 'en' %}-{{ c }}{% endunless %}{% endcapture %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
-<div class="card-links"><a href="{{ base }}app-network-batch55-sept27{{ team_suffix }}.html#v0" hreflang="{{ ui.lang }}">{{ story.shiftCalculatorLabel[c] | escape }}</a></div>
+{% capture staffing_page %}{% case c %}{% when 'pt' %}index-pt-br.html{% when 'es' %}index-es.html{% when 'fr' %}index-fr.html{% when 'de' %}index-de.html{% endcase %}{% endcapture %}
+{% capture staffing_label %}{% case c %}{% when 'pt' %}Ver o exemplo fictício de dimensionamento da equipe de TI{% when 'es' %}Ver el ejemplo ficticio de dimensionamiento del equipo de TI{% when 'fr' %}Voir l’exemple fictif de dimensionnement de l’équipe informatique{% when 'de' %}Fiktives Beispiel zur IT-Personalplanung ansehen{% else %}See the fictional IT staffing example{% endcase %}{% endcapture %}
+<div class="card-links"><a href="{{ base }}app-network-batch55-sept27{{ team_suffix }}.html#v0" hreflang="{{ ui.lang }}">{{ story.shiftCalculatorLabel[c] | escape }}</a> <a data-staffing-example href="https://ziontechgroup.com/it-staffing-calculator/{{ staffing_page }}#staffing-example" hreflang="{{ ui.lang }}">{{ staffing_label | escape }}</a></div>
 {% elsif pair[0] == 'reports' %}
 {% assign completion_suffix = c | prepend: '-' %}{% if c == 'en' %}{% assign completion_suffix = '' %}{% elsif c == 'pt' %}{% assign completion_suffix = '-pt-br' %}{% endif %}
 <p><strong>{{ ui.example | escape }}:</strong> {{ story.result[c] | escape }}</p>
