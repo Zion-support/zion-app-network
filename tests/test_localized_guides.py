@@ -2651,7 +2651,11 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{'class': 'section', 'id': 'pilot-decision', 'tabindex': '-1',
                                    'aria-labelledby': 'pilot-decision-title'}])
                 decision_links = Page(decision.split('id="pilot-decision"', 1)[1].split('</section>', 1)[0]).find('a')
-                self.assertEqual([(a['href'], a['hreflang']) for a in decision_links], [(outgoing, lang)])
+                unit_cost = f'/zion-app-network/{pilot_name}#pilot-unit-cost-example'
+                self.assertEqual([(a['href'], a['hreflang']) for a in decision_links],
+                                 [(outgoing, lang), (unit_cost, lang)])
+                self.assertEqual(len([s for s in Page(pilot).find('div')
+                                      if s.get('id') == 'pilot-unit-cost-example' and s.get('tabindex') == '-1']), 1)
                 pilot_links = Page(pilot.split('id="pilot-acceptance-example"', 1)[1].split('</section>', 1)[0]).find('a')
                 self.assertEqual([a for a in pilot_links if a['href'] == back], [{'href': back, 'hreflang': lang}])
 

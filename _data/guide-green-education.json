@@ -66,7 +66,11 @@
           "title": "Decide whether to continue the pilot",
           "intro": "Use separate evidence thresholds and stopping rules for facilities and education. A result in one does not answer the other.",
           "resources": [
-            {"name": "Review the fictional example of stopping a pilot", "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example", "description": "See how a reviewer responds when a pilot falls below its agreed threshold.", "language": "en"}
+            {"name": "Review the fictional example of stopping a pilot", "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example", "description": "See how a reviewer responds when a pilot falls below its agreed threshold.", "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-unit-cost-example",
+                "label": "Compare cost per correct result"
+              }}
           ]
         }
       ],
@@ -139,7 +143,11 @@
           "title": "Decida se vale continuar o piloto",
           "intro": "Defina critérios de evidência e regras de parada separados para infraestrutura e ensino. O resultado de uma área não responde pela outra.",
           "resources": [
-            {"name": "Veja o exemplo fictício de interrupção de um piloto", "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example", "description": "Veja como a pessoa responsável pela revisão age quando um piloto não atinge o critério combinado.", "language": "pt"}
+            {"name": "Veja o exemplo fictício de interrupção de um piloto", "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example", "description": "Veja como a pessoa responsável pela revisão age quando um piloto não atinge o critério combinado.", "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-unit-cost-example",
+                "label": "Compare o custo por acerto"
+              }}
           ]
         }
       ],
@@ -212,7 +220,11 @@
           "title": "Decida si conviene continuar el piloto",
           "intro": "Defina criterios de evidencia y reglas de parada distintos para instalaciones y enseñanza. El resultado de un área no resuelve la otra.",
           "resources": [
-            {"name": "Vea el ejemplo ficticio de cuándo detener un piloto", "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example", "description": "Vea cómo actúa la persona revisora cuando un piloto no alcanza el criterio acordado.", "language": "es"}
+            {"name": "Vea el ejemplo ficticio de cuándo detener un piloto", "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example", "description": "Vea cómo actúa la persona revisora cuando un piloto no alcanza el criterio acordado.", "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-unit-cost-example",
+                "label": "Compara el coste por acierto"
+              }}
           ]
         }
       ],
@@ -285,7 +297,11 @@
           "title": "Décidez s’il faut poursuivre le pilote",
           "intro": "Fixez des critères de preuve et des règles d’arrêt distincts pour les locaux et l’enseignement. Le résultat d’un domaine ne répond pas pour l’autre.",
           "resources": [
-            {"name": "Voir l’exemple fictif d’un arrêt de pilote", "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example", "description": "Voyez comment la personne chargée de la revue réagit lorsque le pilote n’atteint pas le seuil convenu.", "language": "fr"}
+            {"name": "Voir l’exemple fictif d’un arrêt de pilote", "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example", "description": "Voyez comment la personne chargée de la revue réagit lorsque le pilote n’atteint pas le seuil convenu.", "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-unit-cost-example",
+                "label": "Comparez le coût par résultat correct"
+              }}
           ]
         }
       ],
@@ -358,7 +374,11 @@
           "title": "Über die Fortsetzung des Pilotversuchs entscheiden",
           "intro": "Legen Sie für Gebäudebetrieb und Unterricht getrennte Nachweiskriterien und Abbruchregeln fest. Ein Ergebnis in einem Bereich beantwortet nicht die Frage des anderen.",
           "resources": [
-            {"name": "Fiktives Beispiel zum Stopp eines Pilotversuchs", "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example", "description": "Sehen Sie, wie die prüfende Person vorgeht, wenn ein Pilotversuch den vereinbarten Schwellenwert verfehlt.", "language": "de"}
+            {"name": "Fiktives Beispiel zum Stopp eines Pilotversuchs", "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example", "description": "Sehen Sie, wie die prüfende Person vorgeht, wenn ein Pilotversuch den vereinbarten Schwellenwert verfehlt.", "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-unit-cost-example",
+                "label": "Kosten pro richtigem Ergebnis vergleichen"
+              }}
           ]
         }
       ],
