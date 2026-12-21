@@ -4807,6 +4807,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = Page((ROOT / filename).read_text())
                 self.assertEqual([h['id'] for h in target.find('h3') if h.get('id') == 'departure-example-title'], ['departure-example-title'])
 
+    def test_service_request_links_directly_to_local_conflicting_quote_deadlines(self):
+        model = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = {'en': '', 'pt': '-pt-br'}.get(locale, '-' + locale)
+                target = f'field-quote-readiness-2026{suffix}.html'
+                locale_lang = guides.UI[locale]['lang']
+                anchor = 'quote-deadline-conflict-title'
+                primary = f'https://ziontechgroup.com/zion-app-network/{target}'
+                shortcut = f'/zion-app-network/{target}#{anchor}'
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="prepare-quote"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(len(Page(section).find('article')), 7)
+                    card = next(part for part in section.split('</article>') if primary + '"' in part)
+                    links = Page(card).find('a')
+                    self.assertEqual([a['href'] for a in links], [primary, shortcut])
+                    self.assertEqual([a['hreflang'] for a in links], [locale_lang, locale_lang])
+                    self.assertEqual(section.count(shortcut), 1)
+                destination = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], locale_lang)
+                self.assertEqual([a.get('tabindex') for _, a in destination.tags if a.get('id') == anchor], ['-1'])
+
     def test_service_request_opens_local_written_evidence_request(self):
         request = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -4892,7 +4915,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.esc(example['name']), block)
                 self.assertIn(guides.esc(example['description']), block)
                 links = Page(block).find('a')
-                self.assertEqual(len(links), 8)
+                self.assertEqual(len(links), 9)
+                quote = f'/zion-app-network/field-quote-readiness-2026{suffix}.html'
+                self.assertEqual(links[1]['href'], guides.ORIGIN + quote)
+                self.assertEqual(links[2], {'href': quote + '#quote-deadline-conflict-title', 'hreflang': lang})
                 self.assertEqual([a for a in links if a['href'] == href], [links[-1]])
                 self.assertEqual(links[-1], {'href': href, 'hreflang': lang})
                 target = Page((ROOT / report).read_text(encoding="utf-8"))
