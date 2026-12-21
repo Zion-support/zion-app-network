@@ -37,10 +37,14 @@
             },
             {
               "name": "IT operations and reliability",
-              "description": "Choose an operational question such as maintenance follow-up or recovery evidence, then check it with the responsible team.",
+              "description": "Choose an operational question such as maintenance follow-up or recovery evidence, then check it with the responsible team. When comparing readings before and after maintenance, use comparable operating loads before concluding that performance improved.",
               "href": "/zion-app-network/app-network-batch57-sept27.html#incident-evidence",
               "language": "en",
-              "linkLabel": "Open the incident evidence guide"
+              "linkLabel": "Open the incident evidence guide",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-reliability-2026.html#operations-worked-examples",
+                "label": "Open the worked examples for operations and reliability"
+              }
             }
           ]
         },
@@ -170,10 +174,14 @@
             },
             {
               "name": "Operações e confiabilidade de TI",
-              "description": "Escolha uma questão, como acompanhamento da manutenção ou evidências de recuperação, e leve-a à equipe responsável.",
+              "description": "Escolha uma questão, como acompanhamento da manutenção ou evidências de recuperação, e leve-a à equipe responsável. Ao comparar leituras antes e depois da manutenção, use condições de carga equivalentes antes de concluir que o desempenho melhorou.",
               "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#incident-evidence",
               "language": "pt",
-              "linkLabel": "Abrir o guia de evidências de incidentes"
+              "linkLabel": "Abrir o guia de evidências de incidentes",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-reliability-2026-pt-br.html#operations-worked-examples",
+                "label": "Abrir os exemplos práticos de operações e confiabilidade"
+              }
             }
           ]
         },
@@ -303,10 +311,14 @@
             },
             {
               "name": "Operaciones y fiabilidad de TI",
-              "description": "Elija una cuestión, como el seguimiento del mantenimiento o la evidencia de recuperación, y revísela con el equipo responsable.",
+              "description": "Elija una cuestión, como el seguimiento del mantenimiento o la evidencia de recuperación, y revísela con el equipo responsable. Al comparar lecturas antes y después del mantenimiento, use condiciones de carga equivalentes antes de concluir que el rendimiento ha mejorado.",
               "href": "/zion-app-network/app-network-batch57-sept27-es.html#incident-evidence",
               "language": "es",
-              "linkLabel": "Abrir la guía de evidencias de incidentes"
+              "linkLabel": "Abrir la guía de evidencias de incidentes",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-reliability-2026-es.html#operations-worked-examples",
+                "label": "Abrir los ejemplos prácticos de operaciones y fiabilidad"
+              }
             }
           ]
         },
@@ -436,10 +448,14 @@
             },
             {
               "name": "Exploitation et fiabilité informatiques",
-              "description": "Choisissez une question, comme le suivi de la maintenance ou les preuves de restauration, puis examinez-la avec l’équipe responsable.",
+              "description": "Choisissez une question, comme le suivi de la maintenance ou les preuves de restauration, puis examinez-la avec l’équipe responsable. Pour comparer les relevés avant et après la maintenance, vérifiez que la charge est comparable avant de conclure à une amélioration des performances.",
               "href": "/zion-app-network/app-network-batch57-sept27-fr.html#incident-evidence",
               "language": "fr",
-              "linkLabel": "Ouvrir le guide des preuves d’incident"
+              "linkLabel": "Ouvrir le guide des preuves d’incident",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-reliability-2026-fr.html#operations-worked-examples",
+                "label": "Ouvrir les exemples pratiques d’exploitation et de fiabilité"
+              }
             }
           ]
         },
@@ -569,10 +585,14 @@
             },
             {
               "name": "IT-Betrieb und Zuverlässigkeit",
-              "description": "Wählen Sie eine Frage, etwa zur Nachverfolgung von Wartung oder zum Wiederherstellungsnachweis, und prüfen Sie sie mit dem zuständigen Team.",
+              "description": "Wählen Sie eine Frage, etwa zur Nachverfolgung von Wartung oder zum Wiederherstellungsnachweis, und prüfen Sie sie mit dem zuständigen Team. Vergleichen Sie Messwerte vor und nach der Wartung unter vergleichbarer Betriebslast, bevor Sie eine Leistungsverbesserung feststellen.",
               "href": "/zion-app-network/app-network-batch57-sept27-de.html#incident-evidence",
               "language": "de",
-              "linkLabel": "Leitfaden für Vorfallnachweise öffnen"
+              "linkLabel": "Leitfaden für Vorfallnachweise öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-reliability-2026-de.html#operations-worked-examples",
+                "label": "Die Praxisbeispiele zu Betrieb und Zuverlässigkeit öffnen"
+              }
             }
           ]
         },

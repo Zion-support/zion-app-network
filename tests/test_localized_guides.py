@@ -1304,14 +1304,53 @@ class LocalizedGuideTests(unittest.TestCase):
                                  ['planning-paths'])
                 planning = target.split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
                 anchors = ('property-resources', 'people-planning', 'incident-evidence')
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                worked_href = f'/zion-app-network/app-network-operations-reliability-2026{suffix}.html#operations-worked-examples'
                 self.assertEqual([(a['href'], a['hreflang']) for a in Page(planning).find('a')],
                                  [(guides.route(g, locale) + '#' + anchor, lang)
-                                  for g, anchor in zip(destinations, anchors)])
+                                  for g, anchor in zip(destinations, anchors)]
+                                 + [(worked_href, lang)])
                 for guide, anchor in zip(destinations, anchors):
                     page = Page((ROOT / guides.local_path(guide, locale)).read_text())
                     self.assertEqual(page.find('html')[0]['lang'], lang)
                     self.assertEqual([s['id'] for s in page.find('section') if s.get('id') == anchor],
                                      [anchor])
+
+    def test_industry_operations_links_to_local_maintenance_comparison_examples(self):
+        model = next(g for g in self.models if g['id'] == 'industry-planning')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        labels = set()
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                route = f'app-network-operations-reliability-2026{suffix}.html'
+                href = f'/zion-app-network/{route}#operations-worked-examples'
+                sec = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'planning-paths')
+                card = sec['resources'][2]
+                labels.add(card['relatedLink']['label'])
+                self.assertEqual(len(sec['resources']), 3)
+                rendered = guides.render(model, locale, self.models)
+                block = rendered.split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
+                links = Page(block).find('a')
+                self.assertEqual(links[-2]['href'], card['href'])
+                self.assertEqual(links[-1], {'href': href, 'hreflang': lang})
+                self.assertEqual([a['href'] for a in Page(rendered).find('a')].count(href), 1)
+                self.assertIn(guides.esc(card['description']), block)
+                self.assertIn(guides.esc(card['relatedLink']['label']), block)
+
+                target = (ROOT / route).read_text(encoding='utf-8')
+                nodes = Page(target)
+                self.assertEqual(nodes.find('html')[0]['lang'], lang)
+                anchors = [a for a in nodes.find('section') if a.get('id') == 'operations-worked-examples']
+                self.assertEqual([(a.get('tabindex'), a.get('aria-labelledby')) for a in anchors],
+                                 [('-1', 'operations-worked-examples-title')])
+                self.assertEqual(sum(a.get('id') == 'operations-worked-examples-title'
+                                     for a in nodes.find('h2')), 1)
+                examples = target.split('id="operations-worked-examples"', 1)[1].split('</section>', 1)[0]
+                maintenance = f'/zion-app-network/brief/{locale}/predictive-maintenance-ai.html#task-example'
+                self.assertEqual(Page(examples).find('a')[0],
+                                 {'href': maintenance, 'hreflang': lang})
+        self.assertEqual(len(labels), len(suffixes))
 
     def test_industry_planning_buttons_describe_each_destination(self):
         guide = next(g for g in self.models if g['id'] == 'industry-planning')
@@ -4211,7 +4250,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 direct = [a for a in Page(section).find('a') if a['href'] == destination]
                 self.assertEqual([a['hreflang'] for a in direct], [guides.UI[locale]['lang']])
                 paths = guides.render(industry, locale, self.models).split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
-                self.assertEqual([a['hreflang'] for a in Page(paths).find('a')], [guides.UI[locale]['lang']] * 3)
+                self.assertEqual([a['hreflang'] for a in Page(paths).find('a')], [guides.UI[locale]['lang']] * 4)
 
     def test_operational_planning_pairs_sla_calculation_with_local_incident_evidence(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
