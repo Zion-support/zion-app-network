@@ -4944,6 +4944,79 @@ class StartHereBrowserTests(unittest.TestCase):
                 region.press("Tab")
                 expect(region.locator("ul a").first).to_be_focused()
 
+    def test_industry_operations_focuses_the_local_sensor_example_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        slug = "predictive-maintenance-ai"
+        neighbor = "quality-vision-inspector"
+        names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/project_brief.html").read_text(encoding="utf-8"))
+
+        def tracked(name, mime):
+            page.route(root + name, lambda route, *, path=ROOT / name: route.fulfill(
+                path=path, content_type=mime + "; charset=utf-8"))
+
+        for asset, mime in (("assets/project-brief.css", "text/css"),
+                            ("assets/case-links.js", "text/javascript"),
+                            ("assets/preserve-planning-paths-v2.js", "text/javascript")):
+            tracked(asset, mime)
+
+        for lang, (suffix, _) in LOCALES.items():
+            code = "pt" if lang == "pt-BR" else lang
+            industry = f"app/network-industry-planning{suffix}.html"
+            hub = f"app-network-operations-reliability-2026{suffix}.html"
+            brief = f"brief/{code}/{slug}.html"
+            other = f"brief/{code}/{neighbor}.html"
+            paths = "#planning-paths"
+            worked = "#operations-worked-examples"
+            anchor = "#task-example"
+            incident = GUIDE_ROOT + f"app-network-batch57-sept27{suffix}.html#incident-evidence"
+            for name in (industry, hub):
+                tracked(name, "text/html")
+            for name in (brief, other):
+                meta = yaml.safe_load((ROOT / name).read_text(encoding="utf-8").split("---")[1])
+                rendered = layout.render(page=meta, site={"data": data})
+                page.route(root + name, lambda route, *, body=rendered: route.fulfill(
+                    body=body, content_type="text/html; charset=utf-8"))
+            with self.subTest(lang=lang, scope="neighbor"):
+                page.goto(root + other + anchor)
+                expect(page.locator(anchor)).to_have_count(1)
+                self.assertIsNone(page.locator(anchor).get_attribute("tabindex"))
+
+            for width in (390, 1366):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": 768})
+                    self.assertEqual(page.goto(root + industry + paths).status, 200)
+                    operation = page.locator(f'{paths} a[href="{GUIDE_ROOT}{hub}{worked}"]')
+                    old = page.locator(f'{paths} a[href="{incident}"]')
+                    expect(operation).to_have_attribute("hreflang", lang)
+                    old.press("Tab")
+                    expect(operation).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + hub + worked)
+                    expect(page.locator(worked)).to_be_focused()
+                    sensor = page.locator(f'{worked} a[href="{GUIDE_ROOT}{brief}{anchor}"]')
+                    expect(sensor).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(sensor).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + brief + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    example = page.locator(anchor)
+                    expect(example).to_have_count(1)
+                    expect(example).to_have_attribute("aria-labelledby", "case-title")
+                    expect(example).to_have_attribute("tabindex", "-1")
+                    expect(example).to_be_focused()
+                    expect(example.locator("#case-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(example.locator(f'a.eyebrow[href^="{GUIDE_ROOT}cases-{code}.html#"]')).to_be_focused()
+
     def test_operations_hub_curates_three_existing_examples_at_390px(self):
         import json
         from liquid import Environment

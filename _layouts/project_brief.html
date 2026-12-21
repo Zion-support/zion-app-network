@@ -45,7 +45,7 @@
 <details><summary>{{ labels.review | escape }}</summary><p>{{ labels.evidence | escape }}</p></details>
 </section>
 {% if story %}
-<section id="task-example" class="case-body" aria-labelledby="case-title"{% if slug == 'ai-document-summarizer' or slug == 'ai-content-translator' %} tabindex="-1"{% endif %}>
+<section id="task-example" class="case-body" aria-labelledby="case-title"{% if slug == 'ai-document-summarizer' or slug == 'ai-content-translator' or slug == 'predictive-maintenance-ai' %} tabindex="-1"{% endif %}>
 <a class="eyebrow" href="{{ base }}cases-{{ c }}.html#{{ project.path }}">{{ labels.paths | escape }} ↗</a>
 <h2 id="case-title">{{ story.name[c] | escape }}</h2>
 <p class="result">{{ story.result[c] | escape }}</p>
