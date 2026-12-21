@@ -14,6 +14,7 @@
     ['review-handoff', /^datacenter-service-request-guide-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['client-review', /^storage-maintenance-briefing-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['people-planning', /^app-network-batch78-oct04(?:-pt-br|-es|-fr|-de)?\.html$/],
+    ['property-resources', /^network-batch96-showcase(?:-pt|-es|-fr|-de)?\.html$/],
     ['controlled-change', /^app-network-batch57-sept27(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['representative-test', /^field-service-completion-pack-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['equipment-destination-example', /^equipment-lifecycle-decision-guide-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
