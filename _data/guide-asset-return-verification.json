@@ -37,9 +37,13 @@
             },
             {
               "name": "Document the handoff",
-              "description": "Use the completion record to capture the checks performed, outstanding exceptions and the person responsible for the next action.",
+              "description": "Use the completion record to capture the checks performed, outstanding exceptions and the person responsible for the next action. If you find an incorrect evidence reference after signing, record the correction separately and keep the signed report unchanged.",
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
-              "linkLabel": "Open the completion report template"
+              "linkLabel": "Open the completion report template",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026.html#signed-report-correction",
+                "label": "See the fictional signed-report correction"
+              }
             },
             {
               "name": "Request the evidence needed to resolve the mismatch",
@@ -251,9 +255,13 @@
             },
             {
               "name": "Documente a entrega",
-              "description": "Use o registro de encerramento para anotar as verificações, as pendências e o responsável pela próxima ação.",
+              "description": "Use o registro de encerramento para anotar as verificações, as pendências e o responsável pela próxima ação. Se encontrar uma referência de evidência incorreta após a assinatura, registre a correção em separado e preserve o relatório assinado.",
               "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
-              "linkLabel": "Abrir o modelo de relatório de conclusão"
+              "linkLabel": "Abrir o modelo de relatório de conclusão",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#signed-report-correction",
+                "label": "Ver o exemplo fictício de correção após a assinatura"
+              }
             },
             {
               "name": "Peça a evidência necessária para esclarecer a divergência",
@@ -465,9 +473,13 @@
             },
             {
               "name": "Documenta la entrega",
-              "description": "Usa el registro de cierre para documentar las verificaciones, las incidencias pendientes y quién se encarga de la siguiente acción.",
+              "description": "Usa el registro de cierre para documentar las verificaciones, las incidencias pendientes y quién se encarga de la siguiente acción. Si detectas una referencia a la evidencia incorrecta tras la firma, registra la corrección por separado y conserva el informe firmado sin cambios.",
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
-              "linkLabel": "Abrir el modelo de informe de finalización"
+              "linkLabel": "Abrir el modelo de informe de finalización",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#signed-report-correction",
+                "label": "Ver el ejemplo ficticio de corrección tras la firma"
+              }
             },
             {
               "name": "Solicita la evidencia necesaria para aclarar la discrepancia",
@@ -679,9 +691,13 @@
             },
             {
               "name": "Documenter la remise du matériel",
-              "description": "Utilisez le compte rendu de clôture pour consigner les contrôles, les points en suspens et la personne responsable de l’action suivante.",
+              "description": "Utilisez le compte rendu de clôture pour consigner les contrôles, les points en suspens et la personne responsable de l’action suivante. Si vous repérez une référence de preuve erronée après la signature, consignez la correction séparément et conservez le compte rendu signé sans le modifier.",
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
-              "linkLabel": "Ouvrir le modèle de compte rendu de réalisation"
+              "linkLabel": "Ouvrir le modèle de compte rendu de réalisation",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#signed-report-correction",
+                "label": "Voir l’exemple fictif de correction après la signature"
+              }
             },
             {
               "name": "Demandez les preuves nécessaires pour résoudre l’écart",
@@ -893,9 +909,13 @@
             },
             {
               "name": "Die Übergabe dokumentieren",
-              "description": "Halten Sie im Abschlussprotokoll die durchgeführten Prüfungen, offene Punkte und die Zuständigkeit für den nächsten Schritt fest.",
+              "description": "Halten Sie im Abschlussprotokoll die durchgeführten Prüfungen, offene Punkte und die Zuständigkeit für den nächsten Schritt fest. Wenn ein Nachweis nach der Unterschrift falsch verlinkt ist, dokumentieren Sie die Korrektur separat und lassen den unterschriebenen Bericht unverändert.",
               "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
-              "linkLabel": "Vorlage für den Abschlussbericht öffnen"
+              "linkLabel": "Vorlage für den Abschlussbericht öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#signed-report-correction",
+                "label": "Fiktives Beispiel zur Korrektur nach der Unterschrift öffnen"
+              }
             },
             {
               "name": "Nachweise zur Klärung der Abweichung anfordern",

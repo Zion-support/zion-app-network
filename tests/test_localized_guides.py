@@ -1042,31 +1042,45 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), section)
                 self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
                 return_link, *links = Page(section).find('a')
-                self.assertEqual(len(links), 4)
+                self.assertEqual(len(links), 5)
                 suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
                 name = f'field-documentation-readiness{suffix}.html'
                 lang = guides.UI[locale]['lang']
                 self.assertEqual(return_link, {'href': verify['returnLink']['href'], 'hreflang': lang,
                                                'data-guide-section-return': None})
-                self.assertEqual(links[3], {'href': f'/zion-app-network/{name}#pedido-titulo', 'hreflang': lang})
+                self.assertEqual(links[4], {'href': f'/zion-app-network/{name}#pedido-titulo', 'hreflang': lang})
                 target = Page((ROOT / name).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('id') for h in target.find('h2')].count('pedido-titulo'), 1)
         self.assertEqual(len(labels), len(guides.LOCALES))
 
-    def test_asset_return_links_directly_to_the_local_completion_template(self):
+    def test_asset_return_links_to_the_local_completion_template_and_signed_correction(self):
         model = next(g for g in self.models if g['id'] == 'asset-return-verification')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
-                target = 'field-service-completion-pack-2026' + suffix + '.html'
-                html = guides.render(model, locale, self.models)
-                section = html.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
-                links = [a for a in Page(section).find('a') if target in a.get('href', '')]
-                self.assertEqual(len(links), 1)
-                self.assertEqual(links[0]['href'], '/zion-app-network/' + target + '#report')
-                self.assertEqual(links[0]['hreflang'], guides.UI[locale]['lang'])
-                self.assertIn('id="report"', (ROOT / target).read_text())
+                target = f'field-service-completion-pack-2026{suffix}.html'
+                report = f'/zion-app-network/{target}#report'
+                anchor = 'signed-report-correction'
+                correction = f'/zion-app-network/{target}#{anchor}'
+                lang = guides.UI[locale]['lang']
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(len(Page(section).find('article')), 4)
+                    hrefs = [a['href'] for a in Page(section).find('a')]
+                    self.assertEqual(hrefs.count(report), 1)
+                    self.assertEqual(hrefs.count(correction), 1)
+                    self.assertRegex(hrefs[hrefs.index(correction) + 1], r'field-documentation-readiness.*#pedido-titulo$')
+                    card = next(part for part in section.split('</article>') if report in part)
+                    self.assertEqual(Page(card).find('a'), [
+                        {'href': report, 'hreflang': lang},
+                        {'href': correction, 'hreflang': lang},
+                    ])
+                destination = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([a.get('tabindex') for _, a in destination.tags if a.get('id') == anchor], ['-1'])
+                self.assertEqual([a.get('tabindex') for _, a in destination.tags if a.get('id') == 'report'], ['-1'])
 
     def test_operations_hub_discovery_action_opens_the_local_questionnaire(self):
         for locale in guides.LOCALES:
