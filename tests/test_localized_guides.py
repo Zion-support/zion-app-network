@@ -1325,17 +1325,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), section)
                 self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 3)
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 7)
+                self.assertEqual(len(links), 8)
                 self.assertEqual(len(Page(section).find('article')), 6)
                 suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
                 serial_example = '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#replacement-serial-mismatch'
-                self.assertEqual([a['href'] for a in links[:6]], [
+                self.assertEqual([a['href'] for a in links], [
                     guides.ORIGIN + '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html',
                     guides.ORIGIN + '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#checklist-title',
                     serial_example,
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#report',
+                    '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#representative-test',
                     guides.ORIGIN + '/zion-app-network/field-documentation-readiness' + suffix + '.html#report-handoff-example',
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#departure-example-title',
+                    '/zion-app-network/catalog-navigation' + ('' if locale == 'en' else suffix) + '.html#field-ticket-' + locale,
                 ])
 
                 handoff_path = 'field-visit-handoff-2026' + suffix + '.html'
@@ -5711,6 +5713,33 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn(proof, example)
                     self.assertIn('R-02', example)
                     self.assertGreaterEqual(example.count('R-01'), 2)
+
+    def test_field_service_report_card_links_to_local_representative_test(self):
+        model = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                target = f'field-service-completion-pack-2026{suffix}.html'
+                primary = f'https://ziontechgroup.com/zion-app-network/{target}#report'
+                anchor = 'representative-test'
+                evidence = f'/zion-app-network/{target}#{anchor}'
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    workflow = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(len(Page(workflow).find('article')), 6)
+                    card = next(part for part in workflow.split('</article>') if primary in part)
+                    self.assertEqual(Page(card).find('a'), [
+                        {'href': primary, 'hreflang': lang},
+                        {'href': evidence, 'hreflang': lang},
+                    ])
+                    self.assertEqual(workflow.count(evidence), 1)
+                    self.assertEqual(len(Page(workflow).find('table')), 1)
+                destination = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                targets = [a for _, a in destination.tags if a.get('id') == anchor]
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0].get('tabindex'), '-1')
 
     def test_reliability_incident_evidence_links_to_the_local_timestamp_example(self):
         model = next(g for g in self.models if g['id'] == 'reliability-sre')
