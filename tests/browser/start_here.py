@@ -1148,11 +1148,11 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         language = {
-            "en": ("same serial number appears twice", "nine distinct items", "tenth item pending"),
-            "pt-BR": ("mesmo número de série aparece duas vezes", "nove itens distintos", "décimo item pendente"),
-            "es": ("mismo número de serie aparece dos veces", "nueve artículos distintos", "pendiente el décimo"),
-            "fr": ("même numéro de série apparaît deux fois", "neuf articles distincts", "dixième article en attente"),
-            "de": ("Dieselbe Seriennummer erscheint zweimal", "neun verschiedenen Artikeln", "zehnten Artikel offen"),
+            "en": ("same serial number appears twice", "nine distinct serial numbers", "tenth item pending"),
+            "pt-BR": ("mesmo número de série aparece duas vezes", "nove números de série distintos", "décimo item pendente"),
+            "es": ("mismo número de serie aparece dos veces", "nueve números de serie distintos", "pendiente el décimo"),
+            "fr": ("même numéro de série apparaît deux fois", "neuf numéros de série distincts", "dixième article en attente"),
+            "de": ("Dieselbe Seriennummer erscheint zweimal", "neun verschiedene Seriennummern", "zehnten Artikel offen"),
         }
         for name in ("assets/field-calculators.js", "assets/field-calculators.css", "assets/operations-cases.css"):
             page.route(root + name, lambda route, *, name=name: route.fulfill(

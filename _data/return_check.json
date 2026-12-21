@@ -11,7 +11,7 @@
     "verify": "Conferir os acessórios do kit de locação",
     "reuseNote": "Uma contagem que fecha registra onde estão os itens, não se eles estão prontos para reutilização. Confira separadamente o estado e os acessórios faltantes.",
     "serialExampleTitle": "Exemplo fictício: o mesmo número de série aparece duas vezes",
-    "serialExample": "Os registros mostram oito itens devolvidos e dois transferidos. Uma transferência traz o mesmo número de série de uma devolução ao depósito. Se os demais registros estiverem corretos, só nove itens distintos têm destino confirmado. Confira qual registro está correto, conte esse número de série uma única vez e mantenha o décimo item pendente até verificar o comprovante dele.",
+    "serialExample": "Os registros mostram oito itens devolvidos e dois transferidos. Uma transferência traz o mesmo número de série de uma devolução ao depósito. Os dez registros correspondem a apenas nove números de série distintos, não a nove destinos confirmados. Confira qual registro está correto, conte esse número de série uma única vez e mantenha o décimo item pendente até verificar o comprovante dele.",
     "serialEvidence": "Veja como conferir os números de série"
   },
   "en": {
@@ -26,7 +26,7 @@
     "verify": "Check the rental-kit accessories",
     "reuseNote": "A balanced count records the location of the items, not whether they are ready to reuse. Check condition and any missing accessories separately.",
     "serialExampleTitle": "Fictional example: the same serial number appears twice",
-    "serialExample": "The records show eight items returned and two transferred. One transfer lists the same serial number as a depot return, so only nine distinct items are accounted for if the other entries match. Verify which record is correct, count that serial number only once, and leave the tenth item pending until its own evidence is verified.",
+    "serialExample": "The records show eight items returned and two transferred. One transfer lists the same serial number as a depot return. The ten records contain only nine distinct serial numbers, not nine confirmed destinations. Verify which record is correct, count that serial number only once, and leave the tenth item pending until its own evidence is verified.",
     "serialEvidence": "Review how to reconcile serial numbers"
   },
   "es": {
@@ -41,7 +41,7 @@
     "verify": "Comprobar los accesorios del equipo de alquiler",
     "reuseNote": "Un recuento cuadrado indica dónde están los artículos, no si se pueden reutilizar. Compruebe por separado su estado y los accesorios que faltan.",
     "serialExampleTitle": "Ejemplo ficticio: el mismo número de serie aparece dos veces",
-    "serialExample": "Los registros muestran ocho artículos devueltos y dos transferidos. Una transferencia tiene el mismo número de serie que una devolución al almacén. Si los demás registros son correctos, solo se conoce el destino de nueve artículos distintos. Comprueba qué registro es correcto, cuenta ese número de serie una sola vez y deja pendiente el décimo artículo hasta verificar su propio comprobante.",
+    "serialExample": "Los registros muestran ocho artículos devueltos y dos transferidos. Una transferencia tiene el mismo número de serie que una devolución al almacén. Los diez registros contienen solo nueve números de serie distintos, no nueve destinos confirmados. Comprueba qué registro es correcto, cuenta ese número de serie una sola vez y deja pendiente el décimo artículo hasta verificar su propio comprobante.",
     "serialEvidence": "Consulta cómo cotejar los números de serie"
   },
   "fr": {
@@ -56,7 +56,7 @@
     "verify": "Contrôler les accessoires du kit de location",
     "reuseNote": "Un décompte équilibré indique où se trouvent les articles, pas s’ils peuvent être réutilisés. Vérifiez séparément leur état et les accessoires manquants.",
     "serialExampleTitle": "Exemple fictif : le même numéro de série apparaît deux fois",
-    "serialExample": "Les registres indiquent huit articles retournés et deux transférés. Un transfert porte le même numéro de série qu’un retour au dépôt. Si les autres écritures sont exactes, seuls neuf articles distincts ont une destination confirmée. Vérifiez quelle écriture est correcte, comptez ce numéro de série une seule fois et laissez le dixième article en attente jusqu’à la vérification de son propre justificatif.",
+    "serialExample": "Les registres indiquent huit articles retournés et deux transférés. Un transfert porte le même numéro de série qu’un retour au dépôt. Les dix écritures contiennent seulement neuf numéros de série distincts, pas neuf destinations confirmées. Vérifiez quelle écriture est correcte, comptez ce numéro de série une seule fois et laissez le dixième article en attente jusqu’à la vérification de son propre justificatif.",
     "serialEvidence": "Voir comment rapprocher les numéros de série"
   },
   "de": {
@@ -71,7 +71,7 @@
     "verify": "Zubehör des Mietsets prüfen",
     "reuseNote": "Eine ausgeglichene Stückzahl dokumentiert den Standort der Artikel, nicht ihre Eignung zur Wiederverwendung. Prüfen Sie den Zustand und fehlendes Zubehör getrennt.",
     "serialExampleTitle": "Fiktives Beispiel: Dieselbe Seriennummer erscheint zweimal",
-    "serialExample": "Die Unterlagen weisen acht Rückgaben und zwei Umlagerungen aus. Eine Umlagerung trägt dieselbe Seriennummer wie eine Rückgabe ans Lager. Stimmen die übrigen Einträge, ist der Verbleib von nur neun verschiedenen Artikeln belegt. Prüfen Sie, welcher Eintrag korrekt ist, zählen Sie diese Seriennummer nur einmal und lassen Sie den zehnten Artikel offen, bis sein eigener Nachweis geprüft wurde.",
+    "serialExample": "Die Unterlagen weisen acht Rückgaben und zwei Umlagerungen aus. Eine Umlagerung trägt dieselbe Seriennummer wie eine Rückgabe ans Lager. Die zehn Einträge enthalten nur neun verschiedene Seriennummern. Der Verbleib von neun Artikeln ist damit noch nicht belegt. Prüfen Sie, welcher Eintrag korrekt ist, zählen Sie diese Seriennummer nur einmal und lassen Sie den zehnten Artikel offen, bis sein eigener Nachweis geprüft wurde.",
     "serialEvidence": "So gleichen Sie Seriennummern ab"
   }
 }
