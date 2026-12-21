@@ -8,6 +8,7 @@
     ['report-handoff-example', /^field-documentation-readiness(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['transcript-review', /^app-network-ai-voice-omnichannel-2026(?:-pt|-es|-fr|-de)?\.html$/],
     ['request-to-completion', /^form-builder-planning-guide(?:-pt-br|-es|-fr|-de)?\.html$/],
+    ['service-intake', /^network-field-service-showcase(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['review-handoff', /^datacenter-service-request-guide-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['client-review', /^storage-maintenance-briefing-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['people-planning', /^app-network-batch78-oct04(?:-pt-br|-es|-fr|-de)?\.html$/],
