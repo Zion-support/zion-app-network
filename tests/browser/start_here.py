@@ -5826,6 +5826,60 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + handoff + "#rack-readiness-title")
                     expect(heading).to_be_focused()
 
+    def test_catalog_mining_sample_language_switch_keeps_the_focused_section(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=mining-sample-coverage", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        samples = {lang: f"mining-sample-planning-guide{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        catalogs = {lang: f"catalog-navigation{suffix}.html"
+                    for lang, (suffix, _) in LOCALES.items()}
+        for name in (*samples.values(), *catalogs.values()):
+            page.route(root + name, lambda route, *, name=name:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+        languages = list(LOCALES)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for source, target in zip(languages, languages[1:] + languages[:1]):
+                with self.subTest(width=width, source=source, target=target):
+                    page.goto("about:blank")
+                    section = "#sample-coverage"
+                    entry = "#resource-path-" + source[:2]
+                    self.assertEqual(page.goto(root + catalogs[source] + entry).status, 200)
+                    expect(page.locator(entry)).to_be_focused()
+                    forward = page.locator(f'{entry} a[href$="{samples[source]}{section}"]')
+                    expect(forward).to_have_attribute("hreflang", source)
+                    forward.press("Enter")
+                    expect(page).to_have_url(root + samples[source] + section)
+                    expect(page.locator(section)).to_be_focused()
+                    for lang, guide in samples.items():
+                        expect(page.locator(f'nav.languages a[hreflang="{lang}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + guide + section)
+                    lang_switch = page.locator(f'nav.languages a[hreflang="{target}"]')
+                    lang_switch.press("Enter")
+                    expect(page).to_have_url(root + samples[target] + section)
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator(section)).to_be_focused()
+                    expect(page.locator(section + " h2")).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + samples[target])
+                    back_fragment = "#resource-path-" + target[:2]
+                    back = page.locator(f'{section} a[href$="{catalogs[target]}{back_fragment}"]')
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("hreflang", target)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + catalogs[target] + back_fragment)
+                    expect(page.locator(back_fragment)).to_be_focused()
+                    for fragment in ("", "#practice", "#unknown-sample-section"):
+                        page.goto(root + samples[source] + fragment)
+                        expect(lang_switch).to_have_attribute("href", GUIDE_ROOT + samples[target])
+                        lang_switch.press("Enter")
+                        expect(page).to_have_url(root + samples[target])
+                        expect(page.locator("html")).to_have_attribute("lang", target)
+                        expect(page.locator(section)).not_to_be_focused()
+
     def test_storage_spare_language_switch_keeps_the_exact_focused_example(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
