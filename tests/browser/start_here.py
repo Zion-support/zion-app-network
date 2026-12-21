@@ -8953,6 +8953,61 @@ class StartHereBrowserTests(unittest.TestCase):
 
 
 
+    def test_dispatch_archive_opens_the_local_overlap_example_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        repo = "https://github.com/Zion-support/dispatch-window-optimizer"
+        original = ORIGIN + "/dispatch-window-optimizer/"
+        names = ("archive_tables", "more_guides")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8")) for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/archived_app_table.html").read_text(encoding="utf-8"))
+        for locale, (suffix, _) in LOCALES.items():
+            source_suffix = "-pt" if locale == "pt-BR" else suffix
+            source = f"app-network-batch33-sept25{source_suffix}.html"
+            meta = yaml.safe_load((ROOT / source).read_text(encoding="utf-8").split("---")[1])
+            rendered = layout.render(page=meta, site={"data": data})
+            page.route(root + source, lambda route, *, html=rendered: route.fulfill(
+                body=html, content_type="text/html; charset=utf-8"))
+            filename = "" if locale == "en" else f"index-{locale.lower()}.html"
+            target = original + filename
+            # The separately published page uses this focusable heading in each locale.
+            page.route(target, lambda route, *, locale=locale: route.fulfill(
+                body=f'<html lang="{locale}"><h2 id="window-overlap-example" tabindex="-1">Example</h2></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source + "#apps").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    main = page.locator("#apps")
+                    expect(main).to_be_focused()
+                    expect(main.locator("tbody tr")).to_have_count(12)
+                    link = main.locator(f'a[href="{target.removeprefix(ORIGIN)}#window-overlap-example"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    expect(link).to_have_text(data["archive_tables"]["tables"]["batch33"]["copy"]
+                                         [locale[:2]]["exampleLink"]["label"])
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    existing = main.locator(f'tbody a[href="{original}"]')
+                    source_link = main.locator(f'tbody a[href="{repo}"]')
+                    for action in (existing, source_link):
+                        page.keyboard.press("Tab")
+                        expect(action).to_be_focused()
+                    for action in (existing, link):
+                        page.keyboard.press("Shift+Tab")
+                        expect(action).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target + "#window-overlap-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#window-overlap-example")).to_be_focused()
+
     def test_directory_and_finder_open_the_published_native_workload_estimator(self):
         import json
         from liquid import Environment
