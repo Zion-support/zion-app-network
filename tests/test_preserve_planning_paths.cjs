@@ -100,6 +100,7 @@ const fieldGuideCases = [
   ['app-network-ai-voice-omnichannel-2026', 'transcript-review', '#support-handoff'],
   ['field-documentation-readiness', 'report-handoff-example', '#preparar'],
   ['mining-sample-planning-guide', 'sample-coverage', '#practice'],
+  ['app-network-batch78-oct04', 'people-planning', '#practice'],
   ['storage-maintenance-briefing-2026', 'client-review', '#practice'],
   ['network-field-service-showcase', 'service-intake', '#practice'],
   ['app-network-batch80-oct05', 'documents', '#practice'],
@@ -126,10 +127,12 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isSre = family === 'app-network-batch57-sept27';
       const isFieldDoc = family === 'field-documentation-readiness';
       const isMining = family === 'mining-sample-planning-guide';
+      const isPeopleEnergy = family === 'app-network-batch78-oct04';
       const isStorage = family === 'storage-maintenance-briefing-2026';
       const isLegal = family === 'app-network-batch80-oct05';
       const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-intake'
         : isMining ? 'preserve-field-guide-fragments-v2.js?v=mining-sample-coverage'
+        : isPeopleEnergy ? 'preserve-field-guide-fragments-v2.js?v=people-energy-baseline'
         : isStorage ? 'preserve-field-guide-fragments-v2.js?v=storage-spare-readiness'
         : isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
@@ -144,6 +147,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
       const sections = isFieldService ? ['service-intake']
         : isMining ? ['sample-coverage']
+        : isPeopleEnergy ? ['people-planning', 'energy-water']
         : isStorage ? ['client-review', 'spare-readiness']
         : isAnalytics ? ['metric-coverage']
         : isLegal ? ['documents', 'review-status']
@@ -212,6 +216,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         }
         const missing = isFieldService ? 'service-intake'
           : isMining ? 'sample-coverage'
+          : isPeopleEnergy ? 'energy-water'
           : isStorage ? 'spare-readiness'
           : isAnalytics ? 'metric-coverage'
           : isLegal ? 'review-status'

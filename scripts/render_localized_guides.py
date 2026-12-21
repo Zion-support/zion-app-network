@@ -88,7 +88,7 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-spare-readiness"></script>'
     if guide['id'] == 'people-energy':
         language_nav_attrs = ' data-field-guide-fragment="people-planning"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=people-planning"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=people-energy-baseline"></script>'
     if guide['id'] == 'mining-planning':
         language_nav_attrs = ' data-field-guide-fragment="sample-coverage"'
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=mining-sample-coverage"></script>'

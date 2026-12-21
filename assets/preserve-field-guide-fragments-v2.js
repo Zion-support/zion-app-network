@@ -42,6 +42,7 @@
     'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example'],
     'controlled-change': ['incident-evidence'],
     'client-review': ['spare-readiness'],
+    'people-planning': ['energy-water'],
     'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation'],
     'request-to-completion': ['tray-fit', 'return-intake'],
     'representative-test': ['partial-verification', 'departure-example-title'],
