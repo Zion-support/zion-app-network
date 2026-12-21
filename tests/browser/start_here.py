@@ -3180,13 +3180,37 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(finder_link).to_be_focused()
                     expect(finder_link).to_have_attribute("hreflang", lang)
                     expect(finder_link).to_have_attribute("href", guide_path)
-                    expect(result.locator("a.standalone-guide")).to_have_count(0)
+                    secondary = result.locator("a.standalone-guide")
+                    expect(secondary).to_have_count(1)
+                    expect(secondary).to_have_attribute("href", example_path)
+                    expect(secondary).to_have_attribute("hreflang", lang)
+                    expect(secondary).to_have_text(
+                        data["project_map"]["deployment-guardian-ai"]["standalone"][code]["name"]
+                    )
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(guide_url)
                     expect(page.locator("#rollout-example")).to_be_visible()
                     page.locator("#directory-return").press("Enter")
                     expect(page).to_have_url(directory)
                     expect(page.locator("html")).to_have_attribute("lang", lang)
+
+                    self.assertEqual(page.goto(finder + anchor).status, 200)
+                    expect(result).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(finder_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(result.locator(f'.context a[href^="{GUIDE_ROOT}collections-{code}.html#"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(secondary).to_be_focused()
+                    expect(secondary).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(example_url)
+                    expect(page.locator("#rollout-example")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    page.keyboard.press("Tab")
+                    expect(page.locator("#directory-return")).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(directory)
 
     def test_simulator_return_keeps_finder_in_the_local_simulators_at_mobile_and_desktop(self):
         import json
