@@ -143,10 +143,14 @@
             },
             {
               "name": "Test a cloud-cost assumption",
-              "description": "Define a baseline, a small pilot and a review criterion before acting on a cloud-cost estimate. An estimated difference is not measured savings.",
+              "description": "Define a baseline, a small pilot and a review criterion before acting on a cloud-cost estimate. An estimated difference is not measured savings. Compare the same workloads over the same period, including unusual cases, before calling a lower cost a saving.",
               "href": "https://ziontechgroup.com/apps/finops-pilot-guide.html",
               "language": "en",
-              "linkLabel": "Open the FinOps pilot guide"
+              "linkLabel": "Open the FinOps pilot guide",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-case-mix",
+                "label": "See the example of two samples that cannot be compared"
+              }
             },
             {
               "name": "Compare cost per correct result",
@@ -345,10 +349,14 @@
             },
             {
               "name": "Teste uma hipótese de custo de nuvem",
-              "description": "Defina uma linha de base, um piloto pequeno e um critério de revisão antes de agir sobre uma estimativa de custo de nuvem. Uma diferença estimada não é economia medida.",
+              "description": "Defina uma linha de base, um piloto pequeno e um critério de revisão antes de agir sobre uma estimativa de custo de nuvem. Uma diferença estimada não é economia medida. Compare as mesmas cargas de trabalho no mesmo período, incluindo casos fora da rotina, antes de considerar o custo menor uma economia.",
               "href": "https://ziontechgroup.com/pt/apps/finops-pilot-guide.html",
               "language": "pt",
-              "linkLabel": "Abrir o guia de piloto FinOps"
+              "linkLabel": "Abrir o guia de piloto FinOps",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-case-mix",
+                "label": "Ver o exemplo de duas amostras que não podem ser comparadas"
+              }
             },
             {
               "name": "Compare o custo por acerto",
@@ -547,10 +555,14 @@
             },
             {
               "name": "Ponga a prueba un supuesto de coste en la nube",
-              "description": "Defina una línea base, un piloto acotado y un criterio de revisión antes de actuar a partir de una estimación de costes de nube. Una diferencia estimada no es un ahorro medido.",
+              "description": "Defina una línea base, un piloto acotado y un criterio de revisión antes de actuar a partir de una estimación de costes de nube. Una diferencia estimada no es un ahorro medido. Compare las mismas cargas de trabajo durante el mismo periodo, incluidos los casos fuera de lo habitual, antes de considerar un coste menor como un ahorro.",
               "href": "https://ziontechgroup.com/es/apps/finops-pilot-guide.html",
               "language": "es",
-              "linkLabel": "Abrir la guía del piloto FinOps"
+              "linkLabel": "Abrir la guía del piloto FinOps",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-case-mix",
+                "label": "Ver el ejemplo de dos muestras que no se pueden comparar"
+              }
             },
             {
               "name": "Compare el coste por acierto",
@@ -749,10 +761,14 @@
             },
             {
               "name": "Mettre à l’épreuve une hypothèse de coût cloud",
-              "description": "Définissez une référence, un petit pilote et un critère de revue avant d’agir sur une estimation des coûts cloud. Un écart estimé n’est pas une économie mesurée.",
+              "description": "Définissez une référence, un petit pilote et un critère de revue avant d’agir sur une estimation des coûts cloud. Un écart estimé n’est pas une économie mesurée. Comparez les mêmes charges de travail sur la même période, en incluant les cas inhabituels, avant de conclure qu’un coût plus faible est une économie.",
               "href": "https://ziontechgroup.com/fr/apps/finops-pilot-guide.html",
               "language": "fr",
-              "linkLabel": "Ouvrir le guide du pilote FinOps"
+              "linkLabel": "Ouvrir le guide du pilote FinOps",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-case-mix",
+                "label": "Voir l’exemple de deux échantillons non comparables"
+              }
             },
             {
               "name": "Comparez le coût par résultat correct",
@@ -951,10 +967,14 @@
             },
             {
               "name": "Eine Annahme zu Cloud-Kosten prüfen",
-              "description": "Legen Sie einen Ausgangswert, einen kleinen Pilot und ein Prüfkriterium fest, bevor Sie aufgrund einer Cloud-Kostenschätzung handeln. Eine geschätzte Differenz ist keine gemessene Einsparung.",
+              "description": "Legen Sie einen Ausgangswert, einen kleinen Pilot und ein Prüfkriterium fest, bevor Sie aufgrund einer Cloud-Kostenschätzung handeln. Eine geschätzte Differenz ist keine gemessene Einsparung. Vergleichen Sie dieselben Arbeitslasten über denselben Zeitraum, einschließlich der Ausnahmefälle, bevor Sie geringere Kosten als Einsparung werten.",
               "href": "https://ziontechgroup.com/de/apps/finops-pilot-guide.html",
               "language": "de",
-              "linkLabel": "FinOps-Pilotleitfaden öffnen"
+              "linkLabel": "FinOps-Pilotleitfaden öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-case-mix",
+                "label": "Das Beispiel für zwei nicht vergleichbare Stichproben ansehen"
+              }
             },
             {
               "name": "Vergleichen Sie die Kosten pro richtigem Ergebnis",
