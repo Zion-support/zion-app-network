@@ -75,7 +75,7 @@
             {
               "name": "Recovery objectives",
               "description": "Separate the time needed to restore service (RTO) from the amount of data loss a service can tolerate (RPO).",
-              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/#planner-title",
               "source": "https://github.com/Zion-support/rto-rpo-planner",
               "language": "en"
             },
@@ -277,9 +277,9 @@
             {
               "name": "Objetivos de recuperação",
               "description": "Separe o tempo para restabelecer o serviço (RTO) da perda de dados que o serviço pode tolerar (RPO).",
-              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/index-pt-br.html#planner-title",
               "source": "https://github.com/Zion-support/rto-rpo-planner",
-              "language": "en"
+              "language": "pt"
             },
             {
               "name": "Compare as metas de recuperação com as evidências do teste",
@@ -479,9 +479,9 @@
             {
               "name": "Objetivos de recuperación",
               "description": "Distingue el tiempo necesario para restablecer el servicio (RTO) de la pérdida de datos que puede tolerar (RPO).",
-              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/index-es.html#planner-title",
               "source": "https://github.com/Zion-support/rto-rpo-planner",
-              "language": "en"
+              "language": "es"
             },
             {
               "name": "Compare los objetivos de recuperación con la evidencia de la prueba",
@@ -681,9 +681,9 @@
             {
               "name": "Objectifs de reprise",
               "description": "Distinguez le délai de rétablissement du service (RTO) de la perte de données qu’il peut tolérer (RPO).",
-              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/index-fr.html#planner-title",
               "source": "https://github.com/Zion-support/rto-rpo-planner",
-              "language": "en"
+              "language": "fr"
             },
             {
               "name": "Comparez les objectifs de reprise aux résultats du test",
@@ -883,9 +883,9 @@
             {
               "name": "Wiederherstellungsziele",
               "description": "Unterscheiden Sie die Zeit bis zur Wiederherstellung des Dienstes (RTO) vom tolerierbaren Datenverlust (RPO).",
-              "href": "https://ziontechgroup.com/rto-rpo-planner/",
+              "href": "https://ziontechgroup.com/rto-rpo-planner/index-de.html#planner-title",
               "source": "https://github.com/Zion-support/rto-rpo-planner",
-              "language": "en"
+              "language": "de"
             },
             {
               "name": "Wiederherstellungsziele mit Testergebnissen vergleichen",

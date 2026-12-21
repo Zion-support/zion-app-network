@@ -5747,6 +5747,57 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#operations-reliability-2026")).to_be_focused()
                 expect(page.locator("#operations-reliability-heading")).to_be_in_viewport()
 
+    def test_calculator_guide_opens_the_local_recovery_planner_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        repo = "https://github.com/Zion-support/rto-rpo-planner"
+        for locale, (suffix, _) in LOCALES.items():
+            guide_file = f"app-network-batch40-sept25{suffix}.html"
+            restore_file = f"app-network-batch77-oct04{suffix}.html"
+            guide, restore = root + guide_file, root + restore_file
+            for url, filename in ((guide, guide_file), (restore, restore_file)):
+                page.route(url, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            filename = "" if locale == "en" else f"index-{locale.lower()}.html"
+            planner = f"{ORIGIN}/rto-rpo-planner/{filename}"
+            # The standalone app lives in a separate repository. No app calls or inputs.
+            page.route(planner, lambda route, *, locale=locale: route.fulfill(
+                body=f'<html lang="{locale}"><h1 id="planner-title" tabindex="-1">Planner</h1></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(guide + "#planning-tools").status, 200)
+                    section = page.locator("#planning-tools")
+                    expect(section).to_be_focused()
+                    calc = section.locator('a[href*="/rto-rpo-planner/"]')
+                    expect(calc).to_have_count(1)
+                    expect(calc).to_have_attribute("href", planner + "#planner-title")
+                    expect(calc).to_have_attribute("hreflang", locale)
+                    existing = section.locator(f'a[href="{repo}"]')
+                    review = section.locator(f'a[href="{restore}#reliability"]')
+                    for _ in range(section.locator("a").count()):
+                        page.keyboard.press("Tab")
+                        if calc.evaluate("(link) => link === document.activeElement"):
+                            break
+                    expect(calc).to_be_focused()
+                    expect(calc).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(existing).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(review).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(restore + "#reliability")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#reliability")).to_be_focused()
+
+                    self.assertEqual(page.goto(guide + "#planning-tools").status, 200)
+                    self.assertEqual(page.locator("html").get_attribute("lang"), locale)
+                    calc.press("Enter")
+                    expect(page).to_have_url(planner + "#planner-title")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#planner-title")).to_be_focused()
+
     def test_manual_workload_home_example_opens_local_cost_tool_and_returns(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

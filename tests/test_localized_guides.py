@@ -1635,8 +1635,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(planning, locale, self.models)
                 section = html.split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
                 actions = Page(section).find('a')
-                self.assertIn('https://ziontechgroup.com/rto-rpo-planner/', [a['href'] for a in actions])
-                self.assertEqual([a['hreflang'] for a in actions if a['href'] == href], [guides.UI[locale]['lang']])
+                lang = guides.UI[locale]['lang']
+                suffix = '' if locale == 'en' else f'index-{lang.lower()}.html'
+                planner = f'https://ziontechgroup.com/rto-rpo-planner/{suffix}#planner-title'
+                source = 'https://github.com/Zion-support/rto-rpo-planner'
+                recovery_links = [a for a in actions if '/rto-rpo-planner/' in a['href']]
+                self.assertEqual([(a['href'], a['hreflang']) for a in recovery_links], [(planner, lang)])
+                self.assertEqual([a['hreflang'] for a in actions if a['href'] == href], [lang])
+                paths = [a['href'] for a in actions]
+                start = paths.index(planner)
+                self.assertEqual(paths[start:start + 3], [planner, source, href])
                 target = guides.render(infrastructure, locale, self.models)
                 self.assertIn('RT-04', target.split('id="reliability"', 1)[1].split('</section>', 1)[0])
 
