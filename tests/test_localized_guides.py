@@ -5411,6 +5411,30 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 4)
         self.assertEqual(len(captions), len(guides.LOCALES))
 
+    def test_education_dashboard_links_to_local_indicator_coverage(self):
+        model = next(g for g in self.models if g['id'] == 'green-education')
+        primary = 'https://ziontechgroup.com/learning-outcome-dashboard/'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-' + locale
+                target = f'app-network-ai-data-analytics-2026{suffix}.html'
+                coverage = f'/zion-app-network/{target}#metric-coverage'
+                lang = guides.UI[locale]['lang']
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="education"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(len(Page(section).find('article')), 6)
+                    self.assertEqual(len(Page(section).find('table')), 1)
+                    card = next(part for part in section.split('</article>') if primary in part)
+                    links = Page(card).find('a')
+                    self.assertEqual([link['href'] for link in links], [primary, coverage])
+                    self.assertEqual(links[1]['hreflang'], lang)
+                    self.assertEqual(section.count(coverage), 1)
+                target_page = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(target_page.find('html')[0]['lang'], lang)
+                self.assertEqual([attrs.get('tabindex') for _, attrs in target_page.tags
+                                  if attrs.get('id') == 'metric-coverage'], ['-1'])
+
     def test_green_education_exposes_the_localized_pilot_stop_example(self):
         guide = next(g for g in self.models if g['id'] == 'green-education')
         for locale in ('en', 'pt', 'es', 'fr', 'de'):
