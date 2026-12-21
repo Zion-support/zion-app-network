@@ -3028,6 +3028,38 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s['id'] for s in destination.find('section')
                                   if s.get('id') == 'define-request'], ['define-request'])
 
+    def test_handoff_replacement_serial_example_is_local_and_read_only(self):
+        headings = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]["lang"]
+                suffix = {"en": "", "pt": "-pt-br"}.get(locale, f"-{locale}")
+                html = (ROOT / f"field-visit-handoff-2026{suffix}.html").read_text(encoding="utf-8")
+                marker = '<section class="card" id="replacement-serial-mismatch"'
+                self.assertEqual(html.count(marker), 1)
+                self.assertIn('</p></aside>\n' + marker, html)
+                before, attached = html.split(marker)
+                example, after = attached.split("</section>", 1)
+                self.assertIn('<h2 id="replacement-serial-mismatch-title">', example)
+                headings.add(example.split('<h2 id="replacement-serial-mismatch-title">')[1].split("</h2>")[0])
+                self.assertIn('tabindex="-1" aria-labelledby="replacement-serial-mismatch-title"', example)
+                self.assertTrue(after.startswith('\n<section class="card" id="rack-site-readiness"'))
+                self.assertIn('aria-labelledby="stop-title"', before)
+                panel = Page(example)
+                self.assertEqual(panel.find("details"), [{}])
+                self.assertEqual(panel.find("summary"), [{}])
+                self.assertEqual(len(panel.find("li")), 3)
+                for serial in ("DEMO-041", "DEMO-014"):
+                    self.assertEqual(example.count(serial), 1)
+                self.assertFalse(any(panel.find(tag) for tag in ("form", "input", "button", "script", "iframe")))
+                name = f"field-documentation-readiness{suffix}.html"
+                self.assertEqual(panel.find("a"), [{"href": name + "#pedido-titulo", "hreflang": lang}])
+                documentation = Page((ROOT / name).read_text(encoding="utf-8"))
+                self.assertEqual(documentation.find("html")[0]["lang"], lang)
+                self.assertEqual([attrs.get("tabindex") for _, attrs in documentation.tags
+                                  if attrs.get("id") == "pedido-titulo"], ["-1"])
+        self.assertEqual(len(headings), len(guides.LOCALES))
+
     def test_rack_access_example_leads_to_the_local_before_work_evidence(self):
         for locale, suffix, lang in (('en', '', 'en'), ('pt', '-pt-br', 'pt-BR'), ('es', '-es', 'es'),
                                      ('fr', '-fr', 'fr'), ('de', '-de', 'de')):
@@ -5819,7 +5851,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = filename + '#pedido-titulo'
                 self.assertEqual([a for a in Page(sample).find('a') if a['href'] == href],
                                  [{'href': href, 'hreflang': lang}])
-                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                before, new_example = source.split('id="replacement-serial-mismatch"', 1)
+                new_panel, after = new_example.split("</section>", 1)
+                self.assertEqual([a["href"] for a in Page(before + after).find("a")].count(href), 1)
+                self.assertEqual(Page(new_panel).find("a"), [{"href": href, "hreflang": lang}])
                 target = Page((ROOT / filename).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([tag for tag, attrs in target.tags if attrs.get('id') == 'pedido-titulo'], ['h2'])

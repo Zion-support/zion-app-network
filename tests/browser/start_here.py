@@ -5826,6 +5826,53 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + handoff + "#rack-readiness-title")
                     expect(heading).to_be_focused()
 
+    def test_field_handoff_serial_mismatch_disclosure_is_local_and_keyboard_accessible(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(locale=locale, width=width):
+                    handoff = f"field-visit-handoff-2026{suffix}.html"
+                    document = f"field-documentation-readiness{suffix}.html"
+                    for name in (handoff, document):
+                        page.route(root + name, lambda route, *, name=name:
+                                   route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + handoff + "#stop-title").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    prior = page.locator('aside[aria-labelledby="stop-title"] a[href$="#define-request"]')
+                    expect(prior).to_have_attribute("hreflang", locale)
+                    expect(page.locator('input[type="checkbox"]')).to_have_count(12)
+                    expect(page.locator('input[type="checkbox"]:checked')).to_have_count(0)
+                    original_count = page.locator("#count").inner_text()
+                    panel = page.locator("#replacement-serial-mismatch")
+                    summary = panel.locator("summary")
+                    written = panel.locator('a[href$="#pedido-titulo"]')
+                    prior.press("Tab")
+                    expect(summary).to_be_focused(timeout=1200)
+                    expect(summary).to_be_in_viewport()
+                    expect(written).to_be_hidden()
+                    page.keyboard.press("Space")
+                    expect(summary).to_be_focused()
+                    expect(panel.locator("details[open]")).to_have_count(1)
+                    expect(panel.locator("ol li")).to_have_count(3)
+                    expect(panel).to_contain_text("DEMO-041")
+                    expect(panel).to_contain_text("DEMO-014")
+                    page.keyboard.press("Enter")
+                    expect(written).to_be_hidden()
+                    page.keyboard.press("Enter")
+                    expect(written).to_be_visible()
+                    expect(written).to_have_attribute("hreflang", locale)
+                    expect(page.locator("#count")).to_have_text(original_count)
+                    expect(page.locator('input[type="checkbox"]:checked')).to_have_count(0)
+                    page.keyboard.press("Tab")
+                    expect(written).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + document + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+
     def test_catalog_mining_sample_language_switch_keeps_the_focused_section(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
