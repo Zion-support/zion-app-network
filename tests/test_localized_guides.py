@@ -5712,6 +5712,28 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn('R-02', example)
                     self.assertGreaterEqual(example.count('R-01'), 2)
 
+    def test_storage_execution_evidence_links_to_the_local_signed_report_example(self):
+        model = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                destination = f'field-service-completion-pack-2026{suffix}.html'
+                report = f'/zion-app-network/{destination}'
+                change = f'/zion-app-network/app-network-batch57-sept27{suffix}.html#controlled-change'
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="execution-evidence"', 1)[1].split('</section>', 1)[0]
+                    page = Page(section)
+                    self.assertEqual(len(page.find('article')), 2)
+                    self.assertEqual([(a['href'], a['hreflang']) for a in page.find('a')],
+                                     [(report + '#report', lang),
+                                      (report + '#signed-report-correction', lang), (change, lang)])
+                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([a for _, a in target.tags if a.get('id') == 'signed-report-correction'],
+                                 [{'id': 'signed-report-correction', 'tabindex': '-1'}])
+
     def test_storage_maintenance_closing_cta_opens_the_local_questionnaire(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         overviews = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',
