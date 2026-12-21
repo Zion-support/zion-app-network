@@ -55,12 +55,13 @@ def return_check(code):
     attrs = ' '.join(f'data-{k}="{escape(case[k])}"' for k in ('metric','zero','positive','negative','error'))
     ui = COPY[code]['ui']
     suffix = {'en': '', 'pt': '-pt-br'}.get(code, '-' + code)
-    guide = BASE + 'asset-return-verification-guide' + suffix + '.html#rental-kit'
+    guide = BASE + 'asset-return-verification-guide' + suffix + '.html'
     lang_attr = f' hreflang="{GUIDE[code]["lang"]}"'
     return f"""<section class="workbench" id="returns" tabindex="-1" aria-labelledby="returns-title">
 <div class="sample"><h2 id="returns-title">{escape(case['title'])}</h2><p>{escape(case['example'])}</p>
-<p>{anchor(guide,case['verify'],lang_attr)}</p>
-<p>{escape(case['reuseNote'])}</p></div>
+<p>{anchor(guide + '#rental-kit',case['verify'],lang_attr)}</p>
+<p>{escape(case['reuseNote'])}</p>
+<p id="return-serial-example"><strong>{escape(case['serialExampleTitle'])}.</strong> {escape(case['serialExample'])} {anchor(guide + '#verify-return', case['serialEvidence'], lang_attr)}</p></div>
 <div class="controls" hidden data-calculator="returns">
 <h2>{escape(ui['try'])}</h2><div class="values">{inputs}</div>
 <div class="reading"><output for="r0 r1 r2" aria-label="{escape(ui['result'])}" {attrs} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>

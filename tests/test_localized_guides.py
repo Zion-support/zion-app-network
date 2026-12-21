@@ -6240,12 +6240,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 dest = f"asset-return-verification-guide{suffix}.html"
                 lang = guides.UI[locale]["lang"]
-                self.assertEqual(parsed.find("a"), [{"href": "/zion-app-network/" + dest + "#rental-kit", "hreflang": lang}])
+                expected = [{"href": f"/zion-app-network/{dest}#{anchor}", "hreflang": lang}
+                            for anchor in ("rental-kit", "verify-return")]
+                self.assertEqual(parsed.find("a"), expected)
                 self.assertIn(renderer.escape(renderer.RETURNS[locale]["reuseNote"]), section)
+                example = section.split('<p id="return-serial-example">', 1)[1].split("</p>", 1)[0]
+                self.assertEqual(Page(example).find("a"), expected[1:])
                 self.assertEqual([a["value"] for a in parsed.find("input")], ["10", "8", "2"])
                 target = Page((ROOT / dest).read_text(encoding="utf-8"))
                 self.assertEqual(target.find("html")[0]["lang"], lang)
                 self.assertEqual(sum(a.get("id") == "rental-kit" for a in target.find("section")), 1)
+                self.assertEqual([a.get("tabindex") for a in target.find("section")
+                                  if a.get("id") == "verify-return"], ["-1"])
 
 
     def test_line_availability_simulator_opens_local_incident_evidence(self):
