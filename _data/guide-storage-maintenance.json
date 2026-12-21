@@ -140,7 +140,11 @@
               "description": "Record actual work, checks, exceptions and outstanding actions in the existing copyable report.",
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
               "language": "en",
-              "linkLabel": "Open the completion report template"
+              "linkLabel": "Open the completion report template",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026.html#signed-report-correction",
+                "label": "See how to correct a photo reference after sign-off"
+              }
             },
             {
               "name": "Prepare the change and stop conditions",
@@ -348,7 +352,11 @@
               "description": "Registre trabalho realizado, verificações, exceções e ações pendentes no relatório existente que pode ser copiado.",
               "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "language": "pt",
-              "linkLabel": "Abrir o modelo de relatório de conclusão"
+              "linkLabel": "Abrir o modelo de relatório de conclusão",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#signed-report-correction",
+                "label": "Veja como corrigir a referência a uma foto após a assinatura"
+              }
             },
             {
               "name": "Prepare a mudança e as condições de parada",
@@ -556,7 +564,11 @@
               "description": "Registre trabajo realizado, comprobaciones, excepciones y acciones pendientes en el informe existente que se puede copiar.",
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "language": "es",
-              "linkLabel": "Abrir la plantilla del informe de finalización"
+              "linkLabel": "Abrir la plantilla del informe de finalización",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#signed-report-correction",
+                "label": "Consulta cómo corregir la referencia de una foto tras la firma"
+              }
             },
             {
               "name": "Prepare el cambio y las condiciones de parada",
@@ -764,7 +776,11 @@
               "description": "Consignez travaux réalisés, contrôles, exceptions et actions en attente dans le rapport existant qui peut être copié.",
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "language": "fr",
-              "linkLabel": "Ouvrir le modèle de rapport de fin d’intervention"
+              "linkLabel": "Ouvrir le modèle de rapport de fin d’intervention",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#signed-report-correction",
+                "label": "Voir comment corriger la référence d’une photo après signature"
+              }
             },
             {
               "name": "Préparer le changement et les conditions d’arrêt",
@@ -972,7 +988,11 @@
               "description": "Erfassen Sie ausgeführte Arbeiten, Prüfungen, Ausnahmen und offene Maßnahmen im vorhandenen kopierbaren Bericht.",
               "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "language": "de",
-              "linkLabel": "Vorlage für den Abschlussbericht öffnen"
+              "linkLabel": "Vorlage für den Abschlussbericht öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#signed-report-correction",
+                "label": "Fotoreferenz nach der Unterschrift korrigieren: Beispiel ansehen"
+              }
             },
             {
               "name": "Änderung und Stoppbedingungen vorbereiten",
