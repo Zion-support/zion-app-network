@@ -48,6 +48,7 @@
     'representative-test': ['partial-verification', 'departure-example-title'],
     'sample-handoff': [
       'rack-access-evidence', 'scope-change-example', 'scope-change-title', 'scope-change-message',
+      'replacement-serial-mismatch', 'rented-equipment-site-change',
     ],
     'discovery-scope-example': [
       'pilot-acceptance-example', 'pilot-unit-cost-example',

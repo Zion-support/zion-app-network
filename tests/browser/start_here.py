@@ -3452,7 +3452,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=scope-change-fragments",
+        page.route(root + helper + "?v=handoff-worked-examples",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for suffix, _ in LOCALES.values():
             filename = f"field-visit-handoff-2026{suffix}.html"
@@ -3484,7 +3484,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=scope-change-fragments",
+        page.route(root + helper + "?v=handoff-worked-examples",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for suffix, _ in LOCALES.values():
             source = f"field-visit-handoff-2026{suffix}.html"
@@ -6019,6 +6019,49 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + document + "#pedido-titulo")
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#pedido-titulo")).to_be_focused()
+
+    def test_field_handoff_keeps_both_worked_examples_when_switching_languages(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=handoff-worked-examples",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        names = {lang: f"field-visit-handoff-2026{suffix}.html" for lang, (suffix, _) in LOCALES.items()}
+        for filename in names.values():
+            page.route(root + filename, lambda route, *, source=ROOT / filename:
+                       route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+        langs = list(names)
+        examples = ("#replacement-serial-mismatch", "#rented-equipment-site-change")
+        mapped = (*examples, "#sample-handoff")
+        ordinary = ("", "#main", "#rented-equipment-site-change-extra")
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for current, next_lang in zip(langs, langs[1:] + langs[:1]):
+                for fragment in (*mapped, *ordinary):
+                    with self.subTest(width=width, current=current, next_lang=next_lang, fragment=fragment):
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + names[current] + fragment).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", current)
+                        if fragment in mapped:
+                            expect(page.locator(fragment)).to_be_focused()
+                        target = root + names[next_lang] + (fragment if fragment in mapped else "")
+                        link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{next_lang}"]')
+                        expect(link).to_have_attribute("href", target)
+                        link.press("Shift+Tab")
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(target)
+                        expect(page.locator("html")).to_have_attribute("lang", next_lang)
+                        if fragment in mapped:
+                            heading = fragment + "-title" if fragment in examples else fragment
+                            expect(page.locator(fragment)).to_be_focused()
+                            expect(page.locator(heading)).to_be_in_viewport()
+                        else:
+                            self.assertEqual(page.evaluate("document.activeElement.tagName"), "BODY")
+                        expect(page.locator('input[type="checkbox"]')).to_have_count(12)
+                        expect(page.locator('input[type="checkbox"]:checked')).to_have_count(0)
+                        expect(page.locator('#replacement-serial-mismatch details[open]')).to_have_count(0)
 
     def test_catalog_mining_sample_language_switch_keeps_the_focused_section(self):
         page = self.page
