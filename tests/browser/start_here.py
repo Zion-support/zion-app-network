@@ -1144,6 +1144,78 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#equipment-availability-title")).to_be_in_viewport()
 
+    def test_return_count_distinguishes_duplicate_serial_and_opens_local_evidence(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        language = {
+            "en": ("same serial number appears twice", "nine distinct items", "tenth item pending"),
+            "pt-BR": ("mesmo número de série aparece duas vezes", "nove itens distintos", "décimo item pendente"),
+            "es": ("mismo número de serie aparece dos veces", "nueve artículos distintos", "pendiente el décimo"),
+            "fr": ("même numéro de série apparaît deux fois", "neuf articles distincts", "dixième article en attente"),
+            "de": ("Dieselbe Seriennummer erscheint zweimal", "neun verschiedenen Artikeln", "zehnten Artikel offen"),
+        }
+        for name in ("assets/field-calculators.js", "assets/field-calculators.css", "assets/operations-cases.css"):
+            page.route(root + name, lambda route, *, name=name: route.fulfill(
+                path=ROOT / name, content_type="text/javascript" if name.endswith(".js") else "text/css"))
+        for width in (390, 1366):
+            page.set_viewport_size({"width": width, "height": 768})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang, width=width):
+                    collection_suffix = "-pt" if lang == "pt-BR" else suffix
+                    calculator = f"app-network-batch73-oct03{collection_suffix}.html"
+                    guide = f"asset-return-verification-guide{suffix}.html"
+                    if width == 390:
+                        for name in (calculator, guide):
+                            page.route(root + name, lambda route, *, name=name: route.fulfill(
+                                path=ROOT / name, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(root + guide + "#rental-kit").status, 200)
+                    kit = page.locator("#rental-kit")
+                    expect(kit).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(kit.locator('a[href$="#return-intake"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    entry = kit.locator(f'a[href="{GUIDE_ROOT}{calculator}#returns"]')
+                    expect(entry).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + calculator + "#returns")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    returns = page.locator("#returns")
+                    expect(returns).to_be_focused()
+                    example = returns.locator("#return-serial-example")
+                    for text in language[lang]:
+                        expect(example).to_contain_text(text)
+                    output = returns.locator("output")
+                    expect(returns.locator("input")).to_have_count(3)
+                    for field, value in (("#r0", "10"), ("#r1", "8"), ("#r2", "2")):
+                        expect(returns.locator(field)).to_have_value(value)
+                    expect(output).to_have_attribute("data-state", "zero")
+                    expect(output.locator("strong")).to_have_text(output.get_attribute("data-metric").replace("{n}", "10"))
+                    returns.locator("#r2").fill("1")
+                    expect(output).to_have_attribute("data-state", "negative")
+                    expect(output.locator("strong")).to_have_text(output.get_attribute("data-metric").replace("{n}", "9"))
+                    expect(output.locator("span")).to_have_text(output.get_attribute("data-negative").replace("{d}", "1"))
+                    returns.get_by_role("button").press("Enter")
+                    expect(returns.locator("#r0")).to_be_focused()
+                    expect(returns.locator("#r2")).to_have_value("2")
+                    expect(output).to_have_attribute("data-state", "zero")
+                    page.keyboard.press("Shift+Tab")
+                    link = example.get_by_role("link")
+                    expect(link).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(returns.locator('a[href$="#rental-kit"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    expect(link).to_have_attribute("hreflang", lang)
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + guide + "#verify-return")
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#verify-return")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    expect(page.locator("#verify-return")).to_be_focused()
+                    expect(page.locator("#verify-return h2")).to_be_in_viewport()
+
     def test_second_technician_handoff_and_local_shift_calculator_round_trip_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
