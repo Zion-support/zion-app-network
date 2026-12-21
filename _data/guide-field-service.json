@@ -112,14 +112,22 @@
               "name": "2. Field Visit Handoff Checklist",
               "description": "Browser-only checklist with 12 review items, progress, reset and print controls. Marking every box prepares human review; it does not issue an operational release.",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#checklist-title",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026.html#replacement-serial-mismatch",
+                "label": "See the example of a serial number mismatch"
+              }
             },
             {
               "name": "3. Service Completion Pack",
               "description": "Static, copyable report template for your approved service thread or reporting system. Record technician findings and client acceptance separately; the page does not submit a report.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#report",
               "language": "en",
-              "linkLabel": "Open the copyable report template"
+              "linkLabel": "Open the copyable report template",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026.html#representative-test",
+                "label": "See why an idle check does not prove recovery under load"
+              }
             },
             {
               "name": "If field evidence is missing",
@@ -412,14 +420,22 @@
               "name": "2. Checklist de Passagem de Visita Técnica",
               "description": "Checklist local no navegador com 12 itens de revisão, progresso, reinício e impressão. Marcar todos os itens prepara a revisão humana; não emite liberação operacional.",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html#checklist-title",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#replacement-serial-mismatch",
+                "label": "Veja o exemplo de número de série divergente"
+              }
             },
             {
               "name": "3. Registro de Conclusão de Serviço",
               "description": "Modelo estático e copiável para a thread de serviço ou sistema de registro autorizado. Separe o relato do técnico do aceite do cliente; a página não envia um relatório.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "language": "pt",
-              "linkLabel": "Abrir o modelo copiável do relatório"
+              "linkLabel": "Abrir o modelo copiável do relatório",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#representative-test",
+                "label": "Veja por que um teste em repouso não comprova a recuperação sob carga"
+              }
             },
             {
               "name": "Se faltarem evidências da visita",
@@ -711,14 +727,22 @@
               "name": "2. Lista de Traspaso de Visita Técnica",
               "description": "Lista local del navegador con 12 puntos de revisión, progreso, reinicio e impresión. Marcar todos los puntos prepara la revisión humana; no emite una autorización operativa.",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#checklist-title",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-es.html#replacement-serial-mismatch",
+                "label": "Consulta el ejemplo de un número de serie que no coincide"
+              }
             },
             {
               "name": "3. Registro de Cierre del Servicio",
               "description": "Plantilla estática que puede copiarse en el hilo de servicio o sistema autorizado. Separe el informe del técnico de la aceptación del cliente; la página no envía informes.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "language": "es",
-              "linkLabel": "Abrir la plantilla de informe para copiar"
+              "linkLabel": "Abrir la plantilla de informe para copiar",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#representative-test",
+                "label": "Vea por qué una prueba en reposo no demuestra la recuperación bajo carga"
+              }
             },
             {
               "name": "Si faltan evidencias de la visita",
@@ -1010,14 +1034,22 @@
               "name": "2. Liste de Préparation de Visite Technique",
               "description": "Liste locale dans le navigateur avec 12 points de revue, progression, réinitialisation et impression. Cocher tous les points prépare la revue humaine ; cela ne délivre aucune autorisation opérationnelle.",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#checklist-title",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-fr.html#replacement-serial-mismatch",
+                "label": "Voir l’exemple d’un numéro de série différent"
+              }
             },
             {
               "name": "3. Dossier de Clôture d’Intervention",
               "description": "Modèle statique à copier dans le fil de service ou le système autorisé. Séparez le compte rendu du technicien de l’acceptation du client ; la page n’envoie aucun rapport.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "language": "fr",
-              "linkLabel": "Ouvrir le modèle de compte rendu à copier"
+              "linkLabel": "Ouvrir le modèle de compte rendu à copier",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#representative-test",
+                "label": "Voir pourquoi un essai au repos ne prouve pas le rétablissement en charge"
+              }
             },
             {
               "name": "S’il manque des éléments de preuve après l’intervention",
@@ -1309,14 +1341,22 @@
               "name": "2. Checkliste zur Einsatzübergabe",
               "description": "Lokale Browsercheckliste mit 12 Prüfpunkten, Fortschritt, Zurücksetzen und Druckfunktion. Vollständiges Abhaken bereitet die menschliche Prüfung vor und erteilt keine betriebliche Freigabe.",
               "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html#checklist-title",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-de.html#replacement-serial-mismatch",
+                "label": "Beispiel einer abweichenden Seriennummer ansehen"
+              }
             },
             {
               "name": "3. Dokumentation des Serviceabschlusses",
               "description": "Statische, kopierbare Berichtsvorlage für den genehmigten Serviceverlauf oder das Berichtssystem. Trennen Sie Technikerbericht und Kundenabnahme; die Seite versendet keinen Bericht.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "language": "de",
-              "linkLabel": "Kopierbare Berichtsvorlage öffnen"
+              "linkLabel": "Kopierbare Berichtsvorlage öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#representative-test",
+                "label": "Warum ein Leerlauftest keine Wiederherstellung unter Last nachweist"
+              }
             },
             {
               "name": "Wenn Nachweise vom Vor-Ort-Einsatz fehlen",

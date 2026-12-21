@@ -2,6 +2,7 @@
   'use strict';
 
   const fragmentByGuide = new Map([
+    ['planning-tools', /^app-network-batch40-sept25(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['before-closure', /^app-network-operations-evidence-checklist-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['sample-coverage', /^mining-sample-planning-guide(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['metric-coverage', /^app-network-ai-data-analytics-2026(?:-pt|-es|-fr|-de)?\.html$/],
@@ -38,6 +39,7 @@
   }
 
   const additionalSections = {
+    'planning-tools': ['more-planning'],
     'transcript-review': ['voice-appointments', 'voice-appointment-conflict'],
     documents: ['review-status'],
     'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example'],

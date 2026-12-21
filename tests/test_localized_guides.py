@@ -1325,14 +1325,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), section)
                 self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 3)
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 6)
+                self.assertEqual(len(links), 8)
+                self.assertEqual(len(Page(section).find('article')), 6)
                 suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
-                self.assertEqual([a['href'] for a in links[:5]], [
+                serial_example = '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#replacement-serial-mismatch'
+                self.assertEqual([a['href'] for a in links], [
                     guides.ORIGIN + '/zion-app-network/app-network-operations-evidence-checklist-2026' + suffix + '.html',
                     guides.ORIGIN + '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#checklist-title',
+                    serial_example,
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#report',
+                    '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#representative-test',
                     guides.ORIGIN + '/zion-app-network/field-documentation-readiness' + suffix + '.html#report-handoff-example',
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#departure-example-title',
+                    '/zion-app-network/catalog-navigation' + ('' if locale == 'en' else suffix) + '.html#field-ticket-' + locale,
                 ])
 
                 handoff_path = 'field-visit-handoff-2026' + suffix + '.html'
@@ -1341,6 +1346,10 @@ class LocalizedGuideTests(unittest.TestCase):
                                  ['checklist-title'])
                 self.assertEqual(handoff.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual(links[1]['hreflang'], guides.UI[locale]['lang'])
+                self.assertEqual(links[2], {'href': serial_example, 'hreflang': guides.UI[locale]['lang']})
+                examples = [a for _, a in handoff.tags if a.get('id') == 'replacement-serial-mismatch']
+                self.assertEqual(len(examples), 1)
+                self.assertEqual(examples[0]['tabindex'], '-1')
 
     def test_field_intake_links_directly_to_localized_scope_and_quote_preparation(self):
         field = next(g for g in self.models if g['id'] == 'field-service')
@@ -2651,7 +2660,11 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{'class': 'section', 'id': 'pilot-decision', 'tabindex': '-1',
                                    'aria-labelledby': 'pilot-decision-title'}])
                 decision_links = Page(decision.split('id="pilot-decision"', 1)[1].split('</section>', 1)[0]).find('a')
-                self.assertEqual([(a['href'], a['hreflang']) for a in decision_links], [(outgoing, lang)])
+                unit_cost = f'/zion-app-network/{pilot_name}#pilot-unit-cost-example'
+                self.assertEqual([(a['href'], a['hreflang']) for a in decision_links],
+                                 [(outgoing, lang), (unit_cost, lang)])
+                self.assertEqual(len([s for s in Page(pilot).find('div')
+                                      if s.get('id') == 'pilot-unit-cost-example' and s.get('tabindex') == '-1']), 1)
                 pilot_links = Page(pilot.split('id="pilot-acceptance-example"', 1)[1].split('</section>', 1)[0]).find('a')
                 self.assertEqual([a for a in pilot_links if a['href'] == back], [{'href': back, 'hreflang': lang}])
 
@@ -5564,8 +5577,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([a.get('tabindex') for a in p.find('section')
                                       if a.get('id') in {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'}],
                                      ['-1', '-1', '-1'])
-                elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'real-estate'}:
+                elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate'}:
                     fragment, version = {
+                        'calculator-planning': ('planning-tools', 'calculator-planning-sections'),
                         'mining-planning': ('sample-coverage', 'mining-sample-coverage'),
                         'storage-maintenance': ('client-review', 'storage-spare-readiness'),
                         'people-energy': ('people-planning', 'people-energy-baseline'),
@@ -5585,6 +5599,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     if model['id'] == 'legal-ops':
                         self.assertEqual([a.get('tabindex') for a in p.find('section')
                                           if a.get('id') in {'documents', 'review-status'}], ['-1', '-1'])
+                    if model['id'] == 'calculator-planning':
+                        self.assertEqual([a.get('tabindex') for a in p.find('section')
+                                          if a.get('id') in {'planning-tools', 'more-planning'}], ['-1', '-1'])
                 else:
                     self.assertEqual(scripts, [])
                 return_nav = [nav for nav in p.find('nav') if 'data-preserve-return-guide' in nav]
@@ -5701,6 +5718,85 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn(proof, example)
                     self.assertIn('R-02', example)
                     self.assertGreaterEqual(example.count('R-01'), 2)
+
+    def test_field_service_report_card_links_to_local_representative_test(self):
+        model = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                target = f'field-service-completion-pack-2026{suffix}.html'
+                primary = f'https://ziontechgroup.com/zion-app-network/{target}#report'
+                anchor = 'representative-test'
+                evidence = f'/zion-app-network/{target}#{anchor}'
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    workflow = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(len(Page(workflow).find('article')), 6)
+                    card = next(part for part in workflow.split('</article>') if primary in part)
+                    self.assertEqual(Page(card).find('a'), [
+                        {'href': primary, 'hreflang': lang},
+                        {'href': evidence, 'hreflang': lang},
+                    ])
+                    self.assertEqual(workflow.count(evidence), 1)
+                    self.assertEqual(len(Page(workflow).find('table')), 1)
+                destination = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                targets = [a for _, a in destination.tags if a.get('id') == anchor]
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0].get('tabindex'), '-1')
+
+    def test_reliability_incident_evidence_links_to_the_local_timestamp_example(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                old_anchor = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
+                old = f'https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026{suffix}.html#{old_anchor}'
+                target = f'field-documentation-readiness{suffix}.html'
+                anchor = 'timestamp-reconciliation-example'
+                new = f'/zion-app-network/{target}#{anchor}'
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(len(Page(section).find('article')), 6)
+                    links = Page(section).find('a')
+                    self.assertEqual([a for a in links if a['href'] == old], [{'href': old, 'hreflang': lang}])
+                    card = next(part for part in section.split('</article>') if '#support-deadlines' in part)
+                    actions = Page(card).find('a')
+                    self.assertEqual(len(actions), 4)
+                    self.assertTrue(actions[0]['href'].endswith(f'#operational-planning-{locale}'))
+                    self.assertTrue(actions[2]['href'].endswith('#support-deadlines'))
+                    self.assertEqual(actions[3], {'href': new, 'hreflang': lang})
+                    self.assertEqual(section.count(new), 1)
+                destination = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                targets = [a for _, a in destination.tags if a.get('id') == anchor]
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0].get('tabindex'), '-1')
+
+    def test_storage_execution_evidence_links_to_the_local_signed_report_example(self):
+        model = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                destination = f'field-service-completion-pack-2026{suffix}.html'
+                report = f'/zion-app-network/{destination}'
+                change = f'/zion-app-network/app-network-batch57-sept27{suffix}.html#controlled-change'
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="execution-evidence"', 1)[1].split('</section>', 1)[0]
+                    page = Page(section)
+                    self.assertEqual(len(page.find('article')), 2)
+                    self.assertEqual([(a['href'], a['hreflang']) for a in page.find('a')],
+                                     [(report + '#report', lang),
+                                      (report + '#signed-report-correction', lang), (change, lang)])
+                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([a for _, a in target.tags if a.get('id') == 'signed-report-correction'],
+                                 [{'id': 'signed-report-correction', 'tabindex': '-1'}])
 
     def test_storage_maintenance_closing_cta_opens_the_local_questionnaire(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')

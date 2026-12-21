@@ -94,6 +94,7 @@ const handoffSections = [
   'replacement-serial-mismatch', 'rented-equipment-site-change',
 ];
 const fieldGuideCases = [
+  ['app-network-batch40-sept25', 'planning-tools', '#practice'],
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
   ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-title'],
@@ -128,6 +129,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isPilot = family === 'app-to-pilot-paths-2026';
       const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
       const isSre = family === 'app-network-batch57-sept27';
+      const isCalculatorPlanning = family === 'app-network-batch40-sept25';
       const isFieldDoc = family === 'field-documentation-readiness';
       const isMining = family === 'mining-sample-planning-guide';
       const isPeopleEnergy = family === 'app-network-batch78-oct04';
@@ -143,6 +145,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-timestamp-example'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
+        : isCalculatorPlanning ? 'preserve-field-guide-fragments-v2.js?v=calculator-planning-sections'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=handoff-worked-examples';
       const helpers = [...page.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag)
@@ -159,6 +162,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
         : isSre ? ['controlled-change', 'incident-evidence']
+        : isCalculatorPlanning ? ['planning-tools', 'more-planning']
         : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
       for (const id of available) {
@@ -229,6 +233,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isFieldDoc ? 'report-handoff-example'
           : isVoice ? 'transcript-review'
           : isSre ? 'incident-evidence'
+          : isCalculatorPlanning ? 'more-planning'
           : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
         const missingSections = isVoice ? [missing, ...sections.slice(1)]
           : isFieldDoc ? [missing, 'timestamp-reconciliation-example']
