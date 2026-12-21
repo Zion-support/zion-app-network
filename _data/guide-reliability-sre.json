@@ -135,10 +135,11 @@
           "resources": [
             {
               "name": "Deployment Guardian AI",
-              "href": "https://ziontechgroup.com/deployment-guardian-ai/",
+              "href": "https://ziontechgroup.com/deployment-guardian-ai/#rollout-example",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Review rollout requirements using a baseline, a limited test group, stop conditions and a documented recovery plan. The descriptive page does not establish an automated rollback integration or authorize a deployment.",
               "language": "en",
+              "linkLabel": "Open the fictional rollout evidence example",
               "relatedLink": {
                 "href": "/zion-app-network/#operations-reliability-2026",
                 "label": "Return to the rollout stop example"
@@ -334,10 +335,11 @@
           "resources": [
             {
               "name": "Deployment Guardian AI",
-              "href": "https://ziontechgroup.com/deployment-guardian-ai/",
+              "href": "https://ziontechgroup.com/deployment-guardian-ai/index-pt-br.html#rollout-example",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Revise os requisitos de implantação com uma linha de base, um grupo de teste limitado, condições de parada e um plano documentado de recuperação. A página descritiva não comprova integração de reversão automática nem autoriza uma implantação.",
-              "language": "en",
+              "language": "pt",
+              "linkLabel": "Abrir o exemplo fictício de evidências de implantação",
               "relatedLink": {
                 "href": "/zion-app-network/home-pt.html#operations-reliability-2026",
                 "label": "Voltar ao exemplo de interrupção da mudança"
@@ -533,10 +535,11 @@
           "resources": [
             {
               "name": "Deployment Guardian AI",
-              "href": "https://ziontechgroup.com/deployment-guardian-ai/",
+              "href": "https://ziontechgroup.com/deployment-guardian-ai/index-es.html#rollout-example",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Revise los requisitos de despliegue con una referencia inicial, un grupo de prueba limitado, condiciones de parada y un plan de recuperación documentado. La página descriptiva no acredita una reversión automática ni autoriza un despliegue.",
-              "language": "en",
+              "language": "es",
+              "linkLabel": "Abrir el ejemplo ficticio de evidencias del despliegue",
               "relatedLink": {
                 "href": "/zion-app-network/home-es.html#operations-reliability-2026",
                 "label": "Volver al ejemplo de interrupción del cambio"
@@ -732,10 +735,11 @@
           "resources": [
             {
               "name": "Deployment Guardian AI",
-              "href": "https://ziontechgroup.com/deployment-guardian-ai/",
+              "href": "https://ziontechgroup.com/deployment-guardian-ai/index-fr.html#rollout-example",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Examinez les exigences de déploiement : référence initiale, groupe de test limité, conditions d’arrêt et plan de rétablissement documenté. Cette description ne prouve pas une intégration de retour arrière automatique et n’autorise aucun déploiement.",
-              "language": "en",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple fictif de preuves de déploiement",
               "relatedLink": {
                 "href": "/zion-app-network/home-fr.html#operations-reliability-2026",
                 "label": "Revenir à l’exemple d’arrêt du déploiement"
@@ -931,10 +935,11 @@
           "resources": [
             {
               "name": "Deployment Guardian AI",
-              "href": "https://ziontechgroup.com/deployment-guardian-ai/",
+              "href": "https://ziontechgroup.com/deployment-guardian-ai/index-de.html#rollout-example",
               "source": "https://github.com/Zion-support/deployment-guardian-ai",
               "description": "Prüfen Sie Auslieferungsanforderungen anhand eines Ausgangswerts, einer begrenzten Testgruppe, Abbruchkriterien und eines dokumentierten Wiederherstellungsplans. Die Beschreibung belegt keine automatische Rücksetzung und erteilt keine Freigabe.",
-              "language": "en",
+              "language": "de",
+              "linkLabel": "Fiktives Beispiel zu Auslieferungsnachweisen öffnen",
               "relatedLink": {
                 "href": "/zion-app-network/home-de.html#operations-reliability-2026",
                 "label": "Zum Beispiel für den Stopp der Einführung zurückkehren"

@@ -910,6 +910,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('RT-04', source)
                 self.assertIn('id="controlled-change"', guides.render(sre, locale, self.models))
 
+    def test_sre_rollout_card_opens_the_local_fictional_example_and_preserves_original_links(self):
+        guide = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                suffix = '' if locale == 'en' else f'index-{lang.lower()}.html'
+                expected = guides.ORIGIN + f'/deployment-guardian-ai/{suffix}#rollout-example'
+                home = '/zion-app-network/' if locale == 'en' else f'/zion-app-network/home-{locale}.html'
+                section = guides.render(guide, locale, self.models).split('id="controlled-change"', 1)[1].split('</section>', 1)[0]
+                card = section.split('<h3>Deployment Guardian AI</h3>', 1)[1].split('</article>', 1)[0]
+                actions = Page(card).find('a')
+                self.assertEqual([(a['href'], a.get('hreflang')) for a in actions], [
+                    (expected, lang),
+                    (home + '#operations-reliability-2026', lang),
+                    ('https://github.com/Zion-support/deployment-guardian-ai', None),
+                ])
+                self.assertNotIn('class="language-note"', card)
+                self.assertEqual(section.count('<article class="card"'), 4)
+                self.assertIn('CH-07', section)
+
     def test_sre_change_review_opens_the_local_restore_evidence_example(self):
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
         infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
@@ -5477,6 +5497,13 @@ class LocalizedGuideTests(unittest.TestCase):
                         if route in expected:
                             expected.remove(route)
                             expected.add(route + locale + '/')
+                if model['id'] == 'reliability-sre':
+                    # The same app resource opens the published example in the visitor's language.
+                    path = guides.ORIGIN + '/deployment-guardian-ai/'
+                    expected.remove(path)
+                    lang = guides.UI[locale]['lang'].lower()
+                    suffix = '' if locale == 'en' else f'index-{lang}.html'
+                    expected.add(path + suffix + '#rollout-example')
                 if model['id'] == 'field-service':
                     q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
                     # Keep the same six field applications in their published language.
