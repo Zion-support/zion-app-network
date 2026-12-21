@@ -6308,6 +6308,51 @@ class StartHereBrowserTests(unittest.TestCase):
                         "href", GUIDE_ROOT + guides[target]
                     )
 
+    def test_sre_rollout_card_navigates_to_the_local_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        repo = "https://github.com/Zion-support/deployment-guardian-ai"
+        for locale, (suffix, _) in LOCALES.items():
+            filename = f"app-network-batch57-sept27{suffix}.html"
+            source = root + filename
+            filename_suffix = "" if locale == "en" else f"index-{locale.lower()}.html"
+            example = f"{ORIGIN}/deployment-guardian-ai/{filename_suffix}"
+            home = GUIDE_ROOT + ("" if locale == "en" else f"home-{locale[:2]}.html")
+            page.route(source, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+            # The standalone publishes an already focusable heading in a separate repository.
+            page.route(example, lambda route, *, locale=locale: route.fulfill(
+                body=f'<html lang="{locale}"><h2 id="rollout-example" tabindex="-1">Example</h2></html>',
+                content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(source + "#controlled-change").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#controlled-change")
+                    expect(section).to_be_focused()
+                    expect(section.locator("caption")).to_contain_text("CH-07")
+                    expect(section.locator("article.card")).to_have_count(4)
+                    link = section.locator(f'a[href="{example}#rollout-example"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    return_link = section.locator(f'a[href="{home}#operations-reliability-2026"]')
+                    github_link = section.locator(f'a[href="{repo}"]')
+                    for control in (return_link, github_link):
+                        page.keyboard.press("Tab")
+                        expect(control).to_be_focused()
+                    for control in (return_link, link):
+                        page.keyboard.press("Shift+Tab")
+                        expect(control).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(example + "#rollout-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#rollout-example")).to_be_focused()
+
     def test_home_rollout_stop_example_opens_and_returns_from_local_change_rules(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
