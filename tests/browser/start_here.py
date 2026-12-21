@@ -5813,38 +5813,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 body=f'<html lang="{locale}"><h1 id="planner-title" tabindex="-1">Planner</h1></html>',
                 content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
-                with self.subTest(locale=locale, width=width):
-                    page.set_viewport_size({"width": width, "height": height})
-                    self.assertEqual(page.goto(guide + "#planning-tools").status, 200)
-                    section = page.locator("#planning-tools")
-                    expect(section).to_be_focused()
-                    calc = section.locator('a[href*="/rto-rpo-planner/"]')
-                    expect(calc).to_have_count(1)
-                    expect(calc).to_have_attribute("href", planner + "#planner-title")
-                    expect(calc).to_have_attribute("hreflang", locale)
-                    existing = section.locator(f'a[href="{repo}"]')
-                    review = section.locator(f'a[href="{restore}#reliability"]')
-                    for _ in range(section.locator("a").count()):
-                        page.keyboard.press("Tab")
-                        if calc.evaluate("(link) => link === document.activeElement"):
-                            break
-                    expect(calc).to_be_focused()
-                    expect(calc).to_be_in_viewport()
-                    page.keyboard.press("Tab")
-                    expect(existing).to_be_focused()
-                    page.keyboard.press("Tab")
-                    expect(review).to_be_focused()
-                    page.keyboard.press("Enter")
-                    expect(page).to_have_url(restore + "#reliability")
-                    expect(page.locator("html")).to_have_attribute("lang", locale)
-                    expect(page.locator("#reliability")).to_be_focused()
-
-                    self.assertEqual(page.goto(guide + "#planning-tools").status, 200)
-                    self.assertEqual(page.locator("html").get_attribute("lang"), locale)
-                    calc.press("Enter")
-                    expect(page).to_have_url(planner + "#planner-title")
-                    expect(page.locator("html")).to_have_attribute("lang", locale)
-                    expect(page.locator("#planner-title")).to_be_focused()
+                page.set_viewport_size({"width": width, "height": height})
+                for path, fragment in ((planner, "planner-title"), (restore, "reliability")):
+                    with self.subTest(locale=locale, width=width, destination=fragment):
+                        # A failed destination must not turn the next case into a same-document load.
+                        page.goto("about:blank")
+                        response = page.goto(guide + "#planning-tools")
+                        self.assertIsNotNone(response)
+                        self.assertEqual(response.status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        section = page.locator("#planning-tools")
+                        expect(section).to_be_focused()
+                        calc = section.locator('a[href*="/rto-rpo-planner/"]')
+                        expect(calc).to_have_count(1)
+                        expect(calc).to_have_attribute("href", planner + "#planner-title")
+                        expect(calc).to_have_attribute("hreflang", locale)
+                        for _ in range(section.locator("a").count()):
+                            page.keyboard.press("Tab")
+                            if calc.evaluate("(link) => link === document.activeElement"):
+                                break
+                        expect(calc).to_be_focused()
+                        expect(calc).to_be_in_viewport()
+                        if path == restore:
+                            for href in (repo, restore + "#reliability"):
+                                page.keyboard.press("Tab")
+                                expect(section.locator(f'a[href="{href}"]')).to_be_focused()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(path + "#" + fragment)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator("#" + fragment)).to_be_focused()
 
     def test_manual_workload_home_example_opens_local_cost_tool_and_returns(self):
         page = self.page
