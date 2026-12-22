@@ -1136,6 +1136,72 @@ class StartHereBrowserTests(unittest.TestCase):
                         if index < len(observability["links"]) - 1:
                             page.keyboard.press("Tab")
 
+    def test_sector_directory_returns_to_the_visible_local_sector_choices(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        data_names = ("more_guides", "practice_ui", "sectors", "practice_cases",
+                      "guide-ui", "field_calculators")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in data_names}
+        env = Environment()
+        directory_layout = env.from_string((ROOT / "_layouts/network_directory.html").read_text(
+            encoding="utf-8"))
+        sector_layout = env.from_string((ROOT / "_layouts/sector.html").read_text(encoding="utf-8"))
+
+        for lang in LOCALES:
+            code = lang[:2]
+            directory = f"directory-{code}.html"
+            directory_section = root + directory + "#more-guides"
+            ui = data["guide-ui"][code]
+            copy = data["practice_ui"][code]
+
+            def serve(name, template):
+                meta = yaml.safe_load((ROOT / name).read_text(encoding="utf-8").split("---")[1])
+                rendered = template.render(page=meta, site={"data": data})
+                page.route(root + name, lambda route: route.fulfill(
+                    body=rendered, content_type="text/html; charset=utf-8"))
+
+            serve(directory, directory_layout)
+            for sector in data["sectors"].values():
+                name = sector["paths"][code]
+                serve(name, sector_layout)
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(lang=lang, sector=name, width=width):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(directory_section).status, 200)
+                        title = sector["title"][code]
+                        outbound = page.locator("#more-guides .actions").get_by_role(
+                            "link", name=title, exact=True)
+                        expect(outbound).to_have_attribute("href", GUIDE_ROOT + name)
+                        outbound.press("Enter")
+                        expect(page).to_have_url(root + name)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.get_by_role("heading", name=title, level=1)).to_be_visible()
+
+                        nav = page.locator("header .top nav")
+                        links = nav.get_by_role("link")
+                        expect(links).to_have_count(3)
+                        expect(links).to_have_text([ui["directory"], ui["catalog"], ui["discovery"]])
+                        expect(links.nth(1)).to_have_attribute("href", copy["catalog"])
+                        expect(links.nth(2)).to_have_attribute("href", copy["discovery"])
+                        back = links.first
+                        expect(back).to_have_attribute("href", GUIDE_ROOT + directory + "#more-guides")
+                        expect(back).to_have_attribute("hreflang", lang)
+                        page.locator("header .brand").press("Tab")
+                        expect(back).to_be_focused()
+                        back.press("Enter")
+                        expect(page).to_have_url(directory_section)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator("#more-guides")).to_be_focused()
+                        expect(page.locator("#more-guides-title")).to_be_in_viewport()
+                        page.keyboard.press("Tab")
+                        expect(page.locator("#more-guides summary").first).to_be_focused()
+
     def test_energy_meter_examples_round_trip_from_the_local_directory(self):
         import json
         from liquid import Environment
