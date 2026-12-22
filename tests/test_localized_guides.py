@@ -139,7 +139,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 report, example = [source.split(f'<section {prefix}', 1)[1].split('</section>', 1)[0]
                                    for prefix in ('id="report"', 'class="card" id="partial-verification"')]
                 self.assertIn({'href': '#partial-verification'}, Page(report).find('a'))
-                self.assertEqual(Page(example).find('a'), [{'href': '#report'}])
+                handoff = f'field-visit-handoff-2026{suffix}.html'
+                self.assertEqual(Page(example).find('a'), [
+                    {'href': '#report'},
+                    {'href': f'{handoff}#rack-access-evidence', 'hreflang': locale,
+                     'data-partial-verification-access': None},
+                ])
+                handoff_page = Page((ROOT / handoff).read_text(encoding='utf-8'))
+                self.assertEqual(handoff_page.find('html')[0]['lang'], locale)
+                self.assertEqual([section.get('tabindex') for section in handoff_page.find('section')
+                                  if section.get('id') == 'rack-access-evidence'], ['-1'])
                 self.assertEqual(len(Page(example).find('li')), 3)
                 self.assertIn('tabindex="-1" aria-labelledby="partial-verification-title"', example)
                 self.assertIn('preserve-field-guide-fragments-v2.js?v=completion-departure', source)
@@ -6815,8 +6824,6 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertEqual(request_page.find("html")[0]["lang"], lang)
                         self.assertEqual([s.get("tabindex") for s in request_page.find("section")
                                           if s.get("id") == "equipment-purchase-lot"], ["-1"])
-                        self.assertEqual(page, renderer.render(model, locale))
-                        self.assertIn('id="calculator" tabindex="-1"', page)
                         self.assertGreater(page.index(anchor["href"]), page.index('id="calculator"'))
                         target_text = (ROOT / target).read_text(encoding="utf-8")
                         landing = Page(target_text)
@@ -6834,6 +6841,9 @@ class LocalizedGuideTests(unittest.TestCase):
                             "href": renderer.path("stock", locale) + "#calculator",
                             "hreflang": lang, "data-guide-section-follow-up": None,
                         })
+                    if model in ("stock", "delay"):
+                        self.assertEqual(page, renderer.render(model, locale))
+                        self.assertIn('id="calculator" tabindex="-1"', page)
                     else:
                         self.assertNotIn('id="calculator" tabindex="-1"', page)
 
