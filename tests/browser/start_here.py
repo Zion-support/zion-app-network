@@ -9054,6 +9054,42 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
 
 
+    def test_restored_c_e_master_directory_link_keeps_the_reader_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT + "app/"
+        labels = {
+            "en": "Master Directory 2026",
+            "pt-BR": "Diretório Master 2026",
+            "es": "Directorio Maestro 2026",
+            "fr": "Annuaire Principal 2026",
+            "de": "Hauptverzeichnis 2026",
+        }
+        for locale, label in labels.items():
+            suffix = "" if locale == "en" else "-" + locale[:2]
+            collection = f"network-restored-c-e-2026-showcase{suffix}.html"
+            directory = f"network-master-directory-2026{suffix}.html"
+            for filename in (collection, directory):
+                page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                    path=ROOT / "app" / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + collection).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    choices = page.locator('a[href*="/app/network-master-directory-2026"]')
+                    expect(choices).to_have_count(1)
+                    link = page.get_by_role("link", name=label, exact=True)
+                    expect(link).to_have_attribute("href", root + directory)
+                    if suffix:
+                        expect(link).to_have_attribute("hreflang", locale)
+                    link.focus()
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + directory)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("h1")).to_contain_text(label)
+
     def test_october_showcase_opens_the_local_hr_and_legal_batches(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
