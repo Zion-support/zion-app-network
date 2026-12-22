@@ -455,6 +455,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 home = "/zion-app-network/" + ("" if lang == "en" else f"home-{lang[:2]}.html")
                 self.assertEqual([a for a in page.find("a") if "data-diagnostic-network" in a],
                                  [{"class": "cta alt", "href": home, "hreflang": lang, "data-diagnostic-network": None}])
+                discovery_path = "/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
+                cta = [a for a in page.find("a") if "data-diagnostic-discovery" in a]
+                self.assertEqual(cta, [{"class": "cta green", "href": guides.ORIGIN + discovery_path + "#dq",
+                                        "hreflang": lang, "data-diagnostic-discovery": None}])
+                notice = html.split('<div class="disc">', 1)[1].split('</p>', 1)[0]
+                expected = {
+                    "en": "Enter your name and email in the free questionnaire to see recommendations on screen and request a copy for you and Zion’s commercial team. Email delivery is not guaranteed.",
+                    "pt-BR": "Informe seu nome e e-mail no questionário gratuito para ver recomendações na tela e solicitar uma cópia para você e para o Comercial da Zion. A entrega por e-mail não é garantida.",
+                    "es": "Indique su nombre y correo electrónico en el cuestionario gratuito para ver recomendaciones en pantalla y solicitar una copia para usted y el equipo comercial de Zion. No se garantiza la entrega por correo.",
+                    "fr": "Indiquez votre nom et votre adresse e-mail dans le questionnaire gratuit pour voir les recommandations à l’écran et demander une copie pour vous et l’équipe commerciale de Zion. La remise par e-mail n’est pas garantie.",
+                    "de": "Geben Sie im kostenlosen Fragebogen Ihren Namen und Ihre E-Mail-Adresse an, um Empfehlungen auf dem Bildschirm zu sehen und eine Kopie für sich und das Vertriebsteam von Zion anzufordern. Die Zustellung per E-Mail ist nicht garantiert.",
+                }
+                self.assertIn(expected[lang], notice)
+                self.assertNotRegex(html, r"(?i)48[- ]?(?:hours?|horas?|heures?|stunden)")
                 self.assertNotIn("40%", html)
 
     def test_field_voice_locales_switch_and_link_to_the_handoff_example(self):
