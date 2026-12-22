@@ -594,6 +594,52 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(root + source)
                 expect(page.locator("html")).to_have_attribute("lang", locale)
 
+    def test_a_to_z_first_restored_slice_opens_in_the_directory_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale in LOCALES:
+                code = "pt" if locale == "pt-BR" else locale
+                suffix = "" if code == "en" else f"-{code}"
+                entry = f"app/network-master-directory-2026{suffix}.html"
+                source = f"app/network-complete-a-z-2026-showcase{suffix}.html"
+                destination = f"app/network-restored-a-e-2026-showcase{suffix}.html"
+                for name in (entry, source, destination):
+                    # Re-registering a handler is unnecessary on the second viewport.
+                    if width == 390:
+                        page.route(root + name, lambda route, *, file=ROOT / name:
+                                   route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+                with self.subTest(width=width, locale=locale):
+                    self.assertEqual(page.goto(root + entry).status, 200)
+                    showcase_link = page.locator(f'main a[href="{root + source}"][hreflang="{locale}"]')
+                    expect(showcase_link).to_have_count(1)
+                    showcase_link.press("Enter")
+                    expect(page).to_have_url(root + source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+
+                    slice_link = page.locator('main h2 + ul').first.get_by_role("link").first
+                    label = {
+                        "en": "Restored A–E 2026",
+                        "pt-BR": "Apps restaurados A–E 2026",
+                        "es": "Apps restauradas A–E 2026",
+                        "fr": "Apps restaurées A–E 2026",
+                        "de": "Wiederhergestellte Apps A–E 2026",
+                    }[locale]
+                    expect(slice_link).to_have_text(label, timeout=1000)
+                    expect(slice_link).to_have_attribute("href", root + destination)
+                    expect(slice_link).to_have_attribute("hreflang", locale)
+                    slice_link.focus()
+                    expect(slice_link).to_be_focused()
+                    expect(slice_link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + destination)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.get_by_role("heading", level=1)).to_contain_text("A–E 2026")
+                    expect(page.locator('head link[rel="canonical"]')).to_have_attribute(
+                        "href", root + destination
+                    )
+
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
