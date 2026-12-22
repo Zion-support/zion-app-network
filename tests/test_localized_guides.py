@@ -414,8 +414,20 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": "/zion-app-network/" + path, "hreflang": lang,
                      "data-insurance-planning": None},
                     page.find("a"))
-                self.assertEqual(Page((ROOT / path).read_text(encoding="utf-8")).find("html")[0]["lang"],
-                                 lang)
+                planning = Page((ROOT / path).read_text(encoding="utf-8"))
+                self.assertEqual(planning.find("html")[0]["lang"], lang)
+                back = [a for a in planning.find("a") if "data-insurance-evidence-example" in a]
+                workbench = [a["href"] for a in planning.find("a")
+                             if "insurance-evidence-workbench" in a["href"]]
+                if code == "en":
+                    self.assertEqual(back, [])
+                    self.assertEqual(workbench, ["/apps/insurance-evidence-workbench.html"])
+                else:
+                    self.assertEqual(back, [{
+                        "href": f"/zion-app-network/insurance-evidence-network.html#{target}",
+                        "hreflang": lang, "data-insurance-evidence-example": None,
+                    }])
+                    self.assertEqual(workbench, [])
         self.assertEqual(sum("data-claims-example" in a for a in page.find("a")), 5)
         self.assertEqual(len(page.find("article")), 5)
         self.assertFalse(page.find("form"))
