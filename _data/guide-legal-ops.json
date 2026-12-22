@@ -101,7 +101,11 @@
               "href": "https://ziontechgroup.com/esignature-flow-tracker/",
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Track the provider's envelope ID, version and recorded status. Distinguish sent, viewed and signed; confirm completion using the provider's evidence.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026.html#signed-report-correction",
+                "label": "Fictional example: correct an evidence reference in a signed field report"
+              }
             },
             {
               "name": "Continue the lease review in the property collection",
@@ -228,7 +232,11 @@
               "href": "https://ziontechgroup.com/esignature-flow-tracker/",
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Acompanhe o identificador do envelope, a versão e o status registrado pelo provedor. Distinga enviado, visualizado e assinado; confirme a conclusão com evidências do provedor.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#signed-report-correction",
+                "label": "Exemplo fictício: corrija uma referência de evidência em um laudo de campo assinado"
+              }
             },
             {
               "name": "Continue a revisão do contrato na coleção de imóveis",
@@ -355,7 +363,11 @@
               "href": "https://ziontechgroup.com/esignature-flow-tracker/",
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Registre el identificador del sobre, la versión y el estado indicado por el proveedor. Distinga enviado, visto y firmado; confirme la finalización con las pruebas del proveedor.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#signed-report-correction",
+                "label": "Ejemplo ficticio: corrija una referencia de evidencia en un informe de campo firmado"
+              }
             },
             {
               "name": "Continúe la revisión del arrendamiento en la colección inmobiliaria",
@@ -482,7 +494,11 @@
               "href": "https://ziontechgroup.com/esignature-flow-tracker/",
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Suivez l’identifiant de l’enveloppe, la version et le statut fourni par le prestataire. Distinguez envoi, consultation et signature ; confirmez l’achèvement à partir des preuves du prestataire.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#signed-report-correction",
+                "label": "Exemple fictif : corriger une référence de preuve dans un rapport d’intervention signé"
+              }
             },
             {
               "name": "Poursuivez la revue du bail dans la collection immobilière",
@@ -609,7 +625,11 @@
               "href": "https://ziontechgroup.com/esignature-flow-tracker/",
               "source": "https://github.com/Zion-support/esignature-flow-tracker",
               "description": "Verfolgen Sie Vorgangskennung, Version und den beim Anbieter erfassten Status. Unterscheiden Sie versandt, angesehen und unterzeichnet; bestätigen Sie den Abschluss anhand der Anbieterbelege.",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#signed-report-correction",
+                "label": "Fiktives Beispiel: Einen Nachweisverweis in einem unterschriebenen Einsatzbericht korrigieren"
+              }
             },
             {
               "name": "Mietvertragsprüfung in der Immobilien-Sammlung fortsetzen",
