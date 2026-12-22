@@ -543,6 +543,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertNotIn(report_name, target.links)
                 self.assertEqual([link for link in target.link_attributes if link.get("href") == href], [
                     {"class": "photo-restriction-report", "href": href, "hreflang": lang},
+                    {"href": href, "hreflang": lang, "data-timestamp-completion-report": None},
                     {"href": href, "hreflang": lang},
                 ])
                 self.assertEqual(report.ids.count("report"), 1)
