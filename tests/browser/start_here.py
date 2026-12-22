@@ -843,6 +843,58 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(start).to_be_focused()
 
+    def test_energy_sector_language_switch_preserves_operating_hours(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=energy-operating-hours", lambda route: route.fulfill(
+            path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
+        names = ("practice_ui", "sectors", "practice_cases", "guide-ui", "field_calculators")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        layout = Environment().from_string((ROOT / "_layouts/sector.html").read_text(encoding="utf-8"))
+        energy = {}
+        for lang, (suffix, _) in LOCALES.items():
+            sector = f"app-network-energy-utilities{suffix}.html"
+            energy[lang] = sector
+            meta = yaml.safe_load((ROOT / sector).read_text(encoding="utf-8").split("---")[1])
+            rendered = layout.render(page=meta, site={"data": data})
+            page.route(root + sector, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+
+        anchor = "#operating-hours"
+        order = list(energy)
+        for width in (390, 1366):
+            page.set_viewport_size({"width": width, "height": 768})
+            for lang, dest in zip(order, order[1:] + order[:1]):
+                with self.subTest(lang=lang, destination=dest, width=width):
+                    entry = root + energy[lang]
+                    target = root + energy[dest]
+                    switcher = lambda code: page.locator(f'nav.languages a[hreflang="{code}"]')
+                    for outside in ("", "#apps-title"):
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(entry + outside).status, 200)
+                        expect(switcher(dest)).to_have_attribute("href", GUIDE_ROOT + energy[dest])
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(entry + anchor).status, 200)
+                    expect(page.locator(anchor)).to_be_focused()
+                    for language, target_file in energy.items():
+                        expect(switcher(language)).to_have_attribute("href", GUIDE_ROOT + target_file + anchor)
+                    switcher(dest).press("Enter")
+                    expect(page).to_have_url(target + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", dest)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", target)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor + " h2")).to_be_in_viewport()
+                    for sample in ("500 kWh", "425 kWh", "5 kWh"):
+                        expect(page.locator(anchor)).to_contain_text(sample)
+                    page.keyboard.press("Tab")
+                    expect(page.locator(f"{anchor} a[data-sector-linked-example]")).to_be_focused()
+
     def test_catalog_reliability_examples_round_trip_with_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
