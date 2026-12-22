@@ -990,11 +990,17 @@ class LocalizedGuideTests(unittest.TestCase):
                              if section["id"] == "controlled-change")
                 table = model["table"]
                 self.assertIn("CH-07", table["caption"])
-                self.assertEqual(len(table["rows"]), 2)
+                self.assertEqual(len(table["rows"]), 3)
                 self.assertRegex(table["rows"][0][1], r"\b200\b")
                 self.assertRegex(table["rows"][0][1], r"\b15\b")
                 self.assertRegex(table["rows"][1][1], r"\b20\b")
                 self.assertRegex(table["rows"][1][1], r"\b2\b")
+                retest = table["rows"][2]
+                self.assertRegex(retest[0], r"\b15\b")
+                for ratio in ("2/200", "0/20", "2/20"):
+                    self.assertRegex(retest[1], rf"\b{ratio}\b")
+                self.assertRegex(retest[1], r"\b1\s*%")
+                self.assertRegex(retest[1], r"\b10\s*%")
                 html = guides.render(guide, locale, self.models)
                 self.assertEqual(html, (ROOT / guides.local_path(guide, locale)).read_text(encoding="utf-8"))
                 page = Page(html)

@@ -188,6 +188,11 @@
                 "After the change",
                 "0 errors in 20 requests over 2 minutes.",
                 "Keep the decision pending: a shorter sample is not comparable. Record both samples and review a complete window before expanding the change."
+              ],
+              [
+                "Comparable 15-minute retest",
+                "Overall: 2/200 errors (1%) in both windows. Critical flow: 0/20 before, 2/20 (10%) after.",
+                "Keep the rollout paused. Record the increase in errors on the critical flow, assign an owner, and repeat the check before expanding."
               ]
             ]
           }
@@ -392,6 +397,11 @@
                 "Depois da mudança",
                 "0 erros em 20 solicitações em 2 minutos.",
                 "Mantenha a decisão pendente: a amostra mais curta não é comparável. Registre as duas amostras e revise uma janela completa antes de ampliar a mudança."
+              ],
+              [
+                "Reteste comparável de 15 minutos",
+                "Total: 2/200 erros (1%) nas duas janelas. Fluxo crítico: 0/20 antes e 2/20 (10%) depois.",
+                "Mantenha a implantação pausada. Registre o aumento de erros no fluxo crítico, defina um responsável e repita a verificação antes de ampliar."
               ]
             ]
           }
@@ -596,6 +606,11 @@
                 "Después del cambio",
                 "0 errores en 20 solicitudes en 2 minutos.",
                 "Deje la decisión pendiente: la muestra más breve no es comparable. Registre ambas muestras y revise una ventana completa antes de ampliar el cambio."
+              ],
+              [
+                "Nueva prueba comparable de 15 minutos",
+                "Total: 2/200 errores (1 %) en ambas ventanas. Flujo crítico: 0/20 antes y 2/20 (10 %) después.",
+                "Mantén el despliegue en pausa. Registra el aumento de errores en el flujo crítico, asigna un responsable y repite la comprobación antes de ampliar el despliegue."
               ]
             ]
           }
@@ -800,6 +815,11 @@
                 "Après le changement",
                 "0 erreur sur 20 requêtes en 2 minutes.",
                 "Laissez la décision en suspens : l’échantillon plus court n’est pas comparable. Consignez les deux échantillons et examinez une fenêtre complète avant d’étendre le changement."
+              ],
+              [
+                "Nouvel essai comparable de 15 minutes",
+                "Au total : 2/200 erreurs (1 %) dans les deux fenêtres. Parcours critique : 0/20 avant, 2/20 (10 %) après.",
+                "Laissez le déploiement en pause. Consignez la hausse des erreurs sur le parcours critique, désignez un responsable et répétez la vérification avant d’étendre le déploiement."
               ]
             ]
           }
@@ -1004,6 +1024,11 @@
                 "Nach der Änderung",
                 "0 Fehler bei 20 Anfragen in 2 Minuten.",
                 "Lassen Sie die Entscheidung offen: Die kürzere Stichprobe ist nicht vergleichbar. Halten Sie beide Stichproben fest und prüfen Sie ein vollständiges Zeitfenster, bevor Sie die Änderung ausweiten."
+              ],
+              [
+                "Vergleichbarer Wiederholungstest über 15 Minuten",
+                "Gesamt: 2/200 Fehler (1 %) in beiden Zeitfenstern. Kritischer Ablauf: vorher 0/20, nachher 2/20 (10 %).",
+                "Lassen Sie die Bereitstellung pausiert. Dokumentieren Sie den Fehleranstieg im kritischen Ablauf, benennen Sie eine verantwortliche Person und wiederholen Sie die Prüfung vor der Ausweitung."
               ]
             ]
           }

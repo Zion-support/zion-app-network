@@ -7239,6 +7239,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#rollout-example")).to_be_focused()
 
     def test_home_rollout_stop_example_opens_and_returns_from_local_change_rules(self):
+        import re
+
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         for width, height in ((390, 640), (1366, 768)):
@@ -7266,6 +7268,12 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#controlled-change")
                     expect(section).to_be_focused()
                     expect(section.locator("caption")).to_contain_text("CH-07")
+                    rows = section.locator("table.guide-table tbody tr")
+                    expect(rows).to_have_count(3)
+                    retest = rows.nth(2)
+                    expect(retest.get_by_role("rowheader")).to_contain_text("15")
+                    for ratio in ("2/200", "0/20", "2/20"):
+                        expect(retest).to_contain_text(re.compile(rf"\b{ratio}\b"))
                     return_link = section.locator('a[href$="#operations-reliability-2026"]')
                     expect(return_link).to_have_count(1)
                     expect(return_link).to_have_attribute("hreflang", locale)
