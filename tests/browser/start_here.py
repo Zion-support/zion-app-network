@@ -8909,6 +8909,75 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("main h1")).to_have_text(row["titles"][code])
 
+    def test_october_showcase_reaches_project_finder_and_english_discovery_guide(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        guide_url = ORIGIN + "/apps/discovery-showcase.html"
+        names = ("guide-ui", "finder_copy", "field_calculators", "project_map", "collection_index",
+                 "project_topics", "project_search_labels", "project_briefs", "guide-catalog-navigation",
+                 "more_guides", "practice_ui", "sectors")
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        layout = Environment().from_string(
+            (ROOT / "_layouts/project_finder.html").read_text(encoding="utf-8"))
+        asset = "assets/project-finder.js"
+        page.route(root + asset + "?v=finder-standalone-navigation", lambda route:
+                   route.fulfill(path=ROOT / asset, content_type="text/javascript; charset=utf-8"))
+        # Production smoke independently checks the institutional guide's title and language.
+        page.route(guide_url, lambda route: route.fulfill(
+            body='<html lang="en"><main><h1>Free AI Discovery guide</h1></main></html>',
+            content_type="text/html; charset=utf-8"))
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            source = f"app/network-october-2026-cross-showcase{suffix}.html"
+            filename = f"projects-{code}.html"
+            finder = root + filename + "#search"
+            page.route(root + source, lambda route, *, name=source: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            meta = yaml.safe_load((ROOT / filename).read_text(encoding="utf-8").split("---")[1])
+            rendered = layout.render(page=meta, site={"data": data})
+            page.route(root + filename, lambda route, *, html=rendered: route.fulfill(
+                body=html, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    expect(page.locator('main a[href*="/app-network-october-2026"]')).to_have_count(0)
+                    link = page.locator('main a[data-october-project-finder]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + filename + "#search")
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.focus()
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(finder)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    search = page.locator("#search")
+                    expect(search).to_be_in_viewport()
+                    expect(search).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("#find")).to_be_focused()
+                    if code == "en":
+                        self.assertEqual(page.goto(root + source).status, 200)
+                        expect(page.locator('main a[href$="/app-network-discovery.html"]')).to_have_count(0)
+                        expect(page.locator("main a.cta.green")).to_have_attribute(
+                            "href", ORIGIN + "/en/discovery/")
+                        guide = page.locator(f'main a[href="{guide_url}"]')
+                        expect(guide).to_have_text("Read the Discovery guide →")
+                        expect(guide).to_have_attribute("hreflang", "en")
+                        guide.focus()
+                        expect(guide).to_be_focused()
+                        expect(guide).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(guide_url)
+                        expect(page.locator("html")).to_have_attribute("lang", "en")
+
     def test_october_showcase_opens_the_local_free_discovery(self):
         page = self.page
         for locale in LOCALES:
