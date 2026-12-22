@@ -6839,6 +6839,14 @@ class StartHereBrowserTests(unittest.TestCase):
             "field-quote-readiness-2026", "quote-cost-evidence-example", "main"
         )
 
+    def test_quote_deadline_example_keeps_context_when_switching_language(self):
+        for width, height in ((390, 640), (1366, 768)):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": height})
+                self.check_language_switch_with_example(
+                    "field-quote-readiness-2026", "quote-deadline-conflict-title", "quote-written-release"
+                )
+
     def test_missing_evidence_link_focuses_the_local_written_request_heading(self):
         page = self.page
         for locale, (suffix, _) in LOCALES.items():
