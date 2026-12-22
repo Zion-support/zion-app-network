@@ -2,6 +2,7 @@
   'use strict';
 
   const fragmentByGuide = new Map([
+    ['education', /^network-green-energy-education-showcase(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['planning-tools', /^app-network-batch40-sept25(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['before-closure', /^app-network-operations-evidence-checklist-2026(?:-pt-br|-es|-fr|-de)?\.html$/],
     ['sample-coverage', /^mining-sample-planning-guide(?:-pt-br|-es|-fr|-de)?\.html$/],
@@ -41,6 +42,7 @@
   }
 
   const additionalSections = {
+    education: ['pilot-decision'],
     'planning-tools': ['more-planning'],
     property: ['education', 'energy', 'space', 'platform', 'governance'],
     'transcript-review': ['voice-appointments', 'voice-appointment-conflict'],

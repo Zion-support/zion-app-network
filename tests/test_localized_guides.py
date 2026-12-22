@@ -5845,8 +5845,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([a.get('tabindex') for a in p.find('section')
                                       if a.get('id') in {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'}],
                                      ['-1', '-1', '-1'])
-                elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate', 'q4-showcase'}:
+                elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate', 'q4-showcase', 'green-education'}:
                     fragment, version = {
+                        'green-education': ('education', 'green-education-sections'),
                         'calculator-planning': ('planning-tools', 'calculator-planning-sections'),
                         'mining-planning': ('sample-coverage', 'mining-sample-coverage'),
                         'storage-maintenance': ('client-review', 'storage-spare-readiness'),
@@ -5874,6 +5875,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     if model['id'] == 'legal-ops':
                         self.assertEqual([a.get('tabindex') for a in p.find('section')
                                           if a.get('id') in {'documents', 'review-status'}], ['-1', '-1'])
+                    if model['id'] == 'green-education':
+                        self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'},
+                                         {'education', 'pilot-decision'})
                     if model['id'] == 'calculator-planning':
                         self.assertEqual([a.get('tabindex') for a in p.find('section')
                                           if a.get('id') in {'planning-tools', 'more-planning'}], ['-1', '-1'])
