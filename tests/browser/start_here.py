@@ -700,6 +700,65 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.get_by_role("heading", level=1)).to_have_text("Discovery fixture")
 
+    def test_a_to_z_header_and_inline_navigation_stay_in_the_selected_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        # Hub and form destinations are independently verified on the public site.
+        sites = {
+            "en": ("", "/en/discovery/", "App Network", "Free AI Discovery", "free AI Discovery", "index.html"),
+            "pt-BR": ("-pt", "/discovery/", "Rede de apps", "Diagnóstico gratuito de IA",
+                      "diagnóstico gratuito de IA", "home-pt.html"),
+            "es": ("-es", "/es/discovery/", "Red de apps", "Diagnóstico gratuito de IA",
+                   "diagnóstico gratuito de IA", "home-es.html"),
+            "fr": ("-fr", "/fr/discovery/", "Réseau d’apps", "Diagnostic IA gratuit",
+                   "diagnostic IA gratuit", "home-fr.html"),
+            "de": ("-de", "/de/discovery/", "App-Netzwerk", "Kostenloser KI-Check",
+                   "kostenlosen KI-Check", "home-de.html"),
+        }
+        for locale, (suffix, form, _, _, _, hub) in sites.items():
+            for stem in ("network-master-directory-2026", "network-complete-a-z-2026-showcase"):
+                name = f"app/{stem}{suffix}.html"
+                page.route(root + name, lambda route, *, path=ROOT / name:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            page.route(root + (hub if suffix else ""), lambda route, *, path=ROOT / hub:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            page.route(ORIGIN + form, lambda route, *, lang=locale: route.fulfill(
+                content_type="text/html; charset=utf-8",
+                body=f'<html lang="{lang}"><main><h1>Discovery fixture</h1></main></html>',
+            ))
+
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, form, hub_label, header_label, inline_label, hub) in sites.items():
+                entry = root + f"app/network-master-directory-2026{suffix}.html"
+                showcase = root + f"app/network-complete-a-z-2026-showcase{suffix}.html"
+                self.assertEqual(page.goto(entry).status, 200)
+                page.locator(f'main a[href="{showcase}"][hreflang="{locale}"]').press("Enter")
+                expect(page).to_have_url(showcase)
+                for selector, label, url in (
+                    ("nav.top", hub_label, root + (hub if suffix else "")),
+                    ("nav.top", header_label, ORIGIN + form),
+                    ("main p", inline_label, ORIGIN + form),
+                ):
+                    with self.subTest(width=width, locale=locale, selector=selector, label=label):
+                        link = page.locator(selector).get_by_role("link", name=label, exact=True)
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("href", url)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        link.focus()
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(url)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        if url.startswith(root):
+                            expect(page.locator("h1#network-start-title")).to_have_count(1)
+                            expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", url)
+                        else:
+                            expect(page.get_by_role("heading", level=1)).to_have_text("Discovery fixture")
+                        page.go_back()
+                        expect(page).to_have_url(showcase)
+
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
