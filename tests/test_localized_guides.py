@@ -6015,6 +6015,39 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a for _, a in target.tags if a.get('id') == 'signed-report-correction'],
                                  [{'id': 'signed-report-correction', 'tabindex': '-1'}])
 
+    def test_storage_service_request_opens_the_local_warranty_cost_example(self):
+        model = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        labels = set()
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                route = f'equipment-lifecycle-decision-guide-2026{suffix}.html'
+                href = f'/zion-app-network/{route}#warranty-repair-cost-example'
+                sec = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'maintenance-brief')
+                card = sec['resources'][0]
+                labels.add(card['relatedLink']['label'])
+                request = f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#define-request'
+                discovery = guides.ORIGIN + ('/discovery/' if locale == 'pt' else f'/{locale}/discovery/') + '#dq'
+                self.assertEqual(len(sec['resources']), 2)
+                rendered = guides.render(model, locale, self.models)
+                block = rendered.split('id="maintenance-brief"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(block).find('a'), [{'href': url, 'hreflang': lang}
+                                                         for url in (request, href, discovery)])
+                self.assertIn(guides.comparison_table(sec['table']), block)
+                self.assertEqual([a['href'] for a in Page(rendered).find('a')].count(href), 1)
+                self.assertIn(guides.esc(card['description']), block)
+                self.assertIn(guides.esc(card['relatedLink']['label']), block)
+
+                target = Page((ROOT / route).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                panels = [a for a in target.find('section') if a.get('id') == 'warranty-repair-cost-example']
+                self.assertEqual([(a.get('tabindex'), a.get('aria-labelledby')) for a in panels],
+                                 [('-1', 'warranty-repair-cost-title')])
+                self.assertEqual(sum(a.get('id') == 'warranty-repair-cost-title'
+                                     for a in target.find('h2')), 1)
+        self.assertEqual(len(labels), len(suffixes))
+
     def test_storage_maintenance_closing_cta_opens_the_local_questionnaire(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         overviews = {'en': '/en/discovery/', 'pt': '/discovery/', 'es': '/es/discovery/',

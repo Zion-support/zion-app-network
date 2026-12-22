@@ -51,10 +51,14 @@
           "resources": [
             {
               "name": "Prepare the service request",
-              "description": "Carry the scope, open questions and approval owners into a request that the service team can review.",
+              "description": "Carry the scope, open questions and approval owners into a request that the service team can review. If the warranty covers the replacement part, confirm in writing who pays for removal, return shipping and reinstallation before quoting the complete repair.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
               "language": "en",
-              "linkLabel": "Open the service request checklist"
+              "linkLabel": "Open the service request checklist",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#warranty-repair-cost-example",
+                "label": "See the example of a part covered without the full repair"
+              }
             },
             {
               "name": "Start with free online Discovery",
@@ -263,10 +267,14 @@
           "resources": [
             {
               "name": "Prepare a solicitação de serviço",
-              "description": "Leve o escopo, as perguntas em aberto e os responsáveis pelas aprovações para uma solicitação que a equipe possa revisar.",
+              "description": "Leve o escopo, as perguntas em aberto e os responsáveis pelas aprovações para uma solicitação que a equipe possa revisar. Se a garantia cobrir a peça de reposição, confirme por escrito quem paga pela retirada, pelo frete de ida e volta e pela reinstalação antes de cotar o reparo completo.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
               "language": "pt",
-              "linkLabel": "Abrir o checklist da solicitação de serviço"
+              "linkLabel": "Abrir o checklist da solicitação de serviço",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#warranty-repair-cost-example",
+                "label": "Ver o exemplo de peça coberta sem garantia para todo o reparo"
+              }
             },
             {
               "name": "Comece pelo Discovery online gratuito",
@@ -475,10 +483,14 @@
           "resources": [
             {
               "name": "Prepare la solicitud de servicio",
-              "description": "Incorpore el alcance, las preguntas abiertas y los responsables de aprobación a una solicitud que el equipo pueda revisar.",
+              "description": "Incorpore el alcance, las preguntas abiertas y los responsables de aprobación a una solicitud que el equipo pueda revisar. Si la garantía cubre la pieza de repuesto, confirme por escrito quién paga la retirada, el transporte de ida y vuelta y la reinstalación antes de presupuestar la reparación completa.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
               "language": "es",
-              "linkLabel": "Abrir la lista de la solicitud de servicio"
+              "linkLabel": "Abrir la lista de la solicitud de servicio",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#warranty-repair-cost-example",
+                "label": "Ver el ejemplo de una pieza cubierta sin cubrir toda la reparación"
+              }
             },
             {
               "name": "Empiece con Discovery online gratuito",
@@ -687,10 +699,14 @@
           "resources": [
             {
               "name": "Préparer la demande de service",
-              "description": "Reportez le périmètre, les questions ouvertes et les responsables des autorisations dans une demande que l’équipe peut examiner.",
+              "description": "Reportez le périmètre, les questions ouvertes et les responsables des autorisations dans une demande que l’équipe peut examiner. Si la garantie couvre la pièce de rechange, faites confirmer par écrit qui paie le démontage, le transport aller-retour et la réinstallation avant de chiffrer la réparation complète.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
               "language": "fr",
-              "linkLabel": "Ouvrir la liste de préparation de la demande"
+              "linkLabel": "Ouvrir la liste de préparation de la demande",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#warranty-repair-cost-example",
+                "label": "Voir l’exemple d’une pièce couverte sans prise en charge de toute la réparation"
+              }
             },
             {
               "name": "Commencer avec Discovery gratuit en ligne",
@@ -899,10 +915,14 @@
           "resources": [
             {
               "name": "Die Serviceanfrage vorbereiten",
-              "description": "Übernehmen Sie Umfang, offene Fragen und Freigabeverantwortliche in eine Anfrage, die das Serviceteam prüfen kann.",
+              "description": "Übernehmen Sie Umfang, offene Fragen und Freigabeverantwortliche in eine Anfrage, die das Serviceteam prüfen kann. Wenn die Garantie das Ersatzteil abdeckt, klären Sie vor dem Angebot für die vollständige Reparatur schriftlich, wer Ausbau, Hin- und Rücktransport sowie Wiedereinbau bezahlt.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
               "language": "de",
-              "linkLabel": "Checkliste für die Serviceanfrage öffnen"
+              "linkLabel": "Checkliste für die Serviceanfrage öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#warranty-repair-cost-example",
+                "label": "Das Beispiel zur Garantie für ein Teil statt für die gesamte Reparatur ansehen"
+              }
             },
             {
               "name": "Mit kostenlosem Online-Discovery beginnen",
