@@ -109,6 +109,7 @@ const fieldGuideCases = [
   ['network-field-service-showcase', 'service-intake', '#practice'],
   ['app-network-batch80-oct05', 'documents', '#practice'],
   ['app-network-ai-data-analytics-2026', 'metric-coverage', '#sample-coverage'],
+  ['network-green-energy-education-showcase', 'education', '#energy'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
@@ -116,7 +117,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
   const isFieldService = family === 'network-field-service-showcase';
   const isRealEstate = family === 'network-batch96-showcase';
   const isQuarterlyShowcase = family === 'network-q4-2026-showcase';
-  const directory = isFieldService || isRealEstate || isQuarterlyShowcase ? 'app/' : '';
+  const isGreenEducation = family === 'network-green-energy-education-showcase';
+  const directory = isFieldService || isRealEstate || isQuarterlyShowcase || isGreenEducation ? 'app/' : '';
   const isAnalytics = family === 'app-network-ai-data-analytics-2026';
   const familySuffixes = isVoice || isAnalytics || isRealEstate || isQuarterlyShowcase ? suffixes.map((s) => s === '-pt-br' ? '-pt' : s) : suffixes;
   for (const sourceSuffix of familySuffixes) {
@@ -148,6 +150,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-timestamp-example'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
+        : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-sections'
         : isCalculatorPlanning ? 'preserve-field-guide-fragments-v2.js?v=calculator-planning-sections'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=handoff-worked-examples';
@@ -166,6 +169,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
         : isSre ? ['controlled-change', 'incident-evidence']
+        : isGreenEducation ? ['education', 'pilot-decision']
         : isCalculatorPlanning ? ['planning-tools', 'more-planning']
         : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
@@ -238,6 +242,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isFieldDoc ? 'report-handoff-example'
           : isVoice ? 'transcript-review'
           : isSre ? 'incident-evidence'
+          : isGreenEducation ? 'pilot-decision'
           : isCalculatorPlanning ? 'more-planning'
           : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
         const missingSections = isVoice ? [missing, ...sections.slice(1)]
