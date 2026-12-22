@@ -46,6 +46,7 @@
     documents: ['review-status'],
     'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example'],
     'controlled-change': ['incident-evidence'],
+    'service-intake': ['field-resources'],
     'client-review': ['spare-readiness'],
     'people-planning': ['energy-water'],
     'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation'],
