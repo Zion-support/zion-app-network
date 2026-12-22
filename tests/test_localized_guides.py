@@ -6299,14 +6299,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 destination = f'field-service-completion-pack-2026{suffix}.html'
                 report = f'/zion-app-network/{destination}'
                 change = f'/zion-app-network/app-network-batch57-sept27{suffix}.html#controlled-change'
+                no_photo = f'field-documentation-readiness{suffix}.html'
+                no_photo_href = f'/zion-app-network/{no_photo}#photo-restriction'
                 for html in (guides.render(model, locale, self.models),
                              (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
                     section = html.split('id="execution-evidence"', 1)[1].split('</section>', 1)[0]
                     page = Page(section)
                     self.assertEqual(len(page.find('article')), 2)
+                    self.assertEqual([x.get('tabindex') for x in Page(html).find('section')
+                                      if x.get('id') == 'execution-evidence'], ['-1'])
                     self.assertEqual([(a['href'], a['hreflang']) for a in page.find('a')],
                                      [(report + '#report', lang),
-                                      (report + '#signed-report-correction', lang), (change, lang)])
+                                      (report + '#signed-report-correction', lang),
+                                      (no_photo_href, lang), (change, lang)])
+                photo_page = Page((ROOT / no_photo).read_text(encoding='utf-8'))
+                self.assertEqual(photo_page.find('html')[0]['lang'], lang)
+                self.assertEqual([x.get('tabindex') for x in photo_page.find('section')
+                                  if x.get('id') == 'photo-restriction'], ['-1'])
                 target = Page((ROOT / destination).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([a for _, a in target.tags if a.get('id') == 'signed-report-correction'],

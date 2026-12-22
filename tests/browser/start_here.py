@@ -4549,6 +4549,39 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#equipment-purchase-lot")).to_be_in_viewport()
 
+    def test_storage_evidence_toc_opens_the_local_photo_restriction_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, (suffix, _) in LOCALES.items():
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            field = f"field-documentation-readiness{suffix}.html"
+            for file in (storage, field):
+                page.route(root + file, lambda route, *, path=file: route.fulfill(
+                    path=ROOT / path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto(root + storage)
+                    page.locator('.guide-contents a[href="#spare-readiness"]').press("Tab")
+                    expect(page.locator('.guide-contents a[href="#execution-evidence"]')).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#execution-evidence")
+                    section = page.locator("#execution-evidence")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    target = section.locator(f'a[href="{GUIDE_ROOT}{field}#photo-restriction"]')
+                    expect(target).to_have_attribute("hreflang", lang)
+                    for fragment in ("#report", "#signed-report-correction"):
+                        page.keyboard.press("Tab")
+                        expect(section.locator(f'a[href$="{fragment}"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(target).to_be_focused()
+                    expect(target).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#photo-restriction")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#photo-restriction")).to_be_focused()
+
     def test_storage_review_opens_the_local_pending_acceptance_case_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
