@@ -594,22 +594,32 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(root + source)
                 expect(page.locator("html")).to_have_attribute("lang", locale)
 
-    def test_a_to_z_first_restored_slice_opens_in_the_directory_language(self):
+    def test_a_to_z_restored_slices_open_in_the_directory_language(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
+        bands = ("a-e", "c-e", "d-e", "f", "g-l", "m-p", "q-z")
+        labels = {
+            "en": "Restored",
+            "pt-BR": "Apps restaurados",
+            "es": "Apps restauradas",
+            "fr": "Apps restaurées",
+            "de": "Wiederhergestellte Apps",
+        }
+        routes = {}
+        for locale in LOCALES:
+            code = "pt" if locale == "pt-BR" else locale
+            suffix = "" if code == "en" else f"-{code}"
+            entry = f"app/network-master-directory-2026{suffix}.html"
+            source = f"app/network-complete-a-z-2026-showcase{suffix}.html"
+            destinations = [f"app/network-restored-{band}-2026-showcase{suffix}.html" for band in bands]
+            routes[locale] = (entry, source, destinations)
+            for name in (entry, source, *destinations):
+                page.route(root + name, lambda route, *, file=ROOT / name:
+                           route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+
         for width, height in ((390, 640), (1366, 768)):
             page.set_viewport_size({"width": width, "height": height})
-            for locale in LOCALES:
-                code = "pt" if locale == "pt-BR" else locale
-                suffix = "" if code == "en" else f"-{code}"
-                entry = f"app/network-master-directory-2026{suffix}.html"
-                source = f"app/network-complete-a-z-2026-showcase{suffix}.html"
-                destination = f"app/network-restored-a-e-2026-showcase{suffix}.html"
-                for name in (entry, source, destination):
-                    # Re-registering a handler is unnecessary on the second viewport.
-                    if width == 390:
-                        page.route(root + name, lambda route, *, file=ROOT / name:
-                                   route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+            for locale, (entry, source, destinations) in routes.items():
                 with self.subTest(width=width, locale=locale):
                     self.assertEqual(page.goto(root + entry).status, 200)
                     showcase_link = page.locator(f'main a[href="{root + source}"][hreflang="{locale}"]')
@@ -617,28 +627,30 @@ class StartHereBrowserTests(unittest.TestCase):
                     showcase_link.press("Enter")
                     expect(page).to_have_url(root + source)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
+                    links = page.locator('main h2 + ul').first.get_by_role("link")
+                    expect(links).to_have_count(len(bands))
 
-                    slice_link = page.locator('main h2 + ul').first.get_by_role("link").first
-                    label = {
-                        "en": "Restored A–E 2026",
-                        "pt-BR": "Apps restaurados A–E 2026",
-                        "es": "Apps restauradas A–E 2026",
-                        "fr": "Apps restaurées A–E 2026",
-                        "de": "Wiederhergestellte Apps A–E 2026",
-                    }[locale]
-                    expect(slice_link).to_have_text(label, timeout=1000)
-                    expect(slice_link).to_have_attribute("href", root + destination)
-                    expect(slice_link).to_have_attribute("hreflang", locale)
-                    slice_link.focus()
-                    expect(slice_link).to_be_focused()
-                    expect(slice_link).to_be_in_viewport()
-                    page.keyboard.press("Enter")
-                    expect(page).to_have_url(root + destination)
-                    expect(page.locator("html")).to_have_attribute("lang", locale)
-                    expect(page.get_by_role("heading", level=1)).to_contain_text("A–E 2026")
-                    expect(page.locator('head link[rel="canonical"]')).to_have_attribute(
-                        "href", root + destination
-                    )
+                    for index, (band, destination) in enumerate(zip(bands, destinations)):
+                        with self.subTest(band=band):
+                            slice_link = links.nth(index)
+                            range_label = band.upper().replace("-", "–")
+                            expect(slice_link).to_have_text(f"{labels[locale]} {range_label} 2026")
+                            expect(slice_link).to_have_attribute("href", root + destination)
+                            expect(slice_link).to_have_attribute("hreflang", locale)
+                            slice_link.focus()
+                            expect(slice_link).to_be_focused()
+                            expect(slice_link).to_be_in_viewport()
+                            page.keyboard.press("Enter")
+                            expect(page).to_have_url(root + destination)
+                            expect(page.locator("html")).to_have_attribute("lang", locale)
+                            # The Q–Z destination retains its historical heading spelling (Q-Z).
+                            heading = page.get_by_role("heading", level=1).inner_text()
+                            self.assertIn(f"{range_label} 2026", heading.replace("-", "–"))
+                            expect(page.locator('head link[rel="canonical"]')).to_have_attribute(
+                                "href", root + destination
+                            )
+                            page.go_back()
+                            expect(page).to_have_url(root + source)
 
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
