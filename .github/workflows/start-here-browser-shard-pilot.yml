@@ -23,6 +23,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # Same action as the existing gate
         with:
           persist-credentials: false
+          # Pin all three measurement legs to the exact #920 test commit.
+          ref: 'eea83a2be23386c44d8b4e6c5684e3a9f91a8cdb'
+      - name: Verify the measured checkout
+        env:
+          EXPECTED_QA_SHA: 'eea83a2be23386c44d8b4e6c5684e3a9f91a8cdb'
+        run: |
+          actual="$(git rev-parse HEAD)"
+          printf 'Measuring exact App Network commit %s\n' "$actual"
+          test "$actual" = "$EXPECTED_QA_SHA"
       - name: Install identical QA dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/start-here-qa"
