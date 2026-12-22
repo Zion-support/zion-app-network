@@ -9079,6 +9079,10 @@ class StartHereBrowserTests(unittest.TestCase):
             url = root + name
             page.route(url, lambda route, *, path=ROOT / name:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            acceptance = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            acceptance_url = root + acceptance
+            page.route(acceptance_url, lambda route, *, path=ROOT / acceptance:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
@@ -9095,14 +9099,37 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(panel.locator("li").nth(1)).to_contain_text("14:20 (UTC−03:00)")
                     expect(panel.locator("li").nth(1)).to_contain_text("DEMO-27-B")
                     expect(panel.locator("li").nth(2)).to_contain_text("15:00 (UTC−03:00)")
-                    expect(panel.get_by_role("link")).to_have_attribute("href", "#report")
+                    expect(panel.get_by_role("link")).to_have_count(2)
+                    report_link = panel.locator('a[href="#report"]')
+                    acceptance_link = panel.locator("a.rollback-acceptance-evidence")
+                    expect(acceptance_link).to_have_attribute("href", acceptance + "#acceptance-pending-example")
+                    expect(acceptance_link).to_have_attribute("hreflang", locale)
                     self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
                     page.keyboard.press("Tab")
-                    expect(panel.get_by_role("link")).to_be_focused()
+                    expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(acceptance_link).to_be_focused()
+                    expect(acceptance_link).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(report_link).to_be_focused()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(url + "#report")
                     expect(page.locator("#report")).to_be_focused()
                     expect(page.locator("#report-title")).to_be_in_viewport()
+                    page.goto(url + "#rollback-example")
+                    expect(panel).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(acceptance_link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(acceptance_url + "#acceptance-pending-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    target = page.locator("#acceptance-pending-example")
+                    expect(target).to_be_focused()
+                    expect(target).to_be_in_viewport()
+                    expect(page.locator('dl[aria-labelledby="acceptance-pending-example"] dd')).to_have_count(3)
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
     def test_field_completion_report_links_to_shared_time_and_local_team_hours(self):
         import json
