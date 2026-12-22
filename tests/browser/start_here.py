@@ -8978,6 +8978,51 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(guide_url)
                         expect(page.locator("html")).to_have_attribute("lang", "en")
 
+    def test_discovery_archive_describes_on_screen_results_and_opens_the_local_form(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        guarantees = (
+            ("instantly", "guaranteed", "zero lead loss"),
+            ("instantaneamente", "garantida", "zero perda"),
+            ("al instante", "garantizada", "cero pérdida"),
+            ("instantanément", "garantie", "zéro perte"),
+            ("sofort", "garantierte", "null lead-verlust"),
+        )
+        for locale, unsupported in zip(LOCALES, guarantees):
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            source = f"app/network-discovery-showcase{suffix}.html"
+            target = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+            page.route(root + source, lambda route, *, name=source: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('nav a[href*="network-discovery-showcase"]')).to_have_count(5)
+                    summary = page.locator("body").inner_text().lower()
+                    meta = page.locator('meta[name="description"]').get_attribute("content").lower()
+                    for stale in ("830+", "800+", *unsupported):
+                        self.assertNotIn(stale, summary + " " + meta)
+                    expect(page.locator('a[href*="/app-network-october-2026"]')).to_have_count(0)
+                    expect(page.locator('a[href*="/apps/october-2026-batch5.html"], '
+                                        'a[href*="/apps/october-2026-batch6.html"]')).to_have_count(0)
+                    if code != "en":
+                        finder = page.locator("a[data-archive-project-finder]")
+                        expect(finder).to_have_attribute("href", GUIDE_ROOT + f"projects-{code}.html#search")
+                        expect(finder).to_have_attribute("hreflang", locale)
+                    primary = page.locator("a[data-archive-discovery-start]")
+                    expect(primary).to_have_attribute("href", target)
+                    expect(primary).to_have_attribute("hreflang", locale)
+                    primary.focus()
+                    expect(primary).to_be_focused()
+                    expect(primary).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#dq")).to_be_visible()
+
     def test_october_showcase_opens_the_local_free_discovery(self):
         page = self.page
         for locale in LOCALES:
