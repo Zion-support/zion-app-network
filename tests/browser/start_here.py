@@ -6834,6 +6834,51 @@ class StartHereBrowserTests(unittest.TestCase):
                     "app-to-pilot-paths-2026", section, "pilot-acceptance-title"
                 )
 
+    def test_part_identification_example_preserves_locale_and_opens_spare_readiness(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        fragment = "#quote-part-identification-example"
+        locales = list(LOCALES)
+        for locale, (suffix, _) in LOCALES.items():
+            for file in (f"field-quote-readiness-2026{suffix}.html",
+                         f"storage-maintenance-briefing-2026{suffix}.html"):
+                page.route(root + file, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+        for index, locale in enumerate(locales):
+            source = f"field-quote-readiness-2026{LOCALES[locale][0]}.html"
+            next_locale = locales[(index + 1) % len(locales)]
+            suffix = LOCALES[next_locale][0]
+            translated = f"field-quote-readiness-2026{suffix}.html"
+            related = f"storage-maintenance-briefing-2026{suffix}.html#spare-readiness"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + source + fragment).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    card = page.locator(fragment)
+                    expect(card).to_have_count(1)
+                    expect(card).to_be_focused()
+                    expect(card.locator("h3")).to_have_count(2)
+                    expect(card).to_contain_text("EX-024-B")
+                    language = page.locator(f'nav.lang a[hreflang="{next_locale}"]')
+                    expect(language).to_have_attribute("href", translated + fragment)
+                    language.focus()
+                    expect(language).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + translated + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", next_locale)
+                    expect(card).to_be_focused()
+                    related_link = card.locator("a[data-part-identification-next]")
+                    expect(related_link).to_have_attribute("href", related)
+                    expect(related_link).to_have_attribute("hreflang", next_locale)
+                    page.keyboard.press("Tab")
+                    expect(related_link).to_be_focused()
+                    expect(related_link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + related)
+                    expect(page.locator("html")).to_have_attribute("lang", next_locale)
+                    expect(page.locator("section#spare-readiness")).to_be_focused()
+
     def test_language_switch_keeps_the_local_quote_cost_example_in_focus(self):
         self.check_language_switch_with_example(
             "field-quote-readiness-2026", "quote-cost-evidence-example", "main"
