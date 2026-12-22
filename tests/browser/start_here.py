@@ -5660,7 +5660,8 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         slug = "predictive-maintenance-ai"
-        neighbor = "quality-vision-inspector"
+        # Quality Vision has its own keyboard entry; Production Scheduling is unchanged.
+        neighbor = "production-schedule-ai"
         names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
         data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
                 for name in names}
@@ -5696,6 +5697,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.goto(root + other + anchor)
                 expect(page.locator(anchor)).to_have_count(1)
                 self.assertIsNone(page.locator(anchor).get_attribute("tabindex"))
+                expect(page.locator(anchor + " [data-operations-example-return]")).to_have_count(0)
 
             for width in (390, 1366):
                 with self.subTest(lang=lang, width=width):
