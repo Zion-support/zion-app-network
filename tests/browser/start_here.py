@@ -5660,7 +5660,8 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         slug = "predictive-maintenance-ai"
-        neighbor = "quality-vision-inspector"
+        # Quality Vision has its own keyboard entry; Production Scheduling is unchanged.
+        neighbor = "production-schedule-ai"
         names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
         data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
                 for name in names}
@@ -5696,6 +5697,7 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.goto(root + other + anchor)
                 expect(page.locator(anchor)).to_have_count(1)
                 self.assertIsNone(page.locator(anchor).get_attribute("tabindex"))
+                expect(page.locator(anchor + " [data-operations-example-return]")).to_have_count(0)
 
             for width in (390, 1366):
                 with self.subTest(lang=lang, width=width):
@@ -5725,14 +5727,13 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(example.locator(f'a.eyebrow[href^="{GUIDE_ROOT}cases-{code}.html#"]')).to_be_focused()
 
-    def test_operations_hub_curates_three_existing_examples_at_390px(self):
+    def test_operations_hub_curates_local_examples_and_returns_from_quality_inspection(self):
         import json
         from liquid import Environment
         import yaml
 
         page = self.page
         root = ORIGIN + GUIDE_ROOT
-        page.set_viewport_size({"width": 390, "height": 640})
         names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
         data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
                 for name in names}
@@ -5745,34 +5746,57 @@ class StartHereBrowserTests(unittest.TestCase):
             ("quality-vision-inspector", "#representative-test"),
             ("ai-backup-recovery", "#before-closure"),
         )
-        for lang, (suffix, _) in LOCALES.items():
-            with self.subTest(lang=lang):
-                code = lang[:2]
-                home = root if code == "en" else root + f"home-{code}.html"
-                hub = f"app-network-operations-reliability-2026{suffix}.html"
-                page.route(root + hub, lambda route, *, path=hub: route.fulfill(
-                    path=ROOT / path, content_type="text/html; charset=utf-8"))
-                page.goto(home + "#operations-reliability-2026")
-                page.locator(f'#operations-reliability-2026 a[href="{GUIDE_ROOT}{hub}"]').press("Enter")
-                expect(page).to_have_url(root + hub)
-                expect(page.locator("html")).to_have_attribute("lang", lang)
-                expect(page.locator("#operations-worked-examples li")).to_have_count(3)
-                for slug, handoff in examples:
-                    path = f"brief/{code}/{slug}.html"
-                    meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
-                    rendered = layout.render(page=meta, site={"data": data})
-                    page.route(root + path, lambda route, *, body=rendered: route.fulfill(
-                        body=body, content_type="text/html; charset=utf-8"))
-                    link = page.locator(f'#operations-worked-examples a[href="{GUIDE_ROOT}{path}#task-example"]')
-                    expect(link).to_have_attribute("hreflang", lang)
-                    link.focus()
-                    expect(link).to_be_focused()
-                    link.press("Enter")
-                    expect(page).to_have_url(root + path + "#task-example")
-                    expect(page.locator("html")).to_have_attribute("lang", lang)
-                    expect(page.locator(f'#task-example a[href$="{handoff}"]')).to_be_in_viewport()
-                    page.go_back()
+        for width, height, selected_examples in ((390, 640, examples), (1366, 768, examples[1:2])):
+            page.set_viewport_size({"width": width, "height": height})
+            for lang, (suffix, _) in LOCALES.items():
+                with self.subTest(lang=lang):
+                    code = lang[:2]
+                    home = root if code == "en" else root + f"home-{code}.html"
+                    hub = f"app-network-operations-reliability-2026{suffix}.html"
+                    page.route(root + hub, lambda route, *, path=hub: route.fulfill(
+                        path=ROOT / path, content_type="text/html; charset=utf-8"))
+                    page.goto(home + "#operations-reliability-2026")
+                    page.locator(f'#operations-reliability-2026 a[href="{GUIDE_ROOT}{hub}"]').press("Enter")
                     expect(page).to_have_url(root + hub)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#operations-worked-examples li")).to_have_count(3)
+                    for slug, handoff in selected_examples:
+                        path = f"brief/{code}/{slug}.html"
+                        meta = yaml.safe_load((ROOT / path).read_text(encoding="utf-8").split("---")[1])
+                        rendered = layout.render(page=meta, site={"data": data})
+                        page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                            body=body, content_type="text/html; charset=utf-8"))
+                        link = page.locator(f'#operations-worked-examples a[href="{GUIDE_ROOT}{path}#task-example"]')
+                        expect(link).to_have_attribute("hreflang", lang)
+                        if slug == "quality-vision-inspector":
+                            previous = page.locator('#operations-worked-examples a[href$="/predictive-maintenance-ai.html#task-example"]')
+                            previous.focus()
+                            page.keyboard.press("Tab")
+                        else:
+                            link.focus()
+                        expect(link).to_be_focused()
+                        link.press("Enter")
+                        expect(page).to_have_url(root + path + "#task-example")
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator(f'#task-example a[href$="{handoff}"]')).to_be_in_viewport()
+                        if slug == "quality-vision-inspector":
+                            example = page.locator("#task-example")
+                            expect(example).to_be_focused()
+                            expect(example).to_be_in_viewport()
+                            for next_link in (".eyebrow", 'a[href$="#representative-test"]', "[data-operations-example-return]"):
+                                page.keyboard.press("Tab")
+                                expect(example.locator(next_link)).to_be_focused()
+                            back = example.locator("[data-operations-example-return]")
+                            expect(back).to_have_attribute("hreflang", lang)
+                            expect(back).to_have_attribute("href", GUIDE_ROOT + hub + "#operations-worked-examples")
+                            page.keyboard.press("Enter")
+                            expect(page).to_have_url(root + hub + "#operations-worked-examples")
+                            expect(page.locator("html")).to_have_attribute("lang", lang)
+                            expect(page.locator("#operations-worked-examples")).to_be_focused()
+                            page.goto(root + hub)
+                        else:
+                            page.go_back()
+                            expect(page).to_have_url(root + hub)
 
     def test_restore_data_gap_opens_the_local_closure_checklist(self):
         import json
