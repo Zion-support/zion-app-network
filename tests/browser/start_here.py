@@ -1195,6 +1195,23 @@ class StartHereBrowserTests(unittest.TestCase):
                     planning_link.press("Enter")
                     expect(page).to_have_url(root + planning)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
+                    read_example = page.locator("[data-insurance-evidence-example]")
+                    if code == "en":
+                        expect(read_example).to_have_count(0)
+                        expect(page.locator('a[href="/apps/insurance-evidence-workbench.html"]')).to_have_count(1)
+                    else:
+                        expect(page.locator('a[href*="insurance-evidence-workbench"]')).to_have_count(0)
+                        expect(read_example).to_have_attribute(
+                            "href", GUIDE_ROOT + guide + f"#claims-evidence-{code}")
+                        expect(read_example).to_have_attribute("hreflang", locale)
+                        read_example.press("Enter")
+                        expect(page).to_have_url(root + guide + f"#claims-evidence-{code}")
+                        expect(example).to_be_focused()
+                        expect(example.get_by_role("heading", level=3)).to_be_in_viewport()
+                        expect(example.locator("p")).to_contain_text("20")
+                        expect(example.locator("p")).to_contain_text("3")
+                        page.go_back()
+                        expect(page).to_have_url(root + planning)
                     page.go_back()
                     expect(page).to_have_url(root + guide + f"#claims-evidence-{code}")
                     page.locator(f'nav a[href="#{next_locale}"]').press("Enter")
