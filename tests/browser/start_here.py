@@ -5258,14 +5258,13 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#before-work")).to_be_focused()
                 expect(page.locator("#before-work")).to_be_in_viewport()
 
-    def test_vision_sample_opens_the_local_representative_test(self):
+    def test_vision_sample_round_trips_to_the_local_representative_test(self):
         import json
         from liquid import Environment
         import yaml
 
         page = self.page
         root = ORIGIN + GUIDE_ROOT
-        page.set_viewport_size({"width": 390, "height": 640})
         names = ("guide-ui", "project_briefs", "work_cases", "finder_copy", "project_map", "collection_index")
         data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
                 for name in names}
@@ -5292,21 +5291,35 @@ class StartHereBrowserTests(unittest.TestCase):
                     path=ROOT / name, content_type="text/html; charset=utf-8"))
                 href = GUIDE_ROOT + guide + "#representative-test"
                 selector = f'#task-example a[href="{href}"]'
-                page.goto(root + neighbor + "#task-example")
-                expect(page.locator(selector)).to_have_count(0)
-                page.goto(root + brief + "#task-example")
-                link = page.locator(selector)
-                expect(link).to_have_count(1)
-                expect(link).to_have_attribute("hreflang", lang)
-                expect(link).not_to_have_text("")
-                for part in example_text[lang]:
-                    expect(link.locator("..")).to_contain_text(part)
-                link.press("Enter")
-                expect(page).to_have_url(root + guide + "#representative-test")
-                expect(page.locator("html")).to_have_attribute("lang", lang)
-                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
-                expect(page.locator("#representative-test")).to_be_focused()
-                expect(page.locator("#representative-test")).to_be_in_viewport()
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(width=width, height=height):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto(root + neighbor + "#task-example")
+                        expect(page.locator(selector)).to_have_count(0)
+                        page.goto(root + brief + "#task-example")
+                        link = page.locator(selector)
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("hreflang", lang)
+                        expect(link).not_to_have_text("")
+                        for part in example_text[lang]:
+                            expect(link.locator("..")).to_contain_text(part)
+                        expect(page.locator("#task-example")).to_be_focused()
+                        self.activate_focused_link_with_tab(link, max_tabs=2)
+                        expect(page).to_have_url(root + guide + "#representative-test")
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                        expect(page.locator("#representative-test")).to_be_focused()
+                        expect(page.locator("#representative-test")).to_be_in_viewport()
+                        section = page.locator("#representative-test")
+                        back = section.locator("a.representative-test-vision-example")
+                        expect(back).to_have_attribute("href", GUIDE_ROOT + brief + "#task-example")
+                        expect(back).to_have_attribute("hreflang", lang)
+                        expect(back).not_to_have_text("")
+                        self.activate_focused_link_with_tab(back, max_tabs=section.locator("a[href]").count())
+                        expect(page).to_have_url(root + brief + "#task-example")
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator("#task-example")).to_be_focused()
+                        expect(page.locator("#case-title")).to_be_in_viewport()
 
     def test_homepage_stock_simulator_keeps_result_and_opens_local_spare_evidence(self):
         page = self.page
