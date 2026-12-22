@@ -1,5 +1,6 @@
 {
   "en": {
+    "operationsExamplesBack": "Return to the operations practice examples",
     "lang": "en",
     "name": "English",
     "home": "Home",
@@ -26,6 +27,7 @@
     "relatedText": "Carry the result of one resource into the next: keep the assumptions, check which fields the next tool accepts and test the handoff with fictional data before using real records."
   },
   "pt": {
+    "operationsExamplesBack": "Voltar aos exemplos práticos de operações",
     "lang": "pt-BR",
     "name": "Português",
     "home": "Página inicial",
@@ -52,6 +54,7 @@
     "relatedText": "Leve o resultado de um recurso para o próximo: preserve as premissas, confira quais campos a próxima ferramenta aceita e teste a transferência com dados fictícios antes de usar registros reais."
   },
   "es": {
+    "operationsExamplesBack": "Volver a los ejemplos prácticos de operaciones",
     "lang": "es",
     "name": "Español",
     "home": "Inicio",
@@ -78,6 +81,7 @@
     "relatedText": "Lleve el resultado de un recurso al siguiente: conserve los supuestos, compruebe qué campos acepta la próxima herramienta y pruebe la transferencia con datos ficticios antes de usar registros reales."
   },
   "fr": {
+    "operationsExamplesBack": "Revenir aux exemples pratiques d’exploitation",
     "lang": "fr",
     "name": "Français",
     "home": "Accueil",
@@ -104,6 +108,7 @@
     "relatedText": "Transmettez le résultat d’une ressource à la suivante : conservez les hypothèses, vérifiez les champs acceptés par le prochain outil et testez le transfert avec des données fictives avant d’utiliser des dossiers réels."
   },
   "de": {
+    "operationsExamplesBack": "Zurück zu den Praxisbeispielen für den Betrieb",
     "lang": "de",
     "name": "Deutsch",
     "home": "Startseite",

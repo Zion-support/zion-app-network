@@ -15,6 +15,7 @@ h1{font-size:clamp(2rem,5vw,3.4rem)}
 footer nav{justify-content:space-between}
 @media(max-width:520px){.hero{padding-top:1.25rem}.languages a{padding:.3rem .45rem}}
 .case-body{padding-top:2rem}
+#task-example:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 .case-body h2,.case-grid h2{margin:.55rem 0}
 .case-body .result{font-size:1.13rem;max-width:65ch}
 .sequence{display:grid;gap:.6rem;list-style:none;padding:0;width:100%;counter-reset:stage}
