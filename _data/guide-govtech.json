@@ -68,8 +68,12 @@
               "name": "Civic Sentiment Analyzer",
               "href": "https://ziontechgroup.com/civic-sentiment-analyzer/",
               "source": "https://github.com/Zion-support/civic-sentiment-analyzer",
-              "description": "Review voluntary, aggregated feedback themes with human oversight. Keep personal profiling and individual eligibility decisions outside the pilot.",
-              "language": "en"
+              "description": "Review voluntary, aggregated feedback themes with human oversight. Keep personal profiling and individual eligibility decisions outside the pilot. For a trial, use fictional comments or aggregate counts approved for sharing. Do not paste identifiable comments into public tools.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-privacy-title",
+                "label": "Open the privacy checklist before testing civic feedback"
+              }
             }
           ]
         },
@@ -197,8 +201,12 @@
               "name": "Civic Sentiment Analyzer",
               "href": "https://ziontechgroup.com/civic-sentiment-analyzer/",
               "source": "https://github.com/Zion-support/civic-sentiment-analyzer",
-              "description": "Revise temas agregados de manifestações voluntárias com supervisão humana. Mantenha perfis pessoais e decisões individuais de elegibilidade fora do piloto.",
-              "language": "en"
+              "description": "Revise temas agregados de manifestações voluntárias com supervisão humana. Mantenha perfis pessoais e decisões individuais de elegibilidade fora do piloto. Para testar, use comentários fictícios ou contagens agregadas com compartilhamento autorizado. Não copie para ferramentas públicas comentários que permitam identificar alguém.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-privacy-title",
+                "label": "Abrir o checklist de privacidade para testar feedback cívico"
+              }
             }
           ]
         },
@@ -326,8 +334,12 @@
               "name": "Civic Sentiment Analyzer",
               "href": "https://ziontechgroup.com/civic-sentiment-analyzer/",
               "source": "https://github.com/Zion-support/civic-sentiment-analyzer",
-              "description": "Revise temas agregados de comentarios voluntarios con supervisión humana. Excluya del piloto los perfiles personales y las decisiones individuales de elegibilidad.",
-              "language": "en"
+              "description": "Revise temas agregados de comentarios voluntarios con supervisión humana. Excluya del piloto los perfiles personales y las decisiones individuales de elegibilidad. Para una prueba, utilice comentarios ficticios o recuentos agregados cuya difusión esté autorizada. No copie en herramientas públicas comentarios que permitan identificar a alguien.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-privacy-title",
+                "label": "Abrir la lista de privacidad antes de probar el análisis de comentarios ciudadanos"
+              }
             }
           ]
         },
@@ -455,8 +467,12 @@
               "name": "Civic Sentiment Analyzer",
               "href": "https://ziontechgroup.com/civic-sentiment-analyzer/",
               "source": "https://github.com/Zion-support/civic-sentiment-analyzer",
-              "description": "Examinez des thèmes agrégés issus de retours volontaires, avec une supervision humaine. Excluez du pilote le profilage personnel et les décisions individuelles d’éligibilité.",
-              "language": "en"
+              "description": "Examinez des thèmes agrégés issus de retours volontaires, avec une supervision humaine. Excluez du pilote le profilage personnel et les décisions individuelles d’éligibilité. Pour un essai, utilisez des commentaires fictifs ou des décomptes agrégés dont le partage est autorisé. Ne copiez pas dans des outils publics des commentaires permettant d’identifier quelqu’un.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-privacy-title",
+                "label": "Ouvrir la liste de confidentialité avant de tester l’analyse des avis citoyens"
+              }
             }
           ]
         },
@@ -584,8 +600,12 @@
               "name": "Civic Sentiment Analyzer",
               "href": "https://ziontechgroup.com/civic-sentiment-analyzer/",
               "source": "https://github.com/Zion-support/civic-sentiment-analyzer",
-              "description": "Prüfen Sie zusammengefasste Themen aus freiwilligen Rückmeldungen unter menschlicher Aufsicht. Personenprofile und individuelle Leistungsentscheidungen bleiben außerhalb des Piloten.",
-              "language": "en"
+              "description": "Prüfen Sie zusammengefasste Themen aus freiwilligen Rückmeldungen unter menschlicher Aufsicht. Personenprofile und individuelle Leistungsentscheidungen bleiben außerhalb des Piloten. Verwenden Sie für einen Test fiktive Kommentare oder zusammengefasste Zahlen, deren Weitergabe erlaubt ist. Kopieren Sie keine Kommentare in öffentliche Tools, die Rückschlüsse auf einzelne Personen zulassen.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-privacy-title",
+                "label": "Die Datenschutz-Checkliste vor dem Test mit Bürgerrückmeldungen öffnen"
+              }
             }
           ]
         },
