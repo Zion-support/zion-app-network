@@ -145,10 +145,16 @@
               "href": "/zion-app-network/field-service-completion-pack-2026.html#report",
               "language": "en",
               "linkLabel": "Open the completion report template",
-              "relatedLink": {
-                "href": "/zion-app-network/field-service-completion-pack-2026.html#signed-report-correction",
-                "label": "See how to correct a photo reference after sign-off"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026.html#signed-report-correction",
+                  "label": "See how to correct a photo reference after sign-off"
+                },
+                {
+                  "href": "/zion-app-network/field-documentation-readiness.html#photo-restriction",
+                  "label": "Cannot take photos? Agree on alternative evidence"
+                }
+              ]
             },
             {
               "name": "Prepare the change and stop conditions",
@@ -361,10 +367,16 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "language": "pt",
               "linkLabel": "Abrir o modelo de relatório de conclusão",
-              "relatedLink": {
-                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#signed-report-correction",
-                "label": "Veja como corrigir a referência a uma foto após a assinatura"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#signed-report-correction",
+                  "label": "Veja como corrigir a referência a uma foto após a assinatura"
+                },
+                {
+                  "href": "/zion-app-network/field-documentation-readiness-pt-br.html#photo-restriction",
+                  "label": "O local não permite fotos? Combine uma evidência alternativa"
+                }
+              ]
             },
             {
               "name": "Prepare a mudança e as condições de parada",
@@ -577,10 +589,16 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "language": "es",
               "linkLabel": "Abrir la plantilla del informe de finalización",
-              "relatedLink": {
-                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#signed-report-correction",
-                "label": "Consulta cómo corregir la referencia de una foto tras la firma"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-es.html#signed-report-correction",
+                  "label": "Consulta cómo corregir la referencia de una foto tras la firma"
+                },
+                {
+                  "href": "/zion-app-network/field-documentation-readiness-es.html#photo-restriction",
+                  "label": "¿El sitio no permite fotos? Acuerda una evidencia alternativa"
+                }
+              ]
             },
             {
               "name": "Prepare el cambio y las condiciones de parada",
@@ -793,10 +811,16 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "language": "fr",
               "linkLabel": "Ouvrir le modèle de rapport de fin d’intervention",
-              "relatedLink": {
-                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#signed-report-correction",
-                "label": "Voir comment corriger la référence d’une photo après signature"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#signed-report-correction",
+                  "label": "Voir comment corriger la référence d’une photo après signature"
+                },
+                {
+                  "href": "/zion-app-network/field-documentation-readiness-fr.html#photo-restriction",
+                  "label": "Les photos sont interdites ? Convenez d’une preuve de remplacement"
+                }
+              ]
             },
             {
               "name": "Préparer le changement et les conditions d’arrêt",
@@ -1009,10 +1033,16 @@
               "href": "/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "language": "de",
               "linkLabel": "Vorlage für den Abschlussbericht öffnen",
-              "relatedLink": {
-                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#signed-report-correction",
-                "label": "Fotoreferenz nach der Unterschrift korrigieren: Beispiel ansehen"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-de.html#signed-report-correction",
+                  "label": "Fotoreferenz nach der Unterschrift korrigieren: Beispiel ansehen"
+                },
+                {
+                  "href": "/zion-app-network/field-documentation-readiness-de.html#photo-restriction",
+                  "label": "Keine Fotos erlaubt? Einen alternativen Nachweis vereinbaren"
+                }
+              ]
             },
             {
               "name": "Änderung und Stoppbedingungen vorbereiten",
