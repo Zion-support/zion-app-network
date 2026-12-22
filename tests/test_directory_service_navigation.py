@@ -197,6 +197,30 @@ class DirectoryTests(unittest.TestCase):
         for index in (0, 1, 2):
             self.assertEqual(len({p['services']['cards'][-1][index] for p in self.pages.values()}), 5)
 
+    def test_field_closeout_card_opens_the_local_rollback_example_after_the_report(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'field-service-completion-pack-2026{suffix}.html'
+                base = '/zion-app-network/' + name
+                html = self.render(page)
+                cards = [part for part in html.split('</article>') if f'href="{base}#report"' in part]
+                self.assertEqual(len(cards), 1)
+                self.assertEqual(Document(cards[0]).attrs('a'), [
+                    {'href': base + '#report'},
+                    {'href': base + '#rollback-example', 'class': 'field-closeout-rollback-link',
+                     'hreflang': page['lang']},
+                ])
+                copy = page['services']['field_completion_rollback_label']
+                self.assertIn(f'>{copy}</a>', cards[0])
+                target = Document((ROOT / name).read_text(encoding='utf-8'))
+                self.assertEqual(target.attrs('html')[0]['lang'], page['lang'])
+                sections = [a for a in target.attrs('section') if a.get('id') == 'rollback-example']
+                self.assertEqual(len(sections), 1)
+                self.assertEqual(sections[0]['tabindex'], '-1')
+        self.assertEqual(len({p['services']['field_completion_rollback_label']
+                              for p in self.pages.values()}), 5)
+
     def test_footer_hub_returns_to_the_current_local_app_network(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
