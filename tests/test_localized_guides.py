@@ -5471,6 +5471,33 @@ class LocalizedGuideTests(unittest.TestCase):
                                   if a.get('id') == 'signed-report-correction'], ['-1'])
         self.assertEqual(len(labels), len(guides.LOCALES))
 
+    def test_form_builder_intake_links_to_the_local_rental_site_change_example(self):
+        model = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        labels = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                destination = f'field-visit-handoff-2026{suffix}.html'
+                href = f'/zion-app-network/{destination}#rented-equipment-site-change'
+                primary = f'/zion-app-network/app/network-field-service-showcase{suffix}.html#service-intake'
+                language = guides.UI[locale]['lang']
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
+                    card = next(part for part in section.split('</article>') if primary in part)
+                    links = Page(card).find('a')
+                    self.assertEqual([a['href'] for a in links], [primary, href])
+                    self.assertEqual([a.get('hreflang') for a in links], [language, language])
+                    self.assertEqual(html.count(href), 1)
+                field = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'request-to-completion')
+                resource = next(r for r in field['resources'] if r['href'] == primary)
+                labels.add(resource['relatedLink']['label'])
+                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], language)
+                self.assertEqual([a.get('tabindex') for a in target.find('section')
+                                  if a.get('id') == 'rented-equipment-site-change'], ['-1'])
+        self.assertEqual(len(labels), len(guides.LOCALES))
+
     def test_legal_review_and_form_planning_link_in_the_same_locale(self):
         legal = next(g for g in self.models if g['id'] == 'legal-ops')
         forms = next(g for g in self.models if g['id'] == 'form-builder-planning')
