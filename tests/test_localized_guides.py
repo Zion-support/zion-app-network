@@ -966,6 +966,39 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(destinations[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="define-request"', guides.render(service_request, locale, self.models))
 
+    def test_property_maintenance_opens_the_local_rack_access_example(self):
+        model = next(g for g in self.models if g['id'] == 'real-estate')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        labels = set()
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                route = f'field-visit-handoff-2026{suffix}.html'
+                href = f'/zion-app-network/{route}#rack-access-evidence'
+                sec = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'property-resources')
+                card = sec['resources'][7]
+                labels.add(card['relatedLink']['label'])
+                self.assertEqual(len(sec['resources']), 11)
+                rendered = guides.render(model, locale, self.models)
+                block = rendered.split('id="property-resources"', 1)[1].split('</section>', 1)[0]
+                links = Page(block).find('a')
+                index = next(i for i, a in enumerate(links) if a['href'] == card['href'])
+                self.assertTrue(card['href'].endswith('#define-request'))
+                self.assertEqual(links[index + 1], {'href': href, 'hreflang': lang})
+                self.assertEqual(links[index + 2]['href'], sec['resources'][8]['href'])
+                self.assertEqual([a['href'] for a in Page(rendered).find('a')].count(href), 1)
+                self.assertIn(guides.esc(card['description']), block)
+                self.assertIn(guides.esc(card['relatedLink']['label']), block)
+
+                target = Page((ROOT / route).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                region = [a for a in target.find('section') if a.get('id') == 'rack-access-evidence']
+                self.assertEqual([(a.get('tabindex'), a.get('aria-labelledby')) for a in region],
+                                 [('-1', 'rack-access-evidence-title')])
+                self.assertEqual(sum(a.get('id') == 'rack-access-evidence-title'
+                                     for a in target.find('h2')), 1)
+        self.assertEqual(len(labels), len(suffixes))
+
     def test_property_valuation_links_to_the_comparable_indoor_area_case(self):
         model = next(g for g in self.models if g["id"] == "real-estate")
         layout = (ROOT / "_layouts/work_cases.html").read_text(encoding="utf-8")

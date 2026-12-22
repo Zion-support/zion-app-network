@@ -82,9 +82,13 @@
             {
               "name": "Turn a maintenance need into a service brief",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
-              "description": "For a datacenter or technical equipment room, describe the task, the equipment affected, the site contact, the access limits and what a useful result would look like. A brief is not authorization to dispatch or carry out work.",
+              "description": "For a datacenter or technical equipment room, describe the task, the equipment affected, the site contact, the access limits and what a useful result would look like. A brief is not authorization to dispatch or carry out work. For rack work, get written confirmation of the specific rack, the access window and whether an escort is required. A remote check or entry to the building does not confirm rack access.",
               "language": "en",
-              "linkLabel": "Open the technical service request guide"
+              "linkLabel": "Open the technical service request guide",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026.html#rack-access-evidence",
+                "label": "See the example of unconfirmed rack access"
+              }
             },
             {
               "name": "Real Estate Market Radar",
@@ -242,9 +246,13 @@
             {
               "name": "Transforme uma necessidade de manutenção em solicitação técnica",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
-              "description": "Para um datacenter ou uma sala técnica, descreva a tarefa, os equipamentos afetados, o contato no local, os limites de acesso e o resultado esperado. A solicitação não autoriza o envio de um técnico nem a execução do serviço.",
+              "description": "Para um datacenter ou uma sala técnica, descreva a tarefa, os equipamentos afetados, o contato no local, os limites de acesso e o resultado esperado. A solicitação não autoriza o envio de um técnico nem a execução do serviço. Para um serviço em rack, confirme por escrito qual rack será acessado, a janela de acesso e se é preciso acompanhante. Uma checagem remota ou a entrada no prédio não comprova acesso ao rack.",
               "language": "pt",
-              "linkLabel": "Abrir o guia de solicitação técnica"
+              "linkLabel": "Abrir o guia de solicitação técnica",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rack-access-evidence",
+                "label": "Ver o exemplo de acesso ao rack ainda não confirmado"
+              }
             },
             {
               "name": "Real Estate Market Radar",
@@ -402,9 +410,13 @@
             {
               "name": "Convierta una necesidad de mantenimiento en una solicitud técnica",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
-              "description": "Para un centro de datos o una sala técnica, describa la tarea, los equipos afectados, el contacto en el lugar, los límites de acceso y el resultado esperado. La solicitud no autoriza el envío de personal ni la ejecución del trabajo.",
+              "description": "Para un centro de datos o una sala técnica, describa la tarea, los equipos afectados, el contacto en el lugar, los límites de acceso y el resultado esperado. La solicitud no autoriza el envío de personal ni la ejecución del trabajo. Para un trabajo en un rack, confirme por escrito de qué rack se trata, la franja de acceso y si se requiere acompañamiento. Una comprobación remota o la entrada al edificio no confirman el acceso al rack.",
               "language": "es",
-              "linkLabel": "Abrir la guía de solicitud técnica"
+              "linkLabel": "Abrir la guía de solicitud técnica",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-es.html#rack-access-evidence",
+                "label": "Ver el ejemplo de acceso al rack aún no confirmado"
+              }
             },
             {
               "name": "Real Estate Market Radar",
@@ -562,9 +574,13 @@
             {
               "name": "Transformez un besoin de maintenance en demande technique",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
-              "description": "Pour un centre de données ou un local technique, décrivez la tâche, les équipements concernés, le contact sur place, les limites d’accès et le résultat attendu. La demande n’autorise ni le déplacement d’un technicien ni les travaux.",
+              "description": "Pour un centre de données ou un local technique, décrivez la tâche, les équipements concernés, le contact sur place, les limites d’accès et le résultat attendu. La demande n’autorise ni le déplacement d’un technicien ni les travaux. Pour une intervention sur une baie, faites confirmer par écrit la baie concernée, le créneau d’accès et la nécessité d’un accompagnement. Un contrôle à distance ou l’accès au bâtiment ne confirme pas l’accès à la baie.",
               "language": "fr",
-              "linkLabel": "Ouvrir le guide de demande d’intervention"
+              "linkLabel": "Ouvrir le guide de demande d’intervention",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rack-access-evidence",
+                "label": "Voir l’exemple d’accès à la baie non confirmé"
+              }
             },
             {
               "name": "Real Estate Market Radar",
@@ -722,9 +738,13 @@
             {
               "name": "Aus einem Wartungsbedarf eine technische Anfrage machen",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
-              "description": "Beschreiben Sie für ein Rechenzentrum oder einen Technikraum die Aufgabe, betroffene Geräte, den Kontakt vor Ort, die Zugangsgrenzen und das erwartete Ergebnis. Die Anfrage ist keine Freigabe für einen Einsatz oder die Durchführung von Arbeiten.",
+              "description": "Beschreiben Sie für ein Rechenzentrum oder einen Technikraum die Aufgabe, betroffene Geräte, den Kontakt vor Ort, die Zugangsgrenzen und das erwartete Ergebnis. Die Anfrage ist keine Freigabe für einen Einsatz oder die Durchführung von Arbeiten. Lassen Sie sich bei Arbeiten am Rack schriftlich bestätigen, welches Rack zugänglich ist, wann der Zutritt möglich ist und ob eine Begleitung erforderlich ist. Eine Fernprüfung oder der Gebäudezutritt bestätigt noch keinen Zugang zum Rack.",
               "language": "de",
-              "linkLabel": "Leitfaden für technische Anfragen öffnen"
+              "linkLabel": "Leitfaden für technische Anfragen öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-de.html#rack-access-evidence",
+                "label": "Das Beispiel für einen noch nicht bestätigten Rackzugang ansehen"
+              }
             },
             {
               "name": "Real Estate Market Radar",
