@@ -5638,6 +5638,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([attrs.get('tabindex') for _, attrs in target_page.tags
                                   if attrs.get('id') == 'metric-coverage'], ['-1'])
 
+    def test_tutoring_reference_links_to_local_pilot_case_mix_example(self):
+        model = next(guide for guide in self.models if guide['id'] == 'green-education')
+        primary = 'https://ziontechgroup.com/tutoring-session-analyzer/'
+        labels = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                dest = f'app-to-pilot-paths-2026{suffix}.html'
+                href = f'/zion-app-network/{dest}#pilot-case-mix'
+                lang = guides.UI[locale]['lang']
+                education = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'education')
+                card = next(r for r in education['resources'] if r['href'] == primary)
+                labels.add(card['relatedLink']['label'])
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="education"', 1)[1].split('</section>', 1)[0]
+                    resource = next(part for part in section.split('</article>') if primary in part)
+                    links = Page(resource).find('a')
+                    self.assertEqual([a['href'] for a in links], [primary, href])
+                    self.assertEqual([a['hreflang'] for a in links], ['en', lang])
+                    self.assertEqual(section.count(href), 1)
+                target = Page((ROOT / dest).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([attrs.get('tabindex') for attrs in target.find('section')
+                                  if attrs.get('id') == 'pilot-case-mix'], ['-1'])
+        self.assertEqual(len(labels), len(guides.LOCALES))
+
     def test_green_education_exposes_the_localized_pilot_stop_example(self):
         guide = next(g for g in self.models if g['id'] == 'green-education')
         for locale in ('en', 'pt', 'es', 'fr', 'de'):
