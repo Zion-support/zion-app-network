@@ -566,6 +566,48 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#partial-verification")).to_be_focused()
                 expect(page.locator("#partial-verification-title")).to_be_in_viewport()
 
+    def test_partial_field_verification_opens_local_written_rack_access_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        labels = {
+            "en": "See what written proof of rack access looks like before a return visit",
+            "pt-BR": "Veja o que confirmar por escrito sobre o acesso ao rack antes de voltar",
+            "es": "Vea qué confirmar por escrito sobre el acceso al rack antes de volver",
+            "fr": "Voir ce qu’il faut confirmer par écrit pour accéder à la baie avant de revenir",
+            "de": "Vor dem nächsten Einsatz prüfen, was zum Rackzugang schriftlich bestätigt sein muss",
+        }
+        for locale, (suffix, _) in LOCALES.items():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for name in (report, handoff):
+                page.route(root + name, lambda route, *, filename=name: route.fulfill(
+                    path=ROOT / filename, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + report + "#partial-verification").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#partial-verification")
+                    expect(example).to_be_focused()
+                    choices = example.get_by_role("link")
+                    expect(choices).to_have_count(2)
+                    report_link = choices.nth(0)
+                    expect(report_link).to_have_attribute("href", "#report")
+                    access_link = choices.nth(1)
+                    expect(access_link).to_have_text(labels[locale])
+                    expect(access_link).to_have_attribute("href", handoff + "#rack-access-evidence")
+                    expect(access_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(access_link).to_be_focused()
+                    expect(access_link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#rack-access-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#rack-access-evidence")).to_be_focused()
+                    expect(page.locator("#rack-access-evidence-title")).to_be_in_viewport()
+
     def test_a_to_z_showcases_open_the_local_directory_on_mobile_keyboard(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
