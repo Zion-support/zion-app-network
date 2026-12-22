@@ -1407,6 +1407,47 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(card).to_be_focused()
                 expect(card.locator("h3")).to_be_in_viewport()
 
+    def test_delivery_delay_calculator_keeps_focus_when_switching_languages(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        asset = "assets/field-calculators.js"
+        page.route(root + asset, lambda route: route.fulfill(
+            path=ROOT / asset, content_type="text/javascript"))
+        filenames = {
+            locale: "app-network-batch67-sept27" + ("" if locale == "en" else f"-{locale[:2]}") + ".html"
+            for locale in LOCALES
+        }
+        for filename in filenames.values():
+            page.route(root + filename + "*", lambda route, *, name=filename: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+        locales = list(filenames)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for current, target in zip(locales, locales[1:] + locales[:1]):
+                with self.subTest(width=width, current=current, target=target):
+                    source = root + filenames[current]
+                    dest = root + filenames[target]
+                    calc = page.locator("#calculator")
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(calc).not_to_be_focused()
+                    self.assertEqual(page.goto(source + "?preview=fixture#calculator").status, 200)
+                    expect(calc).to_be_focused()
+                    switch = page.locator(f'nav.languages a[hreflang="{target}"]')
+                    expect(switch).to_have_attribute("href", GUIDE_ROOT + filenames[target] + "#calculator")
+                    switch.press("Enter")
+                    expect(page).to_have_url(dest + "#calculator")
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(calc).to_be_focused()
+                    expect(calc).to_be_in_viewport()
+                    output = calc.locator("output")
+                    expect(output).to_have_attribute("data-state", "negative")
+                    expect(output.locator("strong")).to_contain_text("125")
+                    expect(output.locator("span")).to_contain_text("5")
+                    page.keyboard.press("Tab")
+                    first = calc.locator("#v0")
+                    expect(first).to_be_focused()
+                    expect(first).to_have_value("120")
+
     def test_stock_availability_card_opens_the_local_calculator_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
