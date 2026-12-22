@@ -272,7 +272,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(page.find("html")[0]["lang"], lang)
                     links = [a["href"] for a in page.find("a") if "/discovery/" in a.get("href", "")]
                     path = "/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
-                    self.assertEqual(links, ["https://ziontechgroup.com" + path])
+                    focus = "#dq" if family == "operations-diagnostic" else ""
+                    self.assertEqual(links, ["https://ziontechgroup.com" + path + focus])
 
     def test_saas_optimization_links_to_five_local_finops_guides(self):
         base = "https://ziontechgroup.com/zion-app-network/"
