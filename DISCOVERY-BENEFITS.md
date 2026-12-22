@@ -1,26 +1,24 @@
 # Free AI Discovery — Benefits (Zion Tech Group)
 
-The **Zion AI Discovery questionnaire** is the front door to the Zion AI App Network (800+ free, open-source AI apps). Live at **https://ziontechgroup.com/discovery/** — always online, always free.
+The questionnaire is free and online. Answer seven business questions and see up to four suggested tools, guides or services on screen. No payment or meeting is required.
+
+Questionnaire languages: [English](https://ziontechgroup.com/en/discovery/) · [Português (BR)](https://ziontechgroup.com/discovery/) · [Español](https://ziontechgroup.com/es/discovery/) · [Français](https://ziontechgroup.com/fr/discovery/) · [Deutsch](https://ziontechgroup.com/de/discovery/).
 
 ## Benefits for the client
-1. **Free forever** — no signup, no credit card, no sales call required.
-2. **2 minutes, 8 questions** — name, work email, company, industry, size, biggest challenge, areas of interest, timeline.
-3. **Instant results** — the moment you submit, your personalized discovery report is generated on-page and emailed to you.
-4. **Personalized picks** — recommendations are matched to your interests from 800+ network apps (Legal & Compliance AI, CX & Retention AI, FinOps, SecOps, Data, Field Service and more).
-5. **Zero risk evaluation** — every recommended app links to a live demo page and its open-source GitHub repo.
-6. **Always online** — static, serverless delivery on GitHub Pages + FormSubmit; no backend to go down.
+1. **Free and self-service.** No payment or meeting is needed to view the result.
+2. **Focus on one process.** Describe what you want to improve.
+3. **Results on screen.** Review the suggestions in the browser.
+4. **Up to four suggestions.** Explore recommended tools, guides or services; these are not a promise of production capability or a recommendation to buy.
+5. **A next step for your team.** Choose a resource to review before trialing the idea.
+6. **A copy on request.** Submitting the questionnaire requests email delivery. Keep the on-screen report rather than relying on inbox receipt.
 
-## Benefits for Zion (commercial)
-- Every submission is emailed instantly to **commercial@ziontechgroup.com** with the client CC'd — zero-lead-loss.
-- Structured lead data: company, industry, size, challenge, interests, timeline.
-- Mailto fallback guarantees delivery even if the form endpoint is blocked.
+## Email delivery
+Submitting the form requests an email copy for you and Zion Commercial (commercial@ziontechgroup.com). A submission or provider acceptance does not confirm receipt in either inbox. The published pages and navigation were checked without submitting a questionnaire. This does not verify email delivery.
 
-## Where it is advertised
-- Homepage: https://ziontechgroup.com (Discovery sections + app network sections)
-- Network hub: https://ziontechgroup.com/zion-app-network/
-- Discovery showcase: https://ziontechgroup.com/zion-app-network/app/discovery-showcase.html
-- Landing page: https://ziontechgroup.com/app-network-discovery.html
-- Every batch showcase and every app repo (ZION_APP_NETWORK.md interlinks)
+## Where to start
+- [Discovery showcase in the App Network](https://ziontechgroup.com/zion-app-network/app/network-discovery-showcase.html)
+- [English Discovery guide](https://ziontechgroup.com/apps/discovery-showcase.html)
+- [App Network hub](https://ziontechgroup.com/zion-app-network/)
 
 ## Related
 - [DISCOVERY-AUTOMATION.md](DISCOVERY-AUTOMATION.md) — how the email automation works
