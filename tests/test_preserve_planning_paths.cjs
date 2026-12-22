@@ -107,6 +107,7 @@ const fieldGuideCases = [
   ['network-q4-2026-showcase', 'property', '#practice'],
   ['storage-maintenance-briefing-2026', 'client-review', '#practice'],
   ['network-field-service-showcase', 'service-intake', '#practice'],
+  ['app-network-batch79-oct05', 'services', '#practice'],
   ['app-network-batch80-oct05', 'documents', '#practice'],
   ['app-network-ai-data-analytics-2026', 'metric-coverage', '#sample-coverage'],
   ['network-green-energy-education-showcase', 'education', '#energy'],
@@ -138,6 +139,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isMining = family === 'mining-sample-planning-guide';
       const isPeopleEnergy = family === 'app-network-batch78-oct04';
       const isStorage = family === 'storage-maintenance-briefing-2026';
+      const isGovTech = family === 'app-network-batch79-oct05';
       const isLegal = family === 'app-network-batch80-oct05';
       const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-decisions'
         : isMining ? 'preserve-field-guide-fragments-v2.js?v=mining-sample-coverage'
@@ -146,6 +148,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isQuarterlyShowcase ? 'preserve-field-guide-fragments-v2.js?v=q4-showcase-sections'
         : isStorage ? 'preserve-field-guide-fragments-v2.js?v=storage-spare-readiness'
         : isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
+        : isGovTech ? 'preserve-field-guide-fragments-v2.js?v=govtech-review-sections'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
         : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-timestamp-example'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
@@ -165,6 +168,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isQuarterlyShowcase ? ['property', 'education', 'energy', 'space', 'platform', 'governance']
         : isStorage ? ['client-review', 'spare-readiness']
         : isAnalytics ? ['metric-coverage']
+        : isGovTech ? ['services', 'operations']
         : isLegal ? ['documents', 'review-status']
         : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
@@ -238,6 +242,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isQuarterlyShowcase ? 'governance'
           : isStorage ? 'spare-readiness'
           : isAnalytics ? 'metric-coverage'
+          : isGovTech ? 'operations'
           : isLegal ? 'review-status'
           : isFieldDoc ? 'report-handoff-example'
           : isVoice ? 'transcript-review'
