@@ -392,6 +392,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s.get("tabindex") for s in destination.find("section")
                                   if s.get("id") == "quote-cost-evidence-example"], ["-1"])
 
+    def test_insurance_evidence_wires_worked_examples_to_local_sections(self):
+        html = (ROOT / "insurance-evidence-network.html").read_text(encoding="utf-8")
+        page = Page(html)
+        locales = {"en": "en", "pt": "pt-BR", "es": "es", "fr": "fr", "de": "de"}
+        for code, lang in locales.items():
+            with self.subTest(locale=lang):
+                sec, = [s for s in page.find("section") if s.get("id") == code]
+                self.assertEqual((sec["lang"], sec["tabindex"], sec["aria-labelledby"]),
+                                 (lang, "-1", f"{code}-title"))
+                target = f"claims-evidence-{code}"
+                example, = [a for a in page.find("article") if a.get("id") == target]
+                self.assertEqual((example["tabindex"], example["aria-labelledby"]),
+                                 ("-1", target + "-title"))
+                self.assertEqual([a["href"] for a in page.find("a")
+                                  if "data-claims-example" in a and a["href"] == "#" + target],
+                                 ["#" + target])
+                suffix = "" if code == "en" else "-" + code
+                path = f"app-network-batch113-oct07{suffix}.html"
+                self.assertIn(
+                    {"href": "/zion-app-network/" + path, "hreflang": lang,
+                     "data-insurance-planning": None},
+                    page.find("a"))
+                self.assertEqual(Page((ROOT / path).read_text(encoding="utf-8")).find("html")[0]["lang"],
+                                 lang)
+        self.assertEqual(sum("data-claims-example" in a for a in page.find("a")), 5)
+        self.assertEqual(len(page.find("article")), 5)
+        self.assertFalse(page.find("form"))
+        self.assertNotIn("insurance-evidence-workbench.html", html)
+        self.assertNotIn("insurance-finance-guide.html", html)
+
     def test_localization_hub_routes_to_matching_published_directory_languages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-multilingual-localization-2026"

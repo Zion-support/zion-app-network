@@ -1136,6 +1136,73 @@ class StartHereBrowserTests(unittest.TestCase):
                         if index < len(observability["links"]) - 1:
                             page.keyboard.press("Tab")
 
+    def test_insurance_evidence_locale_and_fictional_example_receive_native_focus(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        guide = "insurance-evidence-network.html"
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        data = {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                for name in ("more_guides", "practice_ui", "sectors")}
+        page.route(root + guide, lambda route: route.fulfill(
+            path=ROOT / guide, content_type="text/html; charset=utf-8"))
+        for locale in LOCALES:
+            code = locale[:2]
+            directory = f"directory-{code}.html"
+            meta = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            body = template.render(page=meta, site={"data": data})
+            page.route(root + directory, lambda route, *, rendered=body: route.fulfill(
+                body=rendered, content_type="text/html; charset=utf-8"))
+            planning = f"app-network-batch113-oct07{'-' + code if code != 'en' else ''}.html"
+            page.route(root + planning, lambda route, *, path=planning: route.fulfill(
+                path=ROOT / path, content_type="text/html; charset=utf-8"))
+            language_order = tuple(LOCALES)
+            next_locale = language_order[(language_order.index(locale) + 1) % len(language_order)][:2]
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    directory_url = root + directory + "#more-guides"
+                    self.assertEqual(page.goto(directory_url).status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}#{code}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide + "#" + code)
+                    section = page.locator(f"section#{code}")
+                    expect(section).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    worked = section.locator("[data-claims-example]")
+                    expect(worked).to_be_focused()
+                    expect(worked).to_have_attribute("href", f"#claims-evidence-{code}")
+                    worked.press("Enter")
+                    expect(page).to_have_url(root + guide + f"#claims-evidence-{code}")
+                    example = section.locator(f"article#claims-evidence-{code}")
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading", level=3)).to_be_in_viewport()
+                    expect(example.locator("p")).to_contain_text("20")
+                    expect(example.locator("p")).to_contain_text("3")
+                    expect(section.locator("form, input, textarea")).to_have_count(0)
+
+                    planning_link = section.locator("[data-insurance-planning]")
+                    expect(planning_link).to_have_attribute("href", GUIDE_ROOT + planning)
+                    expect(planning_link).to_have_attribute("hreflang", locale)
+                    planning_link.press("Enter")
+                    expect(page).to_have_url(root + planning)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    page.go_back()
+                    expect(page).to_have_url(root + guide + f"#claims-evidence-{code}")
+                    page.locator(f'nav a[href="#{next_locale}"]').press("Enter")
+                    expect(page).to_have_url(root + guide + f"#{next_locale}")
+                    expect(page.locator(f"section#{next_locale}")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator(f"section#{next_locale} [data-claims-example]")).to_be_focused()
+
     def test_sector_directory_returns_to_the_visible_local_sector_choices(self):
         import json
         from liquid import Environment
