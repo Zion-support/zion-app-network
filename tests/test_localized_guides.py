@@ -3650,20 +3650,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]['lang']
                 report_name = f'field-service-completion-pack-2026{suffix}.html'
                 checklist_name = f'app-network-operations-evidence-checklist-2026{suffix}.html'
-                report = Page((ROOT / report_name).read_text())
+                report_html = (ROOT / report_name).read_text()
+                report = Page(report_html)
                 checklist_html = (ROOT / checklist_name).read_text()
                 checklist = Page(checklist_html)
                 self.assertEqual(report.find('html')[0]['lang'], lang)
                 self.assertEqual(checklist.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('id') for h in checklist.find('h2')].count('before-closure'), 1)
                 links = [a for a in report.find('a') if checklist_name in a['href']]
+                rollback_link = {'class': 'rollback-acceptance-evidence',
+                                 'href': checklist_name + '#acceptance-pending-example', 'hreflang': lang}
                 self.assertEqual(links, [
                     {'href': checklist_name + '#acceptance-pending-example', 'hreflang': lang,
                      'data-departure-acceptance-evidence': None},
                     {'href': checklist_name + '#acceptance-pending-example', 'hreflang': lang},
                     {'href': checklist_name + '#before-closure', 'hreflang': lang},
+                    rollback_link,
                     {'href': checklist_name + '#before-closure', 'hreflang': lang},
                 ])
+                rollback = report_html.split('id="rollback-example"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(rollback).find('a'), [{'href': '#report'}, rollback_link])
+                self.assertEqual([h for h in checklist.find('h3') if h.get('id') == 'acceptance-pending-example'],
+                                 [{'id': 'acceptance-pending-example', 'tabindex': '-1'}])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
                 self.assertEqual(Page(closure).find('a'), [
                     {'href': report_name + '#representative-test', 'hreflang': lang},
