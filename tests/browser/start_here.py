@@ -1159,7 +1159,8 @@ class StartHereBrowserTests(unittest.TestCase):
             planning = f"app-network-batch113-oct07{'-' + code if code != 'en' else ''}.html"
             page.route(root + planning, lambda route, *, path=planning: route.fulfill(
                 path=ROOT / path, content_type="text/html; charset=utf-8"))
-            next_locale = LOCALES[(LOCALES.index(locale) + 1) % len(LOCALES)][:2]
+            language_order = tuple(LOCALES)
+            next_locale = language_order[(language_order.index(locale) + 1) % len(language_order)][:2]
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
