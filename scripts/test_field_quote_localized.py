@@ -476,7 +476,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 checklist.feed((ROOT / checklist_name).read_text(encoding="utf-8"))
                 self.assertEqual(checklist.html_lang, lang)
                 report_links = [link for link in checklist.links if "field-service-completion-pack-2026" in link]
-                fragments = ("representative-test", "departure-example-title", "report")
+                fragments = ("representative-test", "departure-example-title", "report", "rollback-example")
                 self.assertEqual(report_links, [report_name + "#" + fragment for fragment in fragments])
                 report = Tags()
                 report.feed((ROOT / report_name).read_text(encoding="utf-8"))
@@ -485,10 +485,10 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     self.assertEqual(report.ids.count(fragment), 1)
                 back_links = [link for link in report.links if "app-network-operations-evidence-checklist-2026" in link]
                 targets = ('acceptance-pending-example', 'before-closure')
-                # The departure and representative-test examples each send the
-                # reader to the localized pending-acceptance decision.
+                # Departure, incident timing, and rollback preserve their existing
+                # contextual paths to the pending-acceptance decision.
                 expected_back_links = ('acceptance-pending-example', 'acceptance-pending-example',
-                                       'before-closure', 'before-closure')
+                                       'before-closure', 'acceptance-pending-example', 'before-closure')
                 self.assertEqual(back_links, [f'{checklist_name}#{target}' for target in expected_back_links])
                 for target in targets:
                     self.assertEqual(checklist.ids.count(target), 1)
@@ -525,8 +525,16 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 request_href = guide_name + "#pedido-titulo"
                 expected = f'<a href="{request_href}" hreflang="{lang}">{labels[lang]}</a>'
                 self.assertEqual(path.count(expected), 1)
-                self.assertEqual(report.links.count(request_href), 1)
-                self.assertEqual(report.links[report.links.index(request_href) - 1], evidence_name + '#before-closure')
+                self.assertEqual([a for a in report.link_attributes if a.get("href") == request_href], [
+                    {"class": "report-correction-request", "href": request_href, "hreflang": lang},
+                    {"href": request_href, "hreflang": lang},
+                ])
+                explore = Tags()
+                explore.feed(path)
+                self.assertEqual(explore.links.count(request_href), 1)
+                position = explore.links.index(request_href)
+                self.assertGreater(position, 0)
+                self.assertEqual(explore.links[position - 1], evidence_name + '#before-closure')
                 self.assertEqual(report.ids.count("report"), 1)
                 target = Tags()
                 target.feed((ROOT / guide_name).read_text(encoding="utf-8"))
@@ -535,6 +543,7 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertNotIn(report_name, target.links)
                 self.assertEqual([link for link in target.link_attributes if link.get("href") == href], [
                     {"class": "photo-restriction-report", "href": href, "hreflang": lang},
+                    {"href": href, "hreflang": lang, "data-timestamp-completion-report": None},
                     {"href": href, "hreflang": lang},
                 ])
                 self.assertEqual(report.ids.count("report"), 1)

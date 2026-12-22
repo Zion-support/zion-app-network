@@ -2986,6 +2986,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'{related}#pedido-titulo', 'hreflang': lang},
                     {'href': f'{related}#report-handoff-example', 'hreflang': lang,
                      'data-field-documentation-return': None},
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#rollback-example', 'hreflang': lang,
+                     'data-acceptance-rollback-example': None},
                 ])
                 self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
                 destination = Page((ROOT / related).read_text())
@@ -3684,6 +3686,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': lang},
                     {'href': f'field-documentation-readiness{suffix}.html#report-handoff-example', 'hreflang': lang,
                      'data-field-documentation-return': None},
+                    {'href': report_name + '#rollback-example', 'hreflang': lang,
+                     'data-acceptance-rollback-example': None},
                 ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
