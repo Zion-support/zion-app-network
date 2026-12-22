@@ -2136,8 +2136,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 destination = f'{guides.ORIGIN}/ai-procurement-copilot/'
                 if suffix:
                     destination += f'index{suffix}.html'
-                self.assertEqual(Page(panel).find('a'), [{'href': destination + '#scope-example',
-                                                         'hreflang': lang, 'data-warranty-cost-example': None}])
+                quote = f'field-quote-readiness-2026{suffix}.html'
+                self.assertEqual(Page(panel).find('a'), [
+                    {'href': destination + '#scope-example', 'hreflang': lang,
+                     'data-warranty-cost-example': None},
+                    {'href': quote + '#quote-cost-evidence-example', 'hreflang': lang,
+                     'data-warranty-provisional-quote': None},
+                ])
+                quote_page = Page((ROOT / quote).read_text(encoding='utf-8'))
+                self.assertEqual(quote_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in quote_page.find('section')
+                                  if section.get('id') == 'quote-cost-evidence-example'], ['-1'])
 
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
@@ -2468,7 +2477,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = filename + '#quote-cost-evidence-example'
                 self.assertEqual([a for a in Page(section).find('a') if a['href'] == href],
                                  [{'href': href, 'hreflang': lang}])
-                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                self.assertEqual([a for a in Page(source).find('a') if a['href'] == href], [
+                    {'href': href, 'hreflang': lang},
+                    {'href': href, 'hreflang': lang, 'data-warranty-provisional-quote': None},
+                ])
                 target = Page((ROOT / filename).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([tag for tag, attrs in target.tags
