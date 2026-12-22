@@ -9090,6 +9090,50 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("h1")).to_contain_text(label)
 
+    def test_restored_d_e_related_collections_keep_the_reader_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT + "app/"
+        stems = (
+            "network-master-directory-2026",
+            "network-restored-a-e-2026-showcase",
+            "network-restored-c-e-2026-showcase",
+        )
+        labels = {
+            "en": ("Master Directory 2026", "Restored A–E 2026", "Restored C–E 2026"),
+            "pt-BR": ("Diretório Master 2026", "Restaurados A–E 2026", "Restaurados C–E 2026"),
+            "es": ("Directorio Maestro 2026", "Restaurados A–E 2026", "Restaurados C–E 2026"),
+            "fr": ("Annuaire Principal 2026", "Restaurées A–E 2026", "Restaurés C–E 2026"),
+            "de": ("Hauptverzeichnis 2026", "Wiederhergestellt A–E 2026", "Wiederhergestellt C–E 2026"),
+        }
+        related_selector = ", ".join(f'main a[href*="/app/{stem}"]' for stem in stems)
+        for locale, names in labels.items():
+            suffix = "" if locale == "en" else "-" + locale[:2]
+            source = f"network-restored-d-e-2026-showcase{suffix}.html"
+            destinations = [f"{stem}{suffix}.html" for stem in stems]
+            for filename in (source, *destinations):
+                page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                    path=ROOT / "app" / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                page.set_viewport_size({"width": width, "height": height})
+                for index, (label, destination) in enumerate(zip(names, destinations)):
+                    with self.subTest(locale=locale, width=width, destination=destination):
+                        self.assertEqual(page.goto(root + source).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        links = page.locator(related_selector)
+                        expect(links).to_have_text(list(names))
+                        link = links.nth(index)
+                        expect(page.get_by_role("link", name=label, exact=True)).to_have_count(1)
+                        expect(link).to_have_attribute("href", root + destination)
+                        if suffix:
+                            expect(link).to_have_attribute("hreflang", locale)
+                        link.focus()
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + destination)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator("h1")).to_contain_text(label)
+
     def test_october_showcase_opens_the_local_hr_and_legal_batches(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
