@@ -8743,6 +8743,38 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
 
 
+    def test_october_showcase_opens_the_local_hr_and_legal_batches(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            showcase = f"app/network-october-2026-cross-showcase{suffix}.html"
+            batches = [f"app-network-batch{number}-oct04{suffix}.html" for number in (75, 74)]
+            for filename in (showcase, *batches):
+                page.route(root + filename, lambda route, *, name=filename: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                page.set_viewport_size({"width": width, "height": height})
+                for index, filename in enumerate(batches):
+                    with self.subTest(locale=locale, width=width, batch=filename):
+                        self.assertEqual(page.goto(root + showcase).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        links = page.locator('main a[href*="app-network-batch75-oct04"], '
+                                             'main a[href*="app-network-batch74-oct04"]')
+                        expect(links).to_have_count(2)
+                        link = links.nth(index)
+                        expect(link).to_have_attribute("href", root + filename)
+                        if suffix:
+                            expect(link).to_have_attribute("hreflang", locale)
+                        link.focus()
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + filename)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator("h1")).to_contain_text(str((75, 74)[index]))
+
     def test_claims_showcase_links_to_the_documented_concept_in_the_same_language(self):
         import json
         from liquid import Environment
