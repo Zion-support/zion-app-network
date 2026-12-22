@@ -3818,7 +3818,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 form_html = guides.render(form, locale, self.models)
                 handoff = form_html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
                 links = Page(handoff).find('a')
-                self.assertEqual(len(links), 5)
+                self.assertEqual(len(links), 6)
                 self.assertTrue(links[0]['href'].endswith('/ai-form-builder/'))
                 target = guides.route(intake, locale) + '#define-request'
                 self.assertEqual(links[1], {'href': target, 'hreflang': guides.UI[locale]['lang']})
@@ -3829,6 +3829,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 field = next(g for g in self.models if g['id'] == 'field-service')
                 self.assertEqual(links[4], {'href': guides.route(field, locale) + '#service-intake',
                                              'hreflang': guides.UI[locale]['lang']})
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                example = f'/zion-app-network/field-visit-handoff-2026{suffix}.html#rented-equipment-site-change'
+                self.assertEqual(links[5], {'href': example, 'hreflang': guides.UI[locale]['lang']})
                 self.assertIn('id="define-request"', guides.render(intake, locale, self.models))
 
     def test_form_builder_handoff_opens_the_local_completion_report_template(self):
