@@ -137,7 +137,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isPeopleEnergy = family === 'app-network-batch78-oct04';
       const isStorage = family === 'storage-maintenance-briefing-2026';
       const isLegal = family === 'app-network-batch80-oct05';
-      const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-intake'
+      const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-decisions'
         : isMining ? 'preserve-field-guide-fragments-v2.js?v=mining-sample-coverage'
         : isPeopleEnergy ? 'preserve-field-guide-fragments-v2.js?v=people-energy-baseline'
         : isRealEstate ? 'preserve-field-guide-fragments-v2.js?v=property-resources'
@@ -155,7 +155,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
       assert.equal(helpers.length, 1);
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
-      const sections = isFieldService ? ['service-intake']
+      const sections = isFieldService ? ['service-intake', 'field-resources']
         : isMining ? ['sample-coverage']
         : isPeopleEnergy ? ['people-planning', 'energy-water']
         : isRealEstate ? ['property-resources']

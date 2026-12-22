@@ -907,11 +907,11 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(lane)).to_be_focused()
                 expect(page.locator(lane + "-title")).to_be_in_viewport()
 
-    def test_field_service_language_switch_preserves_only_the_intake_section(self):
+    def test_field_service_language_switch_preserves_intake_and_six_decisions(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=field-service-intake", lambda route:
+        page.route(root + helper + "?v=field-service-decisions", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         guides = {lang: f"app/network-field-service-showcase{suffix}.html"
                   for lang, (suffix, _) in LOCALES.items()}
@@ -919,20 +919,21 @@ class StartHereBrowserTests(unittest.TestCase):
             page.route(root + name, lambda route, *, name=name:
                        route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
         languages = list(guides)
+        preserved = {"#service-intake", "#field-resources"}
         for width in (390, 1366):
             page.set_viewport_size({"width": width, "height": 720})
             for index, (lang, source) in enumerate(guides.items()):
                 next_lang = languages[(index + 1) % len(languages)]
                 target = guides[next_lang]
-                for fragment in ("#service-intake", "", "#unknown-field-service-section", "#practice"):
+                for fragment in ("#service-intake", "#field-resources", "", "#unknown-field-service-section", "#practice"):
                     with self.subTest(width=width, lang=lang, fragment=fragment):
                         page.goto("about:blank")
                         self.assertEqual(page.goto(root + source + fragment).status, 200)
-                        if fragment == "#service-intake":
+                        if fragment in preserved:
                             expect(page.locator(fragment)).to_be_focused()
                         for code, path in guides.items():
                             link = page.locator(f'nav.languages a[hreflang="{code}"]')
-                            expected_hash = "#service-intake" if fragment == "#service-intake" else ""
+                            expected_hash = fragment if fragment in preserved else ""
                             expect(link).to_have_attribute("href", GUIDE_ROOT + path + expected_hash)
                         switcher = page.locator(f'nav.languages a[hreflang="{next_lang}"]')
                         switcher.press("Enter")
@@ -942,8 +943,17 @@ class StartHereBrowserTests(unittest.TestCase):
                         if expected_hash:
                             expect(page.locator(expected_hash)).to_be_focused()
                             expect(page.locator(expected_hash + " h2")).to_be_in_viewport()
+                            if expected_hash == "#field-resources":
+                                first_decision = page.locator("#field-resources a").first
+                                expect(first_decision).to_have_attribute("hreflang", next_lang)
+                                page.keyboard.press("Tab")
+                                expect(first_decision).to_be_focused()
+                                # Changing to an unsupported section resets the same-language links.
+                                page.locator('a[href="#practice"]').press("Enter")
+                                expect(switcher).to_have_attribute("href", GUIDE_ROOT + target)
                         else:
                             expect(page.locator("#service-intake")).not_to_be_focused()
+                            expect(page.locator("#field-resources")).not_to_be_focused()
 
     def test_datacenter_language_switch_retains_intake_quote_or_handoff_at_390px(self):
         page = self.page

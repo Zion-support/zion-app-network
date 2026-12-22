@@ -5797,7 +5797,7 @@ class LocalizedGuideTests(unittest.TestCase):
                         'q4-showcase': ('property', 'q4-showcase-sections'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
                         'service-request': ('review-handoff', 'service-request-rescheduled'),
-                        'field-service': ('service-intake', 'field-service-intake'),
+                        'field-service': ('service-intake', 'field-service-decisions'),
                         'legal-ops': ('documents', 'legal-review-sections'),
                         'form-builder-planning': ('request-to-completion', 'form-builder-exercises'),
                     }[model['id']]
@@ -5807,6 +5807,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([n['data-field-guide-fragment'] for n in p.find('nav')
                                       if 'data-field-guide-fragment' in n], [fragment])
                     self.assertIn(fragment, ids)
+                    if model['id'] == 'field-service':
+                        self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'},
+                                         {'service-intake', 'field-resources'})
                     if model['id'] == 'q4-showcase':
                         sections = {'property', 'education', 'energy', 'space', 'platform', 'governance'}
                         self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'}, sections)
