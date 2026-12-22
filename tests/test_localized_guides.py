@@ -5524,6 +5524,37 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(services['resources'][1]['language'], locale)
                 self.assertEqual(form['locales'][locale]['sections'][0]['id'], 'starting-point')
 
+    def test_govtech_feedback_opens_local_privacy_checklist(self):
+        model = next(g for g in self.models if g['id'] == 'govtech')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        labels = set()
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                filename = f'app-to-pilot-paths-2026{suffix}.html'
+                href = f'/zion-app-network/{filename}#pilot-privacy-title'
+                section = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'services')
+                card = section['resources'][4]
+                labels.add(card['relatedLink']['label'])
+                self.assertEqual(len(section['resources']), 5)
+                rendered = guides.render(model, locale, self.models)
+                block = rendered.split('id="services"', 1)[1].split('</section>', 1)[0]
+                links = Page(block).find('a')
+                self.assertEqual(links[-3]['href'], 'https://ziontechgroup.com/civic-sentiment-analyzer/')
+                self.assertEqual(links[-2], {'href': href, 'hreflang': lang})
+                self.assertEqual(links[-1]['href'], 'https://github.com/Zion-support/civic-sentiment-analyzer')
+                self.assertEqual([a['href'] for a in Page(rendered).find('a')].count(href), 1)
+                self.assertIn(guides.esc(card['description']), block)
+                self.assertIn(guides.esc(card['relatedLink']['label']), block)
+                self.assertIn(guides.comparison_table(section['table']), block)
+                self.assertFalse(Page(block).find('form'))
+
+                target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([a for a in target.find('h2') if a.get('id') == 'pilot-privacy-title'],
+                                 [{'id': 'pilot-privacy-title', 'tabindex': '-1'}])
+        self.assertEqual(len(labels), len(suffixes))
+
     def test_q4_energy_links_to_matching_locale_meter_readings(self):
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
         meter = next(g for g in self.models if g['id'] == 'people-energy')
