@@ -392,6 +392,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([s.get("tabindex") for s in destination.find("section")
                                   if s.get("id") == "quote-cost-evidence-example"], ["-1"])
 
+    def test_field_evidence_language_jumps_preserve_all_five_complete_guides(self):
+        page = Page((ROOT / "field-evidence-languages.html").read_text(encoding="utf-8"))
+        locales = {"en": "en", "pt": "pt-BR", "es": "es", "fr": "fr", "de": "de"}
+        menu, = [n for n in page.find("nav") if n.get("id") == "guide-languages"]
+        self.assertEqual(menu["tabindex"], "-1")
+        self.assertEqual({a["href"]: a["lang"] for a in page.find("a") if "lang" in a},
+                         {"#" + code: lang for code, lang in locales.items()})
+        for code, lang in locales.items():
+            with self.subTest(locale=lang):
+                section, = [s for s in page.find("section") if s.get("id") == code]
+                self.assertEqual((section["lang"], section["tabindex"], section["aria-labelledby"]),
+                                 (lang, "-1", f"field-evidence-{code}-title"))
+                self.assertIn({"id": f"field-evidence-{code}-title"}, page.find("h2"))
+                suffix = "" if code == "en" else "." + lang.lower()
+                expected = f"https://ziontechgroup.com/apps/field-service-evidence-guide{suffix}.html"
+                self.assertEqual([a["href"] for a in page.find("a") if a["href"] == expected],
+                                 [expected])
+        self.assertEqual([a["href"] for a in page.find("a") if "data-field-evidence-language-return" in a],
+                         ["#guide-languages"] * 5)
+
     def test_insurance_evidence_wires_worked_examples_to_local_sections(self):
         html = (ROOT / "insurance-evidence-network.html").read_text(encoding="utf-8")
         page = Page(html)

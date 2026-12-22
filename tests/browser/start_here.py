@@ -1136,6 +1136,72 @@ class StartHereBrowserTests(unittest.TestCase):
                         if index < len(observability["links"]) - 1:
                             page.keyboard.press("Tab")
 
+    def test_field_evidence_language_menu_and_bookmarks_focus_the_local_guide(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        guide = "field-evidence-languages.html"
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        data = {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                for name in ("more_guides", "practice_ui", "sectors")}
+        page.route(root + guide, lambda route: route.fulfill(
+            path=ROOT / guide, content_type="text/html; charset=utf-8"))
+        language_order = tuple(LOCALES)
+        for index, locale in enumerate(language_order):
+            code = locale[:2]
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site={"data": data})
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            next_locale = language_order[(index + 1) % len(language_order)]
+            next_code = next_locale[:2]
+            suffix = "" if code == "en" else "." + locale.lower()
+            complete = ORIGIN + f"/apps/field-service-evidence-guide{suffix}.html"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}#{code}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide + "#" + code)
+                    section = page.locator(f"section#{code}")
+                    expect(section).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    page.keyboard.press("Tab")
+                    expect(links.first).to_be_focused()
+                    expect(links.first).to_have_attribute("href", complete)
+                    page.keyboard.press("Tab")
+                    expect(links.nth(1)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = section.locator("[data-field-evidence-language-return]")
+                    expect(back).to_be_focused()
+                    back.press("Enter")
+                    expect(page).to_have_url(root + guide + "#guide-languages")
+                    menu = page.locator("nav#guide-languages")
+                    expect(menu).to_be_focused()
+                    expect(menu.get_by_role("link")).to_have_count(5)
+                    page.keyboard.press("Tab")
+                    expect(menu.locator('a[href="#en"]')).to_be_focused()
+                    link = menu.locator(f'a[href="#{next_code}"]')
+                    expect(link).to_have_attribute("lang", next_locale)
+                    link.press("Enter")
+                    expect(page).to_have_url(root + guide + "#" + next_code)
+                    target = page.locator(f"section#{next_code}")
+                    expect(target).to_be_focused()
+                    expect(target).to_have_attribute("lang", next_locale)
+                    page.keyboard.press("Tab")
+                    expect(target.get_by_role("link").first).to_be_focused()
+
     def test_insurance_evidence_locale_and_fictional_example_receive_native_focus(self):
         import json
         from liquid import Environment
