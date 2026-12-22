@@ -45,13 +45,13 @@
 <details><summary>{{ labels.review | escape }}</summary><p>{{ labels.evidence | escape }}</p></details>
 </section>
 {% if story %}
-<section id="task-example" class="case-body" aria-labelledby="case-title"{% if slug == 'ai-document-summarizer' or slug == 'ai-content-translator' or slug == 'predictive-maintenance-ai' or slug == 'quality-vision-inspector' %} tabindex="-1"{% endif %}>
+<section id="task-example" class="case-body" aria-labelledby="case-title"{% if slug == 'ai-document-summarizer' or slug == 'ai-content-translator' or slug == 'predictive-maintenance-ai' or slug == 'quality-vision-inspector' or slug == 'ai-backup-recovery' %} tabindex="-1"{% endif %}>
 <a class="eyebrow" href="{{ base }}cases-{{ c }}.html#{{ project.path }}">{{ labels.paths | escape }} ↗</a>
 <h2 id="case-title">{{ story.name[c] | escape }}</h2>
 <p class="result">{{ story.result[c] | escape }}</p>
 {% assign handoff = project.releaseHandoff[c] %}
 {% if handoff %}<p>{{ handoff.note | escape }} <a href="{{ handoff.href | escape }}" hreflang="{{ ui.lang | escape }}">{{ handoff.label | escape }}</a></p>{% endif %}
-{% if slug == 'quality-vision-inspector' %}
+{% if slug == 'quality-vision-inspector' or slug == 'ai-backup-recovery' %}
 <p><a data-operations-example-return href="{{ base }}app-network-operations-reliability-2026{% if c == 'pt' %}-pt-br{% elsif c != 'en' %}-{{ c }}{% endif %}.html#operations-worked-examples" hreflang="{{ ui.lang | escape }}">{{ ui.operationsExamplesBack | escape }}</a></p>
 {% endif %}
 <nav aria-label="{{ labels.pathTitle | escape }}"><ol class="sequence">

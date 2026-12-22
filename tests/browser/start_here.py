@@ -5759,7 +5759,7 @@ class StartHereBrowserTests(unittest.TestCase):
             ("quality-vision-inspector", "#representative-test"),
             ("ai-backup-recovery", "#before-closure"),
         )
-        for width, height, selected_examples in ((390, 640, examples), (1366, 768, examples[1:2])):
+        for width, height, selected_examples in ((390, 640, examples), (1366, 768, examples[1:])):
             page.set_viewport_size({"width": width, "height": height})
             for lang, (suffix, _) in LOCALES.items():
                 with self.subTest(lang=lang):
@@ -5785,6 +5785,11 @@ class StartHereBrowserTests(unittest.TestCase):
                             previous = page.locator('#operations-worked-examples a[href$="/predictive-maintenance-ai.html#task-example"]')
                             previous.focus()
                             page.keyboard.press("Tab")
+                        elif slug == "ai-backup-recovery":
+                            page.goto(root + hub + "#operations-worked-examples")
+                            expect(page.locator("#operations-worked-examples")).to_be_focused()
+                            for _ in range(3):
+                                page.keyboard.press("Tab")
                         else:
                             link.focus()
                         expect(link).to_be_focused()
@@ -5792,11 +5797,12 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(root + path + "#task-example")
                         expect(page.locator("html")).to_have_attribute("lang", lang)
                         expect(page.locator(f'#task-example a[href$="{handoff}"]')).to_be_in_viewport()
-                        if slug == "quality-vision-inspector":
+                        if slug in ("quality-vision-inspector", "ai-backup-recovery"):
                             example = page.locator("#task-example")
                             expect(example).to_be_focused()
                             expect(example).to_be_in_viewport()
-                            for next_link in (".eyebrow", 'a[href$="#representative-test"]', "[data-operations-example-return]"):
+                            expect(example).to_have_css("outline-style", "solid")
+                            for next_link in (".eyebrow", f'a[href$="{handoff}"]', "[data-operations-example-return]"):
                                 page.keyboard.press("Tab")
                                 expect(example.locator(next_link)).to_be_focused()
                             back = example.locator("[data-operations-example-return]")
