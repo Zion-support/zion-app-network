@@ -9131,6 +9131,41 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator('dl[aria-labelledby="acceptance-pending-example"] dd')).to_have_count(3)
                     self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
+                    # Start from a shared acceptance URL with no prior rollback page.
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(acceptance_url + "#acceptance-pending-example").status, 200)
+                    expect(target).to_be_focused()
+                    choices = page.locator(".card:has(> #acceptance-pending-example) a[href]")
+                    document_name = f"field-documentation-readiness{suffix}.html"
+                    customer_suffix = "-pt" if locale == "pt-BR" else suffix
+                    ordered = (
+                        name + "#representative-test",
+                        name + "#departure-example-title",
+                        f"app-network-start-here-2026{suffix}.html#operational-evidence-step",
+                        f"app-network-customer-success-suite-2026{customer_suffix}.html#customer-case-acceptance-title",
+                        name + "#report",
+                        document_name + "#pedido-titulo",
+                        document_name + "#report-handoff-example",
+                        name + "#rollback-example",
+                    )
+                    expect(choices).to_have_count(len(ordered))
+                    for index, href in enumerate(ordered):
+                        choice = choices.nth(index)
+                        expect(choice).to_have_attribute("href", href)
+                        expect(choice).to_have_attribute("hreflang", locale)
+                        if index > 0:  # The representative test link precedes the focused heading.
+                            page.keyboard.press("Tab")
+                            expect(choice).to_be_focused()
+                    expect(choices.last).to_have_attribute("data-acceptance-rollback-example", "")
+                    expect(choices.last).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#rollback-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(panel).to_be_focused()
+                    expect(panel.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(panel).to_contain_text("DEMO-27")
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_field_completion_report_links_to_shared_time_and_local_team_hours(self):
         import json
         from liquid import Environment
