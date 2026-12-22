@@ -8859,6 +8859,56 @@ class StartHereBrowserTests(unittest.TestCase):
             self.assertEqual(page.goto(root + other).status, 200)
             expect(page.locator("main a[data-october-manufacturing-return]")).to_have_count(0)
 
+    def test_october_showcase_govtech_links_distinguish_live_pages_and_repositories(self):
+        import json
+        from liquid import Environment
+
+        root = ORIGIN + GUIDE_ROOT
+        github = "https://github.com/Zion-support/"
+        live = ("traffic-flow-optimizer", "utility-outage-predictor")
+        repository_only = ("permit-processing-copilot", "citizen-request-triage")
+        guide = "guide-govtech-sustainability-showcase"
+        names = ("collection_index", "guide-ui", "field_calculators", "reading_notes",
+                 "practice_cases", "practice_ui", "sectors", "project_topics")
+        data = {name: json.loads((ROOT / "_data" / f"{name}.json").read_text(encoding="utf-8"))
+                for name in names}
+        template = Environment().from_string((ROOT / "_layouts/collection_reader.html").read_text())
+        row = next(item for item in data["collection_index"] if item["id"] == guide)
+        page = self.page
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            source = f"app/network-october-2026-cross-showcase{suffix}.html"
+            target = f"read/{code}/{guide}.html"
+            render = template.render(page={"entry_key": guide, "locale": code}, site={"data": data})
+            page.route(root + source, lambda route, *, name=source: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            page.route(root + target, lambda route, *, body=render: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    section = page.locator("main section").filter(has=page.locator("h2#govtech"))
+                    expect(section.locator(".card")).to_have_count(4)
+                    for slug in (*live, *repository_only):
+                        expect(section.locator(f'a[href="{github}{slug}"]')).to_have_count(1)
+                        live_link = section.locator(f'a[href="{ORIGIN}/{slug}/"]')
+                        if slug in live:
+                            expect(live_link).to_have_count(1)
+                            expect(live_link).to_have_attribute("hreflang", "en")
+                        else:
+                            expect(live_link).to_have_count(0)
+                    localized = section.locator(f'a[href="{GUIDE_ROOT}{target}"]')
+                    expect(localized).to_have_attribute("hreflang", locale)
+                    localized.focus()
+                    expect(localized).to_be_focused()
+                    expect(localized).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("main h1")).to_have_text(row["titles"][code])
+
     def test_october_showcase_opens_the_local_free_discovery(self):
         page = self.page
         for locale in LOCALES:
