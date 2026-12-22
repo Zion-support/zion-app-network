@@ -1452,7 +1452,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), section)
                 self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 3)
                 links = Page(section).find('a')
-                self.assertEqual(len(links), 8)
+                self.assertEqual(len(links), 9)
                 self.assertEqual(len(Page(section).find('article')), 6)
                 suffix = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}[locale]
                 serial_example = '/zion-app-network/field-visit-handoff-2026' + suffix + '.html#replacement-serial-mismatch'
@@ -1463,6 +1463,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#report',
                     '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#representative-test',
                     guides.ORIGIN + '/zion-app-network/field-documentation-readiness' + suffix + '.html#report-handoff-example',
+                    '/zion-app-network/field-documentation-readiness' + suffix + '.html#photo-restriction',
                     guides.ORIGIN + '/zion-app-network/field-service-completion-pack-2026' + suffix + '.html#departure-example-title',
                     '/zion-app-network/catalog-navigation' + ('' if locale == 'en' else suffix) + '.html#field-ticket-' + locale,
                 ])
@@ -1829,12 +1830,26 @@ class LocalizedGuideTests(unittest.TestCase):
         for locale, suffix in suffixes.items():
             with self.subTest(locale=locale):
                 filename = 'field-documentation-readiness' + suffix + '.html'
-                html = guides.render(model, locale, self.models)
-                work = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
-                destination = 'https://ziontechgroup.com/zion-app-network/' + filename + '#report-handoff-example'
-                links = [a for a in Page(work).find('a') if a['href'] == destination]
-                self.assertEqual([a['hreflang'] for a in links], [guides.UI[locale]['lang']])
-                self.assertIn('id="report-handoff-example"', (ROOT / filename).read_text())
+                lang = guides.UI[locale]['lang']
+                primary = 'https://ziontechgroup.com/zion-app-network/' + filename + '#report-handoff-example'
+                alternative = f'/zion-app-network/{filename}#photo-restriction'
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    work = html.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                    cards = [part for part in work.split('</article>') if primary in part]
+                    self.assertEqual(len(cards), 1)
+                    self.assertEqual(Page(cards[0]).find('a'), [
+                        {'href': primary, 'hreflang': lang},
+                        {'href': alternative, 'hreflang': lang},
+                    ])
+                    self.assertEqual(work.count(alternative), 1)
+                target = (ROOT / filename).read_text(encoding='utf-8')
+                page = Page(target)
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                self.assertIn('id="report-handoff-example"', target)
+                focusable = [s for s in page.find('section') if s.get('id') == 'photo-restriction']
+                self.assertEqual(len(focusable), 1)
+                self.assertEqual(focusable[0].get('tabindex'), '-1')
 
     def test_completion_report_opens_the_local_return_discrepancy_section(self):
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}

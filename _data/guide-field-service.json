@@ -134,7 +134,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness.html#report-handoff-example",
               "description": "Before closing the report, record what is missing, who owns it and when they can update the team. An open item is not customer acceptance.",
               "language": "en",
-              "linkLabel": "Open the fictional incomplete-evidence example"
+              "linkLabel": "Open the fictional incomplete-evidence example",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness.html#photo-restriction",
+                "label": "Fictional example: photography is not permitted"
+              }
             },
             {
               "name": "Record site departure separately from acceptance",
@@ -446,7 +450,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-pt-br.html#report-handoff-example",
               "description": "Antes de fechar o relatório, registre o que falta, quem vai resolver a pendência e quando pode atualizar a equipe. Uma pendência não equivale ao aceite do cliente.",
               "language": "pt",
-              "linkLabel": "Abrir o exemplo fictício de evidência incompleta"
+              "linkLabel": "Abrir o exemplo fictício de evidência incompleta",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-pt-br.html#photo-restriction",
+                "label": "Exemplo fictício: o local não permite fotos"
+              }
             },
             {
               "name": "Registre a saída do local sem confundir com aceite",
@@ -757,7 +765,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-es.html#report-handoff-example",
               "description": "Antes de cerrar el informe, anote lo que falta, quién resolverá la cuestión y cuándo podrá informar al equipo. Una incidencia pendiente no equivale a la aceptación del cliente.",
               "language": "es",
-              "linkLabel": "Abrir el ejemplo ficticio de evidencia incompleta"
+              "linkLabel": "Abrir el ejemplo ficticio de evidencia incompleta",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-es.html#photo-restriction",
+                "label": "Ejemplo ficticio: no se permite tomar fotos en el lugar"
+              }
             },
             {
               "name": "Registre la salida por separado de la aceptación",
@@ -1068,7 +1080,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-fr.html#report-handoff-example",
               "description": "Avant de clôturer le compte rendu, notez ce qui manque, la personne responsable et la date de la prochaine mise à jour. Un point en suspens ne vaut pas acceptation du client.",
               "language": "fr",
-              "linkLabel": "Ouvrir l’exemple fictif de preuve incomplète"
+              "linkLabel": "Ouvrir l’exemple fictif de preuve incomplète",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-fr.html#photo-restriction",
+                "label": "Exemple fictif : les photos sont interdites sur le site"
+              }
             },
             {
               "name": "Distinguer le départ du site de l’acceptation",
@@ -1379,7 +1395,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-documentation-readiness-de.html#report-handoff-example",
               "description": "Halten Sie vor Abschluss des Berichts fest, was fehlt, wer zuständig ist und wann das Team eine Rückmeldung erhält. Ein offener Punkt gilt nicht als Kundenabnahme.",
               "language": "de",
-              "linkLabel": "Fiktives Beispiel für fehlende Nachweise öffnen"
+              "linkLabel": "Fiktives Beispiel für fehlende Nachweise öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-de.html#photo-restriction",
+                "label": "Fiktives Beispiel: Fotografieren vor Ort ist nicht erlaubt"
+              }
             },
             {
               "name": "Abfahrt und Abnahme getrennt erfassen",
