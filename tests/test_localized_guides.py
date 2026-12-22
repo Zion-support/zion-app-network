@@ -3818,7 +3818,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 form_html = guides.render(form, locale, self.models)
                 handoff = form_html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
                 links = Page(handoff).find('a')
-                self.assertEqual(len(links), 5)
+                self.assertEqual(len(links), 6)
                 self.assertTrue(links[0]['href'].endswith('/ai-form-builder/'))
                 target = guides.route(intake, locale) + '#define-request'
                 self.assertEqual(links[1], {'href': target, 'hreflang': guides.UI[locale]['lang']})
@@ -3829,6 +3829,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 field = next(g for g in self.models if g['id'] == 'field-service')
                 self.assertEqual(links[4], {'href': guides.route(field, locale) + '#service-intake',
                                              'hreflang': guides.UI[locale]['lang']})
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                example = f'/zion-app-network/field-visit-handoff-2026{suffix}.html#rented-equipment-site-change'
+                self.assertEqual(links[5], {'href': example, 'hreflang': guides.UI[locale]['lang']})
                 self.assertIn('id="define-request"', guides.render(intake, locale, self.models))
 
     def test_form_builder_handoff_opens_the_local_completion_report_template(self):
@@ -5469,6 +5472,33 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], language)
                 self.assertEqual([a.get('tabindex') for a in target.find('h2')
                                   if a.get('id') == 'signed-report-correction'], ['-1'])
+        self.assertEqual(len(labels), len(guides.LOCALES))
+
+    def test_form_builder_intake_links_to_the_local_rental_site_change_example(self):
+        model = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        labels = set()
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                destination = f'field-visit-handoff-2026{suffix}.html'
+                href = f'/zion-app-network/{destination}#rented-equipment-site-change'
+                primary = f'/zion-app-network/app/network-field-service-showcase{suffix}.html#service-intake'
+                language = guides.UI[locale]['lang']
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
+                    card = next(part for part in section.split('</article>') if primary in part)
+                    links = Page(card).find('a')
+                    self.assertEqual([a['href'] for a in links], [primary, href])
+                    self.assertEqual([a.get('hreflang') for a in links], [language, language])
+                    self.assertEqual(html.count(href), 1)
+                field = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'request-to-completion')
+                resource = next(r for r in field['resources'] if r['href'] == primary)
+                labels.add(resource['relatedLink']['label'])
+                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], language)
+                self.assertEqual([a.get('tabindex') for a in target.find('section')
+                                  if a.get('id') == 'rented-equipment-site-change'], ['-1'])
         self.assertEqual(len(labels), len(guides.LOCALES))
 
     def test_legal_review_and_form_planning_link_in_the_same_locale(self):
