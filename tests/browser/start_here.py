@@ -6239,6 +6239,44 @@ class StartHereBrowserTests(unittest.TestCase):
         expect(page.locator("#pilot-unit-cost-example")).to_be_focused()
         expect(page.locator("#pilot-unit-cost-title")).to_be_in_viewport()
 
+    def test_diagnostic_guide_opens_local_free_questionnaire_without_promising_delivery(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        labels = {
+            "en": "Open the free questionnaire",
+            "pt-BR": "Abrir o questionário gratuito",
+            "es": "Abrir el cuestionario gratuito",
+            "fr": "Ouvrir le questionnaire gratuit",
+            "de": "Kostenlosen Fragebogen öffnen",
+        }
+        for lang in LOCALES:
+            suffix = "" if lang == "en" else "-" + lang[:2]
+            source = f"app-network-operations-diagnostic-2026{suffix}.html"
+            path = "/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
+            page.route(root + source, lambda route, *, filename=source: route.fulfill(
+                path=ROOT / filename, content_type="text/html; charset=utf-8"))
+            # Verify navigation only; the real questionnaire is not accessed or submitted in CI.
+            page.route(ORIGIN + path, lambda route, *, code=lang: route.fulfill(
+                content_type="text/html; charset=utf-8",
+                body=f'<html lang="{code}"><main id="dq" tabindex="-1">Discovery fixture</main></html>'))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator(".disc")
+                    cta = section.get_by_role("link", name=labels[lang], exact=True)
+                    expect(cta).to_have_count(1)
+                    expect(cta).to_have_attribute("href", ORIGIN + path + "#dq")
+                    expect(cta).to_have_attribute("hreflang", lang)
+                    cta.focus()
+                    expect(cta).to_be_focused()
+                    expect(cta).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + path + "#dq")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#dq")).to_be_focused()
+
     def test_diagnostic_footer_labels_source_language_and_returns_to_local_operations_card(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
