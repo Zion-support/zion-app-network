@@ -7280,6 +7280,20 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(directory + "#service-planning-title")
                 expect(page.locator("#service-planning-title")).to_be_focused()
 
+                primary = planning.locator(f'a[href="{GUIDE_ROOT + report_name}#report"]')
+                rollback = planning.locator('.field-closeout-rollback-link')
+                expect(rollback).to_have_attribute("href", GUIDE_ROOT + report_name + "#rollback-example")
+                expect(rollback).to_have_attribute("hreflang", locale)
+                primary.press("Tab")
+                expect(rollback).to_be_focused()
+                expect(rollback).to_be_in_viewport()
+                page.keyboard.press("Enter")
+                expect(page).to_have_url(report + "#rollback-example")
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator("#rollback-example")).to_be_focused()
+                expect(page.locator("#rollback-example-title")).to_be_in_viewport()
+                expect(page.locator("#rollback-example")).to_contain_text("DEMO-27")
+
     def test_platform_operations_returns_to_the_local_directory_from_the_footer(self):
         import json
         from liquid import Environment
