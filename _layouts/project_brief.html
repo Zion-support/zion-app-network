@@ -67,7 +67,11 @@
 <nav class="groups" aria-label="{{ ui.collection | escape }}">
 {% for i in site.data.project_map[slug].groups %}{% assign group = site.data.collection_index[i] %}
 <a href="{{ base }}collections-{{ c }}.html#{{ group.id }}">{{ group.titles[c] | escape }}</a>
-{% endfor %}</nav></section>
+{% endfor %}</nav>
+{% if project.octoberManufacturingReturn %}
+<p><a data-october-manufacturing-return href="{{ base }}app/network-october-2026-cross-showcase{% unless c == 'en' %}-{{ c }}{% endunless %}.html#manufacturing" hreflang="{{ ui.lang | escape }}">← {{ labels.octoberManufacturingBack | escape }}</a></p>
+{% endif %}
+</section>
 </main>
 <footer><nav class="wrap"><a href="{{ base }}projects-{{ c }}.html#p-{{ slug }}">{{ finder.title | escape }}</a>
 <a href="/{{ slug }}/" hreflang="en">{{ ui.english | escape }}</a></nav></footer>

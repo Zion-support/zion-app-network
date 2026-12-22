@@ -8831,6 +8831,33 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         title = data["project_briefs"]["items"][Path(path).stem]["titles"][code]
                         expect(page.locator("main h1")).to_have_text(title)
+                        # Existing navigation remains available; this link returns to
+                        # the specific collection and section someone came from.
+                        expect(page.locator('main a[rel="prev"]')).to_have_count(1)
+                        expect(page.locator('main a[rel="next"]')).to_have_count(1)
+                        expect(page.locator('main .groups a')).to_have_count(1)
+                        back = page.locator('main a[data-october-manufacturing-return]')
+                        expect(back).to_have_count(1)
+                        expect(back).to_have_attribute("href", GUIDE_ROOT + showcase + "#manufacturing")
+                        expect(back).to_have_attribute("hreflang", locale)
+                        expect(back).to_contain_text(data["project_briefs"]["ui"][code]["octoberManufacturingBack"])
+                        back.focus()
+                        expect(back).to_be_focused()
+                        expect(back).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + showcase + "#manufacturing")
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        heading = page.locator("h2#manufacturing")
+                        expect(heading).to_be_focused()
+                        expect(heading).to_be_in_viewport()
+
+            other = f"brief/{code}/ai-agent-fleet.html"
+            meta = yaml.safe_load((ROOT / other).read_text().split("---", 2)[1])
+            rendered = template.render(page=meta, site={"data": data})
+            page.route(root + other, lambda route: route.fulfill(
+                body=rendered, content_type="text/html; charset=utf-8"))
+            self.assertEqual(page.goto(root + other).status, 200)
+            expect(page.locator("main a[data-october-manufacturing-return]")).to_have_count(0)
 
     def test_october_showcase_opens_the_local_free_discovery(self):
         page = self.page
