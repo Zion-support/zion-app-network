@@ -1974,6 +1974,44 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#assisted-installation")).to_be_focused()
                 expect(page.locator("#assisted-installation")).to_be_in_viewport()
 
+    def test_completion_workflow_focuses_the_local_visit_handoff_checklist(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for filename in (report, handoff):
+                page.route(root + filename, lambda route, *, path=ROOT / filename:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + report).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    resources = page.locator('section[aria-labelledby="explore"]')
+                    previous = resources.locator(
+                        f'a[href="field-documentation-readiness{suffix}.html#pedido-titulo"]')
+                    expect(previous).to_have_count(1)
+                    previous.press("Tab")
+                    link = resources.locator(f'a[href="{handoff}#checklist-title"]')
+                    expect(link).to_be_focused()
+                    expect(link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#checklist-title")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    heading = page.locator("#checklist-title")
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    expect(page.locator("input[data-gate]")).to_have_count(12)
+                    expect(page.locator("input[data-gate]:checked")).to_have_count(0)
+                    page.keyboard.press("Tab")
+                    example = page.locator(
+                        f'section[aria-labelledby="checklist-title"] '
+                        f'a[href="{report}#scanner-incident-handoff"]')
+                    expect(example).to_be_focused()
+                    expect(example).to_have_attribute("hreflang", locale)
+
     def test_field_handoff_opens_local_scanner_evidence_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
