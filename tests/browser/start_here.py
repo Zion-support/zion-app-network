@@ -652,6 +652,54 @@ class StartHereBrowserTests(unittest.TestCase):
                             page.go_back()
                             expect(page).to_have_url(root + source)
 
+    def test_a_to_z_discovery_cta_opens_the_local_questionnaire_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT + "app/"
+        locales = {
+            "en": ("", "Free AI Discovery", "Start the free AI Discovery questionnaire", "/en/discovery/"),
+            "pt-BR": ("-pt", "Diagnóstico gratuito de IA",
+                      "Iniciar o questionário gratuito de diagnóstico de IA", "/discovery/"),
+            "es": ("-es", "Diagnóstico gratuito de IA",
+                   "Iniciar el cuestionario gratuito de diagnóstico de IA", "/es/discovery/"),
+            "fr": ("-fr", "Diagnostic IA gratuit",
+                   "Démarrer le questionnaire gratuit de diagnostic IA", "/fr/discovery/"),
+            "de": ("-de", "Kostenloser KI-Check",
+                   "Kostenlosen KI-Fragebogen starten", "/de/discovery/"),
+        }
+        for locale, (suffix, _, _, path) in locales.items():
+            for slug in ("network-master-directory-2026", "network-complete-a-z-2026-showcase"):
+                name = f"{slug}{suffix}.html"
+                page.route(root + name, lambda route, *, file=ROOT / "app" / name:
+                           route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+            # This suite is offline: the public questionnaire is verified separately.
+            page.route(ORIGIN + path, lambda route, *, lang=locale: route.fulfill(
+                content_type="text/html; charset=utf-8",
+                body=f'<html lang="{lang}"><main><h1>Discovery fixture</h1></main></html>',
+            ))
+
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, heading, label, path) in locales.items():
+                with self.subTest(width=width, locale=locale):
+                    entry = root + f"network-master-directory-2026{suffix}.html"
+                    showcase = root + f"network-complete-a-z-2026-showcase{suffix}.html"
+                    self.assertEqual(page.goto(entry).status, 200)
+                    page.locator(f'main a[href="{showcase}"][hreflang="{locale}"]').press("Enter")
+                    expect(page).to_have_url(showcase)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.get_by_role("heading", level=2, name=heading, exact=True)).to_have_count(1)
+                    cta = page.locator("main").get_by_role("link", name=label, exact=True)
+                    expect(cta).to_have_count(1)
+                    expect(cta).to_have_attribute("href", ORIGIN + path)
+                    expect(cta).to_have_attribute("hreflang", locale)
+                    cta.focus()
+                    expect(cta).to_be_focused()
+                    expect(cta).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + path)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.get_by_role("heading", level=1)).to_have_text("Discovery fixture")
+
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
