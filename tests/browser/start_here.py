@@ -8785,6 +8785,53 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(root + showcase)
                         expect(page.locator("html")).to_have_attribute("lang", locale)
 
+    def test_october_showcase_opens_the_local_manufacturing_guides(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        template = Environment().from_string((ROOT / "_layouts/project_brief.html").read_text())
+        names = ("guide-ui", "finder_copy", "project_briefs", "work_cases",
+                 "project_map", "collection_index")
+        data = {name: json.loads((ROOT / "_data" / f"{name}.json").read_text(encoding="utf-8")) for name in names}
+        root = ORIGIN + GUIDE_ROOT
+        topics = ("predictive-maintenance-ai", "quality-vision-inspector", "production-schedule-ai")
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            showcase = f"app/network-october-2026-cross-showcase{suffix}.html"
+            guides = [f"brief/{code}/{topic}.html" for topic in topics]
+            page.route(root + showcase, lambda route, *, name=showcase: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for path in guides:
+                meta = yaml.safe_load((ROOT / path).read_text().split("---", 2)[1])
+                rendered = template.render(page=meta, site={"data": data})
+                page.route(root + path, lambda route, *, body=rendered: route.fulfill(
+                    body=body, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                page.set_viewport_size({"width": width, "height": height})
+                for path in guides:
+                    with self.subTest(locale=locale, width=width, guide=path):
+                        self.assertEqual(page.goto(root + showcase).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator('a[href*="october-2026-batch15.html"]')).to_have_count(0)
+                        expect(page.locator('a[href$="APPS_INDEX-BATCH-95.md"]')).to_have_attribute(
+                            "hreflang", "en")
+                        link = page.locator(f'main .card a[href="{GUIDE_ROOT}{path}"]')
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        link.focus()
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        with page.expect_navigation() as landed:
+                            page.keyboard.press("Enter")
+                        self.assertEqual(landed.value.status, 200)
+                        expect(page).to_have_url(root + path)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        title = data["project_briefs"]["items"][Path(path).stem]["titles"][code]
+                        expect(page.locator("main h1")).to_have_text(title)
+
     def test_october_showcase_opens_the_local_free_discovery(self):
         page = self.page
         for locale in LOCALES:
