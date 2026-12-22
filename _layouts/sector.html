@@ -15,7 +15,8 @@
 <link rel="canonical" href="{{ origin }}{{ guide.paths[code] }}">
 {% for c in locales %}<link rel="alternate" hreflang="{{ site.data.guide-ui[c].lang }}" href="{{ origin }}{{ guide.paths[c] }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ origin }}{{ guide.paths.en }}">
-<link rel="stylesheet" href="{{ base }}assets/network-guides.css">
+<link rel="stylesheet" href="{{ base }}assets/network-guides.css">{% if page.sector == 'energy' %}
+<script defer src="{{ base }}assets/preserve-field-guide-fragments-v2.js?v=energy-operating-hours"></script>{% endif %}
 </head>
 <body>
 <a class="skip" href="#content">{{ ui.skip | escape }}</a>
@@ -26,7 +27,7 @@
 <a href="{{ copy.catalog }}">{{ ui.catalog | escape }}</a>
 <a href="{{ copy.discovery }}">{{ ui.discovery | escape }}</a>
 </nav></div>
-<nav class="wrap languages" aria-label="{{ ui.languages | escape }}">
+<nav class="wrap languages"{% if page.sector == 'energy' %} data-field-guide-fragment="operating-hours"{% endif %} aria-label="{{ ui.languages | escape }}">
 {% for c in locales %}{% assign language = site.data.guide-ui[c] %}
 <a href="{{ base }}{{ guide.paths[c] }}" lang="{{ language.lang }}" hreflang="{{ language.lang }}"{% if code == c %} aria-current="page"{% endif %}>{{ language.name }}</a>
 {% endfor %}</nav></header>
