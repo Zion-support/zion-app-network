@@ -8775,6 +8775,33 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         expect(page.locator("h1")).to_contain_text(str((75, 74)[index]))
 
+    def test_october_showcase_opens_the_local_free_discovery(self):
+        page = self.page
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            filename = f"app/network-october-2026-cross-showcase{suffix}.html"
+            source = ORIGIN + GUIDE_ROOT + filename
+            target = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+            page.route(source, lambda route, *, path=ROOT / filename:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    button = page.locator('main a.cta.green[href*="/discovery/"]')
+                    expect(button).to_have_count(1)
+                    expect(button).to_have_attribute("href", target)
+                    expect(button).to_have_attribute("hreflang", locale)
+                    button.focus()
+                    expect(button).to_be_focused()
+                    expect(button).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#dq")).to_be_visible()
+
     def test_claims_showcase_links_to_the_documented_concept_in_the_same_language(self):
         import json
         from liquid import Environment
