@@ -9878,7 +9878,22 @@ class StartHereBrowserTests(unittest.TestCase):
                     directory_example = page.locator("[data-localization-directory]")
                     expect(directory_example).to_have_attribute("href", GUIDE_ROOT + directory)
                     discovery = page.locator("main .disc a.cta.green")
-                    expect(discovery).to_have_attribute("href", ORIGIN + "/discovery/")
+                    prefix = "" if locale == "pt-BR" else f"/{code}"
+                    expect(discovery).to_have_attribute("href", ORIGIN + prefix + "/discovery/#dq")
+                    expect(discovery).to_have_attribute("hreflang", locale)
+                    cards = page.locator("main .cards .card")
+                    expect(cards).to_have_count(6)
+                    for card in cards.all():
+                        expect(card.get_by_role("heading", level=3)).to_be_visible()
+                        expect(card.locator("p")).to_be_visible()
+                        expect(card.get_by_role("link")).to_have_count(0)
+                    expect(page.locator("a[href*='/multilingual-localization/']")).to_have_count(0)
+                    expect(page.locator("header [data-localization-scope]")).to_be_visible()
+                    directory_example.press("Enter")
+                    expect(page).to_have_url(root + directory)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    page.go_back()
+                    expect(page).to_have_url(root + guide)
                     # Tab from the Discovery link without opening the questionnaire.
                     discovery.press("Tab")
                     hub = page.locator("main .disc a.cta.alt")
