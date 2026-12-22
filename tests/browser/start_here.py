@@ -566,6 +566,49 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#partial-verification")).to_be_focused()
                 expect(page.locator("#partial-verification-title")).to_be_in_viewport()
 
+    def test_equipment_warranty_cost_opens_the_local_provisional_quote_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        labels = {
+            "en": "See how to keep a repair quote provisional until costs are confirmed",
+            "pt-BR": "Veja como manter a cotação do reparo provisória até confirmar os custos",
+            "es": "Vea cómo mantener provisional la cotización de la reparación hasta confirmar los costes",
+            "fr": "Voir comment garder le devis de réparation provisoire tant que les coûts ne sont pas confirmés",
+            "de": "So bleibt das Reparaturangebot vorläufig, bis die Kosten bestätigt sind",
+        }
+        for locale, (suffix, _) in LOCALES.items():
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            quote = f"field-quote-readiness-2026{suffix}.html"
+            for name in (equipment, quote):
+                page.route(root + name, lambda route, *, filename=name: route.fulfill(
+                    path=ROOT / filename, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + equipment + "#warranty-repair-cost-example").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#warranty-repair-cost-example")
+                    expect(example).to_be_focused()
+                    choices = example.get_by_role("link")
+                    expect(choices).to_have_count(2)
+                    compare = choices.nth(0)
+                    expect(compare).to_have_attribute("data-warranty-cost-example", "")
+                    expect(compare).to_have_attribute("hreflang", locale)
+                    provisional = choices.nth(1)
+                    expect(provisional).to_have_text(labels[locale])
+                    expect(provisional).to_have_attribute("href", quote + "#quote-cost-evidence-example")
+                    expect(provisional).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(compare).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(provisional).to_be_focused()
+                    expect(provisional).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote + "#quote-cost-evidence-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#quote-cost-evidence-example")).to_be_focused()
+                    expect(page.locator("#quote-cost-evidence-title")).to_be_in_viewport()
+
     def test_partial_field_verification_opens_local_written_rack_access_example(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
