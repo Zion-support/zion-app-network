@@ -1083,7 +1083,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 rendered = guides.render(model, locale, self.models)
                 block = rendered.split('id="field-resources"', 1)[1].split('</section>', 1)[0]
                 links = Page(block).find('a')
-                self.assertEqual(len(links), 7)
+                self.assertEqual(len(links), 8)
                 self.assertEqual(links[1]['href'], card['href'])
                 self.assertEqual(links[2], {'href': href, 'hreflang': lang})
                 self.assertEqual(links[3]['href'], sec['resources'][2]['href'])
@@ -1099,6 +1099,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(sum(a.get('id') == 'shift-qualification-example-title'
                                      for a in target.find('h3')), 1)
         self.assertEqual(len(labels), len(suffixes))
+
+    def test_field_onsite_testing_links_to_the_local_scanner_incident_handoff(self):
+        model = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                filename = f'field-service-completion-pack-2026{suffix}.html'
+                href = f'/zion-app-network/{filename}#scanner-incident-handoff'
+                primary = 'https://ziontechgroup.com/onsite-support-copilot/' + (locale + '/' if locale != 'en' else '')
+                for html in (guides.render(model, locale, self.models),
+                             (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                    section = html.split('id="field-resources"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(len(Page(section).find('article')), 6)
+                    cards = [part for part in section.split('</article>') if primary in part]
+                    self.assertEqual(len(cards), 1)
+                    links = Page(cards[0]).find('a')
+                    self.assertEqual([(a['href'], a.get('hreflang')) for a in links],
+                                     [(primary, lang), (href, lang)])
+                    self.assertEqual(section.count(href), 1)
+                target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                anchors = [s for s in target.find('section') if s.get('id') == 'scanner-incident-handoff']
+                self.assertEqual(len(anchors), 1)
+                self.assertEqual(anchors[0].get('tabindex'), '-1')
 
     def test_asset_return_records_expected_and_observed_serials_separately(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')

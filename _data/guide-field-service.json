@@ -212,7 +212,11 @@
               "name": "On-site testing",
               "description": "The indicator lit up, but the first scan failed. The second attempt worked.",
               "href": "https://ziontechgroup.com/onsite-support-copilot/",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026.html#scanner-incident-handoff",
+                "label": "Fictional example: 20 scans, 17 system confirmations"
+              }
             },
             {
               "name": "Service deadlines",
@@ -528,7 +532,11 @@
               "name": "Teste no local",
               "description": "O indicador acendeu, mas a primeira leitura falhou. Uma segunda tentativa funcionou.",
               "href": "https://ziontechgroup.com/onsite-support-copilot/pt/",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#scanner-incident-handoff",
+                "label": "Exemplo fictício: 20 leituras, 17 confirmações no sistema"
+              }
             },
             {
               "name": "Prazos de atendimento",
@@ -843,7 +851,11 @@
               "name": "Prueba en el sitio",
               "description": "El indicador se encendió, pero la primera lectura falló. El segundo intento funcionó.",
               "href": "https://ziontechgroup.com/onsite-support-copilot/es/",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#scanner-incident-handoff",
+                "label": "Ejemplo ficticio: 20 lecturas, 17 confirmaciones en el sistema"
+              }
             },
             {
               "name": "Plazos de servicio",
@@ -1158,7 +1170,11 @@
               "name": "Essai sur place",
               "description": "Le voyant s’est allumé mais la première lecture a échoué. La deuxième tentative a réussi.",
               "href": "https://ziontechgroup.com/onsite-support-copilot/fr/",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#scanner-incident-handoff",
+                "label": "Exemple fictif : 20 lectures, 17 confirmations dans le système"
+              }
             },
             {
               "name": "Délais de service",
@@ -1473,7 +1489,11 @@
               "name": "Vor Ort testen",
               "description": "Die Anzeige leuchtete, aber der erste Scan schlug fehl. Der zweite Versuch gelang.",
               "href": "https://ziontechgroup.com/onsite-support-copilot/de/",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#scanner-incident-handoff",
+                "label": "Fiktives Beispiel: 20 Scans, 17 Bestätigungen im System"
+              }
             },
             {
               "name": "Servicefristen prüfen",
