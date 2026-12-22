@@ -813,6 +813,53 @@ class StartHereBrowserTests(unittest.TestCase):
                         page.go_back()
                         expect(page).to_have_url(root + source)
 
+    def test_consolidation_guide_uses_localized_category_headings(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT + "app/"
+        texts = {
+            "en": ("Voice & Communications AI — Batch 98", "Growth, Sales & Marketing AI",
+                   "Education, Platform & Content AI"),
+            "pt-BR": ("IA para voz e comunicações — Lote 98", "IA para crescimento, vendas e marketing",
+                      "IA para educação, plataformas e conteúdo"),
+            "es": ("IA para voz y comunicaciones — Lote 98", "IA para crecimiento, ventas y marketing",
+                   "IA para educación, plataformas y contenidos"),
+            "fr": ("IA pour la voix et les communications — Lot 98",
+                   "IA pour la croissance, les ventes et le marketing",
+                   "IA pour l’éducation, les plateformes et les contenus"),
+            "de": ("KI für Sprache und Kommunikation — Batch 98", "KI für Wachstum, Vertrieb und Marketing",
+                   "KI für Bildung, Plattformen und Inhalte"),
+        }
+        routes = {}
+        for locale in LOCALES:
+            suffix = "" if locale == "en" else f"-{locale[:2]}"
+            entry = f"network-complete-a-z-2026-showcase{suffix}.html"
+            guide = f"network-consolidation-2026-showcase{suffix}.html"
+            routes[locale] = (entry, guide)
+            for path in (entry, guide):
+                page.route(root + path, lambda route, *, file=ROOT / "app" / path:
+                           route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (entry, guide) in routes.items():
+                with self.subTest(width=width, locale=locale):
+                    self.assertEqual(page.goto(root + entry).status, 200)
+                    link = page.locator(f'main a[href="{root + guide}"][hreflang="{locale}"]')
+                    expect(link).to_have_count(1)
+                    link.focus()
+                    expect(link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    for index, (headline, count) in enumerate(zip(texts[locale], (4, 6, 12))):
+                        expect(page.get_by_role("heading", level=2).nth(index)).to_have_text(headline)
+                        cards = page.locator("main h2 + ul").nth(index).get_by_role("link")
+                        expect(cards).to_have_count(count)
+                        cards.first.focus()
+                        expect(cards.first).to_be_focused()
+                        expect(cards.first).to_be_in_viewport()
+
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
