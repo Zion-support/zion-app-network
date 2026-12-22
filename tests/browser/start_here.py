@@ -759,6 +759,60 @@ class StartHereBrowserTests(unittest.TestCase):
                         page.go_back()
                         expect(page).to_have_url(showcase)
 
+    def test_a_to_z_secondary_resources_keep_the_directory_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        slugs = (
+            "consolidation", "vertical-suites", "ops-platform", "next-wave",
+            "people-process-trust", "growth-media-experience", "trusted-hiring-claims",
+        )
+        hub_labels = {
+            "en": "App Network Hub", "pt-BR": "Rede de apps", "es": "Red de apps",
+            "fr": "Réseau d’apps", "de": "App-Netzwerk",
+        }
+        routes = {}
+        for locale in LOCALES:
+            suffix = "" if locale == "en" else f"-{locale[:2]}"
+            entry = f"app/network-master-directory-2026{suffix}.html"
+            source = f"app/network-complete-a-z-2026-showcase{suffix}.html"
+            guides = [f"app/network-{slug}-2026-showcase{suffix}.html" for slug in slugs]
+            hub = f"home{suffix}.html" if suffix else ""
+            routes[locale] = (entry, source, guides, hub)
+            for path in (entry, source, *guides, hub):
+                page.route(root + path, lambda route, *, file=ROOT / (path or "index.html"):
+                           route.fulfill(path=file, content_type="text/html; charset=utf-8"))
+
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (entry, source, guides, hub) in routes.items():
+                self.assertEqual(page.goto(root + entry).status, 200)
+                page.locator(f'main a[href="{root + source}"][hreflang="{locale}"]').press("Enter")
+                expect(page).to_have_url(root + source)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                resources = page.locator("main h2 + ul").nth(1).get_by_role("link")
+                expect(resources).to_have_count(10)
+                expect(resources.nth(7)).to_have_attribute("href", root + entry)
+                expect(resources.nth(9)).to_have_attribute("href", ORIGIN + "/")
+                for index, path in (*enumerate(guides), (8, hub)):
+                    with self.subTest(width=width, locale=locale, resource=path or "app hub"):
+                        link = resources.nth(index)
+                        expect(link).to_have_attribute("href", root + path)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        if index == 8:
+                            expect(link).to_have_text(hub_labels[locale])
+                        else:
+                            expect(link).to_contain_text("2026")
+                        link.focus()
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + path)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", root + path)
+                        expect(page.get_by_role("heading", level=1)).to_have_count(1)
+                        page.go_back()
+                        expect(page).to_have_url(root + source)
+
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
