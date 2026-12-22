@@ -2477,7 +2477,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = filename + '#quote-cost-evidence-example'
                 self.assertEqual([a for a in Page(section).find('a') if a['href'] == href],
                                  [{'href': href, 'hreflang': lang}])
-                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                self.assertEqual([a for a in Page(source).find('a') if a['href'] == href], [
+                    {'href': href, 'hreflang': lang},
+                    {'href': href, 'hreflang': lang, 'data-warranty-provisional-quote': None},
+                ])
                 target = Page((ROOT / filename).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([tag for tag, attrs in target.tags
