@@ -1,6 +1,7 @@
 {
   "ui": {
     "en": {
+      "octoberManufacturingBack": "Back to manufacturing in the October Showcase",
       "guide": "Project guides",
       "scope": "This is a planning guide. Use a fictional example to assess the idea before requesting a demonstration.",
       "exercise": "Try this task",
@@ -14,6 +15,7 @@
       "pathTitle": "Steps in this case"
     },
     "pt": {
+      "octoberManufacturingBack": "Voltar à seção de manufatura na Vitrine de Outubro",
       "guide": "Guias de projetos",
       "scope": "Este guia ajuda a planejar um teste. Use dados fictícios para avaliar a ideia antes de pedir uma demonstração.",
       "exercise": "Experimente esta tarefa",
@@ -27,6 +29,7 @@
       "pathTitle": "Etapas deste roteiro"
     },
     "es": {
+      "octoberManufacturingBack": "Volver a la sección de fabricación de la Vitrina de Octubre",
       "guide": "Guías de proyectos",
       "scope": "Esta guía ayuda a planificar una prueba. Usa datos ficticios para evaluar la idea antes de pedir una demostración.",
       "exercise": "Prueba esta tarea",
@@ -40,6 +43,7 @@
       "pathTitle": "Pasos del caso"
     },
     "fr": {
+      "octoberManufacturingBack": "Revenir à la section Industrie de la Vitrine d’octobre",
       "guide": "Guides de projets",
       "scope": "Ce guide aide à préparer un essai. Évaluez l’idée avec des données fictives avant de demander une démonstration.",
       "exercise": "Exercice pratique",
@@ -53,6 +57,7 @@
       "pathTitle": "Étapes de ce parcours"
     },
     "de": {
+      "octoberManufacturingBack": "Zurück zum Bereich Fertigung in der Oktober-Showcase",
       "guide": "Projektleitfäden",
       "scope": "Dieser Leitfaden hilft bei der Testplanung. Prüfen Sie die Idee mit fiktiven Daten, bevor Sie eine Vorführung anfordern.",
       "exercise": "Aufgabe ausprobieren",
@@ -1282,6 +1287,7 @@
       "next": "quality-vision-inspector"
     },
     "quality-vision-inspector": {
+      "octoberManufacturingReturn": true,
       "titles": {
         "en": "Quality Vision Inspector",
         "pt": "Inspeção visual de qualidade",
@@ -1329,6 +1335,7 @@
       }
     },
     "predictive-maintenance-ai": {
+      "octoberManufacturingReturn": true,
       "titles": {
         "en": "Predictive Maintenance AI",
         "pt": "Manutenção preditiva",
@@ -1376,6 +1383,7 @@
       }
     },
     "production-schedule-ai": {
+      "octoberManufacturingReturn": true,
       "titles": {
         "en": "Production Schedule AI",
         "pt": "Programação da produção",
