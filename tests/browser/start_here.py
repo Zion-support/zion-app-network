@@ -5842,6 +5842,29 @@ class StartHereBrowserTests(unittest.TestCase):
                     rendered = layout.render(page=meta, site={"data": data})
                     page.route(root + path, lambda route, *, body=rendered: route.fulfill(
                         body=body, content_type="text/html; charset=utf-8"))
+                infrastructure = f"app-network-batch77-oct04{suffix}.html"
+                page.route(root + infrastructure, lambda route, *, path=infrastructure: route.fulfill(
+                    path=ROOT / path, content_type="text/html; charset=utf-8"))
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(width=width, height=height):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto(root + infrastructure + "#reliability")
+                        expect(page.locator("#reliability")).to_be_focused()
+                        old = page.locator(f'#reliability a[href="{GUIDE_ROOT}{entry}#restore"]')
+                        details = page.locator("#reliability a[data-recovery-data-gap]")
+                        expect(details).to_have_attribute("href", GUIDE_ROOT + brief + "#task-example")
+                        expect(details).to_have_attribute("hreflang", lang)
+                        self.assertTrue(page.evaluate(
+                            "() => document.documentElement.scrollWidth === document.documentElement.clientWidth"))
+                        old.focus()
+                        page.keyboard.press("Tab")
+                        expect(details).to_be_focused()
+                        expect(details).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + brief + "#task-example")
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator("#task-example")).to_be_focused()
+                page.set_viewport_size({"width": 390, "height": 640})
                 page.goto(root + entry + "#restore")
                 page.locator(f'#restore a[href^="{GUIDE_ROOT}{brief}"]').press("Enter")
                 expect(page.locator("html")).to_have_attribute("lang", lang)
