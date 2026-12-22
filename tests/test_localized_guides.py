@@ -398,9 +398,17 @@ class LocalizedGuideTests(unittest.TestCase):
         locales = {"en": ("", "en"), "pt-BR": ("-pt", "pt"), "es": ("-es", "es"),
                    "fr": ("-fr", "fr"), "de": ("-de", "de")}
         routes = {tag: f"{base}{stem}{pair[0]}.html" for tag, pair in locales.items()}
+        scope = {
+            "en": "Six checks for reviewing a website in five languages. This is a checklist, not a translation app.",
+            "pt-BR": "Seis verificações para revisar um site em cinco idiomas. Esta página é um checklist, não um aplicativo de tradução.",
+            "es": "Seis comprobaciones para revisar un sitio web en cinco idiomas. Esta página es una lista de verificación, no una aplicación de traducción.",
+            "fr": "Six contrôles pour vérifier un site en cinq langues. Cette page est une liste de vérification, pas une application de traduction.",
+            "de": "Sechs Prüfschritte für eine Website in fünf Sprachen. Diese Seite bietet eine Checkliste und ist keine Übersetzungs-App.",
+        }
         for tag, (suffix, directory) in locales.items():
             with self.subTest(locale=tag):
-                page = Page((ROOT / f"{stem}{suffix}.html").read_text())
+                html = (ROOT / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                page = Page(html)
                 self.assertEqual(page.find("html"), [{"lang": tag}])
                 self.assertEqual([a["href"] for a in page.find("link") if a["rel"] == "canonical"], [routes[tag]])
                 self.assertEqual({a["hreflang"]: a["href"] for a in page.find("link") if a["rel"] == "alternate"}, routes)
@@ -411,7 +419,16 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": f"/zion-app-network/directory-{directory}.html", "hreflang": tag,
                                    "data-localization-directory": None}])
                 self.assertIn(f"lang: {tag}", (ROOT / f"directory-{directory}.html").read_text().splitlines())
-                self.assertTrue(any(a["href"] == "https://ziontechgroup.com/discovery/" for a in page.find("a")))
+                prefix = "" if tag == "pt-BR" else f"/{directory}"
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta green"], [
+                    {"class": "cta green", "href": f"https://ziontechgroup.com{prefix}/discovery/#dq",
+                     "hreflang": tag},
+                ])
+                self.assertIn(f"<p data-localization-scope>{scope[tag]}</p>", html)
+                self.assertEqual(len(page.find("h3")), 6)
+                self.assertFalse(any("/multilingual-localization/" in a["href"] or
+                                     a["href"] == "https://github.com/Zion-support/zion-multilingual-localization"
+                                     for a in page.find("a")))
                 hub_file = "index.html" if tag == "en" else f"home-{directory}.html"
                 hub_url = base if tag == "en" else f"{base}{hub_file}"
                 self.assertEqual([a for a in page.find("a") if a.get("class") == "cta alt"], [
