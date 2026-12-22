@@ -7218,6 +7218,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a for a in Page(section).find("a") if a["href"] == href],
                                  [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
                 self.assertEqual(sum(a["href"] == href for a in guide.find("a")), 1)
+                links = Page(section).find("a")
+                index = [link["href"] for link in links].index(href)
+                detail = f"brief/{locale}/ai-backup-recovery.html"
+                self.assertEqual(links[index + 1], {
+                    "href": "/zion-app-network/" + detail + "#task-example",
+                    "hreflang": guides.UI[locale]["lang"],
+                    "data-recovery-data-gap": None,
+                })
+                self.assertEqual(sum("data-recovery-data-gap" in a for a in links), 1)
+                self.assertIn("project: ai-backup-recovery", (ROOT / detail).read_text(encoding="utf-8"))
                 self.assertTrue((ROOT / f"cases-{locale}.html").is_file())
                 self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', layout)
                 analytics_suffix = "" if locale == "en" else "-" + locale

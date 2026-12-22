@@ -124,7 +124,12 @@
               "name": "Check the missing records before closing",
               "description": "In the linked fictional case, the service restarts in 20 minutes, but 8 of 500 records are missing. Reconcile the records before claiming full recovery.",
               "href": "/zion-app-network/cases-en.html#restore",
-              "linkLabel": "Open the recovery drill"
+              "linkLabel": "Open the recovery drill",
+              "recoveryExample": {
+                "note": "In a second example, compare the outage duration with the gap between the last verified transaction and the outage.",
+                "href": "/zion-app-network/brief/en/ai-backup-recovery.html#task-example",
+                "label": "Compare downtime with the data gap"
+              }
             }
           ]
         }
@@ -270,7 +275,12 @@
               "name": "Confira os registros que faltam antes de encerrar",
               "description": "No caso fictício, o serviço volta em 20 minutos, mas faltam 8 de 500 registros. Reconcilie esses registros antes de declarar a recuperação completa.",
               "href": "/zion-app-network/cases-pt.html#restore",
-              "linkLabel": "Abrir o exercício de recuperação"
+              "linkLabel": "Abrir o exercício de recuperação",
+              "recoveryExample": {
+                "note": "Em um segundo exemplo, compare a duração da indisponibilidade com o intervalo entre a última transação verificada e a falha.",
+                "href": "/zion-app-network/brief/pt/ai-backup-recovery.html#task-example",
+                "label": "Comparar a indisponibilidade com a lacuna de dados"
+              }
             }
           ]
         }
@@ -416,7 +426,12 @@
               "name": "Comprueba los registros que faltan antes de cerrar",
               "description": "En el caso ficticio, el servicio vuelve en 20 minutos, pero faltan 8 de 500 registros. Concilia esos registros antes de declarar la recuperación completa.",
               "href": "/zion-app-network/cases-es.html#restore",
-              "linkLabel": "Abrir el ejercicio de recuperación"
+              "linkLabel": "Abrir el ejercicio de recuperación",
+              "recoveryExample": {
+                "note": "En un segundo ejemplo, compara la duración de la interrupción con el intervalo entre la última transacción verificada y el fallo.",
+                "href": "/zion-app-network/brief/es/ai-backup-recovery.html#task-example",
+                "label": "Comparar la interrupción con la pérdida de datos"
+              }
             }
           ]
         }
@@ -562,7 +577,12 @@
               "name": "Vérifier les enregistrements manquants avant de clôturer",
               "description": "Dans ce cas fictif, le service redémarre en 20 minutes, mais il manque 8 enregistrements sur 500. Rapprochez-les avant de déclarer la restauration complète.",
               "href": "/zion-app-network/cases-fr.html#restore",
-              "linkLabel": "Ouvrir l’exercice de restauration"
+              "linkLabel": "Ouvrir l’exercice de restauration",
+              "recoveryExample": {
+                "note": "Dans un deuxième exemple, comparez la durée de l’interruption à l’intervalle entre la dernière transaction vérifiée et la panne.",
+                "href": "/zion-app-network/brief/fr/ai-backup-recovery.html#task-example",
+                "label": "Comparer l’interruption à la période de données manquantes"
+              }
             }
           ]
         }
@@ -708,7 +728,12 @@
               "name": "Fehlende Datensätze vor dem Abschluss abgleichen",
               "description": "Im fiktiven Fall läuft der Dienst nach 20 Minuten wieder, aber 8 von 500 Datensätzen fehlen. Gleichen Sie diese ab, bevor Sie die Wiederherstellung als vollständig melden.",
               "href": "/zion-app-network/cases-de.html#restore",
-              "linkLabel": "Übung zur Wiederherstellung öffnen"
+              "linkLabel": "Übung zur Wiederherstellung öffnen",
+              "recoveryExample": {
+                "note": "Vergleichen Sie in einem zweiten Beispiel die Ausfallzeit mit der Zeitspanne zwischen der letzten bestätigten Transaktion und dem Ausfall.",
+                "href": "/zion-app-network/brief/de/ai-backup-recovery.html#task-example",
+                "label": "Ausfallzeit mit der Datenlücke vergleichen"
+              }
             }
           ]
         }
