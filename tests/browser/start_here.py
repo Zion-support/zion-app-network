@@ -7166,17 +7166,25 @@ class StartHereBrowserTests(unittest.TestCase):
                     code = locale[:2]
                     cases = f"cases-{code}.html"
                     guide = f"app/network-green-energy-education-showcase{suffix}.html"
+                    pilot = f"app-to-pilot-paths-2026{suffix}.html"
                     html = layout.render(page={"locale": code}, site=site)
                     page.route(root + cases, lambda route, *, body=html:
                                route.fulfill(body=body, content_type="text/html; charset=utf-8"))
                     page.route(root + guide, lambda route, *, path=ROOT / guide:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    page.route(root + pilot, lambda route, *, path=ROOT / pilot:
                                route.fulfill(path=path, content_type="text/html; charset=utf-8"))
                     self.assertEqual(page.goto(root + guide).status, 200)
                     page.locator('.guide-contents a[href="#education"]').press("Enter")
                     education = page.locator("#education")
                     expect(education).to_be_focused()
                     forward = education.locator(f'a[href="{GUIDE_ROOT}{cases}#training"]')
-                    education.locator('a[href*="/tutoring-session-analyzer/"]').press("Tab")
+                    tutoring = education.locator('a[href*="/tutoring-session-analyzer/"]')
+                    comparable = education.locator(f'a[href="{GUIDE_ROOT}{pilot}#pilot-case-mix"]')
+                    tutoring.press("Tab")
+                    expect(comparable).to_be_focused()
+                    expect(comparable).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
                     expect(forward).to_be_focused()
                     expect(forward).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Enter")
@@ -7193,6 +7201,13 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(education).to_be_focused()
                     expect(education.get_by_role("heading", level=2)).to_be_in_viewport()
+
+                    tutoring.press("Tab")
+                    expect(comparable).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + pilot + "#pilot-case-mix")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pilot-case-mix")).to_be_focused()
 
     def test_report_review_round_trips_to_the_representative_test_at_390px(self):
         import json
