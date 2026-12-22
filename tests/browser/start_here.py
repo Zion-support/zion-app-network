@@ -8774,6 +8774,16 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(root + filename)
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         expect(page.locator("h1")).to_contain_text(str((75, 74)[index]))
+                        return_link = page.locator("main a[data-october-showcase-return]")
+                        expect(return_link).to_have_count(1)
+                        expect(return_link).to_have_attribute("href", GUIDE_ROOT + showcase)
+                        expect(return_link).to_have_attribute("hreflang", locale)
+                        return_link.focus()
+                        expect(return_link).to_be_focused()
+                        expect(return_link).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + showcase)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
 
     def test_october_showcase_opens_the_local_free_discovery(self):
         page = self.page
