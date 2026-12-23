@@ -107,6 +107,54 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_sre_restoration_timing_round_trip_preserves_local_keyboard_focus(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            evidence = f"app-network-batch57-sept27{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            anchor = "tempos-do-incidente" if locale == "pt-BR" else "incident-timing"
+            for filename in (evidence, report):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    entry = root + evidence + "#incident-evidence"
+                    self.assertEqual(page.goto(entry).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    guide = page.locator("#incident-evidence")
+                    expect(guide).to_be_focused()
+                    actions = guide.get_by_role("link")
+                    expect(actions).to_have_count(12)
+                    timing = actions.nth(6)
+                    url = root + report + "#" + anchor
+                    expect(timing).to_have_attribute("href", url)
+                    expect(timing).to_have_attribute("hreflang", locale)
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(actions.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    heading = page.locator(f"h2#{anchor}")
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    example = page.locator(f'section[aria-labelledby="{anchor}"]')
+                    expect(example.locator("ol li")).to_have_count(3)
+                    next_links = example.get_by_role("link")
+                    expect(next_links).to_have_count(3)
+                    back = next_links.last
+                    expect(back).to_have_attribute("href", evidence + "#incident-evidence")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(next_links.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(entry)
+                    expect(guide).to_be_focused()
+
     def test_signed_report_correction_opens_the_local_evidence_request(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
