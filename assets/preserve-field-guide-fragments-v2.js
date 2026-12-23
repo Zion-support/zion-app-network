@@ -49,7 +49,7 @@
     'transcript-review': ['voice-appointments', 'voice-appointment-conflict'],
     services: ['operations'],
     documents: ['review-status'],
-    'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example'],
+    'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example', 'photo-restriction'],
     'controlled-change': ['incident-evidence'],
     'service-intake': ['field-resources'],
     'client-review': ['spare-readiness'],
