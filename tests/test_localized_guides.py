@@ -5702,6 +5702,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], language)
                 self.assertEqual([a.get('tabindex') for a in target.find('h2')
                                   if a.get('id') == 'signed-report-correction'], ['-1'])
+                report = (ROOT / destination).read_text(encoding='utf-8')
+                block = report.split('aria-labelledby="signed-report-correction"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(block).find('a'), [
+                    {'class': 'report-correction-request',
+                     'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': language},
+                    {'class': 'report-correction-signature-review',
+                     'href': f'app-network-batch80-oct05{suffix}.html#review-status', 'hreflang': language},
+                ])
+                self.assertEqual([a.get('tabindex') for a in Page(html).find('section')
+                                  if a.get('id') == 'review-status'], ['-1'])
         self.assertEqual(len(labels), len(guides.LOCALES))
 
     def test_form_builder_intake_links_to_the_local_rental_site_change_example(self):
