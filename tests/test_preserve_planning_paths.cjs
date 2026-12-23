@@ -101,6 +101,7 @@ const fieldGuideCases = [
   ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
   ['app-network-ai-voice-omnichannel-2026', 'transcript-review', '#support-handoff'],
   ['field-documentation-readiness', 'report-handoff-example', '#preparar'],
+  ['form-builder-planning-guide', 'request-to-completion', '#practice'],
   ['mining-sample-planning-guide', 'sample-coverage', '#practice'],
   ['app-network-batch78-oct04', 'people-planning', '#practice'],
   ['network-batch96-showcase', 'property-resources', '#practice'],
@@ -136,6 +137,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isSre = family === 'app-network-batch57-sept27';
       const isCalculatorPlanning = family === 'app-network-batch40-sept25';
       const isFieldDoc = family === 'field-documentation-readiness';
+      const isFormBuilder = family === 'form-builder-planning-guide';
       const isMining = family === 'mining-sample-planning-guide';
       const isPeopleEnergy = family === 'app-network-batch78-oct04';
       const isStorage = family === 'storage-maintenance-briefing-2026';
@@ -151,6 +153,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isGovTech ? 'preserve-field-guide-fragments-v2.js?v=govtech-review-sections'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
         : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-photo-example'
+        : isFormBuilder ? 'preserve-field-guide-fragments-v2.js?v=form-builder-starting-point'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-sections'
@@ -171,6 +174,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isGovTech ? ['services', 'operations']
         : isLegal ? ['documents', 'review-status']
         : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example', 'photo-restriction']
+        : isFormBuilder ? ['request-to-completion', 'starting-point', 'tray-fit', 'return-intake']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
         : isSre ? ['controlled-change', 'incident-evidence']
         : isGreenEducation ? ['education', 'pilot-decision']
@@ -245,6 +249,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isGovTech ? 'operations'
           : isLegal ? 'review-status'
           : isFieldDoc ? 'report-handoff-example'
+          : isFormBuilder ? 'starting-point'
           : isVoice ? 'transcript-review'
           : isSre ? 'incident-evidence'
           : isGreenEducation ? 'pilot-decision'

@@ -106,7 +106,7 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=property-resources"></script>'
     if guide['id'] == 'form-builder-planning':
         language_nav_attrs = ' data-field-guide-fragment="request-to-completion"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=form-builder-exercises"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=form-builder-starting-point"></script>'
     if guide['id'] == 'calculator-planning':
         language_nav_attrs = ' data-field-guide-fragment="planning-tools"'
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=calculator-planning-sections"></script>'
