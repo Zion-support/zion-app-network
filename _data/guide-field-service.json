@@ -66,7 +66,11 @@
               "description": "Fictional example: the customer asks for a reply by Tuesday at noon and suggests Thursday from 9 to 11 a.m. local time at the site. Record the two times separately and mark technician availability as pending until confirmed in writing.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html#prepare-quote",
               "language": "en",
-              "linkLabel": "Open the quote preparation section"
+              "linkLabel": "Open the quote preparation section",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026.html#quote-deadline-conflict-title",
+                "label": "Confirm the quotation deadline and time zone when documents disagree"
+              }
             },
             {
               "name": "Recheck the visit window when parts arrive late",
@@ -386,7 +390,11 @@
               "description": "Exemplo fictício: o cliente pede resposta até terça-feira ao meio-dia e sugere a visita na quinta-feira, das 9h às 11h no horário local do site. Registre os dois horários separadamente e mantenha a disponibilidade do técnico pendente até a confirmação por escrito.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#prepare-quote",
               "language": "pt",
-              "linkLabel": "Abrir a seção de preparação da cotação"
+              "linkLabel": "Abrir a seção de preparação da cotação",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-deadline-conflict-title",
+                "label": "Confirme o prazo da cotação e o fuso quando os documentos divergirem"
+              }
             },
             {
               "name": "Reavalie a janela da visita se a peça atrasar",
@@ -705,7 +713,11 @@
               "description": "Ejemplo ficticio: el cliente pide respuesta antes del mediodía del martes y propone la visita el jueves de 9 a 11 h, en horario local del sitio. Registre ambos horarios por separado y deje pendiente la disponibilidad del técnico hasta recibir confirmación por escrito.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html#prepare-quote",
               "language": "es",
-              "linkLabel": "Abrir la sección de preparación de la cotización"
+              "linkLabel": "Abrir la sección de preparación de la cotización",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-deadline-conflict-title",
+                "label": "Confirme el plazo de la cotización y la zona horaria si los documentos no coinciden"
+              }
             },
             {
               "name": "Revise el horario de la visita si el repuesto se retrasa",
@@ -1024,7 +1036,11 @@
               "description": "Exemple fictif : le client demande une réponse au plus tard mardi à midi et propose une intervention jeudi de 9 h à 11 h, heure locale du site. Consignez ces horaires séparément et laissez la disponibilité du technicien en attente de confirmation écrite.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html#prepare-quote",
               "language": "fr",
-              "linkLabel": "Ouvrir la section de préparation du devis"
+              "linkLabel": "Ouvrir la section de préparation du devis",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-deadline-conflict-title",
+                "label": "Confirmer la date limite du devis et le fuseau horaire si les documents se contredisent"
+              }
             },
             {
               "name": "Revoir le créneau si la pièce de rechange arrive en retard",
@@ -1343,7 +1359,11 @@
               "description": "Fiktives Beispiel: Der Kunde bittet bis Dienstagmittag um eine Antwort und schlägt für den Einsatz Donnerstag von 9 bis 11 Uhr Ortszeit am Standort vor. Erfassen Sie beide Zeiten getrennt. Die Verfügbarkeit des Technikers bleibt bis zur schriftlichen Bestätigung offen.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html#prepare-quote",
               "language": "de",
-              "linkLabel": "Abschnitt zur Angebotsvorbereitung öffnen"
+              "linkLabel": "Abschnitt zur Angebotsvorbereitung öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-deadline-conflict-title",
+                "label": "Angebotsfrist und Zeitzone bei widersprüchlichen Unterlagen klären"
+              }
             },
             {
               "name": "Einsatzfenster bei verspätetem Ersatzteil neu prüfen",

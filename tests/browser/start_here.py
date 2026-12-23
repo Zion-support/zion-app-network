@@ -8054,6 +8054,46 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(source)
                     expect(readiness).to_be_focused()
 
+    def test_field_intake_opens_local_conflicting_quote_deadline_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            field = f"app/network-field-service-showcase{suffix}.html"
+            quote = f"field-quote-readiness-2026{suffix}.html"
+            primary = root + f"datacenter-service-request-guide-2026{suffix}.html#prepare-quote"
+            anchor = "#quote-deadline-conflict-title"
+            for filename in (field, quote):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + field + "#service-intake").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    intake = page.locator("#service-intake")
+                    expect(intake).to_be_focused()
+                    cards = intake.get_by_role("article")
+                    expect(cards).to_have_count(6)
+                    actions = cards.nth(1).get_by_role("link")
+                    expect(actions).to_have_count(2)
+                    expect(actions.first).to_have_attribute("href", primary)
+                    new = actions.last
+                    expect(new).to_have_attribute("hreflang", locale)
+                    expect(new).to_have_attribute("href", GUIDE_ROOT + quote + anchor)
+                    page.keyboard.press("Tab")
+                    expect(cards.first.get_by_role("link")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(new).to_be_focused()
+                    expect(new).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+
     def test_part_identification_example_preserves_locale_and_opens_spare_readiness(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
