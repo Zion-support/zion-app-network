@@ -230,7 +230,7 @@
             },
             {
               "name": "Team hours",
-              "description": "One person was on site from 09:00 to 10:30. A second person provided remote support from 09:30 to 09:50.",
+              "description": "One person was on site from 09:00 to 10:30. A second person provided remote support from 09:30 to 09:50. The visit lasted 90 minutes. The two records total 110 person-minutes, with 20 minutes of overlap. This is not automatically billable time: confirm the agreed scope and billing terms in writing.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/",
               "language": "en"
             }
@@ -554,7 +554,7 @@
             },
             {
               "name": "Horas da equipe",
-              "description": "Uma pessoa ficou no local das 09h às 10h30. Outra prestou apoio remoto das 09h30 às 09h50.",
+              "description": "Uma pessoa ficou no local das 09h às 10h30. Outra prestou apoio remoto das 09h30 às 09h50. A visita durou 90 minutos. Os dois registros somam 110 minutos-pessoa, com 20 minutos simultâneos. Isso não define o tempo faturável: confirme por escrito o escopo e as condições de cobrança acordados.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/pt/",
               "language": "pt"
             }
@@ -877,7 +877,7 @@
             },
             {
               "name": "Horas del equipo",
-              "description": "Una persona estuvo en el centro de 09:00 a 10:30. Otra prestó apoyo remoto de 09:30 a 09:50.",
+              "description": "Una persona estuvo en el centro de 09:00 a 10:30. Otra prestó apoyo remoto de 09:30 a 09:50. La visita duró 90 minutos. Los dos registros suman 110 minutos-persona, con 20 minutos simultáneos. Esto no determina el tiempo facturable: confirme por escrito el alcance y las condiciones de facturación acordados.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/es/",
               "language": "es"
             }
@@ -1200,7 +1200,7 @@
             },
             {
               "name": "Temps de l’équipe",
-              "description": "Une personne est sur place de 9 h à 10 h 30. Une autre intervient à distance de 9 h 30 à 9 h 50.",
+              "description": "Une personne est sur place de 9 h à 10 h 30. Une autre intervient à distance de 9 h 30 à 9 h 50. La visite a duré 90 minutes. Les deux relevés totalisent 110 minutes-personnes, dont 20 minutes simultanées. Cela ne définit pas le temps facturable : confirmez par écrit le périmètre et les conditions de facturation convenus.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/fr/",
               "language": "fr"
             }
@@ -1523,7 +1523,7 @@
             },
             {
               "name": "Teamstunden prüfen",
-              "description": "Eine Person war von 09:00 bis 10:30 Uhr vor Ort. Eine zweite unterstützte von 09:30 bis 09:50 Uhr aus der Ferne.",
+              "description": "Eine Person war von 09:00 bis 10:30 Uhr vor Ort. Eine zweite unterstützte von 09:30 bis 09:50 Uhr aus der Ferne. Der Einsatz dauerte 90 Minuten. Beide Zeitnachweise ergeben zusammen 110 Personenminuten, davon 20 Minuten zeitgleich. Daraus ergibt sich noch keine abrechenbare Zeit: Bestätigen Sie den vereinbarten Leistungsumfang und die Abrechnungsbedingungen schriftlich.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/de/",
               "language": "de"
             }

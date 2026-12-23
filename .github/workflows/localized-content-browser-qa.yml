@@ -1,0 +1,40 @@
+name: Localized guide content browser QA
+"on":
+  pull_request:
+    paths:
+      - 'app-network-batch80-oct05*.html'
+      - 'app-network-batch75-oct04*.html'
+      - 'app/network-field-service-showcase*.html'
+      - '_data/guide-legal-ops.json'
+      - '_data/guide-field-service.json'
+      - 'assets/network-guides.css'
+      - 'tests/browser/localized_content_interlinks.py'
+      - '.github/workflows/localized-content-browser-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app-network-batch80-oct05*.html'
+      - 'app-network-batch75-oct04*.html'
+      - 'app/network-field-service-showcase*.html'
+      - '_data/guide-legal-ops.json'
+      - '_data/guide-field-service.json'
+      - 'assets/network-guides.css'
+      - 'tests/browser/localized_content_interlinks.py'
+      - '.github/workflows/localized-content-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  content-keyboard-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install Playwright and Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/content-browser-qa"
+          "$RUNNER_TEMP/content-browser-qa/bin/python" -m pip install playwright==1.62.0
+          "$RUNNER_TEMP/content-browser-qa/bin/python" -m playwright install --with-deps chromium
+      - name: Verify localized content and keyboard navigation
+        run: '"$RUNNER_TEMP/content-browser-qa/bin/python" tests/browser/localized_content_interlinks.py'
