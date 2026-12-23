@@ -293,10 +293,20 @@
               "language": "en"
             },
             {
+              "name": "Current pilot planning",
+              "description": "The current planning guide explains how to set acceptance criteria and a stop rule before testing a resource.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example",
+              "language": "en",
+              "linkLabel": "Open the current pilot acceptance example",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Earlier app-network article",
-              "description": "Read the earlier network article as historical context; counts and capabilities require current verification.",
+              "description": "The earlier English app-network article was unavailable when checked on 23 December 2026; its address is retained for historical reference.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Historical article URL (unavailable at last check)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Zion homepage",
@@ -617,10 +627,20 @@
               "language": "en"
             },
             {
+              "name": "Planejamento atual do piloto",
+              "description": "O guia atual explica como definir critérios de aceitação e uma regra de interrupção antes de testar um recurso.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example",
+              "language": "pt",
+              "linkLabel": "Abra o exemplo atual de aceitação do piloto",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Artigo anterior sobre a rede de apps",
-              "description": "Leia o artigo anterior como contexto histórico; contagens e capacidades precisam de verificação atual.",
+              "description": "O artigo anterior da rede de apps, em inglês, estava indisponível na verificação de 23 de dezembro de 2026; o endereço foi mantido como referência histórica.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Endereço do artigo histórico (indisponível na última verificação)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Página inicial da Zion",
@@ -940,10 +960,20 @@
               "language": "en"
             },
             {
+              "name": "Planificación actual del piloto",
+              "description": "La guía actual explica cómo definir criterios de aceptación y una regla de detención antes de probar un recurso.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example",
+              "language": "es",
+              "linkLabel": "Abra el ejemplo actual de aceptación del piloto",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Artículo anterior sobre la red de apps",
-              "description": "Lea el artículo anterior como contexto histórico; las cifras y capacidades requieren verificación actual.",
+              "description": "El artículo anterior de la red de apps, en inglés, no estaba disponible en la comprobación del 23 de diciembre de 2026; se conserva su dirección como referencia histórica.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Dirección del artículo histórico (no disponible en la última comprobación)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Página inicial de Zion",
@@ -1263,10 +1293,20 @@
               "language": "en"
             },
             {
+              "name": "Planification actuelle du pilote",
+              "description": "Le guide actuel explique comment définir les critères d’acceptation et une règle d’arrêt avant de tester une ressource.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple actuel d’acceptation du pilote",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Ancien article sur le réseau d’apps",
-              "description": "Lisez l’ancien article comme contexte historique ; les chiffres et capacités demandent une vérification actuelle.",
+              "description": "L’ancien article en anglais sur le réseau d’apps était indisponible lors de la vérification du 23 décembre 2026 ; son adresse est conservée à titre de référence historique.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Adresse de l’article historique (indisponible lors de la dernière vérification)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Accueil de Zion",
@@ -1586,10 +1626,20 @@
               "language": "en"
             },
             {
+              "name": "Aktuelle Pilotplanung",
+              "description": "Der aktuelle Leitfaden erklärt, wie Akzeptanzkriterien und eine Abbruchregel vor dem Test einer Ressource festgelegt werden.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example",
+              "language": "de",
+              "linkLabel": "Aktuelles Beispiel für die Pilotabnahme öffnen",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Früherer Artikel zum App-Netzwerk",
-              "description": "Lesen Sie den früheren Artikel als historischen Kontext; Zahlen und Funktionen benötigen eine aktuelle Prüfung.",
+              "description": "Der frühere englische Artikel zum App-Netzwerk war bei der Prüfung am 23. Dezember 2026 nicht verfügbar; seine Adresse bleibt als historische Referenz erhalten.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Adresse des historischen Artikels (bei letzter Prüfung nicht verfügbar)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Zion-Startseite",
