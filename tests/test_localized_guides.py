@@ -838,6 +838,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = f"-{locale}"
                 guide_suffix = {"en": "", "pt": "-pt-br"}.get(locale, suffix)
                 prefix = f"/{locale}" if locale != "en" else ""
+                review = f"app-network-operations-evidence-checklist-2026{guide_suffix}.html"
+                acceptance_link = {"href": f"/zion-app-network/{review}#acceptance-pending-example",
+                                   "hreflang": lang}
                 self.assertEqual(parsed.find("a"), [
                     {"href": prefix + "/logistics-ai-suite/", "hreflang": lang},
                     {"href": f"/zion-app-network/asset-return-verification-guide{guide_suffix}.html#split-custody",
@@ -845,10 +848,15 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-app-network/form-builder-planning-guide{guide_suffix}.html", "hreflang": lang},
                     {"href": f"/zion-app-network/field-documentation-readiness{guide_suffix}.html#pedido-titulo",
                      "hreflang": lang},
+                    acceptance_link,
                     {"href": f"/zion-app-network/practice/field{suffix}.html#batch74-oct04", "hreflang": lang},
                     {"href": f"/zion-app-network/catalog-navigation{guide_suffix}.html#resource-path-{locale}",
                      "hreflang": lang},
                 ])
+                acceptance = Page((ROOT / review).read_text(encoding="utf-8"))
+                self.assertEqual(acceptance.find("html")[0]["lang"], lang)
+                self.assertEqual([h.get("tabindex") for h in acceptance.find("h3")
+                                  if h.get("id") == "acceptance-pending-example"], ["-1"])
                 returned = Page((ROOT / f"asset-return-verification-guide{guide_suffix}.html").read_text(encoding="utf-8"))
                 self.assertEqual(returned.find("html")[0]["lang"], lang)
                 self.assertEqual([section.get("tabindex") for section in returned.find("section")

@@ -95,10 +95,16 @@
               "href": "/zion-app-network/form-builder-planning-guide.html",
               "language": "en",
               "linkLabel": "Open the form planning guide",
-              "relatedLink": {
-                "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
-                "label": "Adapt the written evidence request template"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+                  "label": "Adapt the written evidence request template"
+                },
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#acceptance-pending-example",
+                  "label": "See how to record a passed test while customer acceptance is pending"
+                }
+              ]
             },
             {
               "name": "Practice assigning ownership",
@@ -232,10 +238,16 @@
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html",
               "language": "pt",
               "linkLabel": "Abra o guia de planejamento do formulário",
-              "relatedLink": {
-                "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
-                "label": "Adapte o modelo de pedido escrito de evidência"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+                  "label": "Adapte o modelo de pedido escrito de evidência"
+                },
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#acceptance-pending-example",
+                  "label": "Veja como registrar um teste bem-sucedido quando o aceite do cliente ainda está pendente"
+                }
+              ]
             },
             {
               "name": "Pratique a definição de responsável",
@@ -369,10 +381,16 @@
               "href": "/zion-app-network/form-builder-planning-guide-es.html",
               "language": "es",
               "linkLabel": "Abra la guía de planificación del formulario",
-              "relatedLink": {
-                "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
-                "label": "Adapte el modelo de solicitud escrita de evidencias"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+                  "label": "Adapte el modelo de solicitud escrita de evidencias"
+                },
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#acceptance-pending-example",
+                  "label": "Vea cómo registrar una prueba superada cuando la aceptación del cliente sigue pendiente"
+                }
+              ]
             },
             {
               "name": "Practique la asignación de responsabilidad",
@@ -506,10 +524,16 @@
               "href": "/zion-app-network/form-builder-planning-guide-fr.html",
               "language": "fr",
               "linkLabel": "Ouvrir le guide de préparation du formulaire",
-              "relatedLink": {
-                "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
-                "label": "Adapter le modèle de demande écrite de justificatif"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+                  "label": "Adapter le modèle de demande écrite de justificatif"
+                },
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#acceptance-pending-example",
+                  "label": "Voir comment consigner un test réussi lorsque l’acceptation du client reste en attente"
+                }
+              ]
             },
             {
               "name": "Entraînez-vous à désigner un responsable",
@@ -643,10 +667,16 @@
               "href": "/zion-app-network/form-builder-planning-guide-de.html",
               "language": "de",
               "linkLabel": "Leitfaden zur Formularplanung öffnen",
-              "relatedLink": {
-                "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
-                "label": "Vorlage für die schriftliche Nachweisanfrage anpassen"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+                  "label": "Vorlage für die schriftliche Nachweisanfrage anpassen"
+                },
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#acceptance-pending-example",
+                  "label": "So dokumentieren Sie einen bestandenen Test bei ausstehender Kundenabnahme"
+                }
+              ]
             },
             {
               "name": "Zuständigkeit zuweisen üben",
