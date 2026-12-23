@@ -525,10 +525,17 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 request_href = guide_name + "#pedido-titulo"
                 expected = f'<a href="{request_href}" hreflang="{lang}">{labels[lang]}</a>'
                 self.assertEqual(path.count(expected), 1)
+                partial_request = {"data-partial-verification-request": None,
+                                   "href": request_href, "hreflang": lang}
                 self.assertEqual([a for a in report.link_attributes if a.get("href") == request_href], [
                     {"class": "report-correction-request", "href": request_href, "hreflang": lang},
+                    partial_request,
                     {"href": request_href, "hreflang": lang},
                 ])
+                partial = Tags()
+                partial.feed(source.split('id="partial-verification"', 1)[1].split("</section>", 1)[0])
+                self.assertEqual([a for a in partial.link_attributes if a.get("href") == request_href],
+                                 [partial_request])
                 explore = Tags()
                 explore.feed(path)
                 self.assertEqual(explore.links.count(request_href), 1)
@@ -659,23 +666,25 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(request.html_lang, lang)
                 self.assertEqual(request.ids.count("define-request"), 1)
                 destinations = {
-                    "prepare-quote": BASE + handoff_name + "#rack-readiness-title",
-                    "rescheduled-installation": "/zion-app-network/" + handoff_name + "#rack-readiness-title",
-                    "review-handoff": BASE + handoff_name + "#checklist-title",
+                    "prepare-quote": [BASE + handoff_name + "#rack-readiness-title"],
+                    "rescheduled-installation": ["/zion-app-network/" + handoff_name + "#rack-readiness-title"],
+                    "review-handoff": ["/zion-app-network/" + handoff_name + "#scope-change-title",
+                                       BASE + handoff_name + "#checklist-title"],
                 }
                 reciprocal = [href for href in request.links
                               if "field-visit-handoff-2026" in href]
-                self.assertEqual(reciprocal, list(destinations.values()))
+                self.assertEqual(reciprocal, [href for links in destinations.values() for href in links])
                 for section_id, anchored in destinations.items():
                     self.assertEqual(request.ids.count(section_id), 1)
-                    self.assertEqual(handoff.ids.count(anchored.split("#", 1)[1]), 1)
+                    for href in anchored:
+                        self.assertEqual(handoff.ids.count(href.split("#", 1)[1]), 1)
                     section = request_source.split(f'id="{section_id}"', 1)[1].split("</section>", 1)[0]
                     scoped = Tags()
                     scoped.feed(section)
-                    self.assertEqual([href for href in scoped.links if "field-visit-handoff-2026" in href],
-                                     [anchored])
-                    self.assertEqual([attrs["hreflang"] for attrs in scoped.link_attributes
-                                      if attrs.get("href") == anchored], [lang])
+                    self.assertEqual([(attrs["href"], attrs.get("hreflang"))
+                                      for attrs in scoped.link_attributes
+                                      if "field-visit-handoff-2026" in attrs.get("href", "")],
+                                     [(href, lang) for href in anchored])
                 self.assertEqual(handoff.ids.count("checklist-title"), 1)
 
 
