@@ -140,15 +140,22 @@ class LocalizedGuideTests(unittest.TestCase):
                                    for prefix in ('id="report"', 'class="card" id="partial-verification"')]
                 self.assertIn({'href': '#partial-verification'}, Page(report).find('a'))
                 handoff = f'field-visit-handoff-2026{suffix}.html'
+                request = f'field-documentation-readiness{suffix}.html'
                 self.assertEqual(Page(example).find('a'), [
                     {'href': '#report'},
                     {'href': f'{handoff}#rack-access-evidence', 'hreflang': locale,
                      'data-partial-verification-access': None},
+                    {'href': f'{request}#pedido-titulo', 'hreflang': locale,
+                     'data-partial-verification-request': None},
                 ])
                 handoff_page = Page((ROOT / handoff).read_text(encoding='utf-8'))
                 self.assertEqual(handoff_page.find('html')[0]['lang'], locale)
                 self.assertEqual([section.get('tabindex') for section in handoff_page.find('section')
                                   if section.get('id') == 'rack-access-evidence'], ['-1'])
+                destination = Page((ROOT / request).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], locale)
+                self.assertEqual([a.get('tabindex') for a in destination.find('h2')
+                                  if a.get('id') == 'pedido-titulo'], ['-1'])
                 self.assertEqual(len(Page(example).find('li')), 3)
                 self.assertIn('tabindex="-1" aria-labelledby="partial-verification-title"', example)
                 self.assertIn('preserve-field-guide-fragments-v2.js?v=completion-departure', source)
