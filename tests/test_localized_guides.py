@@ -6170,7 +6170,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn(fragment, ids)
                     if model['id'] == 'field-service':
                         self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'},
-                                         {'service-intake', 'field-resources'})
+                                         {'service-intake', 'service-workflow', 'field-resources'})
                     if model['id'] == 'q4-showcase':
                         sections = {'property', 'education', 'energy', 'space', 'platform', 'governance'}
                         self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'}, sections)
