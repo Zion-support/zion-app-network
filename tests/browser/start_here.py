@@ -4597,7 +4597,20 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(root + field + "#photo-restriction")
                     expect(page.locator("html")).to_have_attribute("lang", lang)
-                    expect(page.locator("#photo-restriction")).to_be_focused()
+                    photo = page.locator("#photo-restriction")
+                    expect(photo).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(photo.locator(".photo-restriction-report")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = photo.locator(".photo-restriction-storage")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("hreflang", lang)
+                    expect(back).to_have_attribute("href", storage + "#execution-evidence")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#execution-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(section).to_be_focused()
 
     def test_storage_review_opens_the_local_pending_acceptance_case_at_390px(self):
         page = self.page
