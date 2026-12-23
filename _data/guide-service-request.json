@@ -227,6 +227,14 @@
               "href": "https://ziontechgroup.com/zion-app-network/cases-en.html#dispatch",
               "linkLabel": "Open the urgent-request triage example",
               "language": "en"
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Fictional example: same price, different site on the purchase order",
+              "description": "The client approved the visit at Site A in writing. The purchase order (PO) lists Site B for the same amount. Record the mismatch and do not book or dispatch. Ask the client to confirm the site, scope and price in writing and provide a matching PO. Wait for Zion’s separate operational release before scheduling.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#late-po-window-example",
+              "linkLabel": "If the provisional hold expired, check what to reconfirm",
+              "language": "en"
             }
           ],
           "table": {
@@ -492,6 +500,14 @@
               "description": "Se uma solicitação urgente não informar o endereço do local, registre-a como pendente e peça o endereço. A triagem não autoriza a visita: não agende sem aprovação por escrito, ordem de compra correspondente e liberação operacional.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-pt.html#dispatch",
               "linkLabel": "Abrir o exemplo de triagem de solicitação urgente",
+              "language": "pt"
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Exemplo fictício: mesmo valor, outro local no pedido de compra",
+              "description": "O cliente aprovou por escrito a visita no Local A. O pedido de compra (PO) indica o Local B, pelo mesmo valor. Registre a divergência e mantenha a visita sem agendamento nem envio de técnico. Peça ao cliente confirmação por escrito do local, escopo e preço e o PO correspondente. Aguarde a liberação operacional separada da Zion antes de agendar.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#late-po-window-example",
+              "linkLabel": "Se a reserva provisória venceu, veja o que precisa reconfirmar",
               "language": "pt"
             }
           ],
@@ -763,6 +779,14 @@
               "href": "https://ziontechgroup.com/zion-app-network/cases-es.html#dispatch",
               "linkLabel": "Abrir el ejemplo de clasificación de una solicitud urgente",
               "language": "es"
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Ejemplo ficticio: mismo importe, otro sitio en la orden de compra",
+              "description": "El cliente aprobó por escrito la visita en el Sitio A. La orden de compra (PO) indica el Sitio B por el mismo importe. Registre la discrepancia y no reserve ni envíe personal. Pida al cliente confirmar por escrito el sitio, el alcance y el precio y emitir la orden correspondiente. Espere la autorización operativa separada de Zion antes de programar.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#late-po-window-example",
+              "linkLabel": "Si venció la reserva provisional, revise qué debe reconfirmar",
+              "language": "es"
             }
           ],
           "table": {
@@ -1029,6 +1053,14 @@
               "href": "https://ziontechgroup.com/zion-app-network/cases-fr.html#dispatch",
               "linkLabel": "Ouvrir l’exemple de tri d’une demande urgente",
               "language": "fr"
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Exemple fictif : même montant, autre site sur le bon de commande",
+              "description": "Le client a accepté par écrit l’intervention sur le site A. Le bon de commande (PO) indique le site B pour le même montant. Consignez l’écart et ne réservez ni ne dépêchez de technicien. Demandez au client de confirmer par écrit le site, le périmètre et le prix, puis de fournir le bon correspondant. Attendez le feu vert opérationnel distinct de Zion avant de planifier.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#late-po-window-example",
+              "linkLabel": "Si la réservation provisoire a expiré, vérifiez les points à reconfirmer",
+              "language": "fr"
             }
           ],
           "table": {
@@ -1294,6 +1326,14 @@
               "description": "Fehlt die Einsatzadresse in einer dringenden Anfrage, bleibt sie offen. Fragen Sie nach dem Einsatzort. Die Erfassung ist keine Freigabe: Planen Sie erst nach schriftlicher Zustimmung, passender Bestellung und betrieblicher Freigabe.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-de.html#dispatch",
               "linkLabel": "Beispiel zur Einordnung einer dringenden Anfrage öffnen",
+              "language": "de"
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Fiktives Beispiel: gleicher Betrag, anderer Standort in der Bestellung",
+              "description": "Der Kunde hat den Einsatz an Standort A schriftlich genehmigt. Die Bestellung (PO) nennt bei gleichem Betrag Standort B. Halten Sie die Abweichung fest und buchen oder entsenden Sie niemanden. Bitten Sie den Kunden um eine schriftliche Bestätigung von Standort, Umfang und Preis sowie um die passende Bestellung. Warten Sie vor der Terminplanung auf die separate betriebliche Freigabe durch Zion.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#late-po-window-example",
+              "linkLabel": "Wenn die vorläufige Reservierung abgelaufen ist: prüfen, was neu zu bestätigen ist",
               "language": "de"
             }
           ],
