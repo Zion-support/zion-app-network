@@ -3220,7 +3220,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = f"field-service-completion-pack-2026{suffix}.html"
                 guide = (ROOT / source).read_text(encoding="utf-8")
                 report = (ROOT / target).read_text(encoding="utf-8")
-                for page, ident in ((guide, "photo-restriction"), (report, "report")):
+                storage = f"storage-maintenance-briefing-2026{suffix}.html"
+                storage_page = (ROOT / storage).read_text(encoding="utf-8")
+                for page, ident in ((guide, "photo-restriction"), (report, "report"),
+                                    (storage_page, "execution-evidence")):
                     parsed = Page(page)
                     self.assertEqual(parsed.find("html")[0]["lang"], lang)
                     self.assertEqual([a.get("tabindex") for a in parsed.find("section")
@@ -3228,7 +3231,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 block = guide.split('id="photo-restriction"', 1)[1].split("</section>", 1)[0]
                 self.assertIn("P-04", block)
                 self.assertEqual(Page(block).find("a"), [
-                    {"class": "photo-restriction-report", "href": target + "#report", "hreflang": lang}
+                    {"class": "photo-restriction-report", "href": target + "#report", "hreflang": lang},
+                    {"class": "photo-restriction-storage", "href": storage + "#execution-evidence",
+                     "hreflang": lang}
                 ])
                 report_block = report.split('id="report"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual([a for a in Page(report_block).find("a")
