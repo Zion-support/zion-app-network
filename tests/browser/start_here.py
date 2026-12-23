@@ -2653,6 +2653,45 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#scope-change-title")).to_be_focused()
 
+    def test_po_site_mismatch_opens_late_purchase_order_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            review = f"datacenter-service-request-guide-2026{suffix}.html"
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            for filename in (review, checklist):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + review + "#review-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    handoff = page.locator("#review-handoff")
+                    expect(handoff).to_be_focused()
+                    expect(handoff.locator("tbody tr")).to_have_count(2)
+                    choices = handoff.get_by_role("link")
+                    expect(choices).to_have_count(7)
+                    expect(choices.nth(5)).to_have_attribute(
+                        "href", root + f"cases-{locale[:2]}.html#dispatch")
+                    sample = handoff.locator("#po-site-mismatch-example")
+                    expect(sample).to_have_attribute("tabindex", "-1")
+                    link = sample.get_by_role("link")
+                    anchor = "#late-po-window-example"
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + checklist + anchor)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + checklist + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+
     def test_visit_quote_extra_time_opens_local_calculator_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

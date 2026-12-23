@@ -765,13 +765,13 @@ class LocalizedGuideTests(unittest.TestCase):
                                    "aria-labelledby": "review-handoff-title"}])
                 source = html.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
                 self.assertIn(guides.comparison_table(table), source)
-                self.assertEqual(len(Page(source).find("article")), 4)
+                self.assertEqual(len(Page(source).find("article")), 5)
                 href = f"{guides.ORIGIN}/zion-app-network/cases-{locale}.html#dispatch"
                 self.assertEqual([a for a in Page(source).find("a") if a["href"].endswith("#dispatch")],
                                  [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
                 self.assertEqual([a["href"] for a in page.find("a")].count(href), 1)
-                self.assertEqual(model["resources"][-1]["href"], href)
-                self.assertTrue(model["resources"][-1]["linkLabel"].strip())
+                self.assertEqual(model["resources"][-2]["href"], href)
+                self.assertTrue(model["resources"][-2]["linkLabel"].strip())
                 self.assertIn('href="#review-handoff"', html)
                 suffix = "-pt-br" if locale == "pt" else "" if locale == "en" else f"-{locale}"
                 filename = f"field-visit-handoff-2026{suffix}.html"
@@ -808,6 +808,45 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.count('id="controlled-change" tabindex="-1"'), 1)
                 self.assertIn("CH-07", target.split('id="controlled-change"', 1)[1].split("</section>", 1)[0])
 
+
+    def test_service_request_separates_po_site_mismatch_from_written_release(self):
+        guide = next(model for model in self.models if model["id"] == "service-request")
+        cases = {
+            "en": ("If the provisional hold expired, check what to reconfirm", "Site A", "Site B", "matching PO"),
+            "pt": ("Se a reserva provisória venceu, veja o que precisa reconfirmar", "Local A", "Local B", "PO correspondente"),
+            "es": ("Si venció la reserva provisional, revise qué debe reconfirmar", "Sitio A", "Sitio B", "orden correspondiente"),
+            "fr": ("Si la réservation provisoire a expiré, vérifiez les points à reconfirmer", "site A", "site B", "bon correspondant"),
+            "de": ("Wenn die vorläufige Reservierung abgelaufen ist: prüfen, was neu zu bestätigen ist", "Standort A", "Standort B", "passende Bestellung"),
+        }
+        for locale, terms in cases.items():
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                lang = guides.UI[locale]["lang"]
+                review = next(s for s in guide["locales"][locale]["sections"] if s["id"] == "review-handoff")
+                card = review["resources"][-1]
+                self.assertEqual(card["anchorId"], "po-site-mismatch-example")
+                self.assertEqual(card["language"], locale)
+                for term in terms:
+                    self.assertIn(term, card["description"])
+                output = guides.render(guide, locale, self.models)
+                self.assertEqual(output, (ROOT / guides.local_path(guide, locale)).read_text(encoding="utf-8"))
+                section = output.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(Page(section).find("article")[-1], {
+                    "class": "card", "id": "po-site-mismatch-example", "tabindex": "-1",
+                    "aria-labelledby": "po-site-mismatch-example-title",
+                })
+                anchor = "late-po-window-example"
+                related = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                href = f"/zion-app-network/{related}#{anchor}"
+                sample = section.split('id="po-site-mismatch-example"', 1)[1].split("</article>", 1)[0]
+                self.assertIn(guides.esc(card["description"]), sample)
+                self.assertEqual(Page(sample).find("h3"), [{"id": "po-site-mismatch-example-title"}])
+                self.assertEqual(Page(sample).find("a"), [{"href": href, "hreflang": lang}])
+                self.assertFalse(Page(sample).find("form") or Page(sample).find("input"))
+                check = Page((ROOT / related).read_text(encoding="utf-8"))
+                self.assertEqual(check.find("html")[0]["lang"], lang)
+                self.assertEqual([attrs for attrs in check.find("h3") if attrs.get("id") == anchor],
+                                 [{"id": anchor, "tabindex": "-1"}])
 
     def test_field_handoff_exercise_opens_local_ownership_and_next_check(self):
         layout = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
