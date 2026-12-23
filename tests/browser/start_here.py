@@ -4975,6 +4975,43 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(card.locator(f'a[href="{planner}"]')).to_be_focused()
 
+    def test_landed_cost_example_opens_the_native_supplier_comparison_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        overview = "supplier-coverage.html"
+        page.route(root + overview, lambda route: route.fulfill(
+            path=ROOT / overview, content_type="text/html; charset=utf-8"))
+        for locale, (suffix, _) in LOCALES.items():
+            quote = f"field-quote-readiness-2026{suffix}.html"
+            short = locale[:2]
+            target = "#confirmed-quote-" + short
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + quote + "#quote-cost-evidence-example").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    evidence = page.locator("#quote-cost-evidence-example")
+                    expect(evidence).to_be_focused()
+                    example = evidence.locator("#quote-landed-cost-example")
+                    expect(example).to_contain_text("800 + 100 + 25 = 925")
+                    expect(example).to_have_attribute("tabindex", "-1")
+                    choices = evidence.get_by_role("link")
+                    expect(choices).to_have_count(8)
+                    link = example.get_by_role("link")
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + overview + target)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    for index in range(8):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + overview + target)
+                    expected = page.locator(f'section#{short}[lang="{locale}"] {target}')
+                    expect(expected).to_be_focused()
+                    expect(expected.get_by_role("heading")).to_be_in_viewport()
+
     def test_catalog_cost_planner_opens_local_cost_evidence_at_both_viewports(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
