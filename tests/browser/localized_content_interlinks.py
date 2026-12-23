@@ -1,7 +1,7 @@
 """Offline browser contracts for localized Legal/HR and Field Services examples.
 
-Routes fulfill tracked page bytes; the separate workforce app is deliberately
-represented only by a navigation receipt, not by a substitute app UI.
+Routes fulfill tracked page bytes; the separate workforce and SLA apps are deliberately
+represented only by navigation receipts, not by substitute app UIs.
 """
 import os
 from pathlib import Path
@@ -30,6 +30,13 @@ LEGAL_VERSION_CLAUSES = {
     "fr": ("Laissez l’élément de la liste en attente", "par écrit"),
     "de": ("Lassen Sie den Checklistenpunkt offen", "schriftlich"),
 }
+FIELD_SLA_CASES = {
+    "en": ("Service deadlines", "not proof of SLA compliance"),
+    "pt-BR": ("Prazos de atendimento", "não prova de cumprimento do SLA"),
+    "es": ("Plazos de servicio", "no una prueba de cumplimiento del SLA"),
+    "fr": ("Délais de service", "pas une preuve de respect du SLA"),
+    "de": ("Servicefristen prüfen", "kein Nachweis der SLA-Einhaltung"),
+}
 VIEWPORTS = ((390, 640), (1366, 768))
 
 
@@ -40,7 +47,7 @@ class LocalizedContentBrowserTests(unittest.TestCase):
         cls.browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
         cls.addClassCleanup(cls.browser.close)
 
-    def open_page(self, lang, viewport, source, hr=None, workforce=None):
+    def open_page(self, lang, viewport, source, hr=None, external_url=None):
         context = self.browser.new_context(viewport={"width": viewport[0], "height": viewport[1]})
         self.addCleanup(context.close)
         files = {ORIGIN + PREFIX + source: ROOT / source,
@@ -54,7 +61,7 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                 path = files[url]
                 content_type = "text/css" if path.suffix == ".css" else "text/html"
                 route.fulfill(path=path, content_type=content_type + "; charset=utf-8")
-            elif workforce and url == workforce and route.request.is_navigation_request():
+            elif external_url and url == external_url and route.request.is_navigation_request():
                 receipts.append(url)
                 route.fulfill(status=200, content_type="text/plain", body="Offline navigation receipt")
             else:
@@ -110,13 +117,41 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(source_url)
                     expect(link).to_be_visible()
 
+
+    def test_field_sla_timing_is_not_compliance_evidence(self):
+        for lang, (suffix, _, external_suffix, *_rest) in CASES.items():
+            title, disclaimer = FIELD_SLA_CASES[lang]
+            for viewport in VIEWPORTS:
+                with self.subTest(lang=lang, viewport=viewport):
+                    source = f"app/network-field-service-showcase{suffix}.html"
+                    target_url = ORIGIN + "/service-sla-tracker/" + external_suffix
+                    page, receipts = self.open_page(lang, viewport, source, external_url=target_url)
+                    source_url = ORIGIN + PREFIX + source + "#field-resources"
+                    page.goto(source_url)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    card = page.locator("#field-resources article").filter(has=page.get_by_role("heading", name=title, exact=True))
+                    expect(card).to_have_count(1)
+                    unit = "Minuten" if lang == "de" else "minutos" if lang in ("pt-BR", "es") else "minutes"
+                    for clause in (f"12 {unit}", f"110 {unit}", disclaimer):
+                        expect(card.locator("p")).to_contain_text(clause)
+                    link = card.get_by_role("link")
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("href", target_url)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    self.focus_through_section(page, "#field-resources", link)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target_url)
+                    self.assertEqual(receipts, [target_url])
+                    page.go_back()
+                    expect(page).to_have_url(source_url)
+
     def test_field_hours_localized_non_billable_example(self):
         for lang, (suffix, _, workforce_suffix, _, title, *clauses) in CASES.items():
             for viewport in VIEWPORTS:
                 with self.subTest(lang=lang, viewport=viewport):
                     source = f"app/network-field-service-showcase{suffix}.html"
                     target_url = ORIGIN + "/field-workforce-analytics/" + workforce_suffix
-                    page, receipts = self.open_page(lang, viewport, source, workforce=target_url)
+                    page, receipts = self.open_page(lang, viewport, source, external_url=target_url)
                     source_url = ORIGIN + PREFIX + source + "#field-resources"
                     page.goto(source_url)
                     expect(page.locator("html")).to_have_attribute("lang", lang)

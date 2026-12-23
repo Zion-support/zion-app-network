@@ -224,7 +224,7 @@
             },
             {
               "name": "Service deadlines",
-              "description": "The ticket arrived at 08:40. The team responded at 08:52 and verified service restoration at 10:30.",
+              "description": "The ticket arrived at 08:40. The team responded at 08:52 and verified service restoration at 10:30. Response took 12 minutes; 110 minutes elapsed from ticket opening to verified restoration. These are distinct measurements, not proof of SLA compliance: compare each with the agreed definition and target.",
               "href": "https://ziontechgroup.com/service-sla-tracker/",
               "language": "en"
             },
@@ -548,7 +548,7 @@
             },
             {
               "name": "Prazos de atendimento",
-              "description": "O chamado chegou às 08h40. A equipe respondeu às 08h52 e confirmou a retomada às 10h30.",
+              "description": "O chamado chegou às 08h40. A equipe respondeu às 08h52 e confirmou a retomada às 10h30. A resposta levou 12 minutos; passaram-se 110 minutos da abertura à retomada verificada. São medidas distintas, não prova de cumprimento do SLA: compare cada uma com a definição e a meta acordadas.",
               "href": "https://ziontechgroup.com/service-sla-tracker/pt/",
               "language": "pt"
             },
@@ -871,7 +871,7 @@
             },
             {
               "name": "Plazos de servicio",
-              "description": "El aviso llegó a las 08:40. El equipo respondió a las 08:52 y confirmó el restablecimiento a las 10:30.",
+              "description": "El aviso llegó a las 08:40. El equipo respondió a las 08:52 y confirmó el restablecimiento a las 10:30. La respuesta tardó 12 minutos; transcurrieron 110 minutos desde la apertura hasta el restablecimiento verificado. Son medidas distintas, no una prueba de cumplimiento del SLA: compare cada una con la definición y el objetivo acordados.",
               "href": "https://ziontechgroup.com/service-sla-tracker/es/",
               "language": "es"
             },
@@ -1194,7 +1194,7 @@
             },
             {
               "name": "Délais de service",
-              "description": "Le ticket est arrivé à 8 h 40. L’équipe a répondu à 8 h 52 et confirmé le rétablissement à 10 h 30.",
+              "description": "Le ticket est arrivé à 8 h 40. L’équipe a répondu à 8 h 52 et confirmé le rétablissement à 10 h 30. La réponse a pris 12 minutes ; 110 minutes se sont écoulées de l’ouverture au rétablissement vérifié. Ce sont des mesures distinctes, pas une preuve de respect du SLA : comparez chacune à la définition et à l’objectif convenus.",
               "href": "https://ziontechgroup.com/service-sla-tracker/fr/",
               "language": "fr"
             },
@@ -1517,7 +1517,7 @@
             },
             {
               "name": "Servicefristen prüfen",
-              "description": "Das Ticket ging um 08:40 Uhr ein. Das Team antwortete um 08:52 Uhr und bestätigte um 10:30 Uhr die Wiederherstellung.",
+              "description": "Das Ticket ging um 08:40 Uhr ein. Das Team antwortete um 08:52 Uhr und bestätigte um 10:30 Uhr die Wiederherstellung. Die Reaktion dauerte 12 Minuten; von der Eröffnung bis zur bestätigten Wiederherstellung vergingen 110 Minuten. Das sind unterschiedliche Messwerte, kein Nachweis der SLA-Einhaltung: Vergleichen Sie jeden mit der vereinbarten Definition und dem Ziel.",
               "href": "https://ziontechgroup.com/service-sla-tracker/de/",
               "language": "de"
             },
