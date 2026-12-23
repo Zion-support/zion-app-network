@@ -108,6 +108,13 @@
               }
             },
             {
+              "name": "Carry the approved version into onboarding",
+              "description": "In a fictional onboarding handoff, compare the approved document identifier and version with the signed copy before marking a checklist item complete. Ask the designated reviewer to resolve any mismatch in writing.",
+              "href": "/zion-app-network/app-network-batch75-oct04.html",
+              "language": "en",
+              "linkLabel": "Explore the HR and workforce collection"
+            },
+            {
               "name": "Continue the lease review in the property collection",
               "description": "Once the reviewer confirms the version, go back to the property collection to decide which lease terms to check against the source document.",
               "href": "/zion-app-network/app/network-batch96-showcase.html#property-resources",
@@ -237,6 +244,13 @@
                 "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#signed-report-correction",
                 "label": "Exemplo fictício: corrija uma referência de evidência em um laudo de campo assinado"
               }
+            },
+            {
+              "name": "Leve a versão aprovada à integração de novos colaboradores",
+              "description": "Em uma passagem de responsabilidade fictícia na integração, compare o identificador e a versão aprovada do documento com a cópia assinada antes de marcar um item da lista como concluído. Peça ao responsável pela revisão que resolva qualquer divergência por escrito.",
+              "href": "/zion-app-network/app-network-batch75-oct04-pt.html",
+              "language": "pt",
+              "linkLabel": "Explore a coleção de RH e força de trabalho"
             },
             {
               "name": "Continue a revisão do contrato na coleção de imóveis",
@@ -370,6 +384,13 @@
               }
             },
             {
+              "name": "Traslade la versión aprobada a la incorporación",
+              "description": "En un traspaso ficticio durante la incorporación, compare el identificador y la versión aprobada del documento con la copia firmada antes de marcar un elemento de la lista como completado. Pida a la persona responsable de la revisión que resuelva cualquier discrepancia por escrito.",
+              "href": "/zion-app-network/app-network-batch75-oct04-es.html",
+              "language": "es",
+              "linkLabel": "Explore la colección de RR. HH. y plantilla"
+            },
+            {
               "name": "Continúe la revisión del arrendamiento en la colección inmobiliaria",
               "description": "Cuando la persona revisora confirme la versión, vuelva a la colección inmobiliaria para decidir qué cláusulas del arrendamiento comprobar en el documento original.",
               "href": "/zion-app-network/app/network-batch96-showcase-es.html#property-resources",
@@ -501,6 +522,13 @@
               }
             },
             {
+              "name": "Transmettre la version approuvée à l’équipe d’intégration",
+              "description": "Lors d’un transfert fictif pendant l’intégration, comparez l’identifiant et la version approuvée du document à la copie signée avant de valider un élément de la liste de contrôle. Demandez à la personne responsable de la revue de résoudre tout écart par écrit.",
+              "href": "/zion-app-network/app-network-batch75-oct04-fr.html",
+              "language": "fr",
+              "linkLabel": "Explorer la collection RH et gestion du personnel"
+            },
+            {
               "name": "Poursuivez la revue du bail dans la collection immobilière",
               "description": "Une fois la version confirmée par la personne chargée de la revue, revenez à la collection immobilière pour choisir les clauses du bail à vérifier dans le document d’origine.",
               "href": "/zion-app-network/app/network-batch96-showcase-fr.html#property-resources",
@@ -630,6 +658,13 @@
                 "href": "/zion-app-network/field-service-completion-pack-2026-de.html#signed-report-correction",
                 "label": "Fiktives Beispiel: Einen Nachweisverweis in einem unterschriebenen Einsatzbericht korrigieren"
               }
+            },
+            {
+              "name": "Die freigegebene Fassung ins Onboarding übernehmen",
+              "description": "Vergleichen Sie bei einer fiktiven Übergabe im Onboarding die Dokumentenkennung und freigegebene Fassung mit der unterzeichneten Kopie, bevor Sie einen Punkt der Checkliste als erledigt markieren. Bitten Sie die zuständige Person für die Prüfung, Abweichungen schriftlich zu klären.",
+              "href": "/zion-app-network/app-network-batch75-oct04-de.html",
+              "language": "de",
+              "linkLabel": "Die Sammlung zu HR und Personalplanung ansehen"
             },
             {
               "name": "Mietvertragsprüfung in der Immobilien-Sammlung fortsetzen",

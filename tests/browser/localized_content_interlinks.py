@@ -1,0 +1,129 @@
+"""Offline browser contracts for localized Legal/HR and Field Services examples.
+
+Routes fulfill tracked page bytes; the separate workforce app is deliberately
+represented only by a navigation receipt, not by a substitute app UI.
+"""
+import os
+from pathlib import Path
+import unittest
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+ORIGIN = "https://ziontechgroup.com"
+PREFIX = "/zion-app-network/"
+CASES = {
+    "en": ("", "", "", "Explore the HR and workforce collection", "Team hours",
+           "90 minutes", "110 person-minutes", "20 minutes of overlap", "not automatically billable time", "in writing"),
+    "pt-BR": ("-pt-br", "-pt", "pt/", "Explore a coleção de RH e força de trabalho", "Horas da equipe",
+              "90 minutos", "110 minutos-pessoa", "20 minutos simultâneos", "não define o tempo faturável", "por escrito"),
+    "es": ("-es", "-es", "es/", "Explore la colección de RR. HH. y plantilla", "Horas del equipo",
+           "90 minutos", "110 minutos-persona", "20 minutos simultáneos", "no determina el tiempo facturable", "por escrito"),
+    "fr": ("-fr", "-fr", "fr/", "Explorer la collection RH et gestion du personnel", "Temps de l’équipe",
+           "90 minutes", "110 minutes-personnes", "20 minutes simultanées", "ne définit pas le temps facturable", "par écrit"),
+    "de": ("-de", "-de", "de/", "Die Sammlung zu HR und Personalplanung ansehen", "Teamstunden prüfen",
+           "90 Minuten", "110 Personenminuten", "20 Minuten zeitgleich", "keine abrechenbare Zeit", "schriftlich"),
+}
+VIEWPORTS = ((390, 640), (1366, 768))
+
+
+class LocalizedContentBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        playwright = cls.enterClassContext(sync_playwright())
+        cls.browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
+        cls.addClassCleanup(cls.browser.close)
+
+    def open_page(self, lang, viewport, source, hr=None, workforce=None):
+        context = self.browser.new_context(viewport={"width": viewport[0], "height": viewport[1]})
+        self.addCleanup(context.close)
+        files = {ORIGIN + PREFIX + source: ROOT / source,
+                 ORIGIN + PREFIX + "assets/network-guides.css": ROOT / "assets/network-guides.css"}
+        if hr:
+            files[ORIGIN + PREFIX + hr] = ROOT / hr
+        receipts = []
+        def serve(route):
+            url = route.request.url
+            if url in files:
+                path = files[url]
+                content_type = "text/css" if path.suffix == ".css" else "text/html"
+                route.fulfill(path=path, content_type=content_type + "; charset=utf-8")
+            elif workforce and url == workforce and route.request.is_navigation_request():
+                receipts.append(url)
+                route.fulfill(status=200, content_type="text/plain", body="Offline navigation receipt")
+            else:
+                route.abort()
+        context.route("**/*", serve)
+        page = context.new_page()
+        page.set_default_timeout(3000)
+        return page, receipts
+
+    def focus_through_section(self, page, anchor, target):
+        section = page.locator(anchor)
+        section.focus()
+        links = section.locator("a[href]")
+        # Verify each preceding native link in DOM order; no fixed count.
+        # Fails if the target is skipped or focus escapes before reaching it.
+        for index in range(links.count()):
+            page.keyboard.press("Tab")
+            expect(links.nth(index)).to_be_focused()
+            if target.evaluate("el => document.activeElement === el"):
+                break
+        else:
+            self.fail("Target not reached using native keyboard navigation")
+        expect(target).to_be_focused()
+        expect(target).to_be_visible()
+        self.assertTrue(target.evaluate("el => el.matches(':focus-visible')"))
+        self.assertEqual(target.evaluate("el => getComputedStyle(el).outlineStyle"), "solid")
+        self.assertGreaterEqual(float(target.evaluate("el => parseFloat(getComputedStyle(el).outlineWidth)")), 3)
+
+    def test_legal_hr_approved_version_interlink(self):
+        for lang, (suffix, hr_suffix, _, label, *_rest) in CASES.items():
+            for viewport in VIEWPORTS:
+                with self.subTest(lang=lang, viewport=viewport):
+                    source = f"app-network-batch80-oct05{suffix}.html"
+                    destination = f"app-network-batch75-oct04{hr_suffix}.html"
+                    page, _ = self.open_page(lang, viewport, source, hr=destination)
+                    source_url = ORIGIN + PREFIX + source + "#review-status"
+                    page.goto(source_url)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    link = page.locator("#review-status").get_by_role("link", name=label, exact=True)
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    expect(link).to_have_attribute("href", PREFIX + destination)
+                    self.focus_through_section(page, "#review-status", link)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + PREFIX + destination)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("h1").first).to_be_visible()
+                    page.go_back()
+                    expect(page).to_have_url(source_url)
+                    expect(link).to_be_visible()
+
+    def test_field_hours_localized_non_billable_example(self):
+        for lang, (suffix, _, workforce_suffix, _, title, *clauses) in CASES.items():
+            for viewport in VIEWPORTS:
+                with self.subTest(lang=lang, viewport=viewport):
+                    source = f"app/network-field-service-showcase{suffix}.html"
+                    target_url = ORIGIN + "/field-workforce-analytics/" + workforce_suffix
+                    page, receipts = self.open_page(lang, viewport, source, workforce=target_url)
+                    source_url = ORIGIN + PREFIX + source + "#field-resources"
+                    page.goto(source_url)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    card = page.locator("#field-resources article").filter(has=page.get_by_role("heading", name=title, exact=True))
+                    expect(card).to_have_count(1)
+                    for clause in clauses:
+                        expect(card.locator("p")).to_contain_text(clause)
+                    link = card.get_by_role("link")
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("href", target_url)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    self.focus_through_section(page, "#field-resources", link)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target_url)
+                    self.assertEqual(receipts, [target_url])
+                    page.go_back()
+                    expect(page).to_have_url(source_url)
+
+
+if __name__ == "__main__":
+    unittest.main()
