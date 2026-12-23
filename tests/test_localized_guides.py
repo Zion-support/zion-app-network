@@ -1706,9 +1706,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 equipment = f'/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example'
                 evidence_file = f'field-documentation-readiness{suffix}.html'
                 evidence = f'/zion-app-network/{evidence_file}#pedido-titulo'
+                quote_file = f'field-quote-readiness-2026{suffix}.html'
+                anchor = 'quote-deadline-conflict-title'
+                deadline = f'/zion-app-network/{quote_file}#{anchor}'
                 self.assertEqual([(a['href'], a['hreflang']) for a in links], [
                     (href + '#define-request', guides.UI[locale]['lang']),
                     (href + '#prepare-quote', guides.UI[locale]['lang']),
+                    (deadline, guides.UI[locale]['lang']),
                     (f'/zion-app-network/cases-{locale}.html#window', guides.UI[locale]['lang']),
                     (equipment, guides.UI[locale]['lang']),
                     (evidence, guides.UI[locale]['lang']),
@@ -1719,6 +1723,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h.get('id') for h in evidence_headings if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
                 self.assertNotIn('aria-label', links[1])  # The link's visible label explains the destination.
+                second = section.split('</article>', 2)[1]
+                self.assertEqual(Page(second).find('a'), links[1:3])
+                self.assertNotIn('aria-label', links[2])
+                quote = Page((ROOT / quote_file).read_text(encoding='utf-8'))
+                self.assertEqual(quote.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([h for h in quote.find('h2') if h.get('id') == anchor],
+                                 [{'id': anchor, 'tabindex': '-1'}])
                 target = guides.render(request, locale, self.models)
                 for section_id in ('define-request', 'prepare-quote'):
                     self.assertEqual([s.get('id') for s in Page(target).find('section')
