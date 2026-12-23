@@ -6303,7 +6303,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                          {'services', 'operations'})
                     if model['id'] == 'green-education':
                         self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'},
-                                         {'education', 'pilot-decision'})
+                                         {'education', 'pilot-decision', 'energy'})
                     if model['id'] == 'calculator-planning':
                         self.assertEqual([a.get('tabindex') for a in p.find('section')
                                           if a.get('id') in {'planning-tools', 'more-planning'}], ['-1', '-1'])
