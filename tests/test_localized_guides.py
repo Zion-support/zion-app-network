@@ -4929,10 +4929,18 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"class": "support-purchase-lot-example",
                      "href": f"{equipment}#equipment-purchase-lot", "hreflang": lang},
                     {"class": "support-field-receipt-example", "href": href, "hreflang": lang},
+                    {"class": "support-late-po-window-example",
+                     "href": f"app-network-operations-evidence-checklist-2026{field_suffix}.html#late-po-window-example",
+                     "hreflang": lang},
                 ])
                 self.assertEqual(
                     [a.get("href") for a in Page(html).find("a")].count(href), 1
                 )
+                schedule = Page((ROOT / f"app-network-operations-evidence-checklist-2026{field_suffix}.html")
+                                .read_text(encoding="utf-8"))
+                self.assertEqual(schedule.find("html")[0]["lang"], lang)
+                self.assertEqual([h for h in schedule.find("h3") if h.get("id") == "late-po-window-example"],
+                                 [{"id": "late-po-window-example", "tabindex": "-1"}])
                 field_html = destination.read_text(encoding="utf-8")
                 field = Page(field_html)
                 self.assertEqual(field.find("html")[0]["lang"], lang)
