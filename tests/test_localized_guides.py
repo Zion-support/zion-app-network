@@ -5971,6 +5971,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('420 kWh', example)
                 self.assertIn('330 kWh', example)
 
+    def test_missing_meter_reading_has_a_focusable_local_round_trip(self):
+        for suffix, lang in (('', 'en'), ('-pt-br', 'pt-BR'), ('-es', 'es'),
+                             ('-fr', 'fr'), ('-de', 'de')):
+            with self.subTest(lang=lang):
+                baseline = f'app-network-batch78-oct04{suffix}.html'
+                missing = f'app/network-green-energy-education-showcase{suffix}.html'
+                for filename, section_id, link_index, expected_count, href in (
+                    (baseline, 'energy-water', 12, 14, f'/zion-app-network/{missing}#energy'),
+                    (missing, 'energy', 1, 6,
+                     f'https://ziontechgroup.com/zion-app-network/{baseline}#energy-water'),
+                ):
+                    html = (ROOT / filename).read_text(encoding='utf-8')
+                    sections = [attr for attr in Page(html).find('section') if attr.get('id') == section_id]
+                    self.assertEqual(sections, [{
+                        'class': 'section', 'id': section_id, 'tabindex': '-1',
+                        'aria-labelledby': section_id + '-title',
+                    }])
+                    section = html.split(f'id="{section_id}"', 1)[1].split('</section>', 1)[0]
+                    links = Page(section).find('a')
+                    self.assertEqual(len(links), expected_count)
+                    self.assertEqual(links[link_index], {'href': href, 'hreflang': lang})
+                    self.assertEqual(sum(link.get('href') == href for link in links), 1)
+
     def test_green_energy_reports_missing_readings_without_claiming_savings(self):
         guide = next(g for g in self.models if g['id'] == 'green-education')
         captions = set()
@@ -6246,7 +6269,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                      ['-1', '-1', '-1'])
                 elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate', 'q4-showcase', 'green-education', 'govtech'}:
                     fragment, version = {
-                        'green-education': ('education', 'green-education-sections'),
+                        'green-education': ('education', 'green-education-energy-anchor'),
                         'govtech': ('services', 'govtech-review-sections'),
                         'calculator-planning': ('planning-tools', 'calculator-planning-sections'),
                         'mining-planning': ('sample-coverage', 'mining-sample-coverage'),
@@ -6280,7 +6303,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                          {'services', 'operations'})
                     if model['id'] == 'green-education':
                         self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'},
-                                         {'education', 'pilot-decision'})
+                                         {'education', 'pilot-decision', 'energy'})
                     if model['id'] == 'calculator-planning':
                         self.assertEqual([a.get('tabindex') for a in p.find('section')
                                           if a.get('id') in {'planning-tools', 'more-planning'}], ['-1', '-1'])
