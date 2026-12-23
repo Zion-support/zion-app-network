@@ -116,6 +116,10 @@ class StartHereBrowserTests(unittest.TestCase):
                 source = root + f"field-service-completion-pack-2026{suffix}.html"
                 request = root + f"field-documentation-readiness{suffix}.html#pedido-titulo"
                 filename = ROOT / Path(source).name
+                legal_name = f"app-network-batch80-oct05{suffix}.html"
+                legal = root + legal_name
+                page.route(legal, lambda route, *, path=ROOT / legal_name: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
                 page.route(source, lambda route, *, path=filename: route.fulfill(
                     path=path, content_type="text/html; charset=utf-8"))
                 with self.subTest(locale=locale, width=width):
@@ -159,6 +163,16 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(example).to_contain_text("DEMO-41")
                     page.keyboard.press("Tab")
                     expect(action).to_be_focused()
+                    page.keyboard.press("Tab")
+                    signature = example.locator(".report-correction-signature-review")
+                    expect(signature).to_be_focused()
+                    expect(signature).to_be_in_viewport()
+                    expect(signature).to_have_attribute("href", legal_name + "#review-status")
+                    expect(signature).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(legal + "#review-status")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#review-status")).to_be_focused()
 
     def test_form_rehearsal_opens_the_local_pilot_checklist_by_keyboard(self):
         page = self.page
