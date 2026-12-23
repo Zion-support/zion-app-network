@@ -4291,6 +4291,41 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(distinction, article)
                 self.assertIn(confirmation, article)
 
+    def test_quote_landed_cost_example_counts_confirmed_extra_costs_once(self):
+        cases = {
+            "en": ("", "1.40", "1,295", "separate and itemized"),
+            "pt": ("-pt-br", "1,40", "1.295", "Discrimine separadamente"),
+            "es": ("-es", "1,40", "1.295", "Desglose por separado"),
+            "fr": ("-fr", "1,40", "1 295", "Détaillez séparément"),
+            "de": ("-de", "1,40", "1.295", "separat aus"),
+        }
+        overview = (ROOT / 'supplier-coverage.html').read_text(encoding='utf-8')
+        for locale, (suffix, multiplier, floor, local_tax) in cases.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                quote = (ROOT / f'field-quote-readiness-2026{suffix}.html').read_text(encoding='utf-8')
+                self.assertEqual(Page(quote).find('html')[0]['lang'], lang)
+                section = quote.split('id="quote-cost-evidence-example"', 1)[1].split('</section>', 1)[0]
+                articles = Page(section).find('article')
+                self.assertEqual(articles[-1], {'id': 'quote-landed-cost-example', 'tabindex': '-1',
+                                                'aria-labelledby': 'quote-landed-cost-title'})
+                last = section.split('id="quote-landed-cost-example"', 1)[1].split('</article>', 1)[0]
+                self.assertEqual(Page(last).find('h3'), [{'id': 'quote-landed-cost-title'}])
+                self.assertEqual(len(Page(last).find('p')), 4)
+                self.assertFalse(Page(last).find('input') or Page(last).find('button') or Page(last).find('form'))
+                self.assertIn('800 + 100 + 25 = 925', last)
+                self.assertIn(f'925 × {multiplier} = {floor}', last)
+                self.assertIn(local_tax, last)
+                self.assertEqual(sum((800, 100, 25)), 925)
+                self.assertEqual(925 * 140 // 100, int(''.join(c for c in floor if c.isdecimal())))
+                fragment = f'confirmed-quote-{locale}'
+                self.assertEqual(Page(last).find('a'), [
+                    {'href': '/zion-app-network/supplier-coverage.html#' + fragment, 'hreflang': lang},
+                ])
+                native = overview.split(f'<section id="{locale}" lang="{lang}"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a.get('tabindex') for a in Page(native).find('div') if a.get('id') == fragment],
+                                 ['-1'])
+
     def test_quote_cost_example_returns_to_matching_datacenter_preparation(self):
         request = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -4315,6 +4350,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'field-service-completion-pack-2026{suffix}.html#report',
                      'hreflang': guides.UI[locale]['lang']},
                     {'data-revised-quote-evidence': None, 'href': revised_quote,
+                     'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'/zion-app-network/supplier-coverage.html#confirmed-quote-{locale}',
                      'hreflang': guides.UI[locale]['lang']},
                 ])
                 planner = Page((ROOT / planner_file).read_text(encoding='utf-8'))
