@@ -1474,7 +1474,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]['lang']
                 entry = (ROOT / guides.local_path(industry, locale)).read_text()
                 self.assertEqual(Page(entry).find('html')[0]['lang'], lang)
-                self.assertEqual(sum(a.get('id') == 'planning-paths' for a in Page(entry).find('section')), 1)
+                self.assertEqual([(a.get('tabindex'), a.get('aria-labelledby')) for a in Page(entry).find('section')
+                                  if a.get('id') == 'planning-paths'], [('-1', 'planning-paths-title')])
                 start = entry.split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
                 outbound = guides.route(property_guide, locale) + '#property-resources'
                 self.assertEqual([a['hreflang'] for a in Page(start).find('a')

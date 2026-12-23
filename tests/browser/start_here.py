@@ -8105,6 +8105,49 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(prop.locator('.card-links a').first).to_be_focused()
 
+    def test_property_industry_round_trip_focuses_the_local_planning_choices(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            property_suffix = "" if locale == "en" else "-" + locale[:2]
+            property_file = f"app/network-batch96-showcase{property_suffix}.html"
+            industry = f"app/network-industry-planning{suffix}.html"
+            for filename in (property_file, industry):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    property_url = root + property_file + "#property-resources"
+                    self.assertEqual(page.goto(property_url).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    resources = page.locator("#property-resources")
+                    expect(resources).to_be_focused()
+                    links = resources.get_by_role("link")
+                    expect(links).to_have_count(18)
+                    back = links.nth(16)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + industry + "#planning-paths")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(17):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + industry + "#planning-paths")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    paths = page.locator("#planning-paths")
+                    expect(paths).to_be_focused()
+                    expect(paths.get_by_role("heading", level=2)).to_be_in_viewport()
+                    first = paths.get_by_role("link").first
+                    expect(first).to_have_attribute("href", GUIDE_ROOT + property_file + "#property-resources")
+                    expect(first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(first).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(property_url)
+                    expect(resources).to_be_focused()
+
     def test_property_guide_language_switch_keeps_the_focused_resources(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
