@@ -109,7 +109,7 @@
             },
             {
               "name": "Carry the approved version into onboarding",
-              "description": "In a fictional onboarding handoff, compare the approved document identifier and version with the signed copy before marking a checklist item complete. Ask the designated reviewer to resolve any mismatch in writing.",
+              "description": "Fictional onboarding example: the approved document is ONB-07 v3, but the signed copy is ONB-07 v2. Keep the checklist item pending, record both versions, and ask the designated reviewer to resolve the mismatch in writing before completing the item.",
               "href": "/zion-app-network/app-network-batch75-oct04.html",
               "language": "en",
               "linkLabel": "Explore the HR and workforce collection"
@@ -247,7 +247,7 @@
             },
             {
               "name": "Leve a versão aprovada à integração de novos colaboradores",
-              "description": "Em uma passagem de responsabilidade fictícia na integração, compare o identificador e a versão aprovada do documento com a cópia assinada antes de marcar um item da lista como concluído. Peça ao responsável pela revisão que resolva qualquer divergência por escrito.",
+              "description": "Exemplo fictício de integração: o documento aprovado é ONB-07 v3, mas a cópia assinada é ONB-07 v2. Mantenha o item da lista pendente, registre as duas versões e peça ao responsável pela revisão que resolva a divergência por escrito antes de concluir o item.",
               "href": "/zion-app-network/app-network-batch75-oct04-pt.html",
               "language": "pt",
               "linkLabel": "Explore a coleção de RH e força de trabalho"
@@ -385,7 +385,7 @@
             },
             {
               "name": "Traslade la versión aprobada a la incorporación",
-              "description": "En un traspaso ficticio durante la incorporación, compare el identificador y la versión aprobada del documento con la copia firmada antes de marcar un elemento de la lista como completado. Pida a la persona responsable de la revisión que resuelva cualquier discrepancia por escrito.",
+              "description": "Ejemplo ficticio de incorporación: el documento aprobado es ONB-07 v3, pero la copia firmada es ONB-07 v2. Mantenga pendiente el elemento de la lista, registre ambas versiones y pida a la persona responsable de la revisión que resuelva la discrepancia por escrito antes de completarlo.",
               "href": "/zion-app-network/app-network-batch75-oct04-es.html",
               "language": "es",
               "linkLabel": "Explore la colección de RR. HH. y plantilla"
@@ -523,7 +523,7 @@
             },
             {
               "name": "Transmettre la version approuvée à l’équipe d’intégration",
-              "description": "Lors d’un transfert fictif pendant l’intégration, comparez l’identifiant et la version approuvée du document à la copie signée avant de valider un élément de la liste de contrôle. Demandez à la personne responsable de la revue de résoudre tout écart par écrit.",
+              "description": "Exemple fictif d’intégration : le document approuvé est ONB-07 v3, mais la copie signée est ONB-07 v2. Laissez l’élément de la liste en attente, consignez les deux versions et demandez à la personne responsable de la revue de résoudre l’écart par écrit avant de valider l’élément.",
               "href": "/zion-app-network/app-network-batch75-oct04-fr.html",
               "language": "fr",
               "linkLabel": "Explorer la collection RH et gestion du personnel"
@@ -661,7 +661,7 @@
             },
             {
               "name": "Die freigegebene Fassung ins Onboarding übernehmen",
-              "description": "Vergleichen Sie bei einer fiktiven Übergabe im Onboarding die Dokumentenkennung und freigegebene Fassung mit der unterzeichneten Kopie, bevor Sie einen Punkt der Checkliste als erledigt markieren. Bitten Sie die zuständige Person für die Prüfung, Abweichungen schriftlich zu klären.",
+              "description": "Fiktives Onboarding-Beispiel: Das freigegebene Dokument ist ONB-07 v3, die unterzeichnete Kopie ist jedoch ONB-07 v2. Lassen Sie den Checklistenpunkt offen, halten Sie beide Fassungen fest und bitten Sie die zuständige Person für die Prüfung, die Abweichung vor dem Abschluss schriftlich zu klären.",
               "href": "/zion-app-network/app-network-batch75-oct04-de.html",
               "language": "de",
               "linkLabel": "Die Sammlung zu HR und Personalplanung ansehen"

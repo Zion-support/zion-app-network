@@ -23,6 +23,13 @@ CASES = {
     "de": ("-de", "-de", "de/", "Die Sammlung zu HR und Personalplanung ansehen", "Teamstunden prüfen",
            "90 Minuten", "110 Personenminuten", "20 Minuten zeitgleich", "keine abrechenbare Zeit", "schriftlich"),
 }
+LEGAL_VERSION_CLAUSES = {
+    "en": ("Keep the checklist item pending", "in writing"),
+    "pt-BR": ("Mantenha o item da lista pendente", "por escrito"),
+    "es": ("Mantenga pendiente el elemento de la lista", "por escrito"),
+    "fr": ("Laissez l’élément de la liste en attente", "par écrit"),
+    "de": ("Lassen Sie den Checklistenpunkt offen", "schriftlich"),
+}
 VIEWPORTS = ((390, 640), (1366, 768))
 
 
@@ -90,6 +97,10 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(link).to_have_count(1)
                     expect(link).to_have_attribute("hreflang", lang)
                     expect(link).to_have_attribute("href", PREFIX + destination)
+                    card = page.locator("#review-status article").filter(has=page.get_by_role("link", name=label, exact=True))
+                    expect(card).to_have_count(1)
+                    for clause in ("ONB-07 v3", "ONB-07 v2", *LEGAL_VERSION_CLAUSES[lang]):
+                        expect(card.locator("p")).to_contain_text(clause)
                     self.focus_through_section(page, "#review-status", link)
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(ORIGIN + PREFIX + destination)
