@@ -1903,7 +1903,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 filename = f'app-network-batch55-sept27{suffix}.html'
                 lang = guides.UI[locale]['lang']
                 href = f'/zion-app-network/{filename}#v0'
-                self.assertEqual(Page(row).find('a'), [{'href': href, 'hreflang': lang}])
+                sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+                return_href = guides.route(sre, locale) + '#on-call-planning'
+                self.assertEqual(Page(row).find('a'), [
+                    {'href': href, 'hreflang': lang},
+                    {'href': return_href, 'hreflang': lang},
+                ])
+                sre_page = Page(guides.render(sre, locale, self.models))
+                self.assertEqual([a.get('tabindex') for a in sre_page.find('section')
+                                  if a.get('id') == 'on-call-planning'], ['-1'])
                 self.assertIn(f'<html lang="{lang}">', (ROOT / filename).read_text())
                 self.assertIn('id="v0"', (ROOT / filename).read_text())
                 self.assertEqual(section.count(href), 1)
