@@ -214,7 +214,11 @@
               "description": "A weekly hours total can hide a gap in the busiest window. Check confirmed availability, the required skills and who can cover escalation before assigning the shift.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html#people-planning",
               "linkLabel": "Open the peak coverage example",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04.html#shift-qualification-example",
+                "label": "Review the shift-qualification example"
+              }
             }
           ]
         },
@@ -423,7 +427,11 @@
               "description": "O total de horas da semana pode esconder uma lacuna no horário de maior demanda. Antes de montar a escala, confira a disponibilidade confirmada, as competências necessárias e quem pode assumir um escalonamento.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-pt-br.html#people-planning",
               "linkLabel": "Abrir o exemplo de cobertura no horário de pico",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-pt-br.html#shift-qualification-example",
+                "label": "Conferir o exemplo fictício de habilitação para o turno"
+              }
             }
           ]
         },
@@ -632,7 +640,11 @@
               "description": "El total de horas semanales puede ocultar un hueco en el periodo de mayor demanda. Antes de asignar el turno, confirme la disponibilidad, las competencias necesarias y quién puede atender un escalamiento.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-es.html#people-planning",
               "linkLabel": "Abrir el ejemplo de cobertura en horas punta",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-es.html#shift-qualification-example",
+                "label": "Revisar el ejemplo de habilitación para el turno"
+              }
             }
           ]
         },
@@ -841,7 +853,11 @@
               "description": "Le total d’heures de la semaine peut masquer un manque de couverture au moment le plus chargé. Avant d’attribuer le créneau, vérifiez les disponibilités confirmées, les compétences requises et la personne qui peut prendre en charge une escalade.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-fr.html#people-planning",
               "linkLabel": "Ouvrir l’exemple de couverture en heure de pointe",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-fr.html#shift-qualification-example",
+                "label": "Examiner l’exemple de qualification pour le créneau"
+              }
             }
           ]
         },
@@ -1050,7 +1066,11 @@
               "description": "Die Summe der Wochenstunden kann eine Lücke zur arbeitsreichsten Zeit verdecken. Prüfen Sie vor der Schichtplanung die bestätigte Verfügbarkeit, die nötigen Fachkenntnisse und wer Eskalationen übernehmen kann.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-de.html#people-planning",
               "linkLabel": "Beispiel zur Abdeckung in der Spitzenzeit öffnen",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-de.html#shift-qualification-example",
+                "label": "Beispiel zur Schichtqualifikation prüfen"
+              }
             }
           ]
         },

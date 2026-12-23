@@ -2704,15 +2704,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = source.split('id="on-call-planning"', 1)[1].split("</section>", 1)[0]
                 href = guides.ORIGIN + guides.route(destination, locale) + "#people-planning"
                 lang = guides.UI[locale]["lang"]
+                qualification = guides.route(destination, locale) + "#shift-qualification-example"
                 self.assertEqual([a["href"] for a in Page(section).find("a")], [
                     "https://ziontechgroup.com/oncall-optimizer-ai/",
                     "https://github.com/Zion-support/oncall-optimizer-ai",
                     href,
+                    qualification,
                 ])
                 self.assertEqual([a for a in Page(section).find("a") if a["href"] == href],
                                  [{"href": href, "hreflang": lang}])
+                self.assertEqual([a for a in Page(section).find("a") if a["href"] == qualification],
+                                 [{"href": qualification, "hreflang": lang}])
                 self.assertEqual(len(Page(section).find("article")), 2)
                 target = Page((ROOT / guides.local_path(destination, locale)).read_text(encoding="utf-8"))
+                self.assertEqual([a.get("tabindex") for a in target.find("article")
+                                  if a.get("id") == "shift-qualification-example"], ["-1"])
                 self.assertEqual(target.find("html")[0]["lang"], lang)
                 self.assertEqual([s.get("tabindex") for s in target.find("section")
                                   if s.get("id") == "people-planning"], ["-1"])
