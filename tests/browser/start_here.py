@@ -146,6 +146,19 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#pedido-titulo")).to_be_focused()
                     self.assertEqual(page.locator("form").count(), 0)
+                    back = page.locator("#pedido .signed-report-correction-example")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    self.assertEqual(back.evaluate("a => a.href"), source + "#signed-report-correction")
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source + "#signed-report-correction")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#signed-report-correction")).to_be_focused()
+                    expect(page.locator("#signed-report-correction")).to_be_in_viewport()
+                    expect(example).to_contain_text("DEMO-41")
+                    page.keyboard.press("Tab")
+                    expect(action).to_be_focused()
 
     def test_form_rehearsal_opens_the_local_pilot_checklist_by_keyboard(self):
         page = self.page

@@ -3248,7 +3248,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 page = Page(html)
                 self.assertEqual(page.find('html')[0]['lang'], lang)
                 block = html.split('id="pedido"', 1)[1].split('</section>', 1)[0]
+                report_name = f'field-service-completion-pack-2026{suffix}.html'
                 self.assertEqual(Page(block).find('a'), [
+                    {'class': 'signed-report-correction-example',
+                     'href': report_name + '#signed-report-correction', 'hreflang': lang},
                     {'href': checklist + '#before-closure', 'hreflang': lang},
                     {'class': 'request-purchase-lot-example',
                      'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-purchase-lot',
@@ -3259,6 +3262,17 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'class': 'field-documentation-directory-return',
                      'href': f'/zion-app-network/directory-{locale}.html#field-documentation-card',
                      'hreflang': lang},
+                ])
+                report = (ROOT / report_name).read_text()
+                correction = Page(report.split('aria-labelledby="signed-report-correction"', 1)[1]
+                                  .split('</section>', 1)[0])
+                self.assertEqual(Page(report).find('html')[0]['lang'], lang)
+                self.assertEqual([heading for heading in correction.find('h2')
+                                  if heading.get('id') == 'signed-report-correction'],
+                                 [{'id': 'signed-report-correction', 'tabindex': '-1'}])
+                self.assertEqual(correction.find('a'), [
+                    {'class': 'report-correction-request',
+                     'href': source.name + '#pedido-titulo', 'hreflang': lang},
                 ])
                 guide = Page((ROOT / f'asset-return-verification-guide{suffix}.html').read_text())
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
