@@ -773,6 +773,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(model["resources"][-1]["href"], href)
                 self.assertTrue(model["resources"][-1]["linkLabel"].strip())
                 self.assertIn('href="#review-handoff"', html)
+                suffix = "-pt-br" if locale == "pt" else "" if locale == "en" else f"-{locale}"
+                filename = f"field-visit-handoff-2026{suffix}.html"
+                destination = f"/zion-app-network/{filename}#scope-change-title"
+                self.assertEqual(model["followUpLink"]["href"], destination)
+                self.assertEqual(Page(source).find("a")[0], {
+                    "href": destination, "hreflang": guides.UI[locale]["lang"],
+                    "data-guide-section-follow-up": None,
+                })
+                target = Page((ROOT / filename).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([h.get("tabindex") for h in target.find("h2")
+                                  if h.get("id") == "scope-change-title"], ["-1"])
 
 
     def test_release_causality_question_links_to_comparable_local_observations(self):

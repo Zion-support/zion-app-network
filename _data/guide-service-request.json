@@ -189,6 +189,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026.html#scope-change-title",
+            "label": "Open the written update for a requested change to the visit scope",
+            "note": "Keep the original approval separate from the requested extra work."
+          },
           "title": "3. Agree the handoff and the completion record",
           "intro": "A complete brief supports a decision; it does not authorize execution. Keep open requirements assigned to a person and a review deadline. Define the client's acceptance contact and the evidence they will receive before the work is released.",
           "resources": [
@@ -450,6 +455,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-title",
+            "label": "Abra o exemplo de atualização por escrito para uma mudança no escopo da visita",
+            "note": "Mantenha a aprovação original separada do serviço extra solicitado."
+          },
           "title": "3. Combine a passagem do serviço e o registro de conclusão",
           "intro": "Um resumo completo apoia uma decisão; não autoriza a execução. Atribua a cada requisito pendente um responsável e um prazo de revisão. Defina o contato de aceite do cliente e as evidências que ele receberá antes de liberar o trabalho.",
           "resources": [
@@ -715,6 +725,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-title",
+            "label": "Abra el ejemplo de actualización por escrito ante un cambio en el alcance de la visita",
+            "note": "Mantenga la aprobación original separada del trabajo adicional solicitado."
+          },
           "title": "3. Acuerde el traspaso y el registro de finalización",
           "intro": "Un resumen completo facilita una decisión; no autoriza la ejecución. Asigne un responsable y un plazo de revisión a cada requisito pendiente. Defina el contacto de aceptación del cliente y las evidencias que recibirá antes de autorizar el trabajo.",
           "resources": [
@@ -976,6 +991,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-title",
+            "label": "Voir le modèle de mise à jour écrite lorsqu’une intervention change de périmètre",
+            "note": "Distinguez l’approbation initiale des travaux supplémentaires demandés."
+          },
           "title": "3. Convenez de la transmission et du compte rendu de réalisation",
           "intro": "Une demande complète facilite une décision ; elle n’autorise pas l’exécution. Attribuez à chaque exigence ouverte un responsable et une échéance de revue. Définissez le contact d’acceptation du client et les preuves qu’il recevra avant d’autoriser le travail.",
           "resources": [
@@ -1237,6 +1257,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-title",
+            "label": "Schriftliche Vorlage für eine Änderung des Einsatzumfangs ansehen",
+            "note": "Trennen Sie die ursprüngliche Freigabe von den angefragten Zusatzarbeiten."
+          },
           "title": "3. Vereinbaren Sie Übergabe und Abschlussdokumentation",
           "intro": "Eine vollständige Anfrage unterstützt eine Entscheidung; sie erlaubt keine Ausführung. Ordnen Sie jeder offenen Anforderung eine verantwortliche Person und einen Prüftermin zu. Legen Sie vor der Freigabe fest, wer auf Kundenseite abnimmt und welche Nachweise diese Person erhält.",
           "resources": [

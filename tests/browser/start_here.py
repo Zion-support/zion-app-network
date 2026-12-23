@@ -2459,9 +2459,10 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         for suffix, _ in LOCALES.values():
-            filename = f"datacenter-service-request-guide-2026{suffix}.html"
-            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
-                path=path, content_type="text/html; charset=utf-8"))
+            for filename in (f"datacenter-service-request-guide-2026{suffix}.html",
+                             f"field-visit-handoff-2026{suffix}.html"):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
         for width, height in ((390, 640), (1280, 800)):
             page.set_viewport_size({"width": width, "height": height})
             for locale, (suffix, _) in LOCALES.items():
@@ -2495,6 +2496,17 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(destination.locator("tbody tr")).to_have_count(2)
                     expect(destination.locator("tbody tr").nth(0)).to_contain_text("V2")
                     expect(destination.locator("tbody tr").nth(1)).to_contain_text("V3")
+                    follow_up = destination.locator("[data-guide-section-follow-up]")
+                    scope = f"field-visit-handoff-2026{suffix}.html#scope-change-title"
+                    page.keyboard.press("Tab")
+                    expect(follow_up).to_be_focused()
+                    expect(follow_up).to_be_in_viewport()
+                    expect(follow_up).to_have_attribute("href", GUIDE_ROOT + scope)
+                    expect(follow_up).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + scope)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#scope-change-title")).to_be_focused()
 
     def test_visit_quote_extra_time_opens_local_calculator_at_390px(self):
         page = self.page
