@@ -37,6 +37,13 @@ FIELD_SLA_CASES = {
     "fr": ("Délais de service", "pas une preuve de respect du SLA"),
     "de": ("Servicefristen prüfen", "kein Nachweis der SLA-Einhaltung"),
 }
+FIELD_ARCHIVE_CASES = {
+    "en": ("Historical article URL (unavailable at last check)", "Open the current pilot acceptance example", "unavailable when checked"),
+    "pt-BR": ("Endereço do artigo histórico (indisponível na última verificação)", "Abra o exemplo atual de aceitação do piloto", "estava indisponível na verificação"),
+    "es": ("Dirección del artículo histórico (no disponible en la última comprobación)", "Abra el ejemplo actual de aceptación del piloto", "no estaba disponible en la comprobación"),
+    "fr": ("Adresse de l’article historique (indisponible lors de la dernière vérification)", "Ouvrir l’exemple actuel d’acceptation du pilote", "était indisponible lors de la vérification"),
+    "de": ("Adresse des historischen Artikels (bei letzter Prüfung nicht verfügbar)", "Aktuelles Beispiel für die Pilotabnahme öffnen", "war bei der Prüfung"),
+}
 VIEWPORTS = ((390, 640), (1366, 768))
 
 
@@ -117,6 +124,40 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(source_url)
                     expect(link).to_be_visible()
 
+
+
+    def test_field_historical_article_has_working_local_pilot_fallback(self):
+        for lang, (suffix, *_rest) in CASES.items():
+            archived_label, current_label, unavailable = FIELD_ARCHIVE_CASES[lang]
+            for viewport in VIEWPORTS:
+                with self.subTest(lang=lang, viewport=viewport):
+                    source = f"app/network-field-service-showcase{suffix}.html"
+                    destination = f"app-to-pilot-paths-2026{suffix}.html"
+                    page, _ = self.open_page(lang, viewport, source, hr=destination)
+                    source_url = ORIGIN + PREFIX + source + "#field-network-current-planning"
+                    page.goto(source_url)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    card = page.locator("#field-network-current-planning")
+                    expect(card).to_have_count(1)
+                    expect(card).to_have_attribute("tabindex", "-1")
+                    historical = page.locator("#field-network-historical-article")
+                    expect(historical).to_have_count(1)
+                    expect(historical.locator("p")).to_contain_text(unavailable)
+                    archived = historical.get_by_role("link", name=archived_label, exact=True)
+                    expect(archived).to_have_attribute("href", ORIGIN + "/blog/zion-ai-app-network-770-apps/")
+                    expect(archived).to_have_attribute("hreflang", "en")
+                    current = card.get_by_role("link", name=current_label, exact=True)
+                    expect(current).to_have_attribute("href", PREFIX + destination + "#pilot-acceptance-example")
+                    expect(current).to_have_attribute("hreflang", lang)
+                    expect(card.locator("a")).to_have_count(1)
+                    self.assertTrue(card.evaluate("el => el.nextElementSibling.id === 'field-network-historical-article'"))
+                    self.focus_through_section(page, "#field-network-current-planning", current)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + PREFIX + destination + "#pilot-acceptance-example")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#pilot-acceptance-example")).to_be_visible()
+                    page.go_back()
+                    expect(page).to_have_url(source_url)
 
     def test_field_sla_timing_is_not_compliance_evidence(self):
         for lang, (suffix, _, external_suffix, *_rest) in CASES.items():
