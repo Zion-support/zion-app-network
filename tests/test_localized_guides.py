@@ -1240,6 +1240,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 anchors = [s for s in target.find('section') if s.get('id') == 'scanner-incident-handoff']
                 self.assertEqual(len(anchors), 1)
                 self.assertEqual(anchors[0].get('tabindex'), '-1')
+                source = (ROOT / filename).read_text(encoding='utf-8')
+                example = source.split('id="scanner-incident-handoff"', 1)[1].split('</section>', 1)[0]
+                evidence = f'app-network-batch57-sept27{suffix}.html'
+                self.assertEqual(Page(example).find('a'), [
+                    {'data-scanner-incident-evidence': None, 'href': evidence + '#incident-evidence',
+                     'hreflang': lang},
+                ])
+                evidence_page = Page((ROOT / evidence).read_text(encoding='utf-8'))
+                self.assertEqual(evidence_page.find('html')[0]['lang'], lang)
+                self.assertEqual([a.get('tabindex') for a in evidence_page.find('section')
+                                  if a.get('id') == 'incident-evidence'], ['-1'])
 
     def test_asset_return_records_expected_and_observed_serials_separately(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
