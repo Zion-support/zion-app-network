@@ -111,7 +111,7 @@ const fieldGuideCases = [
   ['app-network-batch79-oct05', 'services', '#practice'],
   ['app-network-batch80-oct05', 'documents', '#practice'],
   ['app-network-ai-data-analytics-2026', 'metric-coverage', '#sample-coverage'],
-  ['network-green-energy-education-showcase', 'education', '#energy'],
+  ['network-green-energy-education-showcase', 'education', '#energy-extra'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
@@ -156,7 +156,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isFormBuilder ? 'preserve-field-guide-fragments-v2.js?v=form-builder-starting-point'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
-        : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-sections'
+        : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-energy-anchor'
         : isCalculatorPlanning ? 'preserve-field-guide-fragments-v2.js?v=calculator-planning-sections'
         : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=handoff-worked-examples';
@@ -177,7 +177,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isFormBuilder ? ['request-to-completion', 'starting-point', 'tray-fit', 'return-intake']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
         : isSre ? ['controlled-change', 'incident-evidence']
-        : isGreenEducation ? ['education', 'pilot-decision']
+        : isGreenEducation ? ['education', 'pilot-decision', 'energy']
         : isCalculatorPlanning ? ['planning-tools', 'more-planning']
         : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
@@ -258,7 +258,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         const missingSections = isVoice ? [missing, ...sections.slice(1)]
           : isFieldDoc ? [missing, 'timestamp-reconciliation-example']
           : section === 'sample-handoff' ? [missing, 'replacement-serial-mismatch', 'rented-equipment-site-change']
-          : [missing];
+          : isGreenEducation ? [missing, 'energy'] : [missing];
         for (const id of missingSections) {
           window.location.hash = '#' + id;
           available.delete(id);
