@@ -6269,7 +6269,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                      ['-1', '-1', '-1'])
                 elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate', 'q4-showcase', 'green-education', 'govtech'}:
                     fragment, version = {
-                        'green-education': ('education', 'green-education-sections'),
+                        'green-education': ('education', 'green-education-energy-anchor'),
                         'govtech': ('services', 'govtech-review-sections'),
                         'calculator-planning': ('planning-tools', 'calculator-planning-sections'),
                         'mining-planning': ('sample-coverage', 'mining-sample-coverage'),

@@ -1580,6 +1580,54 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(comparison_links.first).to_be_focused()
 
+    def test_energy_example_language_switch_preserves_the_focused_meter_section(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=green-education-energy-anchor", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        guides = {lang: f"app/network-green-energy-education-showcase{suffix}.html"
+                  for lang, (suffix, _) in LOCALES.items()}
+        for filename in guides.values():
+            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        languages = list(guides)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for index, source in enumerate(languages):
+                target = languages[(index + 1) % len(languages)]
+                with self.subTest(width=width, source=source, target=target):
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guides[source] + "#energy").status, 200)
+                    section = page.locator("#energy")
+                    expect(section).to_be_focused()
+                    nav = page.locator("nav.languages")
+                    links = nav.get_by_role("link")
+                    expect(links).to_have_count(5)
+                    for lang, filename in guides.items():
+                        expect(nav.locator(f'a[hreflang="{lang}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + filename + "#energy")
+                    # Approach the destination through a neighboring language control.
+                    previous_index = index if target != languages[0] else 1
+                    links.nth(previous_index).focus()
+                    page.keyboard.press("Tab" if target != languages[0] else "Shift+Tab")
+                    switch = nav.locator(f'a[hreflang="{target}"]')
+                    expect(switch).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guides[target] + "#energy")
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guides[target])
+                    page.keyboard.press("Tab")
+                    expect(section.get_by_role("link").first).to_be_focused()
+
+                    # Existing supported anchors are retained, not replaced by #energy.
+                    for fragment in ("#education", "#pilot-decision", "", "#practice", "#energy-extra"):
+                        page.goto(root + guides[source] + fragment)
+                        preserved = fragment if fragment in ("#education", "#pilot-decision") else ""
+                        expect(switch).to_have_attribute("href", GUIDE_ROOT + guides[target] + preserved)
+
     def test_energy_meter_examples_round_trip_from_the_local_directory(self):
         import json
         from liquid import Environment

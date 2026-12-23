@@ -112,7 +112,7 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=calculator-planning-sections"></script>'
     if guide['id'] == 'green-education':
         language_nav_attrs = ' data-field-guide-fragment="education"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=green-education-sections"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=green-education-energy-anchor"></script>'
     if guide['id'] == 'catalog-navigation':
         language_nav_attrs = ' data-preserve-catalog-resource-path'
         language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js?v=operational-planning"></script>'
