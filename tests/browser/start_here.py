@@ -593,6 +593,52 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#partial-verification")).to_be_focused()
                 expect(page.locator("#partial-verification-title")).to_be_in_viewport()
 
+    def test_catalog_milestones_round_trip_keeps_native_focus_in_the_local_guide(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            catalog = f"catalog-navigation{suffix}.html"
+            field = f"app/network-field-service-showcase{suffix}.html"
+            for name in (catalog, field):
+                page.route(root + name, lambda route, *, filename=name: route.fulfill(
+                    path=ROOT / filename, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    catalog_url = root + catalog + f"#field-ticket-{code}"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(catalog_url).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    ticket = page.locator(f"#field-ticket-{code}")
+                    expect(ticket).to_be_focused()
+                    ticket_links = ticket.get_by_role("link")
+                    expect(ticket_links).to_have_count(11)
+                    milestones = ticket_links.nth(3)
+                    expect(milestones).to_have_attribute("href", GUIDE_ROOT + field + "#service-workflow")
+                    expect(milestones).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(ticket_links.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#service-workflow")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    workflow = page.locator("#service-workflow")
+                    expect(workflow).to_be_focused()
+                    expect(workflow.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(workflow.locator("table caption")).to_contain_text("SW-07")
+                    workflow_links = workflow.get_by_role("link")
+                    expect(workflow_links).to_have_count(9)
+                    back = workflow_links.last
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + catalog + f"#field-ticket-{code}")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(9):
+                        page.keyboard.press("Tab")
+                        expect(workflow_links.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(catalog_url)
+                    expect(ticket).to_be_focused()
+
     def test_equipment_warranty_cost_opens_the_local_provisional_quote_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
