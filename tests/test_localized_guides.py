@@ -6090,7 +6090,7 @@ class LocalizedGuideTests(unittest.TestCase):
                         'service-request': ('review-handoff', 'service-request-rescheduled'),
                         'field-service': ('service-intake', 'field-service-decisions'),
                         'legal-ops': ('documents', 'legal-review-sections'),
-                        'form-builder-planning': ('request-to-completion', 'form-builder-exercises'),
+                        'form-builder-planning': ('request-to-completion', 'form-builder-starting-point'),
                     }[model['id']]
                     self.assertEqual(scripts, [
                         {'defer': None, 'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=' + version}

@@ -7189,11 +7189,16 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=form-builder-exercises",
+        page.route(root + helper + "?v=form-builder-starting-point",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         guides = {locale: f"form-builder-planning-guide{suffix}.html"
                   for locale, (suffix, _) in LOCALES.items()}
         for filename in guides.values():
+            page.route(root + filename, lambda route, *, path=ROOT / filename:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+        govtech = {lang: f"app-network-batch79-oct05{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        for filename in govtech.values():
             page.route(root + filename, lambda route, *, path=ROOT / filename:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
         for width, height in ((390, 640), (1366, 768)):
@@ -7201,6 +7206,22 @@ class StartHereBrowserTests(unittest.TestCase):
             locales = list(guides)
             for locale, destination in zip(locales, locales[1:] + locales[:1]):
                 with self.subTest(width=width, locale=locale, destination=destination):
+                    start = "#starting-point"
+                    page.goto(root + govtech[locale] + "#services")
+                    expect(page.locator("#services")).to_be_focused()
+                    intake = page.locator(f'#services a[href="{GUIDE_ROOT}{guides[locale]}{start}"]')
+                    expect(intake).to_have_attribute("hreflang", locale)
+                    intake.press("Enter")
+                    expect(page).to_have_url(root + guides[locale] + start)
+                    expect(page.locator(start)).to_be_focused()
+                    switch = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]')
+                    expect(switch).to_have_attribute("href", GUIDE_ROOT + guides[destination] + start)
+                    switch.press("Enter")
+                    expect(page).to_have_url(root + guides[destination] + start)
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator(start)).to_be_focused()
+                    expect(page.locator(start + " h2")).to_be_in_viewport()
+                    expect(page.locator(start + " tbody tr")).to_have_count(4)
                     homepage = "" if locale == "en" else f"home-{locale[:2]}.html"
                     self.assertEqual(page.goto(root + homepage + "#form-builder-planning").status, 200)
                     first = "request-to-completion"

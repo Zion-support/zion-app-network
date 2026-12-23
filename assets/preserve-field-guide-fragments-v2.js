@@ -55,7 +55,7 @@
     'client-review': ['spare-readiness'],
     'people-planning': ['energy-water'],
     'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation'],
-    'request-to-completion': ['tray-fit', 'return-intake'],
+    'request-to-completion': ['starting-point', 'tray-fit', 'return-intake'],
     'representative-test': ['partial-verification', 'departure-example-title'],
     'sample-handoff': [
       'rack-access-evidence', 'scope-change-example', 'scope-change-title', 'scope-change-message',
