@@ -1528,6 +1528,58 @@ class StartHereBrowserTests(unittest.TestCase):
                         page.keyboard.press("Tab")
                         expect(page.locator("#more-guides summary").first).to_be_focused()
 
+    def test_missing_meter_reading_round_trip_keeps_local_keyboard_focus(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, (suffix, _) in LOCALES.items():
+            baseline = f"app-network-batch78-oct04{suffix}.html"
+            missing = f"app/network-green-energy-education-showcase{suffix}.html"
+            for filename in (baseline, missing):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + baseline + "#energy-water").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    comparison = page.locator("#energy-water")
+                    expect(comparison).to_be_focused()
+                    comparison_links = comparison.get_by_role("link")
+                    expect(comparison_links).to_have_count(14)
+                    for index in range(13):
+                        page.keyboard.press("Tab")
+                        expect(comparison_links.nth(index)).to_be_focused()
+                    forward = comparison_links.nth(12)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + missing + "#energy")
+                    expect(forward).to_have_attribute("hreflang", lang)
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+
+                    expect(page).to_have_url(root + missing + "#energy")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    energy = page.locator("#energy")
+                    expect(energy).to_be_focused()
+                    expect(energy.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(energy.get_by_role("table")).to_contain_text("117 kWh")
+                    energy_links = energy.get_by_role("link")
+                    expect(energy_links).to_have_count(6)
+                    page.keyboard.press("Tab")
+                    expect(energy_links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = energy_links.nth(1)
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("href", root + baseline + "#energy-water")
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Enter")
+
+                    expect(page).to_have_url(root + baseline + "#energy-water")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(comparison).to_be_focused()
+                    expect(comparison.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(comparison_links.first).to_be_focused()
+
     def test_energy_meter_examples_round_trip_from_the_local_directory(self):
         import json
         from liquid import Environment
