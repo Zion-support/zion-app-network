@@ -635,7 +635,8 @@ class StartHereBrowserTests(unittest.TestCase):
         for locale, (suffix, _) in LOCALES.items():
             report = f"field-service-completion-pack-2026{suffix}.html"
             handoff = f"field-visit-handoff-2026{suffix}.html"
-            for name in (report, handoff):
+            request = f"field-documentation-readiness{suffix}.html"
+            for name in (report, handoff, request):
                 page.route(root + name, lambda route, *, filename=name: route.fulfill(
                     path=ROOT / filename, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
@@ -646,7 +647,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     example = page.locator("#partial-verification")
                     expect(example).to_be_focused()
                     choices = example.get_by_role("link")
-                    expect(choices).to_have_count(2)
+                    expect(choices).to_have_count(3)
                     report_link = choices.nth(0)
                     expect(report_link).to_have_attribute("href", "#report")
                     access_link = choices.nth(1)
@@ -663,6 +664,23 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#rack-access-evidence")).to_be_focused()
                     expect(page.locator("#rack-access-evidence-title")).to_be_in_viewport()
+
+                    self.assertEqual(page.goto(root + report + "#partial-verification").status, 200)
+                    expect(example).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(access_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    request_link = choices.nth(2)
+                    expect(request_link).to_be_focused()
+                    expect(request_link).to_be_in_viewport()
+                    expect(request_link).to_have_attribute("href", request + "#pedido-titulo")
+                    expect(request_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + request + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
 
     def test_a_to_z_showcases_open_the_local_directory_on_mobile_keyboard(self):
         page = self.page
