@@ -2052,7 +2052,9 @@ class StartHereBrowserTests(unittest.TestCase):
                 target = f"field-service-completion-pack-2026{suffix}.html"
                 start = ORIGIN + GUIDE_ROOT + source
                 destination = ORIGIN + GUIDE_ROOT + target
-                for url, filename in ((start, source), (destination, target)):
+                evidence = f"app-network-batch57-sept27{suffix}.html"
+                incident = ORIGIN + GUIDE_ROOT + evidence
+                for url, filename in ((start, source), (destination, target), (incident, evidence)):
                     page.route(url, lambda route, *, path=ROOT / filename:
                                route.fulfill(path=path, content_type="text/html; charset=utf-8"))
                 self.assertEqual(page.goto(start + "#checklist-title").status, 200)
@@ -2075,6 +2077,23 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(example.locator("li")).to_have_count(2)
                 expect(page.locator("#report")).to_have_count(1)
                 expect(page.locator("#representative-test")).to_have_count(1)
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(width=width):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(destination + "#" + section).status, 200)
+                        expect(example).to_be_focused()
+                        page.keyboard.press("Tab")
+                        next_step = example.locator("[data-scanner-incident-evidence]")
+                        expect(next_step).to_be_focused()
+                        expect(next_step).to_be_in_viewport()
+                        expect(next_step).to_have_attribute("href", evidence + "#incident-evidence")
+                        expect(next_step).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(incident + "#incident-evidence")
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator("#incident-evidence")).to_be_focused()
+                page.set_viewport_size({"width": 390, "height": 640})
 
     def test_equipment_quote_lot_example_reaches_the_local_warranty_at_390px(self):
         page = self.page
