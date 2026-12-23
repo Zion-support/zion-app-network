@@ -426,3 +426,67 @@ test('Reader enhancement exits without touching unrelated routes', () => {
     window: { location: { pathname: '/pt/discovery/' }, addEventListener() { assert.fail('unexpected handler'); } },
   });
 });
+
+const catalogCollectionsScript = fs.readFileSync(path.join(root, 'assets/preserve-catalog-resource-path.js'), 'utf8');
+const catalogCodes = ['en', 'pt', 'es', 'fr', 'de'];
+const catalogLangs = ['en', 'pt-BR', 'es', 'fr', 'de'];
+const catalogHrefs = suffixes.map((suffix) => `/zion-app-network/catalog-navigation${suffix}.html`);
+
+for (const [index, code] of catalogCodes.entries()) {
+  test(`Preserve the translated collections and existing catalog sections from ${catalogLangs[index]}`, () => {
+    const page = fs.readFileSync(path.join(root, catalogHrefs[index].split('/').pop()), 'utf8');
+    assert.match(page, /<script defer src="\/zion-app-network\/assets\/preserve-catalog-resource-path\.js\?v=translated-collections"><\/script>/);
+    const [, nav] = page.match(/<nav\s[^>]*data-preserve-catalog-resource-path[^>]*>(.*?)<\/nav>/s);
+    const entries = [...nav.matchAll(/<a href="([^"]+)" lang="[^"]+" hreflang="([^"]+)"/g)];
+    assert.deepEqual(entries.map((entry) => entry.slice(1)), catalogHrefs.map((href, i) => [href, catalogLangs[i]]));
+    const makeLink = (href, hreflang) => ({
+      href, hreflang,
+      getAttribute(name) { assert.equal(name, 'href'); return this.href; },
+      setAttribute(name, value) { assert.equal(name, 'href'); this.href = value; },
+    });
+    const links = entries.map((entry) => makeLink(entry[1], entry[2]));
+    const unrelated = makeLink('/elsewhere/catalog-navigation.html', 'en');
+    const name = `translated-collections-${code}`;
+    const sections = [...page.matchAll(new RegExp(`<section[^>]*\\sid="${name}"[^>]*>`, 'g'))];
+    assert.equal(sections.length, 1);
+    assert.match(sections[0][0], /\stabindex="-1"(?=\s|>)/);
+    const prefixes = ['start-here', 'resource-path', 'field-ticket', 'operational-planning', 'translated-collections'];
+    const available = new Set(prefixes.map((prefix) => `${prefix}-${code}`));
+    const location = new URL(`https://ziontechgroup.com${catalogHrefs[index]}#${name}`);
+    const handlers = new Map();
+    vm.runInNewContext(catalogCollectionsScript, {
+      URL,
+      window: { location, addEventListener(event, handler) { handlers.set(event, handler); } },
+      document: {
+        getElementById(id) { return available.has(id) ? {} : null; },
+        querySelector(selector) {
+          assert.equal(selector, 'nav[data-preserve-catalog-resource-path]');
+          return { querySelectorAll(query) {
+            assert.equal(query, 'a[hreflang][href]');
+            return [...links, unrelated];
+          } };
+        },
+      },
+    });
+    const hrefs = () => links.map((link) => link.href);
+    const localized = (prefix) => catalogHrefs.map((href, i) => `${href}#${prefix}-${catalogCodes[i]}`);
+    assert.deepEqual(hrefs(), localized('translated-collections'));
+    for (const prefix of prefixes) {
+      location.hash = `${prefix}-${code}`;
+      handlers.get('hashchange')();
+      handlers.get('pageshow')();
+      assert.deepEqual(hrefs(), localized(prefix));
+    }
+    const wrongCode = catalogCodes[(index + 1) % catalogCodes.length];
+    for (const hash of ['', 'practice', 'translated-collections-unlisted', `translated-collections-${wrongCode}`]) {
+      location.hash = hash;
+      handlers.get('hashchange')();
+      assert.deepEqual(hrefs(), catalogHrefs);
+    }
+    available.delete(name);
+    location.hash = name;
+    handlers.get('pageshow')();
+    assert.deepEqual(hrefs(), catalogHrefs);
+    assert.equal(unrelated.href, '/elsewhere/catalog-navigation.html');
+  });
+}

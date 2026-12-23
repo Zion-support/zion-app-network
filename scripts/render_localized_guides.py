@@ -115,7 +115,7 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=green-education-energy-anchor"></script>'
     if guide['id'] == 'catalog-navigation':
         language_nav_attrs = ' data-preserve-catalog-resource-path'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js?v=operational-planning"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js?v=translated-collections"></script>'
     guide_style = ('<style>#reliability:focus{outline:2px solid var(--focus);outline-offset:4px}</style>'
                    if guide['id'] == 'infrastructure' else '')
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
@@ -161,6 +161,7 @@ def render(guide, locale, guides):
         focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'rescheduled-installation'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('field-service', 'service-workflow'), ('field-service', 'field-resources'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('storage-maintenance', 'spare-readiness'), ('storage-maintenance', 'execution-evidence'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('govtech', 'services'), ('govtech', 'operations'), ('legal-ops', 'documents'), ('legal-ops', 'review-status'), ('industry-planning', 'planning-paths'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'rental-kit'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources'), ('q4-showcase', 'property'), ('q4-showcase', 'education'), ('q4-showcase', 'energy'), ('q4-showcase', 'space'), ('q4-showcase', 'platform'), ('q4-showcase', 'governance'), ('green-education', 'pilot-decision'), ('green-education', 'education'), ('green-education', 'energy'), ('form-builder-planning', 'starting-point'), ('form-builder-planning', 'tray-fit'), ('form-builder-planning', 'return-intake')} else ''
         if guide['id'] == 'catalog-navigation' and section['id'] in {
             f'start-here-{locale}', f'resource-path-{locale}', f'operational-planning-{locale}', f'field-ticket-{locale}',
+            f'translated-collections-{locale}',
         }:
             focus = ' tabindex="-1"'
         return_action = ''

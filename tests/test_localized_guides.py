@@ -6260,13 +6260,13 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide-v2.js'}])
                 elif model['id'] == 'catalog-navigation':
                     self.assertEqual(scripts, [
-                        {'defer': None, 'src': '/zion-app-network/assets/preserve-catalog-resource-path.js?v=operational-planning'},
+                        {'defer': None, 'src': '/zion-app-network/assets/preserve-catalog-resource-path.js?v=translated-collections'},
                     ])
                     self.assertEqual(sum('data-preserve-catalog-resource-path' in n for n in p.find('nav')), 1)
-                    self.assertGreaterEqual(set(ids), {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'})
-                    self.assertEqual([a.get('tabindex') for a in p.find('section')
-                                      if a.get('id') in {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'}],
-                                     ['-1', '-1', '-1'])
+                    self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'}, {
+                        f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}',
+                        f'operational-planning-{locale}', f'translated-collections-{locale}',
+                    })
                 elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate', 'q4-showcase', 'green-education', 'govtech'}:
                     fragment, version = {
                         'green-education': ('education', 'green-education-energy-anchor'),
