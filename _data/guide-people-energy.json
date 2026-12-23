@@ -102,7 +102,11 @@
               "description": "Fictional shift: four technicians are needed. Of five names, one has an expired certification and is excluded. One of the four qualified technicians cannot cover the full shift. Enter 4 needed, 4 qualified and 1 qualified but unavailable. Only 3 can cover the shift: 1 is missing. Verify a qualified substitute or a different window before confirming the roster.",
               "href": "/zion-app-network/app-network-batch55-sept27.html#v0",
               "language": "en",
-              "linkLabel": "Open the shift coverage calculator"
+              "linkLabel": "Open the shift coverage calculator",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27.html#on-call-planning",
+                "label": "Return to SRE on-call planning"
+              }
             },
             {
               "name": "Compare other industry planning paths",
@@ -315,7 +319,11 @@
               "description": "Turno fictício: são necessários quatro técnicos. Dos cinco nomes, um está com a certificação vencida e fica de fora. Um dos quatro técnicos habilitados não consegue cumprir o turno inteiro. Digite 4 necessários, 4 habilitados e 1 habilitado indisponível. Só 3 podem cobrir o turno: falta 1. Confirme um substituto habilitado ou outra janela antes de fechar a escala.",
               "href": "/zion-app-network/app-network-batch55-sept27-pt.html#v0",
               "language": "pt",
-              "linkLabel": "Abrir o simulador de cobertura do turno"
+              "linkLabel": "Abrir o simulador de cobertura do turno",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#on-call-planning",
+                "label": "Voltar ao planejamento de plantão de SRE"
+              }
             },
             {
               "name": "Compare outros caminhos de planejamento por setor",
@@ -528,7 +536,11 @@
               "description": "Turno ficticio: se necesitan cuatro técnicos. De los cinco nombres, uno tiene la certificación caducada y queda fuera. Uno de los cuatro técnicos cualificados no puede cubrir todo el turno. Introduce 4 necesarios, 4 cualificados y 1 cualificado no disponible. Solo 3 pueden cubrir el turno: falta 1. Confirma un sustituto cualificado u otro horario antes de cerrar el cuadrante.",
               "href": "/zion-app-network/app-network-batch55-sept27-es.html#v0",
               "language": "es",
-              "linkLabel": "Abrir el simulador de cobertura del turno"
+              "linkLabel": "Abrir el simulador de cobertura del turno",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27-es.html#on-call-planning",
+                "label": "Volver a la planificación de guardias de SRE"
+              }
             },
             {
               "name": "Compare otras rutas de planificación por sector",
@@ -741,7 +753,11 @@
               "description": "Exemple fictif : quatre techniciens sont nécessaires. Sur les cinq noms, une personne est écartée car sa certification a expiré. L’un des quatre techniciens qualifiés ne peut pas assurer tout le créneau. Saisissez 4 requis, 4 qualifiés et 1 qualifié indisponible. Seuls 3 peuvent assurer le créneau : il en manque 1. Vérifiez qu’un remplaçant est qualifié ou choisissez un autre créneau avant de confirmer le planning.",
               "href": "/zion-app-network/app-network-batch55-sept27-fr.html#v0",
               "language": "fr",
-              "linkLabel": "Ouvrir le simulateur de couverture du créneau"
+              "linkLabel": "Ouvrir le simulateur de couverture du créneau",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27-fr.html#on-call-planning",
+                "label": "Revenir à la planification des astreintes SRE"
+              }
             },
             {
               "name": "Comparer les autres parcours de planification par secteur",
@@ -954,7 +970,11 @@
               "description": "Fiktive Schicht: Vier Techniker werden benötigt. Eine der fünf Personen hat eine abgelaufene Zertifizierung und zählt deshalb nicht mit. Eine der vier qualifizierten Personen kann nicht die ganze Schicht übernehmen. Geben Sie 4 benötigte, 4 qualifizierte und 1 qualifizierte, aber nicht verfügbare Person ein. Nur 3 können die Schicht übernehmen: 1 Person fehlt. Prüfen Sie einen qualifizierten Ersatz oder ein anderes Zeitfenster, bevor Sie den Schichtplan bestätigen.",
               "href": "/zion-app-network/app-network-batch55-sept27-de.html#v0",
               "language": "de",
-              "linkLabel": "Rechner für die Schichtabdeckung öffnen"
+              "linkLabel": "Rechner für die Schichtabdeckung öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27-de.html#on-call-planning",
+                "label": "Zur SRE-Bereitschaftsplanung zurückkehren"
+              }
             },
             {
               "name": "Weitere Planungswege nach Branche vergleichen",

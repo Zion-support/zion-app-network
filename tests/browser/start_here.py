@@ -1564,6 +1564,20 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(example.get_by_role("heading")).to_be_in_viewport()
                     page.keyboard.press("Tab")
                     expect(example.get_by_role("link").first).to_be_focused()
+                    back = example.get_by_role("link").last
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + sre + "#on-call-planning")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + sre + "#on-call-planning")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    source = page.locator("#on-call-planning")
+                    expect(source).to_be_focused()
+                    expect(source.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(source.get_by_role("link").first).to_be_focused()
 
     def test_missing_meter_reading_round_trip_keeps_local_keyboard_focus(self):
         page = self.page
@@ -5319,7 +5333,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#people-planning")
                     expect(section).to_be_focused()
                     case = section.locator("#shift-qualification-example")
-                    link = case.get_by_role("link")
+                    link = case.get_by_role("link").first
                     expect(link).to_have_attribute("hreflang", locale)
                     section.locator('a[href$="#planning-tools"]').press("Tab")
                     expect(link).to_be_focused()
