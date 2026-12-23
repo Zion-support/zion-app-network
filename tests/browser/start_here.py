@@ -1528,6 +1528,43 @@ class StartHereBrowserTests(unittest.TestCase):
                         page.keyboard.press("Tab")
                         expect(page.locator("#more-guides summary").first).to_be_focused()
 
+    def test_on_call_peak_card_opens_the_local_shift_qualification_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            sre = f"app-network-batch57-sept27{suffix}.html"
+            people = f"app-network-batch78-oct04{suffix}.html"
+            for filename in (sre, people):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + sre + "#on-call-planning").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    cards = page.locator("#on-call-planning").get_by_role("article")
+                    expect(cards).to_have_count(2)
+                    actions = cards.last.get_by_role("link")
+                    expect(actions).to_have_count(2)
+                    primary, direct = actions.first, actions.last
+                    expect(primary).to_have_attribute("href", root + people + "#people-planning")
+                    expect(primary).to_have_attribute("hreflang", locale)
+                    expect(direct).to_have_attribute("href", GUIDE_ROOT + people + "#shift-qualification-example")
+                    expect(direct).to_have_attribute("hreflang", locale)
+                    primary.focus()
+                    page.keyboard.press("Tab")
+                    expect(direct).to_be_focused()
+                    expect(direct).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + people + "#shift-qualification-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#shift-qualification-example")
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(example.get_by_role("link").first).to_be_focused()
+
     def test_missing_meter_reading_round_trip_keeps_local_keyboard_focus(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
