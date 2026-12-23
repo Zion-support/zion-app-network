@@ -3308,6 +3308,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(correction.find('a'), [
                     {'class': 'report-correction-request',
                      'href': source.name + '#pedido-titulo', 'hreflang': lang},
+                    {'class': 'report-correction-signature-review',
+                     'href': f'app-network-batch80-oct05{suffix}.html#review-status', 'hreflang': lang},
                 ])
                 guide = Page((ROOT / f'asset-return-verification-guide{suffix}.html').read_text())
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
