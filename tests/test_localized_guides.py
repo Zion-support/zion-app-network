@@ -7113,7 +7113,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                           if s.get("id") == "spare-readiness"], ["-1"])
                         spare = target_text.split('id="spare-readiness"', 1)[1].split('</section>', 1)[0]
                         links = Page(spare).find("a")
-                        self.assertEqual(len(links), 2)
+                        self.assertEqual(len(links), 3)
                         self.assertEqual(links[0], {
                             "href": f"{renderer.BASE}datacenter-service-request-guide-2026{suffix}.html#define-request",
                             "hreflang": lang, "data-guide-section-return": None,
@@ -7122,6 +7122,21 @@ class LocalizedGuideTests(unittest.TestCase):
                             "href": renderer.path("stock", locale) + "#calculator",
                             "hreflang": lang, "data-guide-section-follow-up": None,
                         })
+                        quote_file = f"field-quote-readiness-2026{suffix}.html"
+                        part_anchor = "quote-part-identification-example"
+                        self.assertEqual(links[2], {
+                            "href": renderer.BASE + quote_file + "#" + part_anchor, "hreflang": lang,
+                        })
+                        quote_text = (ROOT / quote_file).read_text(encoding="utf-8")
+                        quote = Page(quote_text)
+                        self.assertEqual(quote.find("html")[0]["lang"], lang)
+                        self.assertEqual([s.get("tabindex") for s in quote.find("section")
+                                          if s.get("id") == part_anchor], ["-1"])
+                        example = quote_text.split(f'id="{part_anchor}"', 1)[1].split("</section>", 1)[0]
+                        self.assertEqual(Page(example).find("a"), [{
+                            "data-part-identification-next": None,
+                            "href": target + "#spare-readiness", "hreflang": lang,
+                        }])
                     if model in ("stock", "delay"):
                         self.assertEqual(page, renderer.render(model, locale))
                         self.assertIn('id="calculator" tabindex="-1"', page)

@@ -8007,6 +8007,53 @@ class StartHereBrowserTests(unittest.TestCase):
                     "app-to-pilot-paths-2026", section, "pilot-acceptance-title"
                 )
 
+    def test_spare_label_exception_returns_to_local_part_identification_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            quote = f"field-quote-readiness-2026{suffix}.html"
+            for file in (storage, quote):
+                page.route(root + file, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + storage + "#spare-readiness"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    readiness = page.locator("#spare-readiness")
+                    expect(readiness).to_be_focused()
+                    expect(readiness.locator("tbody tr")).to_have_count(3)
+                    expect(readiness.locator("tbody tr").last).to_contain_text("PART-B")
+                    links = readiness.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-guide-section-return", "")
+                    expect(links.nth(1)).to_have_attribute("data-guide-section-follow-up", "")
+                    target = "#quote-part-identification-example"
+                    match = links.last
+                    expect(match).to_have_attribute("href", GUIDE_ROOT + quote + target)
+                    expect(match).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(match).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator(target)
+                    expect(example).to_be_focused()
+                    expect(example).to_contain_text("EX-024-B")
+                    before_spare_check = example.locator("a[data-part-identification-next]")
+                    expect(before_spare_check).to_have_attribute("href", storage + "#spare-readiness")
+                    expect(before_spare_check).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(before_spare_check).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(readiness).to_be_focused()
+
     def test_part_identification_example_preserves_locale_and_opens_spare_readiness(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

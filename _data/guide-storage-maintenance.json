@@ -98,7 +98,15 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Confirm the part’s identity before pricing it",
+              "description": "If the label differs from the approved reference, keep the spare pending. Ask for a legible label with the full part code and revision, and confirm the equipment model before giving a firm price.",
+              "href": "/zion-app-network/field-quote-readiness-2026.html#quote-part-identification-example",
+              "linkLabel": "See how to confirm the complete part code and revision",
+              "language": "en"
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
             "label": "Back to the equipment and scope checklist"
@@ -320,7 +328,15 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Confirme a identificação da peça antes de fechar o preço",
+              "description": "Se a etiqueta divergir da referência aprovada, mantenha a peça de reposição pendente. Peça uma etiqueta legível com o código completo e a revisão da peça e confirme o modelo do equipamento antes de dar um preço definitivo.",
+              "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-part-identification-example",
+              "linkLabel": "Veja como confirmar o código completo e a revisão da peça",
+              "language": "pt"
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
             "label": "Voltar ao checklist de equipamento e escopo"
@@ -542,7 +558,15 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Confirme la identificación de la pieza antes de fijar el precio",
+              "description": "Si la etiqueta no coincide con la referencia aprobada, mantenga el repuesto como pendiente. Pida una etiqueta legible con el código completo y la revisión de la pieza y confirme el modelo del equipo antes de dar un precio firme.",
+              "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-part-identification-example",
+              "linkLabel": "Vea cómo confirmar el código completo y la revisión de la pieza",
+              "language": "es"
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
             "label": "Volver a la lista de verificación del equipo y el alcance"
@@ -764,7 +788,15 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Confirmez l’identification de la pièce avant de fixer un prix",
+              "description": "Si l’étiquette ne correspond pas à la référence approuvée, laissez la pièce de rechange en attente. Demandez une étiquette lisible avec le code complet et la révision de la pièce, puis confirmez le modèle de l’équipement avant de donner un prix ferme.",
+              "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-part-identification-example",
+              "linkLabel": "Voir comment confirmer le code complet et la révision de la pièce",
+              "language": "fr"
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
             "label": "Revenir à la liste de vérification du matériel et du périmètre"
@@ -986,7 +1018,15 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Das Ersatzteil vor einer verbindlichen Preisangabe identifizieren",
+              "description": "Weicht das Etikett von der freigegebenen Referenz ab, bleibt das Ersatzteil ungeklärt. Bitten Sie um ein lesbares Etikett mit vollständiger Teilenummer und Revision und bestätigen Sie das Gerätemodell, bevor Sie einen verbindlichen Preis nennen.",
+              "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-part-identification-example",
+              "linkLabel": "Vollständige Teilenummer und Revision prüfen",
+              "language": "de"
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
             "label": "Zur Checkliste für Geräte und Leistungsumfang zurück"
