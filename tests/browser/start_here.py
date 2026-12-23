@@ -1122,6 +1122,43 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#pedido-titulo")).to_be_focused()
                 expect(page.locator("#pedido-titulo")).to_be_in_viewport()
 
+    def test_logistics_handoff_opens_the_local_pending_customer_acceptance_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            handoff = f"app/network-industry-planning{suffix}.html"
+            review = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            for filename in (handoff, review):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + handoff + "#logistics-shift-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#logistics-shift-handoff")
+                    expect(section).to_be_focused()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(7)
+                    evidence = choices.nth(3)
+                    expect(evidence).to_have_attribute("href",
+                        GUIDE_ROOT + f"field-documentation-readiness{suffix}.html#pedido-titulo")
+                    acceptance = choices.nth(4)
+                    expect(acceptance).to_have_attribute("href",
+                        GUIDE_ROOT + review + "#acceptance-pending-example")
+                    expect(acceptance).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(acceptance).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#acceptance-pending-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    anchor = page.locator("#acceptance-pending-example")
+                    expect(anchor).to_be_focused()
+                    expect(anchor).to_be_in_viewport()
+
     def test_second_ticket_opens_the_local_follow_up_preparation_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
