@@ -818,7 +818,7 @@ class LocalizedGuideTests(unittest.TestCase):
             "fr": ("Si la réservation provisoire a expiré, vérifiez les points à reconfirmer", "site A", "site B", "bon correspondant"),
             "de": ("Wenn die vorläufige Reservierung abgelaufen ist: prüfen, was neu zu bestätigen ist", "Standort A", "Standort B", "passende Bestellung"),
         }
-        for locale, terms in cases.items():
+        for locale, (action_label, *terms) in cases.items():
             with self.subTest(locale=locale):
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 lang = guides.UI[locale]["lang"]
@@ -826,6 +826,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 card = review["resources"][-1]
                 self.assertEqual(card["anchorId"], "po-site-mismatch-example")
                 self.assertEqual(card["language"], locale)
+                self.assertEqual(card["linkLabel"], action_label)
                 for term in terms:
                     self.assertIn(term, card["description"])
                 output = guides.render(guide, locale, self.models)
@@ -842,6 +843,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.esc(card["description"]), sample)
                 self.assertEqual(Page(sample).find("h3"), [{"id": "po-site-mismatch-example-title"}])
                 self.assertEqual(Page(sample).find("a"), [{"href": href, "hreflang": lang}])
+                self.assertIn(f'>{guides.esc(action_label)}</a>', sample)
                 self.assertFalse(Page(sample).find("form") or Page(sample).find("input"))
                 check = Page((ROOT / related).read_text(encoding="utf-8"))
                 self.assertEqual(check.find("html")[0]["lang"], lang)
