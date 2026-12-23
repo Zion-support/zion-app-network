@@ -2342,8 +2342,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('network-industry-planning', links[-1]['href'])
                 destination = Page((ROOT / filename).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
-                self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == anchor],
-                                 [anchor])
+                self.assertEqual([h for h in destination.find('h2') if h.get('id') == anchor],
+                                 [{'id': anchor, 'tabindex': '-1'}])
 
     def test_sre_rehearsal_opens_local_operations_practice(self):
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
