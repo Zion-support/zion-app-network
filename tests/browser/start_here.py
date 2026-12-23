@@ -5026,11 +5026,73 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#acceptance-pending-example")).to_be_focused()
 
+    def test_catalog_translated_collections_preserve_return_focus_and_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-catalog-resource-path.js"
+        page.route(root + helper + "?v=translated-collections", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        catalog = {lang: f"catalog-navigation{suffix}.html" for lang, (suffix, _) in LOCALES.items()}
+        industry = {lang: f"app/network-industry-planning{suffix}.html" for lang, (suffix, _) in LOCALES.items()}
+        for filename in (*catalog.values(), *industry.values()):
+            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        languages = list(catalog)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for index, source in enumerate(languages):
+                target = languages[(index + 1) % len(languages)]
+                with self.subTest(source=source, target=target, width=width):
+                    fragment = "#translated-collections-" + source[:2]
+                    expected_return = GUIDE_ROOT + catalog[source] + fragment
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + catalog[source]).status, 200)
+                    page.locator(f'.guide-contents a[href="{fragment}"]').press("Enter")
+                    collections = page.locator(fragment)
+                    expect(collections).to_be_focused()
+                    page.keyboard.press("Tab")
+                    first = collections.get_by_role("link").first
+                    expect(first).to_be_focused()
+                    expect(first).to_have_attribute("href", GUIDE_ROOT + industry[source] + "#planning-paths")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + industry[source] + "#planning-paths")
+                    expect(page.locator("#planning-paths")).to_be_focused()
+                    back = page.locator("#browse-collections").get_by_role("link")
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", source)
+                    expect(back).to_have_attribute("href", expected_return)
+                    back.press("Enter")
+                    expect(page).to_have_url(ORIGIN + expected_return)
+                    expect(collections).to_be_focused()
+
+                    nav = page.locator("nav[data-preserve-catalog-resource-path]")
+                    for lang, filename in catalog.items():
+                        expect(nav.locator(f'a[hreflang="{lang}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + filename + "#translated-collections-" + lang[:2])
+                    switch = nav.locator(f'a[hreflang="{target}"]')
+                    switch.press("Enter")
+                    target_fragment = "#translated-collections-" + target[:2]
+                    expect(page).to_have_url(root + catalog[target] + target_fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + catalog[target])
+                    result = page.locator(target_fragment)
+                    expect(result).to_be_focused()
+                    expect(result.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    next_link = result.get_by_role("link").first
+                    expect(next_link).to_be_focused()
+                    expect(next_link).to_have_attribute("href", GUIDE_ROOT + industry[target] + "#planning-paths")
+
+                    reverse = nav.locator(f'a[hreflang="{source}"]')
+                    for fragment in ("", "#practice", "#translated-collections-unlisted", "#translated-collections-" + source[:2]):
+                        page.goto(root + catalog[target] + fragment)
+                        expect(reverse).to_have_attribute("href", GUIDE_ROOT + catalog[source])
+
     def test_catalog_operational_planning_stays_focused_when_switching_languages(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=operational-planning",
+        page.route(root + helper + "?v=translated-collections",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         catalog = {loc: f"catalog-navigation{suffix}.html" for loc, (suffix, _) in LOCALES.items()}
         for name in catalog.values():
@@ -6405,7 +6467,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         page.set_viewport_size({"width": 390, "height": 640})
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=operational-planning",
+        page.route(root + helper + "?v=translated-collections",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         collection = "CATALOG-PRODUCTIVITY-REVIEW.html"
         # Pages renders the tracked Markdown to .html. Serve its authored HTML
@@ -6518,7 +6580,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=operational-planning",
+        page.route(root + helper + "?v=translated-collections",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         names = {locale: f"catalog-navigation{suffix}.html"
                  for locale, (suffix, _) in LOCALES.items()}
@@ -8898,7 +8960,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=operational-planning", lambda route: route.fulfill(
+        page.route(root + helper + "?v=translated-collections", lambda route: route.fulfill(
             path=ROOT / helper, content_type="text/javascript"))
         catalogs = {}
         for locale, (suffix, _) in LOCALES.items():
