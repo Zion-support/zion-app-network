@@ -2123,6 +2123,37 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(source)).to_be_focused()
                 expect(page.locator(source)).to_be_in_viewport()
 
+    def test_support_handoff_opens_the_local_late_purchase_order_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(locale=locale, width=width):
+                    support_suffix = "-pt" if locale == "pt-BR" else suffix
+                    source = root + f"app-network-ai-customer-support-2026{support_suffix}.html"
+                    filename = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                    target = root + filename + "#late-po-window-example"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(source + "#support-handoff-worked-example").status, 200)
+                    expect(page.locator("#support-handoff-worked-example")).to_be_focused()
+                    for alternate in page.locator(".support-example-language a").all():
+                        page.keyboard.press("Tab")
+                        expect(alternate).to_be_focused()
+                    for name in (".support-purchase-lot-example", ".support-field-receipt-example"):
+                        page.keyboard.press("Tab")
+                        expect(page.locator(name)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    link = page.locator(".support-late-po-window-example")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    expect(link).to_have_attribute("hreflang", locale)
+                    expect(link).to_have_attribute("href", filename + "#late-po-window-example")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#late-po-window-example")).to_be_focused()
+
     def test_support_purchase_lot_round_trip_by_keyboard_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
