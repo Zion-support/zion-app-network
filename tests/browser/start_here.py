@@ -4411,7 +4411,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=before-closure",
+        page.route(root + helper + "?v=acceptance-pending-example",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         langs = list(LOCALES)
         for lang, to in zip(langs, langs[1:] + langs[:1]):
@@ -4431,6 +4431,36 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.goto(root + target + "#before-work")
                 other = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{lang}"]')
                 expect(other).to_have_attribute("href", current)
+
+    def test_pending_acceptance_example_stays_focused_when_switching_languages(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=acceptance-pending-example",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        readers = {lang: f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        anchor = "#acceptance-pending-example"
+        chain = ("pt-BR", "en", "es", "fr", "de", "pt-BR")
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.goto("about:blank")
+            self.assertEqual(page.goto(root + readers[chain[0]] + anchor).status, 200)
+            for source, destination in zip(chain, chain[1:]):
+                with self.subTest(source=source, destination=destination, width=width):
+                    expect(page.locator("html")).to_have_attribute("lang", source)
+                    expect(page.locator("link[rel=canonical]")).to_have_attribute("href", root + readers[source])
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+                    link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]')
+                    expect(link).to_have_attribute("href", readers[destination] + anchor)
+                    link.press("Enter")
+                    expect(page).to_have_url(root + readers[destination] + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator(anchor)).to_be_focused()
+            page.goto(root + readers["pt-BR"])
+            expect(page.locator('nav[data-field-guide-fragment] a[hreflang="en"]')).to_have_attribute(
+                "href", readers["en"])
 
     def test_written_field_request_language_switch_keeps_the_template_in_view_at_390px(self):
         page = self.page

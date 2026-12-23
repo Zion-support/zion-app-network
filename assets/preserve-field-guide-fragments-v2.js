@@ -43,6 +43,7 @@
   }
 
   const additionalSections = {
+    'before-closure': ['acceptance-pending-example'],
     education: ['pilot-decision'],
     'planning-tools': ['more-planning'],
     property: ['education', 'energy', 'space', 'platform', 'governance'],
