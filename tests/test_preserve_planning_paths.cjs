@@ -150,7 +150,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isGovTech ? 'preserve-field-guide-fragments-v2.js?v=govtech-review-sections'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
-        : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-timestamp-example'
+        : isFieldDoc ? 'preserve-field-guide-fragments-v2.js?v=field-photo-example'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-sections'
@@ -170,7 +170,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isAnalytics ? ['metric-coverage']
         : isGovTech ? ['services', 'operations']
         : isLegal ? ['documents', 'review-status']
-        : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example']
+        : isFieldDoc ? ['report-handoff-example', 'pedido-titulo', 'timestamp-reconciliation-example', 'photo-restriction']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
         : isSre ? ['controlled-change', 'incident-evidence']
         : isGreenEducation ? ['education', 'pilot-decision']
