@@ -196,6 +196,10 @@
                 {
                   "href": "/zion-ai-rma-tracker/#rma-example",
                   "label": "See why delivery is not vendor acceptance (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026.html#two-tickets",
+                  "label": "Return to the two-ticket completion example"
                 }
               ]
             }
@@ -414,6 +418,10 @@
                 {
                   "href": "/zion-ai-rma-tracker/index-pt-br.html#rma-example",
                   "label": "Veja por que entrega não é aceite do fornecedor (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#dois-chamados",
+                  "label": "Voltar ao exemplo dos dois chamados da mesma visita"
                 }
               ]
             }
@@ -632,6 +640,10 @@
                 {
                   "href": "/zion-ai-rma-tracker/index-es.html#rma-example",
                   "label": "Por qué la entrega no equivale a la aceptación del proveedor (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-es.html#two-tickets",
+                  "label": "Volver al ejemplo de los dos tickets en una visita"
                 }
               ]
             }
@@ -850,6 +862,10 @@
                 {
                   "href": "/zion-ai-rma-tracker/index-fr.html#rma-example",
                   "label": "Pourquoi la livraison ne vaut pas acceptation du fournisseur (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#two-tickets",
+                  "label": "Revenir à l’exemple des deux tickets pendant une visite"
                 }
               ]
             }
@@ -1068,6 +1084,10 @@
                 {
                   "href": "/zion-ai-rma-tracker/index-de.html#rma-example",
                   "label": "Warum Zustellung keine Annahme durch den Lieferanten ist (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-de.html#two-tickets",
+                  "label": "Zum Beispiel mit zwei Tickets bei einem Einsatz zurückkehren"
                 }
               ]
             }
