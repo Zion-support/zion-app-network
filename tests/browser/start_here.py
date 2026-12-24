@@ -7267,7 +7267,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator('a[href^="/zion-ai-rma-tracker/"]')).to_have_count(1)
                     expect(target).to_have_attribute("hreflang", lang)
                     links = section.locator("a")
-                    expect(links).to_have_count(8)
+                    expect(links).to_have_count(9)
                     ticket_anchor = "dois-chamados" if lang == "pt-BR" else "two-tickets"
                     expect(links.nth(6)).to_have_attribute("href", GUIDE_ROOT + f"field-service-completion-pack-2026{suffix}.html#{ticket_anchor}")
                     expect(links.nth(5)).to_have_attribute("href", expected.removeprefix(ORIGIN))
@@ -7309,7 +7309,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#split-custody")
                     expect(section).to_be_focused()
                     links = section.get_by_role("link")
-                    expect(links).to_have_count(8)
+                    expect(links).to_have_count(9)
                     expect(links.nth(2)).to_have_attribute("href", GUIDE_ROOT + report + "#report")
                     expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT + f"app/network-industry-planning{suffix}.html#logistics-shift-handoff")
                     for index in range(7):
@@ -7370,11 +7370,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     split = page.locator("#split-custody")
                     expect(split).to_be_focused()
                     links = split.get_by_role("link")
-                    expect(links).to_have_count(8)
+                    expect(links).to_have_count(9)
                     for index in range(8):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
-                    back = links.last
+                    back = links.nth(7)
                     expect(back).to_have_attribute("href", GUIDE_ROOT + handoff + "#logistics-shift-handoff")
                     expect(back).to_have_attribute("hreflang", locale)
                     expect(back).to_be_in_viewport()
@@ -11858,6 +11858,26 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#split-custody")).to_be_focused()
                     expect(page.locator("#split-custody-title")).to_be_in_viewport()
+
+                    split = page.locator("#split-custody")
+                    links = split.get_by_role("link")
+                    expect(links).to_have_count(9)
+                    expect(links.nth(7)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"app/network-industry-planning{suffix}.html#logistics-shift-handoff")
+                    for index in range(9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    back = links.nth(8)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + name + "#rented-equipment-site-change")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(sample)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(find_checklist).to_be_focused()
 
     def test_incident_timing_and_pending_acceptance_round_trip_by_keyboard(self):
         page = self.page
