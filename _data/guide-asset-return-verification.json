@@ -200,6 +200,10 @@
                 {
                   "href": "/zion-app-network/field-service-completion-pack-2026.html#two-tickets",
                   "label": "Return to the two-ticket completion example"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning.html#logistics-shift-handoff",
+                  "label": "Return to the shift handoff to assign the missing receipt and next check"
                 }
               ]
             }
@@ -422,6 +426,10 @@
                 {
                   "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#dois-chamados",
                   "label": "Voltar ao exemplo dos dois chamados da mesma visita"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning-pt-br.html#logistics-shift-handoff",
+                  "label": "Voltar à passagem de turno para definir o responsável pelo comprovante pendente e a próxima verificação"
                 }
               ]
             }
@@ -644,6 +652,10 @@
                 {
                   "href": "/zion-app-network/field-service-completion-pack-2026-es.html#two-tickets",
                   "label": "Volver al ejemplo de los dos tickets en una visita"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning-es.html#logistics-shift-handoff",
+                  "label": "Volver al relevo de turno para asignar un responsable del justificante pendiente y la próxima revisión"
                 }
               ]
             }
@@ -866,6 +878,10 @@
                 {
                   "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#two-tickets",
                   "label": "Revenir à l’exemple des deux tickets pendant une visite"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning-fr.html#logistics-shift-handoff",
+                  "label": "Revenir à la relève pour désigner le responsable du justificatif manquant et la prochaine vérification"
                 }
               ]
             }
@@ -1088,6 +1104,10 @@
                 {
                   "href": "/zion-app-network/field-service-completion-pack-2026-de.html#two-tickets",
                   "label": "Zum Beispiel mit zwei Tickets bei einem Einsatz zurückkehren"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning-de.html#logistics-shift-handoff",
+                  "label": "Zur Schichtübergabe zurückkehren, um die Zuständigkeit für den fehlenden Beleg und die nächste Prüfung festzulegen"
                 }
               ]
             }
