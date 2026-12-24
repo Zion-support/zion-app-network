@@ -3308,8 +3308,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(datetime.fromisoformat(times[0]), datetime.fromisoformat(times[1].replace('Z', '+00:00')))
                 self.assertEqual(panel.find('form'), [])
                 destination = f'field-service-completion-pack-2026{suffix}.html'
-                self.assertEqual(panel.find('a'), [{'href': destination + '#report', 'hreflang': lang,
-                                                    'data-timestamp-completion-report': None}])
+                incident = f'app-network-batch57-sept27{suffix}.html'
+                self.assertEqual(panel.find('a'), [
+                    {'href': destination + '#report', 'hreflang': lang, 'data-timestamp-completion-report': None},
+                    {'href': incident + '#incident-evidence', 'hreflang': lang,
+                     'class': 'timestamp-incident-evidence-return'},
+                ])
+                incident_page = Page((ROOT / incident).read_text(encoding='utf-8'))
+                self.assertEqual(incident_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in incident_page.find('section')
+                                  if s.get('id') == 'incident-evidence'], ['-1'])
                 report_text = (ROOT / destination).read_text(encoding='utf-8')
                 report = Page(report_text)
                 self.assertEqual(report.find('html')[0]['lang'], lang)

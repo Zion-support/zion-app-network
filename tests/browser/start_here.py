@@ -4950,6 +4950,58 @@ class StartHereBrowserTests(unittest.TestCase):
                             expect(page.locator("html")).to_have_attribute("lang", destination)
                             expect(page.locator(fragment)).to_be_focused()
 
+    def test_incident_evidence_timestamp_round_trips_to_the_local_guide_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            incident = f"app-network-batch57-sept27{suffix}.html"
+            field = f"field-documentation-readiness{suffix}.html"
+            for name in (incident, field):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + incident + "#incident-evidence"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#incident-evidence")
+                    expect(section).to_be_focused()
+                    incident_links = section.get_by_role("link")
+                    expect(incident_links).to_have_count(12)
+                    forward = incident_links.nth(10)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + field + "#timestamp-reconciliation-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(11):
+                        page.keyboard.press("Tab")
+                        expect(incident_links.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#timestamp-reconciliation-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#timestamp-reconciliation-example")
+                    expect(example).to_be_focused()
+                    expect(example.locator("h2")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    first = example.locator("[data-timestamp-completion-report]")
+                    expect(first).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(first).to_be_focused()
+                    back = example.locator(".timestamp-incident-evidence-return")
+                    expect(back).to_have_attribute("href", incident + "#incident-evidence")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
