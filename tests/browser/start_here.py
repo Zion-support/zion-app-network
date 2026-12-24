@@ -2115,14 +2115,15 @@ class StartHereBrowserTests(unittest.TestCase):
             names = (f"asset-return-verification-guide{suffix}.html",
                      f"app-network-batch99-oct08{collection_suffix}.html",
                      f"app-network-batch73-oct03{collection_suffix}.html",
-                     f"equipment-lifecycle-decision-guide-2026{suffix}.html")
+                     f"equipment-lifecycle-decision-guide-2026{suffix}.html",
+                     f"storage-maintenance-briefing-2026{suffix}.html")
             filenames[lang] = names
             for name in names:
                 page.route(root + name, lambda route, *, name=name: route.fulfill(
                     path=ROOT / name, content_type="text/html; charset=utf-8"))
         for width, height in ((390, 640), (1366, 768)):
             page.set_viewport_size({"width": width, "height": height})
-            for lang, (guide, showcase, calculator, equipment) in filenames.items():
+            for lang, (guide, showcase, calculator, equipment, spare) in filenames.items():
                 with self.subTest(lang=lang, width=width):
                     page.goto("about:blank")
                     self.assertEqual(page.goto(root + guide + "#verify-return").status, 200)
@@ -2167,6 +2168,22 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(case).to_be_focused()
                     expect(case.get_by_role("heading", level=2)).to_be_in_viewport()
                     expect(case.locator(".purchase-lot-supplier-reply")).to_be_visible()
+                    lot_links = case.get_by_role("link")
+                    expect(lot_links).to_have_count(5)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(lot_links.nth(index)).to_be_focused()
+                    spare_link = case.locator("[data-purchase-lot-spare-readiness]")
+                    expect(spare_link).to_be_focused()
+                    expect(spare_link).to_be_in_viewport()
+                    expect(spare_link).to_have_attribute("href", spare + "#spare-readiness")
+                    expect(spare_link).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + spare + "#spare-readiness")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    readiness = page.locator("#spare-readiness")
+                    expect(readiness).to_be_focused()
+                    expect(readiness.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
         page = self.page
@@ -2442,7 +2459,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertIn(qty, case.inner_text())
                 expect(page.locator("#equipment-availability-example")).to_have_count(1)
                 expect(page.locator("#equipment-destination-example")).to_have_count(1)
-                expect(case.get_by_role("link")).to_have_count(4)
+                expect(case.get_by_role("link")).to_have_count(5)
+                expect(case.locator("[data-purchase-lot-spare-readiness]")).to_have_count(1)
                 expect(case.locator("a.purchase-lot-field-request")).to_have_count(1)
                 queue = case.locator("a.purchase-lot-shared-queue")
                 expect(queue).to_have_count(1)
