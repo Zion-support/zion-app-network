@@ -53,7 +53,7 @@
     'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example', 'photo-restriction'],
     'controlled-change': ['incident-evidence'],
     'service-intake': ['field-resources'],
-    'client-review': ['spare-readiness'],
+    'client-review': ['spare-readiness', 'execution-evidence'],
     'people-planning': ['energy-water'],
     'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation'],
     'request-to-completion': ['starting-point', 'tray-fit', 'return-intake'],

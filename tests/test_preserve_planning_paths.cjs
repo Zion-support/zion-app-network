@@ -148,7 +148,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isPeopleEnergy ? 'preserve-field-guide-fragments-v2.js?v=people-energy-baseline'
         : isRealEstate ? 'preserve-field-guide-fragments-v2.js?v=property-resources'
         : isQuarterlyShowcase ? 'preserve-field-guide-fragments-v2.js?v=q4-showcase-sections'
-        : isStorage ? 'preserve-field-guide-fragments-v2.js?v=storage-spare-readiness'
+        : isStorage ? 'preserve-field-guide-fragments-v2.js?v=storage-execution-evidence'
         : isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isGovTech ? 'preserve-field-guide-fragments-v2.js?v=govtech-review-sections'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
@@ -169,7 +169,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isPeopleEnergy ? ['people-planning', 'energy-water']
         : isRealEstate ? ['property-resources']
         : isQuarterlyShowcase ? ['property', 'education', 'energy', 'space', 'platform', 'governance']
-        : isStorage ? ['client-review', 'spare-readiness']
+        : isStorage ? ['client-review', 'spare-readiness', 'execution-evidence']
         : isAnalytics ? ['metric-coverage']
         : isGovTech ? ['services', 'operations']
         : isLegal ? ['documents', 'review-status']
@@ -258,6 +258,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         const missingSections = isVoice ? [missing, ...sections.slice(1)]
           : isFieldDoc ? [missing, 'timestamp-reconciliation-example']
           : section === 'sample-handoff' ? [missing, 'replacement-serial-mismatch', 'rented-equipment-site-change']
+          : isStorage ? [missing, 'execution-evidence']
           : isGreenEducation ? [missing, 'energy'] : [missing];
         for (const id of missingSections) {
           window.location.hash = '#' + id;
