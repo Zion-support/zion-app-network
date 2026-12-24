@@ -2845,16 +2845,29 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(handoff).to_be_focused()
                     expect(handoff.locator("tbody tr")).to_have_count(2)
                     choices = handoff.get_by_role("link")
-                    expect(choices).to_have_count(7)
-                    expect(choices.nth(5)).to_have_attribute(
-                        "href", root + f"cases-{locale[:2]}.html#dispatch")
+                    expect(choices).to_have_count(8)
+                    visit = f"field-visit-handoff-2026{suffix}.html"
+                    completion = f"field-service-completion-pack-2026{suffix}.html"
+                    expected_hrefs = (
+                        GUIDE_ROOT + visit + "#scope-change-title",
+                        root + visit + "#checklist-title",
+                        root + completion + "#report",
+                        root + completion,
+                        GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#split-custody",
+                        root + f"cases-{locale[:2]}.html#dispatch",
+                        GUIDE_ROOT + visit + "#rack-access-evidence",
+                        GUIDE_ROOT + checklist + "#late-po-window-example",
+                    )
+                    for index, href in enumerate(expected_hrefs):
+                        expect(choices.nth(index)).to_have_attribute("href", href)
+                        expect(choices.nth(index)).to_have_attribute("hreflang", locale)
                     sample = handoff.locator("#po-site-mismatch-example")
                     expect(sample).to_have_attribute("tabindex", "-1")
                     link = sample.get_by_role("link")
                     anchor = "#late-po-window-example"
                     expect(link).to_have_attribute("href", GUIDE_ROOT + checklist + anchor)
                     expect(link).to_have_attribute("hreflang", locale)
-                    for index in range(7):
+                    for index in range(len(expected_hrefs)):
                         page.keyboard.press("Tab")
                         expect(choices.nth(index)).to_be_focused()
                     expect(link).to_be_focused()
