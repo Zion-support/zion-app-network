@@ -2354,7 +2354,6 @@ class StartHereBrowserTests(unittest.TestCase):
 
     def test_second_technician_handoff_and_local_shift_calculator_round_trip_at_390px(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         for asset in ("operations-cases.css", "field-calculators.css", "field-calculators.js"):
             asset_path = f"assets/{asset}"
             asset_type = "text/javascript" if asset.endswith(".js") else "text/css"
@@ -2363,44 +2362,62 @@ class StartHereBrowserTests(unittest.TestCase):
                        route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
 
         for locale, (suffix, _) in LOCALES.items():
-            with self.subTest(locale=locale):
-                source = f"field-visit-handoff-2026{suffix}.html"
-                calculator_suffix = "-pt" if locale == "pt-BR" else suffix
-                target = f"app-network-batch55-sept27{calculator_suffix}.html"
-                source_url = ORIGIN + GUIDE_ROOT + source
-                target_url = ORIGIN + GUIDE_ROOT + target
-                for url, name in ((source_url, source), (target_url, target)):
-                    page.route(url, lambda route, *, path=ROOT / name:
-                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
-                self.assertEqual(page.goto(source_url + "#assisted-installation").status, 200)
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                section = page.locator('section[aria-labelledby="assisted-installation"]')
-                expect(section.locator('a[href$="#quote-cost-evidence-example"]')).to_have_count(1)
-                link = section.locator(f'a[href="{target}#calculator"]')
-                expect(link).to_have_count(1)
-                expect(link).to_have_attribute("hreflang", locale)
-                link.scroll_into_view_if_needed()
-                expect(link).to_be_in_viewport()
-                link.press("Enter")
-                expect(page).to_have_url(target_url + "#calculator")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                calculator = page.locator("#calculator")
-                expect(calculator.locator(".sample h2")).to_be_in_viewport()
-                expect(calculator.locator("[data-calculator=team]")).to_be_visible()
-                expect(calculator.locator("input")).to_have_count(3)
-                unavailable = calculator.locator("#v2")
-                expect(unavailable).to_have_value("2")
-                expect(calculator.locator("output strong")).to_contain_text("2")
-                unavailable.fill("1")
-                expect(calculator.locator("output strong")).to_contain_text("3")
-                back = page.locator(f'main a[href="{GUIDE_ROOT + source}#assisted-installation"]')
-                expect(back).to_have_count(1)
-                expect(back).to_have_attribute("hreflang", locale)
-                back.press("Enter")
-                expect(page).to_have_url(source_url + "#assisted-installation")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#assisted-installation")).to_be_focused()
-                expect(page.locator("#assisted-installation")).to_be_in_viewport()
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    source = f"field-visit-handoff-2026{suffix}.html"
+                    calculator_suffix = "-pt" if locale == "pt-BR" else suffix
+                    target = f"app-network-batch55-sept27{calculator_suffix}.html"
+                    source_url = ORIGIN + GUIDE_ROOT + source
+                    target_url = ORIGIN + GUIDE_ROOT + target
+                    for url, name in ((source_url, source), (target_url, target)):
+                        page.route(url, lambda route, *, path=ROOT / name:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(source_url + "#assisted-installation").status, 200)
+                    expect(page.locator("#assisted-installation")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator('section[aria-labelledby="assisted-installation"]')
+                    expect(section.locator('a[href$="#quote-cost-evidence-example"]')).to_have_count(1)
+                    link = section.locator(f'a[href="{target}#calculator"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.scroll_into_view_if_needed()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(section.locator('a[href$="#quote-cost-evidence-example"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target_url + "#calculator")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    calculator = page.locator("#calculator")
+                    expect(calculator).to_be_focused()
+                    expect(calculator.locator(".sample h2")).to_be_in_viewport()
+                    expect(calculator.locator("[data-calculator=team]")).to_be_visible()
+                    expect(calculator.locator("input")).to_have_count(3)
+                    unavailable = calculator.locator("#v2")
+                    expect(unavailable).to_have_value("2")
+                    expect(calculator.locator("output strong")).to_contain_text("2")
+                    page.keyboard.press("Tab")
+                    expect(calculator.locator(".sample a")).to_be_focused()
+                    for field in ("#v0", "#v1", "#v2"):
+                        page.keyboard.press("Tab")
+                        expect(calculator.locator(field)).to_be_focused()
+                    unavailable.fill("1")
+                    expect(calculator.locator("output strong")).to_contain_text("3")
+                    back = page.locator(f'main a[href="{GUIDE_ROOT + source}#assisted-installation"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(calculator.locator('button[type="button"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source_url + "#assisted-installation")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#assisted-installation")).to_be_focused()
+                    expect(page.locator("#assisted-installation")).to_be_in_viewport()
 
     def test_completion_workflow_focuses_the_local_visit_handoff_checklist(self):
         page = self.page
