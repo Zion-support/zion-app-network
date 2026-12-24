@@ -2998,7 +2998,13 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'/zion-app-network/app-network-start-here-2026{suffix}.html#pilot-readiness-step',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html#criterion-0',
+                     'hreflang': guides.UI[locale]['lang'], 'class': 'pilot-scope-scorecard-return'},
                 ])
+                scorecard = Page((ROOT / f'app-selection-evidence-scorecard-2026{suffix}.html').read_text())
+                self.assertEqual(scorecard.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([select.get('name') for select in scorecard.find('select')
+                                  if select.get('id') == 'criterion-0'], ['criterion-0'])
                 self.assertEqual(card.find('form') + card.find('input'), [])
                 destination = (ROOT / f'app-network-start-here-2026{suffix}.html').read_text(encoding='utf-8')
                 start = Page(destination)
