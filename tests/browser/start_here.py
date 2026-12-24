@@ -599,7 +599,6 @@ class StartHereBrowserTests(unittest.TestCase):
 
     def test_completion_report_and_local_planned_access_example_round_trip_with_mobile_keyboard(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         for locale, (suffix, _) in LOCALES.items():
             report_name = f"field-service-completion-pack-2026{suffix}.html"
@@ -607,23 +606,45 @@ class StartHereBrowserTests(unittest.TestCase):
             for name in (report_name, quote_name):
                 page.route(root + name, lambda route, *, path=ROOT / name:
                            route.fulfill(path=path, content_type="text/html; charset=utf-8"))
-            with self.subTest(locale=locale):
-                self.assertEqual(page.goto(root + report_name + "#report").status, 200)
-                link = page.locator(f'#report a[href="{quote_name}#quote-fixed-and-extra"]')
-                expect(link).to_have_count(1)
-                expect(link).to_have_attribute("hreflang", locale)
-                link.press("Enter")
-                expect(page).to_have_url(root + quote_name + "#quote-fixed-and-extra")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#quote-fixed-and-extra-title")).to_be_in_viewport()
-                return_link = page.locator(f'#quote-fixed-and-extra a[href="{report_name}#report"]')
-                expect(return_link).to_have_count(1)
-                expect(return_link).to_have_attribute("hreflang", locale)
-                return_link.press("Enter")
-                expect(page).to_have_url(root + report_name + "#report")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#report")).to_be_focused()
-                expect(page.locator("#report-title")).to_be_in_viewport()
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + report_name + "#report").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    report = page.locator("#report")
+                    expect(report).to_be_focused()
+                    report_links = report.get_by_role("link")
+                    link = report.locator(f'a[href="{quote_name}#quote-fixed-and-extra"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(report_links.nth(index)).to_be_focused()
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote_name + "#quote-fixed-and-extra")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#quote-fixed-and-extra")
+                    expect(example).to_be_focused()
+                    expect(page.locator("#quote-fixed-and-extra-title")).to_be_in_viewport()
+                    example_links = example.get_by_role("link")
+                    expect(example_links).to_have_count(3)
+                    return_link = example.locator(f'a[href="{report_name}#report"]')
+                    expect(return_link).to_have_count(1)
+                    expect(return_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(example_links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(return_link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report_name + "#report")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(report).to_be_focused()
+                    expect(page.locator("#report-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(report_links.first).to_be_focused()
 
     def test_catalog_field_report_card_opens_partial_verification_with_mobile_keyboard(self):
         page = self.page
