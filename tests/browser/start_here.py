@@ -11768,6 +11768,55 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#split-custody")).to_be_focused()
                     expect(page.locator("#split-custody-title")).to_be_in_viewport()
 
+    def test_incident_timing_and_pending_acceptance_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            heading = "tempos-do-incidente" if locale == "pt-BR" else "incident-timing"
+            for filename in (report, checklist):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + report + "#" + heading).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    timing = page.locator("#" + heading)
+                    expect(timing).to_be_focused()
+                    actions = page.locator(f'section[aria-labelledby="{heading}"] a')
+                    expect(actions).to_have_count(3)
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    forward = actions.nth(1)
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("href", checklist + "#acceptance-pending-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + checklist + "#acceptance-pending-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#acceptance-pending-example")).to_be_focused()
+                    links = page.locator(".card:has(> #acceptance-pending-example) a[href]")
+                    expect(links).to_have_count(9)
+                    # The representative test is before the focused acceptance heading.
+                    for index in range(1, 9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    back = links.last
+                    expect(back).to_have_attribute("data-acceptance-incident-timing", "")
+                    expect(back).to_have_attribute("href", report + "#" + heading)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#" + heading)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(timing).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+
     def test_field_completion_rollback_example_returns_to_local_report(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -11845,7 +11894,11 @@ class StartHereBrowserTests(unittest.TestCase):
                         document_name + "#report-handoff-example",
                         name + "#rollback-example",
                     )
-                    expect(choices).to_have_count(len(ordered))
+                    expect(choices).to_have_count(len(ordered) + 1)
+                    timing_anchor = 'tempos-do-incidente' if locale == 'pt-BR' else 'incident-timing'
+                    expect(choices.last).to_have_attribute('href', name + '#' + timing_anchor)
+                    expect(choices.last).to_have_attribute('hreflang', locale)
+                    expect(choices.last).to_have_attribute('data-acceptance-incident-timing', '')
                     for index, href in enumerate(ordered):
                         choice = choices.nth(index)
                         expect(choice).to_have_attribute("href", href)
@@ -11853,8 +11906,8 @@ class StartHereBrowserTests(unittest.TestCase):
                         if index > 0:  # The representative test link precedes the focused heading.
                             page.keyboard.press("Tab")
                             expect(choice).to_be_focused()
-                    expect(choices.last).to_have_attribute("data-acceptance-rollback-example", "")
-                    expect(choices.last).to_be_in_viewport()
+                    expect(choices.nth(len(ordered) - 1)).to_have_attribute("data-acceptance-rollback-example", "")
+                    expect(choices.nth(len(ordered) - 1)).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(url + "#rollback-example")
                     expect(page.locator("html")).to_have_attribute("lang", locale)
