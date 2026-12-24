@@ -177,12 +177,18 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertTrue(page.evaluate(
                         "() => document.documentElement.scrollWidth === document.documentElement.clientWidth"))
                     links = page.locator("#report a")
-                    expect(links).to_have_count(14)
+                    expect(links).to_have_count(15)
+                    expect(links.nth(11)).to_have_attribute("data-report-timestamp-return", "")
+                    expect(links.nth(11)).to_have_attribute(
+                        "href", f"field-documentation-readiness{suffix}.html#timestamp-reconciliation-example")
+                    expect(links.nth(11)).to_have_attribute("hreflang", locale)
+                    expect(links.nth(12)).to_have_attribute("class", "report-photo-restriction")
+                    expect(links.nth(13)).to_have_attribute("data-shared-time-example", "")
                     for link in links.all():
                         page.keyboard.press("Tab")
                         expect(link).to_be_focused()
                     prior = "pt" if locale == "pt-BR" else locale
-                    expect(links.nth(13)).to_have_attribute(
+                    expect(links.nth(14)).to_have_attribute(
                         "href", GUIDE_ROOT + f"directory-{prior}.html#service-planning-title")
                     example = page.locator('#report + section[aria-labelledby="signed-report-correction"]')
                     expect(example.locator("h2")).to_have_attribute("tabindex", "-1")
