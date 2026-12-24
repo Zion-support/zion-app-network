@@ -11654,6 +11654,57 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(sample.get_by_role("heading")).to_be_in_viewport()
 
 
+    def test_comparable_pilot_case_returns_to_local_planning_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            planning = f"app-network-batch40-sept25{suffix}.html"
+            pilot = f"app-to-pilot-paths-2026{suffix}.html"
+            for name in (planning, pilot):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + planning + "#more-planning"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#more-planning")
+                    expect(section).to_be_focused()
+                    planning_links = section.get_by_role("link")
+                    expect(planning_links).to_have_count(8)
+                    forward = planning_links.nth(5)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + pilot + "#pilot-case-mix")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(6):
+                        page.keyboard.press("Tab")
+                        expect(planning_links.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + pilot + "#pilot-case-mix")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    sample = page.locator("#pilot-case-mix")
+                    expect(sample).to_be_focused()
+                    expect(sample.locator("h2")).to_be_in_viewport()
+                    links = sample.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-pilot-baseline-scorecard", "")
+                    expect(links.nth(1)).to_have_attribute("href", "#pilot-contents")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("data-pilot-case-mix-planning-return", "")
+                    expect(back).to_have_attribute("href", planning + "#more-planning")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+
     def test_thirty_day_planner_opens_local_comparable_pilot_example_with_keyboard(self):
         import json
         from liquid import Environment
