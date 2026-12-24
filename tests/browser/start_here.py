@@ -2660,6 +2660,28 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#late-po-window-example")).to_be_focused()
 
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-late-po-window]")).to_be_focused()
+                    expect(page.locator("[data-late-po-window]")).to_have_attribute(
+                        "href", f"field-visit-handoff-2026{suffix}.html#sample-handoff")
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-po-site-mismatch-return]")).to_be_focused()
+                    expect(page.locator("[data-po-site-mismatch-return]")).to_have_attribute(
+                        "href", GUIDE_ROOT + f"datacenter-service-request-guide-2026{suffix}.html#po-site-mismatch-example")
+                    page.keyboard.press("Tab")
+                    back = page.locator("[data-late-po-support-return]")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_have_attribute("href",
+                        f"app-network-ai-customer-support-2026{support_suffix}.html#support-handoff-worked-example")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source + "#support-handoff-worked-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#support-handoff-worked-example")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator(".support-example-language a").first).to_be_focused()
+
     def test_support_purchase_lot_round_trip_by_keyboard_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
