@@ -3310,9 +3310,18 @@ class LocalizedGuideTests(unittest.TestCase):
                 destination = f'field-service-completion-pack-2026{suffix}.html'
                 self.assertEqual(panel.find('a'), [{'href': destination + '#report', 'hreflang': lang,
                                                     'data-timestamp-completion-report': None}])
-                report = Page((ROOT / destination).read_text(encoding='utf-8'))
+                report_text = (ROOT / destination).read_text(encoding='utf-8')
+                report = Page(report_text)
                 self.assertEqual(report.find('html')[0]['lang'], lang)
                 self.assertEqual([s.get('tabindex') for s in report.find('section') if s.get('id') == 'report'], ['-1'])
+                block = report_text.split('id="report"', 1)[1].split('</section>', 1)[0]
+                links = Page(block).find('a')
+                returns = [a for a in links if 'data-report-timestamp-return' in a]
+                self.assertEqual(returns, [{'href': f'field-documentation-readiness{suffix}.html#timestamp-reconciliation-example',
+                                            'hreflang': lang, 'data-report-timestamp-return': None}])
+                index = links.index(returns[0])
+                self.assertEqual(links[index + 1].get('class'), 'report-photo-restriction')
+                self.assertIn('data-shared-time-example', links[index + 2])
 
     def test_site_photo_restriction_round_trips_to_the_local_completion_report(self):
         for locale in guides.LOCALES:

@@ -4882,6 +4882,18 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(base + f"field-service-completion-pack-2026{suffix}.html#report")
                         expect(page.locator("html")).to_have_attribute("lang", destination)
                         expect(page.locator("#report")).to_be_focused()
+                        if fragment == "#timestamp-reconciliation-example":
+                            photo = page.locator("#report a.report-photo-restriction")
+                            photo.press("Shift+Tab")
+                            added = page.locator("#report [data-report-timestamp-return]")
+                            expect(added).to_be_focused()
+                            expect(added).to_be_in_viewport()
+                            expect(added).to_have_attribute("href", next_guide + fragment)
+                            expect(added).to_have_attribute("hreflang", destination)
+                            page.keyboard.press("Enter")
+                            expect(page).to_have_url(base + next_guide + fragment)
+                            expect(page.locator("html")).to_have_attribute("lang", destination)
+                            expect(page.locator(fragment)).to_be_focused()
 
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
         page = self.page
