@@ -2404,6 +2404,7 @@ class StartHereBrowserTests(unittest.TestCase):
                         page.keyboard.press("Enter")
                         expect(page).to_have_url(root + filename + "#calculator")
                         expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator("#calculator")).to_be_focused()
 
     def test_second_technician_handoff_and_local_shift_calculator_round_trip_at_390px(self):
         page = self.page

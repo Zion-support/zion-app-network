@@ -226,7 +226,7 @@ def render(model, code):
     related = BASE + other['guide'] + ('' if code == 'en' else '-' + code) + '.html'
     returns = return_check(code) + '\n' if model == 'stock' else ''
     shortcut = anchor(path('stock',code)+'#returns', RETURNS[code]['title'])
-    calculator_focus = ' tabindex="-1"' if model in ('stock', 'delay', 'team') else ''
+    calculator_focus = ' tabindex="-1"' if model in ('stock', 'delay', 'team', 'line') else ''
     return f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

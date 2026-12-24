@@ -7211,7 +7211,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     dest_source = (ROOT / dest).read_text(encoding='utf-8')
                     page = Page(dest_source)
                     self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
-                    self.assertEqual(len([s for s in page.find('section') if s.get('id') == 'calculator']), 1)
+                    self.assertEqual([s.get('tabindex') for s in page.find('section') if s.get('id') == 'calculator'], ['-1'])
                     back = renderer.BASE + ('' if locale == 'en' else home) + '#field-calculators'
                     self.assertEqual([a['href'] for a in page.find('a') if a['href'] == back], [back])
                     calculator = dest_source.split('id="calculator"', 1)[1].split('</section>', 1)[0]
@@ -7310,7 +7310,7 @@ class LocalizedGuideTests(unittest.TestCase):
                             "data-part-identification-next": None,
                             "href": target + "#spare-readiness", "hreflang": lang,
                         }])
-                    if model in ("stock", "delay", "team"):
+                    if model in ("stock", "delay", "team", "line"):
                         self.assertEqual(page, renderer.render(model, locale))
                         self.assertIn('id="calculator" tabindex="-1"', page)
                     else:
