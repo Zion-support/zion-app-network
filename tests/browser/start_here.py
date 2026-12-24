@@ -2037,7 +2037,7 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(a).to_have_count(1)
                         expect(a).to_have_attribute("hreflang", locale)
                         card = a.locator("xpath=ancestor::article")
-                        original = card.locator('a[href*="field-service-completion-pack"]')
+                        original = card.locator('a[href*="field-service-completion-pack"][href$="#report"]')
                         expect(original).to_have_count(1)
                         original.press("Tab")
                         expect(a).to_be_focused()
@@ -7015,9 +7015,12 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator('a[href^="/zion-ai-rma-tracker/"]')).to_have_count(1)
                     expect(target).to_have_attribute("hreflang", lang)
                     links = section.locator("a")
-                    expect(links).to_have_count(6)
-                    # The original evidence and completion links still come first.
-                    for index in range(links.count()):
+                    expect(links).to_have_count(7)
+                    ticket_anchor = "dois-chamados" if lang == "pt-BR" else "two-tickets"
+                    expect(links.last).to_have_attribute("href", GUIDE_ROOT + f"field-service-completion-pack-2026{suffix}.html#{ticket_anchor}")
+                    expect(links.nth(5)).to_have_attribute("href", expected.removeprefix(ORIGIN))
+                    # The original receipt and RMA links still occupy the first six positions.
+                    for index in range(6):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
                     expect(target).to_be_focused()
@@ -7033,6 +7036,53 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(guide)
                     print(f"{lang} {width}px: both receipt and return keyboard routes passed")
+
+    def test_split_custody_and_two_ticket_example_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            custody = f"asset-return-verification-guide{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            anchor = "dois-chamados" if locale == "pt-BR" else "two-tickets"
+            for filename in (custody, report):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + custody + "#split-custody").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#split-custody")
+                    expect(section).to_be_focused()
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(7)
+                    expect(links.nth(2)).to_have_attribute("href", GUIDE_ROOT + report + "#report")
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(links.last).to_have_attribute("href", GUIDE_ROOT + report + "#" + anchor)
+                    expect(links.last).to_have_attribute("hreflang", locale)
+                    expect(links.last).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#" + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#" + anchor)).to_be_focused()
+                    example = page.locator(f'section[aria-labelledby="{anchor}"]')
+                    actions = example.get_by_role("link")
+                    expect(actions).to_have_count(4)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(actions.nth(index)).to_be_focused()
+                    back = example.locator("a[data-independent-return-evidence]")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + custody + "#split-custody")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + custody + "#split-custody")
+                    expect(section).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(links.first).to_be_focused()
 
     def test_split_custody_written_evidence_request_round_trip_by_keyboard(self):
         page = self.page

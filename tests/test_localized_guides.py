@@ -6472,6 +6472,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-destination-example",
                      "hreflang": language},
                     {"href": f"/zion-ai-rma-tracker/{rma_file}#rma-example", "hreflang": language},
+                    {"href": f"/zion-app-network/{report_path}#"+("dois-chamados" if locale == "pt" else "two-tickets"),
+                     "hreflang": language},
                 ])
                 move = next(g for g in self.models if g["id"] == "service-request")
                 move_block = guides.render(move, locale, self.models).split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
@@ -6481,6 +6483,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(report.find("html")[0]["lang"], language)
                 self.assertEqual([s.get("tabindex") for s in report.find("section")
                                   if s.get("id") == "report"], ["-1"])
+                tickets = "dois-chamados" if locale == "pt" else "two-tickets"
+                self.assertEqual([h.get("tabindex") for h in report.find("h2") if h.get("id") == tickets], ["-1"])
+                example = (ROOT / report_path).read_text(encoding="utf-8").split(f'<section aria-labelledby="{tickets}">', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(example).find("a") if "data-independent-return-evidence" in a],
+                                 [{"href": guides.route(model, locale) + "#split-custody", "hreflang": language,
+                                   "data-independent-return-evidence": None}])
                 self.assertFalse(Page(block).find("form") or Page(block).find("input"))
 
     def test_calculator_guide_explains_the_capacity_demo_growth_rates(self):
