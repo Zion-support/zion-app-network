@@ -685,7 +685,8 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                     "prepare-quote": [BASE + handoff_name + "#rack-readiness-title"],
                     "rescheduled-installation": ["/zion-app-network/" + handoff_name + "#rack-readiness-title"],
                     "review-handoff": ["/zion-app-network/" + handoff_name + "#scope-change-title",
-                                       BASE + handoff_name + "#checklist-title"],
+                                       BASE + handoff_name + "#checklist-title",
+                                       "/zion-app-network/" + handoff_name + "#rack-access-evidence"],
                 }
                 reciprocal = [href for href in request.links
                               if "field-visit-handoff-2026" in href]
@@ -702,6 +703,8 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                                       if "field-visit-handoff-2026" in attrs.get("href", "")],
                                      [(href, lang) for href in anchored])
                 self.assertEqual(handoff.ids.count("checklist-title"), 1)
+                self.assertEqual(handoff.ids.count("rack-access-evidence"), 1)
+                self.assertIn('id="rack-access-evidence" tabindex="-1"', handoff_text)
 
 
 if __name__ == "__main__":
