@@ -4160,9 +4160,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('tabindex="-1"', example.split(">", 1)[0])
                 self.assertIn("650 (500 + 150)", example)
                 self.assertIn("620 × " + ("1.40" if code == "en" else "1,40") + " = 868", example)
+                quote = f"field-quote-readiness-2026{suffix}.html"
                 self.assertEqual(Page(example).find("a"), [{
                     "href": f"/zion-app-network/{handoff}#scope-change-message",
                     "hreflang": lang, "data-confirmed-quote-return": None,
+                }, {
+                    "href": f"/zion-app-network/{quote}#quote-landed-cost-example",
+                    "hreflang": lang, "data-landed-cost-return": None,
+                }])
+                quote_html = (ROOT / quote).read_text(encoding="utf-8")
+                self.assertEqual(Page(quote_html).find("html")[0]["lang"], lang)
+                landed = quote_html.split('id="quote-landed-cost-example"', 1)[1].split("</article>", 1)[0]
+                self.assertIn('tabindex="-1"', landed.split(">", 1)[0])
+                self.assertEqual(Page(landed).find("a"), [{
+                    "href": f"/zion-app-network/supplier-coverage.html#confirmed-quote-{code}",
+                    "hreflang": lang,
                 }])
 
     def test_completion_report_opens_the_local_scope_change_template(self):
