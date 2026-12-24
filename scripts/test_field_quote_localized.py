@@ -492,7 +492,8 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 checklist.feed((ROOT / checklist_name).read_text(encoding="utf-8"))
                 self.assertEqual(checklist.html_lang, lang)
                 report_links = [link for link in checklist.links if "field-service-completion-pack-2026" in link]
-                fragments = ("representative-test", "departure-example-title", "report", "rollback-example")
+                fragments = ("representative-test", "departure-example-title", "report", "rollback-example",
+                             "tempos-do-incidente" if lang == "pt-BR" else "incident-timing")
                 self.assertEqual(report_links, [report_name + "#" + fragment for fragment in fragments])
                 report = Tags()
                 report.feed((ROOT / report_name).read_text(encoding="utf-8"))

@@ -3252,6 +3252,9 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-field-documentation-return': None},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#rollback-example', 'hreflang': lang,
                      'data-acceptance-rollback-example': None},
+                    {'href': f'field-service-completion-pack-2026{suffix}.html' +
+                             ('#tempos-do-incidente' if locale == 'pt' else '#incident-timing'),
+                     'hreflang': lang, 'data-acceptance-incident-timing': None},
                 ])
                 self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
                 destination = Page((ROOT / related).read_text())
