@@ -712,6 +712,7 @@ class StartHereBrowserTests(unittest.TestCase):
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(root + equipment + "#warranty-repair-cost-example").status, 200)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     example = page.locator("#warranty-repair-cost-example")
@@ -735,6 +736,22 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#quote-cost-evidence-example")).to_be_focused()
                     expect(page.locator("#quote-cost-evidence-title")).to_be_in_viewport()
+                    evidence = page.locator("#quote-cost-evidence-example")
+                    links = evidence.get_by_role("link")
+                    expect(links).to_have_count(9)
+                    back = evidence.locator("[data-quote-warranty-return]")
+                    expect(back).to_have_attribute("href", equipment + "#warranty-repair-cost-example")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#warranty-repair-cost-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_partial_field_verification_opens_local_written_rack_access_example(self):
         page = self.page
@@ -5346,7 +5363,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(example).to_contain_text("800 + 100 + 25 = 925")
                     expect(example).to_have_attribute("tabindex", "-1")
                     choices = evidence.get_by_role("link")
-                    expect(choices).to_have_count(8)
+                    expect(choices).to_have_count(9)
+                    expect(choices.nth(8)).to_have_attribute("data-quote-warranty-return", "")
                     link = example.get_by_role("link")
                     expect(link).to_have_attribute("href", GUIDE_ROOT + overview + target)
                     expect(link).to_have_attribute("hreflang", locale)
