@@ -177,12 +177,18 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertTrue(page.evaluate(
                         "() => document.documentElement.scrollWidth === document.documentElement.clientWidth"))
                     links = page.locator("#report a")
-                    expect(links).to_have_count(14)
+                    expect(links).to_have_count(15)
+                    expect(links.nth(11)).to_have_attribute("data-report-timestamp-return", "")
+                    expect(links.nth(11)).to_have_attribute(
+                        "href", f"field-documentation-readiness{suffix}.html#timestamp-reconciliation-example")
+                    expect(links.nth(11)).to_have_attribute("hreflang", locale)
+                    expect(links.nth(12)).to_have_attribute("class", "report-photo-restriction")
+                    expect(links.nth(13)).to_have_attribute("data-shared-time-example", "")
                     for link in links.all():
                         page.keyboard.press("Tab")
                         expect(link).to_be_focused()
                     prior = "pt" if locale == "pt-BR" else locale
-                    expect(links.nth(13)).to_have_attribute(
+                    expect(links.nth(14)).to_have_attribute(
                         "href", GUIDE_ROOT + f"directory-{prior}.html#service-planning-title")
                     example = page.locator('#report + section[aria-labelledby="signed-report-correction"]')
                     expect(example.locator("h2")).to_have_attribute("tabindex", "-1")
@@ -4882,6 +4888,18 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(base + f"field-service-completion-pack-2026{suffix}.html#report")
                         expect(page.locator("html")).to_have_attribute("lang", destination)
                         expect(page.locator("#report")).to_be_focused()
+                        if fragment == "#timestamp-reconciliation-example":
+                            photo = page.locator("#report a.report-photo-restriction")
+                            photo.press("Shift+Tab")
+                            added = page.locator("#report [data-report-timestamp-return]")
+                            expect(added).to_be_focused()
+                            expect(added).to_be_in_viewport()
+                            expect(added).to_have_attribute("href", next_guide + fragment)
+                            expect(added).to_have_attribute("hreflang", destination)
+                            page.keyboard.press("Enter")
+                            expect(page).to_have_url(base + next_guide + fragment)
+                            expect(page.locator("html")).to_have_attribute("lang", destination)
+                            expect(page.locator(fragment)).to_be_focused()
 
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
         page = self.page
