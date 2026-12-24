@@ -153,7 +153,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(handoff_page.find('html')[0]['lang'], locale)
                 self.assertEqual([section.get('tabindex') for section in handoff_page.find('section')
                                   if section.get('id') == 'rack-access-evidence'], ['-1'])
-                destination = Page((ROOT / request).read_text(encoding='utf-8'))
+                request_source = (ROOT / request).read_text(encoding='utf-8')
+                destination = Page(request_source)
+                request_block = request_source.split('id="pedido"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(request_block).find('a') if a.get('class') == 'field-documentation-partial-return'],
+                                 [{'class': 'field-documentation-partial-return',
+                                   'href': name + '#partial-verification', 'hreflang': locale}])
                 self.assertEqual(destination.find('html')[0]['lang'], locale)
                 self.assertEqual([a.get('tabindex') for a in destination.find('h2')
                                   if a.get('id') == 'pedido-titulo'], ['-1'])
@@ -3434,6 +3439,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'class': 'field-documentation-directory-return',
                      'href': f'/zion-app-network/directory-{locale}.html#field-documentation-card',
                      'hreflang': lang},
+                    {'class': 'field-documentation-partial-return',
+                     'href': report_name + '#partial-verification', 'hreflang': lang},
                 ])
                 report = (ROOT / report_name).read_text()
                 correction = Page(report.split('aria-labelledby="signed-report-correction"', 1)[1]
