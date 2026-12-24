@@ -148,7 +148,13 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-partial-verification-access': None},
                     {'href': f'{request}#pedido-titulo', 'hreflang': locale,
                      'data-partial-verification-request': None},
+                    {'href': f'storage-maintenance-briefing-2026{suffix}.html#client-review',
+                     'hreflang': locale, 'data-partial-limited-acceptance': None},
                 ])
+                storage = Page((ROOT / f'storage-maintenance-briefing-2026{suffix}.html').read_text(encoding='utf-8'))
+                self.assertEqual(storage.find('html')[0]['lang'], locale)
+                self.assertEqual([section.get('tabindex') for section in storage.find('section')
+                                  if section.get('id') == 'client-review'], ['-1'])
                 handoff_page = Page((ROOT / handoff).read_text(encoding='utf-8'))
                 self.assertEqual(handoff_page.find('html')[0]['lang'], locale)
                 self.assertEqual([section.get('tabindex') for section in handoff_page.find('section')

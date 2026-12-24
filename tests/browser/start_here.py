@@ -788,7 +788,8 @@ class StartHereBrowserTests(unittest.TestCase):
             report = f"field-service-completion-pack-2026{suffix}.html"
             handoff = f"field-visit-handoff-2026{suffix}.html"
             request = f"field-documentation-readiness{suffix}.html"
-            for name in (report, handoff, request):
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            for name in (report, handoff, request, storage):
                 page.route(root + name, lambda route, *, filename=name: route.fulfill(
                     path=ROOT / filename, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
@@ -800,7 +801,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     example = page.locator("#partial-verification")
                     expect(example).to_be_focused()
                     choices = example.get_by_role("link")
-                    expect(choices).to_have_count(3)
+                    expect(choices).to_have_count(4)
                     report_link = choices.nth(0)
                     expect(report_link).to_have_attribute("href", "#report")
                     access_link = choices.nth(1)
@@ -860,6 +861,22 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(example).to_be_focused()
                     page.keyboard.press("Tab")
                     expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(access_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(request_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    limited = example.locator("[data-partial-limited-acceptance]")
+                    expect(limited).to_be_focused()
+                    expect(limited).to_be_in_viewport()
+                    expect(limited).to_have_attribute("href", storage + "#client-review")
+                    expect(limited).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#client-review")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#client-review")).to_be_focused()
+                    expect(page.locator("#client-review-title")).to_be_in_viewport()
+                    expect(page.locator("#client-review")).to_contain_text("ST-12")
 
 
     def test_a_to_z_showcases_open_the_local_directory_on_mobile_keyboard(self):
