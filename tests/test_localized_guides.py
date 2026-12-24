@@ -3392,6 +3392,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'href': source.name + '#pedido-titulo', 'hreflang': lang},
                     {'class': 'report-correction-signature-review',
                      'href': f'app-network-batch80-oct05{suffix}.html#review-status', 'hreflang': lang},
+                    {'class': 'report-correction-storage-evidence',
+                     'href': f'storage-maintenance-briefing-2026{suffix}.html#execution-evidence', 'hreflang': lang},
                 ])
                 guide = Page((ROOT / f'asset-return-verification-guide{suffix}.html').read_text())
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
@@ -5863,6 +5865,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': language},
                     {'class': 'report-correction-signature-review',
                      'href': f'app-network-batch80-oct05{suffix}.html#review-status', 'hreflang': language},
+                    {'class': 'report-correction-storage-evidence',
+                     'href': f'storage-maintenance-briefing-2026{suffix}.html#execution-evidence', 'hreflang': language},
                 ])
                 self.assertEqual([a.get('tabindex') for a in Page(html).find('section')
                                   if a.get('id') == 'review-status'], ['-1'])
