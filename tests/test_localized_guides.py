@@ -5208,10 +5208,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]['lang']
                 preparation = f'datacenter-service-request-guide-2026{suffix}.html'
                 example_links = Page(example).find('a')
+                return_guide = f'asset-return-verification-guide{suffix}.html'
+                return_href = f'/zion-app-network/{return_guide}#split-custody'
                 self.assertEqual([a['href'] for a in example_links], [
                     preparation + '#prepare-quote',
-                    'https://ziontechgroup.com/pt/#instalacao-unidade-fita', href,
+                    'https://ziontechgroup.com/pt/#instalacao-unidade-fita', href, return_href,
                 ])
+                self.assertEqual(example_links[3], {
+                    'href': return_href, 'hreflang': lang, 'data-independent-return-evidence': None,
+                })
+                return_target = Page((ROOT / return_guide).read_text(encoding='utf-8'))
+                self.assertEqual(return_target.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in return_target.find('section')
+                                  if s.get('id') == 'split-custody'], ['-1'])
                 self.assertEqual(example_links[0], {'href': preparation + '#prepare-quote',
                                                     'hreflang': lang, 'data-follow-up-visit': None})
                 guide = Page((ROOT / preparation).read_text())
