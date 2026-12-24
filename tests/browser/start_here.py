@@ -10325,6 +10325,10 @@ class StartHereBrowserTests(unittest.TestCase):
     def test_holiday_substitute_example_opens_local_field_intake_by_keyboard(self):
         page = self.page
         base = ORIGIN + GUIDE_ROOT
+        for suffix, _ in LOCALES.values():
+            filename = f"app/network-field-service-showcase{suffix}.html"
+            page.route(base + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
         for width, height in ((390, 640), (1366, 768)):
             page.set_viewport_size({"width": width, "height": height})
             for locale, (suffix, _) in LOCALES.items():
