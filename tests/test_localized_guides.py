@@ -3522,8 +3522,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 }, {'href': calculator + '#calculator', 'hreflang': lang}])
                 coverage = Page((ROOT / calculator).read_text(encoding='utf-8'))
                 self.assertEqual(coverage.find('html')[0]['lang'], lang)
-                self.assertEqual([attrs.get('id') for _, attrs in coverage.tags
-                                  if attrs.get('id') == 'calculator'], ['calculator'])
+                self.assertEqual([attrs.get('tabindex') for tag, attrs in coverage.tags
+                                  if tag == 'section' and attrs.get('id') == 'calculator'], ['-1'])
                 route = f'/zion-app-network/field-visit-handoff-2026{suffix}.html#assisted-installation'
                 self.assertEqual([a for a in coverage.find('a') if a.get('href') == route],
                                  [{'href': route, 'hreflang': lang}])
@@ -7305,7 +7305,7 @@ class LocalizedGuideTests(unittest.TestCase):
                             "data-part-identification-next": None,
                             "href": target + "#spare-readiness", "hreflang": lang,
                         }])
-                    if model in ("stock", "delay"):
+                    if model in ("stock", "delay", "team"):
                         self.assertEqual(page, renderer.render(model, locale))
                         self.assertIn('id="calculator" tabindex="-1"', page)
                     else:
