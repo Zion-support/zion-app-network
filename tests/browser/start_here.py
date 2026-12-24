@@ -12031,6 +12031,9 @@ class StartHereBrowserTests(unittest.TestCase):
             acceptance_url = root + acceptance
             page.route(acceptance_url, lambda route, *, path=ROOT / acceptance:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            page.route(root + handoff, lambda route, *, path=ROOT / handoff:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
@@ -12047,7 +12050,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(panel.locator("li").nth(1)).to_contain_text("14:20 (UTC−03:00)")
                     expect(panel.locator("li").nth(1)).to_contain_text("DEMO-27-B")
                     expect(panel.locator("li").nth(2)).to_contain_text("15:00 (UTC−03:00)")
-                    expect(panel.get_by_role("link")).to_have_count(2)
+                    expect(panel.get_by_role("link")).to_have_count(3)
                     report_link = panel.locator('a[href="#report"]')
                     acceptance_link = panel.locator("a.rollback-acceptance-evidence")
                     expect(acceptance_link).to_have_attribute("href", acceptance + "#acceptance-pending-example")
@@ -12117,6 +12120,21 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(panel.get_by_role("heading", level=2)).to_be_in_viewport()
                     expect(panel).to_contain_text("DEMO-27")
                     self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(acceptance_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    scope = panel.locator("[data-rollback-scope-change]")
+                    expect(scope).to_be_focused()
+                    expect(scope).to_be_in_viewport()
+                    expect(scope).to_have_attribute("href", handoff + "#scope-change-title")
+                    expect(scope).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#scope-change-title")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#scope-change-title")).to_be_focused()
+                    expect(page.locator("#scope-change-title")).to_be_in_viewport()
 
     def test_field_completion_report_links_to_shared_time_and_local_team_hours(self):
         import json

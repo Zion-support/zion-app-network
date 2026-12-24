@@ -3994,7 +3994,16 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': checklist_name + '#before-closure', 'hreflang': lang},
                 ])
                 rollback = report_html.split('id="rollback-example"', 1)[1].split('</section>', 1)[0]
-                self.assertEqual(Page(rollback).find('a'), [{'href': '#report'}, rollback_link])
+                handoff_name = f'field-visit-handoff-2026{suffix}.html'
+                self.assertEqual(Page(rollback).find('a'), [
+                    {'href': '#report'}, rollback_link,
+                    {'href': handoff_name + '#scope-change-title', 'hreflang': lang,
+                     'data-rollback-scope-change': None},
+                ])
+                handoff = Page((ROOT / handoff_name).read_text())
+                self.assertEqual(handoff.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('tabindex') for h in handoff.find('h2')
+                                  if h.get('id') == 'scope-change-title'], ['-1'])
                 self.assertEqual([h for h in checklist.find('h3') if h.get('id') == 'acceptance-pending-example'],
                                  [{'id': 'acceptance-pending-example', 'tabindex': '-1'}])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
