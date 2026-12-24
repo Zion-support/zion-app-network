@@ -2037,7 +2037,11 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(a).to_have_count(1)
                         expect(a).to_have_attribute("hreflang", locale)
                         card = a.locator("xpath=ancestor::article")
-                        original = card.locator('a[href*="field-service-completion-pack"][href$="#report"]')
+                        # Datacenter links to the report page; custody has two report anchors.
+                        original_selector = ('a[href*="field-service-completion-pack"]'
+                                             if fragment == "review-handoff"
+                                             else 'a[href*="field-service-completion-pack"][href$="#report"]')
+                        original = card.locator(original_selector)
                         expect(original).to_have_count(1)
                         original.press("Tab")
                         expect(a).to_be_focused()
