@@ -5002,6 +5002,55 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section).to_be_focused()
                     expect(section.locator("h2")).to_be_in_viewport()
 
+    def test_sre_controlled_change_storage_evidence_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            sre = f"app-network-batch57-sept27{suffix}.html"
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            for name in (sre, storage):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + sre + "#controlled-change"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#controlled-change")
+                    expect(section).to_be_focused()
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(9)
+                    expect(links.nth(7)).to_have_attribute("href", root + f"app-network-batch77-oct04{suffix}.html#reliability")
+                    target = links.nth(8)
+                    expect(target).to_have_attribute("href", GUIDE_ROOT + storage + "#execution-evidence")
+                    expect(target).to_have_attribute("hreflang", locale)
+                    for index in range(9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(target).to_be_in_viewport()
+                    self.assertTrue(target.evaluate("el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'"))
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#execution-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    evidence = page.locator("#execution-evidence")
+                    expect(evidence).to_be_focused()
+                    options = evidence.get_by_role("link")
+                    expect(options).to_have_count(4)
+                    back = options.nth(3)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + sre + "#controlled-change")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(options.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    self.assertTrue(back.evaluate("el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'"))
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})

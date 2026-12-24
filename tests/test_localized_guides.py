@@ -1130,6 +1130,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('BK-04', evidence)
                 self.assertIn('RT-04', evidence)
 
+    def test_sre_controlled_change_returns_to_local_storage_execution_evidence(self):
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        storage = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                html = guides.render(sre, locale, self.models)
+                self.assertEqual(html, (ROOT / guides.local_path(sre, locale)).read_text(encoding='utf-8'))
+                section = html.split('id="controlled-change"', 1)[1].split('</section>', 1)[0]
+                card = section.rsplit('<article class="card"', 1)[1].split('</article>', 1)[0]
+                self.assertEqual(Page(card).find('a'), [
+                    {'href': guides.ORIGIN + guides.route(infrastructure, locale) + '#reliability', 'hreflang': lang},
+                    {'href': guides.route(storage, locale) + '#execution-evidence', 'hreflang': lang},
+                ])
+                self.assertEqual(len(Page(section).find('a')), 9)
+                storage_html = guides.render(storage, locale, self.models)
+                self.assertEqual(storage_html.count('id="execution-evidence"'), 1)
+                evidence = storage_html.split('id="execution-evidence"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(evidence).find('a')[-1],
+                                 {'href': guides.route(sre, locale) + '#controlled-change', 'hreflang': lang})
+                self.assertEqual(Page(storage_html).find('html')[0]['lang'], lang)
+
     def test_property_maintenance_links_to_define_the_local_technical_request(self):
         property_guide = next(g for g in self.models if g['id'] == 'real-estate')
         service_request = next(g for g in self.models if g['id'] == 'service-request')
