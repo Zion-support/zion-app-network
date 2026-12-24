@@ -2765,6 +2765,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': name + '#scorecard-pilot-example', 'hreflang': lang},
                 ])
                 self.assertEqual(target.count('id="scorecard-pilot-example"'), 1)
+                self.assertEqual([p for p in Page(target).find('p') if p.get('id') == 'scorecard-pilot-example'],
+                                 [{'class': 'muted', 'id': 'scorecard-pilot-example', 'tabindex': '-1'}])
+                self.assertIn('#criterion-1-baseline-example:focus,#scorecard-pilot-example:focus,a:focus-visible', target)
                 self.assertLess(target.index('id="scorecard-pilot-example"'), target.index('id="scorecard-form"'))
 
     def test_scorecard_returns_to_directory_resource_choices_in_the_same_language(self):

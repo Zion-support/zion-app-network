@@ -3076,6 +3076,57 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(access).to_have_value("15")
                 expect(total).to_contain_text("110")
 
+    def test_pilot_readiness_and_scorecard_example_round_trip_preserves_keyboard_focus(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            pilot = f"app-to-pilot-paths-2026{suffix}.html"
+            scorecard = f"app-selection-evidence-scorecard-2026{suffix}.html"
+            for filename in (pilot, scorecard):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + pilot + "#pilot-readiness-gap").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    gap = page.locator("#pilot-readiness-gap")
+                    expect(gap).to_be_focused()
+                    actions = gap.get_by_role("link")
+                    expect(actions).to_have_count(2)
+                    expect(actions.first).to_have_attribute("href", "#pilot-privacy-title")
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    forward = actions.nth(1)
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("href", scorecard + "#scorecard-pilot-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + scorecard + "#scorecard-pilot-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#scorecard-pilot-example")
+                    expect(example).to_be_focused()
+                    expect(example).to_be_in_viewport()
+                    expect(example).to_have_css("outline-style", "solid")
+                    expect(example).to_have_css("outline-width", "3px")
+                    expect(example).to_have_css("outline-offset", "3px")
+                    expect(example).to_have_css("outline-color", "rgb(254, 240, 138)")
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    back = links.first
+                    expect(back).to_have_attribute("href", root + pilot + "#pilot-readiness-gap")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(links.nth(1)).to_have_attribute("href", root + pilot + "#pilot-privacy-title")
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + pilot + "#pilot-readiness-gap")
+                    expect(gap).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+
     def test_pilot_privacy_guidance_opens_local_data_and_access_criterion_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
