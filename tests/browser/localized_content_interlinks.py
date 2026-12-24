@@ -1,6 +1,6 @@
-"""Offline browser contracts for localized Legal/HR and Field Services examples.
+"""Offline browser contracts for localized Legal/HR, Field Services and infrastructure examples.
 
-Routes fulfill tracked page bytes; the separate workforce and SLA apps are deliberately
+Routes fulfill tracked page bytes; the separate workforce, SLA and capacity apps are
 represented only by navigation receipts, not by substitute app UIs.
 """
 import os
@@ -43,6 +43,43 @@ FIELD_ARCHIVE_CASES = {
     "es": ("Dirección del artículo histórico (no disponible en la última comprobación)", "Abra el ejemplo actual de aceptación del piloto", "no estaba disponible en la comprobación"),
     "fr": ("Adresse de l’article historique (indisponible lors de la dernière vérification)", "Ouvrir l’exemple actuel d’acceptation du pilote", "était indisponible lors de la vérification"),
     "de": ("Adresse des historischen Artikels (bei letzter Prüfung nicht verfügbar)", "Aktuelles Beispiel für die Pilotabnahme öffnen", "war bei der Prüfung"),
+}
+INFRASTRUCTURE_CAPACITY_CASES = {
+    "en": (
+        "Plan infrastructure growth", "Open resource: Plan infrastructure growth",
+        "Fictional example: start with 50 VMs, 20 TB of storage and 10 Gbit/s of bandwidth.",
+        "25% annual VM growth", "storage at 30%", "bandwidth at 20%",
+        "After three years: about 98 VMs, 44 TB and 17 Gbit/s.",
+        "estimated demand figures, not measured utilization",
+    ),
+    "pt-BR": (
+        "Planeje o crescimento da infraestrutura", "Abrir recurso: Planeje o crescimento da infraestrutura",
+        "Exemplo fictício: comece com 50 máquinas virtuais, 20 TB de armazenamento e 10 Gbit/s de banda.",
+        "crescimento anual de 25% das máquinas virtuais", "taxas compostas de 30% ao armazenamento",
+        "20% à banda", "Após três anos: cerca de 98 máquinas, 44 TB e 17 Gbit/s.",
+        "estimativas de demanda, não medições de utilização",
+    ),
+    "es": (
+        "Planifica el crecimiento de la infraestructura", "Abrir recurso: Planifica el crecimiento de la infraestructura",
+        "Ejemplo ficticio: parte de 50 máquinas virtuales, 20 TB de almacenamiento y 10 Gbit/s de ancho de banda.",
+        "crecimiento anual del 25 % para las máquinas virtuales", "tasas compuestas del 30 % al almacenamiento",
+        "20 % al ancho de banda", "Tras tres años: unas 98 máquinas, 44 TB y 17 Gbit/s.",
+        "estimaciones de demanda, no mediciones de utilización",
+    ),
+    "fr": (
+        "Planifier la capacité informatique", "Ouvrir la ressource: Planifier la capacité informatique",
+        "Exemple fictif : partez de 50 machines virtuelles, 20 To de stockage et 10 Gbit/s de bande passante.",
+        "croissance annuelle des machines virtuelles de 25 %", "croissance composée de 30 % au stockage",
+        "20 % à la bande passante", "Après trois ans : environ 98 machines, 44 To et 17 Gbit/s.",
+        "estimations de la demande, pas des mesures d’utilisation",
+    ),
+    "de": (
+        "IT-Kapazität planen", "Ressource öffnen: IT-Kapazität planen",
+        "Fiktives Beispiel: Ausgangswerte sind 50 virtuelle Maschinen, 20 TB Speicher und 10 Gbit/s Bandbreite.",
+        "25 % jährliches VM-Wachstum", "Speicher mit 30 %", "Bandbreite mit 20 % jährlich",
+        "jeweils auf Basis des Vorjahres", "Nach drei Jahren: rund 98 Maschinen, 44 TB und 17 Gbit/s.",
+        "Bedarfsschätzungen, keine Messwerte der Auslastung",
+    ),
 }
 VIEWPORTS = ((390, 640), (1366, 768))
 
@@ -125,6 +162,43 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(link).to_be_visible()
 
 
+
+    def test_infrastructure_capacity_growth_distinguishes_assumptions_and_demand(self):
+        for lang, (suffix, _, external_suffix, *_rest) in CASES.items():
+            title, link_label, *clauses = INFRASTRUCTURE_CAPACITY_CASES[lang]
+            for viewport in VIEWPORTS:
+                with self.subTest(lang=lang, viewport=viewport):
+                    source = f"app-network-batch77-oct04{suffix}.html"
+                    target_url = ORIGIN + "/ai-capacity-planner/" + external_suffix
+                    page, receipts = self.open_page(lang, viewport, source, external_url=target_url)
+                    source_url = ORIGIN + PREFIX + source + "#reliability"
+                    page.goto(source_url)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#reliability")
+                    expect(section).to_have_attribute("tabindex", "-1")
+                    card = section.locator("article").filter(
+                        has=page.get_by_role("heading", name=title, exact=True)
+                    )
+                    expect(card).to_have_count(1)
+                    for clause in clauses:
+                        expect(card.locator("p")).to_contain_text(clause)
+                    link = card.get_by_role("link", name=link_label, exact=True)
+                    expect(card.locator("a")).to_have_count(2)
+                    expect(card.locator("a").nth(0)).to_have_attribute("href", target_url)
+                    expect(card.locator("a").nth(1)).to_have_attribute(
+                        "href", "https://github.com/Zion-support/ai-capacity-planner"
+                    )
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("href", target_url)
+                    expect(link).to_have_attribute("hreflang", lang)
+                    self.focus_through_section(page, "#reliability", link)
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target_url)
+                    self.assertEqual(receipts, [target_url])
+                    page.go_back()
+                    expect(page).to_have_url(source_url)
+                    expect(card).to_be_visible()
 
     def test_field_historical_article_has_working_local_pilot_fallback(self):
         for lang, (suffix, *_rest) in CASES.items():

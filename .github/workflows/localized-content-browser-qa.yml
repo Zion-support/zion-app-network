@@ -3,9 +3,11 @@ name: Localized guide content browser QA
   pull_request:
     paths:
       - 'app-network-batch80-oct05*.html'
+      - 'app-network-batch77-oct04*.html'
       - 'app-network-batch75-oct04*.html'
       - 'app/network-field-service-showcase*.html'
       - '_data/guide-legal-ops.json'
+      - '_data/guide-infrastructure.json'
       - '_data/guide-field-service.json'
       - 'assets/network-guides.css'
       - 'tests/browser/localized_content_interlinks.py'
@@ -14,9 +16,11 @@ name: Localized guide content browser QA
     branches: [main]
     paths:
       - 'app-network-batch80-oct05*.html'
+      - 'app-network-batch77-oct04*.html'
       - 'app-network-batch75-oct04*.html'
       - 'app/network-field-service-showcase*.html'
       - '_data/guide-legal-ops.json'
+      - '_data/guide-infrastructure.json'
       - '_data/guide-field-service.json'
       - 'assets/network-guides.css'
       - 'tests/browser/localized_content_interlinks.py'
