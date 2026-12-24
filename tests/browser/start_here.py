@@ -10322,6 +10322,31 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(support)
                     expect(page.locator("#support-handoff")).to_be_focused()
 
+    def test_holiday_substitute_example_opens_local_field_intake_by_keyboard(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    support_suffix = "-pt" if locale == "pt-BR" else suffix
+                    source = base + f"app-network-ai-customer-support-2026{support_suffix}.html#holiday-substitute-example"
+                    target = f"app/network-field-service-showcase{suffix}.html#service-intake"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#holiday-substitute-example")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    link = page.locator("[data-holiday-substitute-intake]")
+                    expect(link).to_be_focused()
+                    expect(link).to_have_attribute("href", target)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(base + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#service-intake")).to_be_focused()
+
     def test_support_worked_example_language_links_keep_focus(self):
         page = self.page
         anchor = "#support-handoff-worked-example"
