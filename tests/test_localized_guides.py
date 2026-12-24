@@ -5157,7 +5157,13 @@ class LocalizedGuideTests(unittest.TestCase):
                      "hreflang": lang},
                     {"class": "purchase-lot-shared-queue", "href": f"/zion-app-network/cases-{locale}.html#agents",
                      "hreflang": lang},
+                    {"href": f"storage-maintenance-briefing-2026{equipment_suffix}.html#spare-readiness",
+                     "hreflang": lang, "data-purchase-lot-spare-readiness": None},
                 ])
+                spare = Page((ROOT / f"storage-maintenance-briefing-2026{equipment_suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(spare.find("html")[0]["lang"], lang)
+                self.assertEqual([s.get("tabindex") for s in spare.find("section")
+                                  if s.get("id") == "spare-readiness"], ["-1"])
 
     def test_q4_edge_deployment_opens_the_local_station_latency_case(self):
         q4 = next(g for g in self.models if g["id"] == "q4-showcase")
