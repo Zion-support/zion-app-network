@@ -4438,7 +4438,10 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'/zion-app-network/supplier-coverage.html#confirmed-quote-{locale}',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#warranty-repair-cost-example',
+                     'hreflang': guides.UI[locale]['lang'], 'data-quote-warranty-return': None},
                 ])
+                self.assertEqual(worksheet.count('data-quote-warranty-return'), 1)
                 planner = Page((ROOT / planner_file).read_text(encoding='utf-8'))
                 self.assertEqual(planner.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual([tag for tag, attrs in planner.tags if attrs.get('id') == 'visit-window'],
@@ -4446,6 +4449,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 lifecycle = Page((ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8'))
                 self.assertEqual(lifecycle.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual(sum(s.get('id') == 'equipment-availability-example' for s in lifecycle.find('section')), 1)
+                self.assertEqual([s.get('tabindex') for s in lifecycle.find('section')
+                                  if s.get('id') == 'warranty-repair-cost-example'], ['-1'])
                 destination = (ROOT / guides.local_path(request, locale)).read_text()
                 self.assertIn('id="prepare-quote"', destination)
                 destination_page = Page(destination)
