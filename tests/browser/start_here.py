@@ -2551,6 +2551,9 @@ class StartHereBrowserTests(unittest.TestCase):
                         page.goto("about:blank")
                         self.assertEqual(page.goto(destination + "#" + section).status, 200)
                         expect(example).to_be_focused()
+                        expect(example.get_by_role("link")).to_have_count(2)
+                        expect(example.locator("[data-scanner-field-resources-return]")).to_have_attribute(
+                            "href", GUIDE_ROOT + f"app/network-field-service-showcase{suffix}.html#field-resources")
                         page.keyboard.press("Tab")
                         next_step = example.locator("[data-scanner-incident-evidence]")
                         expect(next_step).to_be_focused()
@@ -2562,6 +2565,57 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         expect(page.locator("#incident-evidence")).to_be_focused()
                 page.set_viewport_size({"width": 390, "height": 640})
+
+    def test_field_resources_and_scanner_handoff_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            showcase = f"app/network-field-service-showcase{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for filename in (showcase, report):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + showcase + "#field-resources").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    resources = page.locator("#field-resources")
+                    expect(resources).to_be_focused()
+                    links = resources.get_by_role("link")
+                    expect(links).to_have_count(8)
+                    for index in range(6):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    forward = links.nth(5)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + report + "#scanner-incident-handoff")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#scanner-incident-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    scanner = page.locator("#scanner-incident-handoff")
+                    expect(scanner).to_be_focused()
+                    actions = scanner.get_by_role("link")
+                    expect(actions).to_have_count(2)
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    expect(actions.first).to_have_attribute("href",
+                        f"app-network-batch57-sept27{suffix}.html#incident-evidence")
+                    expect(actions.first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    back = actions.last
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("data-scanner-field-resources-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + showcase + "#field-resources")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + showcase + "#field-resources")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(resources).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(links.first).to_be_focused()
 
     def test_equipment_quote_lot_example_reaches_the_local_warranty_at_390px(self):
         page = self.page
