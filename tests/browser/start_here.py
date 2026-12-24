@@ -10662,6 +10662,74 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(supplier.locator('a[href*="supplier-quote-evidence-workbench"]')).to_be_focused()
 
 
+    def test_telecom_and_agriculture_q4_return_focuses_the_local_sector_by_keyboard(self):
+        import json
+        import re
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_includes/agriculture111.html").read_text())
+        site = {"data": {"agriculture111": json.loads((ROOT / "_data/agriculture111.json").read_text())}}
+        for locale, (index_suffix, _) in LOCALES.items():
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            index = f"app-network-q4-2026-recent-clusters{index_suffix}.html"
+            telecom = f"app-network-batch112-oct07{suffix}.html"
+            agriculture = f"app-network-batch111-oct07{suffix}.html"
+            metadata = yaml.safe_load((ROOT / agriculture).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site=site)
+            page.route(root + agriculture, lambda route, *, rendered=rendered:
+                       route.fulfill(body=rendered, content_type="text/html; charset=utf-8"))
+            for filename in (index, telecom):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                for sector, source in (("telecom", telecom), ("agriculture", agriculture)):
+                    with self.subTest(locale=locale, width=width, sector=sector):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + source).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        fragment = "#" + sector + "-heading"
+                        href = index + fragment if sector == "telecom" else GUIDE_ROOT + index + fragment
+                        link = page.locator(f'a[href="{href}"]')
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        # Start on the existing neighboring control and use native Tab.
+                        if sector == "telecom":
+                            neighbors = page.locator("footer nav a")
+                            expect(neighbors).to_have_count(5)
+                            expect(neighbors.nth(3)).to_have_attribute("href", href)
+                            previous = neighbors.nth(2)
+                        else:
+                            previous = link.locator("xpath=../preceding-sibling::li[1]/a")
+                            expect(previous).to_have_count(1)
+                        previous.focus()
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + index + fragment)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        heading = page.locator(fragment)
+                        expect(heading).to_be_focused()
+                        expect(heading).to_be_in_viewport()
+                        actions = page.locator(f'section[aria-labelledby="{sector}-heading"]').get_by_role("link")
+                        expect(actions).to_have_count(6 if sector == "telecom" else 2)
+                        expect(actions.first).to_have_attribute("href", re.compile(r"https://github\.com/Zion-support/"))
+                        destination = actions.nth(1)
+                        expect(destination).to_have_attribute("href", root + source)
+                        expect(destination).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(actions.first).to_be_focused()
+                        page.keyboard.press("Tab")
+                        expect(destination).to_be_focused()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + source)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+
     def test_insurance_related_sector_links_keep_the_directory_language(self):
         import json
         from liquid import Environment
