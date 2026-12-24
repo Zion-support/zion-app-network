@@ -1231,6 +1231,42 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#prepare-quote")).to_be_focused()
                 expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
 
+    def test_two_tickets_open_local_split_custody_evidence_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            guide = f"asset-return-verification-guide{suffix}.html"
+            anchor = "#dois-chamados" if locale == "pt-BR" else "#two-tickets"
+            for filename in (report, guide):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + report + anchor).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    section = page.locator(f'section[aria-labelledby="{anchor[1:]}"]')
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    expect(links.first).to_have_attribute("data-follow-up-visit", "")
+                    for i in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    added = section.locator("[data-independent-return-evidence]")
+                    expect(added).to_be_focused()
+                    expect(added).to_be_in_viewport()
+                    expect(added).to_have_attribute("href", GUIDE_ROOT + guide + "#split-custody")
+                    expect(added).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#split-custody")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    target = page.locator("#split-custody")
+                    expect(target).to_be_focused()
+                    expect(target.get_by_role("heading").first).to_be_in_viewport()
+
     def test_solar_worked_example_uses_local_pilot_evidence_with_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
