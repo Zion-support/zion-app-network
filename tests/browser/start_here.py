@@ -5887,6 +5887,57 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#metric-coverage")).to_be_focused()
                 expect(page.locator("#metric-coverage")).to_be_in_viewport()
 
+    def test_education_coverage_round_trips_to_local_analytics_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            analytics_suffix = "-pt" if locale == "pt-BR" else suffix
+            analytics = f"app-network-ai-data-analytics-2026{analytics_suffix}.html"
+            education = f"app/network-green-energy-education-showcase{suffix}.html"
+            for name in (analytics, education):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + education + "#education"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#education")
+                    expect(section).to_be_focused()
+                    education_links = section.get_by_role("link")
+                    expect(education_links).to_have_count(8)
+                    forward = education_links.nth(4)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + analytics + "#metric-coverage")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(education_links.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + analytics + "#metric-coverage")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#metric-coverage")).to_be_focused()
+                    expect(page.locator("#metric-coverage")).to_be_in_viewport()
+                    links = page.locator("#metric-coverage ~ p a")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-sample-coverage-guide", "")
+                    expect(links.nth(1)).to_have_attribute("data-analytics-recovery-case", "")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("data-analytics-education-coverage", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + education + "#education")
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+
     def test_analytics_guide_returns_to_local_home_and_labels_english_source(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
