@@ -62,10 +62,14 @@
             },
             {
               "name": "Start with free online Discovery",
-              "description": "Use the questionnaire to organize the business need. Keep its recommendations separate from a diagnosis, quotation or authorization to work.",
+              "description": "Use the questionnaire to organize the business need. Keep its recommendations separate from a diagnosis, quotation or authorization to work. Use general business context only. Keep customer and site identifiers, and diagnostic records, in the authorized work channel.",
               "href": "https://ziontechgroup.com/en/discovery/#dq",
               "language": "en",
-              "linkLabel": "Open the free Discovery questionnaire"
+              "linkLabel": "Open the free Discovery questionnaire",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+                "label": "Review a fictional written evidence request first"
+              }
             }
           ]
         },
@@ -296,10 +300,14 @@
             },
             {
               "name": "Comece pelo Discovery online gratuito",
-              "description": "Use o questionário para organizar a necessidade do negócio. Separe suas recomendações de diagnóstico, cotação ou autorização para executar serviços.",
+              "description": "Use o questionário para organizar a necessidade do negócio. Separe suas recomendações de diagnóstico, cotação ou autorização para executar serviços. Use apenas o contexto geral do negócio. Mantenha identificadores de clientes e locais e registros de diagnóstico no canal de trabalho autorizado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt",
-              "linkLabel": "Abrir o questionário Discovery gratuito"
+              "linkLabel": "Abrir o questionário Discovery gratuito",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+                "label": "Ver primeiro um exemplo fictício de solicitação escrita de evidências"
+              }
             }
           ]
         },
@@ -530,10 +538,14 @@
             },
             {
               "name": "Empiece con Discovery online gratuito",
-              "description": "Use el cuestionario para organizar la necesidad del negocio. Separe sus recomendaciones de un diagnóstico, una oferta o una autorización de trabajo.",
+              "description": "Use el cuestionario para organizar la necesidad del negocio. Separe sus recomendaciones de un diagnóstico, una oferta o una autorización de trabajo. Use solo el contexto general del negocio. Mantenga los identificadores de clientes y centros y los registros de diagnóstico en el canal de trabajo autorizado.",
               "href": "https://ziontechgroup.com/es/discovery/#dq",
               "language": "es",
-              "linkLabel": "Abrir el cuestionario Discovery gratuito"
+              "linkLabel": "Abrir el cuestionario Discovery gratuito",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+                "label": "Ver primero un ejemplo ficticio de solicitud escrita de pruebas"
+              }
             }
           ]
         },
@@ -764,10 +776,14 @@
             },
             {
               "name": "Commencer avec Discovery gratuit en ligne",
-              "description": "Utilisez le questionnaire pour structurer le besoin métier. Distinguez ses recommandations d’un diagnostic, d’un devis ou d’une autorisation de travaux.",
+              "description": "Utilisez le questionnaire pour structurer le besoin métier. Distinguez ses recommandations d’un diagnostic, d’un devis ou d’une autorisation de travaux. Limitez-vous au contexte général de l’activité. Conservez les identifiants des clients et des sites ainsi que les données de diagnostic dans le canal de travail autorisé.",
               "href": "https://ziontechgroup.com/fr/discovery/#dq",
               "language": "fr",
-              "linkLabel": "Ouvrir le questionnaire Discovery gratuit"
+              "linkLabel": "Ouvrir le questionnaire Discovery gratuit",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+                "label": "Consulter d’abord un exemple fictif de demande écrite de preuves"
+              }
             }
           ]
         },
@@ -998,10 +1014,14 @@
             },
             {
               "name": "Mit kostenlosem Online-Discovery beginnen",
-              "description": "Strukturieren Sie den geschäftlichen Bedarf mit dem Fragebogen. Trennen Sie dessen Empfehlungen von Diagnose, Angebot und Arbeitsfreigabe.",
+              "description": "Strukturieren Sie den geschäftlichen Bedarf mit dem Fragebogen. Trennen Sie dessen Empfehlungen von Diagnose, Angebot und Arbeitsfreigabe. Verwenden Sie nur den allgemeinen geschäftlichen Kontext. Kunden- und Standortkennungen sowie Diagnoseunterlagen gehören in den freigegebenen Arbeitskanal.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
-              "linkLabel": "Kostenlosen Discovery-Fragebogen öffnen"
+              "linkLabel": "Kostenlosen Discovery-Fragebogen öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+                "label": "Zuerst ein fiktives Beispiel für eine schriftliche Nachweisanfrage ansehen"
+              }
             }
           ]
         },

@@ -5489,6 +5489,36 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#equipment-purchase-lot")).to_be_in_viewport()
 
+    def test_storage_discovery_card_opens_local_fictional_evidence_request(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, (suffix, _) in LOCALES.items():
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            documentation = f"field-documentation-readiness{suffix}.html"
+            discovery = ORIGIN + ("/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/") + "#dq"
+            page.route(root + storage, lambda route, *, name=storage:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + storage + "#maintenance-brief").status, 200)
+                    section = page.locator("#maintenance-brief")
+                    primary = section.locator(f'a[href="{discovery}"]')
+                    evidence = section.locator(f'a[href="{GUIDE_ROOT}{documentation}#pedido-titulo"]')
+                    expect(primary).to_have_attribute("hreflang", lang)
+                    expect(evidence).to_have_attribute("hreflang", lang)
+                    primary.press("Tab")
+                    expect(evidence).to_be_focused()
+                    expect(evidence).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + documentation + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + documentation)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+                    # No questionnaire navigation or submission occurs.
+
     def test_storage_evidence_toc_opens_the_local_photo_restriction_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
