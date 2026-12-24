@@ -223,10 +223,14 @@
             },
             {
               "name": "Classify an urgent visit when the address is missing",
-              "description": "If an urgent request has no site address, record it as pending and ask for the location. Triage is not authorization; keep scheduling on hold until written approval, a matching purchase order and operational release are in place.",
+              "description": "If an urgent request has no site address, record it as pending and ask for the location. Triage is not authorization; keep scheduling on hold until written approval, a matching purchase order and operational release are in place. Even after the address is confirmed, building entry does not prove permission to access the specific rack.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-en.html#dispatch",
               "linkLabel": "Open the urgent-request triage example",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026.html#rack-access-evidence",
+                "label": "Review the fictional example of pending rack access"
+              }
             },
             {
               "anchorId": "po-site-mismatch-example",
@@ -497,10 +501,14 @@
             },
             {
               "name": "Faça a triagem de uma visita urgente sem endereço",
-              "description": "Se uma solicitação urgente não informar o endereço do local, registre-a como pendente e peça o endereço. A triagem não autoriza a visita: não agende sem aprovação por escrito, ordem de compra correspondente e liberação operacional.",
+              "description": "Se uma solicitação urgente não informar o endereço do local, registre-a como pendente e peça o endereço. A triagem não autoriza a visita: não agende sem aprovação por escrito, ordem de compra correspondente e liberação operacional. Mesmo com o endereço confirmado, a entrada no prédio não comprova autorização de acesso ao rack específico.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-pt.html#dispatch",
               "linkLabel": "Abrir o exemplo de triagem de solicitação urgente",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rack-access-evidence",
+                "label": "Veja o exemplo fictício de acesso ao rack pendente"
+              }
             },
             {
               "anchorId": "po-site-mismatch-example",
@@ -775,10 +783,14 @@
             },
             {
               "name": "Clasifique una visita urgente sin dirección",
-              "description": "Si una solicitud urgente no indica la dirección, regístrela como pendiente y pida la ubicación. Clasificarla no autoriza la visita: no la programe sin aprobación por escrito, la orden de compra correspondiente y la autorización operativa.",
+              "description": "Si una solicitud urgente no indica la dirección, regístrela como pendiente y pida la ubicación. Clasificarla no autoriza la visita: no la programe sin aprobación por escrito, la orden de compra correspondiente y la autorización operativa. Incluso con la dirección confirmada, la entrada al edificio no demuestra la autorización de acceso al rack concreto.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-es.html#dispatch",
               "linkLabel": "Abrir el ejemplo de clasificación de una solicitud urgente",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-es.html#rack-access-evidence",
+                "label": "Revise el ejemplo ficticio de acceso al rack pendiente"
+              }
             },
             {
               "anchorId": "po-site-mismatch-example",
@@ -1049,10 +1061,14 @@
             },
             {
               "name": "Trier une demande d’intervention urgente sans adresse",
-              "description": "Si une demande urgente ne précise pas l’adresse, laissez-la en attente et demandez le lieu exact. Le tri ne vaut pas autorisation : ne planifiez pas la visite sans accord écrit, bon de commande correspondant et feu vert opérationnel.",
+              "description": "Si une demande urgente ne précise pas l’adresse, laissez-la en attente et demandez le lieu exact. Le tri ne vaut pas autorisation : ne planifiez pas la visite sans accord écrit, bon de commande correspondant et feu vert opérationnel. Même après confirmation de l’adresse, l’entrée dans le bâtiment ne prouve pas l’autorisation d’accès à la baie concernée.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-fr.html#dispatch",
               "linkLabel": "Ouvrir l’exemple de tri d’une demande urgente",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rack-access-evidence",
+                "label": "Voir l’exemple fictif d’accès à la baie en attente"
+              }
             },
             {
               "anchorId": "po-site-mismatch-example",
@@ -1323,10 +1339,14 @@
             },
             {
               "name": "Eine dringende Einsatzanfrage ohne Adresse einordnen",
-              "description": "Fehlt die Einsatzadresse in einer dringenden Anfrage, bleibt sie offen. Fragen Sie nach dem Einsatzort. Die Erfassung ist keine Freigabe: Planen Sie erst nach schriftlicher Zustimmung, passender Bestellung und betrieblicher Freigabe.",
+              "description": "Fehlt die Einsatzadresse in einer dringenden Anfrage, bleibt sie offen. Fragen Sie nach dem Einsatzort. Die Erfassung ist keine Freigabe: Planen Sie erst nach schriftlicher Zustimmung, passender Bestellung und betrieblicher Freigabe. Auch bei bestätigter Adresse belegt der Gebäudezutritt nicht die Freigabe für den Zugang zum konkreten Rack.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-de.html#dispatch",
               "linkLabel": "Beispiel zur Einordnung einer dringenden Anfrage öffnen",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-de.html#rack-access-evidence",
+                "label": "Fiktives Beispiel eines noch offenen Rackzugangs ansehen"
+              }
             },
             {
               "anchorId": "po-site-mismatch-example",
