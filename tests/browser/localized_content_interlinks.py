@@ -44,6 +44,13 @@ FIELD_ARCHIVE_CASES = {
     "fr": ("Adresse de l’article historique (indisponible lors de la dernière vérification)", "Ouvrir l’exemple actuel d’acceptation du pilote", "était indisponible lors de la vérification"),
     "de": ("Adresse des historischen Artikels (bei letzter Prüfung nicht verfügbar)", "Aktuelles Beispiel für die Pilotabnahme öffnen", "war bei der Prüfung"),
 }
+FIELD_REPORT_RETURN = {
+    "en": ("Open the copyable report template", "Return to the field service workflow", "To revisit the workflow, use the return link just above this report."),
+    "pt-BR": ("Abrir o modelo copiável do relatório", "Voltar ao fluxo de serviços de campo", "Para retomar o fluxo, use o link de retorno logo acima deste relatório."),
+    "es": ("Abrir la plantilla de informe para copiar", "Volver al flujo de servicios de campo", "Para retomar el flujo, utilice el enlace de retorno justo encima de este informe."),
+    "fr": ("Ouvrir le modèle de compte rendu à copier", "Revenir au parcours des services sur site", "Pour reprendre le parcours, utilisez le lien de retour juste au-dessus de ce compte rendu."),
+    "de": ("Kopierbare Berichtsvorlage öffnen", "Zum Ablauf der Vor-Ort-Services zurückkehren", "Um zum Ablauf zurückzukehren, nutzen Sie den Rücklink direkt oberhalb dieses Berichts."),
+}
 INFRASTRUCTURE_CAPACITY_CASES = {
     "en": (
         "Plan infrastructure growth", "Open resource: Plan infrastructure growth",
@@ -95,7 +102,9 @@ class LocalizedContentBrowserTests(unittest.TestCase):
         context = self.browser.new_context(viewport={"width": viewport[0], "height": viewport[1]})
         self.addCleanup(context.close)
         files = {ORIGIN + PREFIX + source: ROOT / source,
-                 ORIGIN + PREFIX + "assets/network-guides.css": ROOT / "assets/network-guides.css"}
+                 ORIGIN + PREFIX + "assets/network-guides.css": ROOT / "assets/network-guides.css",
+                 ORIGIN + PREFIX + "assets/preserve-field-guide-fragments-v2.js?v=completion-departure":
+                     ROOT / "assets/preserve-field-guide-fragments-v2.js"}
         if hr:
             files[ORIGIN + PREFIX + hr] = ROOT / hr
         receipts = []
@@ -103,7 +112,7 @@ class LocalizedContentBrowserTests(unittest.TestCase):
             url = route.request.url
             if url in files:
                 path = files[url]
-                content_type = "text/css" if path.suffix == ".css" else "text/html"
+                content_type = {".css": "text/css", ".js": "text/javascript"}.get(path.suffix, "text/html")
                 route.fulfill(path=path, content_type=content_type + "; charset=utf-8")
             elif external_url and url == external_url and route.request.is_navigation_request():
                 receipts.append(url)
@@ -199,6 +208,47 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     page.go_back()
                     expect(page).to_have_url(source_url)
                     expect(card).to_be_visible()
+
+    def test_field_workflow_report_returns_to_local_workflow_by_keyboard(self):
+        for lang, (suffix, *_rest) in CASES.items():
+            incoming, back, note = FIELD_REPORT_RETURN[lang]
+            for viewport in VIEWPORTS:
+                with self.subTest(lang=lang, viewport=viewport):
+                    source = f"app/network-field-service-showcase{suffix}.html"
+                    destination = f"field-service-completion-pack-2026{suffix}.html"
+                    page, _ = self.open_page(lang, viewport, source, hr=destination)
+                    source_url = ORIGIN + PREFIX + source + "#service-workflow"
+                    report_url = ORIGIN + PREFIX + destination + "#report"
+                    page.goto(source_url)
+                    expect(page.locator("#service-workflow")).to_be_focused()
+                    action = page.locator("#service-workflow").get_by_role("link", name=incoming, exact=True)
+                    expect(action).to_have_attribute("href", report_url)
+                    expect(action).to_have_attribute("hreflang", lang)
+                    self.focus_through_section(page, "#service-workflow", action)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(report_url)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    report = page.locator("#report")
+                    expect(report).to_be_focused()
+                    expect(report).to_contain_text(note)
+                    expect(report.locator("a")).to_have_count(14)
+                    return_link = page.get_by_role("link", name=back, exact=True)
+                    expect(return_link).to_have_count(1)
+                    expect(return_link).to_have_attribute("href", PREFIX + source + "#service-workflow")
+                    expect(return_link).to_have_attribute("hreflang", lang)
+                    self.assertTrue(return_link.evaluate("el => el.closest('p')?.nextElementSibling?.id === 'report'"))
+                    expect(return_link).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(return_link).to_be_focused()
+                    self.assertTrue(return_link.evaluate("el => el.matches(':focus-visible')"))
+                    self.assertEqual(return_link.evaluate("el => getComputedStyle(el).outlineStyle"), "solid")
+                    self.assertGreaterEqual(float(return_link.evaluate("el => parseFloat(getComputedStyle(el).outlineWidth)")), 3)
+                    expect(return_link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source_url)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#service-workflow")).to_be_focused()
+                    expect(action).to_be_visible()
 
     def test_field_historical_article_has_working_local_pilot_fallback(self):
         for lang, (suffix, *_rest) in CASES.items():
