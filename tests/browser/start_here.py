@@ -712,6 +712,7 @@ class StartHereBrowserTests(unittest.TestCase):
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(root + equipment + "#warranty-repair-cost-example").status, 200)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     example = page.locator("#warranty-repair-cost-example")
