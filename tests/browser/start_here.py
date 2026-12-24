@@ -1466,6 +1466,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(links.first).to_have_attribute("href", complete)
                     page.keyboard.press("Tab")
                     expect(links.nth(1)).to_be_focused()
+                    expect(links.nth(1)).to_have_attribute("href", f"{ORIGIN}/{code}/discovery/")
                     page.keyboard.press("Tab")
                     back = section.locator("[data-field-evidence-language-return]")
                     expect(back).to_be_focused()
@@ -9826,6 +9827,14 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator(f"section#{code}")
                     expect(section).to_have_attribute("lang", lang)
                     expect(section.locator("a")).to_have_count(5)
+                    expect(section).to_be_focused()
+                    links = section.get_by_role("link")
+                    for position in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(position)).to_be_focused()
+                    expect(links.nth(2)).to_have_attribute("href", f"{ORIGIN}/{code}/discovery/")
+                    page.keyboard.press("Tab")
+                    expect(section.locator(f'[data-supplier-guidance-hub-link="{code}"] a')).to_be_focused()
                     target = GUIDE_ROOT + target_file + "#quote-cost-evidence-example"
                     example = section.locator(f'a[href="{target}"]')
                     expect(example).to_have_count(1)

@@ -422,6 +422,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 expected = f"https://ziontechgroup.com/apps/field-service-evidence-guide{suffix}.html"
                 self.assertEqual([a["href"] for a in page.find("a") if a["href"] == expected],
                                  [expected])
+                html = (ROOT / "field-evidence-languages.html").read_text(encoding="utf-8")
+                block = html.split(f'<section id="{code}"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a["href"] for a in Page(block).find("a")], [
+                    expected, f"https://ziontechgroup.com/{code}/discovery/", "#guide-languages",
+                ])
         self.assertEqual([a["href"] for a in page.find("a") if "data-field-evidence-language-return" in a],
                          ["#guide-languages"] * 5)
 
@@ -5424,6 +5429,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 filename = f"field-quote-readiness-2026{suffix}.html"
                 href = f"/zion-app-network/{filename}#{anchor}"
                 self.assertEqual(len(Page(block).find("a")), 5)
+                self.assertEqual([a["href"] for a in Page(block).find("a") if "/discovery/" in a["href"]],
+                                 [f"https://ziontechgroup.com/{code}/discovery/"])
+                self.assertEqual(Page(block).find("a")[2]["href"], f"https://ziontechgroup.com/{code}/discovery/")
                 self.assertEqual([a for a in Page(block).find("a") if a["href"].endswith("#" + anchor)],
                                  [{"href": href, "hreflang": lang}])
                 target = Page((ROOT / filename).read_text(encoding="utf-8"))
