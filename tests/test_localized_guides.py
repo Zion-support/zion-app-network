@@ -3252,6 +3252,9 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-field-documentation-return': None},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#rollback-example', 'hreflang': lang,
                      'data-acceptance-rollback-example': None},
+                    {'href': f'field-service-completion-pack-2026{suffix}.html' +
+                             ('#tempos-do-incidente' if locale == 'pt' else '#incident-timing'),
+                     'hreflang': lang, 'data-acceptance-incident-timing': None},
                 ])
                 self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
                 destination = Page((ROOT / related).read_text())
@@ -3992,6 +3995,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-field-documentation-return': None},
                     {'href': report_name + '#rollback-example', 'hreflang': lang,
                      'data-acceptance-rollback-example': None},
+                    {'href': report_name + ('#tempos-do-incidente' if locale == 'pt' else '#incident-timing'),
+                     'hreflang': lang, 'data-acceptance-incident-timing': None},
                 ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
@@ -4095,6 +4100,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(example).find('a'), [expected_link, acceptance, expected_return])
                 destination = Page((ROOT / checklist).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([a for a in destination.find('a') if 'data-acceptance-incident-timing' in a],
+                                 [{'href': f'field-service-completion-pack-2026{suffix}.html#{anchors[locale]}',
+                                   'hreflang': lang, 'data-acceptance-incident-timing': None}])
+                self.assertTrue(example.startswith(' tabindex="-1"'))
                 self.assertEqual([h['id'] for h in destination.find('h3')
                                   if h.get('id') == acceptance_anchor], [acceptance_anchor])
                 evidence_page = Page((ROOT / evidence).read_text())
