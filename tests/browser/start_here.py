@@ -2877,6 +2877,18 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator(anchor)).to_be_focused()
                     expect(page.locator(anchor)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-late-po-window]")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    added = page.locator("[data-po-site-mismatch-return]")
+                    expect(added).to_be_focused()
+                    expect(added).to_be_in_viewport()
+                    expect(added).to_have_attribute("href", GUIDE_ROOT + review + "#po-site-mismatch-example")
+                    expect(added).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#po-site-mismatch-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#po-site-mismatch-example")).to_be_focused()
 
     def test_visit_quote_extra_time_opens_local_calculator_at_390px(self):
         page = self.page
