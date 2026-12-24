@@ -6478,7 +6478,14 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-ai-rma-tracker/{rma_file}#rma-example", "hreflang": language},
                     {"href": f"/zion-app-network/{report_path}#"+("dois-chamados" if locale == "pt" else "two-tickets"),
                      "hreflang": language},
+                    {"href": f"/zion-app-network/app/network-industry-planning{suffix}.html#logistics-shift-handoff",
+                     "hreflang": language},
                 ])
+                logistics = next(g for g in self.models if g["id"] == "industry-planning")
+                handoff = guides.render(logistics, locale, self.models).split('id="logistics-shift-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertTrue(handoff.startswith(' tabindex="-1"'))
+                self.assertEqual([a for a in Page(handoff).find("a") if a["href"].endswith("#split-custody")],
+                                 [{"href": guides.route(model, locale) + "#split-custody", "hreflang": language}])
                 move = next(g for g in self.models if g["id"] == "service-request")
                 move_block = guides.render(move, locale, self.models).split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual([a for a in Page(move_block).find("a") if a["href"].endswith("#split-custody")],
