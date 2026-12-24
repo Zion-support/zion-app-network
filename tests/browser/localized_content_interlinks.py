@@ -88,6 +88,38 @@ INFRASTRUCTURE_CAPACITY_CASES = {
         "Bedarfsschätzungen, keine Messwerte der Auslastung",
     ),
 }
+URGENT_RACK_ACCESS_CASES = {
+    "en": (
+        "Review the fictional example of pending rack access",
+        "building entry does not prove permission to access the specific rack",
+        "written approval, a matching purchase order and operational release",
+        "Fictional example: a remote check is not rack access",
+    ),
+    "pt-BR": (
+        "Veja o exemplo fictício de acesso ao rack pendente",
+        "a entrada no prédio não comprova autorização de acesso ao rack específico",
+        "aprovação por escrito, ordem de compra correspondente e liberação operacional",
+        "Exemplo fictício: teste remoto não confirma acesso ao rack",
+    ),
+    "es": (
+        "Revise el ejemplo ficticio de acceso al rack pendiente",
+        "la entrada al edificio no demuestra la autorización de acceso al rack concreto",
+        "aprobación por escrito, la orden de compra correspondiente y la autorización operativa",
+        "Ejemplo ficticio: una prueba remota no confirma el acceso al rack",
+    ),
+    "fr": (
+        "Voir l’exemple fictif d’accès à la baie en attente",
+        "l’entrée dans le bâtiment ne prouve pas l’autorisation d’accès à la baie concernée",
+        "accord écrit, bon de commande correspondant et feu vert opérationnel",
+        "Exemple fictif : le contrôle à distance ne confirme pas l’accès à la baie",
+    ),
+    "de": (
+        "Fiktives Beispiel eines noch offenen Rackzugangs ansehen",
+        "der Gebäudezutritt nicht die Freigabe für den Zugang zum konkreten Rack",
+        "schriftlicher Zustimmung, passender Bestellung und betrieblicher Freigabe",
+        "Fiktives Beispiel: Eine Fernprüfung bestätigt keinen Rackzugang",
+    ),
+}
 VIEWPORTS = ((390, 640), (1366, 768))
 
 
@@ -104,6 +136,10 @@ class LocalizedContentBrowserTests(unittest.TestCase):
         files = {ORIGIN + PREFIX + source: ROOT / source,
                  ORIGIN + PREFIX + "assets/network-guides.css": ROOT / "assets/network-guides.css",
                  ORIGIN + PREFIX + "assets/preserve-field-guide-fragments-v2.js?v=completion-departure":
+                     ROOT / "assets/preserve-field-guide-fragments-v2.js",
+                 ORIGIN + PREFIX + "assets/preserve-field-guide-fragments-v2.js?v=service-request-rescheduled":
+                     ROOT / "assets/preserve-field-guide-fragments-v2.js",
+                 ORIGIN + PREFIX + "assets/preserve-field-guide-fragments-v2.js?v=handoff-worked-examples":
                      ROOT / "assets/preserve-field-guide-fragments-v2.js"}
         if hr:
             files[ORIGIN + PREFIX + hr] = ROOT / hr
@@ -249,6 +285,46 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.locator("#service-workflow")).to_be_focused()
                     expect(action).to_be_visible()
+
+    def test_urgent_request_address_does_not_confirm_rack_access(self):
+        for lang, (suffix, *_rest) in CASES.items():
+            label, access_clause, approval_clause, heading = URGENT_RACK_ACCESS_CASES[lang]
+            case_lang = "pt" if lang == "pt-BR" else lang
+            for viewport in VIEWPORTS:
+                with self.subTest(lang=lang, viewport=viewport):
+                    source = f"datacenter-service-request-guide-2026{suffix}.html"
+                    destination = f"field-visit-handoff-2026{suffix}.html"
+                    page, _ = self.open_page(lang, viewport, source, hr=destination)
+                    source_url = ORIGIN + PREFIX + source + "#review-handoff"
+                    target_href = PREFIX + destination + "#rack-access-evidence"
+                    page.goto(source_url)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#review-handoff")
+                    expect(section).to_be_focused()
+                    link = section.get_by_role("link", name=label, exact=True)
+                    card = section.locator("article").filter(has=page.get_by_role("link", name=label, exact=True))
+                    expect(card).to_have_count(1)
+                    expect(card.locator("p")).to_contain_text(access_clause)
+                    expect(card.locator("p")).to_contain_text(approval_clause)
+                    links = card.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    expect(links.nth(0)).to_have_attribute("href", ORIGIN + PREFIX + f"cases-{case_lang}.html#dispatch")
+                    expect(links.nth(0)).to_have_attribute("hreflang", lang)
+                    expect(links.nth(1)).to_have_attribute("href", target_href)
+                    expect(links.nth(1)).to_have_attribute("hreflang", lang)
+                    self.focus_through_section(page, "#review-handoff", link)
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + target_href)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    target = page.locator("#rack-access-evidence")
+                    expect(target).to_be_focused()
+                    expect(target.get_by_role("heading", name=heading, exact=True)).to_be_in_viewport()
+                    expect(page.get_by_role("checkbox")).to_have_count(12)
+                    expect(page.locator("input[type=checkbox]:checked")).to_have_count(0)
+                    page.go_back()
+                    expect(page).to_have_url(source_url)
+                    expect(link).to_be_visible()
 
     def test_field_historical_article_has_working_local_pilot_fallback(self):
         for lang, (suffix, *_rest) in CASES.items():
