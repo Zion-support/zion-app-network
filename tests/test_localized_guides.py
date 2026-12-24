@@ -3192,12 +3192,16 @@ class LocalizedGuideTests(unittest.TestCase):
                               .split('</div>', 1)[0])
                 self.assertEqual(len(before.find('li')), 4)
                 self.assertEqual(before.find('h3'), [{"id": "late-po-window-example", "tabindex": "-1"}])
+                support_suffix = '-pt' if locale == 'pt' else suffix
+                support_file = f'app-network-ai-customer-support-2026{support_suffix}.html'
                 self.assertEqual(before.find('a'), [
                     {'href': f'{checklist}#checklist-title', 'hreflang': lang},
                     {'href': f'/zion-app-network/directory-{locale}.html#service-planning-title', 'hreflang': lang},
                     {'href': f'{checklist}#sample-handoff', 'hreflang': lang, 'data-late-po-window': None},
                     {'href': f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#po-site-mismatch-example',
                      'hreflang': lang, 'data-po-site-mismatch-return': None},
+                    {'href': f'{support_file}#support-handoff-worked-example', 'hreflang': lang,
+                     'data-late-po-support-return': None},
                 ])
                 request = Page((ROOT / f'datacenter-service-request-guide-2026{suffix}.html').read_text())
                 self.assertEqual(request.find('html')[0]['lang'], lang)
@@ -5155,6 +5159,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(schedule.find("html")[0]["lang"], lang)
                 self.assertEqual([h for h in schedule.find("h3") if h.get("id") == "late-po-window-example"],
                                  [{"id": "late-po-window-example", "tabindex": "-1"}])
+                self.assertEqual([a for a in schedule.find("a") if 'data-late-po-support-return' in a],
+                                 [{"href": f"{source.name}#support-handoff-worked-example",
+                                   "hreflang": lang, "data-late-po-support-return": None}])
                 field_html = destination.read_text(encoding="utf-8")
                 field = Page(field_html)
                 self.assertEqual(field.find("html")[0]["lang"], lang)
