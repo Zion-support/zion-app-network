@@ -5160,6 +5160,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(field_page.find("html")[0]["lang"], lang)
                 self.assertTrue(any(h.get("id") == frag for h in field_page.find("h2") + field_page.find("h3")))
 
+    def test_holiday_substitute_stays_pending_and_opens_local_intake(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                support_suffix = "" if locale == "en" else f"-{locale}"
+                field_suffix = "-pt-br" if locale == "pt" else support_suffix
+                source = ROOT / f"app-network-ai-customer-support-2026{support_suffix}.html"
+                target = f"app/network-field-service-showcase{field_suffix}.html"
+                lang = guides.UI[locale]["lang"]
+                page = Page(source.read_text(encoding="utf-8"))
+                self.assertEqual([h for h in page.find("h3") if h.get("id") == "holiday-substitute-example"],
+                                 [{"id": "holiday-substitute-example", "tabindex": "-1"}])
+                self.assertEqual([a for a in page.find("a") if "data-holiday-substitute-intake" in a],
+                                 [{"data-holiday-substitute-intake": None, "href": target + "#service-intake",
+                                   "hreflang": lang}])
+                intake = Page((ROOT / target).read_text(encoding="utf-8"))
+                self.assertEqual(intake.find("html")[0]["lang"], lang)
+                self.assertTrue(any(s.get("id") == "service-intake" and s.get("tabindex") == "-1"
+                                    for s in intake.find("section")))
+
     def test_support_and_field_receipt_examples_link_back_to_each_other(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
