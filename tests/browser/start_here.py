@@ -2184,6 +2184,20 @@ class StartHereBrowserTests(unittest.TestCase):
                     readiness = page.locator("#spare-readiness")
                     expect(readiness).to_be_focused()
                     expect(readiness.get_by_role("heading", level=2)).to_be_in_viewport()
+                    readiness_links = readiness.get_by_role("link")
+                    expect(readiness_links).to_have_count(4)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(readiness_links.nth(index)).to_be_focused()
+                    back_to_lot = readiness.locator(f'a[href="{GUIDE_ROOT}{equipment}#equipment-purchase-lot"]')
+                    expect(back_to_lot).to_be_focused()
+                    expect(back_to_lot).to_be_in_viewport()
+                    expect(back_to_lot).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-purchase-lot")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(case).to_be_focused()
+                    expect(case.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
         page = self.page

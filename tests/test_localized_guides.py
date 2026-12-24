@@ -7195,7 +7195,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                           if s.get("id") == "spare-readiness"], ["-1"])
                         spare = target_text.split('id="spare-readiness"', 1)[1].split('</section>', 1)[0]
                         links = Page(spare).find("a")
-                        self.assertEqual(len(links), 3)
+                        self.assertEqual(len(links), 4)
                         self.assertEqual(links[0], {
                             "href": f"{renderer.BASE}datacenter-service-request-guide-2026{suffix}.html#define-request",
                             "hreflang": lang, "data-guide-section-return": None,
@@ -7209,6 +7209,10 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertEqual(links[2], {
                             "href": renderer.BASE + quote_file + "#" + part_anchor, "hreflang": lang,
                         })
+                        self.assertEqual(links[3], {
+                            "href": request["href"], "hreflang": lang,
+                        })
+                        self.assertEqual(target_text.count(request["href"]), 1)
                         quote_text = (ROOT / quote_file).read_text(encoding="utf-8")
                         quote = Page(quote_text)
                         self.assertEqual(quote.find("html")[0]["lang"], lang)
