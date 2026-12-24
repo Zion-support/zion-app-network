@@ -9,6 +9,7 @@ from pathlib import Path
 import unittest
 
 from playwright.sync_api import expect, sync_playwright
+from focus_diagnostics import focus_trace
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1524,7 +1525,12 @@ class StartHereBrowserTests(unittest.TestCase):
             language_order = tuple(LOCALES)
             next_locale = language_order[(language_order.index(locale) + 1) % len(language_order)][:2]
             for width, height in ((390, 640), (1366, 768)):
-                with self.subTest(locale=locale, width=width):
+                with self.subTest(locale=locale, width=width), focus_trace(
+                    page, enabled=(locale == "fr" and width == 390),
+                    label="insurance-fr-390-to-de",
+                    selectors=("#claims-evidence-fr", 'nav a[href="#de"]',
+                               "section#de", "section#de [data-claims-example]"),
+                ):
                     page.set_viewport_size({"width": width, "height": height})
                     page.goto("about:blank")
                     directory_url = root + directory + "#more-guides"

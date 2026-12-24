@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import unittest
 from playwright.sync_api import expect, sync_playwright
+from focus_diagnostics import focus_trace
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://ziontechgroup.com"
@@ -216,34 +217,40 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     source = f"app-network-batch77-oct04{suffix}.html"
                     target_url = ORIGIN + "/ai-capacity-planner/" + external_suffix
                     page, receipts = self.open_page(lang, viewport, source, external_url=target_url)
-                    source_url = ORIGIN + PREFIX + source + "#reliability"
-                    page.goto(source_url)
-                    expect(page.locator("html")).to_have_attribute("lang", lang)
-                    section = page.locator("#reliability")
-                    expect(section).to_have_attribute("tabindex", "-1")
-                    card = section.locator("article").filter(
-                        has=page.get_by_role("heading", name=title, exact=True)
-                    )
-                    expect(card).to_have_count(1)
-                    for clause in clauses:
-                        expect(card.locator("p")).to_contain_text(clause)
-                    link = card.get_by_role("link", name=link_label, exact=True)
-                    expect(card.locator("a")).to_have_count(2)
-                    expect(card.locator("a").nth(0)).to_have_attribute("href", target_url)
-                    expect(card.locator("a").nth(1)).to_have_attribute(
-                        "href", "https://github.com/Zion-support/ai-capacity-planner"
-                    )
-                    expect(link).to_have_count(1)
-                    expect(link).to_have_attribute("href", target_url)
-                    expect(link).to_have_attribute("hreflang", lang)
-                    self.focus_through_section(page, "#reliability", link)
-                    expect(link).to_be_in_viewport()
-                    page.keyboard.press("Enter")
-                    expect(page).to_have_url(target_url)
-                    self.assertEqual(receipts, [target_url])
-                    page.go_back()
-                    expect(page).to_have_url(source_url)
-                    expect(card).to_be_visible()
+                    with focus_trace(page, enabled=(lang == "en" and viewport == (390, 640)),
+                                     label="batch77-en-390-reliability",
+                                     selectors=("#reliability",
+                                                '#reliability a[hreflang="pt-BR"]',
+                                                '#reliability a[hreflang="es"]',
+                                                '#reliability a[href$="/ai-capacity-planner/"]')):
+                        source_url = ORIGIN + PREFIX + source + "#reliability"
+                        page.goto(source_url)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        section = page.locator("#reliability")
+                        expect(section).to_have_attribute("tabindex", "-1")
+                        card = section.locator("article").filter(
+                            has=page.get_by_role("heading", name=title, exact=True)
+                        )
+                        expect(card).to_have_count(1)
+                        for clause in clauses:
+                            expect(card.locator("p")).to_contain_text(clause)
+                        link = card.get_by_role("link", name=link_label, exact=True)
+                        expect(card.locator("a")).to_have_count(2)
+                        expect(card.locator("a").nth(0)).to_have_attribute("href", target_url)
+                        expect(card.locator("a").nth(1)).to_have_attribute(
+                            "href", "https://github.com/Zion-support/ai-capacity-planner"
+                        )
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("href", target_url)
+                        expect(link).to_have_attribute("hreflang", lang)
+                        self.focus_through_section(page, "#reliability", link)
+                        expect(link).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(target_url)
+                        self.assertEqual(receipts, [target_url])
+                        page.go_back()
+                        expect(page).to_have_url(source_url)
+                        expect(card).to_be_visible()
 
     def test_field_workflow_report_returns_to_local_workflow_by_keyboard(self):
         for lang, (suffix, *_rest) in CASES.items():
