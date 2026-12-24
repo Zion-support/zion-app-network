@@ -573,6 +573,9 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertEqual(report.ids.count("report"), 1)
                 self.assertEqual(target.ids.count("report-handoff-example"), 1)
                 self.assertEqual(target.ids.count("pedido-titulo"), 1)
+                self.assertEqual([link for link in target.link_attributes if link.get("href") == report_name + "#partial-verification"], [
+                    {"class": "field-documentation-partial-return", "href": report_name + "#partial-verification", "hreflang": lang},
+                ])
 
     def test_portuguese_field_documentation_footer_keeps_visitor_locale(self):
         name = "field-documentation-readiness-pt-br.html"

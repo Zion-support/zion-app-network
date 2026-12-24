@@ -794,6 +794,7 @@ class StartHereBrowserTests(unittest.TestCase):
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(root + report + "#partial-verification").status, 200)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     example = page.locator("#partial-verification")
@@ -833,6 +834,33 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + request + "#pedido-titulo")
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#pedido-titulo")).to_be_focused()
+                    links = page.locator("#pedido a")
+                    expect(links).to_have_count(6)
+                    directory = "pt" if locale == "pt-BR" else locale
+                    ordered = (
+                        report + "#signed-report-correction",
+                        f"app-network-operations-evidence-checklist-2026{suffix}.html#before-closure",
+                        f"equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-purchase-lot",
+                        GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#split-custody",
+                        GUIDE_ROOT + f"directory-{directory}.html#field-documentation-card",
+                        report + "#partial-verification",
+                    )
+                    for index, href in enumerate(ordered):
+                        page.keyboard.press("Tab")
+                        action = links.nth(index)
+                        expect(action).to_be_focused()
+                        expect(action).to_have_attribute("href", href)
+                        expect(action).to_have_attribute("hreflang", locale)
+                    back = links.last
+                    expect(back).to_have_class("field-documentation-partial-return")
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#partial-verification")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(example).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+
 
     def test_a_to_z_showcases_open_the_local_directory_on_mobile_keyboard(self):
         page = self.page
