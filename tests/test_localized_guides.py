@@ -3121,7 +3121,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 support_steps = support.split(steps, 1)[1].split('</section>', 1)[0]
                 back_link = {'href': source_name + '#pilot-acceptance-example', 'hreflang': lang}
                 self.assertEqual(Page(support_steps).find('a').count(back_link), 1)
-                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                self.assertEqual([a for a in Page(source).find('a') if a['href'] == href], [
+                    {'href': href, 'hreflang': lang},
+                    {'href': href, 'hreflang': lang, 'data-pilot-case-mix-planning-return': None},
+                ])
                 target = Page((ROOT / destination).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([attrs.get('tabindex') for attrs in target.find('section')
@@ -5575,12 +5578,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([link for link in links if link['href'] == href], [links[5]])
                 self.assertIn(guides.esc(card['description']), html)
                 self.assertIn(guides.esc(card['relatedLink']['label']), html)
-                target = Page((ROOT / name).read_text(encoding='utf-8'))
+                target_text = (ROOT / name).read_text(encoding='utf-8')
+                target = Page(target_text)
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 anchors = [attrs for attrs in target.find('section') if attrs.get('id') == 'pilot-case-mix']
                 self.assertEqual([(x.get('tabindex'), x.get('aria-labelledby')) for x in anchors],
                                  [('-1', 'pilot-case-mix-title')])
                 self.assertEqual(sum(a.get('id') == 'pilot-case-mix-title' for a in target.find('h2')), 1)
+                sample = target_text.split('id="pilot-case-mix"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(sample).find('a'), [
+                    {'href': f'app-selection-evidence-scorecard-2026{suffix}.html#criterion-1-baseline-example',
+                     'hreflang': lang, 'data-pilot-baseline-scorecard': None},
+                    {'href': '#pilot-contents'},
+                    {'href': guides.local_path(guide, locale) + '#more-planning',
+                     'hreflang': lang, 'data-pilot-case-mix-planning-return': None},
+                ])
+                self.assertEqual([a.get('tabindex') for a in Page(guides.render(guide, locale, self.models)).find('section')
+                                  if a.get('id') == 'more-planning'], ['-1'])
         self.assertEqual(len(labels), len(suffixes))
 
     def test_planning_cost_example_compares_the_same_period_in_each_locale(self):
