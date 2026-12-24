@@ -1331,7 +1331,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(example).find('a'), [
                     {'data-scanner-incident-evidence': None, 'href': evidence + '#incident-evidence',
                      'hreflang': lang},
+                    {'href': guides.route(model, locale) + '#field-resources', 'hreflang': lang,
+                     'data-scanner-field-resources-return': None},
                 ])
+                self.assertEqual([a.get('tabindex') for a in Page(html).find('section')
+                                  if a.get('id') == 'field-resources'], ['-1'])
                 evidence_page = Page((ROOT / evidence).read_text(encoding='utf-8'))
                 self.assertEqual(evidence_page.find('html')[0]['lang'], lang)
                 self.assertEqual([a.get('tabindex') for a in evidence_page.find('section')
