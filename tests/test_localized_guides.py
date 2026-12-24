@@ -6704,10 +6704,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 request = f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#define-request'
                 discovery = guides.ORIGIN + ('/discovery/' if locale == 'pt' else f'/{locale}/discovery/') + '#dq'
                 self.assertEqual(len(sec['resources']), 2)
+                evidence = f'/zion-app-network/field-documentation-readiness{suffix}.html#pedido-titulo'
+                discovery_card = sec['resources'][1]
+                self.assertEqual(discovery_card['href'], discovery)
+                self.assertEqual(discovery_card['relatedLink']['href'], evidence)
                 rendered = guides.render(model, locale, self.models)
                 block = rendered.split('id="maintenance-brief"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual(Page(block).find('a'), [{'href': url, 'hreflang': lang}
-                                                         for url in (request, href, discovery)])
+                                                         for url in (request, href, discovery, evidence)])
+                self.assertIn(guides.esc(discovery_card['description']), block)
+                self.assertIn(guides.esc(discovery_card['relatedLink']['label']), block)
+                documentation = Page((ROOT / f'field-documentation-readiness{suffix}.html').read_text(encoding='utf-8'))
+                self.assertEqual(documentation.find('html')[0]['lang'], lang)
+                self.assertEqual([(h.get('id'), h.get('tabindex')) for h in documentation.find('h2')
+                                  if h.get('id') == 'pedido-titulo'], [('pedido-titulo', '-1')])
                 self.assertIn(guides.comparison_table(sec['table']), block)
                 self.assertEqual([a['href'] for a in Page(rendered).find('a')].count(href), 1)
                 self.assertIn(guides.esc(card['description']), block)
