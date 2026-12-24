@@ -3,6 +3,8 @@
 Routes fulfill tracked page bytes; the separate workforce, SLA and capacity apps are
 represented only by navigation receipts, not by substitute app UIs.
 """
+import hashlib
+import json
 import os
 from pathlib import Path
 import unittest
@@ -144,12 +146,25 @@ class LocalizedContentBrowserTests(unittest.TestCase):
         if hr:
             files[ORIGIN + PREFIX + hr] = ROOT / hr
         receipts = []
+        css_url = ORIGIN + PREFIX + "assets/network-guides.css"
+        trace = [] if (lang == "en" and viewport == (390, 640) and
+                       source == "app-network-batch77-oct04.html") else None
+        self._batch77_css_trace = trace
+
+        def note(kind, **values):
+            if trace is not None and len(trace) < 12:
+                trace.append({"event": kind, **values})
+
         def serve(route):
             url = route.request.url
             if url in files:
                 path = files[url]
                 content_type = {".css": "text/css", ".js": "text/javascript"}.get(path.suffix, "text/html")
+                if trace is not None and url == css_url:
+                    note("route_start", resource=route.request.resource_type, content_type=content_type)
                 route.fulfill(path=path, content_type=content_type + "; charset=utf-8")
+                if trace is not None and url == css_url:
+                    note("route_fulfilled")
             elif external_url and url == external_url and route.request.is_navigation_request():
                 receipts.append(url)
                 route.fulfill(status=200, content_type="text/plain", body="Offline navigation receipt")
@@ -157,8 +172,72 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                 route.abort()
         context.route("**/*", serve)
         page = context.new_page()
+        if trace is not None:
+            def css_response(response):
+                if response.url == css_url:
+                    note("response", status=response.status,
+                         content_type=response.headers.get("content-type"))
+
+            def css_failed(request):
+                if request.url == css_url:
+                    note("request_failed", failure=request.failure)
+
+            page.on("response", css_response)
+            page.on("requestfailed", css_failed)
         page.set_default_timeout(3000)
         return page, receipts
+
+    def report_batch77_outline_failure(self, target):
+        """Read the live fixture state immediately after the original assertion fails."""
+        if self._batch77_css_trace is None:
+            return
+        report = {"case": "batch77-en-390", "css_events": self._batch77_css_trace}
+        try:
+            report["snapshot"] = target.evaluate(r"""el => {
+                const describe = node => node instanceof Element ? {
+                    tag: node.tagName, id: node.id || null, href: node.getAttribute('href'),
+                    tabindex: node.getAttribute('tabindex')
+                } : null;
+                const active = document.activeElement, computed = getComputedStyle(el);
+                const rect = el.getBoundingClientRect();
+                const sheets = Array.from(document.styleSheets).slice(0, 8).map(sheet => {
+                    const result = {href: sheet.href, disabled: sheet.disabled};
+                    try {
+                        const rules = Array.from(sheet.cssRules);
+                        result.ruleCount = rules.length;
+                        result.focusRules = rules.filter(rule =>
+                            rule.selectorText?.includes(':focus-visible')).slice(0, 8)
+                            .map(rule => ({selector: rule.selectorText, style: rule.style.cssText}));
+                    } catch (err) { result.rulesError = err.name; }
+                    return result;
+                });
+                const stylesheets = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+                    .slice(0, 8).map(link => ({
+                        href: link.href, media: link.media, disabled: link.disabled, hasSheet: !!link.sheet
+                    }));
+                return {
+                    path: location.pathname, hash: location.hash, ready: document.readyState,
+                    visibility: document.visibilityState, documentFocus: document.hasFocus(),
+                    viewport: [innerWidth, innerHeight], scroll: [scrollX, scrollY],
+                    target: describe(el), active: describe(active), targetIsActive: active === el,
+                    focus: el.matches(':focus'), focusVisible: el.matches(':focus-visible'),
+                    rect: [rect.x, rect.y, rect.width, rect.height],
+                    outline: [computed.outlineStyle, computed.outlineWidth,
+                              computed.outlineColor, computed.outlineOffset],
+                    focusVariable: computed.getPropertyValue('--focus'),
+                    visibilityStyle: [computed.display, computed.visibility],
+                    forcedColors: matchMedia('(forced-colors: active)').matches,
+                    sheets, stylesheets
+                };
+            }""")
+        except Exception as exc:
+            report["snapshot_error"] = type(exc).__name__
+        try:
+            raw = (ROOT / "assets/network-guides.css").read_bytes()
+            report["css_fixture"] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        except Exception as exc:
+            report["css_fixture_error"] = type(exc).__name__
+        print("BATCH77_FOCUS_DIAGNOSTIC " + json.dumps(report, ensure_ascii=False), flush=True)
 
     def focus_through_section(self, page, anchor, target):
         section = page.locator(anchor)
@@ -236,7 +315,15 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(link).to_have_count(1)
                     expect(link).to_have_attribute("href", target_url)
                     expect(link).to_have_attribute("hreflang", lang)
-                    self.focus_through_section(page, "#reliability", link)
+                    try:
+                        self.focus_through_section(page, "#reliability", link)
+                    except AssertionError:
+                        try:
+                            self.report_batch77_outline_failure(link)
+                        except Exception:
+                            # Diagnostic collection must never replace the failing assertion.
+                            pass
+                        raise
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(target_url)
