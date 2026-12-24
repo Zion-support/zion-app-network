@@ -103,7 +103,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 quote = Page((ROOT / target).read_text(encoding='utf-8'))
                 self.assertEqual(quote.find('html')[0]['lang'], locale)
                 self.assertIn({'rel': 'canonical', 'href': base + target}, quote.find('link'))
-                self.assertTrue(any(a.get('id') == 'quote-fixed-and-extra' for a in quote.find('article')))
+                self.assertEqual([a for a in quote.find('article') if a.get('id') == 'quote-fixed-and-extra'],
+                                 [{'id': 'quote-fixed-and-extra', 'tabindex': '-1', 'aria-labelledby': 'quote-fixed-and-extra-title'}])
                 example = (ROOT / target).read_text(encoding='utf-8').split('<article id="quote-fixed-and-extra"', 1)[1].split('</article>', 1)[0]
                 return_href = f'field-service-completion-pack-2026{suffix}.html#report'
                 self.assertEqual([a for a in Page(example).find('a') if a.get('href') == return_href],
