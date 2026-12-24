@@ -5131,7 +5131,8 @@ class StartHereBrowserTests(unittest.TestCase):
         for lang, (suffix, _) in LOCALES.items():
             storage = f"storage-maintenance-briefing-2026{suffix}.html"
             field = f"field-documentation-readiness{suffix}.html"
-            for file in (storage, field):
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for file in (storage, field, report):
                 page.route(root + file, lambda route, *, path=file: route.fulfill(
                     path=ROOT / path, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
@@ -5170,6 +5171,35 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + storage + "#execution-evidence")
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(section).to_be_focused()
+                    correction = section.locator(f'a[href="{GUIDE_ROOT}{report}#signed-report-correction"]')
+                    expect(correction).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(section.locator('a[href$="#report"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(correction).to_be_focused()
+                    expect(correction).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#signed-report-correction")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#signed-report-correction")).to_be_focused()
+                    example = page.locator('section[aria-labelledby="signed-report-correction"]')
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(links.nth(0)).to_have_attribute("class", "report-correction-request")
+                    expect(links.nth(1)).to_have_attribute("class", "report-correction-signature-review")
+                    storage_back = example.locator(".report-correction-storage-evidence")
+                    expect(storage_back).to_have_attribute("href", storage + "#execution-evidence")
+                    expect(storage_back).to_have_attribute("hreflang", lang)
+                    expect(storage_back).to_be_focused()
+                    expect(storage_back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#execution-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
 
     def test_storage_review_opens_the_local_pending_acceptance_case_at_390px(self):
         page = self.page
