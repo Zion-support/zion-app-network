@@ -7200,6 +7200,9 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 home = 'index.html' if locale == 'en' else f'home-{locale}.html'
                 source = (ROOT / home).read_text(encoding='utf-8')
+                self.assertEqual([a for a in Page(source).find('article') if a.get('id') == 'field-calculators'],
+                                 [{'class': 'visit-case', 'id': 'field-calculators', 'tabindex': '-1',
+                                   'aria-labelledby': 'calculators-title'}])
                 panel = source.split('id="field-calculators"', 1)[1].split('</article>', 1)[0]
                 expected = [renderer.path(model, locale) + '#calculator' for model in ('delay', 'team', 'stock', 'line')]
                 self.assertEqual([a['href'] for a in Page(panel).find('a')], expected)
@@ -7209,6 +7212,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     page = Page(dest_source)
                     self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
                     self.assertEqual(len([s for s in page.find('section') if s.get('id') == 'calculator']), 1)
+                    back = renderer.BASE + ('' if locale == 'en' else home) + '#field-calculators'
+                    self.assertEqual([a['href'] for a in page.find('a') if a['href'] == back], [back])
                     calculator = dest_source.split('id="calculator"', 1)[1].split('</section>', 1)[0]
                     self.assertTrue(Page(calculator).find('input'))
                     self.assertTrue(Page(calculator).find('output'))

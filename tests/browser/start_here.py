@@ -2352,6 +2352,59 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#verify-return")).to_be_focused()
                     expect(page.locator("#verify-return h2")).to_be_in_viewport()
 
+    def test_simulator_returns_focus_the_local_home_shortcuts_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for asset in ("network-home.css", "network-guides.css", "visit-window.js",
+                      "operations-cases.css", "field-calculators.css", "field-calculators.js"):
+            mime = "text/javascript" if asset.endswith(".js") else "text/css"
+            page.route(root + "assets/" + asset, lambda route, *, path=ROOT / "assets" / asset, mime=mime:
+                       route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            home = "" if code == "en" else f"home-{code}.html"
+            home_url = root + home
+            target = "#field-calculators"
+            filenames = [f"app-network-batch{batch}{suffix}.html"
+                         for batch in ("67-sept27", "55-sept27", "73-oct03", "59-sept27")]
+            page.route(home_url, lambda route, *, path=ROOT / (home or "index.html"):
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for filename in filenames:
+                page.route(root + filename, lambda route, *, path=ROOT / filename:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                for selected, filename in enumerate(filenames):
+                    with self.subTest(locale=locale, width=width, filename=filename):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + filename).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        back = page.locator(f'nav.related a[href="{GUIDE_ROOT + home + target}"]')
+                        expect(back).to_have_count(1)
+                        previous = back.locator("xpath=preceding-sibling::a[1]")
+                        expect(previous).to_have_count(1)
+                        previous.focus()
+                        page.keyboard.press("Tab")
+                        expect(back).to_be_focused()
+                        expect(back).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(home_url + target)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        panel = page.locator(target)
+                        expect(panel).to_be_focused()
+                        expect(panel.get_by_role("heading")).to_be_in_viewport()
+                        choices = panel.get_by_role("link")
+                        self.assertEqual(choices.evaluate_all(
+                            "(links) => links.map((link) => link.getAttribute('href'))"),
+                            [GUIDE_ROOT + item + "#calculator" for item in filenames])
+                        for index in range(selected + 1):
+                            page.keyboard.press("Tab")
+                            expect(choices.nth(index)).to_be_focused()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + filename + "#calculator")
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+
     def test_second_technician_handoff_and_local_shift_calculator_round_trip_at_390px(self):
         page = self.page
         for asset in ("operations-cases.css", "field-calculators.css", "field-calculators.js"):
