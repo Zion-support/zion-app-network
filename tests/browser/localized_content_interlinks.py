@@ -278,13 +278,6 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(timestamp_return).to_have_attribute("hreflang", lang)
                     expect(report_links.nth(12)).to_have_attribute("class", "report-photo-restriction")
                     expect(report_links.nth(13)).to_have_attribute("data-shared-time-example", "")
-                    report_links.nth(12).press("Shift+Tab")
-                    expect(timestamp_return).to_be_focused()
-                    expect(timestamp_return).to_be_in_viewport()
-                    page.keyboard.press("Tab")
-                    expect(report_links.nth(12)).to_be_focused()
-                    report.focus()
-                    expect(report).to_be_focused()
                     return_link = page.get_by_role("link", name=back, exact=True)
                     expect(return_link).to_have_count(1)
                     expect(return_link).to_have_attribute("href", PREFIX + source + "#service-workflow")
@@ -302,6 +295,16 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.locator("#service-workflow")).to_be_focused()
                     expect(action).to_be_visible()
+
+                    # Check the timestamp keyboard order on a separate report visit,
+                    # without disturbing the original fragment-entry viewport contract.
+                    page.goto(report_url)
+                    expect(report).to_be_focused()
+                    report_links.nth(12).press("Shift+Tab")
+                    expect(timestamp_return).to_be_focused()
+                    expect(timestamp_return).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(report_links.nth(12)).to_be_focused()
 
     def test_urgent_request_address_does_not_confirm_rack_access(self):
         for lang, (suffix, *_rest) in CASES.items():
