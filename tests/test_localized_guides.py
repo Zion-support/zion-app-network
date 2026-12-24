@@ -6515,6 +6515,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      "hreflang": language},
                     {"href": f"/zion-app-network/app/network-industry-planning{suffix}.html#logistics-shift-handoff",
                      "hreflang": language},
+                    {"href": f"/zion-app-network/field-visit-handoff-2026{suffix}.html#rented-equipment-site-change",
+                     "hreflang": language},
                 ])
                 logistics = next(g for g in self.models if g["id"] == "industry-planning")
                 handoff = guides.render(logistics, locale, self.models).split('id="logistics-shift-handoff"', 1)[1].split("</section>", 1)[0]
