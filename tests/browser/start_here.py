@@ -2184,6 +2184,20 @@ class StartHereBrowserTests(unittest.TestCase):
                     readiness = page.locator("#spare-readiness")
                     expect(readiness).to_be_focused()
                     expect(readiness.get_by_role("heading", level=2)).to_be_in_viewport()
+                    readiness_links = readiness.get_by_role("link")
+                    expect(readiness_links).to_have_count(4)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(readiness_links.nth(index)).to_be_focused()
+                    back_to_lot = readiness.locator(f'a[href="{GUIDE_ROOT}{equipment}#equipment-purchase-lot"]')
+                    expect(back_to_lot).to_be_focused()
+                    expect(back_to_lot).to_be_in_viewport()
+                    expect(back_to_lot).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-purchase-lot")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(case).to_be_focused()
+                    expect(case.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
         page = self.page
@@ -8329,7 +8343,8 @@ class StartHereBrowserTests(unittest.TestCase):
         for locale, (suffix, _) in LOCALES.items():
             storage = f"storage-maintenance-briefing-2026{suffix}.html"
             quote = f"field-quote-readiness-2026{suffix}.html"
-            for file in (storage, quote):
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for file in (storage, quote, equipment):
                 page.route(root + file, lambda route, *, name=file: route.fulfill(
                     path=ROOT / name, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
@@ -8344,13 +8359,23 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(readiness.locator("tbody tr")).to_have_count(3)
                     expect(readiness.locator("tbody tr").last).to_contain_text("PART-B")
                     links = readiness.get_by_role("link")
-                    expect(links).to_have_count(3)
+                    expect(links).to_have_count(4)
                     expect(links.nth(0)).to_have_attribute("data-guide-section-return", "")
                     expect(links.nth(1)).to_have_attribute("data-guide-section-follow-up", "")
+                    expect(links.nth(0)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"datacenter-service-request-guide-2026{suffix}.html#define-request")
+                    collection_suffix = "-pt" if locale == "pt-BR" else suffix
+                    expect(links.nth(1)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"app-network-batch73-oct03{collection_suffix}.html#calculator")
+                    for index in (0, 1):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
                     target = "#quote-part-identification-example"
-                    match = links.last
+                    match = links.nth(2)
                     expect(match).to_have_attribute("href", GUIDE_ROOT + quote + target)
                     expect(match).to_have_attribute("hreflang", locale)
+                    lot = links.nth(3)
+                    expect(lot).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-purchase-lot")
+                    expect(lot).to_have_attribute("hreflang", locale)
                     for index in range(3):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
@@ -8369,6 +8394,16 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(source)
                     expect(readiness).to_be_focused()
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(lot).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-purchase-lot")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    purchase_lot = page.locator("#equipment-purchase-lot")
+                    expect(purchase_lot).to_be_focused()
+                    expect(purchase_lot.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_field_intake_opens_local_conflicting_quote_deadline_by_keyboard(self):
         page = self.page
