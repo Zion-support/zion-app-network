@@ -3696,8 +3696,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 targets = [telecom] * 3 + [farming]
                 self.assertEqual([a['href'] for a in links],
                                  [f'{guides.ORIGIN}/zion-app-network/{filename}' for filename in targets])
-                if locale != 'en':
-                    self.assertEqual([a['hreflang'] for a in links], [lang] * 4)
+                self.assertEqual([a['hreflang'] for a in links], [lang] * 4)
 
     def test_network_home_start_discovery_opens_the_local_questionnaire(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())

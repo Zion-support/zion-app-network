@@ -10719,6 +10719,10 @@ class StartHereBrowserTests(unittest.TestCase):
                         actions = page.locator(f'section[aria-labelledby="{sector}-heading"]').get_by_role("link")
                         expect(actions).to_have_count(6 if sector == "telecom" else 2)
                         expect(actions.first).to_have_attribute("href", re.compile(r"https://github\.com/Zion-support/"))
+                        for position in range(1, 6 if sector == "telecom" else 2, 2):
+                            guide_link = actions.nth(position)
+                            expect(guide_link).to_have_attribute("href", root + source)
+                            expect(guide_link).to_have_attribute("hreflang", locale)
                         destination = actions.nth(1)
                         expect(destination).to_have_attribute("href", root + source)
                         expect(destination).to_have_attribute("hreflang", locale)
