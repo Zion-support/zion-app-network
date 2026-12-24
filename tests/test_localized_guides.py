@@ -3877,7 +3877,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 index = Page((ROOT / index_file).read_text(encoding='utf-8'))
                 self.assertEqual(index.find('html')[0]['lang'], lang)
                 for section in ('agriculture-heading', 'telecom-heading'):
-                    self.assertEqual([h for h in index.find('h2') if h.get('id') == section], [{'id': section}])
+                    self.assertEqual([h for h in index.find('h2') if h.get('id') == section],
+                                     [{'id': section, 'tabindex': '-1'}])
                     self.assertEqual(len([s for s in index.find('section') if s.get('aria-labelledby') == section]), 1)
                 self.assertEqual(routes[locale]['q4'], f'/zion-app-network/{index_file}#agriculture-heading')
                 self.assertTrue(agriculture['pages'][locale]['q4Label'].strip())
