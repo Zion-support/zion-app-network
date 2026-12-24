@@ -9921,6 +9921,54 @@ class StartHereBrowserTests(unittest.TestCase):
                     )
 
 
+    def test_discovery_scope_round_trips_to_the_local_first_scorecard_criterion_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            scorecard = f"app-selection-evidence-scorecard-2026{suffix}.html"
+            pilot = f"app-to-pilot-paths-2026{suffix}.html"
+            for name in (scorecard, pilot):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + scorecard + "#criterion-0"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    criterion = page.locator("select#criterion-0")
+                    expect(criterion).to_be_focused()
+                    expect(criterion).to_have_value("0")
+                    link = page.locator("#criterion-0-example a")
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + pilot + "#discovery-scope-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#discovery-scope-example")
+                    expect(example).to_be_focused()
+                    expect(example.locator("h2")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    back = example.locator(".pilot-scope-scorecard-return")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + scorecard + "#criterion-0")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(criterion).to_be_focused()
+                    expect(criterion).to_be_in_viewport()
+                    expect(criterion).to_have_value("0")
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+
     def test_translated_product_check_and_translation_case_round_trip_by_keyboard(self):
         import json
         from liquid import Environment
