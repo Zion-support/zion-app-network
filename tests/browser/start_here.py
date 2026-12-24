@@ -1158,22 +1158,33 @@ class StartHereBrowserTests(unittest.TestCase):
 
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         for locale in LOCALES:
             code = "pt" if locale == "pt-BR" else locale
             suffix = "" if code == "en" else f"-{code}"
             url = ORIGIN + GUIDE_ROOT + f"app-network-sales-leadgen-2026{suffix}.html"
             anchor = "#lead-triage-example"
-            with self.subTest(locale=locale):
-                self.assertEqual(page.goto(url).status, 200)
-                page.locator(f'main a[href="{anchor}"]').press("Enter")
-                expect(page).to_have_url(url + anchor)
-                expect(page.locator(anchor)).to_be_focused()
-                expect(page.locator(anchor)).to_be_in_viewport()
-                score_url = ORIGIN + "/lead-score-copilot/" + (code + "/" if suffix else "")
-                expect(page.locator(f'{anchor} a[hreflang="{locale}"]')).to_have_attribute(
-                    "href", score_url
-                )
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(url).status, 200)
+                    page.locator(f'main a[href="{anchor}"]').press("Enter")
+                    expect(page).to_have_url(url + anchor)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+                    score_url = ORIGIN + "/lead-score-copilot/" + (code + "/" if suffix else "")
+                    expect(page.locator(f'{anchor} a[hreflang="{locale}"]')).to_have_attribute(
+                        "href", score_url
+                    )
+                    page.keyboard.press("Tab")
+                    expect(page.locator(f'{anchor} a[hreflang="{locale}"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    free_discovery = page.locator("main .disc a.cta.green")
+                    expect(free_discovery).to_have_count(1)
+                    expect(free_discovery).to_be_focused()
+                    expect(free_discovery).to_have_attribute("href", f"{ORIGIN}/{code}/discovery/")
+                    page.keyboard.press("Tab")
+                    expect(page.locator("main .disc a.cta.alt")).to_be_focused()
 
     def test_catalog_logistics_handoff_round_trip_preserves_language_and_focus(self):
         page = self.page

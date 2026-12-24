@@ -272,7 +272,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertNotIn('HubSpot', source)
                 self.assertNotIn('commercial@ziontechgroup.com', source)
                 self.assertEqual([a['href'] for a in page.find('a') if a.get('class') == 'cta green'],
-                                 ['https://ziontechgroup.com/discovery/'])
+                                 [f'https://ziontechgroup.com/{code}/discovery/'])
 
     def test_featured_showcases_open_the_same_language_free_discovery(self):
         families = ("governance-trust", "saas-optimization", "operations-diagnostic")
