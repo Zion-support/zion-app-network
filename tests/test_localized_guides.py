@@ -6433,7 +6433,7 @@ class LocalizedGuideTests(unittest.TestCase):
                         'govtech': ('services', 'govtech-review-sections'),
                         'calculator-planning': ('planning-tools', 'calculator-planning-sections'),
                         'mining-planning': ('sample-coverage', 'mining-sample-coverage'),
-                        'storage-maintenance': ('client-review', 'storage-spare-readiness'),
+                        'storage-maintenance': ('client-review', 'storage-execution-evidence'),
                         'people-energy': ('people-planning', 'people-energy-baseline'),
                         'real-estate': ('property-resources', 'property-resources'),
                         'q4-showcase': ('property', 'q4-showcase-sections'),

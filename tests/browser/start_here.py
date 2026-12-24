@@ -7517,7 +7517,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=storage-spare-readiness",
+        page.route(root + helper + "?v=storage-execution-evidence",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         page.route(root + helper + "?v=completion-departure",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
@@ -8292,7 +8292,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=storage-spare-readiness", lambda route:
+        page.route(root + helper + "?v=storage-execution-evidence", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         storage = {lang: f"storage-maintenance-briefing-2026{suffix}.html"
                    for lang, (suffix, _) in LOCALES.items()}
@@ -8327,6 +8327,56 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(root + scope[target] + "#define-request")
                     expect(page.locator("#define-request")).to_be_focused()
+
+    def test_storage_execution_evidence_language_switch_retains_checklist(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=storage-execution-evidence", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        storage = {lang: f"storage-maintenance-briefing-2026{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        documentation = {lang: f"field-documentation-readiness{suffix}.html"
+                         for lang, (suffix, _) in LOCALES.items()}
+        for name in (*storage.values(), *documentation.values()):
+            page.route(root + name, lambda route, *, name=name:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+        languages = list(storage)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for source, target in zip(languages, languages[1:] + languages[:1]):
+                with self.subTest(width=width, source=source, target=target):
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + documentation[source] + "#photo-restriction").status, 200)
+                    evidence = page.locator("#photo-restriction")
+                    expect(evidence).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(evidence.locator('a[href$="#report"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    onward = evidence.locator('a[href$="#execution-evidence"]')
+                    expect(onward).to_be_focused()
+                    expect(onward).to_have_attribute("hreflang", source)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage[source] + "#execution-evidence")
+                    expect(page.locator("#execution-evidence")).to_be_focused()
+                    for code, path in storage.items():
+                        expect(page.locator(f'nav.languages a[hreflang="{code}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + path + "#execution-evidence")
+                    page.locator(f'nav.languages a[hreflang="{target}"]').press("Enter")
+                    expect(page).to_have_url(root + storage[target] + "#execution-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator("#execution-evidence")).to_be_focused()
+                    expect(page.locator("#execution-evidence h2")).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + storage[target])
+                    page.keyboard.press("Tab")
+                    report = page.locator('#execution-evidence a[href$="#report"]')
+                    expect(report).to_be_focused()
+                    expect(report).to_have_attribute("hreflang", target)
+                    page.locator('.guide-contents a[href="#practice"]').press("Enter")
+                    expect(page).to_have_url(root + storage[target] + "#practice")
+                    for code, path in storage.items():
+                        expect(page.locator(f'nav.languages a[hreflang="{code}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + path)
 
     def test_datacenter_spare_readiness_round_trips_to_local_equipment_scope(self):
         page = self.page
