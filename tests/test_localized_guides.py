@@ -6149,10 +6149,23 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([link['href'] for link in links], [primary, coverage])
                     self.assertEqual(links[1]['hreflang'], lang)
                     self.assertEqual(section.count(coverage), 1)
-                target_page = Page((ROOT / target).read_text(encoding='utf-8'))
+                target_text = (ROOT / target).read_text(encoding='utf-8')
+                target_page = Page(target_text)
                 self.assertEqual(target_page.find('html')[0]['lang'], lang)
                 self.assertEqual([attrs.get('tabindex') for _, attrs in target_page.tags
                                   if attrs.get('id') == 'metric-coverage'], ['-1'])
+                metric = target_text.split('id="metric-coverage"', 1)[1].split('</div>', 1)[0]
+                mining_suffix = '-pt-br' if locale == 'pt' else suffix
+                self.assertEqual(Page(metric).find('a'), [
+                    {'href': f'/zion-app-network/mining-sample-planning-guide{mining_suffix}.html#sample-coverage',
+                     'hreflang': lang, 'data-sample-coverage-guide': None},
+                    {'href': f'/zion-app-network/cases-{locale}.html#restore',
+                     'hreflang': lang, 'data-analytics-recovery-case': None},
+                    {'href': guides.route(model, locale) + '#education',
+                     'hreflang': lang, 'data-analytics-education-coverage': None},
+                ])
+                self.assertEqual([s.get('tabindex') for s in Page(html).find('section')
+                                  if s.get('id') == 'education'], ['-1'])
 
     def test_tutoring_reference_links_to_local_pilot_case_mix_example(self):
         model = next(guide for guide in self.models if guide['id'] == 'green-education')
@@ -7553,10 +7566,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 analytics = (ROOT / f"app-network-ai-data-analytics-2026{analytics_suffix}.html").read_text()
                 coverage = analytics.split('id="metric-coverage"', 1)[1].split("</div>", 1)[0]
                 coverage_links = Page(coverage).find("a")
-                self.assertEqual(len(coverage_links), 2)
+                self.assertEqual(len(coverage_links), 3)
                 self.assertIn("data-sample-coverage-guide", coverage_links[0])
                 self.assertEqual(coverage_links[1], {
                     "href": href, "hreflang": guides.UI[locale]["lang"], "data-analytics-recovery-case": None,
+                })
+                education_suffix = "-pt-br" if locale == "pt" else analytics_suffix
+                self.assertEqual(coverage_links[2], {
+                    "href": f"/zion-app-network/app/network-green-energy-education-showcase{education_suffix}.html#education",
+                    "hreflang": guides.UI[locale]["lang"], "data-analytics-education-coverage": None,
                 })
                 for number in ("492", "500", "8"):
                     self.assertRegex(coverage, rf"\b{number}\b")
