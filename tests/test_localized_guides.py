@@ -3160,7 +3160,13 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'{checklist}#checklist-title', 'hreflang': lang},
                     {'href': f'/zion-app-network/directory-{locale}.html#service-planning-title', 'hreflang': lang},
                     {'href': f'{checklist}#sample-handoff', 'hreflang': lang, 'data-late-po-window': None},
+                    {'href': f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#po-site-mismatch-example',
+                     'hreflang': lang, 'data-po-site-mismatch-return': None},
                 ])
+                request = Page((ROOT / f'datacenter-service-request-guide-2026{suffix}.html').read_text())
+                self.assertEqual(request.find('html')[0]['lang'], lang)
+                self.assertEqual([a.get('tabindex') for a in request.find('article')
+                                  if a.get('id') == 'po-site-mismatch-example'], ['-1'])
                 handoff = Page((ROOT / checklist).read_text())
                 self.assertEqual(handoff.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('id') for h in handoff.find('h2')].count('checklist-title'), 1)
