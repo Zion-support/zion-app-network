@@ -59,6 +59,22 @@ class FieldQuoteReleaseTests(unittest.TestCase):
             tags.feed(source)
             yield filename, lang, directory_lang, label, source, tags
 
+    def test_confirmed_supplier_quote_returns_to_local_landed_cost_example(self):
+        panel_source = (ROOT / "supplier-coverage.html").read_text(encoding="utf-8")
+        for filename, lang, short, _, source, tags in self.each_page():
+            with self.subTest(filename=filename):
+                block = re.search(r'<div class="confirmed-quote" id="confirmed-quote-' + short + r'"[^>]*>.*?</div>', panel_source, re.S)
+                self.assertIsNotNone(block)
+                panel = Tags()
+                panel.feed(block.group())
+                suffix = filename.removeprefix("field-quote-readiness-2026").removesuffix(".html")
+                self.assertEqual(len(panel.link_attributes), 2)
+                self.assertEqual(panel.link_attributes[0], {"href": f"/zion-app-network/field-visit-handoff-2026{suffix}.html#scope-change-message", "hreflang": lang, "data-confirmed-quote-return": None})
+                self.assertEqual(panel.link_attributes[1], {"href": f"/zion-app-network/{filename}#quote-landed-cost-example", "hreflang": lang, "data-landed-cost-return": None})
+                self.assertEqual(tags.ids.count("quote-landed-cost-example"), 1)
+                self.assertIn('id="quote-landed-cost-example" tabindex="-1"', source)
+                self.assertEqual(tags.links.count(f"/zion-app-network/supplier-coverage.html#confirmed-quote-{short}"), 1)
+
     def test_five_localized_standalone_html_pages(self):
         for filename, lang, _, _, source, tags in self.each_page():
             with self.subTest(filename=filename):
