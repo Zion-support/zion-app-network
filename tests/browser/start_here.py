@@ -12275,6 +12275,50 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         expect(page.locator("h1")).to_contain_text(label)
 
+    def test_october_showcase_home_and_hub_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            source = f"app/network-october-2026-cross-showcase{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            site = ORIGIN + "/" + ("" if code == "en" else f"{code}/")
+            footer = ORIGIN if code == "en" else site
+            discovery = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+            for url, file in ((root + source, source), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    hub = page.locator("main a.cta:not(.alt):not(.green)")
+                    expect(hub).to_have_count(1)
+                    expect(hub).to_have_attribute("href", root + home)
+                    expect(hub).to_have_attribute("hreflang", lang)
+                    institutional = page.locator('main a.cta.alt[href="' + site + '"]')
+                    expect(institutional).to_have_count(1)
+                    expect(institutional).to_have_attribute("hreflang", lang)
+                    expect(page.locator("footer a")).to_have_attribute("href", footer)
+                    expect(page.locator("footer a")).to_have_attribute("hreflang", lang)
+                    expect(page.locator('main a.cta.green[href="' + discovery + '"]')).to_have_attribute("hreflang", lang)
+                    finder = page.locator("main a[data-october-project-finder]")
+                    expect(finder).to_have_attribute("href", GUIDE_ROOT + f"projects-{code}.html#search")
+                    expect(finder).to_have_attribute("hreflang", lang)
+                    # Confirm native sequential focus without leaving the offline fixture.
+                    hub.press("Tab")
+                    expect(institutional).to_be_focused()
+                    expect(institutional).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(hub).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_october_showcase_opens_the_local_hr_and_legal_batches(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
