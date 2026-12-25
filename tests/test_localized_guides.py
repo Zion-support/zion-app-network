@@ -4216,20 +4216,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 form_html = guides.render(form, locale, self.models)
                 handoff = form_html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
                 links = Page(handoff).find('a')
-                self.assertEqual(len(links), 6)
+                self.assertEqual(len(links), 7)
                 self.assertTrue(links[0]['href'].endswith('/ai-form-builder/'))
                 target = guides.route(intake, locale) + '#define-request'
                 self.assertEqual(links[1], {'href': target, 'hreflang': guides.UI[locale]['lang']})
-                self.assertTrue(links[2]['href'].endswith('#report'))
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                handoff_file = f'field-visit-handoff-2026{suffix}.html'
+                self.assertEqual(links[2], {'href': f'/zion-app-network/{handoff_file}#scope-change-message',
+                                             'hreflang': guides.UI[locale]['lang']})
+                destination = Page((ROOT / handoff_file).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([h.get('tabindex') for h in destination.find('h3')
+                                  if h.get('id') == 'scope-change-message'], ['-1'])
+                self.assertTrue(links[3]['href'].endswith('#report'))
                 home = '/zion-app-network/' + ('' if locale == 'en' else f'home-{locale}.html')
-                self.assertEqual(links[3], {'href': home + '#form-builder-planning',
+                self.assertEqual(links[4], {'href': home + '#form-builder-planning',
                                              'hreflang': guides.UI[locale]['lang']})
                 field = next(g for g in self.models if g['id'] == 'field-service')
-                self.assertEqual(links[4], {'href': guides.route(field, locale) + '#service-intake',
+                self.assertEqual(links[5], {'href': guides.route(field, locale) + '#service-intake',
                                              'hreflang': guides.UI[locale]['lang']})
-                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
                 example = f'/zion-app-network/field-visit-handoff-2026{suffix}.html#rented-equipment-site-change'
-                self.assertEqual(links[5], {'href': example, 'hreflang': guides.UI[locale]['lang']})
+                self.assertEqual(links[6], {'href': example, 'hreflang': guides.UI[locale]['lang']})
                 self.assertIn('id="define-request"', guides.render(intake, locale, self.models))
 
     def test_form_builder_handoff_opens_the_local_completion_report_template(self):
