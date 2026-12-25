@@ -326,6 +326,57 @@ class LocalizedGuideTests(unittest.TestCase):
                                     'commercial@ziontechgroup.com', 'Live app →'):
                     self.assertNotIn(unavailable, source)
 
+    def test_stack_matcher_is_a_local_manual_evidence_guide_without_automated_verdict(self):
+        generator_spec = importlib.util.spec_from_file_location('stack', ROOT / 'gen_stack.py')
+        stack = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(stack)
+        for code in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-' + code
+                guide_suffix = '-pt-br' if code == 'pt' else suffix
+                name = f'app-network-ai-stack-matcher-2026{suffix}.html'
+                source = (ROOT / name).read_text(encoding='utf-8')
+                self.assertEqual(source, stack.assemble(code))
+                page = Page(source)
+                locale = 'pt-BR' if code == 'pt' else code
+                self.assertEqual(page.find('html'), [{'lang': locale}])
+                for tag in ('form', 'input', 'textarea', 'button', 'script', 'iframe'):
+                    self.assertFalse(page.find(tag), tag)
+                self.assertEqual(len(page.find('h3')), 6)
+                self.assertIn({'id': 'manual-stack-scope'}, page.find('p'))
+                self.assertIn(guides.esc(stack.BODY[code]['scope']), source)
+                self.assertIn(guides.esc(stack.BODY[code]['example'][2]), source)
+                self.assertIn({'class': 'card', 'id': 'stack-review-example', 'tabindex': '-1',
+                               'aria-labelledby': 'stack-review-title'}, page.find('section'))
+                self.assertIn({'href': '#stack-review-example'}, page.find('a'))
+                descriptions = [a['content'] for a in page.find('meta') if a.get('name') == 'description']
+                self.assertEqual(descriptions, [stack.BODY[code]['desc']])
+                self.assertEqual([a['content'] for a in page.find('meta')
+                                  if a.get('property') == 'og:description'], descriptions)
+                targets = [(f'app-selection-evidence-scorecard-2026{guide_suffix}.html', 'scorecard-pilot-example', 'p'),
+                           (f'app-to-pilot-paths-2026{guide_suffix}.html', 'discovery-scope-example', 'section')]
+                expected = []
+                for filename, anchor, tag in targets:
+                    target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                    self.assertEqual(target.find('html')[0]['lang'], locale)
+                    self.assertEqual([a.get('tabindex') for a in target.find(tag)
+                                      if a.get('id') == anchor], ['-1'])
+                    expected.append({'href': f'https://ziontechgroup.com/zion-app-network/{filename}#{anchor}',
+                                     'hreflang': locale})
+                self.assertEqual([a for a in page.find('a') if any(a['href'].endswith('#' + anchor)
+                                  for _, anchor, _ in targets)], expected)
+                network = 'https://ziontechgroup.com/zion-app-network' + ('/' if code == 'en'
+                                                                          else f'/home-{code}.html')
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta green'],
+                                 [{'class': 'cta green', 'href': f'https://ziontechgroup.com/{code}/discovery/',
+                                   'hreflang': locale}])
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta alt'],
+                                 [{'class': 'cta alt', 'href': network, 'hreflang': locale}])
+                for unavailable in ('/ai-stack-matcher/', 'github.com/Zion-support/zion-ai-stack-matcher',
+                                    '24/7', 'Live app →', 'LangChain', 'LangGraph', 'crewAI',
+                                    'commercial@ziontechgroup.com', 'get a scored recommendation'):
+                    self.assertNotIn(unavailable, source)
+
     def test_featured_showcases_open_the_same_language_free_discovery(self):
         families = ("governance-trust", "saas-optimization", "operations-diagnostic")
         suffixes = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
