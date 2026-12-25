@@ -1,0 +1,92 @@
+name: Start Here browser partition pilot
+
+# Measurement only. The existing required browser workflow is unchanged.
+"on":
+  pull_request:
+    paths:
+      - '.github/workflows/start-here-browser-shard-pilot.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'zion/start-here-browser-shard-pilot-20261222'
+    name: Browser pilot (${{ matrix.leg }})
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [serial, partition-1, partition-2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # Same action as the existing gate
+        with:
+          persist-credentials: false
+          # Pin all three measurement legs to the exact #920 test commit.
+          ref: 'eea83a2be23386c44d8b4e6c5684e3a9f91a8cdb'
+      - name: Verify the measured checkout
+        env:
+          EXPECTED_QA_SHA: 'eea83a2be23386c44d8b4e6c5684e3a9f91a8cdb'
+        run: |
+          actual="$(git rev-parse HEAD)"
+          printf 'Measuring exact App Network commit %s\n' "$actual"
+          test "$actual" = "$EXPECTED_QA_SHA"
+      - name: Install identical QA dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/start-here-qa"
+          "$RUNNER_TEMP/start-here-qa/bin/python" -m pip install playwright==1.62.0 'PyYAML==6.0.3' 'python-liquid==2.3.6'
+          "$RUNNER_TEMP/start-here-qa/bin/python" -m playwright install --with-deps chromium
+      - name: Verify partition coverage and measure Chromium tests
+        env:
+          PILOT_LEG: ${{ matrix.leg }}
+        run: |
+          "$RUNNER_TEMP/start-here-qa/bin/python" - <<'PY'
+          import importlib.util
+          import os
+          from pathlib import Path
+          from time import perf_counter
+          import unittest
+
+          source = Path("tests/browser/start_here.py").resolve()
+          spec = importlib.util.spec_from_file_location("start_here", source)
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          tests = sorted(unittest.defaultTestLoader.loadTestsFromTestCase(
+              module.StartHereBrowserTests), key=lambda test: test.id())
+          all_ids = [test.id() for test in tests]
+          parts = [tests[::2], tests[1::2]]
+          first, second = ({test.id() for test in part} for part in parts)
+          if (not first or not second or first & second
+                  or first | second != set(all_ids)
+                  or len(all_ids) != len(set(all_ids))
+                  or abs(len(first) - len(second)) > 1):
+              raise SystemExit("Invalid test partition: expected all IDs exactly once")
+
+          leg = os.environ["PILOT_LEG"]
+          selected = {"serial": tests, "partition-1": parts[0], "partition-2": parts[1]}[leg]
+          print(f"{len(all_ids)} discovered; partitions {len(first)} + {len(second)}", flush=True)
+          start = perf_counter()
+          result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(selected))
+          elapsed = perf_counter() - start
+          exact_execution = result.testsRun == len(selected) and not result.skipped
+          ok = result.wasSuccessful() and exact_execution
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write(f"| Leg | All IDs | Assigned | Executed | Chromium seconds | Status |\n"
+                            f"|---|---:|---:|---:|---:|---|\n"
+                            f"| {leg} | {len(all_ids)} | {len(selected)} | {result.testsRun} | "
+                            f"{elapsed:.3f} | {'pass' if ok else 'fail'} |\n")
+          raise SystemExit(0 if ok else 1)
+          PY
+
+  verify-pilot:
+    if: always() && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'zion/start-here-browser-shard-pilot-20261222'
+    name: Verify all browser pilot legs
+    needs: compare
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require successful serial and partitioned executions
+        env:
+          BROWSER_PILOT_RESULT: ${{ needs.compare.result }}
+        run: test "$BROWSER_PILOT_RESULT" = success
