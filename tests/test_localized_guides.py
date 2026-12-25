@@ -228,6 +228,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 entries = [link["href"][code] for group in groups for link in group["links"]]
                 self.assertEqual(entries.count(f"/zion-app-network/app/{name}"), 1)
 
+    def test_next_wave_conversion_and_directory_footer_parity(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-next-wave-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                expected = {"href": discovery, "hreflang": lang}
+                self.assertEqual([a for a in page.find("a") if "/discovery/" in a.get("href", "")],
+                                 [expected, {"class": "cta", **expected}, expected])
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                footer = Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0])
+                self.assertEqual([a for a in nav.find("a") if "/discovery/" in a.get("href", "")], [expected])
+                directory = f"/zion-app-network/directory-{code}.html#more-guides"
+                self.assertEqual(footer.find("a"), [
+                    {"href": "https://ziontechgroup.com"},
+                    {"href": "mailto:commercial@ziontechgroup.com"},
+                    {"href": "https://github.com/Zion-support/zion-app-network"},
+                    {"href": directory, "hreflang": lang},
+                    expected,
+                ])
+                self.assertIn({"href": "https://ziontechgroup.com/zion-app-network/"}, nav.find("a"))
+                self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                entries = [link["href"][code] for group in groups for link in group["links"]]
+                self.assertEqual(entries.count(f"/zion-app-network/app/{name}"), 1)
+
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
