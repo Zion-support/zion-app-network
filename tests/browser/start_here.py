@@ -11549,6 +11549,28 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(onward).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(pilot)
+                    # Reopen the same guide before testing its institutional exits.
+                    # Inspect hrefs without navigating away from the offline fixture.
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide + "#saas-renewal-example").status, 200)
+                    expect(example).to_be_focused()
+                    institutional = ORIGIN if code == "en" else f"{ORIGIN}/{code}/"
+                    closing = page.locator("main > p:last-child > a:first-child")
+                    footer = page.locator("footer a")
+                    for link in (closing, footer):
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("href", institutional)
+                        expect(link).to_have_attribute("hreflang", locale)
+                    if code == "de":
+                        expect(page.locator(".disc h2")).to_contain_text("Kostenlose Entdeckung")
+                        expect(page.locator(".disc a.cta.green")).to_have_text("Kostenlose Entdeckung starten")
+                    for link in (onward, page.locator(".disc a.cta.green"),
+                                 page.locator(".disc a.cta.alt"), closing,
+                                 page.locator("main > p:last-child > a").nth(1),
+                                 page.locator("main > p:last-child > a").nth(2), footer):
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    expect(footer).to_be_in_viewport()
 
 
     def test_task_paths_open_the_supplier_section_in_the_same_language_by_keyboard(self):
