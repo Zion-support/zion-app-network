@@ -487,6 +487,24 @@ class LocalizedGuideTests(unittest.TestCase):
                     focus = "#dq" if family == "operations-diagnostic" else ""
                     self.assertEqual(links, ["https://ziontechgroup.com" + path + focus])
 
+    def test_platform_operations_showcase_discovery_keeps_the_visitor_language(self):
+        stem = "network-ops-platform-2026-showcase"
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / "app" / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                url = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                expected = [{"href": url, "hreflang": lang}]
+                links = [a for a in page.find("a") if "/discovery/" in a.get("href", "")]
+                self.assertEqual(links, expected + [{"class": "cta", **expected[0]}] + expected)
+                nav = source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0]
+                footer = source.split("<footer>", 1)[1].split("</footer>", 1)[0]
+                for section in (nav, footer):
+                    self.assertEqual([a for a in Page(section).find("a") if "/discovery/" in a.get("href", "")], expected)
+
     def test_saas_optimization_links_to_five_local_finops_guides(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-saas-optimization-2026"
