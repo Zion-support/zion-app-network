@@ -67,7 +67,7 @@
       'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title',
     ],
     'equipment-destination-example': [
-      'equipment-availability-example', 'equipment-purchase-lot',
+      'equipment-availability-example', 'equipment-purchase-lot', 'warranty-repair-cost-example',
     ],
   };
   const allowed = new Set([sectionId, ...(additionalSections[sectionId] || [])].map(id => '#' + id));
