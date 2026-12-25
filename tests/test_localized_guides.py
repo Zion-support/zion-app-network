@@ -477,6 +477,10 @@ class LocalizedGuideTests(unittest.TestCase):
                     links = [a["href"] for a in Page(region).find("a")
                              if a.get("href", "").endswith("/apps/")]
                     self.assertEqual(links, [target])
+                    discovery = [a["href"] for a in Page(region).find("a")
+                                 if a.get("href", "").endswith("/discovery/")]
+                    discovery_path = "/pt/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
+                    self.assertEqual(discovery, [discovery_path])
 
     def test_customer_success_ticket_triage_is_a_local_read_only_guide(self):
         cases = (
