@@ -330,6 +330,61 @@ class LocalizedGuideTests(unittest.TestCase):
                              if a.get("href", "").endswith("/apps/")]
                     self.assertEqual(links, [target])
 
+    def test_customer_success_ticket_triage_is_a_local_read_only_guide(self):
+        cases = (
+            ("", "en", "",
+             "A read-only guide for recording impact, checking missing evidence and assigning a reviewer. The guide does not create, classify or route tickets.",
+             "Open the field ticket triage guide →",
+             "Automatically classify and route support tickets to the right team, reducing handle time and ensuring priority issues are escalated instantly.",
+             "Do not mark the case as accepted just because the fix works."),
+            ("-pt", "pt-BR", "index-pt-br.html",
+             "Guia de leitura para registrar impactos, conferir evidências pendentes e indicar quem deve revisar. O guia não cria, classifica nem encaminha chamados.",
+             "Abrir o guia de triagem de chamados de campo →",
+             "Classifica automaticamente os tickets de suporte e os encaminha para a equipe certa, reduzindo o tempo de atendimento e garantindo que questões prioritárias sejam escaladas imediatamente.",
+             "Não marque o chamado como aceito só porque a correção funciona."),
+            ("-es", "es", "index-es.html",
+             "Guía de consulta para registrar el impacto, comprobar las pruebas pendientes y asignar a una persona responsable. La guía no crea, clasifica ni deriva incidencias.",
+             "Abrir la guía de triaje de incidencias de campo →",
+             "Clasifica automáticamente los tickets de soporte y los enruta al equipo adecuado, reduciendo el tiempo de atención y garantizando que las cuestiones prioritarias sean escaladas al instante.",
+             "No marques el caso como aceptado solo porque la corrección funcione."),
+            ("-fr", "fr", "index-fr.html",
+             "Ce guide de consultation aide à noter l’impact, à vérifier les preuves manquantes et à désigner une personne pour la revue. Le guide ne crée, ne classe et n’achemine aucune demande.",
+             "Ouvrir le guide de tri des demandes d’intervention →",
+             "Classe automatiquement les tickets de support et les dirige vers l'équipe appropriée, réduisant le temps de traitement et assurant que les problèmesprioritaires soient escaladés immédiatement.",
+             "Une correction qui fonctionne ne vaut pas acceptation."),
+            ("-de", "de", "index-de.html",
+             "Dieser Leitfaden hilft, Auswirkungen festzuhalten, fehlende Nachweise zu prüfen und Zuständigkeiten zu benennen. Der Leitfaden erstellt, klassifiziert oder leitet keine Tickets weiter.",
+             "Leitfaden zur Ersteinstufung von Außendiensttickets öffnen →",
+             "Klassifiziert Tickets automatisch und leitet sie an das richtige Team weiter, wodurch die Bearbeitungszeit reduziert wird undprioritäre Fragen sofort eskaliert werden.",
+             "Eine funktionierende Korrektur gilt nicht als Abnahme."),
+        )
+        base = "https://ziontechgroup.com/ticket-triage-ai/"
+        stem = "app-network-customer-success-suite-2026"
+        for suffix, tag, resource, description, label, obsolete, acceptance in cases:
+            with self.subTest(locale=tag):
+                source = (ROOT / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], tag)
+                cards = re.findall(r'<div class="card">\s*<h3>🚦[^<]*</h3>(.*?)</div>', source, re.S)
+                self.assertEqual(len(cards), 1)
+                card = cards[0]
+                self.assertIn(f"<p>{description}</p>", card)
+                self.assertNotIn(obsolete, card)
+                self.assertIn(f'>{label}</a>', card)
+                self.assertEqual(Page(card).find("a"), [
+                    {"href": base + resource, "hreflang": tag},
+                    {"href": "https://github.com/Zion-support/ticket-triage-ai"},
+                ])
+                self.assertFalse(Page(card).find("form"))
+                sections = re.findall(
+                    r'<section class="card" aria-labelledby="customer-case-acceptance-title">(.*?)</section>',
+                    source, re.S)
+                self.assertEqual(len(sections), 1)
+                self.assertIn(acceptance, sections[0])
+                self.assertEqual([a for a in Page(sections[0]).find("a") if "data-customer-acceptance-guide" in a],
+                                 [{"href": f"/zion-app-network/app-network-operations-evidence-checklist-2026{'-pt-br' if tag == 'pt-BR' else suffix}.html#acceptance-pending-example",
+                                   "hreflang": tag, "data-customer-acceptance-guide": None}])
+
     def test_customer_success_links_to_local_pending_acceptance_evidence(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-customer-success-suite-2026"
