@@ -4145,7 +4145,13 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(example.count(serial), 1)
                 self.assertFalse(any(panel.find(tag) for tag in ("form", "input", "button", "script", "iframe")))
                 name = f"field-documentation-readiness{suffix}.html"
-                self.assertEqual(panel.find("a"), [{"href": name + "#pedido-titulo", "hreflang": lang}])
+                survey_path = f"index{suffix}.html" if suffix else ""
+                self.assertEqual(panel.find("a"), [
+                    {"href": name + "#pedido-titulo", "hreflang": lang},
+                    {"data-serial-survey-checklist": None,
+                     "href": f"https://ziontechgroup.com/zion-ai-site-survey-planner/{survey_path}#visit-checklist",
+                     "hreflang": lang},
+                ])
                 documentation = Page((ROOT / name).read_text(encoding="utf-8"))
                 self.assertEqual(documentation.find("html")[0]["lang"], lang)
                 self.assertEqual([attrs.get("tabindex") for _, attrs in documentation.tags
@@ -7550,7 +7556,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 before, new_example = source.split('id="replacement-serial-mismatch"', 1)
                 new_panel, after = new_example.split("</section>", 1)
                 self.assertEqual([a["href"] for a in Page(before + after).find("a")].count(href), 1)
-                self.assertEqual(Page(new_panel).find("a"), [{"href": href, "hreflang": lang}])
+                survey_path = f"index{suffix}.html" if suffix else ""
+                self.assertEqual(Page(new_panel).find("a"), [
+                    {"href": href, "hreflang": lang},
+                    {"data-serial-survey-checklist": None,
+                     "href": f"https://ziontechgroup.com/zion-ai-site-survey-planner/{survey_path}#visit-checklist",
+                     "hreflang": lang},
+                ])
                 target = Page((ROOT / filename).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([tag for tag, attrs in target.tags if attrs.get('id') == 'pedido-titulo'], ['h2'])
