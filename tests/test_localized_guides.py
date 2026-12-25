@@ -280,6 +280,52 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['href'] for a in page.find('a') if a.get('class') == 'cta green'],
                                  [f'https://ziontechgroup.com/{code}/discovery/'])
 
+    def test_sales_outreach_is_a_local_manual_review_guide_without_live_agent_claims(self):
+        generator_spec = importlib.util.spec_from_file_location('outreach', ROOT / 'gen_outreach.py')
+        outreach = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(outreach)
+        for code in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-' + code
+                name = f'app-network-ai-sales-outreach-2026{suffix}.html'
+                source = (ROOT / name).read_text(encoding='utf-8')
+                self.assertEqual(source, outreach.assemble(code))
+                page = Page(source)
+                locale = 'pt-BR' if code == 'pt' else code
+                self.assertEqual(page.find('html'), [{'lang': locale}])
+                for tag in ('form', 'input', 'textarea', 'button', 'script', 'iframe'):
+                    self.assertFalse(page.find(tag), tag)
+                self.assertEqual(len(page.find('h3')), 6)
+                self.assertIn({'id': 'manual-outreach-scope'}, page.find('p'))
+                self.assertIn(guides.esc(outreach.BODY[code]['scope']), source)
+                self.assertIn(guides.esc(outreach.BODY[code]['example'][2]), source)
+                self.assertIn({'class': 'card', 'id': 'outreach-review-example', 'tabindex': '-1',
+                               'aria-labelledby': 'outreach-review-title'}, page.find('section'))
+                self.assertIn({'href': '#outreach-review-example'}, page.find('a'))
+                descriptions = [a['content'] for a in page.find('meta') if a.get('name') == 'description']
+                self.assertEqual(descriptions, [outreach.BODY[code]['desc']])
+                self.assertEqual([a['content'] for a in page.find('meta')
+                                  if a.get('property') == 'og:description'], descriptions)
+                triage = f'app-network-sales-leadgen-2026{suffix}.html'
+                target = Page((ROOT / triage).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html'), [{'lang': locale}])
+                self.assertEqual([a.get('tabindex') for a in target.find('section')
+                                  if a.get('id') == 'lead-triage-example'], ['-1'])
+                self.assertEqual([a for a in page.find('a') if 'sales-leadgen-2026' in a['href']],
+                                 [{'href': f'https://ziontechgroup.com/zion-app-network/{triage}#lead-triage-example',
+                                   'hreflang': locale}])
+                network = 'https://ziontechgroup.com/zion-app-network' + ('/' if code == 'en'
+                                                                          else f'/home-{code}.html')
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta green'],
+                                 [{'class': 'cta green', 'href': f'https://ziontechgroup.com/{code}/discovery/',
+                                   'hreflang': locale}])
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta alt'],
+                                 [{'class': 'cta alt', 'href': network, 'hreflang': locale}])
+                for unavailable in ('/ai-sales-outreach/', 'github.com/Zion-support/zion-ai-sales-outreach',
+                                    '24/7', 'Apollo', 'ZoomInfo', 'Surfe', 'Seamless', 'HubSpot',
+                                    'commercial@ziontechgroup.com', 'Live app →'):
+                    self.assertNotIn(unavailable, source)
+
     def test_featured_showcases_open_the_same_language_free_discovery(self):
         families = ("governance-trust", "saas-optimization", "operations-diagnostic")
         suffixes = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
