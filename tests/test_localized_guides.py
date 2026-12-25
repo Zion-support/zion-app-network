@@ -295,6 +295,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 entries = [link["href"][code] for group in groups for link in group["links"]]
                 self.assertEqual(entries.count(f"/zion-app-network/app/{name}"), 1)
 
+    def test_october_showcase_home_and_hub_links_keep_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / "app" / f"network-october-2026-cross-showcase{suffix}.html").read_text()
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                site = "https://ziontechgroup.com/" + ("" if code == "en" else f"{code}/")
+                footer = "https://ziontechgroup.com" if code == "en" else site
+                main = Page(source.split("<main>", 1)[1].split("</main>", 1)[0])
+                self.assertEqual([a for a in main.find("a") if a.get("class") == "cta"],
+                                 [{"class": "cta", "href": hub, "hreflang": lang}])
+                home_links = [a for a in main.find("a") if a.get("class") == "cta alt"
+                              and a.get("href") in ("https://ziontechgroup.com/", site)]
+                self.assertEqual(home_links, [{"class": "cta alt", "href": site, "hreflang": lang}])
+                self.assertEqual(Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0]).find("a"),
+                                 [{"href": footer, "hreflang": lang}])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                finder = f"/zion-app-network/projects-{code}.html#search"
+                self.assertEqual([a.get("hreflang") for a in main.find("a") if a.get("href") == finder], [lang])
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                self.assertEqual([a.get("hreflang") for a in main.find("a") if a.get("href") == discovery], [lang])
+
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
