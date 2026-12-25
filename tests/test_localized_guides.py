@@ -279,6 +279,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertNotIn('commercial@ziontechgroup.com', source)
                 self.assertEqual([a['href'] for a in page.find('a') if a.get('class') == 'cta green'],
                                  [f'https://ziontechgroup.com/{code}/discovery/'])
+                network = 'https://ziontechgroup.com/zion-app-network' + ('/' if code == 'en'
+                                                                          else f'/home-{code}.html')
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta alt'],
+                                 [{'class': 'cta alt', 'href': network, 'hreflang': locale}])
+                home = 'https://ziontechgroup.com' if code == 'en' else f'https://ziontechgroup.com/{code}/'
+                self.assertEqual([a for a in page.find('a') if a.get('href') == home],
+                                 [{'href': home, 'hreflang': locale}] * 2)
+                if code != 'en':
+                    self.assertFalse(any(a.get('href') == 'https://ziontechgroup.com'
+                                         for a in page.find('a')))
 
     def test_sales_leadgen_field_request_opens_local_service_intake_before_triage(self):
         spec = importlib.util.spec_from_file_location('leadgen', ROOT / 'gen_leadgen.py')
