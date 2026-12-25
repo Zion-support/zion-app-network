@@ -2249,7 +2249,79 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#equipment-purchase-lot")
                     expect(section).to_be_focused()
                     expect(section.locator("h2")).to_be_in_viewport()
-                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    try:
+                        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    except AssertionError:
+                        # Report the same failing layout without changing it or retrying.
+                        try:
+                            import json
+                            geometry = page.evaluate(r"""() => {
+                                const root = document.documentElement;
+                                const limit = root.clientWidth;
+                                const x = window.scrollX;
+                                const rect = r => ({
+                                    left: r.left + x, right: r.right + x, width: r.width,
+                                    top: r.top, bottom: r.bottom
+                                });
+                                const describe = e => {
+                                    const s = getComputedStyle(e);
+                                    return {
+                                        tag: e.tagName, id: e.id, className: e.getAttribute("class") || "",
+                                        rect: rect(e.getBoundingClientRect()),
+                                        scrollWidth: e.scrollWidth, clientWidth: e.clientWidth,
+                                        fontSize: s.fontSize, overflowWrap: s.overflowWrap,
+                                        wordBreak: s.wordBreak, whiteSpace: s.whiteSpace
+                                    };
+                                };
+                                const elements = Array.from(document.querySelectorAll("body *"))
+                                    .map(describe)
+                                    .filter(e => e.rect.width > 0 &&
+                                        (e.rect.right > limit + 0.5 ||
+                                         (e.clientWidth > 0 && e.scrollWidth > e.clientWidth)))
+                                    .sort((a, b) => b.rect.right - a.rect.right);
+                                const textOverflow = [];
+                                const h1Words = [];
+                                const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                                for (let n; n = walker.nextNode();) {
+                                    const e = n.parentElement;
+                                    if (!e || e.closest("script,style,noscript") || !e.getClientRects().length) continue;
+                                    const inH1 = !!e.closest("h1");
+                                    for (const m of n.nodeValue.matchAll(/\S+/g)) {
+                                        const range = document.createRange();
+                                        range.setStart(n, m.index);
+                                        range.setEnd(n, m.index + m[0].length);
+                                        for (const r of Array.from(range.getClientRects()).map(rect)) {
+                                            const item = {
+                                                tag: e.tagName, id: e.id, length: m[0].length,
+                                                rect: r
+                                            };
+                                            if (inH1) h1Words.push({...item, word: m[0].slice(0, 80)});
+                                            if (r.width > 0 && r.right > limit + 0.5)
+                                                textOverflow.push(inH1 ? {...item, word: m[0].slice(0, 80)} : item);
+                                        }
+                                    }
+                                }
+                                textOverflow.sort((a, b) => b.rect.right - a.rect.right);
+                                const h1 = document.querySelector("h1");
+                                return {
+                                    innerWidth: window.innerWidth, clientWidth: limit,
+                                    scrollWidth: root.scrollWidth, scrollX: x,
+                                    visualWidth: window.visualViewport?.width ?? null,
+                                    bodyScrollWidth: document.body.scrollWidth,
+                                    focusedId: document.activeElement?.id ?? null,
+                                    h1: h1 ? describe(h1) : null,
+                                    h1Words: h1Words.slice(0, 20),
+                                    elementOverflowCount: elements.length,
+                                    elements: elements.slice(0, 20),
+                                    textOverflowCount: textOverflow.length,
+                                    textOverflow: textOverflow.slice(0, 20)
+                                };
+                            }""")
+                            print("Stock purchase-lot overflow: " + json.dumps(geometry, ensure_ascii=False), flush=True)
+                        except Exception as diagnostic_error:
+                            print("Stock purchase-lot diagnostics unavailable: " + type(diagnostic_error).__name__,
+                                  flush=True)
+                        raise
 
     def test_stock_availability_card_opens_the_local_calculator_by_keyboard(self):
         page = self.page
