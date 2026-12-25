@@ -920,6 +920,17 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find("html"), [{"lang": lang}])
                 self.assertEqual([a.get("tabindex") for a in target.find("section")
                                   if a.get("id") == "quote-part-identification-example"], ["-1"])
+                quote_example = (ROOT / target_name).read_text(encoding="utf-8").split(
+                    'id="quote-part-identification-example"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(Page(quote_example).find("a"), [{
+                    "data-part-identification-next": None,
+                    "href": f"storage-maintenance-briefing-2026{suffix}.html#spare-readiness",
+                    "hreflang": lang,
+                }, {
+                    "data-part-identification-power": None,
+                    "href": f"/zion-app-network/power-service-readiness{suffix}.html#nameplate-evidence",
+                    "hreflang": lang,
+                }])
                 self.assertFalse(page.find("form"))
                 self.assertFalse(page.find("script"))
 
@@ -7728,6 +7739,10 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertEqual(Page(example).find("a"), [{
                             "data-part-identification-next": None,
                             "href": target + "#spare-readiness", "hreflang": lang,
+                        }, {
+                            "data-part-identification-power": None,
+                            "href": renderer.BASE + f"power-service-readiness{suffix}.html#nameplate-evidence",
+                            "hreflang": lang,
                         }])
                     if model in ("stock", "delay", "team", "line"):
                         self.assertEqual(page, renderer.render(model, locale))
