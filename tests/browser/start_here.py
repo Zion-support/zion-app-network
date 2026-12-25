@@ -10319,6 +10319,79 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
                         expect(section.locator(f'a[href="{GUIDE_ROOT}{guide}"]')).to_have_count(1)
 
+    def test_growth_media_showcase_navigation_keeps_the_visitor_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/network-growth-media-experience-2026-showcase{suffix}.html"
+            master = f"app/network-master-directory-2026{suffix}.html"
+            directory = f"directory-{code}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for url, file in ((root + guide, guide), (root + master, master), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    master_link = page.locator('main a[href*="network-master-directory-2026"]')
+                    expect(master_link).to_have_count(1)
+                    expect(master_link).to_have_attribute("href", root + master)
+                    expect(master_link).to_have_attribute("hreflang", lang)
+                    master_link.press("Enter")
+                    expect(page).to_have_url(root + master)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + master)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    nav = page.locator("nav.top a")
+                    brand, hub, discovery = nav.nth(0), nav.nth(1), nav.nth(2)
+                    institutional = ORIGIN + "/" + ("" if code == "en" else f"{code}/")
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(brand).to_have_attribute("href", institutional)
+                    expect(hub).to_have_attribute("href", root + home)
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    main_discovery = page.locator('main a.cta[href*="/discovery/"]')
+                    expect(page.locator('a[href*="/discovery/"]')).to_have_count(2)
+                    expect(main_discovery).to_have_count(1)
+                    expect(main_discovery).to_have_attribute("href", ORIGIN + route)
+                    for link in (brand, hub, discovery, main_discovery):
+                        expect(link).to_have_attribute("hreflang", lang)
+                    # Inspect the brand and questionnaire targets without activating them.
+                    brand.press("Tab")
+                    expect(hub).to_be_focused()
+                    expect(hub).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(hub).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_next_wave_conversion_and_directory_footer_parity(self):
         import json
         from liquid import Environment

@@ -258,6 +258,43 @@ class LocalizedGuideTests(unittest.TestCase):
                 entries = [link["href"][code] for group in groups for link in group["links"]]
                 self.assertEqual(entries.count(f"/zion-app-network/app/{name}"), 1)
 
+    def test_growth_media_showcase_navigation_keeps_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-growth-media-experience-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                site = "https://ziontechgroup.com/" + ("" if code == "en" else f"{code}/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                master_file = f"network-master-directory-2026{suffix}.html"
+                master = "https://ziontechgroup.com/zion-app-network/app/" + master_file
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                self.assertEqual(nav.find("a")[:3], [
+                    {"href": site, "hreflang": lang},
+                    {"href": hub, "hreflang": lang},
+                    {"href": discovery, "hreflang": lang},
+                ])
+                self.assertEqual([a for a in page.find("a") if "/discovery/" in a.get("href", "")], [
+                    {"href": discovery, "hreflang": lang},
+                    {"class": "cta", "href": discovery, "hreflang": lang},
+                ])
+                main = Page(source.split("<main>", 1)[1].split("</main>", 1)[0])
+                self.assertEqual([a for a in main.find("a") if "network-master-directory-2026" in a.get("href", "")],
+                                 [{"href": master, "hreflang": lang}])
+                self.assertFalse(any(a.get("href") == "https://ziontechgroup.com/zion-app-network/"
+                                     for a in main.find("a")))
+                self.assertEqual(Page((ROOT / "app" / master_file).read_text()).find("html"), [{"lang": lang}])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                entries = [link["href"][code] for group in groups for link in group["links"]]
+                self.assertEqual(entries.count(f"/zion-app-network/app/{name}"), 1)
+
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
