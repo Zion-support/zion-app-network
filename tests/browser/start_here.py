@@ -1013,6 +1013,60 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.get_by_role("heading", level=1)).to_have_text("Discovery fixture")
 
+    def test_a_to_z_showcase_institutional_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        labels = {"en": "Homepage", "pt-BR": "Página inicial", "es": "Página principal",
+                  "fr": "Accueil", "de": "Startseite"}
+        for lang, label in labels.items():
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            directory = f"app/network-master-directory-2026{suffix}.html"
+            guide = f"app/network-complete-a-z-2026-showcase{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            site = ORIGIN + "/" + ("" if code == "en" else f"{code}/")
+            footer = ORIGIN if code == "en" else site
+            for url, file in ((root + directory, directory), (root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory).status, 200)
+                    incoming = page.locator('main a[href="' + root + guide + '"][hreflang="' + lang + '"]')
+                    expect(incoming).to_have_count(1)
+                    incoming.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    nav = page.locator("nav.top a")
+                    brand = nav.nth(0)
+                    expect(brand).to_have_attribute("href", site)
+                    expect(brand).to_have_attribute("hreflang", lang)
+                    main_home = page.locator('main a[href="' + site + '"]')
+                    expect(main_home).to_have_count(2)
+                    for link in (main_home.nth(0), main_home.nth(1)):
+                        expect(link).to_have_attribute("hreflang", lang)
+                    expect(main_home.nth(1)).to_have_text(label)
+                    footer_home = page.locator("footer a").nth(0)
+                    expect(footer_home).to_have_attribute("href", footer)
+                    expect(footer_home).to_have_attribute("hreflang", lang)
+                    # Check native focus order without activating institutional or mail links.
+                    brand.press("Tab")
+                    expect(nav.nth(1)).to_be_focused()
+                    expect(nav.nth(1)).to_be_in_viewport()
+                    expect(nav.nth(1)).to_have_attribute("href", root + home)
+                    expect(nav.nth(1)).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Shift+Tab")
+                    expect(brand).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(nav.nth(1)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_a_to_z_header_and_inline_navigation_stay_in_the_selected_language(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

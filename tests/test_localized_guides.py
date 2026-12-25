@@ -383,6 +383,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a for a in incoming.find("a") if a.get("href") == root + "app/" + name],
                                  [{"href": root + "app/" + name}])
 
+    def test_a_to_z_showcase_institutional_links_keep_the_visitor_language(self):
+        labels = {"en": "Homepage", "pt-BR": "Página inicial", "es": "Página principal",
+                  "fr": "Accueil", "de": "Startseite"}
+        for lang, label in labels.items():
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-complete-a-z-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text()
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                site = "https://ziontechgroup.com/" + ("" if code == "en" else f"{code}/")
+                footer = "https://ziontechgroup.com" if code == "en" else site
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else f"home-{code}.html")
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                self.assertEqual(nav.find("a")[:2], [
+                    {"href": site, "hreflang": lang}, {"href": hub, "hreflang": lang},
+                ])
+                main = Page(source.split("<main>", 1)[1].split("</main>", 1)[0])
+                institution = ("https://ziontechgroup.com/", "https://ziontechgroup.com", site)
+                self.assertEqual([a for a in main.find("a") if a.get("href") in institution],
+                                 [{"href": site, "hreflang": lang}] * 2)
+                self.assertIn(f'<li><a href="{site}" hreflang="{lang}">{label}</a></li>', source)
+                foot = Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0])
+                self.assertEqual(foot.find("a")[:2], [
+                    {"href": footer, "hreflang": lang}, {"href": "mailto:commercial@ziontechgroup.com"},
+                ])
+                self.assertEqual([a for a in page.find("a") if a.get("href") in institution],
+                                 [{"href": site, "hreflang": lang}] * 3 + [{"href": footer, "hreflang": lang}])
+
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
