@@ -10596,6 +10596,50 @@ class StartHereBrowserTests(unittest.TestCase):
         expect(link).to_be_in_viewport()
         self.page.keyboard.press("Enter")
 
+    def report_support_focus_failure(self, link):
+        """Report bounded, non-identifying state without replacing the test failure."""
+        import json
+        from importlib.metadata import version
+        import platform
+
+        try:
+            geometry = link.evaluate("""target => {
+                const rect = target.getBoundingClientRect();
+                const active = document.activeElement;
+                const viewport = window.visualViewport;
+                return {
+                    isActive: active === target,
+                    activeTag: active?.tagName ?? null,
+                    documentHasFocus: document.hasFocus(),
+                    visibilityState: document.visibilityState,
+                    linkRect: {
+                        left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
+                        width: rect.width, height: rect.height,
+                    },
+                    scroll: {x: window.scrollX, y: window.scrollY},
+                    viewport: {width: window.innerWidth, height: window.innerHeight,
+                               devicePixelRatio: window.devicePixelRatio},
+                    visualViewport: viewport ? {
+                        width: viewport.width, height: viewport.height,
+                        offsetLeft: viewport.offsetLeft, offsetTop: viewport.offsetTop,
+                        scale: viewport.scale,
+                    } : null,
+                };
+            }""", timeout=500)
+            detail = {
+                "locale": "en",
+                "width": 390,
+                "transition": "support-to-incident",
+                "chromium": self.browser.version,
+                "playwright": version("playwright"),
+                "python": platform.python_version(),
+                "geometry": geometry,
+            }
+            print("Support keyboard failure: " + json.dumps(detail, sort_keys=True), flush=True)
+        except Exception:
+            # Diagnostic collection cannot mask or reclassify the original assertion.
+            print("Support keyboard failure: diagnostics unavailable", flush=True)
+
     def test_support_deadlines_open_local_incident_evidence_and_return_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -10626,7 +10670,12 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + support)
                     forward = page.locator("#steps [data-support-incident-evidence]")
                     expect(forward).to_have_attribute("hreflang", locale)
-                    self.activate_focused_link_with_tab(forward, max_tabs=48)
+                    try:
+                        self.activate_focused_link_with_tab(forward, max_tabs=48)
+                    except AssertionError:
+                        if locale == "en" and width == 390:
+                            self.report_support_focus_failure(forward)
+                        raise
                     expect(page).to_have_url(root + sre + evidence)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator(evidence)).to_be_focused()
