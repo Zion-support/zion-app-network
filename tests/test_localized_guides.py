@@ -881,6 +881,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertNotIn("commercial@ziontechgroup.com", html)
                 self.assertFalse(page.find("form"))
 
+    def test_marketing_campaign_discovery_opens_the_same_language_questionnaire(self):
+        for code in ("en", "pt", "es", "fr", "de"):
+            with self.subTest(locale=code):
+                lang = "pt-BR" if code == "pt" else code
+                suffix = "" if code == "en" else "-" + code
+                source = (ROOT / f"app-network-ai-marketing-campaign-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html"), [{"lang": lang}])
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta green"],
+                                 [{"class": "cta green", "href": discovery, "hreflang": lang}])
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta alt"],
+                                 [{"class": "cta alt", "href": f"/zion-app-network/directory-{code}.html#more-guides",
+                                   "hreflang": lang}])
+                self.assertTrue(any("data-campaign-concept" in p for p in page.find("p")))
+                self.assertFalse(page.find("form"))
+
     def test_governance_showcases_bind_language_navigation_and_canonical_to_real_files(self):
         import gen_html
         expected = {lang: url for lang, url in gen_html.LANGS}
