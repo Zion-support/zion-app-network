@@ -7148,6 +7148,43 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(example.locator(f'a.eyebrow[href^="{GUIDE_ROOT}cases-{code}.html#"]')).to_be_focused()
 
+    def test_certificate_renewal_evidence_opens_local_report_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=completion-departure", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            hub = f"app-network-operations-reliability-2026{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for name in (hub, report):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + hub + "#certificate-renewal-evidence").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    case = page.locator("#certificate-renewal-evidence")
+                    expect(case).to_be_focused()
+                    expect(case.locator("strong")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    link = case.get_by_role("link")
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("data-certificate-renewal-report", "")
+                    expect(link).to_have_attribute("href", report + "#report")
+                    expect(link).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#report")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(page.locator("#report-title")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_operations_hub_curates_local_examples_and_returns_from_quality_inspection(self):
         import json
         from liquid import Environment

@@ -7474,6 +7474,42 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = Page((ROOT / sre).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual(sum(s.get('id') == 'controlled-change' for s in target.find('section')), 1)
+                report_file = f'field-service-completion-pack-2026{suffix}.html'
+                report_href = report_file + '#report'
+                self.assertEqual(links[-3:], [
+                    {'href': f'app-network-batch77-oct04{suffix}.html#reliability', 'hreflang': lang},
+                    {'href': href, 'hreflang': lang},
+                    {'href': report_href, 'hreflang': lang, 'data-certificate-renewal-report': None},
+                ])
+                self.assertEqual(hub.count('id="certificate-renewal-evidence"'), 1)
+                self.assertEqual([a for a in Page(card).find('p') if a.get('id') == 'certificate-renewal-evidence'],
+                                 [{'id': 'certificate-renewal-evidence', 'tabindex': '-1'}])
+                case = card.split('<p id="certificate-renewal-evidence" tabindex="-1">', 1)[1].split('</p>', 1)[0]
+                translations = {
+                    "en": ("Fictional certificate renewal:",
+                             "The issuer confirms renewal, but installation and the agreed service check remain pending. Record issuance, observed validity after authorized installation and the service-check result separately; keep customer sign-off pending until separately confirmed. If purchase or an on-site visit is required, obtain written customer acceptance of the scope, the matching purchase order and Zion’s separate operational release before proceeding.",
+                             "Record the evidence and open items in the completion report"),
+                    "pt-BR": ("Renovação fictícia de certificado:",
+                             "O emissor confirma a renovação, mas a instalação e a verificação de serviço acordada seguem pendentes. Registre separadamente a emissão, a validade observada após a instalação autorizada e o resultado da verificação; mantenha o aceite final do cliente pendente até sua confirmação separada. Se for necessária compra ou visita presencial, obtenha o aceite escrito do escopo pelo cliente, a ordem de compra correspondente e a liberação operacional separada da Zion antes de prosseguir.",
+                             "Registre as evidências e pendências no relatório de conclusão"),
+                    "es": ("Renovación ficticia de un certificado:",
+                             "El emisor confirma la renovación, pero la instalación y la comprobación del servicio acordada siguen pendientes. Registre por separado la emisión, la validez observada tras la instalación autorizada y el resultado de la comprobación; mantenga pendiente la aceptación final del cliente hasta su confirmación por separado. Si hace falta una compra o visita presencial, obtenga la aceptación escrita del alcance por el cliente, la orden de compra correspondiente y la autorización operativa independiente de Zion antes de proceder.",
+                             "Registre las evidencias y los puntos pendientes en el informe de cierre"),
+                    "fr": ("Renouvellement fictif d’un certificat :",
+                             "L’émetteur confirme le renouvellement, mais l’installation et le contrôle du service convenu restent en attente. Consignez séparément l’émission, la validité constatée après l’installation autorisée et le résultat du contrôle ; laissez la validation finale du client en attente jusqu’à sa confirmation distincte. Si un achat ou une intervention sur site est nécessaire, obtenez l’accord écrit du client sur le périmètre, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion avant de poursuivre.",
+                             "Consigner les preuves et les points en attente dans le compte rendu"),
+                    "de": ("Fiktive Zertifikatserneuerung:",
+                             "Der Aussteller bestätigt die Erneuerung, doch die Installation und die vereinbarte Serviceprüfung stehen noch aus. Dokumentieren Sie Ausstellung, festgestellte Gültigkeit nach genehmigter Installation und Ergebnis der Serviceprüfung getrennt; lassen Sie die abschließende Kundenabnahme bis zu ihrer gesonderten Bestätigung offen. Sind ein Kauf oder ein Vor-Ort-Einsatz erforderlich, holen Sie zuvor die schriftliche Kundenzusage zum Leistungsumfang, die passende Bestellung und die separate operative Freigabe von Zion ein.",
+                             "Nachweise und offene Punkte im Abschlussbericht dokumentieren"),
+                }
+                title, description, label = translations[lang]
+                self.assertEqual(case, f'<strong>{title}</strong> {description} <a href="{report_href}" '
+                                       f'hreflang="{lang}" data-certificate-renewal-report>{label}</a>.')
+                self.assertEqual(Page(case).find('form') + Page(case).find('input'), [])
+                report = Page((ROOT / report_file).read_text(encoding='utf-8'))
+                self.assertEqual(report.find('html')[0]['lang'], lang)
+                self.assertEqual([s for s in report.find('section') if s.get('id') == 'report'],
+                                 [{'id': 'report', 'tabindex': '-1', 'aria-labelledby': 'report-title'}])
 
 
     def test_devops_catalog_locale_sections_keep_focus_and_local_home_links(self):
