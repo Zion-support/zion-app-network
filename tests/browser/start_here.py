@@ -2028,7 +2028,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=service-request-rescheduled",
+        page.route(root + helper + "?v=service-request-po-site",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for suffix, _ in LOCALES.values():
             name = f"datacenter-service-request-guide-2026{suffix}.html"
@@ -2040,7 +2040,8 @@ class StartHereBrowserTests(unittest.TestCase):
             suffix, target_suffix = LOCALES[locale][0], LOCALES[destination][0]
             source = f"datacenter-service-request-guide-2026{suffix}.html"
             target = f"datacenter-service-request-guide-2026{target_suffix}.html"
-            for section in ("define-request", "prepare-quote", "rescheduled-installation", "review-handoff"):
+            for section in ("define-request", "prepare-quote", "rescheduled-installation", "review-handoff",
+                            "po-site-mismatch-example"):
                 with self.subTest(locale=locale, destination=destination, section=section):
                     page.goto("about:blank")
                     anchor = "#" + section
