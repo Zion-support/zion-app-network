@@ -12449,6 +12449,30 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + home)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.get_by_role("heading", level=1)).to_be_visible()
+                    # Reopen the guide without activating either institutional link.
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    discovery.press("Tab")
+                    expect(hub).to_be_focused()
+                    institutional = ORIGIN if locale == "en" else f"{ORIGIN}/{code}/"
+                    closing = page.locator("main > p:last-child > a").nth(0)
+                    notes = page.locator("main > p:last-child > a")
+                    footer = page.locator("footer a")
+                    expect(notes).to_have_count(3)
+                    expect(footer).to_have_count(1)
+                    for link in (closing, footer):
+                        expect(link).to_have_attribute("href", institutional)
+                        expect(link).to_have_attribute("hreflang", locale)
+                    docs = "https://github.com/Zion-support/zion-app-network/blob/main/"
+                    expect(notes.nth(1)).to_have_attribute("href", docs + "SPOTLIGHT-multilingual-localization-2026.md")
+                    expect(notes.nth(2)).to_have_attribute("href", docs + "APPS_INDEX-BATCH124-LOCALE.md")
+                    for link in (notes.nth(1), notes.nth(2)):
+                        expect(link).to_have_attribute("hreflang", "en")
+                    for link in (closing, notes.nth(1), notes.nth(2), footer):
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    expect(footer).to_be_in_viewport()
 
 
     def test_field_support_guide_opens_local_deadline_and_team_hour_tools(self):
