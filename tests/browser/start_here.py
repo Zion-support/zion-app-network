@@ -8340,6 +8340,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", lang)
                 expect(page.locator("#operations-reliability-2026")).to_be_focused()
                 expect(page.locator("#operations-reliability-heading")).to_be_in_viewport()
+                # Check both viewport sizes without opening the institutional or source links.
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(width=width):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + diagnostic + "#diagnostic-baseline-title").status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        institution = ORIGIN if code == "en" else f"{ORIGIN}/{code}/"
+                        links = page.locator("main > p:last-child > a")
+                        footer_links = page.locator("footer a")
+                        expect(links).to_have_count(4)
+                        expect(footer_links).to_have_count(2)
+                        closing = links.nth(1)
+                        institutional_footer = footer_links.first
+                        for link in (closing, institutional_footer):
+                            expect(link).to_have_attribute("href", institution)
+                            expect(link).to_have_attribute("hreflang", lang)
+                        links.first.press("Tab")
+                        expect(closing).to_be_focused()
+                        for link in (links.nth(2), links.nth(3), institutional_footer, footer):
+                            page.keyboard.press("Tab")
+                            expect(link).to_be_focused()
+                        expect(footer).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(entry)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator("#operations-reliability-2026")).to_be_focused()
+                        expect(page.locator("#operations-reliability-heading")).to_be_in_viewport()
+                page.set_viewport_size({"width": 390, "height": 640})
 
     def test_calculator_guide_opens_the_local_fixed_staffing_example_by_keyboard(self):
         page = self.page
