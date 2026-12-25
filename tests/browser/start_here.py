@@ -5266,7 +5266,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(example).to_be_focused()
                     expect(example.locator("h2")).to_be_in_viewport()
                     links = example.get_by_role("link")
-                    expect(links).to_have_count(2)
+                    expect(links).to_have_count(3)
+                    expect(links.nth(2)).to_have_attribute("data-timestamp-checklist-return", "")
+                    expect(links.nth(2)).to_have_attribute(
+                        "href", f"app-network-operations-evidence-checklist-2026{suffix}.html#during-work")
+                    expect(links.nth(2)).to_have_attribute("hreflang", locale)
                     first = example.locator("[data-timestamp-completion-report]")
                     expect(first).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
                     expect(first).to_have_attribute("hreflang", locale)
@@ -5283,6 +5287,52 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(section).to_be_focused()
                     expect(section.locator("h2")).to_be_in_viewport()
+
+    def test_operations_timestamp_example_round_trips_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            document = f"field-documentation-readiness{suffix}.html"
+            entry = root + checklist + "#during-work"
+            target = root + document + "#timestamp-reconciliation-example"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(entry).status, 200)
+                    heading = page.locator("#during-work")
+                    expect(heading).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(heading).to_be_in_viewport()
+                    forward = page.locator("[data-during-work-timestamp]")
+                    expect(forward).to_have_attribute("href", document + "#timestamp-reconciliation-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#timestamp-reconciliation-example")
+                    expect(example).to_be_focused()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-timestamp-completion-report", "")
+                    expect(links.nth(1)).to_have_attribute("class", "timestamp-incident-evidence-return")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("data-timestamp-checklist-return", "")
+                    expect(back).to_have_attribute("href", checklist + "#during-work")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(entry)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
     def test_sre_controlled_change_storage_evidence_round_trip_by_keyboard(self):
         page = self.page
