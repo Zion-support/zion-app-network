@@ -10199,6 +10199,46 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#rollback-example-title")).to_be_in_viewport()
                 expect(page.locator("#rollback-example")).to_contain_text("DEMO-27")
 
+    def test_consolidation_and_vertical_suites_discovery_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        families = ("network-consolidation-2026-showcase", "network-vertical-suites-2026-showcase")
+        for stem in families:
+            for lang in LOCALES:
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                guide = f"app/{stem}{suffix}.html"
+                page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(family=stem, locale=lang, width=width):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + guide).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                        discovery_url = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                        nav_discovery = page.locator('nav.top a[href*="/discovery/"]')
+                        primary_discovery = page.locator('main a.cta[href*="/discovery/"]')
+                        footer_discovery = page.locator('footer a[href*="/discovery/"]')
+                        expect(page.locator('a[href*="/discovery/"]')).to_have_count(3)
+                        for action in (nav_discovery, primary_discovery, footer_discovery):
+                            expect(action).to_have_count(1)
+                            expect(action).to_have_attribute("href", discovery_url)
+                            expect(action).to_have_attribute("hreflang", lang)
+                        copilot = page.locator('a[href="https://ziontechgroup.com/e-discovery-copilot/"]')
+                        expect(copilot).to_have_count(1 if stem == families[1] else 0)
+                        # Check the conversion link's keyboard order without opening the questionnaire.
+                        previous = page.locator(f'footer a[href="{root}"]')
+                        previous.focus()
+                        expect(previous).to_be_focused()
+                        page.keyboard.press("Tab")
+                        expect(footer_discovery).to_be_focused()
+                        expect(footer_discovery).to_be_in_viewport()
+                        page.keyboard.press("Shift+Tab")
+                        expect(previous).to_be_focused()
+                        expect(page).to_have_url(root + guide)
+
     def test_platform_operations_returns_to_the_local_directory_from_the_footer(self):
         import json
         from liquid import Environment
