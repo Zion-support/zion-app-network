@@ -3567,8 +3567,12 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 lang = guides.UI[locale]['lang']
                 source = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
-                rule = source.split(f'<h2>{heading}</h2><ul><li>', 1)[1].split('</li>', 1)[0]
-                block = source.split(f'<h2>{heading}</h2>', 1)[1].split('</div>', 1)[0]
+                heading_tag = f'<h2 id="during-work" tabindex="-1">{heading}</h2>'
+                self.assertEqual(source.count(heading_tag), 1)
+                self.assertEqual([h for h in Page(source).find('h2') if h.get('id') == 'during-work'],
+                                 [{'id': 'during-work', 'tabindex': '-1'}])
+                rule = source.split(heading_tag + '<ul><li>', 1)[1].split('</li>', 1)[0]
+                block = source.split(heading_tag, 1)[1].split('</div>', 1)[0]
                 name = f'field-documentation-readiness{suffix}.html'
                 href = name + '#timestamp-reconciliation-example'
                 expected = {'href': href, 'hreflang': lang, 'data-during-work-timestamp': None}
@@ -3729,7 +3733,14 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': destination + '#report', 'hreflang': lang, 'data-timestamp-completion-report': None},
                     {'href': incident + '#incident-evidence', 'hreflang': lang,
                      'class': 'timestamp-incident-evidence-return'},
+                    {'href': f'app-network-operations-evidence-checklist-2026{suffix}.html#during-work',
+                     'hreflang': lang, 'data-timestamp-checklist-return': None},
                 ])
+                checklist_name = f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                checklist = Page((ROOT / checklist_name).read_text(encoding='utf-8'))
+                self.assertEqual(checklist.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in checklist.find('h2') if h.get('id') == 'during-work'],
+                                 [{'id': 'during-work', 'tabindex': '-1'}])
                 incident_page = Page((ROOT / incident).read_text(encoding='utf-8'))
                 self.assertEqual(incident_page.find('html')[0]['lang'], lang)
                 self.assertEqual([s.get('tabindex') for s in incident_page.find('section')
