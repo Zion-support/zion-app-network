@@ -87,7 +87,8 @@ test('Does not register handlers without the opted-in guide section', () => {
 const fieldGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments.js'), 'utf8');
 const multiSectionGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments-v2.js'), 'utf8');
 const pilotSections = ['discovery-scope-example', 'pilot-acceptance-example', 'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title'];
-const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot'];
+const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot', 'warranty-repair-cost-example'];
+const datacenterSections = ['review-handoff', 'define-request', 'prepare-quote', 'rescheduled-installation', 'po-site-mismatch-example'];
 const handoffSections = [
   'sample-handoff', 'rack-access-evidence', 'scope-change-example',
   'scope-change-title', 'scope-change-message',
@@ -96,6 +97,7 @@ const handoffSections = [
 const fieldGuideCases = [
   ['app-network-batch40-sept25', 'planning-tools', '#practice'],
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
+  ['datacenter-service-request-guide-2026', 'review-handoff', '#practice'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
   ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-title'],
   ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
@@ -134,6 +136,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.ok(original.every((href) => !href.includes('#')));
       const isPilot = family === 'app-to-pilot-paths-2026';
       const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
+      const isDatacenter = family === 'datacenter-service-request-guide-2026';
       const isSre = family === 'app-network-batch57-sept27';
       const isCalculatorPlanning = family === 'app-network-batch40-sept25';
       const isFieldDoc = family === 'field-documentation-readiness';
@@ -158,7 +161,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-energy-anchor'
         : isCalculatorPlanning ? 'preserve-field-guide-fragments-v2.js?v=calculator-planning-sections'
-        : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
+        : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-2'
+        : isDatacenter ? 'preserve-field-guide-fragments-v2.js?v=service-request-po-site'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=handoff-worked-examples';
       const helpers = [...page.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag)
         .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
@@ -179,7 +183,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isSre ? ['controlled-change', 'incident-evidence']
         : isGreenEducation ? ['education', 'pilot-decision', 'energy']
         : isCalculatorPlanning ? ['planning-tools', 'more-planning']
-        : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
+        : isDatacenter ? datacenterSections : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
       for (const id of available) {
         const targets = page.match(new RegExp(`<[a-z][^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
@@ -254,12 +258,12 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isSre ? 'incident-evidence'
           : isGreenEducation ? 'pilot-decision'
           : isCalculatorPlanning ? 'more-planning'
-          : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
+          : isDatacenter ? 'po-site-mismatch-example' : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
         const missingSections = isVoice ? [missing, ...sections.slice(1)]
           : isFieldDoc ? [missing, 'timestamp-reconciliation-example']
           : section === 'sample-handoff' ? [missing, 'replacement-serial-mismatch', 'rented-equipment-site-change']
           : isStorage ? [missing, 'execution-evidence']
-          : isGreenEducation ? [missing, 'energy'] : [missing];
+          : isGreenEducation ? [missing, 'energy'] : isEquipment ? [missing, 'warranty-repair-cost-example'] : [missing];
         for (const id of missingSections) {
           window.location.hash = '#' + id;
           available.delete(id);
