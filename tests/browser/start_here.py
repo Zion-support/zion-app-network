@@ -12315,6 +12315,58 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         expect(page.locator("h1")).to_contain_text(label)
 
+    def test_restored_a_e_showcase_navigation_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            source = f"app/network-merged-release-2026-showcase{suffix}.html"
+            guide = f"app/network-restored-a-e-2026-showcase{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            site = ORIGIN + "/" + ("" if code == "en" else f"{code}/")
+            discovery = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+            for url, file in ((root + source, source), (root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    incoming = page.locator('main a[href="' + root + guide + '"]')
+                    expect(incoming).to_have_count(1)
+                    incoming.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    nav = page.locator("nav.top a")
+                    brand, hub, discovery_link = nav.nth(0), nav.nth(1), nav.nth(2)
+                    for link, target in ((brand, site), (hub, root + home), (discovery_link, discovery)):
+                        expect(link).to_have_attribute("href", target)
+                        expect(link).to_have_attribute("hreflang", lang)
+                    main_cta = page.locator("main a.cta")
+                    expect(main_cta).to_have_count(1)
+                    expect(main_cta).to_have_attribute("href", discovery)
+                    expect(main_cta).to_have_attribute("hreflang", lang)
+                    footer = page.locator("footer a")
+                    expect(footer).to_have_count(2)
+                    expect(footer.nth(0)).to_have_attribute("href", root + home)
+                    expect(footer.nth(0)).to_have_attribute("hreflang", lang)
+                    expect(footer.nth(1)).to_have_attribute("href", "mailto:commercial@ziontechgroup.com")
+                    # Native navigation only within the local fixture; never activate mail or questionnaire.
+                    brand.press("Tab")
+                    expect(hub).to_be_focused()
+                    expect(hub).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(discovery_link).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(hub).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_merged_release_showcase_navigation_keeps_the_visitor_language(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
