@@ -3555,6 +3555,36 @@ class LocalizedGuideTests(unittest.TestCase):
                                   if h.get('id') == 'sample-handoff'], ['-1'])
                 self.assertEqual(len([el for el in handoff.find('input') if el.get('type') == 'checkbox']), 12)
 
+    def test_during_work_timestamp_criterion_opens_the_local_reconciliation_example(self):
+        locales = {
+            'en': ('', 'During work'),
+            'pt': ('-pt-br', 'Durante'),
+            'es': ('-es', 'Durante'),
+            'fr': ('-fr', 'Pendant'),
+            'de': ('-de', 'Währenddessen'),
+        }
+        for locale, (suffix, heading) in locales.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
+                rule = source.split(f'<h2>{heading}</h2><ul><li>', 1)[1].split('</li>', 1)[0]
+                block = source.split(f'<h2>{heading}</h2>', 1)[1].split('</div>', 1)[0]
+                name = f'field-documentation-readiness{suffix}.html'
+                href = name + '#timestamp-reconciliation-example'
+                expected = {'href': href, 'hreflang': lang, 'data-during-work-timestamp': None}
+                self.assertEqual(Page(rule).find('a'), [expected])
+                self.assertEqual(Page(block).find('a'), [expected])
+                self.assertEqual(len(Page(block).find('li')), 4)
+                self.assertEqual([a for a in Page(source).find('a') if a.get('href') == href],
+                                 [expected])
+                target = Page((ROOT / name).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([a for a in target.find('section')
+                                  if a.get('id') == 'timestamp-reconciliation-example'],
+                                 [{'class': 'card', 'id': 'timestamp-reconciliation-example',
+                                   'tabindex': '-1', 'aria-labelledby': 'timestamp-reconciliation-title'}])
+
+
     def test_before_closure_records_test_acceptance_and_next_update_separately(self):
         labels = set()
         for locale in guides.LOCALES:
