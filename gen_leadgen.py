@@ -163,6 +163,20 @@ TRIAGE = {
 }
 
 
+FIELD_REQUEST = {
+    "en": ("In the fictional case below, consolidate messages about the same request into one opportunity. Once the client supplies the site and a proposed window, keep one service request: record the task, location, local time and time zone, and leave missing details pending. This information is not written acceptance of the scope or dispatch authorization; purchase or dispatch requires written client acceptance, the matching purchase order and Zion’s separate operational release.",
+           "Prepare the service request for review"),
+    "pt": ("No exemplo fictício abaixo, reúna as mensagens referentes à mesma solicitação em uma única oportunidade. Quando o cliente informar o local e uma janela proposta, mantenha uma única solicitação de serviço: registre a tarefa, o local, o horário local e o fuso, deixando pendentes os dados que faltam. Essas informações não representam aceite escrito do escopo nem autorização para mobilizar; compra ou mobilização exige o aceite escrito do cliente, a ordem de compra correspondente e a liberação operacional separada da Zion.",
+           "Prepare a solicitação de serviço para revisão"),
+    "es": ("En el ejemplo ficticio siguiente, agrupe los mensajes sobre la misma solicitud en una sola oportunidad. Cuando el cliente facilite el lugar y una franja propuesta, mantenga una sola solicitud de servicio: registre la tarea, el lugar, la hora local y la zona horaria, dejando pendientes los datos que falten. Esta información no equivale a la aceptación escrita del alcance ni a la autorización de desplazamiento; la compra o movilización exige la aceptación escrita del cliente, la orden de compra correspondiente y la autorización operativa independiente de Zion.",
+           "Prepare la solicitud de servicio para su revisión"),
+    "fr": ("Dans l’exemple fictif ci-dessous, regroupez les messages portant sur la même demande en une seule opportunité. Lorsque le client fournit le site et un créneau proposé, conservez une seule demande de service : consignez la tâche, le lieu, l’heure locale et le fuseau horaire, en laissant les données manquantes en attente. Ces informations ne valent ni accord écrit sur le périmètre ni autorisation de déplacement ; tout achat ou déplacement exige l’accord écrit du client, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion.",
+           "Préparer la demande de service pour la revue"),
+    "de": ("Fassen Sie im fiktiven Beispiel unten Nachrichten zur selben Anfrage zu einer einzigen Verkaufschance zusammen. Nennt der Kunde den Standort und ein vorgeschlagenes Zeitfenster, führen Sie nur eine Serviceanfrage: Erfassen Sie Aufgabe, Ort, Ortszeit und Zeitzone und lassen Sie fehlende Angaben offen. Diese Informationen sind keine schriftliche Freigabe des Leistungsumfangs und keine Einsatzfreigabe; Kauf oder Entsendung erfordern die schriftliche Kundenzusage, die passende Bestellung und die gesonderte operative Freigabe von Zion.",
+           "Die Serviceanfrage zur Prüfung vorbereiten"),
+}
+
+
 def switch_link(tag, url, name, current):
     active = ' class="active" aria-current="page"' if current == tag else ''
     return f'<a{active} href="{url}" lang="{tag}" hreflang="{tag}">{name}</a>'
@@ -187,6 +201,10 @@ def assemble(lang):
     langbar = f'<nav class="langbar" aria-label="{nav_label}">🌐 {language_links}</nav>'
     score_url = 'https://ziontechgroup.com/lead-score-copilot/' + ('' if lang == 'en' else lang + '/')
     example = f'<section class="card" id="lead-triage-example" tabindex="-1" aria-labelledby="lead-triage-title"><h2 id="lead-triage-title">{title}</h2><p>{story}</p><p>{decision}</p><p><a href="{score_url}" hreflang="{locale}">{cta}</a></p></section>'
+    field_description, field_label = FIELD_REQUEST[lang]
+    field_suffix = '' if lang == 'en' else '-pt-br' if lang == 'pt' else '-' + lang
+    field_href = '/zion-app-network/datacenter-service-request-guide-2026' + field_suffix + '.html#define-request'
+    field_request = f'<p id="lead-field-request" tabindex="-1">{escape(field_description)} <a href="{field_href}" hreflang="{locale}" data-lead-field-request>{escape(field_label)}</a>.</p>'
     al = alternate_links()
     cards_groups = [g for g in (body['cards'][:3], body['cards'][3:6], body['cards'][6:9]) if g]
     labels = [f'📧 {first}', f'📦 {second}']
@@ -220,6 +238,7 @@ def assemble(lang):
   <main>
     <p><a href="#lead-triage-example">{jump}</a></p>
     {section_html}
+    {field_request}
     {example}
     {disc}
     {closing}

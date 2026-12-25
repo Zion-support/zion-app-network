@@ -1173,6 +1173,59 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(cards.first).to_be_focused()
                         expect(cards.first).to_be_in_viewport()
 
+    def test_sales_leadgen_field_request_opens_local_service_intake_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=service-request-po-site", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            lead_suffix = "-pt" if lang == "pt-BR" else suffix
+            source = f"app-network-sales-leadgen-2026{lead_suffix}.html"
+            destination = f"datacenter-service-request-guide-2026{suffix}.html"
+            for name in (source, destination):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            entry = root + source + "#lead-field-request"
+            target = root + destination + "#define-request"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(entry).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    case = page.locator("#lead-field-request")
+                    expect(case).to_be_focused()
+                    expect(case).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    link = case.get_by_role("link")
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("data-lead-field-request", "")
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#define-request")
+                    expect(link).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#define-request")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    page.go_back()
+                    expect(page).to_have_url(entry)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(case).to_be_in_viewport()
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#define-request")
+                    page.goto(root + source + "#lead-triage-example")
+                    expect(page).to_have_url(root + source + "#lead-triage-example")
+                    expect(page.locator("#lead-triage-example")).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
         for locale in LOCALES:
