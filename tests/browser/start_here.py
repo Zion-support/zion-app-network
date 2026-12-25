@@ -10744,7 +10744,15 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(nav.locator("a")).to_have_count(4)
                     link = nav.locator(f'a[hreflang="{target_locale}"]')
                     expect(link).to_have_attribute("href", target)
-                    link.press("Enter")
+                    # Wait for native fragment focus before activating a language link.
+                    expect(page.locator(anchor)).to_be_focused()
+                    for language_link in nav.locator("a").all():
+                        page.keyboard.press("Tab")
+                        expect(language_link).to_be_focused()
+                        if language_link.get_attribute("hreflang") == target_locale:
+                            break
+                    expect(link).to_be_focused()
+                    page.keyboard.press("Enter")
                     expect(page).to_have_url(ORIGIN + GUIDE_ROOT + target)
                     expect(page.locator("html")).to_have_attribute("lang", target_locale)
                     expect(page.locator(anchor)).to_be_focused()
