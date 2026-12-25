@@ -5092,6 +5092,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 self.assertEqual([h for h in guide_page.find("h3") if h.get("id") == anchor],
                                  [{"id": anchor, "tabindex": "-1"}])
+                holiday = "holiday-substitute-example"
+                links = inside.find("a")
+                expected = {"href": f"/zion-app-network/{filename}#{holiday}", "hreflang": lang}
+                self.assertEqual([a for a in links if a.get("href", "").endswith("#" + holiday)],
+                                 [expected])
+                worked = {"href": f"/zion-app-network/{filename}#{anchor}", "hreflang": lang}
+                self.assertEqual(links[links.index(worked) + 1], expected)
+                self.assertEqual([h for h in guide_page.find("h3") if h.get("id") == holiday],
+                                 [{"id": holiday, "tabindex": "-1"}])
 
     def test_network_home_opens_the_local_worked_support_handoff(self):
         anchor = "support-handoff-worked-example"

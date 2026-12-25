@@ -9306,6 +9306,51 @@ class StartHereBrowserTests(unittest.TestCase):
         page.locator('a.skip[href="#main"]').press("Enter")
         expect(page.locator("#main")).to_be_focused()
 
+    def test_ticket_tools_open_local_holiday_substitute_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        index = "ticket-support.html"
+        page.route(root + index, lambda route: route.fulfill(
+            path=ROOT / index, content_type="text/html; charset=utf-8"))
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            support = f"app-network-ai-customer-support-2026{'-pt' if code == 'pt' else suffix}.html"
+            page.route(root + support, lambda route, *, path=ROOT / support:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(width=width, locale=locale):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + index + "#" + code).status, 200)
+                    section = page.locator(f"section#{code}")
+                    expect(section).to_be_focused()
+                    expect(section).to_have_attribute("lang", locale)
+                    links = section.locator("a")
+                    self.assertEqual(links.count(), 8)
+                    for i in range(6):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    expect(links.nth(4)).to_have_attribute(
+                        "href", GUIDE_ROOT + support + "#support-handoff-worked-example")
+                    holiday = links.nth(5)
+                    expect(holiday).to_have_attribute("href", GUIDE_ROOT + support + "#holiday-substitute-example")
+                    expect(holiday).to_have_attribute("hreflang", locale)
+                    expect(holiday).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + support + "#holiday-substitute-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#holiday-substitute-example")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-holiday-substitute-intake]")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator('a[href$="/discovery/#dq"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = page.locator(f'a[href="{GUIDE_ROOT}{index}#{code}"]')
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + index + "#" + code)
+                    expect(section).to_be_focused()
+
     def test_voice_guide_opens_the_example_instead_of_unavailable_apps(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
