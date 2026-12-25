@@ -73,6 +73,10 @@ def render(key, locale):
         report_href = BASE + 'field-service-completion-pack-2026' + report_suffix + '.html#report'
         report_link = link(report_href, c['visitReportLink'], f' hreflang="{lang}" data-visit-report-handoff')
         visit_report = f'\n<p>{escape(c["visitReportPending"])} {report_link}.</p>'
+        representative_href = BASE + 'field-service-completion-pack-2026' + report_suffix + '.html#representative-test'
+        representative_link = link(representative_href, c['visitRepresentativeLink'],
+                                   f' hreflang="{lang}" data-visit-representative-test')
+        visit_report += f'\n<p>{escape(c["visitRepresentativePending"])} {representative_link}.</p>'
     return f"""<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

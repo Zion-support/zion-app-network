@@ -13043,6 +13043,60 @@ class StartHereBrowserTests(unittest.TestCase):
                             self.assertEqual(legacy_last.evaluate("(link) => link.hash"), "#p-cloud-cost-estimator")
 
 
+    def test_visit_window_representative_test_handoff_uses_native_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for asset in ("assets/network-guides.css", "assets/operations-cases.css"):
+            page.route(root + asset, lambda route, *, path=ROOT / asset:
+                       route.fulfill(path=path, content_type="text/css; charset=utf-8"))
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=completion-departure", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
+        for locale, (report_suffix, _) in LOCALES.items():
+            case_suffix = "-pt" if locale == "pt-BR" else report_suffix
+            case = f"app-network-batch91-oct05{case_suffix}.html"
+            report = f"field-service-completion-pack-2026{report_suffix}.html"
+            for name in (case, report):
+                page.route(root + name, lambda route, *, path=ROOT / name:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width in (390, 1366):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": 800})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + case + "#main").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#main")).to_be_focused()
+                    answer = page.locator("details.answer")
+                    summary = answer.locator("summary")
+                    links = answer.get_by_role("link", include_hidden=True)
+                    expect(links).to_have_count(2)
+                    expect(answer).to_have_js_property("open", False)
+                    expect(links.nth(0)).to_be_hidden()
+                    expect(links.nth(1)).to_be_hidden()
+                    page.keyboard.press("Tab")
+                    expect(summary).to_be_focused()
+                    page.keyboard.press("Space")
+                    expect(answer).to_have_js_property("open", True)
+                    first = links.nth(0)
+                    second = links.nth(1)
+                    expect(first).to_have_attribute("data-visit-report-handoff", "")
+                    expect(first).to_have_attribute("href", GUIDE_ROOT + report + "#report")
+                    expect(first).to_have_attribute("hreflang", locale)
+                    expect(second).to_have_attribute("data-visit-representative-test", "")
+                    expect(second).to_have_attribute("href", GUIDE_ROOT + report + "#representative-test")
+                    expect(second).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(second).to_be_focused()
+                    expect(second).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#representative-test")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#representative-test")).to_be_focused()
+                    expect(page.locator("#representative-test-title")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_visit_window_pending_report_handoff_uses_native_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
