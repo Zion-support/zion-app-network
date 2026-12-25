@@ -1254,7 +1254,21 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(free_discovery).to_be_focused()
                     expect(free_discovery).to_have_attribute("href", f"{ORIGIN}/{code}/discovery/")
                     page.keyboard.press("Tab")
-                    expect(page.locator("main .disc a.cta.alt")).to_be_focused()
+                    network_home = page.locator("main .disc a.cta.alt")
+                    expect(network_home).to_be_focused()
+                    expect(network_home).to_be_in_viewport()
+                    network_url = ORIGIN + GUIDE_ROOT + ("" if code == "en" else f"home-{code}.html")
+                    expect(network_home).to_have_attribute("href", network_url)
+                    expect(network_home).to_have_attribute("hreflang", locale)
+                    institutional_url = ORIGIN if code == "en" else f"{ORIGIN}/{code}/"
+                    for selector in ("main > p:last-child > a:first-child", "footer a"):
+                        home_link = page.locator(selector)
+                        expect(home_link).to_have_count(1)
+                        expect(home_link).to_have_attribute("href", institutional_url)
+                        expect(home_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(network_url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
 
     def test_catalog_logistics_handoff_round_trip_preserves_language_and_focus(self):
         page = self.page
