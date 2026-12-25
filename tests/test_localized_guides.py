@@ -2660,6 +2660,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(visit, operations.render(operations.VISIT, locale))
                 self.assertNotIn('data-visit-report-handoff', operations.render(operations.INCIDENT, locale))
                 self.assertNotIn('data-visit-report-handoff', incident)
+                self.assertEqual(incident, operations.render(operations.INCIDENT, locale))
+                self.assertNotIn('data-visit-representative-test', incident)
+                self.assertNotIn('data-visit-representative-test', operations.render(operations.INCIDENT, locale))
                 self.assertEqual(visit.count('data-visit-report-handoff'), 1)
                 answer = visit.split('<details class="answer">', 1)[1].split('</details>', 1)[0]
                 self.assertIn(operations.COPY[locale]['visitReportPending'], answer)
@@ -2667,12 +2670,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 report_file = f'field-service-completion-pack-2026{suffix}.html'
                 self.assertEqual(Page(answer).find('a'), [{
                     'href': f'/zion-app-network/{report_file}#report', 'hreflang': lang,
-                    'data-visit-report-handoff': None}])
+                    'data-visit-report-handoff': None}, {
+                    'href': f'/zion-app-network/{report_file}#representative-test', 'hreflang': lang,
+                    'data-visit-representative-test': None}])
+                self.assertEqual(visit.count('data-visit-representative-test'), 1)
+                self.assertIn(operations.escape(operations.COPY[locale]['visitRepresentativePending']), answer)
+                self.assertIn(operations.escape(operations.COPY[locale]['visitRepresentativeLink']), answer)
                 report = Page((ROOT / report_file).read_text(encoding='utf-8'))
                 self.assertEqual(report.find('html')[0]['lang'], lang)
                 sections = [attrs for attrs in report.find('section') if attrs.get('id') == 'report']
                 self.assertEqual(len(sections), 1)
                 self.assertEqual(sections[0].get('tabindex'), '-1')
+                self.assertEqual([a for a in report.find('section') if a.get('id') == 'representative-test'],
+                                 [{'class': 'card', 'id': 'representative-test', 'tabindex': '-1',
+                                   'aria-labelledby': 'representative-test-title'}])
 
     def test_equipment_warranty_cost_example_uses_written_responsibility_and_local_scope(self):
         locales = [('en', '', 'in writing'), ('pt-BR', '-pt-br', 'confirmação por escrito'),
