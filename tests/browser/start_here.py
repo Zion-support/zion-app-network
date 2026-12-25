@@ -10341,6 +10341,51 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", other)
                     expect(page.locator("#support-handoff")).to_be_focused()
 
+    def test_voice_appointment_field_handoff_requires_local_review_by_keyboard(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        for query in ("voice-appointment-conflict", "service-request-po-site"):
+            page.route(base + helper + "?v=" + query, lambda route:
+                       route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for locale, (suffix, _) in LOCALES.items():
+            local_suffix = "-pt" if locale == "pt-BR" else suffix
+            voice = f"app-network-ai-voice-omnichannel-2026{local_suffix}.html"
+            service = f"datacenter-service-request-guide-2026{suffix}.html"
+            page.route(base + service, lambda route, *, path=ROOT / service: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(base + voice + "#voice-appointment-conflict").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#voice-appointment-conflict")
+                    expect(example).to_be_focused()
+                    expect(example.locator("h2")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-voice-appointment-back", "")
+                    expect(links.nth(0)).to_have_attribute("href", "#voice-appointments")
+                    expect(links.nth(1)).to_have_attribute("data-voice-appointment-handoff", "")
+                    expect(links.nth(1)).to_have_attribute(
+                        "href", f"app-network-ai-customer-support-2026{local_suffix}.html#support-handoff")
+                    field = links.nth(2)
+                    expect(field).to_have_attribute("data-voice-appointment-field-handoff", "")
+                    expect(field).to_have_attribute("href", service + "#review-handoff")
+                    expect(field).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(field).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(base + service + "#review-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#review-handoff")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def activate_focused_link_with_tab(self, link, *, max_tabs):
         """Use browser Tab order instead of locator.press(), which also moves focus."""
         expect(link).to_have_count(1)

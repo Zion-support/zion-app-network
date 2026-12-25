@@ -5390,12 +5390,39 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(case.find("h2"), [{"id": "voice-appointment-conflict-title"}])
                 self.assertEqual(sample.count("VO-17"), 1)
                 self.assertEqual(case.find("time"), [{"datetime": "14:00"}, {"datetime": "16:00"}])
+                service_suffix = "-pt-br" if locale == "pt" else suffix
+                service = f"datacenter-service-request-guide-2026{service_suffix}.html"
                 self.assertEqual(case.find("a"), [
                     {"href": "#voice-appointments", "hreflang": lang, "data-voice-appointment-back": None},
                     {"href": support + "#support-handoff", "hreflang": lang,
                      "data-voice-appointment-handoff": None},
+                    {"href": service + "#review-handoff", "hreflang": lang,
+                     "data-voice-appointment-field-handoff": None},
                 ])
+                field_conditions = {
+                    "en": "If this appointment requires an on-site service, a confirmed time is not authorization to dispatch; require written acceptance of the scope, a matching purchase order and Zion’s separate operational release.",
+                    "pt-BR": "Se esse agendamento envolver atendimento presencial, um horário confirmado não autoriza a mobilização; exija o aceite escrito do escopo, a ordem de compra correspondente e a liberação operacional separada da Zion.",
+                    "es": "Si la cita requiere un servicio presencial, un horario confirmado no autoriza el desplazamiento; exija la aceptación escrita del alcance, la orden de compra correspondiente y la autorización operativa aparte de Zion.",
+                    "fr": "Si ce rendez-vous nécessite une intervention sur site, un créneau confirmé ne vaut pas autorisation de déplacement ; exigez l’accord écrit sur le périmètre, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion.",
+                    "de": "Wenn der Termin einen Vor-Ort-Service erfordert, ist eine bestätigte Uhrzeit keine Einsatzfreigabe; verlangen Sie die schriftliche Bestätigung des Leistungsumfangs, die passende Bestellung und die separate operative Freigabe von Zion.",
+                }
+                field_labels = {
+                    "en": "Review the on-site service handoff requirements",
+                    "pt-BR": "Confira os requisitos de repasse do atendimento presencial",
+                    "es": "Revise los requisitos de traspaso del servicio presencial",
+                    "fr": "Consulter les conditions de transmission de l’intervention sur site",
+                    "de": "Voraussetzungen für die Übergabe des Vor-Ort-Service prüfen",
+                }
+                self.assertIn(f'<p>{field_conditions[lang]} <a href="{service}#review-handoff" '
+                              f'hreflang="{lang}" data-voice-appointment-field-handoff>{field_labels[lang]}</a>.</p>',
+                              sample)
                 self.assertEqual(case.find("form") + case.find("input") + case.find("button"), [])
+                service_page = Page((ROOT / service).read_text(encoding="utf-8"))
+                self.assertEqual(service_page.find("html")[0]["lang"], lang)
+                self.assertEqual([attrs for attrs in service_page.find("section")
+                                  if attrs.get("id") == "review-handoff"],
+                                 [{"class": "section", "id": "review-handoff", "tabindex": "-1",
+                                   "aria-labelledby": "review-handoff-title"}])
                 self.assertIn("assets/preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict", source)
                 support_page = Page((ROOT / support).read_text(encoding="utf-8"))
                 self.assertEqual(support_page.find("html")[0]["lang"], lang)
