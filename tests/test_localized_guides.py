@@ -1814,6 +1814,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h.get('id') for h in target.find('h2')].count('pedido-titulo'), 1)
         self.assertEqual(len(labels), len(guides.LOCALES))
 
+    def test_asset_return_unreadable_label_does_not_establish_identity(self):
+        guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        notes = {
+            'en': "In a separate fictional return, the label is unreadable. Record the observed serial as unavailable, not the expected number from the return order. A matching model or packaging label does not establish device identity. Keep the device out of available stock until the authorized reviewer verifies device-specific evidence through the approved procedure and records the stock release.",
+            'pt': "Em outra devolução fictícia, a etiqueta está ilegível. Registre o número de série observado como indisponível, sem copiar o número esperado da ordem de devolução. Um modelo correspondente ou a etiqueta da embalagem não comprovam a identidade do equipamento. Mantenha o equipamento fora do estoque disponível até que o responsável autorizado verifique a evidência específica do equipamento pelo procedimento aprovado e registre a liberação para o estoque.",
+            'es': "En otra devolución ficticia, la etiqueta es ilegible. Registra el número de serie observado como no disponible, sin copiar el número previsto de la orden de devolución. Un modelo coincidente o la etiqueta del embalaje no prueban la identidad del equipo. Mantén el equipo fuera del inventario disponible hasta que la persona autorizada verifique la evidencia específica del equipo mediante el procedimiento aprobado y registre su liberación para el inventario.",
+            'fr': "Dans un autre retour fictif, l’étiquette est illisible. Indiquez que le numéro de série observé est indisponible, sans recopier le numéro attendu de l’ordre de retour. Un modèle identique ou une étiquette d’emballage ne prouve pas l’identité de l’appareil. Maintenez l’appareil hors du stock disponible jusqu’à ce que la personne habilitée vérifie les éléments probants propres à l’appareil selon la procédure approuvée et consigne sa remise en stock.",
+            'de': "Bei einer anderen fiktiven Rückgabe ist das Etikett unleserlich. Erfassen Sie die beobachtete Seriennummer als nicht verfügbar, statt die erwartete Nummer aus dem Rückgabeauftrag zu übernehmen. Ein übereinstimmendes Modell oder ein Verpackungsetikett belegt nicht die Geräteidentität. Halten Sie das Gerät vom verfügbaren Bestand getrennt, bis die befugte Person den gerätespezifischen Nachweis gemäß dem genehmigten Verfahren geprüft und die Bestandsfreigabe dokumentiert hat.",
+        }
+        self.assertEqual(set(notes), set(guides.LOCALES))
+        for locale, note in notes.items():
+            with self.subTest(locale=locale):
+                verify = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'verify-return')
+                self.assertTrue(verify['intro'].endswith(' ' + note))
+                rendered = guides.render(guide, locale, self.models)
+                published = (ROOT / guides.local_path(guide, locale)).read_text(encoding='utf-8')
+                self.assertEqual(rendered, published)
+                section = published.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(section.count(guides.esc(note)), 1)
+                self.assertIn(f'<p class="section-intro">{guides.esc(verify["intro"])}</p><table', section)
+                self.assertEqual(len(verify['table']['rows']), 3)
+                self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
+                self.assertEqual(len(Page(section).find('a')), 6)
+
+
     def test_asset_return_links_to_the_local_completion_template_and_signed_correction(self):
         model = next(g for g in self.models if g['id'] == 'asset-return-verification')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
