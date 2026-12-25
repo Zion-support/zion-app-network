@@ -55,7 +55,7 @@
     'service-intake': ['field-resources'],
     'client-review': ['spare-readiness', 'execution-evidence'],
     'people-planning': ['energy-water'],
-    'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation'],
+    'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation', 'po-site-mismatch-example'],
     'request-to-completion': ['starting-point', 'tray-fit', 'return-intake'],
     'representative-test': ['partial-verification', 'departure-example-title'],
     'sample-handoff': [

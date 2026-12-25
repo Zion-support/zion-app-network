@@ -3342,13 +3342,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a.get('data-field-guide-fragment') for a in rendered.find('nav')
                                   if 'data-field-guide-fragment' in a], ['review-handoff'])
                 self.assertIn({'defer': None,
-                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-rescheduled'},
+                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-po-site'},
                               rendered.find('script'))
                 sections = [a for a in rendered.find('section') if a.get('id') in
                             {'define-request', 'prepare-quote', 'rescheduled-installation', 'review-handoff'}]
                 self.assertEqual([a.get('id') for a in sections],
                                  ['define-request', 'prepare-quote', 'rescheduled-installation', 'review-handoff'])
                 self.assertTrue(all(a.get('tabindex') == '-1' for a in sections))
+                self.assertEqual([a.get('tabindex') for a in rendered.find('article')
+                                  if a.get('id') == 'po-site-mismatch-example'], ['-1'])
 
 
     def test_field_documentation_reconciles_one_test_across_two_local_dates(self):
@@ -6472,7 +6474,7 @@ class LocalizedGuideTests(unittest.TestCase):
                         'real-estate': ('property-resources', 'property-resources'),
                         'q4-showcase': ('property', 'q4-showcase-sections'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
-                        'service-request': ('review-handoff', 'service-request-rescheduled'),
+                        'service-request': ('review-handoff', 'service-request-po-site'),
                         'field-service': ('service-intake', 'field-service-decisions'),
                         'legal-ops': ('documents', 'legal-review-sections'),
                         'form-builder-planning': ('request-to-completion', 'form-builder-starting-point'),
