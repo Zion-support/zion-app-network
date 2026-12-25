@@ -1159,7 +1159,9 @@ class StartHereBrowserTests(unittest.TestCase):
                 resources = page.locator("main h2 + ul").nth(1).get_by_role("link")
                 expect(resources).to_have_count(10)
                 expect(resources.nth(7)).to_have_attribute("href", root + entry)
-                expect(resources.nth(9)).to_have_attribute("href", ORIGIN + "/")
+                site = ORIGIN + "/" + ("" if locale == "en" else f"{locale[:2]}/")
+                expect(resources.nth(9)).to_have_attribute("href", site)
+                expect(resources.nth(9)).to_have_attribute("hreflang", locale)
                 for index, path in (*enumerate(guides), (8, hub)):
                     with self.subTest(width=width, locale=locale, resource=path or "app hub"):
                         link = resources.nth(index)
