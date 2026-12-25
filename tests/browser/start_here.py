@@ -2204,6 +2204,53 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(first).to_be_focused()
                     expect(first).to_have_value("120")
 
+    def test_stock_availability_card_opens_local_purchase_lot_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=equipment-cases-2", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            collection_suffix = "-pt" if lang == "pt-BR" else suffix
+            showcase = f"app-network-batch99-oct08{collection_suffix}.html"
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for name in (showcase, equipment):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + showcase + "#stock-availability-card").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    card = page.locator("#stock-availability-card")
+                    expect(card).to_be_focused()
+                    expect(card.locator("h3")).to_be_in_viewport()
+                    links = card.get_by_role("link")
+                    expect(links).to_have_count(5)
+                    expect(links.nth(0)).to_have_attribute("href", "https://ziontechgroup.com/stockout-predictor/")
+                    expect(links.nth(1)).to_have_attribute("href", "https://github.com/Zion-support/stockout-predictor")
+                    expect(links.nth(2)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#verify-return")
+                    expect(links.nth(3)).to_have_attribute("data-usable-stock-calculator", "")
+                    expect(links.nth(3)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"app-network-batch73-oct03{collection_suffix}.html#calculator")
+                    purchase = links.nth(4)
+                    expect(purchase).to_have_attribute("data-stock-purchase-lot", "")
+                    expect(purchase).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-purchase-lot")
+                    expect(purchase).to_have_attribute("hreflang", lang)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(purchase).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-purchase-lot")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#equipment-purchase-lot")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_stock_availability_card_opens_the_local_calculator_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -2235,7 +2282,10 @@ class StartHereBrowserTests(unittest.TestCase):
                     card = page.locator("#stock-availability-card")
                     expect(card).to_be_focused()
                     links = card.get_by_role("link")
-                    expect(links).to_have_count(4)
+                    expect(links).to_have_count(5)
+                    expect(links.nth(4)).to_have_attribute("data-stock-purchase-lot", "")
+                    expect(links.nth(4)).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-purchase-lot")
+                    expect(links.nth(4)).to_have_attribute("hreflang", lang)
                     for index in range(4):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
