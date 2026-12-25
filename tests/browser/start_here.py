@@ -12275,6 +12275,51 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         expect(page.locator("h1")).to_contain_text(label)
 
+    def test_merged_release_showcase_navigation_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/network-merged-release-2026-showcase{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            site = ORIGIN + f"/{code}/"
+            discovery = site + "discovery/"
+            for url, file in ((root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    actions = page.locator("header a")
+                    expect(actions).to_have_count(3)
+                    for i, target in enumerate((discovery, root + home, site)):
+                        expect(actions.nth(i)).to_have_attribute("href", target)
+                        expect(actions.nth(i)).to_have_attribute("hreflang", lang)
+                    main_discovery = page.locator("main a.btn.green")
+                    expect(main_discovery).to_have_count(1)
+                    expect(main_discovery).to_have_attribute("href", discovery)
+                    expect(main_discovery).to_have_attribute("hreflang", lang)
+                    main_home = page.locator('main a[href="' + site + '"]')
+                    expect(main_home).to_have_count(1)
+                    expect(main_home).to_have_attribute("hreflang", lang)
+                    # Native keyboard order; do not activate institutional or questionnaire links.
+                    actions.nth(0).press("Tab")
+                    expect(actions.nth(1)).to_be_focused()
+                    expect(actions.nth(1)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(actions.nth(2)).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(actions.nth(1)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_october_showcase_home_and_hub_links_keep_the_visitor_language(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
