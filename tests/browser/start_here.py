@@ -8533,6 +8533,38 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator(form_anchor)).to_be_focused()
                     expect(page.locator(form_anchor).get_by_role("heading", level=2)).to_be_in_viewport()
 
+    def test_form_builder_approved_scope_opens_the_local_written_change_template_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            form = f"form-builder-planning-guide{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for name in (form, handoff):
+                page.route(root + name, lambda route, *, path=ROOT / name:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(width=width, locale=locale):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + form + "#request-to-completion").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#request-to-completion")
+                    expect(section).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(section.locator('a[href$="/ai-form-builder/"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(section.locator('a[href$="#define-request"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    change = section.locator('a[href$="#scope-change-message"]')
+                    expect(change).to_have_attribute("href", GUIDE_ROOT + handoff + "#scope-change-message")
+                    expect(change).to_have_attribute("hreflang", locale)
+                    expect(change).to_be_focused()
+                    expect(change).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#scope-change-message")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#scope-change-message")).to_be_focused()
+
     def test_form_builder_language_switch_keeps_the_exact_example(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
