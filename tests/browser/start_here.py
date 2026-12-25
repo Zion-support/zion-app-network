@@ -10200,14 +10200,27 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#rollback-example")).to_contain_text("DEMO-27")
 
     def test_consolidation_and_vertical_suites_discovery_keeps_the_visitor_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
         page = self.page
         root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
         families = ("network-consolidation-2026-showcase", "network-vertical-suites-2026-showcase")
         for stem in families:
             for lang in LOCALES:
                 code = lang[:2]
                 suffix = "" if code == "en" else f"-{code}"
                 guide = f"app/{stem}{suffix}.html"
+                directory = f"directory-{code}.html"
+                destination = root + directory + "#more-guides"
+                metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+                html = template.render(page=metadata, site=site)
+                page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                    body=body, content_type="text/html; charset=utf-8"))
                 page.route(root + guide, lambda route, *, name=guide: route.fulfill(
                     path=ROOT / name, content_type="text/html; charset=utf-8"))
                 for width, height in ((390, 640), (1366, 768)):
@@ -10229,7 +10242,10 @@ class StartHereBrowserTests(unittest.TestCase):
                         copilot = page.locator('a[href="https://ziontechgroup.com/e-discovery-copilot/"]')
                         expect(copilot).to_have_count(1 if stem == families[1] else 0)
                         # Check the conversion link's keyboard order without opening the questionnaire.
-                        previous = page.locator(f'footer a[href="{root}"]')
+                        previous = page.locator(f'footer a[href="{GUIDE_ROOT}{directory}#more-guides"]')
+                        expect(previous).to_have_count(1)
+                        expect(previous).to_have_attribute("href", destination.removeprefix(ORIGIN))
+                        expect(previous).to_have_attribute("hreflang", lang)
                         previous.focus()
                         expect(previous).to_be_focused()
                         page.keyboard.press("Tab")
@@ -10238,6 +10254,13 @@ class StartHereBrowserTests(unittest.TestCase):
                         page.keyboard.press("Shift+Tab")
                         expect(previous).to_be_focused()
                         expect(page).to_have_url(root + guide)
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(destination)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        section = page.locator("#more-guides")
+                        expect(section).to_be_focused()
+                        expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                        expect(section.locator(f'a[href="{GUIDE_ROOT}{guide}"]')).to_have_count(1)
 
     def test_platform_operations_returns_to_the_local_directory_from_the_footer(self):
         import json

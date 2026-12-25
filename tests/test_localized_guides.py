@@ -508,6 +508,17 @@ class LocalizedGuideTests(unittest.TestCase):
                     copilot = [a for a in page.find("a") if "/e-discovery-copilot/" in a.get("href", "")]
                     self.assertEqual(copilot, [{"href": "https://ziontechgroup.com/e-discovery-copilot/"}]
                                      if stem == families[1] else [])
+                    directory = f"/zion-app-network/directory-{code}.html#more-guides"
+                    foot = Page(footer)
+                    self.assertEqual([a for a in foot.find("a") if "directory-" in a.get("href", "")],
+                                     [{"href": directory, "hreflang": lang}])
+                    self.assertFalse(any(a.get("href") == "https://ziontechgroup.com/zion-app-network/"
+                                         for a in foot.find("a")))
+                    self.assertIn({"href": "https://ziontechgroup.com/zion-app-network/"}, Page(nav).find("a"))
+                    self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                    groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                    entries = [link["href"][code] for group in groups for link in group["links"]]
+                    self.assertEqual(entries.count(f"/zion-app-network/app/{stem}{suffix}.html"), 1)
 
     def test_platform_operations_showcase_discovery_keeps_the_visitor_language(self):
         stem = "network-ops-platform-2026-showcase"
