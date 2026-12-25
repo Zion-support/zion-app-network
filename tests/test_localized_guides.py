@@ -985,11 +985,38 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(source.count(expected), 1)
                 calculator_file = f'app-network-batch73-oct03{showcase_suffix}.html'
                 calculator_href = f'/zion-app-network/{calculator_file}#calculator'
-                self.assertEqual(Page(cards[0]).find('a')[-2:], [
+                equipment_file = f'equipment-lifecycle-decision-guide-2026{guide_suffix}.html'
+                purchase_href = f'/zion-app-network/{equipment_file}#equipment-purchase-lot'
+                self.assertEqual(Page(cards[0]).find('a')[-3:], [
                     {'href': expected, 'hreflang': lang},
                     {'href': calculator_href, 'hreflang': lang, 'data-usable-stock-calculator': None},
+                    {'href': purchase_href, 'hreflang': lang, 'data-stock-purchase-lot': None},
                 ])
                 self.assertEqual(source.count(calculator_href), 1)
+                self.assertEqual(source.count(purchase_href), 1)
+                purchase_conditions = {
+                    "en": "Supplier-advertised stock and confirmed future deliveries are not usable stock on site. Verify the matching quantity and expected arrival separately; do not purchase or dispatch without written client acceptance, the matching purchase order and Zion’s separate operational release.",
+                    "pt-BR": "Estoque anunciado pelo fornecedor e entregas futuras confirmadas não são estoque utilizável no local. Confira separadamente a quantidade compatível e a previsão de chegada; não compre nem mobilize sem o aceite escrito do cliente, a ordem de compra correspondente e a liberação operacional separada da Zion.",
+                    "es": "Las existencias anunciadas por el proveedor y las entregas futuras confirmadas no son inventario utilizable en el sitio. Comprueba por separado la cantidad compatible y la llegada prevista; no compres ni movilices sin la aceptación escrita del cliente, la orden de compra correspondiente y la autorización operativa independiente de Zion.",
+                    "fr": "Le stock annoncé par le fournisseur et les livraisons futures confirmées ne constituent pas du stock utilisable sur site. Vérifiez séparément la quantité compatible et la date d’arrivée prévue ; ne procédez à aucun achat ni déplacement sans l’accord écrit du client, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion.",
+                    "de": "Vom Lieferanten angegebener Bestand und bestätigte künftige Lieferungen sind kein einsatzbereiter Bestand vor Ort. Prüfen Sie die passende Stückzahl und die voraussichtliche Ankunft getrennt; bestellen Sie nichts und entsenden Sie niemanden ohne schriftliche Kundenfreigabe, passende Bestellung und gesonderte operative Freigabe von Zion.",
+                }
+                purchase_labels = {
+                    "en": "Review the fictional partial-batch confirmation",
+                    "pt-BR": "Veja a confirmação parcial de um lote fictício",
+                    "es": "Consulta la confirmación parcial de un lote ficticio",
+                    "fr": "Voir la confirmation partielle d’un lot fictif",
+                    "de": "Die fiktive Teilbestätigung einer Charge ansehen",
+                }
+                self.assertIn(f'<p>{purchase_conditions[lang]} <a href="{purchase_href}" '
+                              f'hreflang="{lang}" data-stock-purchase-lot>{purchase_labels[lang]}</a>.</p>',
+                              cards[0])
+                equipment = Page((ROOT / equipment_file).read_text(encoding='utf-8'))
+                self.assertEqual(equipment.find('html')[0]['lang'], lang)
+                self.assertEqual([attrs for attrs in equipment.find('section')
+                                  if attrs.get('id') == 'equipment-purchase-lot'],
+                                 [{'class': 'panel', 'id': 'equipment-purchase-lot', 'tabindex': '-1',
+                                   'aria-labelledby': 'equipment-purchase-lot-title'}])
                 calculator = Page((ROOT / calculator_file).read_text(encoding='utf-8'))
                 self.assertEqual(calculator.find('html')[0]['lang'], lang)
                 self.assertEqual([a.get('tabindex') for a in calculator.find('section')
