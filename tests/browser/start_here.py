@@ -10522,6 +10522,46 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
                     expect(section.locator(entry)).to_have_count(1)
 
+    def test_people_process_trust_showcase_discovery_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        stem = "network-people-process-trust-2026-showcase"
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/{stem}{suffix}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    discovery_url = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                    nav_discovery = page.locator('nav.top a[href*="/discovery/"]')
+                    primary_discovery = page.locator('main a.cta[href*="/discovery/"]')
+                    expect(page.locator('a[href*="/discovery/"]')).to_have_count(2)
+                    expect(page.locator('footer a[href*="/discovery/"]')).to_have_count(0)
+                    for action, previous in (
+                        (nav_discovery, page.locator(f'nav.top a[href="{root}"]')),
+                        (primary_discovery, page.locator(f'main a[href="{ORIGIN}/"]')),
+                    ):
+                        expect(action).to_have_count(1)
+                        expect(action).to_have_attribute("href", discovery_url)
+                        expect(action).to_have_attribute("hreflang", lang)
+                        expect(previous).to_have_count(1)
+                        previous.focus()
+                        expect(previous).to_be_focused()
+                        page.keyboard.press("Tab")
+                        expect(action).to_be_focused()
+                        expect(action).to_be_in_viewport()
+                        page.keyboard.press("Shift+Tab")
+                        expect(previous).to_be_focused()
+                    # Do not open or submit the external questionnaire.
+                    expect(page).to_have_url(root + guide)
+
     def test_platform_operations_returns_to_the_local_directory_from_the_footer(self):
         import json
         from liquid import Environment
