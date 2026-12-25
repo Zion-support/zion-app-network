@@ -351,6 +351,38 @@ class LocalizedGuideTests(unittest.TestCase):
                                root + f"app/network-restored-a-e-2026-showcase{suffix}.html"):
                     self.assertEqual([a for a in main.find("a") if a.get("href") == target], [{"href": target}])
 
+    def test_restored_a_e_showcase_navigation_keeps_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-restored-a-e-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text()
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                root = "https://ziontechgroup.com/zion-app-network/"
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = root + ("" if code == "en" else home_file)
+                site = "https://ziontechgroup.com/" + ("" if code == "en" else f"{code}/")
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                self.assertEqual(nav.find("a")[:3], [
+                    {"href": site, "hreflang": lang},
+                    {"href": hub, "hreflang": lang},
+                    {"href": discovery, "hreflang": lang},
+                ])
+                main = Page(source.split("<main>", 1)[1].split("</main>", 1)[0])
+                self.assertEqual([a for a in main.find("a") if a.get("class") == "cta"],
+                                 [{"class": "cta", "href": discovery, "hreflang": lang}])
+                self.assertEqual(Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0]).find("a"), [
+                    {"href": hub, "hreflang": lang},
+                    {"href": "mailto:commercial@ziontechgroup.com"},
+                ])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                incoming = Page((ROOT / "app" / f"network-merged-release-2026-showcase{suffix}.html").read_text())
+                self.assertEqual([a for a in incoming.find("a") if a.get("href") == root + "app/" + name],
+                                 [{"href": root + "app/" + name}])
+
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
