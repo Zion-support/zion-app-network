@@ -10319,6 +10319,70 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
                         expect(section.locator(f'a[href="{GUIDE_ROOT}{guide}"]')).to_have_count(1)
 
+    def test_master_directory_conversion_and_return_links_keep_the_visitor_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/network-master-directory-2026{suffix}.html"
+            directory = f"directory-{code}.html"
+            destination = root + directory + "#more-guides"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(destination).status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    discovery = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                    header = page.locator('nav.top a[href*="/discovery/"]')
+                    primary = page.locator('main a.cta[href*="/discovery/"]')
+                    footer_discovery = page.locator('footer a[href*="/discovery/"]')
+                    expect(page.locator('a[href*="/discovery/"]')).to_have_count(3)
+                    for action in (header, primary, footer_discovery):
+                        expect(action).to_have_count(1)
+                        expect(action).to_have_attribute("href", discovery)
+                        expect(action).to_have_attribute("hreflang", lang)
+                    back = page.locator(f'footer a[href="{GUIDE_ROOT}{directory}#more-guides"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("href", destination.removeprefix(ORIGIN))
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.locator("footer").get_by_role("link", name="GitHub hub", exact=True).press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    # Inspect keyboard order without opening Discovery.
+                    page.keyboard.press("Tab")
+                    expect(footer_discovery).to_be_focused()
+                    expect(footer_discovery).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(destination)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#more-guides")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(section.locator(entry)).to_have_count(1)
+
     def test_platform_operations_returns_to_the_local_directory_from_the_footer(self):
         import json
         from liquid import Environment
