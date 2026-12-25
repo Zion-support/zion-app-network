@@ -321,6 +321,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
                 self.assertEqual([a.get("hreflang") for a in main.find("a") if a.get("href") == discovery], [lang])
 
+    def test_merged_release_showcase_navigation_keeps_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-merged-release-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text()
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                root = "https://ziontechgroup.com/zion-app-network/"
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = root + ("" if code == "en" else home_file)
+                site = f"https://ziontechgroup.com/{code}/"
+                discovery = site + "discovery/"
+                header = Page(source.split("<header>", 1)[1].split("</header>", 1)[0])
+                self.assertEqual(header.find("a"), [
+                    {"class": "btn green", "href": discovery, "hreflang": lang},
+                    {"class": "btn alt", "href": hub, "hreflang": lang},
+                    {"class": "btn", "href": site, "hreflang": lang},
+                ])
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "btn green"],
+                                 [{"class": "btn green", "href": discovery, "hreflang": lang}] * 2)
+                main = Page(source.split('<main class="wrap">', 1)[1].split("</main>", 1)[0])
+                self.assertEqual([a for a in main.find("a") if a.get("href") in
+                                  ("https://ziontechgroup.com/", site)], [{"href": site, "hreflang": lang}])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                for target in (root + f"directory-{code}.html",
+                               root + f"app/network-restored-a-e-2026-showcase{suffix}.html"):
+                    self.assertEqual([a for a in main.find("a") if a.get("href") == target], [{"href": target}])
+
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         locales = {"en": "", "pt-BR": "-pt", "es": "-es", "fr": "-fr", "de": "-de"}
