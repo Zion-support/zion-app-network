@@ -8794,7 +8794,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(guide + "#practice")
                     section = page.locator("#practice")
                     expect(section).to_be_focused()
-                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(section.locator("#practice-title")).to_be_in_viewport()
                     code = locale[:2]
                     expected = [f"{GUIDE_ROOT}practice/field-{code}.html#batch67-sept27"]
                     if locale == "pt-BR":
