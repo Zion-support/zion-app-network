@@ -567,8 +567,23 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(link).to_have_attribute("href", path)
                     expect(link).to_have_attribute("hreflang", locale)
                     expect(page.locator(f'a[href="{path}"]')).to_have_count(1)
-                    section.locator('a[href$="#pilot-acceptance-example"]').press("Tab")
-                    expect(link).to_be_focused()
+                    try:
+                        expect(section).to_be_focused()
+                        section.locator('a[href$="#pilot-acceptance-example"]').press("Tab")
+                        expect(link).to_be_focused()
+                    except AssertionError:
+                        try:
+                            print("Pilot focus diagnostic:", page.evaluate("""() => ({
+                                fragment: location.hash,
+                                tag: document.activeElement?.tagName,
+                                id: document.activeElement?.id,
+                                href: document.activeElement?.getAttribute('href'),
+                                documentFocused: document.hasFocus(),
+                                scrollY: window.scrollY
+                            })"""))
+                        except Exception:
+                            print("Pilot focus diagnostic unavailable")
+                        raise
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(calculator)
