@@ -954,6 +954,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(expected[lang], notice)
                 self.assertNotRegex(html, r"(?i)48[- ]?(?:hours?|horas?|heures?|stunden)")
                 self.assertNotIn("40%", html)
+                institution = "https://ziontechgroup.com" if lang == "en" else f"https://ziontechgroup.com/{lang[:2]}/"
+                self.assertEqual([a for a in page.find("a") if a.get("href") == institution],
+                                 [{"href": institution, "hreflang": lang}] * 2)
+                if lang != "en":
+                    self.assertFalse(any(a.get("href") == "https://ziontechgroup.com"
+                                         for a in page.find("a")))
+                label = {
+                    "en": "Zion homepage",
+                    "pt-BR": "Página inicial da Zion",
+                    "es": "Página de inicio de Zion",
+                    "fr": "Page d’accueil de Zion",
+                    "de": "Zion-Startseite",
+                }[lang]
+                self.assertIn(f' href="{institution}" hreflang="{lang}">← {label}</a>', html)
+                self.assertIn(f' href="{institution}" hreflang="{lang}">{label}</a>', html)
 
     def test_field_voice_locales_switch_and_link_to_the_handoff_example(self):
         base = "https://ziontechgroup.com/zion-app-network/"
