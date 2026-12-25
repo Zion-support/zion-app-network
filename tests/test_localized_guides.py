@@ -671,6 +671,25 @@ class LocalizedGuideTests(unittest.TestCase):
                     entries = [link["href"][code] for group in groups for link in group["links"]]
                     self.assertEqual(entries.count(f"/zion-app-network/app/{stem}{suffix}.html"), 1)
 
+    def test_people_process_trust_showcase_discovery_keeps_the_visitor_language(self):
+        stem = "network-people-process-trust-2026-showcase"
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / "app" / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                url = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                expected = {"href": url, "hreflang": lang}
+                self.assertEqual([a for a in page.find("a") if "/discovery/" in a.get("href", "")],
+                                 [expected, {"class": "cta", **expected}])
+                nav = source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0]
+                main = source.split("<main", 1)[1].split("</main>", 1)[0]
+                footer = source.split("<footer>", 1)[1].split("</footer>", 1)[0]
+                for section, links in ((nav, [expected]), (main, [{"class": "cta", **expected}]), (footer, [])):
+                    self.assertEqual([a for a in Page(section).find("a") if "/discovery/" in a.get("href", "")], links)
+
     def test_platform_operations_showcase_discovery_keeps_the_visitor_language(self):
         stem = "network-ops-platform-2026-showcase"
         for lang in ("en", "pt-BR", "es", "fr", "de"):
