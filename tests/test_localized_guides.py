@@ -615,6 +615,52 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": f"{stem}{suffix}.html#customer-case-acceptance-title",
                                    "hreflang": tag, "data-customer-acceptance-return": None}])
 
+    def test_customer_success_missing_visit_report_opens_local_written_evidence_request(self):
+        translations = {
+            "en": ("Fictional example: visit recorded, report outstanding",
+                       "The attendance record confirms that a visit took place, but the agreed signed report has not arrived and no other technical evidence is available. Record attendance as confirmed; leave the documentation, technical verification and customer acceptance pending. Request the missing report in writing, assigning an owner and a time for the next update. Attendance alone does not close the case. If a return visit or purchase is required, obtain written customer acceptance of the scope, the matching purchase order and Zion’s separate operational release before proceeding.",
+                       "Open the written request for missing evidence"),
+            "pt-BR": ("Exemplo fictício: visita registrada, relatório pendente",
+                       "O registro de presença confirma que houve uma visita, mas o relatório assinado acordado ainda não chegou e não há outra evidência técnica disponível. Registre a presença como confirmada; mantenha a documentação, a verificação técnica e o aceite do cliente pendentes. Solicite por escrito o relatório que falta, definindo responsável e horário da próxima atualização. A presença por si só não encerra o chamado. Se for necessário retorno ao local ou compra, obtenha o aceite escrito do escopo pelo cliente, a ordem de compra correspondente e a liberação operacional separada da Zion antes de prosseguir.",
+                       "Abra o modelo de solicitação escrita de evidências faltantes"),
+            "es": ("Ejemplo ficticio: visita registrada, informe pendiente",
+                       "El registro de asistencia confirma que se realizó una visita, pero el informe firmado acordado todavía no ha llegado y no hay otras evidencias técnicas disponibles. Registra la asistencia como confirmada; deja pendientes la documentación, la verificación técnica y la aceptación del cliente. Solicita por escrito el informe que falta, asignando una persona responsable y una hora para la próxima actualización. La asistencia por sí sola no cierra el caso. Si hace falta otra visita o una compra, obtén la aceptación escrita del alcance por el cliente, la orden de compra correspondiente y la autorización operativa independiente de Zion antes de proceder.",
+                       "Abre el modelo escrito para solicitar las evidencias que faltan"),
+            "fr": ("Exemple fictif : visite consignée, rapport en attente",
+                       "Le relevé de présence confirme qu’une visite a eu lieu, mais le rapport signé convenu n’est pas encore arrivé et aucune autre preuve technique n’est disponible. Consignez la présence comme confirmée ; laissez la documentation, la vérification technique et l’acceptation du client en attente. Demandez par écrit le rapport manquant, en désignant un responsable et l’heure de la prochaine mise à jour. La présence seule ne clôt pas le dossier. Si une nouvelle intervention sur site ou un achat est nécessaire, obtenez l’accord écrit du client sur le périmètre, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion avant de poursuivre.",
+                       "Ouvrir le modèle écrit de demande de preuves manquantes"),
+            "de": ("Fiktives Beispiel: Einsatz dokumentiert, Bericht ausstehend",
+                       "Der Anwesenheitsnachweis bestätigt, dass ein Vor-Ort-Einsatz stattgefunden hat, doch der vereinbarte unterzeichnete Bericht steht noch aus und weitere technische Nachweise fehlen. Erfassen Sie die Anwesenheit als bestätigt; lassen Sie Dokumentation, technische Prüfung und Kundenabnahme offen. Fordern Sie den fehlenden Bericht schriftlich an und benennen Sie eine verantwortliche Person sowie den Zeitpunkt der nächsten Rückmeldung. Die Anwesenheit allein schließt den Vorgang nicht ab. Ist ein weiterer Einsatz oder Kauf erforderlich, holen Sie zuvor die schriftliche Kundenzusage zum Leistungsumfang, die passende Bestellung und die separate operative Freigabe von Zion ein.",
+                       "Musternachfrage für fehlende Nachweise öffnen"),
+        }
+        suffixes = {"en": ("", ""), "pt-BR": ("-pt", "-pt-br"), "es": ("-es", "-es"),
+                    "fr": ("-fr", "-fr"), "de": ("-de", "-de")}
+        marker = '<section class="card" aria-labelledby="customer-documentation-pending-title">'
+        for lang, (suffix, field_suffix) in suffixes.items():
+            with self.subTest(locale=lang):
+                source = (ROOT / f"app-network-customer-success-suite-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                self.assertEqual(source.count(marker), 1)
+                self.assertEqual(source.count('id="customer-documentation-pending-title"'), 1)
+                section = source.split(marker, 1)[1].split("</section>", 1)[0]
+                title, description, label = translations[lang]
+                target = f"field-documentation-readiness{field_suffix}.html"
+                href = f"/zion-app-network/{target}#pedido-titulo"
+                self.assertEqual(section, f'<h2 id="customer-documentation-pending-title" tabindex="-1">{title}</h2>'
+                                 f'<p>{description}</p><p><a href="{href}" hreflang="{lang}" '
+                                 f'data-customer-missing-evidence>{label}</a></p>')
+                card = Page(section)
+                self.assertEqual(card.find("h2"), [{"id": "customer-documentation-pending-title", "tabindex": "-1"}])
+                self.assertEqual(card.find("a"), [{"href": href, "hreflang": lang, "data-customer-missing-evidence": None}])
+                self.assertEqual(card.find("form") + card.find("input") + card.find("button"), [])
+                self.assertEqual(source.count(href), 1)
+                self.assertEqual(source.count('data-customer-acceptance-guide'), 1)
+                destination = Page((ROOT / target).read_text(encoding="utf-8"))
+                self.assertEqual(destination.find("html")[0]["lang"], lang)
+                self.assertEqual([h for h in destination.find("h2") if h.get("id") == "pedido-titulo"],
+                                 [{"id": "pedido-titulo", "tabindex": "-1"}])
+
     def test_discovery_first_test_card_opens_a_same_language_readiness_case(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):

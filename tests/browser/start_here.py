@@ -2835,6 +2835,45 @@ class StartHereBrowserTests(unittest.TestCase):
                 link.press("Enter")
                 expect(page).to_have_url(target + "#task-example")
 
+    def test_customer_success_missing_visit_report_opens_local_request_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=field-photo-example", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            success_suffix = "-pt" if lang == "pt-BR" else suffix
+            source = f"app-network-customer-success-suite-2026{success_suffix}.html"
+            destination = f"field-documentation-readiness{suffix}.html"
+            for name in (source, destination):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source + "#customer-documentation-pending-title").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    heading = page.locator("#customer-documentation-pending-title")
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    card = page.locator('section[aria-labelledby="customer-documentation-pending-title"]')
+                    link = card.get_by_role("link")
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("data-customer-missing-evidence", "")
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#pedido-titulo")
+                    expect(link).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + destination + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_customer_acceptance_returns_to_the_local_success_section_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
