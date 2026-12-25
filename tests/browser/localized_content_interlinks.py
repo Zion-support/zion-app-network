@@ -164,20 +164,62 @@ class LocalizedContentBrowserTests(unittest.TestCase):
         section = page.locator(anchor)
         section.focus()
         links = section.locator("a[href]")
-        # Verify each preceding native link in DOM order; no fixed count.
-        # Fails if the target is skipped or focus escapes before reaching it.
-        for index in range(links.count()):
-            page.keyboard.press("Tab")
-            expect(links.nth(index)).to_be_focused()
-            if target.evaluate("el => document.activeElement === el"):
-                break
-        else:
-            self.fail("Target not reached using native keyboard navigation")
-        expect(target).to_be_focused()
-        expect(target).to_be_visible()
-        self.assertTrue(target.evaluate("el => el.matches(':focus-visible')"))
-        self.assertEqual(target.evaluate("el => getComputedStyle(el).outlineStyle"), "solid")
-        self.assertGreaterEqual(float(target.evaluate("el => parseFloat(getComputedStyle(el).outlineWidth)")), 3)
+        # Diagnostics only for the recurring EN 390px Batch77 focus case.
+        trace = [] if (anchor == "#reliability" and
+                       page.url == ORIGIN + PREFIX + "app-network-batch77-oct04.html#reliability" and
+                       page.viewport_size == {"width": 390, "height": 640}) else None
+
+        def record(phase, index):
+            if trace is None or len(trace) >= 32:
+                return
+            try:
+                trace.append(page.evaluate("""({anchor, phase, index}) => {
+                    const section = document.querySelector(anchor);
+                    const expected = index === null ? section :
+                        section?.querySelectorAll("a[href]")[index];
+                    const active = document.activeElement;
+                    const describe = node => node instanceof Element ? {
+                        tag: node.tagName, id: node.id || null,
+                        href: node.getAttribute("href"),
+                        focus: node.matches(":focus"),
+                        focusVisible: node.matches(":focus-visible"),
+                        outline: getComputedStyle(node).outlineStyle
+                    } : null;
+                    return {
+                        phase, index, expected: describe(expected),
+                        active: describe(active), expectedIsActive: expected === active,
+                        documentFocus: document.hasFocus(),
+                        visibility: document.visibilityState, ready: document.readyState,
+                        scroll: [window.scrollX, window.scrollY]
+                    };
+                }""", {"anchor": anchor, "phase": phase, "index": index}))
+            except Exception as exc:
+                # Observational collection must never replace the original assertion.
+                trace.append({"phase": phase, "index": index, "error": type(exc).__name__})
+
+        index = None
+        record("section_focused", index)
+        try:
+            # Verify each preceding native link in DOM order; no fixed count.
+            # Fails if the target is skipped or focus escapes before reaching it.
+            for index in range(links.count()):
+                page.keyboard.press("Tab")
+                record("after_tab", index)
+                expect(links.nth(index)).to_be_focused()
+                if target.evaluate("el => document.activeElement === el"):
+                    break
+            else:
+                self.fail("Target not reached using native keyboard navigation")
+            expect(target).to_be_focused()
+            expect(target).to_be_visible()
+            self.assertTrue(target.evaluate("el => el.matches(':focus-visible')"))
+            self.assertEqual(target.evaluate("el => getComputedStyle(el).outlineStyle"), "solid")
+            self.assertGreaterEqual(float(target.evaluate("el => parseFloat(getComputedStyle(el).outlineWidth)")), 3)
+        except AssertionError:
+            if trace is not None:
+                record("assertion_failed", index)
+                print("BATCH77_TAB_DIAGNOSTIC", repr(trace), flush=True)
+            raise
 
     def test_legal_hr_approved_version_interlink(self):
         for lang, (suffix, hr_suffix, _, label, *_rest) in CASES.items():
