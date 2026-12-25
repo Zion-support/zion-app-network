@@ -1225,6 +1225,29 @@ class LocalizedGuideTests(unittest.TestCase):
                                    'hreflang': lang, 'data-guide-section-return': None}])
                 self.assertEqual(output, (ROOT / guide_file).read_text())
 
+    def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-batch99-oct08{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                panel = Page(source.split('<div class="disc">', 1)[1].split("</div>", 1)[0])
+                self.assertEqual([a for a in panel.find("a") if a.get("class") == "cta"], [
+                    {"class": "cta", "href": discovery, "hreflang": lang},
+                    {"class": "cta", "href": hub, "hreflang": lang, "style": "background:#0f172a"},
+                ])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                entries = [link["href"][code] for group in groups for link in group["links"]]
+                self.assertEqual(entries.count(f"/zion-app-network/{name}"), 1)
+
     def test_all_maintained_families_have_complete_distinct_translations(self):
         self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','calculator-planning','green-education','infrastructure','industry-planning','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification','form-builder-planning','mining-planning', 'storage-maintenance'})
         for model in self.models:

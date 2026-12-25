@@ -2330,6 +2330,63 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(first).to_be_focused()
                     expect(first).to_have_value("120")
 
+    def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-batch99-oct08{suffix}.html"
+            directory = f"directory-{code}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for url, file in ((root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    actions = page.locator(".disc a.cta")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab follows the first CTA without opening the questionnaire.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_stock_availability_card_opens_local_purchase_lot_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
