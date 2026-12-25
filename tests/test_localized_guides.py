@@ -508,6 +508,18 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": f"/zion-app-network/{guide_path}", "hreflang": tag,
                                    "data-finops-pilot-guide": None}])
                 self.assertEqual(Page((ROOT / guide_path).read_text()).find("html")[0]["lang"], tag)
+                home = "https://ziontechgroup.com" if tag == "en" else f"https://ziontechgroup.com/{tag[:2]}/"
+                self.assertEqual([a for a in page.find("a") if a.get("href") == home],
+                                 [{"href": home, "hreflang": tag}] * 2)
+                if tag != "en":
+                    self.assertFalse(any(a.get("href") == "https://ziontechgroup.com"
+                                         for a in page.find("a")))
+                if tag == "de":
+                    source = (ROOT / f"{stem}{suffix}.html").read_text()
+                    self.assertIn("Kostenlose Entdeckung — immer online", source)
+                    self.assertIn(">Kostenlose Entdeckung starten</a>", source)
+                    self.assertNotIn("Kostenloser Entdeckung", source)
+                    self.assertNotIn("Kostenlosen Entdeckung", source)
 
     def test_finops_pilot_header_and_footer_link_to_apps_in_the_same_language(self):
         locales = {"en": ("", "/apps/"), "pt-BR": (".pt-br", "/pt/apps/"),
