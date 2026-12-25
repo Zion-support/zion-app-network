@@ -879,6 +879,28 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"class": "cta alt", "href": hub_url, "hreflang": tag},
                 ])
                 self.assertEqual(Page((ROOT / hub_file).read_text()).find("html"), [{"lang": tag}])
+                home = "https://ziontechgroup.com" if tag == "en" else f"https://ziontechgroup.com/{directory}/"
+                self.assertEqual([a for a in page.find("a") if a.get("href") == home],
+                                 [{"href": home, "hreflang": tag}] * 2)
+                if tag != "en":
+                    self.assertFalse(any(a.get("href") == "https://ziontechgroup.com"
+                                         for a in page.find("a")))
+                docs = "https://github.com/Zion-support/zion-app-network/blob/main/"
+                doc_urls = [docs + "SPOTLIGHT-multilingual-localization-2026.md",
+                            docs + "APPS_INDEX-BATCH124-LOCALE.md"]
+                self.assertEqual([a for a in page.find("a") if a.get("href") in doc_urls],
+                                 [{"href": href, "hreflang": "en"} for href in doc_urls])
+                home_label, concept, collection, footer = {
+                    "en": ("Zion homepage", "Concept notes (English)", "Collection notes (English)", "Part of the Zion AI App Network"),
+                    "pt-BR": ("Página inicial da Zion", "Notas do conceito (em inglês)", "Notas da coleção (em inglês)", "Parte da rede de aplicativos de IA da Zion"),
+                    "es": ("Página de inicio de Zion", "Notas del concepto (en inglés)", "Notas de la colección (en inglés)", "Parte de la red de aplicaciones de IA de Zion"),
+                    "fr": ("Page d’accueil de Zion", "Notes du concept (en anglais)", "Notes de la collection (en anglais)", "Fait partie du réseau d’applications IA de Zion"),
+                    "de": ("Zion-Startseite", "Konzeptnotizen (Englisch)", "Sammlungsnotizen (Englisch)", "Teil des KI-App-Netzwerks von Zion"),
+                }[tag]
+                self.assertIn(f">← {home_label}</a>", html)
+                self.assertIn(f">{home_label}</a> · {footer}</footer>", html)
+                self.assertIn(f' href="{doc_urls[0]}" hreflang="en">{concept}</a>', html)
+                self.assertIn(f' href="{doc_urls[1]}" hreflang="en">{collection}</a>', html)
 
 
     def test_operations_diagnostics_link_locales_and_measurable_pilot_stop_rule(self):
