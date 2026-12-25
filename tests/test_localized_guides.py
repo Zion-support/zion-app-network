@@ -902,6 +902,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertTrue(any("data-campaign-concept" in p for p in page.find("p")))
                 self.assertFalse(page.find("form"))
 
+    def test_power_nameplate_evidence_links_to_the_local_part_quote_example(self):
+        for suffix, lang in (("", "en"), ("-pt-br", "pt-BR"), ("-es", "es"), ("-fr", "fr"), ("-de", "de")):
+            with self.subTest(locale=lang):
+                source = (ROOT / f"power-service-readiness{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html"), [{"lang": lang}])
+                self.assertIn({"id": "nameplate-evidence", "tabindex": "-1"}, page.find("h3"))
+                section = source.split('id="nameplate-evidence"', 1)[1].split("</section>", 1)[0]
+                target_name = f"field-quote-readiness-2026{suffix}.html"
+                link = {"data-nameplate-quote-example": None,
+                        "href": f"/zion-app-network/{target_name}#quote-part-identification-example",
+                        "hreflang": lang}
+                self.assertEqual([a for a in Page(section).find("a") if "data-nameplate-quote-example" in a], [link])
+                self.assertEqual([a for a in page.find("a") if "data-nameplate-quote-example" in a], [link])
+                target = Page((ROOT / target_name).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html"), [{"lang": lang}])
+                self.assertEqual([a.get("tabindex") for a in target.find("section")
+                                  if a.get("id") == "quote-part-identification-example"], ["-1"])
+                self.assertFalse(page.find("form"))
+                self.assertFalse(page.find("script"))
+
     def test_governance_showcases_bind_language_navigation_and_canonical_to_real_files(self):
         import gen_html
         expected = {lang: url for lang, url in gen_html.LANGS}
