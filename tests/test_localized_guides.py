@@ -2177,6 +2177,43 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a.get('tabindex') for a in evidence_page.find('section')
                                   if a.get('id') == 'incident-evidence'], ['-1'])
 
+    def test_fictional_pos_dual_barcode_quantity_example_keeps_evidence_separate(self):
+        locales = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
+        for lang, suffix in locales.items():
+            with self.subTest(locale=lang):
+                name = f"field-service-completion-pack-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                self.assertEqual([tag for tag in page.find("section") if tag.get("id") == "pos-dual-barcode-test"], [
+                    {"class": "card", "id": "pos-dual-barcode-test", "tabindex": "-1",
+                     "aria-labelledby": "pos-dual-barcode-test-title"},
+                ])
+                scanner = source.split('id="scanner-incident-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(len(Page(scanner).find("a")), 2)
+                adjacent = source.split('id="scanner-incident-handoff"', 1)[1].split("</section>", 1)[1]
+                forward = adjacent.split('<section class="card" id="pos-dual-barcode-test"', 1)[0]
+                self.assertEqual(Page(forward).find("a"), [
+                    {"data-pos-dual-barcode-forward": None, "href": "#pos-dual-barcode-test", "hreflang": lang},
+                ])
+                example = source.split('id="pos-dual-barcode-test"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(Page(example).find("li"), [
+                    {"data-expected-quantity-delta": str(value)} for value in (1, 1, 1, 2)
+                ])
+                self.assertEqual(re.findall(r"<strong>\+([12])</strong>", example), ["1", "1", "1", "2"])
+                self.assertEqual(sum("data-pos-test-evidence" in tag for tag in Page(example).find("p")), 1)
+                self.assertEqual(sum("data-pos-test-boundary" in tag for tag in Page(example).find("p")), 1)
+                self.assertIn("GTIN", example)
+                self.assertIn("2027", example)
+                self.assertIn("WMS", example)
+                self.assertEqual(Page(example).find("a"), [
+                    {"href": "https://ref.gs1.org/guidelines/2d-in-retail/1.2.0/", "hreflang": "en"},
+                    {"href": "#scanner-incident-handoff", "hreflang": lang},
+                    {"href": "#report", "hreflang": lang},
+                ])
+                self.assertEqual(len([tag for tag in page.find("section") if tag.get("id") == "report"]), 1)
+                self.assertIn("#pos-dual-barcode-test:focus{outline:3px solid #fef08a;", source)
+
     def test_asset_return_records_expected_and_observed_serials_separately(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
         labels = set()
