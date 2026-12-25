@@ -385,6 +385,54 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": f"/zion-app-network/app-network-operations-evidence-checklist-2026{'-pt-br' if tag == 'pt-BR' else suffix}.html#acceptance-pending-example",
                                    "hreflang": tag, "data-customer-acceptance-guide": None}])
 
+    def test_customer_success_triage_summary_and_workflow_preserve_human_review(self):
+        cases = (
+            ("app-network-customer-success-suite-2026.html", "en",
+             "A coordinated suite of AI tools for support teams: triage tickets, draft support answers, build a knowledge base, prevent escalations, and close the feedback loop.",
+             "A read-only guide supports human review of tickets. Other AI tools for support teams help draft support answers, build a knowledge base, prevent escalations, and close the feedback loop.",
+             "🚦 Ticket Triage AI — read-only guide",
+             "When a customer contacts you, Ticket Triage AI routes the ticket. Support Copilot AI drafts the response while the Knowledge Base Gen suggests relevant articles. If the conversation shows signs of frustration, the CS Escalation Radar flags it for human review. The Feedback Loop AI captures the outcome and transforms it into a knowledge article or product improvement idea.",
+             "Illustrative workflow, not a connected automation: when a customer contacts you, consult the read-only Ticket Triage AI guide to record the impact and missing evidence and name a reviewer. A person decides how to classify, route or escalate the ticket. Evaluate Support Copilot AI and Knowledge Base Gen separately for response drafts and relevant articles, CS Escalation Radar for human review of escalation risk, and Feedback Loop AI for reviewing outcomes and improvement ideas. Verify each resource before relying on it; do not assume automatic transfer of ticket data."),
+            ("app-network-customer-success-suite-2026-pt.html", "pt-BR",
+             "Uma suite coordenada de ferramentas de IA para equipes de suporte: triagem de tickets, rascunho de respostas de suporte, criação de base de conhecimento, prevenção de escalas e fechamento do loop de feedback.",
+             "Um guia de leitura orienta a revisão humana de chamados. Outras ferramentas de IA para equipes de suporte apoiam rascunho de respostas de suporte, criação de base de conhecimento, prevenção de escalas e fechamento do loop de feedback.",
+             "🚦 Triagem de Tickets IA — guia de leitura",
+             "Quando um cliente entra em contato, o Ticket Triage AI encaminha o ticket. O Support Copilot AI rascunha a resposta enquanto o Knowledge Base Gen sugere artigos relevantes. Se a conversa mostrar sinais de frustração, o CS Escalation Radar o sinaliza para revisão humana. O Feedback Loop AI captura o resultado e o transforma em um artigo de conhecimento ou melhoria de produto.",
+             "Fluxo ilustrativo, não uma automação integrada: quando um cliente entra em contato, consulte o guia de leitura Ticket Triage AI para registrar o impacto e as evidências pendentes e indicar quem deve revisar. Uma pessoa decide como classificar, encaminhar ou escalar o chamado. Avalie separadamente Support Copilot AI e Knowledge Base Gen para rascunhos de respostas e artigos relevantes, CS Escalation Radar para revisão humana do risco de escalada e Feedback Loop AI para revisar resultados e ideias de melhoria. Verifique cada recurso antes de utilizá-lo; não presuma transferência automática de dados dos chamados."),
+            ("app-network-customer-success-suite-2026-es.html", "es",
+             "Una suite coordinada de herramientas de IA para equipos de soporte: clasificación de tickets, borradores de respuestas de soporte, creación de base de conocimiento, prevención de escaladas y cierre del bucle de retroalimentación.",
+             "Una guía de consulta orienta la revisión humana de incidencias. Otras herramientas de IA para equipos de soporte abarcan borradores de respuestas de soporte, creación de base de conocimiento, prevención de escaladas y cierre del bucle de retroalimentación.",
+             "🚦 Clasificación de Tickets IA — guía de consulta",
+             "Cuando un cliente entra en contacto, Ticket Triage AI enruta el ticket. Support Copilot AI redacta la respuesta mientras Knowledge Base Gen sugiere artículos relevantes. Si la conversación muestra señales de frustración, CS Escalation Radar lo señala para revisión humana. Feedback Loop AI captura el resultado y lo transforma en un artículo de conocimiento o mejora de producto.",
+             "Flujo ilustrativo, no una automatización integrada: cuando un cliente entra en contacto, consulte la guía de consulta Ticket Triage AI para registrar el impacto y las pruebas pendientes y asignar a una persona responsable. Una persona decide cómo clasificar, derivar o escalar la incidencia. Evalúe por separado Support Copilot AI y Knowledge Base Gen para borradores de respuestas y artículos pertinentes, CS Escalation Radar para la revisión humana del riesgo de escalamiento y Feedback Loop AI para revisar resultados e ideas de mejora. Verifique cada recurso antes de utilizarlo; no presuponga la transferencia automática de datos de incidencias."),
+            ("app-network-customer-success-suite-2026-fr.html", "fr",
+             "Une suite coordonnée d'outils IA pour les équipes de support : tri des tickets, rédaction de réponses, création de base de connaissances, prévention des escalades et fermeture de la boucle de rétroaction.",
+             "Un guide de consultation aide à la revue humaine des demandes. D'autres outils IA pour les équipes de support couvrent la rédaction de réponses, création de base de connaissances, prévention des escalades et fermeture de la boucle de rétroaction.",
+             "🚦 Tri des Tickets IA — guide de consultation",
+             "Lorsqu'un client entre en contact, le tri des tickets (Ticket Triage AI) oriente le ticket. Support Copilot IA rédige la réponse, tandis que Knowledge Base Gen suggère des articles pertinents. Si la conversation montre des signes de frustration, le CS Escalation Radar le signale pour une révision humaine. La boucle de rétroaction (Feedback Loop AI) capture le résultat et le transforme en article de connaissance ou amélioration de produit.",
+             "Flux de travail illustratif, et non une automatisation intégrée : lorsqu’un client entre en contact, consultez le guide Ticket Triage AI pour noter l’impact et les preuves manquantes et désigner une personne pour la revue. Une personne décide comment classer, acheminer ou escalader la demande. Évaluez séparément Support Copilot AI et Knowledge Base Gen pour les brouillons de réponse et les articles pertinents, CS Escalation Radar pour la revue humaine du risque d’escalade, et Feedback Loop AI pour examiner les résultats et pistes d’amélioration. Vérifiez chaque ressource avant de vous y fier ; ne présumez aucun transfert automatique des données des demandes."),
+            ("app-network-customer-success-suite-2026-de.html", "de",
+             "Eine koordinierte Suite KI-Tools für Support-Teams: Ticket-Triage, Support-Antworten entwerfen, Wissensdatenbank erstellen, Eskalationsrisiken erkennen und Feedback-Schleifen schließen.",
+             "Ein Leitfaden zur menschlichen Ersteinstufung von Tickets dient nur der Information. Weitere KI-Tools für Support-Teams: Support-Antworten entwerfen, Wissensdatenbank erstellen, Eskalationsrisiken erkennen und Feedback-Schleifen schließen.",
+             "🚦 Ticket-Triage KI — Leitfaden zur Ersteinstufung",
+             "Wenn ein Kunde Kontakt aufnimmt, leitet Ticket-Triage KI das Ticket weiter. Support-Copilot KI entwirft die Antwort, während Knowledge Base Gen relevante Artikel vorschlägt. Zeigt die Unterhaltung Anzeichen von Frustration, weist CS-Eskalationsradar zur menschlichen Überprüfung. Feedback-Schleife KI erfasst das Ergebnis und wandelt es in ein Wissensartikel oder Produktverbesserung um.",
+             "Beispielhafter Arbeitsablauf, keine integrierte Automatisierung: Wenn ein Kunde Kontakt aufnimmt, nutzen Sie den Leitfaden Ticket Triage AI, um Auswirkungen und fehlende Nachweise zu erfassen und die zuständige Person für die Prüfung zu benennen. Ein Mensch entscheidet, wie das Ticket klassifiziert, weitergeleitet oder eskaliert wird. Bewerten Sie Support Copilot AI und Knowledge Base Gen separat für Antwortentwürfe und relevante Artikel, CS Escalation Radar für die menschliche Prüfung von Eskalationsrisiken und Feedback Loop AI für die Auswertung von Ergebnissen und Verbesserungsideen. Prüfen Sie jede Ressource, bevor Sie sich darauf verlassen; setzen Sie keine automatische Übertragung von Ticketdaten voraus."),
+        )
+        for filename, locale, obsolete_summary, summary, heading, obsolete_flow, flow in cases:
+            with self.subTest(locale=locale):
+                source = (ROOT / filename).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], locale)
+                self.assertEqual([m.get("content") for m in page.find("meta") if m.get("name") == "description"],
+                                 [summary])
+                self.assertEqual([m.get("content") for m in page.find("meta") if m.get("property") == "og:description"],
+                                 [summary])
+                self.assertIn(f"<p>{summary}</p>", source.split("<header>", 1)[1].split("</header>", 1)[0])
+                self.assertNotIn(obsolete_summary, source)
+                self.assertIn(f"<h3>{heading}</h3>", source)
+                self.assertIn(f"<p>{flow}</p>", source)
+                self.assertNotIn(obsolete_flow, source)
+
     def test_customer_success_links_to_local_pending_acceptance_evidence(self):
         base = "https://ziontechgroup.com/zion-app-network/"
         stem = "app-network-customer-success-suite-2026"
