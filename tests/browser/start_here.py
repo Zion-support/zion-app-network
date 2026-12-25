@@ -8767,6 +8767,48 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(scope).to_be_focused()
 
+    def test_service_request_contents_focus_the_local_practice_section(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    filename = f"datacenter-service-request-guide-2026{suffix}.html"
+                    guide = root + filename
+                    page.route(guide, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(guide + "#main").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#main")).to_be_focused()
+                    toc = page.locator(".guide-contents a")
+                    expect(toc).to_have_count(5)
+                    for index, fragment in enumerate(
+                        ("define-request", "prepare-quote", "rescheduled-installation",
+                         "review-handoff", "practice")
+                    ):
+                        expect(toc.nth(index)).to_have_attribute("href", "#" + fragment)
+                        page.keyboard.press("Tab")
+                        expect(toc.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(guide + "#practice")
+                    section = page.locator("#practice")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    code = locale[:2]
+                    expected = [f"{GUIDE_ROOT}practice/field-{code}.html#batch67-sept27"]
+                    if locale == "pt-BR":
+                        expected.insert(0, "/pt/guias/preparar-chamado-de-campo/#modelo")
+                    links = section.locator("a")
+                    expect(links).to_have_count(len(expected))
+                    for index, href in enumerate(expected):
+                        expect(links.nth(index)).to_have_attribute("href", href)
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                        expect(links.nth(index)).to_be_in_viewport()
+
+
     def test_form_builder_contents_focus_the_local_worked_examples(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

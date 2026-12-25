@@ -204,7 +204,7 @@ def render(guide, locale, guides):
         return f'<li><h3>{esc(step["title"])}</h3><p>{esc(step["body"])}</p>{action}</li>'
 
     steps = ''.join(render_step(step) for step in c['steps'])
-    practice_focus = ' tabindex="-1"' if guide['id'] == 'form-builder-planning' else ''
+    practice_focus = ' tabindex="-1"' if guide['id'] in {'form-builder-planning', 'service-request'} else ''
     # A staged family can link outward without rewriting every existing guide.
     related_ids = set(guide.get('relatedGuideIds', []))
     related = ''.join(link(route(g,locale),g['locales'][locale]['title']) for g in guides if g['id'] != guide['id'] and (g.get('showInRelatedGuides', True) or g['id'] in related_ids))

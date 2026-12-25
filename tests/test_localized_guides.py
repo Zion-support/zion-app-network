@@ -1190,6 +1190,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('href="#client-review"', html)
 
 
+    def test_service_request_contents_focus_the_local_practice_section(self):
+        guide = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                expected = [{'href': f'/zion-app-network/practice/field-{locale}.html#batch67-sept27',
+                             'hreflang': lang}]
+                if locale == 'pt':
+                    expected.insert(0, {'href': '/pt/guias/preparar-chamado-de-campo/#modelo',
+                                        'hreflang': lang})
+                rendered = guides.render(guide, locale, self.models)
+                committed = (ROOT / guides.local_path(guide, locale)).read_text(encoding='utf-8')
+                self.assertEqual(rendered, committed)
+                page = Page(committed)
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                contents = committed.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(contents).find('a')],
+                                 ['#define-request', '#prepare-quote', '#rescheduled-installation',
+                                  '#review-handoff', '#practice'])
+                self.assertEqual([s for s in page.find('section') if s.get('id') == 'practice'],
+                                 [{'class': 'section', 'id': 'practice', 'tabindex': '-1',
+                                   'aria-labelledby': 'practice-title'}])
+                practice = committed.split('id="practice"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(practice).find('a'), expected)
+
+
     def test_service_request_handoff_keeps_revised_quote_pending(self):
         guide = next(model for model in self.models if model["id"] == "service-request")
         for locale in guides.LOCALES:
