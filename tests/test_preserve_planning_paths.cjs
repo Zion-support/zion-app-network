@@ -146,7 +146,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isStorage = family === 'storage-maintenance-briefing-2026';
       const isGovTech = family === 'app-network-batch79-oct05';
       const isLegal = family === 'app-network-batch80-oct05';
-      const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-decisions'
+      const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-workflow'
         : isMining ? 'preserve-field-guide-fragments-v2.js?v=mining-sample-coverage'
         : isPeopleEnergy ? 'preserve-field-guide-fragments-v2.js?v=people-energy-baseline'
         : isRealEstate ? 'preserve-field-guide-fragments-v2.js?v=property-resources'
@@ -168,7 +168,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
       assert.equal(helpers.length, 1);
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
-      const sections = isFieldService ? ['service-intake', 'field-resources']
+      const sections = isFieldService ? ['service-intake', 'field-resources', 'service-workflow']
         : isMining ? ['sample-coverage']
         : isPeopleEnergy ? ['people-planning', 'energy-water']
         : isRealEstate ? ['property-resources']
@@ -228,7 +228,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.deepEqual(getHrefs(), anchored);
       handlers.get('pageshow')();
       assert.deepEqual(getHrefs(), anchored);
-      for (const hash of ['', '#main', unknown, '#' + section + '-extra', '#x%20y']) {
+      for (const hash of ['', '#main', unknown, '#' + section + '-extra', '#x%20y',
+        ...(isFieldService ? ['#service-workflow-extra', '#%73ervice-workflow'] : [])]) {
         window.location.hash = hash;
         handlers.get('hashchange')();
         assert.deepEqual(getHrefs(), original);
@@ -259,7 +260,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isGreenEducation ? 'pilot-decision'
           : isCalculatorPlanning ? 'more-planning'
           : isDatacenter ? 'po-site-mismatch-example' : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
-        const missingSections = isVoice ? [missing, ...sections.slice(1)]
+        const missingSections = isFieldService ? [missing, 'service-workflow']
+          : isVoice ? [missing, ...sections.slice(1)]
           : isFieldDoc ? [missing, 'timestamp-reconciliation-example']
           : section === 'sample-handoff' ? [missing, 'replacement-serial-mismatch', 'rented-equipment-site-change']
           : isStorage ? [missing, 'execution-evidence']

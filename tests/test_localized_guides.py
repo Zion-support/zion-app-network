@@ -7050,7 +7050,7 @@ class LocalizedGuideTests(unittest.TestCase):
                         'q4-showcase': ('property', 'q4-showcase-sections'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
                         'service-request': ('review-handoff', 'service-request-po-site'),
-                        'field-service': ('service-intake', 'field-service-decisions'),
+                        'field-service': ('service-intake', 'field-service-workflow'),
                         'legal-ops': ('documents', 'legal-review-sections'),
                         'form-builder-planning': ('request-to-completion', 'form-builder-starting-point'),
                     }[model['id']]

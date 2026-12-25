@@ -2029,11 +2029,70 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(lane)).to_be_focused()
                 expect(page.locator(lane + "-title")).to_be_in_viewport()
 
+    def test_field_service_workflow_language_switch_preserves_report_context(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=field-service-workflow", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        guides = {lang: f"app/network-field-service-showcase{suffix}.html"
+                  for lang, (suffix, _) in LOCALES.items()}
+        for name in guides.values():
+            page.route(root + name, lambda route, *, name=name:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+        languages = list(guides)
+        for width in (390, 1366):
+            page.set_viewport_size({"width": width, "height": 720})
+            for index, (lang, source) in enumerate(guides.items()):
+                with self.subTest(width=width, lang=lang):
+                    next_lang = languages[(index + 1) % len(languages)]
+                    target = guides[next_lang]
+                    fragment = "#service-workflow"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source + fragment).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(fragment)).to_be_focused()
+                    for code, path in guides.items():
+                        expect(page.locator(f'nav.languages a[hreflang="{code}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + path + fragment)
+                    switcher = page.locator(f'nav.languages a[hreflang="{next_lang}"]')
+                    preceding = page.locator("nav.languages a, .guide-contents a, #service-intake a").all()
+                    for previous in reversed(preceding):
+                        page.keyboard.press("Shift+Tab")
+                        expect(previous).to_be_focused()
+                        if switcher.evaluate("el => el === document.activeElement"):
+                            break
+                    expect(switcher).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + target + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", next_lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + target)
+                    section = page.locator(fragment)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#service-workflow-title")).to_be_in_viewport()
+                    next_suffix = LOCALES[next_lang][0]
+                    expected = (
+                        root + f"app-network-operations-evidence-checklist-2026{next_suffix}.html",
+                        root + f"field-visit-handoff-2026{next_suffix}.html#checklist-title",
+                        GUIDE_ROOT + f"field-visit-handoff-2026{next_suffix}.html#replacement-serial-mismatch",
+                        root + f"field-service-completion-pack-2026{next_suffix}.html#report",
+                    )
+                    links = section.locator("a")
+                    expect(links).to_have_count(9)
+                    for link_index, href in enumerate(expected):
+                        link = links.nth(link_index)
+                        expect(link).to_have_attribute("href", href)
+                        expect(link).to_have_attribute("hreflang", next_lang)
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    expect(links.nth(3)).to_be_in_viewport()
+
+
     def test_field_service_language_switch_preserves_intake_and_six_decisions(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=field-service-decisions", lambda route:
+        page.route(root + helper + "?v=field-service-workflow", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         guides = {lang: f"app/network-field-service-showcase{suffix}.html"
                   for lang, (suffix, _) in LOCALES.items()}

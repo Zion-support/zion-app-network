@@ -52,7 +52,7 @@
     documents: ['review-status'],
     'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example', 'photo-restriction'],
     'controlled-change': ['incident-evidence'],
-    'service-intake': ['field-resources'],
+    'service-intake': ['field-resources', 'service-workflow'],
     'client-review': ['spare-readiness', 'execution-evidence'],
     'people-planning': ['energy-water'],
     'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation', 'po-site-mismatch-example'],
