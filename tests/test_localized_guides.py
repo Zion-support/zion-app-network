@@ -280,6 +280,41 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['href'] for a in page.find('a') if a.get('class') == 'cta green'],
                                  [f'https://ziontechgroup.com/{code}/discovery/'])
 
+    def test_sales_leadgen_field_request_opens_local_service_intake_before_triage(self):
+        spec = importlib.util.spec_from_file_location('leadgen', ROOT / 'gen_leadgen.py')
+        leadgen = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(leadgen)
+        for code in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-' + code
+                lang = 'pt-BR' if code == 'pt' else code
+                field_suffix = '-pt-br' if code == 'pt' else suffix
+                source = (ROOT / f'app-network-sales-leadgen-2026{suffix}.html').read_text(encoding='utf-8')
+                self.assertEqual(source, leadgen.assemble(code))
+                marker = '<p id="lead-field-request" tabindex="-1">'
+                self.assertEqual(source.count(marker), 1)
+                self.assertLess(source.index(marker), source.index('<section class="card" id="lead-triage-example"'))
+                page = Page(source)
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                self.assertEqual([p for p in page.find('p') if p.get('id') == 'lead-field-request'],
+                                 [{'id': 'lead-field-request', 'tabindex': '-1'}])
+                case = source.split(marker, 1)[1].split('</p>', 1)[0]
+                target = f'datacenter-service-request-guide-2026{field_suffix}.html'
+                href = f'/zion-app-network/{target}#define-request'
+                description, label = leadgen.FIELD_REQUEST[code]
+                self.assertEqual(case, f'{leadgen.escape(description)} <a href="{href}" hreflang="{lang}" '
+                                       f'data-lead-field-request>{leadgen.escape(label)}</a>.')
+                self.assertEqual(Page(case).find('a'),
+                                 [{'href': href, 'hreflang': lang, 'data-lead-field-request': None}])
+                self.assertEqual(Page(case).find('form') + Page(case).find('input'), [])
+                self.assertEqual(source.count(href), 1)
+                destination = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([s for s in destination.find('section') if s.get('id') == 'define-request'],
+                                 [{'class': 'section', 'id': 'define-request', 'tabindex': '-1',
+                                   'aria-labelledby': 'define-request-title'}])
+
+
     def test_sales_outreach_is_a_local_manual_review_guide_without_live_agent_claims(self):
         generator_spec = importlib.util.spec_from_file_location('outreach', ROOT / 'gen_outreach.py')
         outreach = importlib.util.module_from_spec(generator_spec)
