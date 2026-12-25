@@ -863,6 +863,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 discovery_links = [a["href"] for a in page.find("a") if "/discovery/" in a.get("href", "")]
                 self.assertEqual(discovery_links, ["https://ziontechgroup.com" + discovery_path])
                 self.assertNotIn("40%", report.read_text())
+                network = base if lang == "en" else base + f"home{suffix}.html"
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta alt"],
+                                 [{"class": "cta alt", "href": network, "hreflang": lang}])
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta green"],
+                                 [{"class": "cta green", "href": "https://ziontechgroup.com" + discovery_path,
+                                   "hreflang": lang}])
+                approval, delivery = {
+                    "en": ("the matching PO and separate Zion operational release", "does not submit it or guarantee email delivery"),
+                    "pt-BR": ("o PO correspondente e a liberação operacional separada da Zion", "não o envia nem garante a entrega por e-mail"),
+                    "es": ("el PO correspondiente y la autorización operativa independiente de Zion", "no lo envía ni garantiza la entrega por correo electrónico"),
+                    "fr": ("le PO correspondant et l’autorisation opérationnelle distincte de Zion", "ne le soumet pas et ne garantit pas la remise par e-mail"),
+                    "de": ("die passende Bestellnummer (PO) und die separate operative Freigabe von Zion", "sendet ihn nicht ab und garantiert keine E-Mail-Zustellung"),
+                }[lang]
+                self.assertIn(approval, html)
+                self.assertIn(delivery, html)
+                self.assertNotIn("commercial@ziontechgroup.com", html)
+                self.assertFalse(page.find("form"))
 
     def test_governance_showcases_bind_language_navigation_and_canonical_to_real_files(self):
         import gen_html
