@@ -16,98 +16,118 @@ LANGS = [('en', CANON), ('pt-BR', L['pt']), ('es', L['es']), ('fr', L['fr']), ('
 BODY = {
     'en': {
         'langbar': '<nav class="langbar">🌐 <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-de.html">Deutsch</a></nav>',
-        'title': 'Content Intelligence & GEO Agent — AI Visibility & Content Strategy — Zion Tech Group',
-        'description': 'Free Content Intelligence & GEO Agent hub: content-intelligence scanner, GEO visibility monitor across ChatGPT/Google/Claude, competitor benchmarking, and content-gap briefs — the AI visibility layer for EN/PT-BR/ES/FR/DE.',
-        'h1': '🌐 Content Intelligence & GEO Agent',
-        'pitch': 'The AI visibility layer for content strategy and GEO: scan your content vs competitors, monitor brand presence across ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity, and package every finding into a scoped content brief for each of the 5 languages. Feeds the agent marketplace and implementation vault.',
+        'title': "Content Intelligence &amp; GEO Agent — Manual Planning Guide — Zion Tech Group",
+        'description': "A manual guide to reviewing content and AI-answer visibility. App availability is not verified.",
+        'h1': "🌐 Content Intelligence &amp; GEO Agent — Manual Planning Guide",
+        'pitch': "Plan a manual evidence-based review of published content, AI-answer mentions and briefs for human review. App availability is not verified.",
         'cards': [
-            ('🔍 Content-Intelligence Scanner', 'Reviews published content vs competitors: keyword coverage, topic clusters, AI-citation gaps, content gaps.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📡 GEO Visibility Monitor', 'Monitors brand presence and AI citations across ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📊 Competitor Benchmarking', 'Share of voice, brand position, sentiment vs named competitors.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📝 Content-Gap Brief Generator', 'Turns each finding into a scoped, briefed content play with keyword targets, driving/trigger questions, FAQ blocks, comparison scorecards.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🌍 Localization & Geotargeting', 'Adapts briefs to each of the 5 languages (EN/PT-BR/ES/FR/DE).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🔁 Discovery Handoff', 'Content play → agent marketplace (Batch 117) + implementation vault (Batch 121) + vertical trust (Batch 122).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
+            ("Content review", "Compare published topics and keyword coverage using evidence you collect."),
+            ("GEO evidence review", "Record observed AI-answer mentions and citations manually with source, date and uncertainty."),
+            ("Competitor comparison", "Compare documented public examples without claiming comprehensive share of voice."),
+            ("Content brief", "Write a proposed brief with questions, sources and topics for human review."),
+            ("Language and region", "Adapt the brief to the intended language and audience with human review."),
+            ("Discovery next step", "Use the free questionnaire to explore resources; discuss detailed scope separately."),
         ],
-        'discovery_h2': '🧭 Free Discovery — always online, always free',
-        'discovery_p': 'Find what we\'re missing in every language, fix it, and get cited in AI answers across ChatGPT, Google, and Claude — so every city we serve finds us first. Your content-gap + GEO playbook is generated instantly and emailed to you and our commercial team (commercial@ziontechgroup.com).',
+        'group_labels': ["🔍 Content and GEO evidence review", "📝 Brief and next steps"],
+        'app_availability': "Concept only — app availability not verified",
+        'discovery_h2': "🧭 Free Discovery",
+        'discovery_p': "Use this guide to plan a manual review of content and AI-answer visibility. Free Discovery offers up to four suggested resources and lets you request an email summary; delivery, a GEO playbook, and citations or rankings in third-party AI answers are not guaranteed.",
         'discovery_cta1': 'Start Free Discovery',
         'discovery_cta2': 'Browse the App Network',
+        'historical_notes': "Historical concept notes (EN)",
+        'historical_rollup': "Historical batch rollup (EN)",
     },
     'pt': {
         'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-de.html">Deutsch</a></nav>',
-        'title': 'Hub de Inteligência de Conteúdo e Agente GEO — estratégia de conteúdo e visibilidade AI — Zion Tech Group',
-        'description': 'Hub gratuito de Inteligência de Conteúdo e Agente GEO: scanner de inteligência de conteúdo, monitor de visibilidade GEO em ChatGPT/Google/Claude, benchmarking de concorrentes e briefings de gap de conteúdo — a camada de visibilidade AI para EN/PT-BR/ES/FR/DE.',
-        'h1': '🌐 Hub de Inteligência de Conteúdo e Agente GEO',
-        'pitch': 'A camada de visibilidade AI para estratégia de conteúdo e GEO: varra seu conteúdo vs concorrentes, monitore a presença da marca em ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity e embale cada achado em uma briefings de conteúdo para cada um dos 5 idiomas. Alimenta o marketplace de agentes e o vault de implementação.',
+        'title': "Inteligência de Conteúdo e Agente GEO — Guia de planejamento manual — Zion Tech Group",
+        'description': "Guia manual para revisar conteúdo e visibilidade nas respostas de IA. Disponibilidade do app não verificada.",
+        'h1': "🌐 Inteligência de Conteúdo e Agente GEO — Guia de planejamento manual",
+        'pitch': "Planeje uma revisão manual, baseada em evidências, de conteúdo publicado, menções em respostas de IA e briefings para revisão humana. A disponibilidade do app não foi verificada.",
         'cards': [
-            ('🔍 Scanner de Inteligência de Conteúdo', 'Revela o conteúdo publicado vs concorrentes: cobertura de palavras-chave, clusters temáticos, gaps de citação AI, gaps de conteúdo.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📡 Monitor de Visibilidade GEO', 'Monitorea a presença da marca e citações AI em ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📊 Benchmarking de Concorrentes', 'Compartilhamento de voz, posicionamento da marca, tom de voz vs concorrentes nomeados.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📝 Gerador de Briefings de Gap de Conteúdo', 'Transforma cada achado em um play de conteúdo escopo e briefado com alvos de palavras-chave, perguntas-driver/trigger, blocs FAQ, scorecards de comparação.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🌍 Localização & Geotargeting', 'Adapta briefings a cada um dos 5 idiomas (EN/PT-BR/ES/FR/DE).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🔁 Mão de Obra de Descoberta', 'Play de conteúdo → marketplace de agentes (Lote 117) + vault de implementação (Lote 121) + confiança vertical (Lote 122).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
+            ("Revisão de conteúdo", "Compare temas publicados e cobertura de palavras-chave com evidências coletadas."),
+            ("Revisão de evidências GEO", "Registre manualmente menções e citações observadas em respostas de IA, com fonte, data e incerteza."),
+            ("Comparação de concorrentes", "Compare exemplos públicos documentados sem afirmar participação de voz abrangente."),
+            ("Briefing de conteúdo", "Prepare um briefing proposto com perguntas, fontes e temas para revisão humana."),
+            ("Idioma e região", "Adapte o briefing ao idioma e público pretendidos com revisão humana."),
+            ("Próximo passo no Discovery", "Use o questionário gratuito para explorar recursos; discuta o escopo detalhado separadamente."),
         ],
-        'discovery_h2': '🧭 Descoberta Gratuita — sempre online, sempre gratuita',
-        'discovery_p': 'Encontre o que estamos perdendo em cada idioma, corrija e seja citado em respostas AI em ChatGPT, Google e Claude — para que cada cidade que atendemos nos encontre primeiro. Seu playbook de gap de conteúdo + GEO é gerado instantaneamente e enviado por e-mail para você e nossa equipe comercial (commercial@ziontechgroup.com).',
+        'group_labels': ["🔍 Revisão de conteúdo e evidências GEO", "📝 Briefing e próximos passos"],
+        'app_availability': "Apenas conceito — disponibilidade do app não verificada",
+        'discovery_h2': "🧭 Discovery gratuito",
+        'discovery_p': "Use este guia para planejar uma revisão manual do conteúdo e da visibilidade nas respostas de IA. O Discovery gratuito oferece até quatro recursos sugeridos e permite solicitar um resumo por e-mail; a entrega, um plano GEO e citações ou posições em respostas de IA de terceiros não são garantidos.",
         'discovery_cta1': 'Iniciar Descoberta Gratuita',
         'discovery_cta2': 'Navegar pela Rede de Aplicativos',
+        'historical_notes': "Notas históricas do conceito (EN)",
+        'historical_rollup': "Resumo histórico do lote (EN)",
     },
     'es': {
         'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-de.html">Deutsch</a></nav>',
-        'title': 'Inteligencia de Contenido y Agente GEO — visibilidad AI y estrategia de contenido — Zion Tech Group',
-        'description': 'Hub gratuito de Inteligencia de Contenido y Agente GEO: escáner de inteligencia de contenido, monitor de visibilidad GEO en ChatGPT/Google/Claude, benchmarking de concursantes, briefs de gap de contenido — la capa de visibilidad AI para EN/PT-BR/ES/FR/DE.',
-        'h1': '🌐 Inteligencia de Contenido y Agente GEO',
-        'pitch': 'La capa de visibilidad AI para estrategia de contenido y GEO: varra su contenido vs concursos, monitore la presencia de la marca en ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity y empaque cada hallazgo en un briefing de contenido para cada uno de los 5 idiomas. Alimenta el marketplace de agentes y el vault de implementación.',
+        'title': "Inteligencia de Contenido y Agente GEO — Guía de planificación manual — Zion Tech Group",
+        'description': "Guía manual para revisar contenido y visibilidad en respuestas de IA. Disponibilidad de la aplicación sin verificar.",
+        'h1': "🌐 Inteligencia de Contenido y Agente GEO — Guía de planificación manual",
+        'pitch': "Planifique una revisión manual basada en evidencias del contenido publicado, las menciones en respuestas de IA y las propuestas para revisión humana. La disponibilidad de la aplicación no está verificada.",
         'cards': [
-            ('🔍 Escáner de Inteligencia de Contenido', 'Revela el contenido publicado vs concursos: cobertura de palabras clave, clusters temáticos, gaps de cita AI, gaps de contenido.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📡 Monitor de Visibilidad GEO', 'Monitorea la presencia de la marca y citas AI en ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📊 Benchmarking de Concurrentes', 'Voz compartida, posicionamiento de la marca, tono vs concursantes mencionados.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📝 Generador de Briefings de Gap de Contenido', 'Convierte cada hallazgo en un play de contenido con objetivos de palabras clave, preguntas-driver/trigger, bloques FAQ, scorecards de comparación.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🌍 Localización & Geotargeting', 'Adaptar briefings a cada uno de los 5 idiomas (EN/PT-BR/ES/FR/DE).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🔁 Mano de Obra de Descubrimiento', 'Play de contenido → marketplace de agentes (Lote 117) + vault de implementación (Lote 121) + confianza vertical (Lote 122).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
+            ("Revisión de contenido", "Compare temas publicados y cobertura de palabras clave con evidencias recopiladas."),
+            ("Revisión de evidencias GEO", "Registre manualmente menciones y citas observadas en respuestas de IA, con fuente, fecha e incertidumbre."),
+            ("Comparación de competidores", "Compare ejemplos públicos documentados sin afirmar una cuota de voz exhaustiva."),
+            ("Brief de contenido", "Prepare una propuesta con preguntas, fuentes y temas para revisión humana."),
+            ("Idioma y región", "Adapte la propuesta al idioma y público previstos con revisión humana."),
+            ("Siguiente paso en Discovery", "Use el cuestionario gratuito para explorar recursos; trate el alcance detallado por separado."),
         ],
-        'discovery_h2': '🧭 Descubrimiento Gratuito — siempre en línea, siempre gratuito',
-        'discovery_p': 'Encuentre lo que estamos perdiendo en cada idioma, corríjamelo y sea citado en respuestas AI en ChatGPT, Google y Claude — para que cada ciudad que atendemos nos encuentre primero. Su playbook de gap de contenido + GEO se genera instantáneamente y se envía por correo a usted y a nuestro equipo comercial (commercial@ziontechgroup.com).',
+        'group_labels': ["🔍 Revisión de contenido y evidencias GEO", "📝 Propuesta y próximos pasos"],
+        'app_availability': "Solo concepto — disponibilidad de la aplicación sin verificar",
+        'discovery_h2': "🧭 Discovery gratuito",
+        'discovery_p': "Use esta guía para planificar una revisión manual del contenido y de la visibilidad en respuestas de IA. El Discovery gratuito ofrece hasta cuatro recursos sugeridos y permite solicitar un resumen por correo; no garantiza la entrega, un plan GEO ni citas o posiciones en respuestas de IA de terceros.",
         'discovery_cta1': 'Comenzar Descubrimiento Gratuito',
         'discovery_cta2': 'Explorar la Red de Aplicaciones',
+        'historical_notes': "Notas históricas del concepto (EN)",
+        'historical_rollup': "Resumen histórico del lote (EN)",
     },
     'fr': {
         'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-fr.html">Français</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-de.html">Deutsch</a></nav>',
-        'title': 'Intelligence de Contenu et Agent GEO — visibilité IA et stratégie de contenu — Zion Tech Group',
-        'description': 'Hub gratuit de Intelligence de Contenu et Agent GEO : scanner d\'intelligence de contenu, monitor de visibilité GEO sur ChatGPT/Google/Claude, benchmarking de concurrents, briefs de gap de contenu — la couche de visibilité IA pour EN/PT-BR/ES/FR/DE.',
-        'h1': '🌐 Intelligence de Contenu et Agent GEO',
-        'pitch': 'La couche de visibilité IA pour la stratégie de contenu et le GEO : analysez votre contenu vs concurrents, surveillez la présence de la marque sur ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity, et emballer chaque résultat dans un briefing de contenu pour chacune des 5 langues. Alimente le marketplace d\'agents et le vault d\'implémentation.',
+        'title': "Intelligence de Contenu et Agent GEO — Guide de planification manuelle — Zion Tech Group",
+        'description': "Guide manuel pour examiner le contenu et sa visibilité dans les réponses de l’IA. Disponibilité de l’application non vérifiée.",
+        'h1': "🌐 Intelligence de Contenu et Agent GEO — Guide de planification manuelle",
+        'pitch': "Planifiez une analyse manuelle fondée sur des preuves du contenu publié, des mentions dans les réponses de l’IA et des propositions à faire relire. La disponibilité de l’application n’est pas vérifiée.",
         'cards': [
-            ('🔍 Scanner d\'Intelligence de Contenu', 'Analysez le contenu publié vs concurrents : couverture de mots-clés, clusters thématiques, gaps de citation IA, gaps de contenu.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📡 Monitor de Visibilité GEO', 'Surveiller la présence de la marque et les citations IA sur ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📊 Benchmarking des Concurrents', 'Part de voix, positionnement de la marque, ton vs concurrents nommés.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📝 Générateur de Briefings de Gap de Contenu', 'Transforme chaque résultat en une offre de contenu avec cibles de mots-clés, questions-driver/trigger, blocs FAQ, scorecards de comparaison.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🌍 Localisation & Geotargeting', 'Adapter les briefings à chacune des 5 langues (EN/PT-BR/ES/FR/DE).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🔁 Main d\'œuvre de Découverte', 'Play de contenu → marketplace d\'agents (Lot 117) + vault d\'implémentation (Lot 121) + confiance verticale (Lot 122).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
+            ("Analyse de contenu", "Comparez les thèmes publiés et la couverture des mots-clés à partir de preuves recueillies."),
+            ("Analyse des preuves GEO", "Relevez manuellement les mentions et citations observées dans les réponses de l’IA, avec source, date et incertitude."),
+            ("Comparaison des concurrents", "Comparez des exemples publics documentés sans prétendre mesurer toute la part de voix."),
+            ("Brief de contenu", "Préparez une proposition avec questions, sources et thèmes à faire relire."),
+            ("Langue et région", "Adaptez la proposition à la langue et au public visés, avec une relecture humaine."),
+            ("Suite avec Discovery", "Utilisez le questionnaire gratuit pour explorer les ressources ; définissez le périmètre détaillé séparément."),
         ],
-        'discovery_h2': '🧭 Découverte Gratuite — toujours en ligne, toujours gratuite',
-        'discovery_p': 'Trouvez ce que nous manquons dans chaque langue, corrigez-le et soyez cité dans les réponses IA sur ChatGPT, Google et Claude — pour que chaque ville que nous desservons nos trouve en premier. Votre playbook de gap de contenu + GEO est généré instantanément et envoyé par e-mail à vous et à notre équipe commerciale (commercial@ziontechgroup.com).',
+        'group_labels': ["🔍 Analyse du contenu et des preuves GEO", "📝 Brief et prochaines étapes"],
+        'app_availability': "Concept uniquement — disponibilité de l’application non vérifiée",
+        'discovery_h2': "🧭 Discovery gratuit",
+        'discovery_p': "Utilisez ce guide pour planifier une analyse manuelle du contenu et de sa visibilité dans les réponses de l’IA. Le Discovery gratuit propose jusqu’à quatre ressources et permet de demander un récapitulatif par courriel ; ni sa réception, ni un plan GEO, ni les citations ou classements dans les réponses d’IA tierces ne sont garantis.",
         'discovery_cta1': 'Commencer la Découverte Gratuite',
         'discovery_cta2': 'Parcourir le Réseau d\'Applications',
+        'historical_notes': "Notes historiques du concept (EN)",
+        'historical_rollup': "Récapitulatif historique du lot (EN)",
     },
     'de': {
         'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-de.html">Deutsch</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-content-intelligence-geo-agent-2026-fr.html">Français</a></nav>',
-        'title': 'Inhalts-Intelligenz & GEO-Agent — KI-Sichtbarkeit & Inhaltsstrategie — Zion Tech Group',
-        'description': 'Kostenloser Inhalts-Intelligenz & GEO-Agent-HuB: Inhalts-Intelligenz-Scanner, GEO-Sichtbarkeits-Monitor auf ChatGPT/Google/Claude, Wettbewerbs-Benchmarking und Inhalts-Lücken-Briefings — die KI-Sichtbarkeits-Schicht für EN/PT-BR/ES/FR/DE.',
-        'h1': '🌐 Inhalts-Intelligenz & GEO-Agent',
-        'pitch': 'Die KI-Sichtbarkeits-Schicht für Inhaltsstrategie und GEO: scannen Sie Ihren Inhalt im Vergleich zu Wettbewerbern, überwachen Sie die Markenpräsenz auf ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity und verpacken Sie jedes Ergebnis in ein kuratiertes Inhalts-Briefing für jede der 5 Sprachen. Speist den Agentenmarktplatz und den Implementierungshaller.',
+        'title': "Inhalts-Intelligenz &amp; GEO-Agent — Leitfaden zur manuellen Planung — Zion Tech Group",
+        'description': "Manueller Leitfaden zur Prüfung von Inhalten und Sichtbarkeit in KI-Antworten. App-Verfügbarkeit nicht bestätigt.",
+        'h1': "🌐 Inhalts-Intelligenz &amp; GEO-Agent — Leitfaden zur manuellen Planung",
+        'pitch': "Planen Sie eine manuelle, beleggestützte Prüfung veröffentlichter Inhalte, Erwähnungen in KI-Antworten und Briefings zur menschlichen Prüfung. Die App-Verfügbarkeit ist nicht bestätigt.",
         'cards': [
-            ('🔍 Inhalts-Intelligenz-Scanner', 'Überprüfen Sie Ihren veröffentlichten Inhalt im Vergleich zu Wettbewerbern: Stichwortabdeckung, Themen-Cluster, KI-Zitations-Lücken, Inhalts-Lücken.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📡 GEO-Sichtbarkeits-Monitor', 'Überwacht Markenpräsenz und KI-Zitationen auf ChatGPT, Google AI Overviews, Claude, Gemini, Copilot, Perplexity.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📊 Wettbewerbs-Benchmarking', 'Markenpräsenz, Markenposition, Ton vs benannten Wettbewerbern.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('📝 Inhalts-Lücken-Briefing-Generator', 'Verpackt jedes Ergebnis in ein kuratiertes Inhalts-Briefing mit Stichwort-Zielen, driving/trigger-Fragen, FAQ-Blöcken, Vergleichs-Scorecards.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🌍 Lokalisierung & Geotargeting', 'Passt Briefings an jede der 5 Sprachen (EN/PT-BR/ES/FR/DE) an.', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
-            ('🔁 Entdeckungs-Handoff', 'Inhalts-Play → Agenten-Marktplatz (Zahl 117) + Implementierungshaller (Zahl 121) + vertikale Anweisung (Zahl 122).', 'https://ziontechgroup.com/content-intelligence-geo-agent/', 'https://github.com/Zion-support/zion-content-intelligence-geo-agent'),
+            ("Inhaltsprüfung", "Vergleichen Sie veröffentlichte Themen und Stichwortabdeckung anhand gesammelter Belege."),
+            ("GEO-Belegprüfung", "Erfassen Sie beobachtete Nennungen und Zitate in KI-Antworten manuell mit Quelle, Datum und Unsicherheit."),
+            ("Wettbewerbsvergleich", "Vergleichen Sie dokumentierte öffentliche Beispiele, ohne einen umfassenden Share of Voice zu behaupten."),
+            ("Inhaltsbriefing", "Erstellen Sie einen Vorschlag mit Fragen, Quellen und Themen zur menschlichen Prüfung."),
+            ("Sprache und Region", "Passen Sie den Vorschlag mit menschlicher Prüfung an Sprache und Zielgruppe an."),
+            ("Nächster Schritt mit Discovery", "Nutzen Sie den kostenlosen Fragebogen zur Orientierung; besprechen Sie den genauen Umfang separat."),
         ],
-        'discovery_h2': '🧭 Kostenloser Entdeckung — immer online, immer kostenlos',
-        'discovery_p': '-Finden Sie, was wir in jeder Sprache fehlt, reparieren Sie es und werden Sie in KI-Antworten zitiert auf ChatGPT, Google und Claude — damit jede Stadt, die wir bedienen, uns zuerst findet. Ihr Inhalts-Lücken + GEO-Playbook wird augenblicklich generiert und per E-Mail an Sie und unser Vertriebsteam (commercial@ziontechgroup.com) gesendet.',
+        'group_labels': ["🔍 Inhalts- und GEO-Belegprüfung", "📝 Briefing und nächste Schritte"],
+        'app_availability': "Nur Konzept – App-Verfügbarkeit nicht bestätigt",
+        'discovery_h2': "🧭 Kostenloses Discovery",
+        'discovery_p': "Nutzen Sie diesen Leitfaden zur Planung einer manuellen Prüfung von Inhalten und ihrer Sichtbarkeit in KI-Antworten. Das kostenlose Discovery bietet bis zu vier vorgeschlagene Ressourcen und ermöglicht die Anforderung einer Zusammenfassung per E-Mail. Die Zustellung, ein GEO-Plan sowie Zitate oder Platzierungen in KI-Antworten Dritter sind nicht garantiert.",
         'discovery_cta1': 'Kostenlosen Entdeckung starten',
         'discovery_cta2': 'App-Netzwerk durchsuchen',
+        'historical_notes': "Historische Konzeptnotizen (EN)",
+        'historical_rollup': "Historische Chargenübersicht (EN)",
     },
 }
 
@@ -117,7 +137,7 @@ def alternate_links():
         out.append(f'<link rel="alternate" hreflang="{l2}" href="{u}" />')
     return ''.join(out)
 
-CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.card a{color:#2563eb;font-weight:600;text-decoration:none}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#059669;color:#fff}.disc .cta.alt{background:#0f1720;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#64748b}\n"
+CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.app-availability{color:#475569;font-weight:600;font-size:.85rem}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#059669;color:#fff}.disc .cta.alt{background:#0f1720;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#64748b}\n"
 
 def assemble(lang):
     url_map = {'en': CANON, 'pt': L['pt'], 'es': L['es'], 'fr': L['fr'], 'de': L['de']}
@@ -125,16 +145,16 @@ def assemble(lang):
     urls = dict(LANGS); urls['en'] = CANON
     al = alternate_links()
     cards_groups = [g for g in (body['cards'][:3], body['cards'][3:6], body['cards'][6:9]) if g]
-    labels = ['🔍 Content-Intelligence Scanner', '📡 GEO Visibility Monitor', '📊 Competitor Benchmarking', '📝 Content-Gap Brief Generator', '🔁 Discovery Handoff']
+    labels = body['group_labels']
     section_html = ''
     for grp, label in zip(cards_groups, labels):
-        gh = ''.join(f'<div class="card"><h3>{h}</h3><p>{d}</p><a href="{live}">Live app →</a> · <a href="{repo}">Repo</a></div>' for h, d, live, repo in grp)
+        gh = ''.join(f'<div class="card"><h3>{h}</h3><p>{d}</p><span class="app-availability">{body["app_availability"]}</span></div>' for h, d in grp)
         section_html += f'<section><h2>{label}</h2><div class="cards">{gh}</div></section>'
     locale = 'pt-BR' if lang == 'pt' else lang
     discovery = 'https://ziontechgroup.com' + ('/discovery/' if lang == 'pt' else f'/{lang}/discovery/')
     hub = 'https://ziontechgroup.com/zion-app-network/' + ('' if lang == 'en' else f'home-{lang}.html')
     disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="{discovery}" hreflang="{locale}">{body["discovery_cta1"]}</a><a class="cta alt" href="{hub}" hreflang="{locale}">{body["discovery_cta2"]}</a></div>'
-    closing = '<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-content-intelligence-geo-agent-2026.md">Spotlight doc</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH126-GEOAGENT.md">Batch rollup</a></p>'
+    closing = f'<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-content-intelligence-geo-agent-2026.md">{body["historical_notes"]}</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH126-GEOAGENT.md">{body["historical_rollup"]}</a></p>'
     footer = '<footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>'
     t = f'''<!DOCTYPE html>
 <html>
