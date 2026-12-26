@@ -8119,6 +8119,50 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(anchor)).to_be_focused()
                 expect(page.locator(anchor)).to_be_in_viewport()
 
+    def test_pos_quantity_example_language_switch_preserves_the_worked_section(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=completion-departure", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
+        for suffix, _ in LOCALES.values():
+            name = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + name, lambda route, *, path=ROOT / name: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        langs = list(LOCALES)
+        anchor = "#pos-dual-barcode-test"
+        for width, height in ((390, 640), (1366, 768)):
+            for locale, destination in zip(langs, langs[1:] + langs[:1]):
+                with self.subTest(locale=locale, destination=destination, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = f"field-service-completion-pack-2026{LOCALES[locale][0]}.html"
+                    target = f"field-service-completion-pack-2026{LOCALES[destination][0]}.html"
+                    self.assertEqual(page.goto(root + source + anchor).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    language = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]')
+                    expect(language).to_have_attribute("href", target + anchor)
+                    language.press("Enter")
+                    expect(page).to_have_url(root + target + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_have_css("outline-style", "solid")
+                    expect(page.locator(anchor + " li")).to_have_count(4)
+                    expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", root + target)
+                    back = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{locale}"]')
+                    expect(back).to_have_attribute("href", source + anchor)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + source + anchor)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    page.locator(anchor + ' a[href="#report"]').press("Enter")
+                    expect(page).to_have_url(root + source + "#report")
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(language).to_have_attribute("href", target)
+                    page.goto(root + source + anchor + "-extra")
+                    expect(language).to_have_attribute("href", target)
+
     def test_storage_and_completion_language_switch_retain_both_worked_sections(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

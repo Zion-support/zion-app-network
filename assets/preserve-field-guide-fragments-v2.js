@@ -57,7 +57,7 @@
     'people-planning': ['energy-water'],
     'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation', 'po-site-mismatch-example'],
     'request-to-completion': ['starting-point', 'tray-fit', 'return-intake'],
-    'representative-test': ['partial-verification', 'departure-example-title'],
+    'representative-test': ['partial-verification', 'departure-example-title', 'pos-dual-barcode-test'],
     'sample-handoff': [
       'rack-access-evidence', 'scope-change-example', 'scope-change-title', 'scope-change-message',
       'replacement-serial-mismatch', 'rented-equipment-site-change',
