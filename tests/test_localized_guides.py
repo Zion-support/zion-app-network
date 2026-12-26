@@ -1525,6 +1525,40 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(panel.find("a"), expected)
                 self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
 
+    def test_content_intelligence_geo_agent_conversion_links_keep_the_visitor_language(self):
+        import ast
+
+        generator = ast.parse((ROOT / "gen_geoagent.py").read_text(encoding="utf-8"))
+        # Historical generator writes files at import; evaluate only its pure definitions.
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_geoagent.py", "exec"), namespace)
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-content-intelligence-geo-agent-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                expected = [
+                    {"class": "cta green", "href": discovery, "hreflang": lang},
+                    {"class": "cta alt", "href": hub, "hreflang": lang},
+                ]
+                for html in (source, namespace["assemble"](code)):
+                    panel = Page(html.split('<div class="disc">', 1)[1].split("</div>", 1)[0])
+                    self.assertEqual(panel.find("a"), expected)
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+
     def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
         for lang in ("en", "pt-BR", "es", "fr", "de"):
             with self.subTest(locale=lang):
