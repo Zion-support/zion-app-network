@@ -2660,6 +2660,68 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.get_by_role("heading", level=1)).to_be_visible()
 
+    def test_batch98_footer_returns_to_the_local_planning_directory(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in ("more_guides", "practice_ui", "sectors", "practice_cases",
+                             "guide-ui", "field_calculators")}
+        for lang, label in (
+            ("en", "More planning guides"),
+            ("pt-BR", "Mais guias de planejamento"),
+            ("es", "Más guías de planificación"),
+            ("fr", "Autres guides de planification"),
+            ("de", "Weitere Planungsleitfäden"),
+        ):
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-batch98-oct06{suffix}.html"
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site={"data": data})
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    links = page.locator('p[style="margin-top:24px"] a')
+                    expect(links).to_have_count(2)
+                    expect(links.first).to_have_attribute("href", ORIGIN)
+                    back = links.last
+                    expect(back).to_have_text(label)
+                    expect(back).to_have_attribute("href", root + directory + "#more-guides")
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.locator(".disc a.cta").last.press("Tab")
+                    expect(links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + directory + "#more-guides")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#more-guides")).to_be_focused()
+                    expect(page.locator("#more-guides-title")).to_be_in_viewport()
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    expect(group).to_have_count(1)
+                    group.locator("summary").press("Enter")
+                    chosen = group.locator(entry)
+                    expect(chosen).to_be_visible()
+                    chosen.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
         import json
         from liquid import Environment
