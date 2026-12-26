@@ -1647,6 +1647,104 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(f'/{docs[0]}">{notes}</a>', source)
                 self.assertIn(f'/{docs[1]}">{rollup}</a>', source)
 
+    def test_geotopics_manual_guide_has_no_unverified_app_links(self):
+        import ast
+        from html import unescape
+
+        generator = ast.parse((ROOT / "gen_geo.py").read_text(encoding="utf-8"))
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_geo.py", "exec"), namespace)
+        expected = [
+            ("en", "Concept only — app availability not verified", "GEO Topic Clusters — Manual Planning Guide", "A manual guide to organizing GEO topics and reviewing content evidence. App availability is not verified.", "Plan topic clusters, direct answers and evidence-based comparisons for human review. App availability is not verified.", "Free Discovery offers up to four suggested resources and lets you request an email summary. Delivery, a GEO audit or report, and citations or rankings in third-party AI answers are not guaranteed.", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt", "Apenas conceito — disponibilidade do app não verificada", "Clusters de tópicos GEO — Guia de planejamento manual", "Guia manual para organizar tópicos GEO e revisar evidências de conteúdo. Disponibilidade do app não verificada.", "Planeje clusters de tópicos, respostas diretas e comparações baseadas em evidências para revisão humana. A disponibilidade do app não foi verificada.", "O Discovery gratuito oferece até quatro recursos sugeridos e permite solicitar um resumo por e-mail. A entrega, uma auditoria ou relatório GEO e citações ou posições em respostas de IA de terceiros não são garantidos.", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Solo concepto — disponibilidad de la aplicación sin verificar", "Clústeres de temas GEO — Guía de planificación manual", "Guía manual para organizar temas GEO y revisar evidencias de contenido. Disponibilidad de la aplicación sin verificar.", "Planifique clústeres de temas, respuestas directas y comparaciones basadas en evidencias para revisión humana. La disponibilidad de la aplicación no está verificada.", "El Discovery gratuito ofrece hasta cuatro recursos sugeridos y permite solicitar un resumen por correo. No se garantizan la entrega, una auditoría o informe GEO ni citas o posiciones en respuestas de IA de terceros.", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Concept uniquement — disponibilité de l’application non vérifiée", "Groupes thématiques GEO — Guide de planification manuelle", "Guide manuel pour organiser les sujets GEO et examiner les preuves relatives au contenu. Disponibilité de l’application non vérifiée.", "Planifiez des groupes thématiques, des réponses directes et des comparaisons fondées sur des preuves, à faire relire. La disponibilité de l’application n’est pas vérifiée.", "Le Discovery gratuit propose jusqu’à quatre ressources et permet de demander un récapitulatif par courriel. Ni sa réception, ni un audit ou rapport GEO, ni les citations ou classements dans les réponses d’IA tierces ne sont garantis.", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Nur Konzept – App-Verfügbarkeit nicht bestätigt", "GEO-Themencluster — Leitfaden zur manuellen Planung", "Manueller Leitfaden zur Gliederung von GEO-Themen und Prüfung von Inhaltsbelegen. App-Verfügbarkeit nicht bestätigt.", "Planen Sie Themencluster, direkte Antworten und beleggestützte Vergleiche zur menschlichen Prüfung. Die App-Verfügbarkeit ist nicht bestätigt.", "Das kostenlose Discovery bietet bis zu vier vorgeschlagene Ressourcen und ermöglicht die Anforderung einer Zusammenfassung per E-Mail. Die Zustellung, ein GEO-Audit oder -Bericht sowie Zitate oder Platzierungen in KI-Antworten Dritter sind nicht garantiert.", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ]
+        for code, status, title, description, pitch, discovery, notes, rollup in expected:
+            with self.subTest(locale=code):
+                lang = "pt-BR" if code == "pt" else code
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-geotopics-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                generated = namespace["assemble"](code)
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                canonical = "https://ziontechgroup.com/zion-app-network/" + name
+                self.assertEqual([a["href"] for a in Page(source).find("link") if a.get("rel") == "canonical"], [canonical])
+                discovery_href = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                for html in (source, generated):
+                    nav = Page(re.search(r'<nav class="langbar"[^>]*>.*?</nav>', html, re.S).group())
+                    links = nav.find("a")
+                    self.assertEqual(len(links), 5)
+                    active = [a for a in links if "active" in a.get("class", "").split()]
+                    self.assertEqual(len(active), 1)
+                    self.assertEqual(active[0]["href"].rsplit("/", 1)[-1], name)
+                    if html is source:
+                        self.assertEqual(active[0]["href"], canonical)
+                        self.assertEqual(active[0].get("lang"), lang)
+                        self.assertEqual(active[0].get("hreflang"), lang)
+                        self.assertEqual(active[0].get("aria-current"), "page")
+                    self.assertNotIn("https://ziontechgroup.com/geo-topics/", html)
+                    self.assertNotIn("https://github.com/Zion-support/zion-geo-topics", html)
+                    self.assertEqual(unescape(re.search(r'<title>(.*?)</title>', html).group(1)),
+                                     title + " — Zion Tech Group")
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("name") == "description"],
+                                     [f"[{description}] — Zion Tech Group · Part of the Zion AI App Network"])
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("property") == "og:description"],
+                                     [f"[{description}]"])
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("property") == "og:title"],
+                                     [f"[{title} — Zion Tech Group]"])
+                    header = html.split('<header>', 1)[1].split('</header>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<h1>(.*?)</h1>', header).group(1)), "🌐 " + title)
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', header).group(1)), pitch)
+                    cards = re.findall(r'<div class="card">(.*?)</div>', html, re.S)
+                    self.assertEqual(len(cards), 6)
+                    for card in cards:
+                        self.assertEqual(Page(card).find("a"), [])
+                        self.assertEqual(Page(card).find("span"), [{"class": "app-availability"}])
+                        self.assertEqual(unescape(re.search(r'<span class="app-availability">(.*?)</span>', card).group(1)), status)
+                    panel = html.split('<div class="disc">', 1)[1].split('</div>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', panel).group(1)), discovery)
+                    self.assertEqual(Page(panel).find("a"), [
+                        {"class": "cta green", "href": discovery_href, "hreflang": lang},
+                        {"class": "cta alt", "href": hub, "hreflang": lang},
+                    ])
+                    self.assertIn(f'/SPOTLIGHT-geotopics-2026.md">{notes}</a>', html)
+                    self.assertIn(f'/APPS_INDEX-BATCH120-GEO.md">{rollup}</a>', html)
+                self.assertEqual(re.findall(r'<div class="card">(.*?)</div>', source, re.S),
+                                 re.findall(r'<div class="card">(.*?)</div>', generated, re.S))
+
+    def test_geotopics_historical_documentation_distinguishes_concept_from_deployment(self):
+        docs = ("SPOTLIGHT-geotopics-2026.md",
+                "APPS_INDEX-BATCH120-GEO.md",
+                "app-network-geotopics-2026.md")
+        for doc in docs:
+            with self.subTest(document=doc):
+                text = (ROOT / doc).read_text(encoding="utf-8")
+                self.assertIn("Five-language guide published.", text)
+                self.assertIn("have not been verified as available", text)
+                self.assertIn("does not establish a deployed audit tool, scanner, automation or integration", text)
+                self.assertNotIn("https://ziontechgroup.com/geo-topics/", text)
+                self.assertNotIn("https://github.com/Zion-support/zion-geo-topics", text)
+                self.assertNotIn("40% markup", text)
+                self.assertIn("Acceptance of a request is not proof of delivery.", text)
+                self.assertIn("A GEO audit or report, citations and rankings are not guaranteed.", text)
+                self.assertIn("formal written acceptance, matching PO and separate Zion operational release", text)
+        spec = (ROOT / docs[-1]).read_text(encoding="utf-8")
+        for suffix in ("", "-pt", "-es", "-fr", "-de"):
+            self.assertIn(f"https://ziontechgroup.com/zion-app-network/app-network-geotopics-2026{suffix}.html", spec)
+
     def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
         for lang in ("en", "pt-BR", "es", "fr", "de"):
             with self.subTest(locale=lang):
