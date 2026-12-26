@@ -4,18 +4,18 @@ This historical map lists related repositories and published English reference p
 
 ## Reference pages and repositories (EN)
 
-- Support Sentiment Radar — https://github.com/Zion-support/support-sentiment-radar — https://ziontechgroup.com/support-sentiment-radar/
-- Onboarding Journey Optimizer — https://github.com/Zion-support/onboarding-journey-optimizer — https://ziontechgroup.com/onboarding-journey-optimizer/
-- Customer Feedback Analyzer — https://github.com/Zion-support/customer-feedback-analyzer — https://ziontechgroup.com/customer-feedback-analyzer/
-- NPS Insight Copilot — https://github.com/Zion-support/nps-insight-copilot — https://ziontechgroup.com/nps-insight-copilot/
-- Churn Prediction AI — https://github.com/Zion-support/churn-prediction-ai — standalone page unavailable.
-- Loyalty Program Optimizer — https://github.com/Zion-support/loyalty-program-optimizer — https://ziontechgroup.com/loyalty-program-optimizer/
+- Support Sentiment Radar — [https://github.com/Zion-support/support-sentiment-radar](https://github.com/Zion-support/support-sentiment-radar) — [https://ziontechgroup.com/support-sentiment-radar/](https://ziontechgroup.com/support-sentiment-radar/)
+- Onboarding Journey Optimizer — [https://github.com/Zion-support/onboarding-journey-optimizer](https://github.com/Zion-support/onboarding-journey-optimizer) — [https://ziontechgroup.com/onboarding-journey-optimizer/](https://ziontechgroup.com/onboarding-journey-optimizer/)
+- Customer Feedback Analyzer — [https://github.com/Zion-support/customer-feedback-analyzer](https://github.com/Zion-support/customer-feedback-analyzer) — [https://ziontechgroup.com/customer-feedback-analyzer/](https://ziontechgroup.com/customer-feedback-analyzer/)
+- NPS Insight Copilot — [https://github.com/Zion-support/nps-insight-copilot](https://github.com/Zion-support/nps-insight-copilot) — [https://ziontechgroup.com/nps-insight-copilot/](https://ziontechgroup.com/nps-insight-copilot/)
+- Churn Prediction AI — [https://github.com/Zion-support/churn-prediction-ai](https://github.com/Zion-support/churn-prediction-ai) — standalone page unavailable.
+- Loyalty Program Optimizer — [https://github.com/Zion-support/loyalty-program-optimizer](https://github.com/Zion-support/loyalty-program-optimizer) — [https://ziontechgroup.com/loyalty-program-optimizer/](https://ziontechgroup.com/loyalty-program-optimizer/)
 
 ## Related English reference pages
 
-- AI Ticket Triage — https://ziontechgroup.com/zion-ai-ticket-triage/
-- AI Assessment Engine — https://ziontechgroup.com/ai-assessment-engine/
-- Vendor Onboarding Copilot — https://ziontechgroup.com/vendor-onboarding-copilot/
+- AI Ticket Triage — [https://ziontechgroup.com/zion-ai-ticket-triage/](https://ziontechgroup.com/zion-ai-ticket-triage/)
+- AI Assessment Engine — [https://ziontechgroup.com/ai-assessment-engine/](https://ziontechgroup.com/ai-assessment-engine/)
+- Vendor Onboarding Copilot — [https://ziontechgroup.com/vendor-onboarding-copilot/](https://ziontechgroup.com/vendor-onboarding-copilot/)
 
 ## Published Batch 74 guide pages
 
