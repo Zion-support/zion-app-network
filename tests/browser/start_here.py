@@ -2985,6 +2985,76 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("#incident-evidence")).to_be_focused()
                 page.set_viewport_size({"width": 390, "height": 640})
 
+    def test_fictional_pos_dual_barcode_quantity_example_keeps_evidence_separate(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + report, lambda route, *, path=ROOT / report:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    url = root + report
+                    self.assertEqual(page.goto(url + "#scanner-incident-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    scanner = page.locator("#scanner-incident-handoff")
+                    expect(scanner).to_be_focused()
+                    old_links = scanner.get_by_role("link")
+                    expect(old_links).to_have_count(2)
+                    for index in range(2):
+                        page.keyboard.press("Tab")
+                        expect(old_links.nth(index)).to_be_focused()
+                    forward = page.locator("[data-pos-dual-barcode-forward]")
+                    expect(forward).to_have_count(1)
+                    expect(forward).to_have_attribute("href", "#pos-dual-barcode-test")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#pos-dual-barcode-test")
+                    example = page.locator("#pos-dual-barcode-test")
+                    expect(example).to_be_focused()
+                    expect(example).to_have_css("outline-style", "solid")
+                    expect(example.get_by_role("heading", level=2)).to_be_visible()
+                    rows = example.locator("li[data-expected-quantity-delta]")
+                    expect(rows).to_have_count(4)
+                    for index, delta in enumerate((1, 1, 1, 2)):
+                        expect(rows.nth(index)).to_have_attribute("data-expected-quantity-delta", str(delta))
+                        expect(rows.nth(index).locator("strong")).to_have_text(f"+{delta}")
+                    expect(example.locator("[data-pos-test-evidence]")).to_be_visible()
+                    expect(example.locator("[data-pos-test-boundary]")).to_be_visible()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("href",
+                        "https://ref.gs1.org/guidelines/2d-in-retail/1.2.0/")
+                    expect(links.nth(0)).to_have_attribute("hreflang", "en")
+                    expect(links.nth(1)).to_have_attribute("href", "#scanner-incident-handoff")
+                    expect(links.nth(1)).to_have_attribute("hreflang", locale)
+                    expect(links.nth(2)).to_have_attribute("href", "#report")
+                    expect(links.nth(2)).to_have_attribute("hreflang", locale)
+                    # Tab past the source without opening the external website.
+                    page.keyboard.press("Tab")
+                    expect(links.nth(0)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(links.nth(1)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#scanner-incident-handoff")
+                    expect(scanner).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(old_links.first).to_be_focused()
+                    # Reopen the example and navigate to the local report.
+                    forward.press("Enter")
+                    expect(example).to_be_focused()
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#report")
+                    expect(page.locator("#report")).to_be_focused()
+
     def test_field_resources_and_scanner_handoff_round_trip_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
