@@ -5958,6 +5958,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#warranty-repair-cost-example',
                      'hreflang': guides.UI[locale]['lang'], 'data-quote-warranty-return': None},
+                    {'href': f'/zion-app-network/supplier-coverage.html#{locale}',
+                     'hreflang': guides.UI[locale]['lang'], 'data-quote-coverage-return': None},
                 ])
                 self.assertEqual(worksheet.count('data-quote-warranty-return'), 1)
                 planner = Page((ROOT / planner_file).read_text(encoding='utf-8'))
