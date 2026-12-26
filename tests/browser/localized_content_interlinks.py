@@ -236,6 +236,8 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(link).to_have_count(1)
                     expect(link).to_have_attribute("href", target_url)
                     expect(link).to_have_attribute("hreflang", lang)
+                    # Require native fragment focus before exercising the original Tab sequence.
+                    expect(section).to_be_focused()
                     self.focus_through_section(page, "#reliability", link)
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
