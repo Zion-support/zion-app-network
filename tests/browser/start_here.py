@@ -14558,6 +14558,65 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(link).to_be_focused()
                     expect(link).to_be_in_viewport()
 
+    def test_implementation_vault_manual_cards_and_local_routes_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, status, notes_text, rollup_text in (
+            ("en", "Planning concept — standalone app availability not verified", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt-BR", "Conceito de planejamento — disponibilidade do aplicativo independente não verificada", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Concepto de planificación — disponibilidad de la aplicación independiente sin verificar", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Concept de planification — disponibilité de l’application autonome non vérifiée", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Planungskonzept – Verfügbarkeit der eigenständigen App nicht bestätigt", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ):
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-implementation-vault-2026{suffix}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(".card")).to_have_count(6)
+                    expect(page.locator(".card :is(a,button,input,textarea,select,[tabindex])")).to_have_count(0)
+                    expect(page.locator(".app-availability")).to_have_count(6)
+                    for label in page.locator(".app-availability").all():
+                        expect(label).to_have_text(status)
+                        expect(label).to_be_visible()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+                    discovery = page.locator(".disc a.cta.green")
+                    browse = page.locator(".disc a.cta.alt")
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + ("" if code == "en" else f"home-{code}.html"))
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    notes = page.get_by_role("link", name=notes_text, exact=True)
+                    rollup = page.get_by_role("link", name=rollup_text, exact=True)
+                    expect(notes).to_have_attribute("hreflang", "en")
+                    expect(rollup).to_have_attribute("hreflang", "en")
+                    page.locator(".langbar a").last.press("Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("main > p a").first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(notes).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(rollup).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(notes).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(page.locator("main > p a").first).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + ("" if code == "en" else f"home-{code}.html"))
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

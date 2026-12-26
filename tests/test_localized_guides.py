@@ -9288,6 +9288,61 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn(f"locale: {locale}\n", route)
                     self.assertIn(f"topic: {slug}\n", route)
 
+    def test_implementation_vault_manual_guide_preserves_evidence_and_local_routes(self):
+        spec = importlib.util.spec_from_file_location("vault", ROOT / "gen_vault.py")
+        vault = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(vault)
+        base = "https://ziontechgroup.com/zion-app-network/"
+        locales = (("en", "en"), ("pt", "pt-BR"), ("es", "es"), ("fr", "fr"), ("de", "de"))
+        for code, lang in locales:
+            with self.subTest(locale=lang):
+                name = vault.filename(code)
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertEqual(source, vault.assemble(code))
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                self.assertEqual([a["href"] for a in page.find("link") if a["rel"] == "canonical"], [base + name])
+                self.assertEqual([a["content"] for a in page.find("meta") if a.get("property") == "og:url"], [base + name])
+                nav = Page(source.split('<nav class="langbar"', 1)[1].split("</nav>", 1)[0])
+                active = [a for a in nav.find("a") if a.get("aria-current") == "page"]
+                self.assertEqual(active, [{"class": "active", "aria-current": "page", "href": base + name,
+                                           "lang": lang, "hreflang": lang}])
+                cards = re.findall(r'<div class="card">(.*?)</div>', source, re.S)
+                self.assertEqual(len(cards), 6)
+                for card in cards:
+                    self.assertEqual(Page(card).find("a"), [])
+                    self.assertIn('<span class="app-availability">', card)
+                self.assertEqual(source.count('<span class="app-availability">'), 6)
+                gate = {
+                    "en": "written confirmation, a matching PO and Zion operational release",
+                    "pt": "confirmação por escrito, PO correspondente e liberação operacional da Zion",
+                    "es": "confirmación escrita, una orden de compra correspondiente y autorización operativa de Zion",
+                    "fr": "confirmation écrite, un bon de commande correspondant et le feu vert opérationnel de Zion",
+                    "de": "schriftliche Bestätigung, eine passende Bestellung und die betriebliche Freigabe durch Zion",
+                }[code]
+                self.assertIn(gate, source)
+                self.assertNotIn("https://ziontechgroup.com/implementation-vault/", source)
+                self.assertNotIn("https://github.com/Zion-support/zion-implementation-vault", source)
+                self.assertNotIn(base + "app/app-network-implementation-vault", source)
+                actions = Page(source.split('<div class="disc">', 1)[1].split("</div>", 1)[0]).find("a")
+                discovery = "https://ziontechgroup.com/" + ("" if code == "pt" else code + "/") + "discovery/"
+                home = base + ("" if code == "en" else f"home-{code}.html")
+                self.assertEqual(actions, [{"class": "cta green", "href": discovery, "hreflang": lang},
+                                           {"class": "cta alt", "href": home, "hreflang": lang}])
+                self.assertIn('hreflang="en">' + vault.BODY[code]["notes"] + "</a>", source)
+                self.assertIn('hreflang="en">' + vault.BODY[code]["rollup"] + "</a>", source)
+                self.assertEqual(source.count(f'href="https://ziontechgroup.com/{code}/" hreflang="{lang}"'), 2)
+        for doc in ("SPOTLIGHT-implementation-vault-2026.md", "APPS_INDEX-BATCH121-VAULT.md",
+                    "app-network-implementation-vault-2026.md", "INTERLINKS-implementation-vault-2026.md"):
+            with self.subTest(doc=doc):
+                text = (ROOT / doc).read_text(encoding="utf-8")
+                self.assertNotIn("https://ziontechgroup.com/implementation-vault/", text)
+                self.assertNotIn("https://github.com/Zion-support/zion-implementation-vault", text)
+                self.assertNotIn(base + "app/app-network-implementation-vault", text)
+                self.assertIn("not verified", text)
+                self.assertIn("matching PO", text)
+                self.assertIn("Zion operational release", text)
+
 
 if __name__=='__main__':
     unittest.main()
