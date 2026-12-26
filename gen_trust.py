@@ -1,9 +1,6 @@
-import os
+from pathlib import Path
 
-WORK = '/Users/miami2/.hermes/profiles/agent-finops-ops/cache/apphub'
-os.makedirs(WORK, exist_ok=True)
-
-BASE = 'https://ziontechgroup.com/zion-app-network/app'
+BASE = 'https://ziontechgroup.com/zion-app-network'
 CANON = f'{BASE}/app-network-vertical-trust-2026.html'
 L = {
     'pt': f'{BASE}/app-network-vertical-trust-2026-pt.html',
@@ -15,7 +12,6 @@ LANGS = [('en', CANON), ('pt-BR', L['pt']), ('es', L['es']), ('fr', L['fr']), ('
 
 BODY = {
     'en': {
-        'langbar': "<nav class=\"langbar\">🌐 <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html\">English</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-fr.html\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-de.html\">Deutsch</a></nav>",
         'title': "Vertical Trust — Manual Governance Planning Guide — Zion Tech Group",
         'description': "A manual guide to discussing governance and evidence requirements for AI projects. App availability is not verified; this is not legal advice or a compliance assessment.",
         'h1': "🛡️ Vertical Trust — Manual Governance Planning Guide",
@@ -38,7 +34,6 @@ BODY = {
         'rollup_label': "Historical batch rollup (EN)",
     },
     'pt': {
-        'langbar': "<nav class=\"langbar\">🌐 <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html\">English</a> · <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-fr.html\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-de.html\">Deutsch</a></nav>",
         'title': "Vertical Trust — Guia de planejamento manual de governança — Zion Tech Group",
         'description': "Guia manual para discutir requisitos de governança e evidências em projetos de IA. Disponibilidade do app não verificada; não é assessoria jurídica nem avaliação de conformidade.",
         'h1': "🛡️ Vertical Trust — Guia de planejamento manual de governança",
@@ -61,7 +56,6 @@ BODY = {
         'rollup_label': "Resumo histórico do lote (EN)",
     },
     'es': {
-        'langbar': "<nav class=\"langbar\">🌐 <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html\">English</a> · <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-fr.html\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-de.html\">Deutsch</a></nav>",
         'title': "Vertical Trust — Guía de planificación manual de gobernanza — Zion Tech Group",
         'description': "Guía manual para discutir requisitos de gobernanza y evidencias en proyectos de IA. Disponibilidad de la aplicación sin verificar; no es asesoramiento jurídico ni evaluación de cumplimiento.",
         'h1': "🛡️ Vertical Trust — Guía de planificación manual de gobernanza",
@@ -84,7 +78,6 @@ BODY = {
         'rollup_label': "Resumen histórico del lote (EN)",
     },
     'fr': {
-        'langbar': "<nav class=\"langbar\">🌐 <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html\">English</a> · <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-fr.html\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-de.html\">Deutsch</a></nav>",
         'title': "Vertical Trust — Guide de planification manuelle de la gouvernance — Zion Tech Group",
         'description': "Guide manuel pour examiner les exigences de gouvernance et les preuves relatives aux projets d’IA. Disponibilité de l’application non vérifiée ; ni conseil juridique ni évaluation de conformité.",
         'h1': "🛡️ Vertical Trust — Guide de planification manuelle de la gouvernance",
@@ -107,7 +100,6 @@ BODY = {
         'rollup_label': "Récapitulatif historique du lot (EN)",
     },
     'de': {
-        'langbar': "<nav class=\"langbar\">🌐 <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026.html\">English</a> · <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-de.html\">Deutsch</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-vertical-trust-2026-fr.html\">Français</a></nav>",
         'title': "Vertical Trust — Leitfaden zur manuellen Governance-Planung — Zion Tech Group",
         'description': "Manueller Leitfaden zur Erörterung von Governance- und Nachweisanforderungen bei KI-Projekten. App-Verfügbarkeit nicht bestätigt; keine Rechtsberatung oder Konformitätsprüfung.",
         'h1': "🛡️ Vertical Trust — Leitfaden zur manuellen Governance-Planung",
@@ -130,6 +122,17 @@ BODY = {
         'rollup_label': "Historische Chargenübersicht (EN)",
     },
 }
+
+def language_bar(lang):
+    locale = 'pt-BR' if lang == 'pt' else lang
+    labels = {'en': 'Language', 'pt': 'Idioma', 'es': 'Idioma', 'fr': 'Langue', 'de': 'Sprache'}
+    names = ('English', 'Português', 'Español', 'Français', 'Deutsch')
+    links = []
+    for (tag, url), name in zip(LANGS, names):
+        active = ' class="active" aria-current="page"' if tag == locale else ''
+        links.append(f'<a{active} href="{url}" lang="{tag}" hreflang="{tag}">{name}</a>')
+    return f'<nav class="langbar" aria-label="{labels[lang]}">🌐 ' + ' · '.join(links) + '</nav>'
+
 
 def alternate_links():
     out = []
@@ -157,7 +160,7 @@ def assemble(lang):
     closing = f'<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-vertical-trust-2026.md">{body["notes_label"]}</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH122-TRUST.md">{body["rollup_label"]}</a></p>'
     footer = '<footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>'
     t = f'''<!DOCTYPE html>
-<html>
+<html lang="{locale}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -171,7 +174,7 @@ def assemble(lang):
   <style>__CSS__</style>
 </head>
 <body>
-  {body['langbar']}
+  {language_bar(lang)}
   <header>
     <h1>{body['h1']}</h1>
     <p>{body['pitch']}</p>
@@ -186,9 +189,7 @@ def assemble(lang):
 </html>'''
     return t.replace('__CSS__', CSS)
 
-for lang, ext in [('en',''), ('pt','pt'), ('es','es'), ('fr','fr'), ('de','de')]:
-    content = assemble(lang)
-    path = os.path.join(WORK, f'app-network-vertical-trust-2026{"-"+ext if ext else ""}.html')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(content)
-    print("wrote", path, "len", len(content))
+if __name__ == "__main__":
+    for lang, ext in [('en',''), ('pt','pt'), ('es','es'), ('fr','fr'), ('de','de')]:
+        path = Path(__file__).resolve().parent / f'app-network-vertical-trust-2026{"-"+ext if ext else ""}.html'
+        path.write_text(assemble(lang), encoding='utf-8')

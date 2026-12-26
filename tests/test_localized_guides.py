@@ -1774,6 +1774,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 name = f"app-network-vertical-trust-2026{suffix}.html"
                 source = (ROOT / name).read_text(encoding="utf-8")
                 generated = namespace["assemble"](code)
+                self.assertEqual(generated, source, "Generator must reproduce the tracked locale exactly")
                 self.assertEqual(Page(source).find("html")[0]["lang"], lang)
                 canonical = "https://ziontechgroup.com/zion-app-network/" + name
                 self.assertEqual([a["href"] for a in Page(source).find("link") if a.get("rel") == "canonical"], [canonical])
