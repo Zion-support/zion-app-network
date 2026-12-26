@@ -1587,6 +1587,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 name = f"app-network-content-intelligence-geo-agent-2026{suffix}.html"
                 source = (ROOT / name).read_text(encoding="utf-8")
                 generated = namespace["assemble"](code)
+                lang = "pt-BR" if code == "pt" else code
+                for html in (source, generated):
+                    nav = Page(re.search(r'<nav class="langbar"[^>]*>.*?</nav>', html, re.S).group())
+                    links = nav.find("a")
+                    self.assertEqual(len(links), 5)
+                    active = [a for a in links if "active" in a.get("class", "").split()]
+                    self.assertEqual(len(active), 1)
+                    self.assertEqual(active[0]["href"].rsplit("/", 1)[-1], name)
+                    if html is source:
+                        self.assertEqual(active[0]["href"], "https://ziontechgroup.com/zion-app-network/" + name)
+                        self.assertEqual(active[0].get("lang"), lang)
+                        self.assertEqual(active[0].get("hreflang"), lang)
+                        self.assertEqual(active[0].get("aria-current"), "page")
                 for html in (source, generated):
                     self.assertNotIn("https://ziontechgroup.com/content-intelligence-geo-agent/", html)
                     self.assertNotIn("https://github.com/Zion-support/zion-content-intelligence-geo-agent", html)
