@@ -1848,6 +1848,43 @@ class LocalizedGuideTests(unittest.TestCase):
         for suffix in ("", "-pt", "-es", "-fr", "-de"):
             self.assertIn(f"https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026{suffix}.html", spec)
 
+    def test_batch98_discovery_panel_keeps_the_visitor_language(self):
+        base = "https://ziontechgroup.com/zion-app-network/"
+        claims = {
+            "en": "Delivery is not guaranteed; a suggested resource is not proof of deployment.",
+            "pt-BR": "A entrega não é garantida; um recurso sugerido não comprova a implantação.",
+            "es": "La entrega no está garantizada; un recurso sugerido no demuestra que esté desplegado.",
+            "fr": "La livraison n’est pas garantie ; une ressource suggérée ne prouve pas son déploiement.",
+            "de": "Die Zustellung ist nicht garantiert; ein Ressourcenvorschlag belegt keine Bereitstellung.",
+        }
+        apps = ("athlete-performance-analyzer", "injury-risk-predictor", "match-day-ops-planner",
+                "fan-engagement-ai", "ticket-dynamic-pricing", "venue-demand-forecaster",
+                "team-performance-analytics", "sports-video-highlights")
+        for lang in claims:
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / f"app-network-batch98-oct06{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                panel = source.split('<div class="disc">', 1)[1].split("</div>", 1)[0]
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home = base + ("" if code == "en" else f"home-{code}.html")
+                self.assertEqual(Page(panel).find("a"), [
+                    {"class": "cta", "href": discovery, "hreflang": lang},
+                    {"class": "cta", "href": home, "hreflang": lang, "style": "background:#0f172a"},
+                ])
+                self.assertIn(claims[lang], panel)
+                self.assertNotIn("800+", panel)
+                self.assertNotIn("mailto:", panel)
+                grid = source.split('<div class="grid">', 1)[1].split('<div class="disc">', 1)[0]
+                self.assertEqual([a["href"] for a in Page(grid).find("a")], [
+                    href for app in apps for href in (
+                        f"https://ziontechgroup.com/{app}/",
+                        f"https://github.com/Zion-support/{app}",
+                    )
+                ])
+
     def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
         for lang in ("en", "pt-BR", "es", "fr", "de"):
             with self.subTest(locale=lang):

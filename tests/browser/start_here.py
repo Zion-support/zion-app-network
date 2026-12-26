@@ -2621,6 +2621,45 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.get_by_role("heading", level=1)).to_be_visible()
 
+    def test_batch98_discovery_panel_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-batch98-oct06{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(".grid .card")).to_have_count(8)
+                    expect(page.locator(".grid .card a")).to_have_count(16)
+                    actions = page.locator(".disc a")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab and reverse Tab, without opening Discovery or an app.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
         import json
         from liquid import Environment
