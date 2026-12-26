@@ -1559,6 +1559,94 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(panel.find("a"), expected)
                 self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
 
+    def test_content_intelligence_geo_agent_manual_guide_has_no_unverified_app_links(self):
+        import ast
+        from html import unescape
+
+        generator = ast.parse((ROOT / "gen_geoagent.py").read_text(encoding="utf-8"))
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_geoagent.py", "exec"), namespace)
+        expected = [
+            ("en", "Concept only — app availability not verified", "Use this guide to plan a manual review of content and AI-answer visibility. Free Discovery offers up to four suggested resources and lets you request an email summary; delivery, a GEO playbook, and citations or rankings in third-party AI answers are not guaranteed.", "Plan a manual evidence-based review of published content, AI-answer mentions and briefs for human review. App availability is not verified."),
+            ("pt", "Apenas conceito — disponibilidade do app não verificada", "Use este guia para planejar uma revisão manual do conteúdo e da visibilidade nas respostas de IA. O Discovery gratuito oferece até quatro recursos sugeridos e permite solicitar um resumo por e-mail; a entrega, um plano GEO e citações ou posições em respostas de IA de terceiros não são garantidos.", "Planeje uma revisão manual, baseada em evidências, de conteúdo publicado, menções em respostas de IA e briefings para revisão humana. A disponibilidade do app não foi verificada."),
+            ("es", "Solo concepto — disponibilidad de la aplicación sin verificar", "Use esta guía para planificar una revisión manual del contenido y de la visibilidad en respuestas de IA. El Discovery gratuito ofrece hasta cuatro recursos sugeridos y permite solicitar un resumen por correo; no garantiza la entrega, un plan GEO ni citas o posiciones en respuestas de IA de terceros.", "Planifique una revisión manual basada en evidencias del contenido publicado, las menciones en respuestas de IA y las propuestas para revisión humana. La disponibilidad de la aplicación no está verificada."),
+            ("fr", "Concept uniquement — disponibilité de l’application non vérifiée", "Utilisez ce guide pour planifier une analyse manuelle du contenu et de sa visibilité dans les réponses de l’IA. Le Discovery gratuit propose jusqu’à quatre ressources et permet de demander un récapitulatif par courriel ; ni sa réception, ni un plan GEO, ni les citations ou classements dans les réponses d’IA tierces ne sont garantis.", "Planifiez une analyse manuelle fondée sur des preuves du contenu publié, des mentions dans les réponses de l’IA et des propositions à faire relire. La disponibilité de l’application n’est pas vérifiée."),
+            ("de", "Nur Konzept – App-Verfügbarkeit nicht bestätigt", "Nutzen Sie diesen Leitfaden zur Planung einer manuellen Prüfung von Inhalten und ihrer Sichtbarkeit in KI-Antworten. Das kostenlose Discovery bietet bis zu vier vorgeschlagene Ressourcen und ermöglicht die Anforderung einer Zusammenfassung per E-Mail. Die Zustellung, ein GEO-Plan sowie Zitate oder Platzierungen in KI-Antworten Dritter sind nicht garantiert.", "Planen Sie eine manuelle, beleggestützte Prüfung veröffentlichter Inhalte, Erwähnungen in KI-Antworten und Briefings zur menschlichen Prüfung. Die App-Verfügbarkeit ist nicht bestätigt."),
+        ]
+        for code, status, discovery, pitch in expected:
+            with self.subTest(locale=code):
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-content-intelligence-geo-agent-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                generated = namespace["assemble"](code)
+                lang = "pt-BR" if code == "pt" else code
+                for html in (source, generated):
+                    nav = Page(re.search(r'<nav class="langbar"[^>]*>.*?</nav>', html, re.S).group())
+                    links = nav.find("a")
+                    self.assertEqual(len(links), 5)
+                    active = [a for a in links if "active" in a.get("class", "").split()]
+                    self.assertEqual(len(active), 1)
+                    self.assertEqual(active[0]["href"].rsplit("/", 1)[-1], name)
+                    if html is source:
+                        self.assertEqual(active[0]["href"], "https://ziontechgroup.com/zion-app-network/" + name)
+                        self.assertEqual(active[0].get("lang"), lang)
+                        self.assertEqual(active[0].get("hreflang"), lang)
+                        self.assertEqual(active[0].get("aria-current"), "page")
+                for html in (source, generated):
+                    self.assertNotIn("https://ziontechgroup.com/content-intelligence-geo-agent/", html)
+                    self.assertNotIn("https://github.com/Zion-support/zion-content-intelligence-geo-agent", html)
+                    cards = re.findall(r'<div class="card">(.*?)</div>', html, re.S)
+                    self.assertEqual(len(cards), 6)
+                    for card in cards:
+                        self.assertEqual(Page(card).find("a"), [])
+                        self.assertEqual(Page(card).find("span"), [{"class": "app-availability"}])
+                        self.assertEqual(unescape(re.search(r'<span class="app-availability">(.*?)</span>', card).group(1)), status)
+                    panel = html.split('<div class="disc">', 1)[1].split('</div>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', panel).group(1)), discovery)
+                    header = html.split('<header>', 1)[1].split('</header>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', header).group(1)), pitch)
+                # The generator and tracked guide must agree on all six manual cards.
+                self.assertEqual(re.findall(r'<div class="card">(.*?)</div>', source, re.S),
+                                 re.findall(r'<div class="card">(.*?)</div>', generated, re.S))
+
+    def test_geo_agent_historical_documentation_distinguishes_concept_from_deployment(self):
+        from html import unescape
+
+        docs = ("SPOTLIGHT-content-intelligence-geo-agent-2026.md",
+                "APPS_INDEX-BATCH126-GEOAGENT.md",
+                "app-network-content-intelligence-geo-agent-2026.md")
+        for doc in docs:
+            with self.subTest(document=doc):
+                text = (ROOT / doc).read_text(encoding="utf-8")
+                self.assertIn("Five-language guide published.", text)
+                self.assertIn("have not been verified as available", text)
+                self.assertIn("does not establish a deployed scanner, monitor, automation or integration", text)
+                self.assertNotIn("https://ziontechgroup.com/content-intelligence-geo-agent/", text)
+                self.assertNotIn("40% markup", text)
+                self.assertNotIn("get cited in AI answers", text)
+        expected = [
+            ("en", "A manual guide to reviewing content and AI-answer visibility. App availability is not verified.", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt", "Guia manual para revisar conteúdo e visibilidade nas respostas de IA. Disponibilidade do app não verificada.", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Guía manual para revisar contenido y visibilidad en respuestas de IA. Disponibilidad de la aplicación sin verificar.", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Guide manuel pour examiner le contenu et sa visibilité dans les réponses de l’IA. Disponibilité de l’application non vérifiée.", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Manueller Leitfaden zur Prüfung von Inhalten und Sichtbarkeit in KI-Antworten. App-Verfügbarkeit nicht bestätigt.", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ]
+        for code, description, notes, rollup in expected:
+            with self.subTest(locale=code):
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / f"app-network-content-intelligence-geo-agent-2026{suffix}.html").read_text(encoding="utf-8")
+                self.assertIn(description, unescape(source))
+                self.assertIn(f'/{docs[0]}">{notes}</a>', source)
+                self.assertIn(f'/{docs[1]}">{rollup}</a>', source)
+
     def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
         for lang in ("en", "pt-BR", "es", "fr", "de"):
             with self.subTest(locale=lang):
