@@ -279,6 +279,77 @@ for (const [family, section, unknown] of fieldGuideCases) {
   }
 }
 
+for (const suffix of suffixes) {
+  test(`Preserve the POS quantity example only on completion guides from ${suffix || 'English'}`, () => {
+    const file = `field-service-completion-pack-2026${suffix}.html`;
+    const page = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.ok(page.includes('src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=completion-departure"'));
+    const nav = page.match(/<nav[^>]+data-field-guide-fragment="representative-test"[^>]*>(.*?)<\/nav>/s)[1];
+    const original = [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(original, suffixes.map((s) => `field-service-completion-pack-2026${s}.html`));
+    const sections = ['representative-test', 'partial-verification', 'departure-example-title', 'pos-dual-barcode-test'];
+    const available = new Set(sections);
+    for (const id of available) {
+      const targets = page.match(new RegExp(`<[a-z][^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
+      assert.equal(targets.length, 1, `unique target: ${id}`);
+      assert.match(targets[0], /\stabindex="-1"(?=\s|>)/, `focusable target: ${id}`);
+    }
+    const makeLink = (href) => ({
+      href,
+      getAttribute(name) { assert.equal(name, 'href'); return this.href; },
+      setAttribute(name, value) { assert.equal(name, 'href'); this.href = value; },
+    });
+    const links = original.map(makeLink);
+    const decoys = [
+      makeLink(`https://example.org/${file}`),
+      makeLink('directory-en.html'),
+      makeLink(`/other/${file}`),
+      makeLink(`${file}?other=1`),
+      makeLink(`${file}#existing`),
+    ];
+    const decoyHrefs = decoys.map((link) => link.href);
+    const handlers = new Map();
+    const origin = 'https://ziontechgroup.com';
+    const current = 'pos-dual-barcode-test';
+    const window = {
+      location: { hash: '#' + current, origin, href: `${origin}/zion-app-network/${file}#${current}` },
+      addEventListener(name, fn) { handlers.set(name, fn); },
+    };
+    vm.runInNewContext(multiSectionGuideScript, {
+      URL, window,
+      document: {
+        querySelector(sel) {
+          assert.equal(sel, 'nav[data-field-guide-fragment]');
+          return {
+            getAttribute(name) { assert.equal(name, 'data-field-guide-fragment'); return 'representative-test'; },
+            querySelectorAll(sel) { assert.equal(sel, 'a[lang][href]'); return [...links, ...decoys]; },
+          };
+        },
+        getElementById(id) { return available.has(id) ? {} : null; },
+      },
+    });
+    const getHrefs = () => links.map((link) => link.href);
+    assert.deepEqual(getHrefs(), original.map((href) => href + '#' + current));
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), original.map((href) => href + '#' + current));
+    for (const hash of ['', '#report', '#scanner-incident-handoff', '#pos-dual-barcode-test-extra', '#%70os-dual-barcode-test']) {
+      window.location.hash = hash;
+      handlers.get('hashchange')();
+      assert.deepEqual(getHrefs(), original);
+    }
+    for (const id of sections) {
+      window.location.hash = '#' + id;
+      handlers.get('hashchange')();
+      handlers.get('pageshow')();
+      assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
+    }
+    available.delete(current);
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), original);
+    assert.deepEqual(decoys.map((link) => link.href), decoyHrefs);
+  });
+}
+
 test('Does not handle an unapproved field guide section', () => {
   vm.runInNewContext(fieldGuideScript, {
     document: {
