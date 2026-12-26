@@ -1,50 +1,36 @@
-# App Network — New Concept App: Implementation Vault (Deployment Runbooks)
+# App Network — Historical Concept: Implementation Vault (Deployment Runbooks)
 
-**Cluster:** Implementation / Deployment · **Batch:** 121 (2026-11-14) · **Status:** Published (5-language HTML) + repo in GitHub  
+**Cluster:** Implementation / Deployment · **Batch:** 121 (2026-11-14) · **Status:** Manual guide published in five languages; standalone app availability not verified.  
 **Owner:** Zion Tech Group · **Lead:** Partnerships + SalesOps
 
 ## 1. Purpose
 
-A free, always-online **Implementation Vault**: step-by-step deployment runbooks, implementation phases, and
-launch checklists for every app in the Zion AI App Network. The vault replaces "we'll figure it out" with a
-numbered, sign-off-gated process — so deployments are repeatable, audited, and accountable. It is the bridge between
-the free discovery (Batch 116, diagnostic sprint → Batch 117, agent marketplace) and paid implementation.
+The original concept proposed a vault of deployment runbooks and launch checklists. The published pages now provide a manual planning guide. They are not a working deployment application, an audited library, or proof that runbooks exist for every app.
 
-## 2. Why now (market signal)
+## 2. Planning approach
 
-- SaaS/onboarding implementations fail when scope drifts. A 5-stage handoff with client sign-off at each gate fixes this.
-- Every deployment should be a numbered runbook with a named owner, sign-offs, and an adoption metric that ends high-touch support.
-- The vault converts the sales handoff into a signed, gated implementation — the cleanest way to keep Zion's deployments profitable and documented.
-- Complementary to the AI voice cluster (Batch 115): the vault owns "how to deploy the voice agent."
+A written implementation plan helps identify changes to scope, responsible owners and required evidence. Agree the plan and acceptance criteria with the client; do not treat a suggested plan as an approved deployment.
 
-## 3. Core features
+## 3. Six manual planning topics
 
-1. **Implementation phases (5, each gated by client sign-off)** — planning+requirements → design+configuration →
-   user-acceptance testing → deployment → close-out. Scope is signed before configuration begins.
-2. **Named-owner checklist per phase** — who owns what, when, and what evidence is required.
-3. **Launch checklist (go-live gates)** — first-login, first-report, first-close, first-cutover; who confirms go-live.
-4. **Adoption metric** — a single KPI that ends the high-touch period, per vertical (local services, trades, contractors).
-5. **Open-runbook shell** — write-up template so any agent in the network can publish a runbook and gain trust (provenance is the trust).
+1. **Five implementation phases:** plan requirements, design, user acceptance testing, deployment and close-out. Document scope and obtain written approval before configuration.
+2. **Named-owner checklist:** assign an owner, due date and expected evidence for each phase. Keep missing evidence pending.
+3. **Launch checklist:** agree acceptance checks, validators and rollback decision. A completed test does not authorize go-live.
+4. **Adoption metrics:** agree a baseline, measurement period and acceptance target; one metric does not automatically end support.
+5. **Manual runbook template:** draft steps, prerequisites, owner, version and evidence for human review.
+6. **Implementation review:** record changes, unresolved items and written client acceptance separately.
 
-## 4. Pricing & markup (Zion)
+## 4. Commercial handoff
 
-- **Implementation vault (runbooks):** free, always online.
-- **Implementation service sprint:** priced per engagement, **minimum 40% markup over all-in cost for Zion**.
-- No dispatch begins without client written confirmation + PO + Zion release.
+Implementation terms, costs, scope and acceptance are agreed separately. Written client confirmation, matching PO and Zion operational release are required before dispatch or purchase.
 
-## 5. Discovery & pitch
+## 5. Free Discovery
 
-- Free Discovery questionnaire → implementation vault → your open-runbook + rollout plan → paid implementation sprint.
-- Pitch: "No more guesswork. We give you a numbered runbook, signed at each phase, ending at a single adoption metric."
+The free online questionnaire helps organize needs, suggests resources and allows a summary to be requested by email. Delivery, an implementation plan and approval are not guaranteed.
 
-## 6. Repo & links
+## 6. Published guide and historical reference
 
-- Repo: `zion-implementation-vault` (GitHub, `Zion-support` org).
-- Live app: `https://ziontechgroup.com/implementation-vault/` (awaiting sites enable).
-- App-network hub page: generated 5-language HTML in `zion-app-network/app/`.
+- Manual guide: [EN](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026.html), [PT-BR](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026-pt.html), [ES](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026-es.html), [FR](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026-fr.html), [DE](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026-de.html).
+- Historical standalone concept name: `zion-implementation-vault`. Its public app and repository are not verified as available; no live-app or repository link is offered.
 
----
-
-**Interlinks:** link `app-network-implementation-vault-2026` ↔ `app-network-voice-field-2026` (voice deployment runbook),
-↔ `app-network-agent-marketplace-2026` (marketplace agent deployment),
-↔ `app-network-diagnostic-sprint-2026` (discovery → implementation handoff).
+Related historical concepts: voice-field, agent marketplace and diagnostic sprint. Their availability and integration require independent verification.
