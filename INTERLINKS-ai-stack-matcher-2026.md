@@ -1,24 +1,22 @@
-# Interlink Map — AI Stack Matcher (Batch 118)
+# Historical interlink map — AI Stack Matcher (Batch 118)
 
-Master interlink map for the AI stack matcher cluster, linking all apps and the live hub.
+The published five-language guide is a manual planning resource with fictional examples. It does not collect client or workforce data, calculate a score or three-year cost, select a stack, send recommendations, or deploy an integration. A human reviewer makes the decision. Standalone app and repository availability are not verified.
 
-## Live hub & showcase
+## Published guides and free Discovery
 
-- Hub: `app-network-ai-stack-matcher-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-ai-stack-matcher-2026.html`
-- Repo: `zion-ai-stack-matcher` → `https://github.com/Zion-support/zion-ai-stack-matcher`
+| Language | Manual planning guide | Free Discovery |
+| --- | --- | --- |
+| English | [Guide](https://ziontechgroup.com/zion-app-network/app-network-ai-stack-matcher-2026.html) | [Discovery](https://ziontechgroup.com/en/discovery/) |
+| Português (Brasil) | [Guia](https://ziontechgroup.com/zion-app-network/app-network-ai-stack-matcher-2026-pt.html) | [Discovery](https://ziontechgroup.com/pt/discovery/) |
+| Español | [Guía](https://ziontechgroup.com/zion-app-network/app-network-ai-stack-matcher-2026-es.html) | [Discovery](https://ziontechgroup.com/es/discovery/) |
+| Français | [Guide](https://ziontechgroup.com/zion-app-network/app-network-ai-stack-matcher-2026-fr.html) | [Discovery](https://ziontechgroup.com/fr/discovery/) |
+| Deutsch | [Leitfaden](https://ziontechgroup.com/zion-app-network/app-network-ai-stack-matcher-2026-de.html) | [Discovery](https://ziontechgroup.com/de/discovery/) |
 
-## App-cluster interlinks (internal)
+The published guides retain same-language links to the evidence scorecard and pilot-scope examples. These are related planning resources, not connected systems or automatic data transfers. Free Discovery offers suggested resources and an email-summary request; acceptance is not proof of delivery.
 
-- `app-network-ai-stack-matcher-2026` ↔ `app-network-diagnostic-sprint-2026` (bottleneck → stack)
-- `app-network-ai-stack-matcher-2026` ↔ `app-network-agent-marketplace-2026` (deployment)
+## Historical related-reading proposals
 
-## Discovery & commercial
+- `app-network-diagnostic-sprint-2026` — diagnostic planning.
+- `app-network-agent-marketplace-2026` — original concept reference.
 
-- Discovery: `https://ziontechgroup.com/discovery/`
-- Commercial BCC: `commercial@ziontechgroup.com`
-- Pricing rule: minimum 40% markup over all-in cost for Zion; quote shared after client confirms need + PO.
-
-## Notes
-
-- All interlinks follow the canonical URL convention `https://ziontechgroup.com/zion-app-network/app/<slug>.html` + `hreflang` alternates for EN/PT-BR/ES/FR/DE.
-- Languages: en (canonical), pt-BR, es, fr, de.
+These historical proposals do not establish app availability, deployment or integration.
