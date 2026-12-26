@@ -14734,6 +14734,57 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.get_by_role("heading", level=1)).to_be_visible()
 
+    def test_scope_change_returns_to_the_local_written_approval_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            review = f"datacenter-service-request-guide-2026{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for filename in (review, handoff):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + review + "#review-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#review-handoff")
+                    expect(section).to_be_focused()
+                    expect(section.locator("tbody tr")).to_have_count(2)
+                    expect(section.locator("tbody tr").nth(0)).to_contain_text("V2")
+                    expect(section.locator("tbody tr").nth(1)).to_contain_text("V3")
+                    forward = section.locator("[data-guide-section-follow-up]")
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + handoff + "#scope-change-title")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#scope-change-title")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#scope-change-title")).to_be_focused()
+                    links = page.locator("#scope-change-example a[href]")
+                    expect(links).to_have_count(4)
+                    expect(links.nth(0)).to_have_attribute("href", f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example")
+                    expect(links.nth(1)).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(links.nth(2)).to_have_attribute("data-confirmed-quote-example", "")
+                    back = links.nth(3)
+                    expect(back).to_have_attribute("data-scope-change-review-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + review + "#review-handoff")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#review-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

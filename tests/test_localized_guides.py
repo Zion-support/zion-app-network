@@ -5668,10 +5668,26 @@ class LocalizedGuideTests(unittest.TestCase):
                     f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example",
                     f"field-service-completion-pack-2026{suffix}.html#report",
                 ])
+                review = f"datacenter-service-request-guide-2026{suffix}.html"
                 self.assertEqual(links[2:], [{
                     "href": f"/zion-app-network/supplier-coverage.html#confirmed-quote-{code}",
                     "hreflang": lang, "data-confirmed-quote-example": None,
+                }, {
+                    "href": f"/zion-app-network/{review}#review-handoff",
+                    "hreflang": lang, "data-scope-change-review-return": None,
                 }])
+                target = (ROOT / review).read_text(encoding="utf-8")
+                self.assertEqual(Page(target).find("html")[0]["lang"], lang)
+                self.assertEqual([a.get("tabindex") for a in Page(target).find("section")
+                                  if a.get("id") == "review-handoff"], ["-1"])
+                review_block = target.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(review_block).find("a")
+                                  if "data-guide-section-follow-up" in a], [{
+                    "href": f"/zion-app-network/{handoff}#scope-change-title",
+                    "hreflang": lang, "data-guide-section-follow-up": None,
+                }])
+                self.assertIn("V2", review_block)
+                self.assertIn("V3", review_block)
                 article = hub.split(f'<section id="{code}"', 1)[1].split("</section>", 1)[0]
                 example = article.split(f'id="confirmed-quote-{code}"', 1)[1]
                 self.assertIn('tabindex="-1"', example.split(">", 1)[0])
