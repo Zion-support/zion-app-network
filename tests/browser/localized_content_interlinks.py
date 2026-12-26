@@ -236,7 +236,75 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(link).to_have_count(1)
                     expect(link).to_have_attribute("href", target_url)
                     expect(link).to_have_attribute("hreflang", lang)
-                    self.focus_through_section(page, "#reliability", link)
+                    # Diagnostic-only: preserve the original native focus loop and assertions.
+                    diagnose = lang == "en" and viewport == (390, 640)
+                    if diagnose:
+                        try:
+                            page.evaluate("""() => {
+                                const section = document.querySelector('#reliability');
+                                const links = Array.from(section.querySelectorAll('a[href]'));
+                                const describe = el => el instanceof Element ? {
+                                    tag: el.tagName, id: el.id,
+                                    index: links.indexOf(el),
+                                    label: el.getAttribute('aria-label') || null
+                                } : null;
+                                const events = [];
+                                const record = event => {
+                                    if (events.length >= 96) events.shift();
+                                    events.push({
+                                        type: event.type, time: performance.now(),
+                                        key: event.type === 'keydown' || event.type === 'keyup' ? event.key : null,
+                                        shift: !!event.shiftKey, trusted: event.isTrusted,
+                                        target: describe(event.target), related: describe(event.relatedTarget),
+                                        active: describe(document.activeElement),
+                                        focused: document.hasFocus(), visibility: document.visibilityState,
+                                        scroll: [scrollX, scrollY]
+                                    });
+                                };
+                                for (const type of ['keydown', 'keyup', 'focusin', 'focusout', 'visibilitychange'])
+                                    document.addEventListener(type, record, {capture: true, passive: true});
+                                for (const type of ['focus', 'blur', 'hashchange', 'pagehide', 'pageshow'])
+                                    window.addEventListener(type, record, {passive: true});
+                                const geometry = () => ({
+                                    time: performance.now(), url: location.href,
+                                    focused: document.hasFocus(), visibility: document.visibilityState,
+                                    ready: document.readyState, active: describe(document.activeElement),
+                                    viewport: [innerWidth, innerHeight], scroll: [scrollX, scrollY],
+                                    visualViewport: visualViewport ? [
+                                        visualViewport.width, visualViewport.height,
+                                        visualViewport.offsetLeft, visualViewport.offsetTop
+                                    ] : null,
+                                    styleSheets: Array.from(document.styleSheets, sheet => sheet.href),
+                                    links: [section, ...links].map(el => {
+                                        const rect = el.getBoundingClientRect();
+                                        const style = getComputedStyle(el);
+                                        return {
+                                            ...describe(el), tabIndex: el.tabIndex,
+                                            rect: [rect.x, rect.y, rect.width, rect.height],
+                                            display: style.display, visibility: style.visibility,
+                                            outline: [style.outlineStyle, style.outlineWidth],
+                                            focusVisible: el.matches(':focus-visible')
+                                        };
+                                    })
+                                });
+                                const before = geometry();
+                                window.__batch77FocusDiagnostic = () => ({before, events, after: geometry()});
+                            }""")
+                        except Exception as diagnostic_error:
+                            print("BATCH77_EN390_FOCUS_DIAGNOSTIC setup unavailable",
+                                  type(diagnostic_error).__name__, flush=True)
+                    try:
+                        self.focus_through_section(page, "#reliability", link)
+                    except Exception:
+                        if diagnose:
+                            try:
+                                print("BATCH77_EN390_FOCUS_DIAGNOSTIC",
+                                      page.evaluate("() => window.__batch77FocusDiagnostic()"),
+                                      flush=True)
+                            except Exception as diagnostic_error:
+                                print("BATCH77_EN390_FOCUS_DIAGNOSTIC unavailable",
+                                      type(diagnostic_error).__name__, flush=True)
+                        raise
                     expect(link).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(target_url)
