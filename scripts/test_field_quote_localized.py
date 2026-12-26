@@ -661,11 +661,17 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 request_section = BASE + request_name + "#define-request"
                 quote_return = request_name + "#prepare-quote"
                 installation_return = request_name + "#rescheduled-installation"
+                review_return = "/zion-app-network/" + request_name + "#review-handoff"
                 links = [attrs for attrs in handoff.link_attributes
                          if "datacenter-service-request-guide-2026" in attrs.get("href", "")]
                 self.assertEqual([attrs["href"] for attrs in links],
-                                 [request_section, quote_return, installation_return])
-                self.assertEqual([attrs["hreflang"] for attrs in links], [lang] * 3)
+                                 [request_section, quote_return, installation_return, review_return])
+                self.assertEqual([attrs["hreflang"] for attrs in links], [lang] * 4)
+                review = Tags()
+                review.feed(handoff_text.split('id="scope-change-example"', 1)[1].split("</section>", 1)[0])
+                self.assertEqual([attrs for attrs in review.link_attributes
+                                  if "datacenter-service-request-guide-2026" in attrs.get("href", "")],
+                                 [{"href": review_return, "hreflang": lang, "data-scope-change-review-return": None}])
 
                 stop_rule = re.findall(r'<aside class="warning" aria-labelledby="stop-title">.*?</aside>', handoff_text, re.S)
                 self.assertEqual(len(stop_rule), 1)
