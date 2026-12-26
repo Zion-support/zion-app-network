@@ -1885,6 +1885,35 @@ class LocalizedGuideTests(unittest.TestCase):
                     )
                 ])
 
+    def test_batch98_footer_returns_to_the_local_planning_directory(self):
+        labels = {
+            "en": "More planning guides",
+            "pt-BR": "Mais guias de planejamento",
+            "es": "Más guías de planificación",
+            "fr": "Autres guides de planification",
+            "de": "Weitere Planungsleitfäden",
+        }
+        data = json.loads((ROOT / "_data/more_guides.json").read_text(encoding="utf-8"))
+        for lang, label in labels.items():
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-batch98-oct06{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                footer = source.split('<p style="margin-top:24px">', 1)[1].split("</p>", 1)[0]
+                directory = f"https://ziontechgroup.com/zion-app-network/directory-{code}.html#more-guides"
+                self.assertEqual(Page(footer).find("a"), [
+                    {"href": "https://ziontechgroup.com"},
+                    {"href": directory, "hreflang": lang},
+                ])
+                self.assertIn(f'>{label}</a>', footer)
+                self.assertNotIn("SPOTLIGHT-2026-10-06-BATCH98.md", source)
+                self.assertEqual(len([
+                    link for group in data["groups"] for link in group["links"]
+                    if link["href"].get(code) == f"/zion-app-network/{name}"
+                ]), 1)
+
     def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
         for lang in ("en", "pt-BR", "es", "fr", "de"):
             with self.subTest(locale=lang):
