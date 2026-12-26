@@ -1,25 +1,23 @@
-# Interlink Map — AI Voice & Missed-Call Automation for Field Services (Batch 115)
+# Historical interlink map — Voice intake for field services (Batch 115)
 
-Master interlink map for the voice-field automation cluster, linking all apps and the live hub.
+The five published guides describe planning ideas for missed-call intake and field-service handoff. They do not answer calls, book visits, notify technicians or send messages. A recorded call or proposed window does not authorize dispatch. Standalone voice app and repository availability are not verified.
 
-## Live hub & showcase
+## Published guides and free Discovery
 
-- Hub: `app-network-voice-field-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026.html`
-- Repo: `zion-voice-field-automation` → `https://github.com/Zion-support/zion-voice-field-automation`
+| Language | Voice intake planning guide | Free Discovery |
+| --- | --- | --- |
+| English | [Guide](https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026.html) | [Discovery](https://ziontechgroup.com/en/discovery/#dq) |
+| Português (Brasil) | [Guia](https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026-pt.html) | [Discovery](https://ziontechgroup.com/discovery/#dq) |
+| Español | [Guía](https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026-es.html) | [Discovery](https://ziontechgroup.com/es/discovery/#dq) |
+| Français | [Guide](https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026-fr.html) | [Discovery](https://ziontechgroup.com/fr/discovery/#dq) |
+| Deutsch | [Leitfaden](https://ziontechgroup.com/zion-app-network/app-network-voice-field-2026-de.html) | [Discovery](https://ziontechgroup.com/de/discovery/#dq) |
 
-## App-cluster interlinks (internal)
+Each guide links to a fictional field-visit handoff example in the same language. Before any reservation, purchase or dispatch, obtain written acceptance of the exact scope and price, the matching PO and separate Zion operational release. Free Discovery offers suggested resources and an email-summary request; acceptance is not proof of delivery.
 
-- `app-network-voice-field-2026` ↔ `app-network-governance-trust-2026` (voice AI as delivery channel for the trust suite)
-- `app-network-voice-field-2026` ↔ `app-network-implementation-vault-2026` (deployment steps)
-- `app-network-voice-field-2026` ↔ `app-network-geotopics-2026` (SEO / geotargeting)
+## Historical related-reading proposals
 
-## Discovery & commercial
+- `app-network-governance-trust-2026` — original concept reference.
+- `app-network-implementation-vault-2026` — implementation planning reference.
+- `app-network-geotopics-2026` — content planning reference.
 
-- Discovery: `https://ziontechgroup.com/discovery/`
-- Commercial BCC: `commercial@ziontechgroup.com`
-- Pricing rule: minimum 40% markup over all-in cost for Zion; quote shared after client confirms need + PO.
-
-## Notes
-
-- All interlinks follow the canonical URL convention `https://ziontechgroup.com/zion-app-network/app/<slug>.html` + `hreflang` alternates for EN/PT-BR/ES/FR/DE.
-- Languages: en (canonical), pt-BR, es, fr, de.
+These historical proposals do not establish call automation, live integrations, deployment or automatic data transfer.
