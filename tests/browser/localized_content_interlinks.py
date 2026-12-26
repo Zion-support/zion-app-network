@@ -432,5 +432,11 @@ class LocalizedContentBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(source_url)
 
 
+    def test_z_diagnostic_batch77_paired_fragment(self):
+        # Diagnostic only; the seven existing tests and release assertions stay intact.
+        from diagnose_batch77_fragment_pair import run_pairs
+        self.assertEqual(run_pairs(self.browser, type(self), INFRASTRUCTURE_CAPACITY_CASES,
+                                   ORIGIN, PREFIX), 0, "Paired diagnostic failed; inspect BATCH77_PAIR logs")
+
 if __name__ == "__main__":
     unittest.main()
