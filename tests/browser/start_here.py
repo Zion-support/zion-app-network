@@ -2497,6 +2497,50 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.get_by_role("heading", level=1)).to_be_visible()
 
+    def test_geo_agent_manual_cards_remain_readable_and_skip_unverified_links(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, status, notes_text, rollup_text in (
+            ("en", "Concept only — app availability not verified", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt-BR", "Apenas conceito — disponibilidade do app não verificada", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Solo concepto — disponibilidad de la aplicación sin verificar", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Concept uniquement — disponibilité de l’application non vérifiée", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Nur Konzept – App-Verfügbarkeit nicht bestätigt", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ):
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-content-intelligence-geo-agent-2026{suffix}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(".card")).to_have_count(6)
+                    expect(page.locator(".card a")).to_have_count(0)
+                    expect(page.locator(".app-availability")).to_have_count(6)
+                    for label in page.locator(".app-availability").all():
+                        expect(label).to_have_text(status)
+                        expect(label).to_be_visible()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+                    discovery = page.locator(".disc a.cta.green")
+                    browse = page.locator(".disc a.cta.alt")
+                    notes = page.get_by_role("link", name=notes_text, exact=True)
+                    rollup = page.get_by_role("link", name=rollup_text, exact=True)
+                    # Cards contain no interactive controls; native Tab advances to the genuine CTA.
+                    page.locator(".langbar a").last.press("Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Tab")  # Institutional homepage link.
+                    page.keyboard.press("Tab")
+                    expect(notes).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(rollup).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(notes).to_be_focused()
+
     def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
         import json
         from liquid import Environment
