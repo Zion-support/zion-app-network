@@ -7033,7 +7033,13 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': lang, 'data-shared-time-tool': None},
                     {'href': '#report', 'data-shared-time-report': None},
                     {'href': '#' + anchor, 'hreflang': lang, 'data-shared-time-two-tickets': None},
+                    {'href': f'/zion-app-network/field-visit-handoff-2026{suffix}.html#assisted-installation',
+                     'hreflang': lang, 'data-shared-time-second-technician': None},
                 ])
+                assisted = Page((ROOT / f'field-visit-handoff-2026{suffix}.html').read_text())
+                self.assertEqual(assisted.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in assisted.find('h2') if h.get('id') == 'assisted-installation'],
+                                 [{'id': 'assisted-installation', 'tabindex': '-1'}])
                 self.assertEqual([attrs.get('tabindex') for attrs in target.find('section')
                                   if attrs.get('id') == 'shared-ticket-time'], ['-1'])
                 return_target = Page((ROOT / return_guide).read_text(encoding='utf-8'))
