@@ -3125,6 +3125,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     (evidence, guides.UI[locale]['lang']),
                     (f'/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion',
                      guides.UI[locale]['lang']),
+                    (f'/zion-app-network/app-network-ai-customer-support-2026{"" if locale == "en" else "-" + locale}.html#holiday-substitute-example',
+                     guides.UI[locale]['lang']),
                 ])
                 evidence_headings = Page((ROOT / evidence_file).read_text()).find('h2')
                 self.assertEqual([h.get('id') for h in evidence_headings if h.get('id') == 'pedido-titulo'],
@@ -6775,10 +6777,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a for a in page.find("a") if "data-holiday-substitute-intake" in a],
                                  [{"data-holiday-substitute-intake": None, "href": target + "#service-intake",
                                    "hreflang": lang}])
-                intake = Page((ROOT / target).read_text(encoding="utf-8"))
+                intake_source = (ROOT / target).read_text(encoding="utf-8")
+                intake = Page(intake_source)
                 self.assertEqual(intake.find("html")[0]["lang"], lang)
                 self.assertTrue(any(s.get("id") == "service-intake" and s.get("tabindex") == "-1"
                                     for s in intake.find("section")))
+                block = intake_source.split('id="service-intake"', 1)[1].split("</section>", 1)[0]
+                reverse = f"/zion-app-network/app-network-ai-customer-support-2026{support_suffix}.html#holiday-substitute-example"
+                links = Page(block).find("a")
+                self.assertEqual([a for a in links if a["href"] == reverse],
+                                 [{"href": reverse, "hreflang": lang}])
+                self.assertEqual(links[-1], {"href": reverse, "hreflang": lang})
+                card = block.split('<article class="card">')[-1]
+                self.assertEqual(Page(card).find("a"), [links[-1]])
+                self.assertEqual(Page(card).find("form") + Page(card).find("input") + Page(card).find("button"), [])
 
     def test_support_and_field_receipt_examples_link_back_to_each_other(self):
         for locale in guides.LOCALES:
