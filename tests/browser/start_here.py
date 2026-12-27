@@ -756,7 +756,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     example = page.locator("#warranty-repair-cost-example")
                     expect(example).to_be_focused()
                     choices = example.get_by_role("link")
-                    expect(choices).to_have_count(2)
+                    expect(choices).to_have_count(3)
                     compare = choices.nth(0)
                     expect(compare).to_have_attribute("data-warranty-cost-example", "")
                     expect(compare).to_have_attribute("hreflang", locale)
@@ -14925,6 +14925,60 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(section).to_be_focused()
                     expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_warranty_cost_returns_to_local_storage_maintenance_brief_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for filename in (storage, equipment):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + storage + "#maintenance-brief").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#maintenance-brief")
+                    expect(section).to_be_focused()
+                    expect(section.locator("#maintenance-brief-title")).to_be_in_viewport()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(4)
+                    forward = choices.nth(1)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + equipment + "#warranty-repair-cost-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#warranty-repair-cost-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#warranty-repair-cost-example")
+                    expect(example).to_be_focused()
+                    expect(example.locator("#warranty-repair-cost-title")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-warranty-cost-example", "")
+                    expect(links.nth(1)).to_have_attribute("data-warranty-provisional-quote", "")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("data-warranty-maintenance-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + storage + "#maintenance-brief")
+                    for index in range(3):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#maintenance-brief")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#maintenance-brief-title")).to_be_in_viewport()
                     page.keyboard.press("Tab")
                     expect(choices.first).to_be_focused()
 
