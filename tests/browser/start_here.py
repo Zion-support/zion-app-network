@@ -9674,6 +9674,29 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + handoff + "#scope-change-message")
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#scope-change-message")).to_be_focused()
+                    links = page.locator("#scope-change-example a[href]")
+                    expect(links).to_have_count(5)
+                    expected = (
+                        f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example",
+                        f"field-service-completion-pack-2026{suffix}.html#report",
+                        GUIDE_ROOT + f"supplier-coverage.html#confirmed-quote-{locale[:2]}",
+                        GUIDE_ROOT + f"datacenter-service-request-guide-2026{suffix}.html#review-handoff",
+                        GUIDE_ROOT + form + "#request-to-completion",
+                    )
+                    for index, href in enumerate(expected):
+                        link = links.nth(index)
+                        expect(link).to_have_attribute("href", href)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    back = links.last
+                    expect(back).to_have_attribute("data-scope-change-request-return", "")
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + form + "#request-to-completion")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_form_builder_language_switch_keeps_the_exact_example(self):
         page = self.page
@@ -14852,7 +14875,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#scope-change-title")).to_be_focused()
                     links = page.locator("#scope-change-example a[href]")
-                    expect(links).to_have_count(4)
+                    expect(links).to_have_count(5)
                     expect(links.nth(0)).to_have_attribute("href", f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example")
                     expect(links.nth(1)).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
                     expect(links.nth(2)).to_have_attribute("data-confirmed-quote-example", "")
@@ -14860,6 +14883,10 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(back).to_have_attribute("data-scope-change-review-return", "")
                     expect(back).to_have_attribute("href", GUIDE_ROOT + review + "#review-handoff")
                     expect(back).to_have_attribute("hreflang", locale)
+                    request = links.nth(4)
+                    expect(request).to_have_attribute("data-scope-change-request-return", "")
+                    expect(request).to_have_attribute("href", GUIDE_ROOT + f"form-builder-planning-guide{suffix}.html#request-to-completion")
+                    expect(request).to_have_attribute("hreflang", locale)
                     for index in range(4):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()

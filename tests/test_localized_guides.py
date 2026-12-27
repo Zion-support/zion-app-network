@@ -5802,6 +5802,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 }, {
                     "href": f"/zion-app-network/{review}#review-handoff",
                     "hreflang": lang, "data-scope-change-review-return": None,
+                }, {
+                    "href": f"/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion",
+                    "hreflang": lang, "data-scope-change-request-return": None,
                 }])
                 target = (ROOT / review).read_text(encoding="utf-8")
                 self.assertEqual(Page(target).find("html")[0]["lang"], lang)
