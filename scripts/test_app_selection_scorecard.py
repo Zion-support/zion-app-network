@@ -118,6 +118,31 @@ class ScorecardContract(unittest.TestCase):
                 self.assertEqual(target.count(f'id="{anchor}"'), 1)
                 self.assertIn(f'id="{anchor}" tabindex="-1"', target)
 
+    def test_human_review_criterion_links_to_native_written_extension_example(self):
+        title_by_locale = {
+            "en": "See the fictional deadline-extension example",
+            "pt-BR": "Veja o exemplo fictício de prorrogação de prazo",
+            "es": "Vea el ejemplo ficticio de prórroga del plazo",
+            "fr": "Voir l’exemple fictif de demande de délai supplémentaire",
+            "de": "Fiktives Beispiel zur Fristverlängerung ansehen",
+        }
+        for lang, suffix in LOCALES:
+            with self.subTest(locale=lang):
+                source = (ROOT / (NAME + suffix + ".html")).read_text(encoding="utf-8")
+                href = "/contract-obligation-tracker/" + ("index" + suffix + ".html" if suffix else "") + "#extension-example"
+                self.assertEqual(Page(source).anchors[href], 1)
+                self.assertEqual(source.count('id="criterion-3-approval-example"'), 1)
+                criterion_end = source.index("</select>", source.index('id="criterion-3"'))
+                next_label = source.index('for="criterion-4"')
+                # The single native anchor is the next sequential focus stop after criterion 3.
+                prompt = source[criterion_end + len("</select>"):next_label]
+                self.assertTrue(prompt.startswith('<p class="muted" id="criterion-3-approval-example">'))
+                self.assertIn(f'<a href="{href}" hreflang="{lang}">{title_by_locale[lang]}</a>', prompt)
+                self.assertEqual(prompt.count("<a "), 1)
+                self.assertNotIn("tabindex=", prompt)
+                self.assertNotIn("<button", prompt)
+                self.assertNotIn("<input", prompt)
+
     def test_client_script_is_local_only(self):
         code = (ROOT / (NAME + ".js")).read_text(encoding="utf-8")
         for forbidden in ("fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage", "eval("):
