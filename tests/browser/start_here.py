@@ -8527,7 +8527,9 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#" + anchor)).to_be_focused()
                     example = page.locator(f'section[aria-labelledby="{anchor}"]')
                     actions = example.get_by_role("link")
-                    expect(actions).to_have_count(4)
+                    expect(actions).to_have_count(5)
+                    expect(actions.nth(4)).to_have_attribute("href", "#shared-ticket-time")
+                    expect(actions.nth(4)).to_have_attribute("hreflang", locale)
                     for index in range(4):
                         page.keyboard.press("Tab")
                         expect(actions.nth(index)).to_be_focused()
