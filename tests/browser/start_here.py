@@ -10251,7 +10251,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     intake = page.locator("#service-intake")
                     expect(intake).to_be_focused()
                     cards = intake.get_by_role("article")
-                    expect(cards).to_have_count(6)
+                    expect(cards).to_have_count(7)
                     actions = cards.nth(1).get_by_role("link")
                     expect(actions).to_have_count(2)
                     expect(actions.first).to_have_attribute("href", primary)
@@ -11928,6 +11928,21 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(base + target)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#service-intake")).to_be_focused()
+                    choices = page.locator("#service-intake").get_by_role("link")
+                    expect(choices).to_have_count(8)
+                    expected_return = GUIDE_ROOT + f"app-network-ai-customer-support-2026{support_suffix}.html#holiday-substitute-example"
+                    back = choices.last
+                    expect(back).to_have_attribute("href", expected_return)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(8):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#holiday-substitute-example")).to_be_focused()
+                    expect(page.locator("#holiday-substitute-example")).to_be_in_viewport()
 
     def test_support_worked_example_language_links_keep_focus(self):
         page = self.page
@@ -14917,7 +14932,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#service-intake")
                     expect(section).to_be_focused()
                     choices = section.get_by_role("link")
-                    expect(choices).to_have_count(7)
+                    expect(choices).to_have_count(8)
                     forward = choices.nth(4)
                     expect(forward).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-availability-example")
                     expect(forward).to_have_attribute("hreflang", locale)
