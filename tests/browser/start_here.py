@@ -13654,7 +13654,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
                     self.assertEqual(section.get_by_role("link").evaluate_all(
                         "(links) => links.map((link) => link.getAttribute('href'))"
-                    ), ["#main", report + "#report", custody + "#split-custody"])
+                    ), ["#main", report + "#report", custody + "#split-custody",
+                        GUIDE_ROOT + f"form-builder-planning-guide{suffix}.html#request-to-completion"])
                     find_checklist = section.locator('a[href="#main"]')
                     expect(find_checklist).to_have_count(1)
                     expect(find_checklist).to_have_attribute("href", "#main")
@@ -14979,6 +14980,61 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(section).to_be_focused()
                     expect(section.locator("#maintenance-brief-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_rented_site_change_returns_to_local_request_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            form = f"form-builder-planning-guide{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for filename in (form, handoff):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + form + "#request-to-completion").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#request-to-completion")
+                    expect(section).to_be_focused()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(7)
+                    forward = choices.last
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + handoff + "#rented-equipment-site-change")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#rented-equipment-site-change")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#rented-equipment-site-change")
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(example).to_contain_text("DEMO-R22")
+                    expect(example.locator("ol li").nth(1)).to_contain_text("(PO)")
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    expect(links.nth(0)).to_have_attribute("href", "#main")
+                    expect(links.nth(1)).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(links.nth(2)).to_have_attribute("href", f"asset-return-verification-guide{suffix}.html#split-custody")
+                    back = links.nth(3)
+                    expect(back).to_have_attribute("data-rented-site-request-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + form + "#request-to-completion")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + form + "#request-to-completion")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
                     page.keyboard.press("Tab")
                     expect(choices.first).to_be_focused()
 

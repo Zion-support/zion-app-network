@@ -7538,10 +7538,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 field = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'request-to-completion')
                 resource = next(r for r in field['resources'] if r['href'] == primary)
                 labels.add(resource['relatedLink']['label'])
-                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                target_source = (ROOT / destination).read_text(encoding='utf-8')
+                target = Page(target_source)
                 self.assertEqual(target.find('html')[0]['lang'], language)
                 self.assertEqual([a.get('tabindex') for a in target.find('section')
                                   if a.get('id') == 'rented-equipment-site-change'], ['-1'])
+                example = target_source.split('id="rented-equipment-site-change"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(example).find('a'), [
+                    {'href': '#main'},
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': language},
+                    {'href': f'asset-return-verification-guide{suffix}.html#split-custody', 'hreflang': language},
+                    {'href': f'/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion',
+                     'hreflang': language, 'data-rented-site-request-return': None},
+                ])
+                self.assertEqual([a.get('tabindex') for a in Page(html).find('section')
+                                  if a.get('id') == 'request-to-completion'], ['-1'])
         self.assertEqual(len(labels), len(guides.LOCALES))
 
     def test_legal_review_and_form_planning_link_in_the_same_locale(self):
