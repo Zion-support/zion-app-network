@@ -5564,7 +5564,13 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': '#report'}, rollback_link,
                     {'href': handoff_name + '#scope-change-title', 'hreflang': lang,
                      'data-rollback-scope-change': None},
+                    {'href': f'/zion-app-network/app-network-batch57-sept27{suffix}.html#controlled-change',
+                     'hreflang': lang, 'data-rollback-review-evidence': None},
                 ])
+                controlled = Page((ROOT / f'app-network-batch57-sept27{suffix}.html').read_text())
+                self.assertEqual(controlled.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('tabindex') for h in controlled.find('section')
+                                  if h.get('id') == 'controlled-change'], ['-1'])
                 handoff = Page((ROOT / handoff_name).read_text())
                 self.assertEqual(handoff.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('tabindex') for h in handoff.find('h2')

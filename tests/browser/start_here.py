@@ -14062,6 +14062,9 @@ class StartHereBrowserTests(unittest.TestCase):
             handoff = f"field-visit-handoff-2026{suffix}.html"
             page.route(root + handoff, lambda route, *, path=ROOT / handoff:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            review = f"app-network-batch57-sept27{suffix}.html"
+            page.route(root + review, lambda route, *, path=ROOT / review:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
@@ -14078,7 +14081,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(panel.locator("li").nth(1)).to_contain_text("14:20 (UTC−03:00)")
                     expect(panel.locator("li").nth(1)).to_contain_text("DEMO-27-B")
                     expect(panel.locator("li").nth(2)).to_contain_text("15:00 (UTC−03:00)")
-                    expect(panel.get_by_role("link")).to_have_count(3)
+                    expect(panel.get_by_role("link")).to_have_count(4)
                     report_link = panel.locator('a[href="#report"]')
                     acceptance_link = panel.locator("a.rollback-acceptance-evidence")
                     expect(acceptance_link).to_have_attribute("href", acceptance + "#acceptance-pending-example")
@@ -14163,6 +14166,27 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#scope-change-title")).to_be_focused()
                     expect(page.locator("#scope-change-title")).to_be_in_viewport()
+
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(url + "#rollback-example").status, 200)
+                    expect(panel).to_be_focused()
+                    controls = panel.get_by_role("link")
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(controls.nth(index)).to_be_focused()
+                    added = panel.locator("[data-rollback-review-evidence]")
+                    expect(added).to_be_focused()
+                    expect(added).to_have_attribute("href", GUIDE_ROOT + review + "#controlled-change")
+                    expect(added).to_have_attribute("hreflang", locale)
+                    expect(added).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#controlled-change")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    destination = page.locator("#controlled-change")
+                    expect(destination).to_be_focused()
+                    expect(destination.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(destination.locator("tbody tr")).to_have_count(3)
+                    expect(destination.locator("caption")).to_contain_text("CH-07")
 
     def test_field_completion_report_links_to_shared_time_and_local_team_hours(self):
         import json
