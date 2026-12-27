@@ -878,7 +878,10 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#pedido-titulo")).to_be_focused()
                     links = page.locator("#pedido a")
-                    expect(links).to_have_count(7)
+                    expect(links).to_have_count(8)
+                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT +
+                        f"storage-maintenance-briefing-2026{suffix}.html#maintenance-brief")
+                    expect(links.nth(7)).to_have_attribute("hreflang", locale)
                     directory = "pt" if locale == "pt-BR" else locale
                     ordered = (
                         report + "#signed-report-correction",
@@ -6619,8 +6622,9 @@ class StartHereBrowserTests(unittest.TestCase):
             storage = f"storage-maintenance-briefing-2026{suffix}.html"
             documentation = f"field-documentation-readiness{suffix}.html"
             discovery = ORIGIN + ("/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/") + "#dq"
-            page.route(root + storage, lambda route, *, name=storage:
-                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for filename in (storage, documentation):
+                page.route(root + filename, lambda route, *, name=filename:
+                           route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(lang=lang, width=width):
                     page.set_viewport_size({"width": width, "height": height})
@@ -6640,6 +6644,21 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + documentation)
                     expect(page.locator("#pedido-titulo")).to_be_focused()
                     expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+                    links = page.locator("#pedido a")
+                    expect(links).to_have_count(8)
+                    for index in range(8):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    back = links.nth(7)
+                    expect(back).to_have_attribute("class", "field-documentation-maintenance-return")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + storage + "#maintenance-brief")
+                    expect(back).to_have_attribute("hreflang", lang)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#maintenance-brief")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#maintenance-brief-title")).to_be_in_viewport()
                     # No questionnaire navigation or submission occurs.
 
     def test_storage_evidence_toc_opens_the_local_photo_restriction_by_keyboard(self):
@@ -15447,8 +15466,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#pedido-titulo")).to_be_focused()
                     expect(page.locator("#pedido-titulo")).to_be_in_viewport()
                     links = page.locator("#pedido a")
-                    expect(links).to_have_count(7)
-                    back = links.last
+                    expect(links).to_have_count(8)
+                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT +
+                        f"storage-maintenance-briefing-2026{suffix}.html#maintenance-brief")
+                    expect(links.nth(7)).to_have_attribute("hreflang", locale)
+                    back = links.nth(6)
                     expect(back).to_have_attribute("class", "field-documentation-serial-return")
                     expect(back).to_have_attribute("href", GUIDE_ROOT + asset + "#verify-return")
                     for index in range(7):

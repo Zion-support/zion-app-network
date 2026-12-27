@@ -4958,7 +4958,18 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'class': 'field-documentation-serial-return',
                      'href': f'/zion-app-network/asset-return-verification-guide{suffix}.html#verify-return',
                      'hreflang': lang},
+                    {'class': 'field-documentation-maintenance-return',
+                     'href': f'/zion-app-network/storage-maintenance-briefing-2026{suffix}.html#maintenance-brief',
+                     'hreflang': lang},
                 ])
+                storage = (ROOT / f'storage-maintenance-briefing-2026{suffix}.html').read_text(encoding='utf-8')
+                target = Page(storage)
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('tabindex') for h in target.find('section')
+                                  if h.get('id') == 'maintenance-brief'], ['-1'])
+                brief = storage.split('id="maintenance-brief"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(brief).find('a') if a['href'].endswith('#pedido-titulo')],
+                                 [{'href': f'/zion-app-network/{source.name}#pedido-titulo', 'hreflang': lang}])
                 asset_source = (ROOT / f'asset-return-verification-guide{suffix}.html').read_text(encoding='utf-8')
                 asset_page = Page(asset_source)
                 self.assertEqual(asset_page.find('html')[0]['lang'], lang)
