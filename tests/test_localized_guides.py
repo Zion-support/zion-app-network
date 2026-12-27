@@ -6296,7 +6296,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 timing_fragment = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
                 timing_links = [a for a in evidence_links if a['href'].endswith('#' + timing_fragment)]
                 self.assertEqual(len(timing_links), 1)
-                self.assertEqual(evidence_links.index(return_link), evidence_links.index(timing_links[0]) + 1)
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                scanner_link = {'href': f'/zion-app-network/field-service-completion-pack-2026{suffix}.html#scanner-incident-handoff',
+                                'hreflang': lang}
+                self.assertEqual([a for a in evidence_links if a['href'] == scanner_link['href']], [scanner_link])
+                self.assertEqual(evidence_links.index(scanner_link), evidence_links.index(timing_links[0]) + 1)
+                self.assertEqual(evidence_links.index(return_link), evidence_links.index(scanner_link) + 1)
                 self.assertEqual([x.get('id') for x in Page(html).find('section')].count(
                     f'operational-planning-{locale}'), 1)
 
