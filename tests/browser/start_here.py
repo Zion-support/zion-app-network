@@ -481,6 +481,17 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(card.locator("h2")).to_be_in_viewport()
                     page.keyboard.press("Tab")
                     expect(link).to_be_focused()
+                    # Continue the native sequence to the actual localized workbench
+                    # link without activating the external calculator or entering data.
+                    workbench_suffix = {"en": "", "pt": ".pt-br"}.get(locale, "." + locale)
+                    workbench = card.locator('a[href*="supplier-quote-evidence-workbench"]')
+                    expect(workbench).to_have_count(1)
+                    page.keyboard.press("Tab")
+                    expect(workbench).to_be_focused()
+                    expect(workbench).to_be_in_viewport()
+                    expect(workbench).to_have_attribute(
+                        "href", f"/apps/supplier-quote-evidence-workbench{workbench_suffix}.html")
+                    expect(workbench).to_have_attribute("hreflang", lang)
 
     def test_directory_discovery_intro_opens_readiness_without_a_questionnaire(self):
         import json
