@@ -4912,7 +4912,20 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': lang},
                     {'class': 'field-documentation-partial-return',
                      'href': report_name + '#partial-verification', 'hreflang': lang},
+                    {'class': 'field-documentation-serial-return',
+                     'href': f'/zion-app-network/asset-return-verification-guide{suffix}.html#verify-return',
+                     'hreflang': lang},
                 ])
+                asset_source = (ROOT / f'asset-return-verification-guide{suffix}.html').read_text(encoding='utf-8')
+                asset_page = Page(asset_source)
+                self.assertEqual(asset_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in asset_page.find('section')
+                                  if section.get('id') == 'verify-return'], ['-1'])
+                verify = asset_source.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('TESTE-042', verify)
+                self.assertIn('TESTE-024', verify)
+                self.assertEqual([a for a in Page(verify).find('a') if a.get('href', '').endswith('#pedido-titulo')],
+                                 [{'href': f'/zion-app-network/{source.name}#pedido-titulo', 'hreflang': lang}])
                 report = (ROOT / report_name).read_text()
                 correction = Page(report.split('aria-labelledby="signed-report-correction"', 1)[1]
                                   .split('</section>', 1)[0])
