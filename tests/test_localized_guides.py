@@ -1029,8 +1029,10 @@ class LocalizedGuideTests(unittest.TestCase):
         html = (ROOT / "supplier-coverage.html").read_text(encoding="utf-8")
         page = Page(html)
         self.assertFalse(page.find("form"))
+        workbenches = {"en": "", "pt": ".pt-br", "es": ".es", "fr": ".fr", "de": ".de"}
         self.assertEqual([a.get("href") for a in page.find("a") if "supplier-quote-" in a.get("href", "")],
-                         ["/apps/supplier-quote-evidence-workbench.html"])
+                         [f"/apps/supplier-quote-evidence-workbench{workbenches[code]}.html"
+                          for code in guides.LOCALES])
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 lang = guides.UI[locale]["lang"]
@@ -1046,6 +1048,10 @@ class LocalizedGuideTests(unittest.TestCase):
                     "href": f"/zion-app-network/{guide}#quote-cost-evidence-example",
                     "hreflang": lang,
                     "data-coverage-field-quote": None,
+                })
+                self.assertEqual(Page(block).find("a")[1], {
+                    "href": f"/apps/supplier-quote-evidence-workbench{workbenches[locale]}.html",
+                    "hreflang": lang,
                 })
                 destination = Page((ROOT / guide).read_text(encoding="utf-8"))
                 self.assertEqual(destination.find("html")[0]["lang"], lang)
