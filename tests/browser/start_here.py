@@ -14873,6 +14873,61 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(choices.first).to_be_focused()
 
+    def test_photo_restriction_returns_to_local_field_workflow_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            workflow = f"app/network-field-service-showcase{suffix}.html"
+            field = f"field-documentation-readiness{suffix}.html"
+            for filename in (workflow, field):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + workflow + "#service-workflow").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#service-workflow")
+                    expect(section).to_be_focused()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(9)
+                    forward = choices.nth(6)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + field + "#photo-restriction")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#photo-restriction")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    photo = page.locator("#photo-restriction")
+                    expect(photo).to_be_focused()
+                    expect(photo.locator("#photo-restriction-title")).to_be_in_viewport()
+                    expect(photo).to_contain_text("P-04")
+                    links = photo.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("class", "photo-restriction-report")
+                    expect(links.nth(0)).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(links.nth(1)).to_have_attribute("class", "photo-restriction-storage")
+                    expect(links.nth(1)).to_have_attribute("href", f"storage-maintenance-briefing-2026{suffix}.html#execution-evidence")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("class", "photo-restriction-workflow")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + workflow + "#service-workflow")
+                    for index in range(3):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + workflow + "#service-workflow")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
