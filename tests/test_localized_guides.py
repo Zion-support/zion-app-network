@@ -3468,6 +3468,34 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(infrastructure, locale, self.models)
                 self.assertIn('RT-04', target.split('id="reliability"', 1)[1].split('</section>', 1)[0])
 
+    def test_field_report_example_returns_to_local_field_workflow(self):
+        model = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                field_name = f'field-documentation-readiness{suffix}.html'
+                source = (ROOT / field_name).read_text()
+                target = guides.render(model, locale, self.models)
+                before = source.split('id="report-handoff-example"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('tabindex="-1"', before.split('>', 1)[0])
+                self.assertIn('EX01', before)
+                self.assertIn('R-02', before)
+                self.assertEqual(Page(before).find('a'), [
+                    {'href': f'app-network-operations-evidence-checklist-2026{suffix}.html#acceptance-pending-example',
+                     'hreflang': lang},
+                    {'class': 'report-handoff-workflow',
+                     'href': f'/zion-app-network/app/network-field-service-showcase{suffix}.html#service-workflow',
+                     'hreflang': lang},
+                ])
+                self.assertEqual(Page(source).find('html')[0]['lang'], lang)
+                self.assertEqual(Page(target).find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in Page(target).find('section')
+                                  if s.get('id') == 'service-workflow'], ['-1'])
+                work = target.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                forward = guides.ORIGIN + '/zion-app-network/' + field_name + '#report-handoff-example'
+                self.assertEqual([a['hreflang'] for a in Page(work).find('a') if a['href'] == forward], [lang])
+
     def test_field_showcase_links_incomplete_evidence_to_the_local_example(self):
         model = next(g for g in self.models if g['id'] == 'field-service')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}

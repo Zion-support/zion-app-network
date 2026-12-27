@@ -14925,6 +14925,59 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(choices.first).to_be_focused()
 
+    def test_field_report_example_returns_to_local_workflow_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            workflow = f"app/network-field-service-showcase{suffix}.html"
+            field = f"field-documentation-readiness{suffix}.html"
+            for filename in (workflow, field):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + workflow + "#service-workflow").status, 200)
+                    section = page.locator("#service-workflow")
+                    expect(section).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(9)
+                    forward = choices.nth(5)
+                    expect(forward).to_have_attribute("href", root + field + "#report-handoff-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(6):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#report-handoff-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#report-handoff-example")
+                    expect(example).to_be_focused()
+                    expect(example).to_be_in_viewport()
+                    expect(example).to_contain_text("EX01")
+                    expect(example).to_contain_text("R-02")
+                    links = example.locator("..").get_by_role("link")
+                    expect(links).to_have_count(2)
+                    expect(links.first).to_have_attribute("href", f"app-network-operations-evidence-checklist-2026{suffix}.html#acceptance-pending-example")
+                    back = links.last
+                    expect(back).to_have_attribute("class", "report-handoff-workflow")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + workflow + "#service-workflow")
+                    for index in range(2):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + workflow + "#service-workflow")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
     def test_photo_restriction_returns_to_local_field_workflow_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
