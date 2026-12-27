@@ -3819,6 +3819,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-warranty-provisional-quote': None},
                     {'href': f'/zion-app-network/storage-maintenance-briefing-2026{suffix}.html#maintenance-brief',
                      'hreflang': lang, 'data-warranty-maintenance-return': None},
+                    {'href': f'/zion-app-network/{quote}#quote-landed-cost-example', 'hreflang': lang,
+                     'data-warranty-landed-cost': None},
                 ])
                 storage_name = f'storage-maintenance-briefing-2026{suffix}.html'
                 storage_source = (ROOT / storage_name).read_text(encoding='utf-8')
@@ -3834,6 +3836,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(quote_page.find('html')[0]['lang'], lang)
                 self.assertEqual([section.get('tabindex') for section in quote_page.find('section')
                                   if section.get('id') == 'quote-cost-evidence-example'], ['-1'])
+                self.assertEqual([article.get('tabindex') for article in quote_page.find('article')
+                                  if article.get('id') == 'quote-landed-cost-example'], ['-1'])
 
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {

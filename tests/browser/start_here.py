@@ -772,7 +772,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     example = page.locator("#warranty-repair-cost-example")
                     expect(example).to_be_focused()
                     choices = example.get_by_role("link")
-                    expect(choices).to_have_count(3)
+                    expect(choices).to_have_count(4)
                     compare = choices.nth(0)
                     expect(compare).to_have_attribute("data-warranty-cost-example", "")
                     expect(compare).to_have_attribute("hreflang", locale)
@@ -806,6 +806,23 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(example).to_be_focused()
                     expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
+                    # Keep the original return and exercise the additional fourth
+                    # link to confirmed landed-cost evidence without using inputs.
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    landed_link = example.locator("[data-warranty-landed-cost]")
+                    expect(landed_link).to_be_focused()
+                    expect(landed_link).to_be_in_viewport()
+                    expect(landed_link).to_have_attribute("href", GUIDE_ROOT + quote + "#quote-landed-cost-example")
+                    expect(landed_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote + "#quote-landed-cost-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    landed = page.locator("#quote-landed-cost-example")
+                    expect(landed).to_be_focused()
+                    expect(landed.get_by_role("heading")).to_be_in_viewport()
+                    expect(landed).to_contain_text("800 + 100 + 25 = 925")
 
     def test_partial_field_verification_opens_local_written_rack_access_example(self):
         page = self.page
@@ -15371,8 +15388,12 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(example).to_be_focused()
                     expect(example.locator("#warranty-repair-cost-title")).to_be_in_viewport()
                     links = example.get_by_role("link")
-                    expect(links).to_have_count(3)
+                    expect(links).to_have_count(4)
                     expect(links.nth(0)).to_have_attribute("data-warranty-cost-example", "")
+                    expect(links.nth(3)).to_have_attribute("data-warranty-landed-cost", "")
+                    expect(links.nth(3)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"field-quote-readiness-2026{suffix}.html#quote-landed-cost-example")
+                    expect(links.nth(3)).to_have_attribute("hreflang", locale)
                     expect(links.nth(1)).to_have_attribute("data-warranty-provisional-quote", "")
                     back = links.nth(2)
                     expect(back).to_have_attribute("data-warranty-maintenance-return", "")
