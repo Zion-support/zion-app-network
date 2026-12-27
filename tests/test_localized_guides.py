@@ -4065,7 +4065,19 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': lang},
                     {'href': target_name + '#rental-kit', 'hreflang': lang},
                     {'href': request_name + '#define-request', 'hreflang': lang},
+                    {'href': f'/zion-app-network/app/network-field-service-showcase{suffix}.html#service-intake',
+                     'hreflang': lang, 'data-equipment-intake-return': None},
                 ])
+                intake_name = f'app/network-field-service-showcase{suffix}.html'
+                intake_source = (ROOT / intake_name).read_text(encoding='utf-8')
+                intake_page = Page(intake_source)
+                self.assertEqual(intake_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in intake_page.find('section')
+                                  if section.get('id') == 'service-intake'], ['-1'])
+                intake = intake_source.split('id="service-intake"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(intake).find('a') if a.get('href', '').endswith('#equipment-availability-example')],
+                                 [{'href': f'/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example',
+                                   'hreflang': lang}])
                 request = Page((ROOT / request_name).read_text())
                 self.assertEqual(request.find('html')[0]['lang'], lang)
                 self.assertEqual([section['id'] for section in request.find('section')
