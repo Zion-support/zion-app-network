@@ -243,6 +243,13 @@
               "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#late-po-window-example",
               "linkLabel": "If the provisional hold expired, check what to reconfirm",
               "language": "en"
+            },
+            {
+              "name": "Separate included work from possible extras",
+              "description": "Use the fictional quote example to distinguish the agreed visit from conditional waiting time and extra work. A revised quote is not approval.",
+              "href": "/zion-app-network/field-quote-readiness-2026.html#quote-fixed-and-extra",
+              "linkLabel": "Review the included visit and conditional extras",
+              "language": "en"
             }
           ],
           "table": {
@@ -524,6 +531,13 @@
               "description": "O cliente aprovou por escrito a visita no Local A. O pedido de compra (PO) indica o Local B, pelo mesmo valor. Registre a divergência e mantenha a visita sem agendamento nem envio de técnico. Peça ao cliente confirmação por escrito do local, escopo e preço e o PO correspondente. Aguarde a liberação operacional separada da Zion antes de agendar.",
               "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#late-po-window-example",
               "linkLabel": "Se a reserva provisória venceu, veja o que precisa reconfirmar",
+              "language": "pt"
+            },
+            {
+              "name": "Separar o trabalho incluído dos possíveis adicionais",
+              "description": "Use o exemplo fictício de cotação para distinguir a visita acordada do tempo de espera condicional e dos serviços adicionais. Uma cotação revisada não é um aceite.",
+              "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-fixed-and-extra",
+              "linkLabel": "Rever a visita incluída e os adicionais condicionais",
               "language": "pt"
             }
           ],
@@ -811,6 +825,13 @@
               "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#late-po-window-example",
               "linkLabel": "Si venció la reserva provisional, revise qué debe reconfirmar",
               "language": "es"
+            },
+            {
+              "name": "Separar el trabajo incluido de los posibles extras",
+              "description": "Usa el ejemplo ficticio de cotización para distinguir la visita acordada del tiempo de espera condicional y de los trabajos adicionales. Una cotización revisada no constituye aceptación.",
+              "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-fixed-and-extra",
+              "linkLabel": "Revisar la visita incluida y los extras condicionados",
+              "language": "es"
             }
           ],
           "table": {
@@ -1093,6 +1114,13 @@
               "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#late-po-window-example",
               "linkLabel": "Si la réservation provisoire a expiré, vérifiez les points à reconfirmer",
               "language": "fr"
+            },
+            {
+              "name": "Distinguer les travaux inclus des suppléments éventuels",
+              "description": "Utilisez l’exemple fictif de devis pour distinguer la visite convenue du temps d’attente conditionnel et des travaux supplémentaires. Un devis révisé ne vaut pas acceptation.",
+              "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-fixed-and-extra",
+              "linkLabel": "Revoir la visite incluse et les suppléments conditionnels",
+              "language": "fr"
             }
           ],
           "table": {
@@ -1374,6 +1402,13 @@
               "description": "Der Kunde hat den Einsatz an Standort A schriftlich genehmigt. Die Bestellung (PO) nennt bei gleichem Betrag Standort B. Halten Sie die Abweichung fest und buchen oder entsenden Sie niemanden. Bitten Sie den Kunden um eine schriftliche Bestätigung von Standort, Umfang und Preis sowie um die passende Bestellung. Warten Sie vor der Terminplanung auf die separate betriebliche Freigabe durch Zion.",
               "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#late-po-window-example",
               "linkLabel": "Wenn die vorläufige Reservierung abgelaufen ist: prüfen, was neu zu bestätigen ist",
+              "language": "de"
+            },
+            {
+              "name": "Enthaltene Arbeiten von möglichen Zusatzleistungen trennen",
+              "description": "Nutzen Sie das fiktive Angebotsbeispiel, um den vereinbarten Einsatz von bedingter Wartezeit und Zusatzarbeiten zu unterscheiden. Ein überarbeitetes Angebot ist keine Freigabe.",
+              "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-fixed-and-extra",
+              "linkLabel": "Enthaltenen Einsatz und bedingte Zusatzleistungen prüfen",
               "language": "de"
             }
           ],

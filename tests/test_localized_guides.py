@@ -2079,15 +2079,22 @@ class LocalizedGuideTests(unittest.TestCase):
                                    "aria-labelledby": "review-handoff-title"}])
                 source = html.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
                 self.assertIn(guides.comparison_table(table), source)
-                self.assertEqual(len(Page(source).find("article")), 5)
+                self.assertEqual(len(Page(source).find("article")), 6)
                 href = f"{guides.ORIGIN}/zion-app-network/cases-{locale}.html#dispatch"
                 self.assertEqual([a for a in Page(source).find("a") if a["href"].endswith("#dispatch")],
                                  [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
                 self.assertEqual([a["href"] for a in page.find("a")].count(href), 1)
-                self.assertEqual(model["resources"][-2]["href"], href)
-                self.assertTrue(model["resources"][-2]["linkLabel"].strip())
+                self.assertEqual(model["resources"][3]["href"], href)
+                self.assertTrue(model["resources"][3]["linkLabel"].strip())
                 self.assertIn('href="#review-handoff"', html)
                 suffix = "-pt-br" if locale == "pt" else "" if locale == "en" else f"-{locale}"
+                quote = f"field-quote-readiness-2026{suffix}.html"
+                return_href = f"/zion-app-network/{quote}#quote-fixed-and-extra"
+                self.assertEqual(model["resources"][5]["href"], return_href)
+                self.assertEqual(Page(source).find("a")[-1], {"href": return_href, "hreflang": guides.UI[locale]["lang"]})
+                self.assertEqual([a["href"] for a in Page(source).find("a")].count(return_href), 1)
+                quote_page = Page((ROOT / quote).read_text(encoding="utf-8"))
+                self.assertEqual([a.get("tabindex") for a in quote_page.find("article") if a.get("id") == "quote-fixed-and-extra"], ["-1"])
                 filename = f"field-visit-handoff-2026{suffix}.html"
                 destination = f"/zion-app-network/{filename}#scope-change-title"
                 self.assertEqual(model["followUpLink"]["href"], destination)
@@ -2137,7 +2144,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
                 lang = guides.UI[locale]["lang"]
                 review = next(s for s in guide["locales"][locale]["sections"] if s["id"] == "review-handoff")
-                card = review["resources"][-1]
+                card = review["resources"][4]
                 self.assertEqual(card["anchorId"], "po-site-mismatch-example")
                 self.assertEqual(card["language"], locale)
                 self.assertEqual(card["linkLabel"], action_label)
@@ -2146,7 +2153,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 output = guides.render(guide, locale, self.models)
                 self.assertEqual(output, (ROOT / guides.local_path(guide, locale)).read_text(encoding="utf-8"))
                 section = output.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
-                self.assertEqual(Page(section).find("article")[-1], {
+                self.assertEqual(Page(section).find("article")[4], {
                     "class": "card", "id": "po-site-mismatch-example", "tabindex": "-1",
                     "aria-labelledby": "po-site-mismatch-example-title",
                 })
