@@ -14820,6 +14820,59 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(forward).to_be_focused()
 
+    def test_equipment_availability_returns_to_local_field_intake_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            intake = f"app/network-field-service-showcase{suffix}.html"
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for filename in (intake, equipment):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + intake + "#service-intake").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#service-intake")
+                    expect(section).to_be_focused()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(7)
+                    forward = choices.nth(4)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-availability-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-availability-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#equipment-availability-example")
+                    expect(example).to_be_focused()
+                    expect(example.locator("#equipment-availability-title")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    expect(links.nth(0)).to_have_attribute("href", f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example")
+                    expect(links.nth(1)).to_have_attribute("href", f"asset-return-verification-guide{suffix}.html#rental-kit")
+                    expect(links.nth(2)).to_have_attribute("href", f"datacenter-service-request-guide-2026{suffix}.html#define-request")
+                    back = links.nth(3)
+                    expect(back).to_have_attribute("data-equipment-intake-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + intake + "#service-intake")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + intake + "#service-intake")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
