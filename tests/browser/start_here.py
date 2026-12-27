@@ -3960,6 +3960,51 @@ class StartHereBrowserTests(unittest.TestCase):
                 "href", target.removeprefix(ORIGIN) + "#projects"
             )
 
+    def test_versioned_approval_returns_to_local_quote_extra_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            filename = f"datacenter-service-request-guide-2026{suffix}.html"
+            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 800)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(locale=locale, width=width):
+                    request = f"datacenter-service-request-guide-2026{suffix}.html#review-handoff"
+                    quote = f"field-quote-readiness-2026{suffix}.html#quote-fixed-and-extra"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + request).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#review-handoff")
+                    expect(section).to_be_focused()
+                    links = section.locator("a")
+                    expect(links).to_have_count(9)
+                    expect(links.nth(0)).to_have_attribute("data-guide-section-follow-up", "")
+                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT +
+                        f"app-network-operations-evidence-checklist-2026{suffix}.html#late-po-window-example")
+                    for i in range(9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    back = links.nth(8)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + quote)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#quote-fixed-and-extra")
+                    expect(example).to_be_focused()
+                    quote_links = example.locator("a")
+                    expect(quote_links).to_have_count(3)
+                    for i in range(3):
+                        page.keyboard.press("Tab")
+                        expect(quote_links.nth(i)).to_be_focused()
+                    expect(quote_links.nth(2)).to_have_attribute("href", request)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + request)
+                    expect(page.locator("#review-handoff")).to_be_focused()
+
     def test_visit_quote_extra_opens_local_versioned_approval_evidence_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
