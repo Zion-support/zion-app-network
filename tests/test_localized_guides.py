@@ -5087,7 +5087,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('tabindex="-1" aria-labelledby="rack-access-evidence-title"', region)
                 self.assertEqual(Page(region).find('h2'), [{'id': 'rack-access-evidence-title'}])
                 dest = f'app-network-operations-evidence-checklist-2026{suffix}.html'
-                self.assertEqual(Page(region).find('a'), [{'href': dest + '#before-work', 'hreflang': lang}])
+                report = f'field-service-completion-pack-2026{suffix}.html'
+                self.assertEqual(Page(region).find('a'), [
+                    {'href': dest + '#before-work', 'hreflang': lang},
+                    {'href': f'/zion-app-network/{report}#partial-verification', 'hreflang': lang,
+                     'data-rack-partial-return': None},
+                ])
+                report_source = (ROOT / report).read_text(encoding='utf-8')
+                report_page = Page(report_source)
+                self.assertEqual(report_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in report_page.find('section')
+                                  if section.get('id') == 'partial-verification'], ['-1'])
+                partial = report_source.split('id="partial-verification"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(partial).find('a') if 'data-partial-verification-access' in a],
+                                 [{'href': f'field-visit-handoff-2026{suffix}.html#rack-access-evidence',
+                                   'hreflang': lang, 'data-partial-verification-access': None}])
                 guide = Page((ROOT / dest).read_text(encoding='utf-8'))
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
                 self.assertIn({'id': 'before-work', 'tabindex': '-1'}, guide.find('h2'))
