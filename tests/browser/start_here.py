@@ -333,6 +333,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator(":focus")).to_have_attribute(
                         "href", f"{GUIDE_ROOT}directory-{directory}.html#service-planning-title")
                     page.keyboard.press("Tab")
+                    rack = page.locator("[data-before-work-rack-return]")
+                    expect(rack).to_be_focused()
+                    expect(rack).to_have_attribute("href", handoff + "#rack-access-evidence")
+                    expect(rack).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
                     link = page.locator("[data-late-po-window]")
                     expect(link).to_be_focused()
                     expect(link).to_have_attribute("hreflang", locale)
@@ -5894,6 +5899,56 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", next_lang)
                     expect(page.locator(fragment)).to_be_focused()
                     expect(page.locator(heading)).to_be_in_viewport()
+
+    def test_rack_access_evidence_returns_from_before_work_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            for filename in (handoff, checklist):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    start = root + handoff + "#rack-access-evidence"
+                    self.assertEqual(page.goto(start).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#rack-access-evidence")
+                    expect(section).to_be_focused()
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    forward = links.first
+                    expect(forward).to_have_attribute("href", checklist + "#before-work")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + checklist + "#before-work")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#before-work")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator(":focus")).to_have_attribute("href", handoff + "#checklist-title")
+                    page.keyboard.press("Tab")
+                    directory = "pt" if locale == "pt-BR" else locale
+                    expect(page.locator(":focus")).to_have_attribute(
+                        "href", GUIDE_ROOT + f"directory-{directory}.html#service-planning-title")
+                    page.keyboard.press("Tab")
+                    back = page.locator("[data-before-work-rack-return]")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("href", handoff + "#rack-access-evidence")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(start)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#rack-access-evidence-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
 
     def test_rack_access_remains_selected_across_languages_and_reaches_the_local_checklist(self):
         page = self.page

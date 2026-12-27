@@ -4658,6 +4658,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(before.find('a'), [
                     {'href': f'{checklist}#checklist-title', 'hreflang': lang},
                     {'href': f'/zion-app-network/directory-{locale}.html#service-planning-title', 'hreflang': lang},
+                    {'href': f'{checklist}#rack-access-evidence', 'hreflang': lang, 'data-before-work-rack-return': None},
                     {'href': f'{checklist}#sample-handoff', 'hreflang': lang, 'data-late-po-window': None},
                     {'href': f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#po-site-mismatch-example',
                      'hreflang': lang, 'data-po-site-mismatch-return': None},
@@ -5150,9 +5151,16 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a for a in Page(partial).find('a') if 'data-partial-verification-access' in a],
                                  [{'href': f'field-visit-handoff-2026{suffix}.html#rack-access-evidence',
                                    'hreflang': lang, 'data-partial-verification-access': None}])
-                guide = Page((ROOT / dest).read_text(encoding='utf-8'))
+                guide_source = (ROOT / dest).read_text(encoding='utf-8')
+                guide = Page(guide_source)
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
                 self.assertIn({'id': 'before-work', 'tabindex': '-1'}, guide.find('h2'))
+                before = guide_source.split('id="before-work"', 1)[1].split('id="late-po-window-example"', 1)[0]
+                links = Page(before).find('a')
+                reverse = f'field-visit-handoff-2026{suffix}.html#rack-access-evidence'
+                self.assertEqual([a for a in links if a['href'] == reverse],
+                                 [{'href': reverse, 'hreflang': lang, 'data-before-work-rack-return': None}])
+                self.assertEqual(links[-1], {'href': reverse, 'hreflang': lang, 'data-before-work-rack-return': None})
                 self.assertIn('/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=handoff-worked-examples',
                               [script.get('src') for script in Page(source).find('script')])
 
