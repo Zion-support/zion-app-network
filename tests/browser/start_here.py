@@ -1518,6 +1518,54 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#prepare-quote")).to_be_focused()
                 expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
 
+    def test_two_tickets_and_shared_time_have_local_keyboard_roundtrip(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            filename = f"field-service-completion-pack-2026{suffix}.html"
+            anchor = "#dois-chamados" if locale == "pt-BR" else "#two-tickets"
+            page.route(root + filename, lambda route, *, source=ROOT / filename:
+                       route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + filename + anchor).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    section = page.locator(f'section[aria-labelledby="{anchor[1:]}"]')
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(5)
+                    for i in range(5):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    added = section.locator("[data-two-ticket-shared-time]")
+                    expect(added).to_be_focused()
+                    expect(added).to_have_attribute("href", "#shared-ticket-time")
+                    expect(added).to_have_attribute("hreflang", locale)
+                    expect(added).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + filename + "#shared-ticket-time")
+                    shared = page.locator("#shared-ticket-time")
+                    expect(shared).to_be_focused()
+                    expect(shared.locator("ol li")).to_have_count(3)
+                    shared_links = shared.get_by_role("link")
+                    expect(shared_links).to_have_count(3)
+                    expect(shared_links.nth(0)).to_have_attribute("data-shared-time-tool", "")
+                    expect(shared_links.nth(1)).to_have_attribute("href", "#report")
+                    for i in range(3):
+                        page.keyboard.press("Tab")
+                        expect(shared_links.nth(i)).to_be_focused()
+                    back = shared.locator("[data-shared-time-two-tickets]")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("href", anchor)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + filename + anchor)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+
     def test_two_tickets_open_local_split_custody_evidence_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -1537,8 +1585,10 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator(anchor)).to_be_focused()
                     section = page.locator(f'section[aria-labelledby="{anchor[1:]}"]')
                     links = section.get_by_role("link")
-                    expect(links).to_have_count(4)
+                    expect(links).to_have_count(5)
                     expect(links.first).to_have_attribute("data-follow-up-visit", "")
+                    expect(links.nth(4)).to_have_attribute("href", "#shared-ticket-time")
+                    expect(links.nth(4)).to_have_attribute("hreflang", locale)
                     for i in range(4):
                         page.keyboard.press("Tab")
                         expect(links.nth(i)).to_be_focused()

@@ -6982,10 +6982,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['href'] for a in example_links], [
                     preparation + '#prepare-quote',
                     'https://ziontechgroup.com/pt/#instalacao-unidade-fita', href, return_href,
+                    '#shared-ticket-time',
                 ])
                 self.assertEqual(example_links[3], {
                     'href': return_href, 'hreflang': lang, 'data-independent-return-evidence': None,
                 })
+                self.assertEqual(example_links[4], {
+                    'href': '#shared-ticket-time', 'hreflang': lang, 'data-two-ticket-shared-time': None,
+                })
+                shared = source.split('id="shared-ticket-time"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(len(Page(shared).find('ol')), 1)
+                self.assertEqual(Page(shared).find('a'), [
+                    {'href': '/field-workforce-analytics/' + ('' if locale == 'en' else locale + '/'),
+                     'hreflang': lang, 'data-shared-time-tool': None},
+                    {'href': '#report', 'data-shared-time-report': None},
+                    {'href': '#' + anchor, 'hreflang': lang, 'data-shared-time-two-tickets': None},
+                ])
+                self.assertEqual([attrs.get('tabindex') for attrs in target.find('section')
+                                  if attrs.get('id') == 'shared-ticket-time'], ['-1'])
                 return_target = Page((ROOT / return_guide).read_text(encoding='utf-8'))
                 self.assertEqual(return_target.find('html')[0]['lang'], lang)
                 self.assertEqual([s.get('tabindex') for s in return_target.find('section')
