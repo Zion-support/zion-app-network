@@ -894,6 +894,24 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#client-review")).to_be_focused()
                     expect(page.locator("#client-review-title")).to_be_in_viewport()
                     expect(page.locator("#client-review")).to_contain_text("ST-12")
+                    review = page.locator("#client-review")
+                    review_links = review.get_by_role("link")
+                    expect(review_links).to_have_count(5)
+                    back_to_partial = review_links.last
+                    expect(back_to_partial).to_have_attribute("href", GUIDE_ROOT + report + "#partial-verification")
+                    expect(back_to_partial).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(review_links.nth(index)).to_be_focused()
+                    expect(back_to_partial).to_be_focused()
+                    expect(back_to_partial).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#partial-verification")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(example).to_be_focused()
+                    expect(example.locator("#partial-verification-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
 
 
     def test_a_to_z_showcases_open_the_local_directory_on_mobile_keyboard(self):
