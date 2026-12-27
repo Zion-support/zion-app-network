@@ -208,5 +208,29 @@ class StartHereI18nTest(unittest.TestCase):
                 ])
 
 
+    def test_operational_evidence_links_to_local_logistics_handoff_after_acceptance(self):
+        for locale, filename in PAGES.items():
+            with self.subTest(locale=locale):
+                journey = (ROOT / filename).read_text(encoding="utf-8")
+                suffix = filename.removeprefix("app-network-start-here-2026").removesuffix(".html")
+                checklist = f"/zion-app-network/app-network-operations-evidence-checklist-2026{suffix}.html"
+                target = f"app/network-industry-planning{suffix}.html"
+                handoff = f"/zion-app-network/{target}#logistics-shift-handoff"
+                cards = re.findall(r'<article class="card step">.*?</article>', journey, flags=re.S)
+                closure, = (card for card in cards if 'id="operational-evidence-step"' in card)
+                self.assertEqual([href for _, href in JourneyLinks(closure).anchors], [
+                    checklist, checklist + "#acceptance-pending-example", handoff,
+                ])
+                self.assertEqual(journey.count('data-start-here-logistics-example'), 1)
+                self.assertEqual(journey.count(f'href="{handoff}"'), 1)
+                self.assertIn(f'<a href="{handoff}" hreflang="{locale}" data-start-here-logistics-example>', closure)
+                destination = (ROOT / target).read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{locale}">', destination)
+                self.assertEqual(destination.count('id="logistics-shift-handoff" tabindex="-1"'), 1)
+                segment = destination.split('id="logistics-shift-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertIn("L-204", segment)
+                self.assertNotIn("<form", segment)
+
+
 if __name__ == "__main__":
     unittest.main()
