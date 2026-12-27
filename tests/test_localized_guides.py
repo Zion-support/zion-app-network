@@ -6003,10 +6003,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 text = page.split(target, 1)[1].split('</section>', 1)[0]
                 example = Page(text)
                 self.assertEqual(example.find('h2'), [{'id': 'quote-deadline-conflict-title', 'tabindex': '-1'}])
-                self.assertEqual(len(example.find('p')), 3)
+                self.assertEqual(len(example.find('p')), 4)
                 self.assertEqual(example.find('a'), [{
                     'href': f'app-network-batch80-oct05{suffix}.html#documents',
                     'hreflang': guides.UI[locale]['lang'],
+                }, {
+                    'href': f'/zion-app-network/app/network-field-service-showcase{suffix}.html#service-intake',
+                    'hreflang': guides.UI[locale]['lang'], 'data-deadline-intake-return': None,
                 }])
                 self.assertEqual(example.find('input') + example.find('button'), [])
                 for phrase in (earlier, later, timezone, internal_target):

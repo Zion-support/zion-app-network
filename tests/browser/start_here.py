@@ -10325,6 +10325,25 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator(anchor)).to_be_focused()
                     expect(page.locator(anchor)).to_be_in_viewport()
+                    example = page.locator('section[aria-labelledby="quote-deadline-conflict-title"]')
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    expect(links.first).to_have_attribute("href", f"app-network-batch80-oct05{suffix}.html#documents")
+                    expect(links.first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = links.last
+                    expect(back).to_have_attribute("data-deadline-intake-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + field + "#service-intake")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#service-intake")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(intake).to_be_focused()
+                    expect(intake.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_part_identification_example_preserves_locale_and_opens_spare_readiness(self):
         page = self.page
