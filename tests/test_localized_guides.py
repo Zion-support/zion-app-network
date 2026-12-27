@@ -5521,8 +5521,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), section)
                 parsed = Page(section)
                 self.assertEqual(parsed.find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
-                self.assertEqual([a['href'] for a in parsed.find('a')],
-                                 [r['href'] for r in definition['resources']])
+                expected_links = [r['href'] for r in definition['resources']]
+                form = next(g for g in self.models if g['id'] == 'form-builder-planning')
+                expected_links.insert(4, guides.route(form, locale) + '#request-to-completion')
+                self.assertEqual([a['href'] for a in parsed.find('a')], expected_links)
         self.assertEqual(len(captions), len(guides.LOCALES))
 
     def test_field_completion_footer_uses_the_same_local_home_as_main_navigation(self):
@@ -5672,13 +5674,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 for html in (rendered, committed):
                     definition = html.split('id="define-request"', 1)[1].split('</section>', 1)[0]
                     scoped = [a for a in Page(definition).find('a') if 'form-builder-planning-guide' in a['href']]
-                    self.assertEqual(scoped, [{'href': href, 'hreflang': lang}])
+                    self.assertEqual(scoped, [
+                        {'href': href, 'hreflang': lang},
+                        {'href': guides.route(form, locale) + '#request-to-completion', 'hreflang': lang},
+                    ])
                     self.assertEqual([a for a in Page(html).find('a')
                                       if 'form-builder-planning-guide' in a['href']], scoped)
-                target = Page((ROOT / guides.local_path(form, locale)).read_text(encoding='utf-8'))
+                target_source = (ROOT / guides.local_path(form, locale)).read_text(encoding='utf-8')
+                target = Page(target_source)
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == 'practice'],
                                  ['practice'])
+                self.assertEqual([s.get('tabindex') for s in target.find('section')
+                                  if s.get('id') == 'request-to-completion'], ['-1'])
+                original = target_source.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
+                request_href = guides.route(intake, locale) + '#define-request'
+                self.assertEqual([a for a in Page(original).find('a') if a.get('href') == request_href],
+                                 [{'href': request_href, 'hreflang': lang}])
 
     def test_form_builder_routes_incomplete_requests_to_local_datacenter_intake(self):
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
