@@ -3759,7 +3759,19 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-warranty-cost-example': None},
                     {'href': quote + '#quote-cost-evidence-example', 'hreflang': lang,
                      'data-warranty-provisional-quote': None},
+                    {'href': f'/zion-app-network/storage-maintenance-briefing-2026{suffix}.html#maintenance-brief',
+                     'hreflang': lang, 'data-warranty-maintenance-return': None},
                 ])
+                storage_name = f'storage-maintenance-briefing-2026{suffix}.html'
+                storage_source = (ROOT / storage_name).read_text(encoding='utf-8')
+                storage_page = Page(storage_source)
+                self.assertEqual(storage_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in storage_page.find('section')
+                                  if section.get('id') == 'maintenance-brief'], ['-1'])
+                brief = storage_source.split('id="maintenance-brief"', 1)[1].split('</section>', 1)[0]
+                warranty_href = f'/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#warranty-repair-cost-example'
+                self.assertEqual([link for link in Page(brief).find('a') if link.get('href') == warranty_href],
+                                 [{'href': warranty_href, 'hreflang': lang}])
                 quote_page = Page((ROOT / quote).read_text(encoding='utf-8'))
                 self.assertEqual(quote_page.find('html')[0]['lang'], lang)
                 self.assertEqual([section.get('tabindex') for section in quote_page.find('section')
