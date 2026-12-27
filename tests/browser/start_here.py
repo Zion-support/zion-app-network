@@ -873,7 +873,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#pedido-titulo")).to_be_focused()
                     links = page.locator("#pedido a")
-                    expect(links).to_have_count(6)
+                    expect(links).to_have_count(7)
                     directory = "pt" if locale == "pt-BR" else locale
                     ordered = (
                         report + "#signed-report-correction",
@@ -889,7 +889,11 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(action).to_be_focused()
                         expect(action).to_have_attribute("href", href)
                         expect(action).to_have_attribute("hreflang", locale)
-                    back = links.last
+                    expect(links.nth(6)).to_have_attribute("class", "field-documentation-serial-return")
+                    expect(links.nth(6)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#verify-return")
+                    expect(links.nth(6)).to_have_attribute("hreflang", locale)
+                    back = links.nth(5)
                     expect(back).to_have_class("field-documentation-partial-return")
                     expect(back).to_be_in_viewport()
                     page.keyboard.press("Enter")
@@ -15117,6 +15121,58 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(section).to_be_focused()
                     expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_written_evidence_request_returns_to_local_serial_mismatch_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            asset = f"asset-return-verification-guide{suffix}.html"
+            request = f"field-documentation-readiness{suffix}.html"
+            for filename in (asset, request):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + asset + "#verify-return").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#verify-return")
+                    expect(section).to_be_focused()
+                    expect(section.locator("#verify-return-title")).to_be_in_viewport()
+                    expect(section).to_contain_text("TESTE-042")
+                    expect(section).to_contain_text("TESTE-024")
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(6)
+                    forward = choices.last
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + request + "#pedido-titulo")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(6):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + request + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+                    links = page.locator("#pedido a")
+                    expect(links).to_have_count(7)
+                    back = links.last
+                    expect(back).to_have_attribute("class", "field-documentation-serial-return")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + asset + "#verify-return")
+                    for index in range(7):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + asset + "#verify-return")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#verify-return-title")).to_be_in_viewport()
                     page.keyboard.press("Tab")
                     expect(choices.first).to_be_focused()
 
