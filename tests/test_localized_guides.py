@@ -4853,8 +4853,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(block).find("a"), [
                     {"class": "photo-restriction-report", "href": target + "#report", "hreflang": lang},
                     {"class": "photo-restriction-storage", "href": storage + "#execution-evidence",
-                     "hreflang": lang}
+                     "hreflang": lang},
+                    {"class": "photo-restriction-workflow",
+                     "href": f"/zion-app-network/app/network-field-service-showcase{suffix}.html#service-workflow",
+                     "hreflang": lang},
                 ])
+                workflow_source = (ROOT / f"app/network-field-service-showcase{suffix}.html").read_text(encoding="utf-8")
+                workflow_page = Page(workflow_source)
+                self.assertEqual(workflow_page.find("html")[0]["lang"], lang)
+                self.assertEqual([a.get("tabindex") for a in workflow_page.find("section")
+                                  if a.get("id") == "service-workflow"], ["-1"])
+                workflow = workflow_source.split('id="service-workflow"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(workflow).find("a") if a.get("href", "").endswith("#photo-restriction")],
+                                 [{"href": f"/zion-app-network/{source}#photo-restriction", "hreflang": lang}])
                 report_block = report.split('id="report"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual([a for a in Page(report_block).find("a")
                                   if a.get("class") == "report-photo-restriction"],
