@@ -1339,6 +1339,17 @@ class LocalizedGuideTests(unittest.TestCase):
                         "hreflang": lang}
                 self.assertEqual([a for a in Page(section).find("a") if "data-nameplate-quote-example" in a], [link])
                 self.assertEqual([a for a in page.find("a") if "data-nameplate-quote-example" in a], [link])
+                evidence_name = f"field-documentation-readiness{suffix}.html"
+                photo = {"data-nameplate-photo-restriction": None,
+                         "href": f"/zion-app-network/{evidence_name}#photo-restriction",
+                         "hreflang": lang}
+                self.assertEqual(Page(section).find("a"), [link, photo])
+                self.assertEqual([a for a in page.find("a") if "data-nameplate-photo-restriction" in a], [photo])
+                evidence = Page((ROOT / evidence_name).read_text(encoding="utf-8"))
+                self.assertEqual(evidence.find("html"), [{"lang": lang}])
+                self.assertEqual([a.get("tabindex") for a in evidence.find("section")
+                                  if a.get("id") == "photo-restriction"], ["-1"])
+                self.assertFalse(evidence.find("form"))
                 target = Page((ROOT / target_name).read_text(encoding="utf-8"))
                 self.assertEqual(target.find("html"), [{"lang": lang}])
                 self.assertEqual([a.get("tabindex") for a in target.find("section")

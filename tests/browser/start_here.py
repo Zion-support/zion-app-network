@@ -15487,5 +15487,48 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(choices.first).to_be_focused()
 
 
+    def test_nameplate_photo_restriction_opens_local_written_evidence_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            source = f"power-service-readiness{suffix}.html"
+            evidence = f"field-documentation-readiness{suffix}.html"
+            for filename in (source, evidence):
+                page.route(root + filename, lambda route, *, name=filename:
+                           route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source + "#nameplate-evidence").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#nameplate-evidence")).to_be_focused()
+                    section = page.locator('section[aria-labelledby="example"]')
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(2)
+                    first = choices.nth(0)
+                    expect(first).to_have_attribute("href", GUIDE_ROOT +
+                        f"field-quote-readiness-2026{suffix}.html#quote-part-identification-example")
+                    expect(first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    target = choices.nth(1)
+                    expect(target).to_be_focused()
+                    expect(target).to_have_attribute("data-nameplate-photo-restriction", "")
+                    expect(target).to_have_attribute("href", GUIDE_ROOT + evidence + "#photo-restriction")
+                    expect(target).to_have_attribute("hreflang", locale)
+                    expect(target).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + evidence + "#photo-restriction")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + evidence)
+                    destination = page.locator("#photo-restriction")
+                    expect(destination).to_be_focused()
+                    expect(destination).to_be_in_viewport()
+                    expect(destination.get_by_role("link")).to_have_count(3)
+                    expect(destination.locator("form, input, textarea")).to_have_count(0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
