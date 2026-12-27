@@ -9485,6 +9485,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     scope = page.locator("#define-request")
                     forward = scope.locator(f'a[href="{GUIDE_ROOT}{spare_file}#spare-readiness"]')
                     scope.locator('a[href*="form-builder-planning-guide"][href$="#practice"]').press("Tab")
+                    return_to_request = scope.locator(
+                        f'a[href="{GUIDE_ROOT}form-builder-planning-guide{suffix}.html#request-to-completion"]')
+                    expect(return_to_request).to_be_focused()
+                    expect(return_to_request).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
                     expect(forward).to_be_focused()
                     expect(forward).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Enter")
@@ -15050,6 +15055,60 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(back).to_have_attribute("href", GUIDE_ROOT + form + "#request-to-completion")
                     expect(back).to_have_attribute("hreflang", locale)
                     for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + form + "#request-to-completion")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_datacenter_intake_returns_to_local_request_validation_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            form = f"form-builder-planning-guide{suffix}.html"
+            intake = f"datacenter-service-request-guide-2026{suffix}.html"
+            for filename in (form, intake):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + form + "#request-to-completion").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#request-to-completion")
+                    expect(section).to_be_focused()
+                    expect(section).to_contain_text("SW-014")
+                    expect(section).to_contain_text("SW-015")
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(7)
+                    forward = choices.nth(1)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + intake + "#define-request")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + intake + "#define-request")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    definition = page.locator("#define-request")
+                    expect(definition).to_be_focused()
+                    expect(definition.get_by_role("heading", level=2)).to_be_in_viewport()
+                    links = definition.get_by_role("link")
+                    expect(links).to_have_count(6)
+                    expect(links.nth(3)).to_have_attribute("href", GUIDE_ROOT + form + "#practice")
+                    expect(links.last).to_have_attribute("href", GUIDE_ROOT + f"storage-maintenance-briefing-2026{suffix}.html#spare-readiness")
+                    back = links.nth(4)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + form + "#request-to-completion")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(5):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
                     expect(back).to_be_in_viewport()
