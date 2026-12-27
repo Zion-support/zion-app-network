@@ -2010,6 +2010,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h for h in target.find("h3") if h.get("id") == "acceptance-pending-example"],
                                  [{"id": "acceptance-pending-example", "tabindex": "-1"}])
                 self.assertIn('href="#client-review"', html)
+                partial_name = f"field-service-completion-pack-2026{suffix}.html"
+                partial_href = f"/zion-app-network/{partial_name}#partial-verification"
+                language = guides.UI[locale]["lang"]
+                self.assertEqual(Page(source).find("a"), [
+                    {"href": f"/zion-app-network/app-network-batch77-oct04{suffix}.html#reliability", "hreflang": language},
+                    {"href": example_href, "hreflang": language},
+                    {"href": f"/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion", "hreflang": language},
+                    {"href": acceptance_href, "hreflang": language},
+                    {"href": partial_href, "hreflang": language},
+                ])
+                partial_text = (ROOT / partial_name).read_text(encoding="utf-8")
+                partial_page = Page(partial_text)
+                self.assertEqual(partial_page.find("html")[0]["lang"], language)
+                self.assertEqual([section.get("tabindex") for section in partial_page.find("section")
+                                  if section.get("id") == "partial-verification"], ["-1"])
+                partial = partial_text.split('id="partial-verification"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([link for link in Page(partial).find("a") if "data-partial-limited-acceptance" in link], [{
+                    "href": f"storage-maintenance-briefing-2026{suffix}.html#client-review",
+                    "hreflang": language, "data-partial-limited-acceptance": None,
+                }])
 
 
     def test_service_request_contents_focus_the_local_practice_section(self):
