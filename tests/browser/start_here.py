@@ -6731,7 +6731,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#signed-report-correction")).to_be_focused()
                     example = page.locator('section[aria-labelledby="signed-report-correction"]')
                     links = example.get_by_role("link")
-                    expect(links).to_have_count(3)
+                    expect(links).to_have_count(4)
+                    expect(links.nth(3)).to_have_attribute("class", "report-correction-asset-return")
+                    expect(links.nth(3)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#verify-return")
+                    expect(links.nth(3)).to_have_attribute("hreflang", lang)
                     for index in range(3):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
@@ -15472,7 +15476,8 @@ class StartHereBrowserTests(unittest.TestCase):
         for locale, (suffix, _) in LOCALES.items():
             asset = f"asset-return-verification-guide{suffix}.html"
             request = f"field-documentation-readiness{suffix}.html"
-            for filename in (asset, request):
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for filename in (asset, request, report):
                 page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
                     path=path, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
@@ -15520,6 +15525,36 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section.locator("#verify-return-title")).to_be_in_viewport()
                     page.keyboard.press("Tab")
                     expect(choices.first).to_be_focused()
+                    # Continue the original native order to the signed correction,
+                    # then follow its contextual return without releasing any hold.
+                    for index in range(1, 5):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    correction = choices.nth(4)
+                    expect(correction).to_have_attribute("href", GUIDE_ROOT + report + "#signed-report-correction")
+                    expect(correction).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#signed-report-correction")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#signed-report-correction")).to_be_focused()
+                    example = page.locator('section[aria-labelledby="signed-report-correction"]')
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    asset_back = example.locator(".report-correction-asset-return")
+                    expect(asset_back).to_be_focused()
+                    expect(asset_back).to_be_in_viewport()
+                    expect(asset_back).to_have_attribute("href", GUIDE_ROOT + asset + "#verify-return")
+                    expect(asset_back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + asset + "#verify-return")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section).to_contain_text("TESTE-042")
+                    expect(section).to_contain_text("TESTE-024")
+                    expect(section.locator("#verify-return-title")).to_be_in_viewport()
 
 
     def test_nameplate_photo_restriction_opens_local_written_evidence_example(self):
