@@ -1540,6 +1540,9 @@ class StartHereBrowserTests(unittest.TestCase):
             anchor = "#dois-chamados" if locale == "pt-BR" else "#two-tickets"
             page.route(root + filename, lambda route, *, source=ROOT / filename:
                        route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            page.route(root + handoff, lambda route, *, source=ROOT / handoff:
+                       route.fulfill(path=source, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
@@ -1564,8 +1567,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(shared).to_be_focused()
                     expect(shared.locator("ol li")).to_have_count(3)
                     shared_links = shared.get_by_role("link")
-                    expect(shared_links).to_have_count(3)
+                    expect(shared_links).to_have_count(4)
                     expect(shared_links.nth(0)).to_have_attribute("data-shared-time-tool", "")
+                    expect(shared_links.nth(3)).to_have_attribute(
+                        "href", GUIDE_ROOT + handoff + "#assisted-installation")
+                    expect(shared_links.nth(3)).to_have_attribute("hreflang", locale)
                     expect(shared_links.nth(1)).to_have_attribute("href", "#report")
                     for i in range(3):
                         page.keyboard.press("Tab")
@@ -1579,6 +1585,29 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + filename + anchor)
                     expect(page.locator(anchor)).to_be_focused()
                     expect(page.locator("html")).to_have_attribute("lang", locale)
+                    # Reopen the existing shared-time example by its native fifth
+                    # link, then check the new fourth link without changing a checklist.
+                    for i in range(5):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + filename + "#shared-ticket-time")
+                    expect(shared).to_be_focused()
+                    for i in range(4):
+                        page.keyboard.press("Tab")
+                        expect(shared_links.nth(i)).to_be_focused()
+                    next_example = shared.locator("[data-shared-time-second-technician]")
+                    expect(next_example).to_be_focused()
+                    expect(next_example).to_be_in_viewport()
+                    expect(next_example).to_have_attribute(
+                        "href", GUIDE_ROOT + handoff + "#assisted-installation")
+                    expect(next_example).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#assisted-installation")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#assisted-installation")).to_be_focused()
+                    expect(page.locator("#assisted-installation")).to_be_in_viewport()
+                    expect(page.locator('input[type="checkbox"]:checked')).to_have_count(0)
 
     def test_two_tickets_open_local_split_custody_evidence_by_keyboard(self):
         page = self.page
