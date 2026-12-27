@@ -127,7 +127,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     guide = page.locator("#incident-evidence")
                     expect(guide).to_be_focused()
                     actions = guide.get_by_role("link")
-                    expect(actions).to_have_count(12)
+                    expect(actions).to_have_count(13)
                     timing = actions.nth(6)
                     url = root + report + "#" + anchor
                     expect(timing).to_have_attribute("href", url)
@@ -3392,6 +3392,23 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(incident + "#incident-evidence")
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         expect(page.locator("#incident-evidence")).to_be_focused()
+                        guide = page.locator("#incident-evidence")
+                        guide_links = guide.get_by_role("link")
+                        expect(guide_links).to_have_count(13)
+                        back = guide_links.nth(7)
+                        expect(back).to_have_attribute("href", GUIDE_ROOT + target + "#" + section)
+                        expect(back).to_have_attribute("hreflang", locale)
+                        for index in range(8):
+                            page.keyboard.press("Tab")
+                            expect(guide_links.nth(index)).to_be_focused()
+                        expect(back).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(destination + "#" + section)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(example).to_be_focused()
+                        expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
+                        page.keyboard.press("Tab")
+                        expect(next_step).to_be_focused()
                 page.set_viewport_size({"width": 390, "height": 640})
 
     def test_fictional_pos_dual_barcode_quantity_example_keeps_evidence_separate(self):
@@ -6133,11 +6150,13 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#incident-evidence")
                     expect(section).to_be_focused()
                     incident_links = section.get_by_role("link")
-                    expect(incident_links).to_have_count(12)
-                    forward = incident_links.nth(10)
+                    expect(incident_links).to_have_count(13)
+                    forward = incident_links.nth(11)
                     expect(forward).to_have_attribute("href", GUIDE_ROOT + field + "#timestamp-reconciliation-example")
                     expect(forward).to_have_attribute("hreflang", locale)
-                    for index in range(11):
+                    expect(incident_links.nth(7)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"field-service-completion-pack-2026{suffix}.html#scanner-incident-handoff")
+                    for index in range(12):
                         page.keyboard.press("Tab")
                         expect(incident_links.nth(index)).to_be_focused()
                     expect(forward).to_be_in_viewport()

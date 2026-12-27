@@ -2653,6 +2653,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(evidence_page.find('html')[0]['lang'], lang)
                 self.assertEqual([a.get('tabindex') for a in evidence_page.find('section')
                                   if a.get('id') == 'incident-evidence'], ['-1'])
+                evidence_source = (ROOT / evidence).read_text(encoding='utf-8')
+                incident = evidence_source.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(incident).find('a') if a.get('href') == href],
+                                 [{'href': href, 'hreflang': lang}])
 
     def test_fictional_pos_dual_barcode_quantity_example_keeps_evidence_separate(self):
         locales = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
@@ -3827,8 +3831,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 evidence = html.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
                 links = Page(evidence).find('a')
                 href = f'{guides.ORIGIN}/zion-app-network/{filename}#{anchor}'
+                scanner_href = f'/zion-app-network/{filename}#scanner-incident-handoff'
                 self.assertEqual([a for a in links if a['href'].split('#')[0].endswith(filename)],
-                                 [{'href': href, 'hreflang': lang}])
+                                 [{'href': href, 'hreflang': lang}, {'href': scanner_href, 'hreflang': lang}])
                 self.assertIn('network-industry-planning', links[-1]['href'])
                 destination = Page((ROOT / filename).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
