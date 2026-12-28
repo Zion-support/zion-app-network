@@ -1,55 +1,46 @@
-# App Network — New Concept App: Content Intelligence & GEO Agent
+# Historical concept specification — Content Intelligence & GEO Agent (Batch 126)
 
-**Cluster:** Language / Vertical Hubs · **Batch:** 126 (2026-11-14) · **Status:** Published (5-language HTML) + repo in GitHub  
+**Cluster:** Language / Vertical Hubs · **Batch:** 126 (2026-11-14)  
+**Status:** Five-language guide published. The original standalone application and its repository have not been verified as available. This historical concept record does not establish a deployed scanner, monitor, automation or integration. The original notes described the proposed live site as awaiting enablement; this is not a claim of current deployment.  
 **Owner:** Zion Tech Group · **Lead:** ContentPublisher + Partnerships
 
 ## 1. Purpose
 
-A free, always-online **Content Intelligence & GEO Agent** hub: the intelligence layer for content strategy and AI
-search visibility. It monitors the company's own content and external signals to identify keyword/competitor gaps,
-content clusters, AI-citation weaknesses, and driving/trigger questions — and packages each finding into a scoped
-content brief for the agent marketplace (Batch 117) and implementation vault (Batch 121). This is the "GEO topic
-clusters" content layer applied to live content.
+The concept outlines a manual content and GEO evidence review: compare public topics, record observed AI-answer citations and their sources, and prepare a proposed brief for human review. It does not establish a deployed scanner, monitor or automated handoff.
 
-## 2. Why now (market signal)
+## 2. Historical rationale
 
-- GEO (Generative Engine Optimization) is exploding: 170+ agencies now partner with OtterlyAI to monitor ChatGPT,
-  Google AI Overviews, Claude, Gemini, Copilot, and Perplexity for brand visibility and AI citations.
-- Agentic SEO workflow tools (AirOps, SEOwind, Frase, Semrush, Surfer) automate keyword research → briefs →
-  drafting → scoring → QA → publishing with human review.
-- 5-language support (EN/PT-BR/ES/FR/DE) is Zion's target; content-intelligence + GEO is the engine that keeps
-  every language ranking and cited in AI answers, not just indexed.
+The concept was proposed to help plan content review across languages (EN/PT-BR/ES/FR/DE). Evidence of ranking or citations in third-party AI answers is not guaranteed.
 
-## 3. Core features
+## 3. Manual planning topics (original concepts)
 
-1. **Content-intelligence scanner** — reviews published content against competitors: keyword coverage, topic
-   clusters, AI-citation weaknesses, content gaps.
-2. **GEO visibility monitor** — tracks brand presence and AI citations across ChatGPT, Google AI Overviews, Claude,
-   Gemini, Copilot, Perplexity.
-3. **Competitor benchmarking** — share of voice, brand position, sentiment vs named competitors.
-4. **Content-gap brief generator** — turns each finding into a scoped, briefed content play with keyword targets,
-   driving/trigger questions, FAQ blocks, comparison scorecards.
-5. **Localization geotargeting** — adapts briefs to each of the 5 languages (EN/PT-BR/ES/FR/DE).
-6. **Discovery handoff** → agent marketplace (Batch 117) + implementation vault (Batch 121) + vertical trust (Batch 122).
+1. **Content review** — Compare published topics and keyword coverage using evidence you collect.
+2. **GEO evidence review** — Record observed AI-answer mentions and citations manually with source, date and uncertainty.
+3. **Competitor comparison** — Compare documented public examples without claiming comprehensive share of voice.
+4. **Content brief** — Write a proposed brief with questions, sources and topics for human review.
+5. **Language and region** — Adapt the brief to the intended language and audience with human review.
+6. **Discovery next step** — Use the free questionnaire to explore resources; discuss detailed scope separately.
 
-## 4. Pricing & markup (Zion)
+## 4. Commercial next steps
 
-- **Content Intelligence & GEO Agent:** free, always online (scanner + GEO monitor overview).
-- **Content sprint + GEO audit:** priced per engagement, **minimum 40% markup over all-in cost for Zion**.
-- No order begins without client written confirmation + PO.
+- The guide and online Discovery are free. A detailed GEO assessment may be scoped separately.
+- No purchase or dispatch without formal written acceptance, matching PO and separate Zion operational release.
 
-## 5. Discovery & pitch
+## 5. Discovery and scope
 
-- Free Discovery questionnaire → content-intelligence hub → your content gap + GEO playbook → paid content sprint.
-- Pitch: "Find what we're missing in every language, fix it, and get cited in AI answers across ChatGPT, Google, and Claude — so every city we serve finds us first."
+- Free Discovery offers up to four suggested resources and allows an email-summary request. Acceptance of a request is not proof of delivery.
+- A GEO plan, citations, rankings and automatic transfer to another service are not guaranteed. Detailed scope may be discussed separately by email.
 
-## 6. Repo & links
+## 6. Published guide and availability
 
-- Repo: `zion-content-intelligence-geo-agent` (GitHub, `Zion-support` org).
-- Live app: `https://ziontechgroup.com/content-intelligence-geo-agent/` (awaiting sites enable).
-- App-network hub page: generated 5-language HTML in `zion-app-network/app/`.
+The standalone application and repository were proposed; availability has not been verified. The five-language manual guide is published in the App Network:
+
+- English: [guide](https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026.html)
+- Português: [guide](https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026-pt.html)
+- Español: [guide](https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026-es.html)
+- Français: [guide](https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026-fr.html)
+- Deutsch: [guide](https://ziontechgroup.com/zion-app-network/app-network-content-intelligence-geo-agent-2026-de.html)
 
 ---
 
-**Interlinks:** link `app-network-content-intelligence-geo-agent-2026` ↔ `app-network-geotopics-2026` (GEO),
-↔ `app-network-agent-marketplace-2026` (agent deployment), ↔ `app-network-implementation-vault-2026` (deployment).
+**Historical interlink proposals:** `app-network-content-intelligence-geo-agent-2026` ↔ `app-network-geotopics-2026` (GEO), ↔ `app-network-agent-marketplace-2026` (agent deployment), ↔ `app-network-implementation-vault-2026` (deployment). These were proposed related reading; they do not establish deployment, integration or data transfer.

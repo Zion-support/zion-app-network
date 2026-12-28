@@ -58,7 +58,11 @@
               "description": "Use a fictional test queue to check that complete requests reach a reviewer, incomplete requests stay pending, and repeat submissions do not create a second task.",
               "href": "/zion-app-network/form-builder-planning-guide.html#practice",
               "language": "en",
-              "linkLabel": "Open the Form Builder exercise"
+              "linkLabel": "Open the Form Builder exercise",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide.html#request-to-completion",
+                "label": "Return to the example of checking the site and asset before routing"
+              }
             },
             {
               "name": "Check the spare before a storage visit",
@@ -189,6 +193,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026.html#scope-change-title",
+            "label": "Open the written update for a requested change to the visit scope",
+            "note": "Keep the original approval separate from the requested extra work."
+          },
           "title": "3. Agree the handoff and the completion record",
           "intro": "A complete brief supports a decision; it does not authorize execution. Keep open requirements assigned to a person and a review deadline. Define the client's acceptance contact and the evidence they will receive before the work is released.",
           "resources": [
@@ -218,9 +227,28 @@
             },
             {
               "name": "Classify an urgent visit when the address is missing",
-              "description": "If an urgent request has no site address, record it as pending and ask for the location. Triage is not authorization; keep scheduling on hold until written approval, a matching purchase order and operational release are in place.",
+              "description": "If an urgent request has no site address, record it as pending and ask for the location. Triage is not authorization; keep scheduling on hold until written approval, a matching purchase order and operational release are in place. Even after the address is confirmed, building entry does not prove permission to access the specific rack.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-en.html#dispatch",
               "linkLabel": "Open the urgent-request triage example",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026.html#rack-access-evidence",
+                "label": "Review the fictional example of pending rack access"
+              }
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Fictional example: same price, different site on the purchase order",
+              "description": "The client approved the visit at Site A in writing. The purchase order (PO) lists Site B for the same amount. Record the mismatch and do not book or dispatch. Ask the client to confirm the site, scope and price in writing and provide a matching PO. Wait for Zion’s separate operational release before scheduling.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#late-po-window-example",
+              "linkLabel": "If the provisional hold expired, check what to reconfirm",
+              "language": "en"
+            },
+            {
+              "name": "Separate included work from possible extras",
+              "description": "Use the fictional quote example to distinguish the agreed visit from conditional waiting time and extra work. A revised quote is not approval.",
+              "href": "/zion-app-network/field-quote-readiness-2026.html#quote-fixed-and-extra",
+              "linkLabel": "Review the included visit and conditional extras",
               "language": "en"
             }
           ],
@@ -319,7 +347,11 @@
               "description": "Em uma fila de teste, confira se os pedidos completos chegam à revisão, se os incompletos ficam pendentes e se o reenvio não cria outra tarefa. Use apenas dados fictícios.",
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#practice",
               "language": "pt",
-              "linkLabel": "Abrir o exercício do Form Builder"
+              "linkLabel": "Abrir o exercício do Form Builder",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#request-to-completion",
+                "label": "Voltar ao exemplo de conferência do local e do ativo antes da triagem"
+              }
             },
             {
               "name": "Confira a peça de reposição antes da visita de storage",
@@ -450,6 +482,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-title",
+            "label": "Abra o exemplo de atualização por escrito para uma mudança no escopo da visita",
+            "note": "Mantenha a aprovação original separada do serviço extra solicitado."
+          },
           "title": "3. Combine a passagem do serviço e o registro de conclusão",
           "intro": "Um resumo completo apoia uma decisão; não autoriza a execução. Atribua a cada requisito pendente um responsável e um prazo de revisão. Defina o contato de aceite do cliente e as evidências que ele receberá antes de liberar o trabalho.",
           "resources": [
@@ -479,9 +516,28 @@
             },
             {
               "name": "Faça a triagem de uma visita urgente sem endereço",
-              "description": "Se uma solicitação urgente não informar o endereço do local, registre-a como pendente e peça o endereço. A triagem não autoriza a visita: não agende sem aprovação por escrito, ordem de compra correspondente e liberação operacional.",
+              "description": "Se uma solicitação urgente não informar o endereço do local, registre-a como pendente e peça o endereço. A triagem não autoriza a visita: não agende sem aprovação por escrito, ordem de compra correspondente e liberação operacional. Mesmo com o endereço confirmado, a entrada no prédio não comprova autorização de acesso ao rack específico.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-pt.html#dispatch",
               "linkLabel": "Abrir o exemplo de triagem de solicitação urgente",
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rack-access-evidence",
+                "label": "Veja o exemplo fictício de acesso ao rack pendente"
+              }
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Exemplo fictício: mesmo valor, outro local no pedido de compra",
+              "description": "O cliente aprovou por escrito a visita no Local A. O pedido de compra (PO) indica o Local B, pelo mesmo valor. Registre a divergência e mantenha a visita sem agendamento nem envio de técnico. Peça ao cliente confirmação por escrito do local, escopo e preço e o PO correspondente. Aguarde a liberação operacional separada da Zion antes de agendar.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#late-po-window-example",
+              "linkLabel": "Se a reserva provisória venceu, veja o que precisa reconfirmar",
+              "language": "pt"
+            },
+            {
+              "name": "Separar o trabalho incluído dos possíveis adicionais",
+              "description": "Use o exemplo fictício de cotação para distinguir a visita acordada do tempo de espera condicional e dos serviços adicionais. Uma cotação revisada não é um aceite.",
+              "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-fixed-and-extra",
+              "linkLabel": "Rever a visita incluída e os adicionais condicionais",
               "language": "pt"
             }
           ],
@@ -584,7 +640,11 @@
               "description": "Use datos ficticios en una cola de pruebas. Compruebe que las solicitudes completas llegan a revisión, que las incompletas quedan pendientes y que reenviar la misma solicitud no crea otra tarea.",
               "href": "/zion-app-network/form-builder-planning-guide-es.html#practice",
               "language": "es",
-              "linkLabel": "Abrir el ejercicio de Form Builder"
+              "linkLabel": "Abrir el ejercicio de Form Builder",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide-es.html#request-to-completion",
+                "label": "Volver al ejemplo de comprobar el sitio y el activo antes de derivar la solicitud"
+              }
             },
             {
               "name": "Comprueba el repuesto antes de la visita de almacenamiento",
@@ -715,6 +775,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-title",
+            "label": "Abra el ejemplo de actualización por escrito ante un cambio en el alcance de la visita",
+            "note": "Mantenga la aprobación original separada del trabajo adicional solicitado."
+          },
           "title": "3. Acuerde el traspaso y el registro de finalización",
           "intro": "Un resumen completo facilita una decisión; no autoriza la ejecución. Asigne un responsable y un plazo de revisión a cada requisito pendiente. Defina el contacto de aceptación del cliente y las evidencias que recibirá antes de autorizar el trabajo.",
           "resources": [
@@ -744,9 +809,28 @@
             },
             {
               "name": "Clasifique una visita urgente sin dirección",
-              "description": "Si una solicitud urgente no indica la dirección, regístrela como pendiente y pida la ubicación. Clasificarla no autoriza la visita: no la programe sin aprobación por escrito, la orden de compra correspondiente y la autorización operativa.",
+              "description": "Si una solicitud urgente no indica la dirección, regístrela como pendiente y pida la ubicación. Clasificarla no autoriza la visita: no la programe sin aprobación por escrito, la orden de compra correspondiente y la autorización operativa. Incluso con la dirección confirmada, la entrada al edificio no demuestra la autorización de acceso al rack concreto.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-es.html#dispatch",
               "linkLabel": "Abrir el ejemplo de clasificación de una solicitud urgente",
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-es.html#rack-access-evidence",
+                "label": "Revise el ejemplo ficticio de acceso al rack pendiente"
+              }
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Ejemplo ficticio: mismo importe, otro sitio en la orden de compra",
+              "description": "El cliente aprobó por escrito la visita en el Sitio A. La orden de compra (PO) indica el Sitio B por el mismo importe. Registre la discrepancia y no reserve ni envíe personal. Pida al cliente confirmar por escrito el sitio, el alcance y el precio y emitir la orden correspondiente. Espere la autorización operativa separada de Zion antes de programar.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#late-po-window-example",
+              "linkLabel": "Si venció la reserva provisional, revise qué debe reconfirmar",
+              "language": "es"
+            },
+            {
+              "name": "Separar el trabajo incluido de los posibles extras",
+              "description": "Usa el ejemplo ficticio de cotización para distinguir la visita acordada del tiempo de espera condicional y de los trabajos adicionales. Una cotización revisada no constituye aceptación.",
+              "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-fixed-and-extra",
+              "linkLabel": "Revisar la visita incluida y los extras condicionados",
               "language": "es"
             }
           ],
@@ -845,7 +929,11 @@
               "description": "Dans une file de test, vérifiez avec des données fictives que les demandes complètes sont examinées, que les demandes incomplètes restent en attente et que les doublons ne créent pas de seconde tâche.",
               "href": "/zion-app-network/form-builder-planning-guide-fr.html#practice",
               "language": "fr",
-              "linkLabel": "Ouvrir l’exercice Form Builder"
+              "linkLabel": "Ouvrir l’exercice Form Builder",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide-fr.html#request-to-completion",
+                "label": "Revenir à l’exemple de vérification du site et de l’actif avant l’orientation"
+              }
             },
             {
               "name": "Vérifier la pièce de rechange avant l’intervention sur le stockage",
@@ -976,6 +1064,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-title",
+            "label": "Voir le modèle de mise à jour écrite lorsqu’une intervention change de périmètre",
+            "note": "Distinguez l’approbation initiale des travaux supplémentaires demandés."
+          },
           "title": "3. Convenez de la transmission et du compte rendu de réalisation",
           "intro": "Une demande complète facilite une décision ; elle n’autorise pas l’exécution. Attribuez à chaque exigence ouverte un responsable et une échéance de revue. Définissez le contact d’acceptation du client et les preuves qu’il recevra avant d’autoriser le travail.",
           "resources": [
@@ -1005,9 +1098,28 @@
             },
             {
               "name": "Trier une demande d’intervention urgente sans adresse",
-              "description": "Si une demande urgente ne précise pas l’adresse, laissez-la en attente et demandez le lieu exact. Le tri ne vaut pas autorisation : ne planifiez pas la visite sans accord écrit, bon de commande correspondant et feu vert opérationnel.",
+              "description": "Si une demande urgente ne précise pas l’adresse, laissez-la en attente et demandez le lieu exact. Le tri ne vaut pas autorisation : ne planifiez pas la visite sans accord écrit, bon de commande correspondant et feu vert opérationnel. Même après confirmation de l’adresse, l’entrée dans le bâtiment ne prouve pas l’autorisation d’accès à la baie concernée.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-fr.html#dispatch",
               "linkLabel": "Ouvrir l’exemple de tri d’une demande urgente",
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rack-access-evidence",
+                "label": "Voir l’exemple fictif d’accès à la baie en attente"
+              }
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Exemple fictif : même montant, autre site sur le bon de commande",
+              "description": "Le client a accepté par écrit l’intervention sur le site A. Le bon de commande (PO) indique le site B pour le même montant. Consignez l’écart et ne réservez ni ne dépêchez de technicien. Demandez au client de confirmer par écrit le site, le périmètre et le prix, puis de fournir le bon correspondant. Attendez le feu vert opérationnel distinct de Zion avant de planifier.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#late-po-window-example",
+              "linkLabel": "Si la réservation provisoire a expiré, vérifiez les points à reconfirmer",
+              "language": "fr"
+            },
+            {
+              "name": "Distinguer les travaux inclus des suppléments éventuels",
+              "description": "Utilisez l’exemple fictif de devis pour distinguer la visite convenue du temps d’attente conditionnel et des travaux supplémentaires. Un devis révisé ne vaut pas acceptation.",
+              "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-fixed-and-extra",
+              "linkLabel": "Revoir la visite incluse et les suppléments conditionnels",
               "language": "fr"
             }
           ],
@@ -1106,7 +1218,11 @@
               "description": "Prüfen Sie mit fiktiven Daten in einer Testwarteschlange, ob vollständige Anfragen zur Prüfung gelangen, unvollständige offen bleiben und beim erneuten Senden keine zweite Aufgabe entsteht.",
               "href": "/zion-app-network/form-builder-planning-guide-de.html#practice",
               "language": "de",
-              "linkLabel": "Übung zu Form Builder öffnen"
+              "linkLabel": "Übung zu Form Builder öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide-de.html#request-to-completion",
+                "label": "Zurück zum Beispiel zur Prüfung von Standort und Gerät vor der Weiterleitung"
+              }
             },
             {
               "name": "Das Ersatzteil vor dem Speicherservice prüfen",
@@ -1237,6 +1353,11 @@
         },
         {
           "id": "review-handoff",
+          "followUpLink": {
+            "href": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-title",
+            "label": "Schriftliche Vorlage für eine Änderung des Einsatzumfangs ansehen",
+            "note": "Trennen Sie die ursprüngliche Freigabe von den angefragten Zusatzarbeiten."
+          },
           "title": "3. Vereinbaren Sie Übergabe und Abschlussdokumentation",
           "intro": "Eine vollständige Anfrage unterstützt eine Entscheidung; sie erlaubt keine Ausführung. Ordnen Sie jeder offenen Anforderung eine verantwortliche Person und einen Prüftermin zu. Legen Sie vor der Freigabe fest, wer auf Kundenseite abnimmt und welche Nachweise diese Person erhält.",
           "resources": [
@@ -1266,9 +1387,28 @@
             },
             {
               "name": "Eine dringende Einsatzanfrage ohne Adresse einordnen",
-              "description": "Fehlt die Einsatzadresse in einer dringenden Anfrage, bleibt sie offen. Fragen Sie nach dem Einsatzort. Die Erfassung ist keine Freigabe: Planen Sie erst nach schriftlicher Zustimmung, passender Bestellung und betrieblicher Freigabe.",
+              "description": "Fehlt die Einsatzadresse in einer dringenden Anfrage, bleibt sie offen. Fragen Sie nach dem Einsatzort. Die Erfassung ist keine Freigabe: Planen Sie erst nach schriftlicher Zustimmung, passender Bestellung und betrieblicher Freigabe. Auch bei bestätigter Adresse belegt der Gebäudezutritt nicht die Freigabe für den Zugang zum konkreten Rack.",
               "href": "https://ziontechgroup.com/zion-app-network/cases-de.html#dispatch",
               "linkLabel": "Beispiel zur Einordnung einer dringenden Anfrage öffnen",
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-de.html#rack-access-evidence",
+                "label": "Fiktives Beispiel eines noch offenen Rackzugangs ansehen"
+              }
+            },
+            {
+              "anchorId": "po-site-mismatch-example",
+              "name": "Fiktives Beispiel: gleicher Betrag, anderer Standort in der Bestellung",
+              "description": "Der Kunde hat den Einsatz an Standort A schriftlich genehmigt. Die Bestellung (PO) nennt bei gleichem Betrag Standort B. Halten Sie die Abweichung fest und buchen oder entsenden Sie niemanden. Bitten Sie den Kunden um eine schriftliche Bestätigung von Standort, Umfang und Preis sowie um die passende Bestellung. Warten Sie vor der Terminplanung auf die separate betriebliche Freigabe durch Zion.",
+              "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#late-po-window-example",
+              "linkLabel": "Wenn die vorläufige Reservierung abgelaufen ist: prüfen, was neu zu bestätigen ist",
+              "language": "de"
+            },
+            {
+              "name": "Enthaltene Arbeiten von möglichen Zusatzleistungen trennen",
+              "description": "Nutzen Sie das fiktive Angebotsbeispiel, um den vereinbarten Einsatz von bedingter Wartezeit und Zusatzarbeiten zu unterscheiden. Ein überarbeitetes Angebot ist keine Freigabe.",
+              "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-fixed-and-extra",
+              "linkLabel": "Enthaltenen Einsatz und bedingte Zusatzleistungen prüfen",
               "language": "de"
             }
           ],

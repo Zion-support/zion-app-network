@@ -62,10 +62,14 @@
             },
             {
               "name": "Start with free online Discovery",
-              "description": "Use the questionnaire to organize the business need. Keep its recommendations separate from a diagnosis, quotation or authorization to work.",
+              "description": "Use the questionnaire to organize the business need. Keep its recommendations separate from a diagnosis, quotation or authorization to work. Use general business context only. Keep customer and site identifiers, and diagnostic records, in the authorized work channel.",
               "href": "https://ziontechgroup.com/en/discovery/#dq",
               "language": "en",
-              "linkLabel": "Open the free Discovery questionnaire"
+              "linkLabel": "Open the free Discovery questionnaire",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness.html#pedido-titulo",
+                "label": "Review a fictional written evidence request first"
+              }
             }
           ]
         },
@@ -98,7 +102,19 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Confirm the part’s identity before pricing it",
+              "description": "If the label differs from the approved reference, keep the spare pending. Ask for a legible label with the full part code and revision, and confirm the equipment model before giving a firm price.",
+              "href": "/zion-app-network/field-quote-readiness-2026.html#quote-part-identification-example",
+              "linkLabel": "See how to confirm the complete part code and revision",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-purchase-lot",
+                "label": "Return to the example of confirming the full purchase quantity"
+              }
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
             "label": "Back to the equipment and scope checklist"
@@ -187,10 +203,16 @@
               "href": "/zion-app-network/form-builder-planning-guide.html#request-to-completion",
               "language": "en",
               "linkLabel": "Open request-to-completion planning",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#acceptance-pending-example",
-                "label": "See how to record pending acceptance"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#acceptance-pending-example",
+                  "label": "See how to record pending acceptance"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026.html#partial-verification",
+                  "label": "Return to the example of two of three verified areas"
+                }
+              ]
             }
           ],
           "table": {
@@ -284,10 +306,14 @@
             },
             {
               "name": "Comece pelo Discovery online gratuito",
-              "description": "Use o questionário para organizar a necessidade do negócio. Separe suas recomendações de diagnóstico, cotação ou autorização para executar serviços.",
+              "description": "Use o questionário para organizar a necessidade do negócio. Separe suas recomendações de diagnóstico, cotação ou autorização para executar serviços. Use apenas o contexto geral do negócio. Mantenha identificadores de clientes e locais e registros de diagnóstico no canal de trabalho autorizado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt",
-              "linkLabel": "Abrir o questionário Discovery gratuito"
+              "linkLabel": "Abrir o questionário Discovery gratuito",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-pt-br.html#pedido-titulo",
+                "label": "Ver primeiro um exemplo fictício de solicitação escrita de evidências"
+              }
             }
           ]
         },
@@ -320,7 +346,19 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Confirme a identificação da peça antes de fechar o preço",
+              "description": "Se a etiqueta divergir da referência aprovada, mantenha a peça de reposição pendente. Peça uma etiqueta legível com o código completo e a revisão da peça e confirme o modelo do equipamento antes de dar um preço definitivo.",
+              "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-part-identification-example",
+              "linkLabel": "Veja como confirmar o código completo e a revisão da peça",
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-purchase-lot",
+                "label": "Voltar ao exemplo de confirmação da quantidade total da compra"
+              }
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
             "label": "Voltar ao checklist de equipamento e escopo"
@@ -409,10 +447,16 @@
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#request-to-completion",
               "language": "pt",
               "linkLabel": "Abrir o planejamento da solicitação à conclusão",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#acceptance-pending-example",
-                "label": "Veja como registrar o aceite pendente"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#acceptance-pending-example",
+                  "label": "Veja como registrar o aceite pendente"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#partial-verification",
+                  "label": "Voltar ao exemplo de duas das três áreas verificadas"
+                }
+              ]
             }
           ],
           "table": {
@@ -506,10 +550,14 @@
             },
             {
               "name": "Empiece con Discovery online gratuito",
-              "description": "Use el cuestionario para organizar la necesidad del negocio. Separe sus recomendaciones de un diagnóstico, una oferta o una autorización de trabajo.",
+              "description": "Use el cuestionario para organizar la necesidad del negocio. Separe sus recomendaciones de un diagnóstico, una oferta o una autorización de trabajo. Use solo el contexto general del negocio. Mantenga los identificadores de clientes y centros y los registros de diagnóstico en el canal de trabajo autorizado.",
               "href": "https://ziontechgroup.com/es/discovery/#dq",
               "language": "es",
-              "linkLabel": "Abrir el cuestionario Discovery gratuito"
+              "linkLabel": "Abrir el cuestionario Discovery gratuito",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-es.html#pedido-titulo",
+                "label": "Ver primero un ejemplo ficticio de solicitud escrita de pruebas"
+              }
             }
           ]
         },
@@ -542,7 +590,19 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Confirme la identificación de la pieza antes de fijar el precio",
+              "description": "Si la etiqueta no coincide con la referencia aprobada, mantenga el repuesto como pendiente. Pida una etiqueta legible con el código completo y la revisión de la pieza y confirme el modelo del equipo antes de dar un precio firme.",
+              "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-part-identification-example",
+              "linkLabel": "Vea cómo confirmar el código completo y la revisión de la pieza",
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-purchase-lot",
+                "label": "Volver al ejemplo de confirmación de la cantidad total de la compra"
+              }
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
             "label": "Volver a la lista de verificación del equipo y el alcance"
@@ -631,10 +691,16 @@
               "href": "/zion-app-network/form-builder-planning-guide-es.html#request-to-completion",
               "language": "es",
               "linkLabel": "Abrir la planificación de la solicitud a la finalización",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#acceptance-pending-example",
-                "label": "Consulte cómo registrar la aceptación pendiente"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#acceptance-pending-example",
+                  "label": "Consulte cómo registrar la aceptación pendiente"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-es.html#partial-verification",
+                  "label": "Volver al ejemplo de dos de las tres áreas verificadas"
+                }
+              ]
             }
           ],
           "table": {
@@ -728,10 +794,14 @@
             },
             {
               "name": "Commencer avec Discovery gratuit en ligne",
-              "description": "Utilisez le questionnaire pour structurer le besoin métier. Distinguez ses recommandations d’un diagnostic, d’un devis ou d’une autorisation de travaux.",
+              "description": "Utilisez le questionnaire pour structurer le besoin métier. Distinguez ses recommandations d’un diagnostic, d’un devis ou d’une autorisation de travaux. Limitez-vous au contexte général de l’activité. Conservez les identifiants des clients et des sites ainsi que les données de diagnostic dans le canal de travail autorisé.",
               "href": "https://ziontechgroup.com/fr/discovery/#dq",
               "language": "fr",
-              "linkLabel": "Ouvrir le questionnaire Discovery gratuit"
+              "linkLabel": "Ouvrir le questionnaire Discovery gratuit",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-fr.html#pedido-titulo",
+                "label": "Consulter d’abord un exemple fictif de demande écrite de preuves"
+              }
             }
           ]
         },
@@ -764,7 +834,19 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Confirmez l’identification de la pièce avant de fixer un prix",
+              "description": "Si l’étiquette ne correspond pas à la référence approuvée, laissez la pièce de rechange en attente. Demandez une étiquette lisible avec le code complet et la révision de la pièce, puis confirmez le modèle de l’équipement avant de donner un prix ferme.",
+              "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-part-identification-example",
+              "linkLabel": "Voir comment confirmer le code complet et la révision de la pièce",
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-purchase-lot",
+                "label": "Revenir à l’exemple de confirmation de la quantité totale à acheter"
+              }
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
             "label": "Revenir à la liste de vérification du matériel et du périmètre"
@@ -853,10 +935,16 @@
               "href": "/zion-app-network/form-builder-planning-guide-fr.html#request-to-completion",
               "language": "fr",
               "linkLabel": "Ouvrir le parcours de la demande à la clôture",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#acceptance-pending-example",
-                "label": "Voir comment consigner une acceptation en attente"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#acceptance-pending-example",
+                  "label": "Voir comment consigner une acceptation en attente"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#partial-verification",
+                  "label": "Revenir à l’exemple de deux zones vérifiées sur trois"
+                }
+              ]
             }
           ],
           "table": {
@@ -950,10 +1038,14 @@
             },
             {
               "name": "Mit kostenlosem Online-Discovery beginnen",
-              "description": "Strukturieren Sie den geschäftlichen Bedarf mit dem Fragebogen. Trennen Sie dessen Empfehlungen von Diagnose, Angebot und Arbeitsfreigabe.",
+              "description": "Strukturieren Sie den geschäftlichen Bedarf mit dem Fragebogen. Trennen Sie dessen Empfehlungen von Diagnose, Angebot und Arbeitsfreigabe. Verwenden Sie nur den allgemeinen geschäftlichen Kontext. Kunden- und Standortkennungen sowie Diagnoseunterlagen gehören in den freigegebenen Arbeitskanal.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
-              "linkLabel": "Kostenlosen Discovery-Fragebogen öffnen"
+              "linkLabel": "Kostenlosen Discovery-Fragebogen öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-documentation-readiness-de.html#pedido-titulo",
+                "label": "Zuerst ein fiktives Beispiel für eine schriftliche Nachweisanfrage ansehen"
+              }
             }
           ]
         },
@@ -986,7 +1078,19 @@
               ]
             ]
           },
-          "resources": [],
+          "resources": [
+            {
+              "name": "Das Ersatzteil vor einer verbindlichen Preisangabe identifizieren",
+              "description": "Weicht das Etikett von der freigegebenen Referenz ab, bleibt das Ersatzteil ungeklärt. Bitten Sie um ein lesbares Etikett mit vollständiger Teilenummer und Revision und bestätigen Sie das Gerätemodell, bevor Sie einen verbindlichen Preis nennen.",
+              "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-part-identification-example",
+              "linkLabel": "Vollständige Teilenummer und Revision prüfen",
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-purchase-lot",
+                "label": "Zurück zum Beispiel für die Bestätigung der vollständigen Bestellmenge"
+              }
+            }
+          ],
           "returnLink": {
             "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
             "label": "Zur Checkliste für Geräte und Leistungsumfang zurück"
@@ -1075,10 +1179,16 @@
               "href": "/zion-app-network/form-builder-planning-guide-de.html#request-to-completion",
               "language": "de",
               "linkLabel": "Planung von der Anfrage zum Abschluss öffnen",
-              "relatedLink": {
-                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#acceptance-pending-example",
-                "label": "Beispiel für die Dokumentation einer ausstehenden Abnahme"
-              }
+              "relatedLinks": [
+                {
+                  "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#acceptance-pending-example",
+                  "label": "Beispiel für die Dokumentation einer ausstehenden Abnahme"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-de.html#partial-verification",
+                  "label": "Zurück zum Beispiel mit zwei von drei geprüften Bereichen"
+                }
+              ]
             }
           ],
           "table": {

@@ -107,6 +107,54 @@ class StartHereBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.set_default_timeout(3000)
 
+    def test_sre_restoration_timing_round_trip_preserves_local_keyboard_focus(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            evidence = f"app-network-batch57-sept27{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            anchor = "tempos-do-incidente" if locale == "pt-BR" else "incident-timing"
+            for filename in (evidence, report):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    entry = root + evidence + "#incident-evidence"
+                    self.assertEqual(page.goto(entry).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    guide = page.locator("#incident-evidence")
+                    expect(guide).to_be_focused()
+                    actions = guide.get_by_role("link")
+                    expect(actions).to_have_count(13)
+                    timing = actions.nth(6)
+                    url = root + report + "#" + anchor
+                    expect(timing).to_have_attribute("href", url)
+                    expect(timing).to_have_attribute("hreflang", locale)
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(actions.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    heading = page.locator(f"h2#{anchor}")
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    example = page.locator(f'section[aria-labelledby="{anchor}"]')
+                    expect(example.locator("ol li")).to_have_count(3)
+                    next_links = example.get_by_role("link")
+                    expect(next_links).to_have_count(3)
+                    back = next_links.last
+                    expect(back).to_have_attribute("href", evidence + "#incident-evidence")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(next_links.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(entry)
+                    expect(guide).to_be_focused()
+
     def test_signed_report_correction_opens_the_local_evidence_request(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -116,6 +164,10 @@ class StartHereBrowserTests(unittest.TestCase):
                 source = root + f"field-service-completion-pack-2026{suffix}.html"
                 request = root + f"field-documentation-readiness{suffix}.html#pedido-titulo"
                 filename = ROOT / Path(source).name
+                legal_name = f"app-network-batch80-oct05{suffix}.html"
+                legal = root + legal_name
+                page.route(legal, lambda route, *, path=ROOT / legal_name: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
                 page.route(source, lambda route, *, path=filename: route.fulfill(
                     path=path, content_type="text/html; charset=utf-8"))
                 with self.subTest(locale=locale, width=width):
@@ -125,12 +177,18 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertTrue(page.evaluate(
                         "() => document.documentElement.scrollWidth === document.documentElement.clientWidth"))
                     links = page.locator("#report a")
-                    expect(links).to_have_count(14)
+                    expect(links).to_have_count(15)
+                    expect(links.nth(11)).to_have_attribute("data-report-timestamp-return", "")
+                    expect(links.nth(11)).to_have_attribute(
+                        "href", f"field-documentation-readiness{suffix}.html#timestamp-reconciliation-example")
+                    expect(links.nth(11)).to_have_attribute("hreflang", locale)
+                    expect(links.nth(12)).to_have_attribute("class", "report-photo-restriction")
+                    expect(links.nth(13)).to_have_attribute("data-shared-time-example", "")
                     for link in links.all():
                         page.keyboard.press("Tab")
                         expect(link).to_be_focused()
                     prior = "pt" if locale == "pt-BR" else locale
-                    expect(links.nth(13)).to_have_attribute(
+                    expect(links.nth(14)).to_have_attribute(
                         "href", GUIDE_ROOT + f"directory-{prior}.html#service-planning-title")
                     example = page.locator('#report + section[aria-labelledby="signed-report-correction"]')
                     expect(example.locator("h2")).to_have_attribute("tabindex", "-1")
@@ -159,6 +217,16 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(example).to_contain_text("DEMO-41")
                     page.keyboard.press("Tab")
                     expect(action).to_be_focused()
+                    page.keyboard.press("Tab")
+                    signature = example.locator(".report-correction-signature-review")
+                    expect(signature).to_be_focused()
+                    expect(signature).to_be_in_viewport()
+                    expect(signature).to_have_attribute("href", legal_name + "#review-status")
+                    expect(signature).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(legal + "#review-status")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#review-status")).to_be_focused()
 
     def test_form_rehearsal_opens_the_local_pilot_checklist_by_keyboard(self):
         page = self.page
@@ -264,6 +332,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     directory = "pt" if locale == "pt-BR" else locale
                     expect(page.locator(":focus")).to_have_attribute(
                         "href", f"{GUIDE_ROOT}directory-{directory}.html#service-planning-title")
+                    page.keyboard.press("Tab")
+                    rack = page.locator("[data-before-work-rack-return]")
+                    expect(rack).to_be_focused()
+                    expect(rack).to_have_attribute("href", handoff + "#rack-access-evidence")
+                    expect(rack).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Tab")
                     link = page.locator("[data-late-po-window]")
                     expect(link).to_be_focused()
@@ -391,6 +464,34 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.locator("#quote-cost-evidence-example")).to_be_focused()
                     expect(page.locator("#quote-cost-evidence-title")).to_be_in_viewport()
+                    quote_example = page.locator("#quote-cost-evidence-example")
+                    links = quote_example.get_by_role("link")
+                    expect(links).to_have_count(10)
+                    back = quote_example.locator("[data-quote-coverage-return]")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + entry)
+                    expect(back).to_have_attribute("hreflang", lang)
+                    for index in range(10):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + entry)
+                    expect(card).to_be_focused()
+                    expect(card.locator("h2")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    # Continue the native sequence to the actual localized workbench
+                    # link without activating the external calculator or entering data.
+                    workbench_suffix = {"en": "", "pt": ".pt-br"}.get(locale, "." + locale)
+                    workbench = card.locator('a[href*="supplier-quote-evidence-workbench"]')
+                    expect(workbench).to_have_count(1)
+                    page.keyboard.press("Tab")
+                    expect(workbench).to_be_focused()
+                    expect(workbench).to_be_in_viewport()
+                    expect(workbench).to_have_attribute(
+                        "href", f"/apps/supplier-quote-evidence-workbench{workbench_suffix}.html")
+                    expect(workbench).to_have_attribute("hreflang", lang)
 
     def test_directory_discovery_intro_opens_readiness_without_a_questionnaire(self):
         import json
@@ -531,7 +632,6 @@ class StartHereBrowserTests(unittest.TestCase):
 
     def test_completion_report_and_local_planned_access_example_round_trip_with_mobile_keyboard(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         for locale, (suffix, _) in LOCALES.items():
             report_name = f"field-service-completion-pack-2026{suffix}.html"
@@ -539,23 +639,45 @@ class StartHereBrowserTests(unittest.TestCase):
             for name in (report_name, quote_name):
                 page.route(root + name, lambda route, *, path=ROOT / name:
                            route.fulfill(path=path, content_type="text/html; charset=utf-8"))
-            with self.subTest(locale=locale):
-                self.assertEqual(page.goto(root + report_name + "#report").status, 200)
-                link = page.locator(f'#report a[href="{quote_name}#quote-fixed-and-extra"]')
-                expect(link).to_have_count(1)
-                expect(link).to_have_attribute("hreflang", locale)
-                link.press("Enter")
-                expect(page).to_have_url(root + quote_name + "#quote-fixed-and-extra")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#quote-fixed-and-extra-title")).to_be_in_viewport()
-                return_link = page.locator(f'#quote-fixed-and-extra a[href="{report_name}#report"]')
-                expect(return_link).to_have_count(1)
-                expect(return_link).to_have_attribute("hreflang", locale)
-                return_link.press("Enter")
-                expect(page).to_have_url(root + report_name + "#report")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#report")).to_be_focused()
-                expect(page.locator("#report-title")).to_be_in_viewport()
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + report_name + "#report").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    report = page.locator("#report")
+                    expect(report).to_be_focused()
+                    report_links = report.get_by_role("link")
+                    link = report.locator(f'a[href="{quote_name}#quote-fixed-and-extra"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(report_links.nth(index)).to_be_focused()
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote_name + "#quote-fixed-and-extra")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#quote-fixed-and-extra")
+                    expect(example).to_be_focused()
+                    expect(page.locator("#quote-fixed-and-extra-title")).to_be_in_viewport()
+                    example_links = example.get_by_role("link")
+                    expect(example_links).to_have_count(3)
+                    return_link = example.locator(f'a[href="{report_name}#report"]')
+                    expect(return_link).to_have_count(1)
+                    expect(return_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(example_links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(return_link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report_name + "#report")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(report).to_be_focused()
+                    expect(page.locator("#report-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(report_links.first).to_be_focused()
 
     def test_catalog_field_report_card_opens_partial_verification_with_mobile_keyboard(self):
         page = self.page
@@ -579,6 +701,52 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#partial-verification")).to_be_focused()
                 expect(page.locator("#partial-verification-title")).to_be_in_viewport()
 
+    def test_catalog_milestones_round_trip_keeps_native_focus_in_the_local_guide(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            catalog = f"catalog-navigation{suffix}.html"
+            field = f"app/network-field-service-showcase{suffix}.html"
+            for name in (catalog, field):
+                page.route(root + name, lambda route, *, filename=name: route.fulfill(
+                    path=ROOT / filename, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    catalog_url = root + catalog + f"#field-ticket-{code}"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(catalog_url).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    ticket = page.locator(f"#field-ticket-{code}")
+                    expect(ticket).to_be_focused()
+                    ticket_links = ticket.get_by_role("link")
+                    expect(ticket_links).to_have_count(11)
+                    milestones = ticket_links.nth(3)
+                    expect(milestones).to_have_attribute("href", GUIDE_ROOT + field + "#service-workflow")
+                    expect(milestones).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(ticket_links.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#service-workflow")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    workflow = page.locator("#service-workflow")
+                    expect(workflow).to_be_focused()
+                    expect(workflow.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(workflow.locator("table caption")).to_contain_text("SW-07")
+                    workflow_links = workflow.get_by_role("link")
+                    expect(workflow_links).to_have_count(9)
+                    back = workflow_links.last
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + catalog + f"#field-ticket-{code}")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(9):
+                        page.keyboard.press("Tab")
+                        expect(workflow_links.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(catalog_url)
+                    expect(ticket).to_be_focused()
+
     def test_equipment_warranty_cost_opens_the_local_provisional_quote_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -598,12 +766,13 @@ class StartHereBrowserTests(unittest.TestCase):
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(root + equipment + "#warranty-repair-cost-example").status, 200)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     example = page.locator("#warranty-repair-cost-example")
                     expect(example).to_be_focused()
                     choices = example.get_by_role("link")
-                    expect(choices).to_have_count(2)
+                    expect(choices).to_have_count(4)
                     compare = choices.nth(0)
                     expect(compare).to_have_attribute("data-warranty-cost-example", "")
                     expect(compare).to_have_attribute("hreflang", locale)
@@ -621,6 +790,39 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#quote-cost-evidence-example")).to_be_focused()
                     expect(page.locator("#quote-cost-evidence-title")).to_be_in_viewport()
+                    evidence = page.locator("#quote-cost-evidence-example")
+                    links = evidence.get_by_role("link")
+                    expect(links).to_have_count(10)
+                    back = evidence.locator("[data-quote-warranty-return]")
+                    expect(back).to_have_attribute("href", equipment + "#warranty-repair-cost-example")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#warranty-repair-cost-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
+                    # Keep the original return and exercise the additional fourth
+                    # link to confirmed landed-cost evidence without using inputs.
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    landed_link = example.locator("[data-warranty-landed-cost]")
+                    expect(landed_link).to_be_focused()
+                    expect(landed_link).to_be_in_viewport()
+                    expect(landed_link).to_have_attribute("href", GUIDE_ROOT + quote + "#quote-landed-cost-example")
+                    expect(landed_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote + "#quote-landed-cost-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    landed = page.locator("#quote-landed-cost-example")
+                    expect(landed).to_be_focused()
+                    expect(landed.get_by_role("heading")).to_be_in_viewport()
+                    expect(landed).to_contain_text("800 + 100 + 25 = 925")
 
     def test_partial_field_verification_opens_local_written_rack_access_example(self):
         page = self.page
@@ -635,18 +837,21 @@ class StartHereBrowserTests(unittest.TestCase):
         for locale, (suffix, _) in LOCALES.items():
             report = f"field-service-completion-pack-2026{suffix}.html"
             handoff = f"field-visit-handoff-2026{suffix}.html"
-            for name in (report, handoff):
+            request = f"field-documentation-readiness{suffix}.html"
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            for name in (report, handoff, request, storage):
                 page.route(root + name, lambda route, *, filename=name: route.fulfill(
                     path=ROOT / filename, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
                     page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
                     self.assertEqual(page.goto(root + report + "#partial-verification").status, 200)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     example = page.locator("#partial-verification")
                     expect(example).to_be_focused()
                     choices = example.get_by_role("link")
-                    expect(choices).to_have_count(2)
+                    expect(choices).to_have_count(4)
                     report_link = choices.nth(0)
                     expect(report_link).to_have_attribute("href", "#report")
                     access_link = choices.nth(1)
@@ -663,6 +868,111 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#rack-access-evidence")).to_be_focused()
                     expect(page.locator("#rack-access-evidence-title")).to_be_in_viewport()
+                    rack = page.locator("#rack-access-evidence")
+                    rack_links = rack.get_by_role("link")
+                    expect(rack_links).to_have_count(2)
+                    expect(rack_links.nth(0)).to_have_attribute(
+                        "href", f"app-network-operations-evidence-checklist-2026{suffix}.html#before-work")
+                    expect(rack_links.nth(0)).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(rack_links.nth(0)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back_to_partial = rack.locator("[data-rack-partial-return]")
+                    expect(back_to_partial).to_be_focused()
+                    expect(back_to_partial).to_be_in_viewport()
+                    expect(back_to_partial).to_have_attribute("href", GUIDE_ROOT + report + "#partial-verification")
+                    expect(back_to_partial).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#partial-verification")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(example).to_be_focused()
+                    expect(example.locator("#partial-verification-title")).to_be_in_viewport()
+
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + report + "#partial-verification").status, 200)
+                    expect(example).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(access_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    request_link = choices.nth(2)
+                    expect(request_link).to_be_focused()
+                    expect(request_link).to_be_in_viewport()
+                    expect(request_link).to_have_attribute("href", request + "#pedido-titulo")
+                    expect(request_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + request + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    links = page.locator("#pedido a")
+                    expect(links).to_have_count(8)
+                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT +
+                        f"storage-maintenance-briefing-2026{suffix}.html#maintenance-brief")
+                    expect(links.nth(7)).to_have_attribute("hreflang", locale)
+                    directory = "pt" if locale == "pt-BR" else locale
+                    ordered = (
+                        report + "#signed-report-correction",
+                        f"app-network-operations-evidence-checklist-2026{suffix}.html#before-closure",
+                        f"equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-purchase-lot",
+                        GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#split-custody",
+                        GUIDE_ROOT + f"directory-{directory}.html#field-documentation-card",
+                        report + "#partial-verification",
+                    )
+                    for index, href in enumerate(ordered):
+                        page.keyboard.press("Tab")
+                        action = links.nth(index)
+                        expect(action).to_be_focused()
+                        expect(action).to_have_attribute("href", href)
+                        expect(action).to_have_attribute("hreflang", locale)
+                    expect(links.nth(6)).to_have_attribute("class", "field-documentation-serial-return")
+                    expect(links.nth(6)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#verify-return")
+                    expect(links.nth(6)).to_have_attribute("hreflang", locale)
+                    back = links.nth(5)
+                    expect(back).to_have_class("field-documentation-partial-return")
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#partial-verification")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(example).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(access_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(request_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    limited = example.locator("[data-partial-limited-acceptance]")
+                    expect(limited).to_be_focused()
+                    expect(limited).to_be_in_viewport()
+                    expect(limited).to_have_attribute("href", storage + "#client-review")
+                    expect(limited).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#client-review")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#client-review")).to_be_focused()
+                    expect(page.locator("#client-review-title")).to_be_in_viewport()
+                    expect(page.locator("#client-review")).to_contain_text("ST-12")
+                    review = page.locator("#client-review")
+                    review_links = review.get_by_role("link")
+                    expect(review_links).to_have_count(5)
+                    back_to_partial = review_links.last
+                    expect(back_to_partial).to_have_attribute("href", GUIDE_ROOT + report + "#partial-verification")
+                    expect(back_to_partial).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(review_links.nth(index)).to_be_focused()
+                    expect(back_to_partial).to_be_focused()
+                    expect(back_to_partial).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#partial-verification")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(example).to_be_focused()
+                    expect(example.locator("#partial-verification-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+
 
     def test_a_to_z_showcases_open_the_local_directory_on_mobile_keyboard(self):
         page = self.page
@@ -798,6 +1108,60 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.get_by_role("heading", level=1)).to_have_text("Discovery fixture")
 
+    def test_a_to_z_showcase_institutional_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        labels = {"en": "Homepage", "pt-BR": "Página inicial", "es": "Página principal",
+                  "fr": "Accueil", "de": "Startseite"}
+        for lang, label in labels.items():
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            directory = f"app/network-master-directory-2026{suffix}.html"
+            guide = f"app/network-complete-a-z-2026-showcase{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            site = ORIGIN + "/" + ("" if code == "en" else f"{code}/")
+            footer = ORIGIN if code == "en" else site
+            for url, file in ((root + directory, directory), (root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory).status, 200)
+                    incoming = page.locator('main a[href="' + root + guide + '"][hreflang="' + lang + '"]')
+                    expect(incoming).to_have_count(1)
+                    incoming.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    nav = page.locator("nav.top a")
+                    brand = nav.nth(0)
+                    expect(brand).to_have_attribute("href", site)
+                    expect(brand).to_have_attribute("hreflang", lang)
+                    main_home = page.locator('main a[href="' + site + '"]')
+                    expect(main_home).to_have_count(2)
+                    for link in (main_home.nth(0), main_home.nth(1)):
+                        expect(link).to_have_attribute("hreflang", lang)
+                    expect(main_home.nth(1)).to_have_text(label)
+                    footer_home = page.locator("footer a").nth(0)
+                    expect(footer_home).to_have_attribute("href", footer)
+                    expect(footer_home).to_have_attribute("hreflang", lang)
+                    # Check native focus order without activating institutional or mail links.
+                    brand.press("Tab")
+                    expect(nav.nth(1)).to_be_focused()
+                    expect(nav.nth(1)).to_be_in_viewport()
+                    expect(nav.nth(1)).to_have_attribute("href", root + home)
+                    expect(nav.nth(1)).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Shift+Tab")
+                    expect(brand).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(nav.nth(1)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
     def test_a_to_z_header_and_inline_navigation_stay_in_the_selected_language(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -890,7 +1254,9 @@ class StartHereBrowserTests(unittest.TestCase):
                 resources = page.locator("main h2 + ul").nth(1).get_by_role("link")
                 expect(resources).to_have_count(10)
                 expect(resources.nth(7)).to_have_attribute("href", root + entry)
-                expect(resources.nth(9)).to_have_attribute("href", ORIGIN + "/")
+                site = ORIGIN + "/" + ("" if locale == "en" else f"{locale[:2]}/")
+                expect(resources.nth(9)).to_have_attribute("href", site)
+                expect(resources.nth(9)).to_have_attribute("hreflang", locale)
                 for index, path in (*enumerate(guides), (8, hub)):
                     with self.subTest(width=width, locale=locale, resource=path or "app hub"):
                         link = resources.nth(index)
@@ -958,24 +1324,102 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(cards.first).to_be_focused()
                         expect(cards.first).to_be_in_viewport()
 
+    def test_sales_leadgen_field_request_opens_local_service_intake_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=service-request-po-site", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            lead_suffix = "-pt" if lang == "pt-BR" else suffix
+            source = f"app-network-sales-leadgen-2026{lead_suffix}.html"
+            destination = f"datacenter-service-request-guide-2026{suffix}.html"
+            for name in (source, destination):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            entry = root + source + "#lead-field-request"
+            target = root + destination + "#define-request"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(entry).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    case = page.locator("#lead-field-request")
+                    expect(case).to_be_focused()
+                    expect(case).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    link = case.get_by_role("link")
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("data-lead-field-request", "")
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#define-request")
+                    expect(link).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#define-request")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    page.go_back()
+                    expect(page).to_have_url(entry)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(case).to_be_in_viewport()
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#define-request")
+                    page.goto(root + source + "#lead-triage-example")
+                    expect(page).to_have_url(root + source + "#lead-triage-example")
+                    expect(page.locator("#lead-triage-example")).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_sales_leadgen_mobile_keyboard_opens_local_triage(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         for locale in LOCALES:
             code = "pt" if locale == "pt-BR" else locale
             suffix = "" if code == "en" else f"-{code}"
             url = ORIGIN + GUIDE_ROOT + f"app-network-sales-leadgen-2026{suffix}.html"
             anchor = "#lead-triage-example"
-            with self.subTest(locale=locale):
-                self.assertEqual(page.goto(url).status, 200)
-                page.locator(f'main a[href="{anchor}"]').press("Enter")
-                expect(page).to_have_url(url + anchor)
-                expect(page.locator(anchor)).to_be_focused()
-                expect(page.locator(anchor)).to_be_in_viewport()
-                score_url = ORIGIN + "/lead-score-copilot/" + (code + "/" if suffix else "")
-                expect(page.locator(f'{anchor} a[hreflang="{locale}"]')).to_have_attribute(
-                    "href", score_url
-                )
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(url).status, 200)
+                    page.locator(f'main a[href="{anchor}"]').press("Enter")
+                    expect(page).to_have_url(url + anchor)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+                    score_url = ORIGIN + "/lead-score-copilot/" + (code + "/" if suffix else "")
+                    expect(page.locator(f'{anchor} a[hreflang="{locale}"]')).to_have_attribute(
+                        "href", score_url
+                    )
+                    page.keyboard.press("Tab")
+                    expect(page.locator(f'{anchor} a[hreflang="{locale}"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    free_discovery = page.locator("main .disc a.cta.green")
+                    expect(free_discovery).to_have_count(1)
+                    expect(free_discovery).to_be_focused()
+                    expect(free_discovery).to_have_attribute("href", f"{ORIGIN}/{code}/discovery/")
+                    page.keyboard.press("Tab")
+                    network_home = page.locator("main .disc a.cta.alt")
+                    expect(network_home).to_be_focused()
+                    expect(network_home).to_be_in_viewport()
+                    network_url = ORIGIN + GUIDE_ROOT + ("" if code == "en" else f"home-{code}.html")
+                    expect(network_home).to_have_attribute("href", network_url)
+                    expect(network_home).to_have_attribute("hreflang", locale)
+                    institutional_url = ORIGIN if code == "en" else f"{ORIGIN}/{code}/"
+                    for selector in ("main > p:last-child > a:first-child", "footer a"):
+                        home_link = page.locator(selector)
+                        expect(home_link).to_have_count(1)
+                        expect(home_link).to_have_attribute("href", institutional_url)
+                        expect(home_link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(network_url)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
 
     def test_catalog_logistics_handoff_round_trip_preserves_language_and_focus(self):
         page = self.page
@@ -1044,6 +1488,43 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#pedido-titulo")).to_be_focused()
                 expect(page.locator("#pedido-titulo")).to_be_in_viewport()
 
+    def test_logistics_handoff_opens_the_local_pending_customer_acceptance_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            handoff = f"app/network-industry-planning{suffix}.html"
+            review = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            for filename in (handoff, review):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + handoff + "#logistics-shift-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#logistics-shift-handoff")
+                    expect(section).to_be_focused()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(7)
+                    evidence = choices.nth(3)
+                    expect(evidence).to_have_attribute("href",
+                        GUIDE_ROOT + f"field-documentation-readiness{suffix}.html#pedido-titulo")
+                    acceptance = choices.nth(4)
+                    expect(acceptance).to_have_attribute("href",
+                        GUIDE_ROOT + review + "#acceptance-pending-example")
+                    expect(acceptance).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(acceptance).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#acceptance-pending-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    anchor = page.locator("#acceptance-pending-example")
+                    expect(anchor).to_be_focused()
+                    expect(anchor).to_be_in_viewport()
+
     def test_second_ticket_opens_the_local_follow_up_preparation_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
@@ -1067,6 +1548,121 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#prepare-quote")).to_be_focused()
                 expect(page.locator("#prepare-quote-title")).to_be_in_viewport()
+
+    def test_two_tickets_and_shared_time_have_local_keyboard_roundtrip(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            filename = f"field-service-completion-pack-2026{suffix}.html"
+            anchor = "#dois-chamados" if locale == "pt-BR" else "#two-tickets"
+            page.route(root + filename, lambda route, *, source=ROOT / filename:
+                       route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            page.route(root + handoff, lambda route, *, source=ROOT / handoff:
+                       route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + filename + anchor).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    section = page.locator(f'section[aria-labelledby="{anchor[1:]}"]')
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(5)
+                    for i in range(5):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    added = section.locator("[data-two-ticket-shared-time]")
+                    expect(added).to_be_focused()
+                    expect(added).to_have_attribute("href", "#shared-ticket-time")
+                    expect(added).to_have_attribute("hreflang", locale)
+                    expect(added).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + filename + "#shared-ticket-time")
+                    shared = page.locator("#shared-ticket-time")
+                    expect(shared).to_be_focused()
+                    expect(shared.locator("ol li")).to_have_count(3)
+                    shared_links = shared.get_by_role("link")
+                    expect(shared_links).to_have_count(4)
+                    expect(shared_links.nth(0)).to_have_attribute("data-shared-time-tool", "")
+                    expect(shared_links.nth(3)).to_have_attribute(
+                        "href", GUIDE_ROOT + handoff + "#assisted-installation")
+                    expect(shared_links.nth(3)).to_have_attribute("hreflang", locale)
+                    expect(shared_links.nth(1)).to_have_attribute("href", "#report")
+                    for i in range(3):
+                        page.keyboard.press("Tab")
+                        expect(shared_links.nth(i)).to_be_focused()
+                    back = shared.locator("[data-shared-time-two-tickets]")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("href", anchor)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + filename + anchor)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    # Reopen the existing shared-time example by its native fifth
+                    # link, then check the new fourth link without changing a checklist.
+                    for i in range(5):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + filename + "#shared-ticket-time")
+                    expect(shared).to_be_focused()
+                    for i in range(4):
+                        page.keyboard.press("Tab")
+                        expect(shared_links.nth(i)).to_be_focused()
+                    next_example = shared.locator("[data-shared-time-second-technician]")
+                    expect(next_example).to_be_focused()
+                    expect(next_example).to_be_in_viewport()
+                    expect(next_example).to_have_attribute(
+                        "href", GUIDE_ROOT + handoff + "#assisted-installation")
+                    expect(next_example).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#assisted-installation")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#assisted-installation")).to_be_focused()
+                    expect(page.locator("#assisted-installation")).to_be_in_viewport()
+                    expect(page.locator('input[type="checkbox"]:checked')).to_have_count(0)
+
+    def test_two_tickets_open_local_split_custody_evidence_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            guide = f"asset-return-verification-guide{suffix}.html"
+            anchor = "#dois-chamados" if locale == "pt-BR" else "#two-tickets"
+            for filename in (report, guide):
+                page.route(root + filename, lambda route, *, source=ROOT / filename:
+                           route.fulfill(path=source, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + report + anchor).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    section = page.locator(f'section[aria-labelledby="{anchor[1:]}"]')
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(5)
+                    expect(links.first).to_have_attribute("data-follow-up-visit", "")
+                    expect(links.nth(4)).to_have_attribute("href", "#shared-ticket-time")
+                    expect(links.nth(4)).to_have_attribute("hreflang", locale)
+                    for i in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    added = section.locator("[data-independent-return-evidence]")
+                    expect(added).to_be_focused()
+                    expect(added).to_be_in_viewport()
+                    expect(added).to_have_attribute("href", GUIDE_ROOT + guide + "#split-custody")
+                    expect(added).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#split-custody")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    target = page.locator("#split-custody")
+                    expect(target).to_be_focused()
+                    expect(target.get_by_role("heading").first).to_be_in_viewport()
 
     def test_solar_worked_example_uses_local_pilot_evidence_with_keyboard(self):
         page = self.page
@@ -1195,6 +1791,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(links.first).to_have_attribute("href", complete)
                     page.keyboard.press("Tab")
                     expect(links.nth(1)).to_be_focused()
+                    expect(links.nth(1)).to_have_attribute("href", f"{ORIGIN}/{code}/discovery/")
                     page.keyboard.press("Tab")
                     back = section.locator("[data-field-evidence-language-return]")
                     expect(back).to_be_focused()
@@ -1364,6 +1961,157 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page.locator("#more-guides-title")).to_be_in_viewport()
                         page.keyboard.press("Tab")
                         expect(page.locator("#more-guides summary").first).to_be_focused()
+
+    def test_on_call_peak_card_opens_the_local_shift_qualification_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            sre = f"app-network-batch57-sept27{suffix}.html"
+            people = f"app-network-batch78-oct04{suffix}.html"
+            for filename in (sre, people):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + sre + "#on-call-planning").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    cards = page.locator("#on-call-planning").get_by_role("article")
+                    expect(cards).to_have_count(2)
+                    actions = cards.last.get_by_role("link")
+                    expect(actions).to_have_count(2)
+                    primary, direct = actions.first, actions.last
+                    expect(primary).to_have_attribute("href", root + people + "#people-planning")
+                    expect(primary).to_have_attribute("hreflang", locale)
+                    expect(direct).to_have_attribute("href", GUIDE_ROOT + people + "#shift-qualification-example")
+                    expect(direct).to_have_attribute("hreflang", locale)
+                    primary.focus()
+                    page.keyboard.press("Tab")
+                    expect(direct).to_be_focused()
+                    expect(direct).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + people + "#shift-qualification-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#shift-qualification-example")
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(example.get_by_role("link").first).to_be_focused()
+                    expect(example.get_by_role("link")).to_have_count(2)
+                    back = example.locator(f'a[href="{GUIDE_ROOT}{sre}#on-call-planning"]')
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + sre + "#on-call-planning")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    source = page.locator("#on-call-planning")
+                    expect(source).to_be_focused()
+                    expect(source.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(source.get_by_role("link").first).to_be_focused()
+
+    def test_missing_meter_reading_round_trip_keeps_local_keyboard_focus(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, (suffix, _) in LOCALES.items():
+            baseline = f"app-network-batch78-oct04{suffix}.html"
+            missing = f"app/network-green-energy-education-showcase{suffix}.html"
+            for filename in (baseline, missing):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + baseline + "#energy-water").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    comparison = page.locator("#energy-water")
+                    expect(comparison).to_be_focused()
+                    comparison_links = comparison.get_by_role("link")
+                    expect(comparison_links).to_have_count(14)
+                    for index in range(13):
+                        page.keyboard.press("Tab")
+                        expect(comparison_links.nth(index)).to_be_focused()
+                    forward = comparison_links.nth(12)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + missing + "#energy")
+                    expect(forward).to_have_attribute("hreflang", lang)
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+
+                    expect(page).to_have_url(root + missing + "#energy")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    energy = page.locator("#energy")
+                    expect(energy).to_be_focused()
+                    expect(energy.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(energy.get_by_role("table")).to_contain_text("117 kWh")
+                    energy_links = energy.get_by_role("link")
+                    expect(energy_links).to_have_count(6)
+                    page.keyboard.press("Tab")
+                    expect(energy_links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = energy_links.nth(1)
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("href", root + baseline + "#energy-water")
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Enter")
+
+                    expect(page).to_have_url(root + baseline + "#energy-water")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(comparison).to_be_focused()
+                    expect(comparison.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(comparison_links.first).to_be_focused()
+
+    def test_energy_example_language_switch_preserves_the_focused_meter_section(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=green-education-energy-anchor", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        guides = {lang: f"app/network-green-energy-education-showcase{suffix}.html"
+                  for lang, (suffix, _) in LOCALES.items()}
+        for filename in guides.values():
+            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        languages = list(guides)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for index, source in enumerate(languages):
+                target = languages[(index + 1) % len(languages)]
+                with self.subTest(width=width, source=source, target=target):
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guides[source] + "#energy").status, 200)
+                    section = page.locator("#energy")
+                    expect(section).to_be_focused()
+                    nav = page.locator("nav.languages")
+                    links = nav.get_by_role("link")
+                    expect(links).to_have_count(5)
+                    for lang, filename in guides.items():
+                        expect(nav.locator(f'a[hreflang="{lang}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + filename + "#energy")
+                    # Approach the destination through a neighboring language control.
+                    previous_index = index if target != languages[0] else 1
+                    links.nth(previous_index).focus()
+                    page.keyboard.press("Tab" if target != languages[0] else "Shift+Tab")
+                    switch = nav.locator(f'a[hreflang="{target}"]')
+                    expect(switch).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guides[target] + "#energy")
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guides[target])
+                    page.keyboard.press("Tab")
+                    expect(section.get_by_role("link").first).to_be_focused()
+
+                    # Existing supported anchors are retained, not replaced by #energy.
+                    for fragment in ("#education", "#pilot-decision", "", "#practice", "#energy-extra"):
+                        page.goto(root + guides[source] + fragment)
+                        preserved = fragment if fragment in ("#education", "#pilot-decision") else ""
+                        expect(switch).to_have_attribute("href", GUIDE_ROOT + guides[target] + preserved)
 
     def test_energy_meter_examples_round_trip_from_the_local_directory(self):
         import json
@@ -1539,11 +2287,70 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(lane)).to_be_focused()
                 expect(page.locator(lane + "-title")).to_be_in_viewport()
 
+    def test_field_service_workflow_language_switch_preserves_report_context(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=field-service-workflow", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        guides = {lang: f"app/network-field-service-showcase{suffix}.html"
+                  for lang, (suffix, _) in LOCALES.items()}
+        for name in guides.values():
+            page.route(root + name, lambda route, *, name=name:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+        languages = list(guides)
+        for width in (390, 1366):
+            page.set_viewport_size({"width": width, "height": 720})
+            for index, (lang, source) in enumerate(guides.items()):
+                with self.subTest(width=width, lang=lang):
+                    next_lang = languages[(index + 1) % len(languages)]
+                    target = guides[next_lang]
+                    fragment = "#service-workflow"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source + fragment).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(fragment)).to_be_focused()
+                    for code, path in guides.items():
+                        expect(page.locator(f'nav.languages a[hreflang="{code}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + path + fragment)
+                    switcher = page.locator(f'nav.languages a[hreflang="{next_lang}"]')
+                    preceding = page.locator("nav.languages a, .guide-contents a, #service-intake a").all()
+                    for previous in reversed(preceding):
+                        page.keyboard.press("Shift+Tab")
+                        expect(previous).to_be_focused()
+                        if switcher.evaluate("el => el === document.activeElement"):
+                            break
+                    expect(switcher).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + target + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", next_lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + target)
+                    section = page.locator(fragment)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#service-workflow-title")).to_be_in_viewport()
+                    next_suffix = LOCALES[next_lang][0]
+                    expected = (
+                        root + f"app-network-operations-evidence-checklist-2026{next_suffix}.html",
+                        root + f"field-visit-handoff-2026{next_suffix}.html#checklist-title",
+                        GUIDE_ROOT + f"field-visit-handoff-2026{next_suffix}.html#replacement-serial-mismatch",
+                        root + f"field-service-completion-pack-2026{next_suffix}.html#report",
+                    )
+                    links = section.locator("a")
+                    expect(links).to_have_count(9)
+                    for link_index, href in enumerate(expected):
+                        link = links.nth(link_index)
+                        expect(link).to_have_attribute("href", href)
+                        expect(link).to_have_attribute("hreflang", next_lang)
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    expect(links.nth(3)).to_be_in_viewport()
+
+
     def test_field_service_language_switch_preserves_intake_and_six_decisions(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=field-service-decisions", lambda route:
+        page.route(root + helper + "?v=field-service-workflow", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         guides = {lang: f"app/network-field-service-showcase{suffix}.html"
                   for lang, (suffix, _) in LOCALES.items()}
@@ -1591,7 +2398,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=service-request-rescheduled",
+        page.route(root + helper + "?v=service-request-po-site",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for suffix, _ in LOCALES.values():
             name = f"datacenter-service-request-guide-2026{suffix}.html"
@@ -1603,7 +2410,8 @@ class StartHereBrowserTests(unittest.TestCase):
             suffix, target_suffix = LOCALES[locale][0], LOCALES[destination][0]
             source = f"datacenter-service-request-guide-2026{suffix}.html"
             target = f"datacenter-service-request-guide-2026{target_suffix}.html"
-            for section in ("define-request", "prepare-quote", "rescheduled-installation", "review-handoff"):
+            for section in ("define-request", "prepare-quote", "rescheduled-installation", "review-handoff",
+                            "po-site-mismatch-example"):
                 with self.subTest(locale=locale, destination=destination, section=section):
                     page.goto("about:blank")
                     anchor = "#" + section
@@ -1678,7 +2486,11 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(a).to_have_count(1)
                         expect(a).to_have_attribute("hreflang", locale)
                         card = a.locator("xpath=ancestor::article")
-                        original = card.locator('a[href*="field-service-completion-pack"]')
+                        # Datacenter links to the report page; custody has two report anchors.
+                        original_selector = ('a[href*="field-service-completion-pack"]'
+                                             if fragment == "review-handoff"
+                                             else 'a[href*="field-service-completion-pack"][href$="#report"]')
+                        original = card.locator(original_selector)
                         expect(original).to_have_count(1)
                         original.press("Tab")
                         expect(a).to_be_focused()
@@ -1762,6 +2574,518 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(first).to_be_focused()
                     expect(first).to_have_value("120")
 
+    def test_agent_marketplace_conversion_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-agent-marketplace-2026{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    actions = page.locator(".disc a.cta")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab and reverse Tab, never open the questionnaire.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_ai_sdr_multi_agent_conversion_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-ai-sdr-multi-agent-2026{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    actions = page.locator(".disc a.cta")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab and reverse Tab, never open the questionnaire.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_content_intelligence_geo_agent_conversion_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-content-intelligence-geo-agent-2026{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    actions = page.locator(".disc a.cta")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab and reverse Tab, never open the questionnaire.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_geo_agent_manual_cards_remain_readable_and_skip_unverified_links(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, status, notes_text, rollup_text in (
+            ("en", "Concept only — app availability not verified", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt-BR", "Apenas conceito — disponibilidade do app não verificada", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Solo concepto — disponibilidad de la aplicación sin verificar", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Concept uniquement — disponibilité de l’application non vérifiée", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Nur Konzept – App-Verfügbarkeit nicht bestätigt", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ):
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-content-intelligence-geo-agent-2026{suffix}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(".card")).to_have_count(6)
+                    expect(page.locator(".card a")).to_have_count(0)
+                    expect(page.locator(".app-availability")).to_have_count(6)
+                    for label in page.locator(".app-availability").all():
+                        expect(label).to_have_text(status)
+                        expect(label).to_be_visible()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+                    discovery = page.locator(".disc a.cta.green")
+                    browse = page.locator(".disc a.cta.alt")
+                    notes = page.get_by_role("link", name=notes_text, exact=True)
+                    rollup = page.get_by_role("link", name=rollup_text, exact=True)
+                    # Cards contain no interactive controls; native Tab advances to the genuine CTA.
+                    page.locator(".langbar a").last.press("Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Tab")  # Institutional homepage link.
+                    page.keyboard.press("Tab")
+                    expect(notes).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(rollup).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(notes).to_be_focused()
+
+    def test_geotopics_conversion_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-geotopics-2026{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(".card")).to_have_count(6)
+                    expect(page.locator(".card a")).to_have_count(0)
+                    expect(page.locator(".card span.app-availability")).to_have_count(6)
+                    actions = page.locator(".disc a.cta")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab and reverse Tab, never open the questionnaire.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_vertical_trust_conversion_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-vertical-trust-2026{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(".card")).to_have_count(6)
+                    expect(page.locator(".card a")).to_have_count(0)
+                    expect(page.locator(".card span.app-availability")).to_have_count(6)
+                    actions = page.locator(".disc a.cta")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab and reverse Tab, never open the questionnaire.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_batch98_discovery_panel_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-batch98-oct06{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(".grid .card")).to_have_count(8)
+                    expect(page.locator(".grid .card a")).to_have_count(16)
+                    actions = page.locator(".disc a")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab and reverse Tab, without opening Discovery or an app.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_batch98_footer_returns_to_the_local_planning_directory(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        data = {name: json.loads((ROOT / f"_data/{name}.json").read_text(encoding="utf-8"))
+                for name in ("more_guides", "practice_ui", "sectors", "practice_cases",
+                             "guide-ui", "field_calculators")}
+        for lang, label in (
+            ("en", "More planning guides"),
+            ("pt-BR", "Mais guias de planejamento"),
+            ("es", "Más guías de planificación"),
+            ("fr", "Autres guides de planification"),
+            ("de", "Weitere Planungsleitfäden"),
+        ):
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-batch98-oct06{suffix}.html"
+            directory = f"directory-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site={"data": data})
+            page.route(root + directory, lambda route, *, body=rendered: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    links = page.locator('p[style="margin-top:24px"] a')
+                    expect(links).to_have_count(2)
+                    expect(links.first).to_have_attribute("href", ORIGIN)
+                    back = links.last
+                    expect(back).to_have_text(label)
+                    expect(back).to_have_attribute("href", root + directory + "#more-guides")
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.locator(".disc a.cta").last.press("Tab")
+                    expect(links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + directory + "#more-guides")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#more-guides")).to_be_focused()
+                    expect(page.locator("#more-guides-title")).to_be_in_viewport()
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    expect(group).to_have_count(1)
+                    group.locator("summary").press("Enter")
+                    chosen = group.locator(entry)
+                    expect(chosen).to_be_visible()
+                    chosen.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-batch99-oct08{suffix}.html"
+            directory = f"directory-{code}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for url, file in ((root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    actions = page.locator(".disc a.cta")
+                    expect(actions).to_have_count(2)
+                    discovery = actions.first
+                    browse = actions.last
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + home)
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    # Native Tab follows the first CTA without opening the questionnaire.
+                    discovery.press("Tab")
+                    expect(browse).to_be_focused()
+                    expect(browse).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_stock_availability_card_opens_local_purchase_lot_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=equipment-cases-2", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            collection_suffix = "-pt" if lang == "pt-BR" else suffix
+            showcase = f"app-network-batch99-oct08{collection_suffix}.html"
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for name in (showcase, equipment):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + showcase + "#stock-availability-card").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    card = page.locator("#stock-availability-card")
+                    expect(card).to_be_focused()
+                    expect(card.locator("h3")).to_be_in_viewport()
+                    links = card.get_by_role("link")
+                    expect(links).to_have_count(5)
+                    expect(links.nth(0)).to_have_attribute("href", "https://ziontechgroup.com/stockout-predictor/")
+                    expect(links.nth(1)).to_have_attribute("href", "https://github.com/Zion-support/stockout-predictor")
+                    expect(links.nth(2)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#verify-return")
+                    expect(links.nth(3)).to_have_attribute("data-usable-stock-calculator", "")
+                    expect(links.nth(3)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"app-network-batch73-oct03{collection_suffix}.html#calculator")
+                    purchase = links.nth(4)
+                    expect(purchase).to_have_attribute("data-stock-purchase-lot", "")
+                    expect(purchase).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-purchase-lot")
+                    expect(purchase).to_have_attribute("hreflang", lang)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(purchase).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-purchase-lot")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#equipment-purchase-lot")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    try:
+                        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    except AssertionError:
+                        # Report the same failing layout without changing it or retrying.
+                        try:
+                            import json
+                            geometry = page.evaluate(r"""() => {
+                                const root = document.documentElement;
+                                const limit = root.clientWidth;
+                                const x = window.scrollX;
+                                const rect = r => ({
+                                    left: r.left + x, right: r.right + x, width: r.width,
+                                    top: r.top, bottom: r.bottom
+                                });
+                                const describe = e => {
+                                    const s = getComputedStyle(e);
+                                    return {
+                                        tag: e.tagName, id: e.id, className: e.getAttribute("class") || "",
+                                        rect: rect(e.getBoundingClientRect()),
+                                        scrollWidth: e.scrollWidth, clientWidth: e.clientWidth,
+                                        fontSize: s.fontSize, overflowWrap: s.overflowWrap,
+                                        wordBreak: s.wordBreak, whiteSpace: s.whiteSpace
+                                    };
+                                };
+                                const elements = Array.from(document.querySelectorAll("body *"))
+                                    .map(describe)
+                                    .filter(e => e.rect.width > 0 &&
+                                        (e.rect.right > limit + 0.5 ||
+                                         (e.clientWidth > 0 && e.scrollWidth > e.clientWidth)))
+                                    .sort((a, b) => b.rect.right - a.rect.right);
+                                const textOverflow = [];
+                                const h1Words = [];
+                                const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                                for (let n; n = walker.nextNode();) {
+                                    const e = n.parentElement;
+                                    if (!e || e.closest("script,style,noscript") || !e.getClientRects().length) continue;
+                                    const inH1 = !!e.closest("h1");
+                                    for (const m of n.nodeValue.matchAll(/\S+/g)) {
+                                        const range = document.createRange();
+                                        range.setStart(n, m.index);
+                                        range.setEnd(n, m.index + m[0].length);
+                                        for (const r of Array.from(range.getClientRects()).map(rect)) {
+                                            const item = {
+                                                tag: e.tagName, id: e.id, length: m[0].length,
+                                                rect: r
+                                            };
+                                            if (inH1) h1Words.push({...item, word: m[0].slice(0, 80)});
+                                            if (r.width > 0 && r.right > limit + 0.5)
+                                                textOverflow.push(inH1 ? {...item, word: m[0].slice(0, 80)} : item);
+                                        }
+                                    }
+                                }
+                                textOverflow.sort((a, b) => b.rect.right - a.rect.right);
+                                const h1 = document.querySelector("h1");
+                                return {
+                                    innerWidth: window.innerWidth, clientWidth: limit,
+                                    scrollWidth: root.scrollWidth, scrollX: x,
+                                    visualWidth: window.visualViewport?.width ?? null,
+                                    bodyScrollWidth: document.body.scrollWidth,
+                                    focusedId: document.activeElement?.id ?? null,
+                                    h1: h1 ? describe(h1) : null,
+                                    h1Words: h1Words.slice(0, 20),
+                                    elementOverflowCount: elements.length,
+                                    elements: elements.slice(0, 20),
+                                    textOverflowCount: textOverflow.length,
+                                    textOverflow: textOverflow.slice(0, 20)
+                                };
+                            }""")
+                            print("Stock purchase-lot overflow: " + json.dumps(geometry, ensure_ascii=False), flush=True)
+                        except Exception as diagnostic_error:
+                            print("Stock purchase-lot diagnostics unavailable: " + type(diagnostic_error).__name__,
+                                  flush=True)
+                        raise
+
     def test_stock_availability_card_opens_the_local_calculator_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -1773,14 +3097,15 @@ class StartHereBrowserTests(unittest.TestCase):
             names = (f"asset-return-verification-guide{suffix}.html",
                      f"app-network-batch99-oct08{collection_suffix}.html",
                      f"app-network-batch73-oct03{collection_suffix}.html",
-                     f"equipment-lifecycle-decision-guide-2026{suffix}.html")
+                     f"equipment-lifecycle-decision-guide-2026{suffix}.html",
+                     f"storage-maintenance-briefing-2026{suffix}.html")
             filenames[lang] = names
             for name in names:
                 page.route(root + name, lambda route, *, name=name: route.fulfill(
                     path=ROOT / name, content_type="text/html; charset=utf-8"))
         for width, height in ((390, 640), (1366, 768)):
             page.set_viewport_size({"width": width, "height": height})
-            for lang, (guide, showcase, calculator, equipment) in filenames.items():
+            for lang, (guide, showcase, calculator, equipment, spare) in filenames.items():
                 with self.subTest(lang=lang, width=width):
                     page.goto("about:blank")
                     self.assertEqual(page.goto(root + guide + "#verify-return").status, 200)
@@ -1792,7 +3117,10 @@ class StartHereBrowserTests(unittest.TestCase):
                     card = page.locator("#stock-availability-card")
                     expect(card).to_be_focused()
                     links = card.get_by_role("link")
-                    expect(links).to_have_count(4)
+                    expect(links).to_have_count(5)
+                    expect(links.nth(4)).to_have_attribute("data-stock-purchase-lot", "")
+                    expect(links.nth(4)).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-purchase-lot")
+                    expect(links.nth(4)).to_have_attribute("hreflang", lang)
                     for index in range(4):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
@@ -1825,6 +3153,36 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(case).to_be_focused()
                     expect(case.get_by_role("heading", level=2)).to_be_in_viewport()
                     expect(case.locator(".purchase-lot-supplier-reply")).to_be_visible()
+                    lot_links = case.get_by_role("link")
+                    expect(lot_links).to_have_count(5)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(lot_links.nth(index)).to_be_focused()
+                    spare_link = case.locator("[data-purchase-lot-spare-readiness]")
+                    expect(spare_link).to_be_focused()
+                    expect(spare_link).to_be_in_viewport()
+                    expect(spare_link).to_have_attribute("href", spare + "#spare-readiness")
+                    expect(spare_link).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + spare + "#spare-readiness")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    readiness = page.locator("#spare-readiness")
+                    expect(readiness).to_be_focused()
+                    expect(readiness.get_by_role("heading", level=2)).to_be_in_viewport()
+                    readiness_links = readiness.get_by_role("link")
+                    expect(readiness_links).to_have_count(4)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(readiness_links.nth(index)).to_be_focused()
+                    back_to_lot = readiness.locator(f'a[href="{GUIDE_ROOT}{equipment}#equipment-purchase-lot"]')
+                    expect(back_to_lot).to_be_focused()
+                    expect(back_to_lot).to_be_in_viewport()
+                    expect(back_to_lot).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-purchase-lot")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(case).to_be_focused()
+                    expect(case.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_returned_rental_kit_links_back_to_local_rental_decision_at_390px(self):
         page = self.page
@@ -1937,9 +3295,62 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#verify-return")).to_be_focused()
                     expect(page.locator("#verify-return h2")).to_be_in_viewport()
 
+    def test_simulator_returns_focus_the_local_home_shortcuts_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for asset in ("network-home.css", "network-guides.css", "visit-window.js",
+                      "operations-cases.css", "field-calculators.css", "field-calculators.js"):
+            mime = "text/javascript" if asset.endswith(".js") else "text/css"
+            page.route(root + "assets/" + asset, lambda route, *, path=ROOT / "assets" / asset, mime=mime:
+                       route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
+        for locale in LOCALES:
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            home = "" if code == "en" else f"home-{code}.html"
+            home_url = root + home
+            target = "#field-calculators"
+            filenames = [f"app-network-batch{batch}{suffix}.html"
+                         for batch in ("67-sept27", "55-sept27", "73-oct03", "59-sept27")]
+            page.route(home_url, lambda route, *, path=ROOT / (home or "index.html"):
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for filename in filenames:
+                page.route(root + filename, lambda route, *, path=ROOT / filename:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                for selected, filename in enumerate(filenames):
+                    with self.subTest(locale=locale, width=width, filename=filename):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + filename).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        back = page.locator(f'nav.related a[href="{GUIDE_ROOT + home + target}"]')
+                        expect(back).to_have_count(1)
+                        previous = back.locator("xpath=preceding-sibling::a[1]")
+                        expect(previous).to_have_count(1)
+                        previous.focus()
+                        page.keyboard.press("Tab")
+                        expect(back).to_be_focused()
+                        expect(back).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(home_url + target)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        panel = page.locator(target)
+                        expect(panel).to_be_focused()
+                        expect(panel.get_by_role("heading")).to_be_in_viewport()
+                        choices = panel.get_by_role("link")
+                        self.assertEqual(choices.evaluate_all(
+                            "(links) => links.map((link) => link.getAttribute('href'))"),
+                            [GUIDE_ROOT + item + "#calculator" for item in filenames])
+                        for index in range(selected + 1):
+                            page.keyboard.press("Tab")
+                            expect(choices.nth(index)).to_be_focused()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + filename + "#calculator")
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator("#calculator")).to_be_focused()
+
     def test_second_technician_handoff_and_local_shift_calculator_round_trip_at_390px(self):
         page = self.page
-        page.set_viewport_size({"width": 390, "height": 640})
         for asset in ("operations-cases.css", "field-calculators.css", "field-calculators.js"):
             asset_path = f"assets/{asset}"
             asset_type = "text/javascript" if asset.endswith(".js") else "text/css"
@@ -1948,44 +3359,62 @@ class StartHereBrowserTests(unittest.TestCase):
                        route.fulfill(path=path, content_type=mime + "; charset=utf-8"))
 
         for locale, (suffix, _) in LOCALES.items():
-            with self.subTest(locale=locale):
-                source = f"field-visit-handoff-2026{suffix}.html"
-                calculator_suffix = "-pt" if locale == "pt-BR" else suffix
-                target = f"app-network-batch55-sept27{calculator_suffix}.html"
-                source_url = ORIGIN + GUIDE_ROOT + source
-                target_url = ORIGIN + GUIDE_ROOT + target
-                for url, name in ((source_url, source), (target_url, target)):
-                    page.route(url, lambda route, *, path=ROOT / name:
-                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
-                self.assertEqual(page.goto(source_url + "#assisted-installation").status, 200)
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                section = page.locator('section[aria-labelledby="assisted-installation"]')
-                expect(section.locator('a[href$="#quote-cost-evidence-example"]')).to_have_count(1)
-                link = section.locator(f'a[href="{target}#calculator"]')
-                expect(link).to_have_count(1)
-                expect(link).to_have_attribute("hreflang", locale)
-                link.scroll_into_view_if_needed()
-                expect(link).to_be_in_viewport()
-                link.press("Enter")
-                expect(page).to_have_url(target_url + "#calculator")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                calculator = page.locator("#calculator")
-                expect(calculator.locator(".sample h2")).to_be_in_viewport()
-                expect(calculator.locator("[data-calculator=team]")).to_be_visible()
-                expect(calculator.locator("input")).to_have_count(3)
-                unavailable = calculator.locator("#v2")
-                expect(unavailable).to_have_value("2")
-                expect(calculator.locator("output strong")).to_contain_text("2")
-                unavailable.fill("1")
-                expect(calculator.locator("output strong")).to_contain_text("3")
-                back = page.locator(f'main a[href="{GUIDE_ROOT + source}#assisted-installation"]')
-                expect(back).to_have_count(1)
-                expect(back).to_have_attribute("hreflang", locale)
-                back.press("Enter")
-                expect(page).to_have_url(source_url + "#assisted-installation")
-                expect(page.locator("html")).to_have_attribute("lang", locale)
-                expect(page.locator("#assisted-installation")).to_be_focused()
-                expect(page.locator("#assisted-installation")).to_be_in_viewport()
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    source = f"field-visit-handoff-2026{suffix}.html"
+                    calculator_suffix = "-pt" if locale == "pt-BR" else suffix
+                    target = f"app-network-batch55-sept27{calculator_suffix}.html"
+                    source_url = ORIGIN + GUIDE_ROOT + source
+                    target_url = ORIGIN + GUIDE_ROOT + target
+                    for url, name in ((source_url, source), (target_url, target)):
+                        page.route(url, lambda route, *, path=ROOT / name:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(source_url + "#assisted-installation").status, 200)
+                    expect(page.locator("#assisted-installation")).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator('section[aria-labelledby="assisted-installation"]')
+                    expect(section.locator('a[href$="#quote-cost-evidence-example"]')).to_have_count(1)
+                    link = section.locator(f'a[href="{target}#calculator"]')
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    link.scroll_into_view_if_needed()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(section.locator('a[href$="#quote-cost-evidence-example"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target_url + "#calculator")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    calculator = page.locator("#calculator")
+                    expect(calculator).to_be_focused()
+                    expect(calculator.locator(".sample h2")).to_be_in_viewport()
+                    expect(calculator.locator("[data-calculator=team]")).to_be_visible()
+                    expect(calculator.locator("input")).to_have_count(3)
+                    unavailable = calculator.locator("#v2")
+                    expect(unavailable).to_have_value("2")
+                    expect(calculator.locator("output strong")).to_contain_text("2")
+                    page.keyboard.press("Tab")
+                    expect(calculator.locator(".sample a")).to_be_focused()
+                    for field in ("#v0", "#v1", "#v2"):
+                        page.keyboard.press("Tab")
+                        expect(calculator.locator(field)).to_be_focused()
+                    unavailable.fill("1")
+                    expect(calculator.locator("output strong")).to_contain_text("3")
+                    back = page.locator(f'main a[href="{GUIDE_ROOT + source}#assisted-installation"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(calculator.locator('button[type="button"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source_url + "#assisted-installation")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#assisted-installation")).to_be_focused()
+                    expect(page.locator("#assisted-installation")).to_be_in_viewport()
 
     def test_completion_workflow_focuses_the_local_visit_handoff_checklist(self):
         page = self.page
@@ -2034,7 +3463,9 @@ class StartHereBrowserTests(unittest.TestCase):
                 target = f"field-service-completion-pack-2026{suffix}.html"
                 start = ORIGIN + GUIDE_ROOT + source
                 destination = ORIGIN + GUIDE_ROOT + target
-                for url, filename in ((start, source), (destination, target)):
+                evidence = f"app-network-batch57-sept27{suffix}.html"
+                incident = ORIGIN + GUIDE_ROOT + evidence
+                for url, filename in ((start, source), (destination, target), (incident, evidence)):
                     page.route(url, lambda route, *, path=ROOT / filename:
                                route.fulfill(path=path, content_type="text/html; charset=utf-8"))
                 self.assertEqual(page.goto(start + "#checklist-title").status, 200)
@@ -2057,6 +3488,164 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(example.locator("li")).to_have_count(2)
                 expect(page.locator("#report")).to_have_count(1)
                 expect(page.locator("#representative-test")).to_have_count(1)
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(width=width):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(destination + "#" + section).status, 200)
+                        expect(example).to_be_focused()
+                        expect(example.get_by_role("link")).to_have_count(2)
+                        expect(example.locator("[data-scanner-field-resources-return]")).to_have_attribute(
+                            "href", GUIDE_ROOT + f"app/network-field-service-showcase{suffix}.html#field-resources")
+                        page.keyboard.press("Tab")
+                        next_step = example.locator("[data-scanner-incident-evidence]")
+                        expect(next_step).to_be_focused()
+                        expect(next_step).to_be_in_viewport()
+                        expect(next_step).to_have_attribute("href", evidence + "#incident-evidence")
+                        expect(next_step).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(incident + "#incident-evidence")
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(page.locator("#incident-evidence")).to_be_focused()
+                        guide = page.locator("#incident-evidence")
+                        guide_links = guide.get_by_role("link")
+                        expect(guide_links).to_have_count(13)
+                        back = guide_links.nth(7)
+                        expect(back).to_have_attribute("href", GUIDE_ROOT + target + "#" + section)
+                        expect(back).to_have_attribute("hreflang", locale)
+                        for index in range(8):
+                            page.keyboard.press("Tab")
+                            expect(guide_links.nth(index)).to_be_focused()
+                        expect(back).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(destination + "#" + section)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        expect(example).to_be_focused()
+                        expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
+                        page.keyboard.press("Tab")
+                        expect(next_step).to_be_focused()
+                page.set_viewport_size({"width": 390, "height": 640})
+
+    def test_fictional_pos_dual_barcode_quantity_example_keeps_evidence_separate(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + report, lambda route, *, path=ROOT / report:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    url = root + report
+                    self.assertEqual(page.goto(url + "#scanner-incident-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    scanner = page.locator("#scanner-incident-handoff")
+                    expect(scanner).to_be_focused()
+                    old_links = scanner.get_by_role("link")
+                    expect(old_links).to_have_count(2)
+                    for index in range(2):
+                        page.keyboard.press("Tab")
+                        expect(old_links.nth(index)).to_be_focused()
+                    forward = page.locator("[data-pos-dual-barcode-forward]")
+                    expect(forward).to_have_count(1)
+                    expect(forward).to_have_attribute("href", "#pos-dual-barcode-test")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#pos-dual-barcode-test")
+                    example = page.locator("#pos-dual-barcode-test")
+                    expect(example).to_be_focused()
+                    expect(example).to_have_css("outline-style", "solid")
+                    expect(example.get_by_role("heading", level=2)).to_be_visible()
+                    rows = example.locator("li[data-expected-quantity-delta]")
+                    expect(rows).to_have_count(4)
+                    for index, delta in enumerate((1, 1, 1, 2)):
+                        expect(rows.nth(index)).to_have_attribute("data-expected-quantity-delta", str(delta))
+                        expect(rows.nth(index).locator("strong")).to_have_text(f"+{delta}")
+                    expect(example.locator("[data-pos-test-evidence]")).to_be_visible()
+                    expect(example.locator("[data-pos-test-boundary]")).to_be_visible()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("href",
+                        "https://ref.gs1.org/guidelines/2d-in-retail/1.2.0/")
+                    expect(links.nth(0)).to_have_attribute("hreflang", "en")
+                    expect(links.nth(1)).to_have_attribute("href", "#scanner-incident-handoff")
+                    expect(links.nth(1)).to_have_attribute("hreflang", locale)
+                    expect(links.nth(2)).to_have_attribute("href", "#report")
+                    expect(links.nth(2)).to_have_attribute("hreflang", locale)
+                    # Tab past the source without opening the external website.
+                    page.keyboard.press("Tab")
+                    expect(links.nth(0)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(links.nth(1)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#scanner-incident-handoff")
+                    expect(scanner).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(old_links.first).to_be_focused()
+                    # Reopen the example and navigate to the local report.
+                    forward.press("Enter")
+                    expect(example).to_be_focused()
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(url + "#report")
+                    expect(page.locator("#report")).to_be_focused()
+
+    def test_field_resources_and_scanner_handoff_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            showcase = f"app/network-field-service-showcase{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for filename in (showcase, report):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + showcase + "#field-resources").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    resources = page.locator("#field-resources")
+                    expect(resources).to_be_focused()
+                    links = resources.get_by_role("link")
+                    expect(links).to_have_count(8)
+                    for index in range(6):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    forward = links.nth(5)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + report + "#scanner-incident-handoff")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#scanner-incident-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    scanner = page.locator("#scanner-incident-handoff")
+                    expect(scanner).to_be_focused()
+                    actions = scanner.get_by_role("link")
+                    expect(actions).to_have_count(2)
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    expect(actions.first).to_have_attribute("href",
+                        f"app-network-batch57-sept27{suffix}.html#incident-evidence")
+                    expect(actions.first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    back = actions.last
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("data-scanner-field-resources-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + showcase + "#field-resources")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + showcase + "#field-resources")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(resources).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(links.first).to_be_focused()
 
     def test_equipment_quote_lot_example_reaches_the_local_warranty_at_390px(self):
         page = self.page
@@ -2081,7 +3670,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertIn(qty, case.inner_text())
                 expect(page.locator("#equipment-availability-example")).to_have_count(1)
                 expect(page.locator("#equipment-destination-example")).to_have_count(1)
-                expect(case.get_by_role("link")).to_have_count(4)
+                expect(case.get_by_role("link")).to_have_count(5)
+                expect(case.locator("[data-purchase-lot-spare-readiness]")).to_have_count(1)
                 expect(case.locator("a.purchase-lot-field-request")).to_have_count(1)
                 queue = case.locator("a.purchase-lot-shared-queue")
                 expect(queue).to_have_count(1)
@@ -2094,6 +3684,45 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(link).to_be_in_viewport()
                 link.press("Enter")
                 expect(page).to_have_url(target + "#task-example")
+
+    def test_customer_success_missing_visit_report_opens_local_request_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=field-photo-example", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            success_suffix = "-pt" if lang == "pt-BR" else suffix
+            source = f"app-network-customer-success-suite-2026{success_suffix}.html"
+            destination = f"field-documentation-readiness{suffix}.html"
+            for name in (source, destination):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source + "#customer-documentation-pending-title").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    heading = page.locator("#customer-documentation-pending-title")
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    card = page.locator('section[aria-labelledby="customer-documentation-pending-title"]')
+                    link = card.get_by_role("link")
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("data-customer-missing-evidence", "")
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + destination + "#pedido-titulo")
+                    expect(link).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + destination + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
     def test_customer_acceptance_returns_to_the_local_success_section_at_390px(self):
         page = self.page
@@ -2122,6 +3751,59 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator(source)).to_be_focused()
                 expect(page.locator(source)).to_be_in_viewport()
+
+    def test_support_handoff_opens_the_local_late_purchase_order_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(locale=locale, width=width):
+                    support_suffix = "-pt" if locale == "pt-BR" else suffix
+                    source = root + f"app-network-ai-customer-support-2026{support_suffix}.html"
+                    filename = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                    target = root + filename + "#late-po-window-example"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(source + "#support-handoff-worked-example").status, 200)
+                    expect(page.locator("#support-handoff-worked-example")).to_be_focused()
+                    for alternate in page.locator(".support-example-language a").all():
+                        page.keyboard.press("Tab")
+                        expect(alternate).to_be_focused()
+                    for name in (".support-purchase-lot-example", ".support-field-receipt-example"):
+                        page.keyboard.press("Tab")
+                        expect(page.locator(name)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    link = page.locator(".support-late-po-window-example")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    expect(link).to_have_attribute("hreflang", locale)
+                    expect(link).to_have_attribute("href", filename + "#late-po-window-example")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#late-po-window-example")).to_be_focused()
+
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-late-po-window]")).to_be_focused()
+                    expect(page.locator("[data-late-po-window]")).to_have_attribute(
+                        "href", f"field-visit-handoff-2026{suffix}.html#sample-handoff")
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-po-site-mismatch-return]")).to_be_focused()
+                    expect(page.locator("[data-po-site-mismatch-return]")).to_have_attribute(
+                        "href", GUIDE_ROOT + f"datacenter-service-request-guide-2026{suffix}.html#po-site-mismatch-example")
+                    page.keyboard.press("Tab")
+                    back = page.locator("[data-late-po-support-return]")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_have_attribute("href",
+                        f"app-network-ai-customer-support-2026{support_suffix}.html#support-handoff-worked-example")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source + "#support-handoff-worked-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#support-handoff-worked-example")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator(".support-example-language a").first).to_be_focused()
 
     def test_support_purchase_lot_round_trip_by_keyboard_at_390px(self):
         page = self.page
@@ -2225,7 +3907,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         base = ORIGIN + GUIDE_ROOT
         asset = "assets/preserve-field-guide-fragments-v2.js"
-        version = asset + "?v=equipment-cases-1"
+        version = asset + "?v=equipment-cases-2"
         page.route(base + version, lambda route: route.fulfill(
             path=ROOT / asset, content_type="text/javascript"
         ))
@@ -2236,7 +3918,8 @@ class StartHereBrowserTests(unittest.TestCase):
         for filename in urls.values():
             page.route(base + filename, lambda route, *, path=ROOT / filename:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
-        sections = ("equipment-availability-example", "equipment-purchase-lot", "equipment-destination-example")
+        sections = ("equipment-availability-example", "equipment-purchase-lot", "equipment-destination-example",
+                    "warranty-repair-cost-example")
         locales = list(urls)
         for index, locale in enumerate(locales):
             other = locales[(index + 1) % len(locales)]
@@ -2387,13 +4070,59 @@ class StartHereBrowserTests(unittest.TestCase):
                 "href", target.removeprefix(ORIGIN) + "#projects"
             )
 
+    def test_versioned_approval_returns_to_local_quote_extra_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            filename = f"datacenter-service-request-guide-2026{suffix}.html"
+            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 800)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(locale=locale, width=width):
+                    request = f"datacenter-service-request-guide-2026{suffix}.html#review-handoff"
+                    quote = f"field-quote-readiness-2026{suffix}.html#quote-fixed-and-extra"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + request).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#review-handoff")
+                    expect(section).to_be_focused()
+                    links = section.locator("a")
+                    expect(links).to_have_count(9)
+                    expect(links.nth(0)).to_have_attribute("data-guide-section-follow-up", "")
+                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT +
+                        f"app-network-operations-evidence-checklist-2026{suffix}.html#late-po-window-example")
+                    for i in range(9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    back = links.nth(8)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + quote)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#quote-fixed-and-extra")
+                    expect(example).to_be_focused()
+                    quote_links = example.locator("a")
+                    expect(quote_links).to_have_count(3)
+                    for i in range(3):
+                        page.keyboard.press("Tab")
+                        expect(quote_links.nth(i)).to_be_focused()
+                    expect(quote_links.nth(2)).to_have_attribute("href", request)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + request)
+                    expect(page.locator("#review-handoff")).to_be_focused()
+
     def test_visit_quote_extra_opens_local_versioned_approval_evidence_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         for suffix, _ in LOCALES.values():
-            filename = f"datacenter-service-request-guide-2026{suffix}.html"
-            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
-                path=path, content_type="text/html; charset=utf-8"))
+            for filename in (f"datacenter-service-request-guide-2026{suffix}.html",
+                             f"field-visit-handoff-2026{suffix}.html"):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
         for width, height in ((390, 640), (1280, 800)):
             page.set_viewport_size({"width": width, "height": height})
             for locale, (suffix, _) in LOCALES.items():
@@ -2427,6 +4156,84 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(destination.locator("tbody tr")).to_have_count(2)
                     expect(destination.locator("tbody tr").nth(0)).to_contain_text("V2")
                     expect(destination.locator("tbody tr").nth(1)).to_contain_text("V3")
+                    follow_up = destination.locator("[data-guide-section-follow-up]")
+                    scope = f"field-visit-handoff-2026{suffix}.html#scope-change-title"
+                    page.keyboard.press("Tab")
+                    expect(follow_up).to_be_focused()
+                    expect(follow_up).to_be_in_viewport()
+                    expect(follow_up).to_have_attribute("href", GUIDE_ROOT + scope)
+                    expect(follow_up).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + scope)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#scope-change-title")).to_be_focused()
+
+    def test_po_site_mismatch_opens_late_purchase_order_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            review = f"datacenter-service-request-guide-2026{suffix}.html"
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            for filename in (review, checklist):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + review + "#review-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    handoff = page.locator("#review-handoff")
+                    expect(handoff).to_be_focused()
+                    expect(handoff.locator("tbody tr")).to_have_count(2)
+                    choices = handoff.get_by_role("link")
+                    expect(choices).to_have_count(9)
+                    visit = f"field-visit-handoff-2026{suffix}.html"
+                    completion = f"field-service-completion-pack-2026{suffix}.html"
+                    expected_hrefs = (
+                        GUIDE_ROOT + visit + "#scope-change-title",
+                        root + visit + "#checklist-title",
+                        root + completion + "#report",
+                        root + completion,
+                        GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#split-custody",
+                        root + f"cases-{locale[:2]}.html#dispatch",
+                        GUIDE_ROOT + visit + "#rack-access-evidence",
+                        GUIDE_ROOT + checklist + "#late-po-window-example",
+                    )
+                    for index, href in enumerate(expected_hrefs):
+                        expect(choices.nth(index)).to_have_attribute("href", href)
+                        expect(choices.nth(index)).to_have_attribute("hreflang", locale)
+                    expect(choices.nth(8)).to_have_attribute("href", GUIDE_ROOT +
+                        f"field-quote-readiness-2026{suffix}.html#quote-fixed-and-extra")
+                    expect(choices.nth(8)).to_have_attribute("hreflang", locale)
+                    sample = handoff.locator("#po-site-mismatch-example")
+                    expect(sample).to_have_attribute("tabindex", "-1")
+                    link = sample.get_by_role("link")
+                    anchor = "#late-po-window-example"
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + checklist + anchor)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    for index in range(len(expected_hrefs)):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + checklist + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-late-po-window]")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    added = page.locator("[data-po-site-mismatch-return]")
+                    expect(added).to_be_focused()
+                    expect(added).to_be_in_viewport()
+                    expect(added).to_have_attribute("href", GUIDE_ROOT + review + "#po-site-mismatch-example")
+                    expect(added).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#po-site-mismatch-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#po-site-mismatch-example")).to_be_focused()
 
     def test_visit_quote_extra_time_opens_local_calculator_at_390px(self):
         page = self.page
@@ -2462,6 +4269,57 @@ class StartHereBrowserTests(unittest.TestCase):
                 planner.locator(".visit-controls button").press("Enter")
                 expect(access).to_have_value("15")
                 expect(total).to_contain_text("110")
+
+    def test_pilot_readiness_and_scorecard_example_round_trip_preserves_keyboard_focus(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            pilot = f"app-to-pilot-paths-2026{suffix}.html"
+            scorecard = f"app-selection-evidence-scorecard-2026{suffix}.html"
+            for filename in (pilot, scorecard):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + pilot + "#pilot-readiness-gap").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    gap = page.locator("#pilot-readiness-gap")
+                    expect(gap).to_be_focused()
+                    actions = gap.get_by_role("link")
+                    expect(actions).to_have_count(2)
+                    expect(actions.first).to_have_attribute("href", "#pilot-privacy-title")
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    forward = actions.nth(1)
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("href", scorecard + "#scorecard-pilot-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + scorecard + "#scorecard-pilot-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#scorecard-pilot-example")
+                    expect(example).to_be_focused()
+                    expect(example).to_be_in_viewport()
+                    expect(example).to_have_css("outline-style", "solid")
+                    expect(example).to_have_css("outline-width", "3px")
+                    expect(example).to_have_css("outline-offset", "3px")
+                    expect(example).to_have_css("outline-color", "rgb(254, 240, 138)")
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    back = links.first
+                    expect(back).to_have_attribute("href", root + pilot + "#pilot-readiness-gap")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(links.nth(1)).to_have_attribute("href", root + pilot + "#pilot-privacy-title")
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + pilot + "#pilot-readiness-gap")
+                    expect(gap).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
 
     def test_pilot_privacy_guidance_opens_local_data_and_access_criterion_at_390px(self):
         page = self.page
@@ -4200,6 +6058,56 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator(fragment)).to_be_focused()
                     expect(page.locator(heading)).to_be_in_viewport()
 
+    def test_rack_access_evidence_returns_from_before_work_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            for filename in (handoff, checklist):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    start = root + handoff + "#rack-access-evidence"
+                    self.assertEqual(page.goto(start).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#rack-access-evidence")
+                    expect(section).to_be_focused()
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    forward = links.first
+                    expect(forward).to_have_attribute("href", checklist + "#before-work")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + checklist + "#before-work")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#before-work")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator(":focus")).to_have_attribute("href", handoff + "#checklist-title")
+                    page.keyboard.press("Tab")
+                    directory = "pt" if locale == "pt-BR" else locale
+                    expect(page.locator(":focus")).to_have_attribute(
+                        "href", GUIDE_ROOT + f"directory-{directory}.html#service-planning-title")
+                    page.keyboard.press("Tab")
+                    back = page.locator("[data-before-work-rack-return]")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("href", handoff + "#rack-access-evidence")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(start)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#rack-access-evidence-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+
     def test_rack_access_remains_selected_across_languages_and_reaches_the_local_checklist(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
@@ -4225,8 +6133,11 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(root + f"field-visit-handoff-2026{next_suffix}.html" + anchor)
                 expect(page.locator("html")).to_have_attribute("lang", next_lang)
                 expect(page.locator(anchor)).to_be_focused()
-                page.locator(f'{anchor} a[hreflang="{next_lang}"]').press("Enter")
-                expect(page).to_have_url(root + f"app-network-operations-evidence-checklist-2026{next_suffix}.html#before-work")
+                before_work = f"app-network-operations-evidence-checklist-2026{next_suffix}.html#before-work"
+                checklist = page.locator(f'{anchor} a[href="{before_work}"][hreflang="{next_lang}"]')
+                expect(checklist).to_have_count(1)
+                checklist.press("Enter")
+                expect(page).to_have_url(root + before_work)
                 expect(page.locator("#before-work")).to_be_focused()
 
     def test_operations_closure_stays_focused_when_switching_languages_at_390px(self):
@@ -4234,7 +6145,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=before-closure",
+        page.route(root + helper + "?v=acceptance-pending-example",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         langs = list(LOCALES)
         for lang, to in zip(langs, langs[1:] + langs[:1]):
@@ -4254,6 +6165,36 @@ class StartHereBrowserTests(unittest.TestCase):
                 page.goto(root + target + "#before-work")
                 other = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{lang}"]')
                 expect(other).to_have_attribute("href", current)
+
+    def test_pending_acceptance_example_stays_focused_when_switching_languages(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=acceptance-pending-example",
+                   lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        readers = {lang: f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        anchor = "#acceptance-pending-example"
+        chain = ("pt-BR", "en", "es", "fr", "de", "pt-BR")
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.goto("about:blank")
+            self.assertEqual(page.goto(root + readers[chain[0]] + anchor).status, 200)
+            for source, destination in zip(chain, chain[1:]):
+                with self.subTest(source=source, destination=destination, width=width):
+                    expect(page.locator("html")).to_have_attribute("lang", source)
+                    expect(page.locator("link[rel=canonical]")).to_have_attribute("href", root + readers[source])
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+                    link = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]')
+                    expect(link).to_have_attribute("href", readers[destination] + anchor)
+                    link.press("Enter")
+                    expect(page).to_have_url(root + readers[destination] + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator(anchor)).to_be_focused()
+            page.goto(root + readers["pt-BR"])
+            expect(page.locator('nav[data-field-guide-fragment] a[hreflang="en"]')).to_have_attribute(
+                "href", readers["en"])
 
     def test_written_field_request_language_switch_keeps_the_template_in_view_at_390px(self):
         page = self.page
@@ -4390,6 +6331,171 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(base + f"field-service-completion-pack-2026{suffix}.html#report")
                         expect(page.locator("html")).to_have_attribute("lang", destination)
                         expect(page.locator("#report")).to_be_focused()
+                        if fragment == "#timestamp-reconciliation-example":
+                            photo = page.locator("#report a.report-photo-restriction")
+                            photo.press("Shift+Tab")
+                            added = page.locator("#report [data-report-timestamp-return]")
+                            expect(added).to_be_focused()
+                            expect(added).to_be_in_viewport()
+                            expect(added).to_have_attribute("href", next_guide + fragment)
+                            expect(added).to_have_attribute("hreflang", destination)
+                            page.keyboard.press("Enter")
+                            expect(page).to_have_url(base + next_guide + fragment)
+                            expect(page.locator("html")).to_have_attribute("lang", destination)
+                            expect(page.locator(fragment)).to_be_focused()
+
+    def test_incident_evidence_timestamp_round_trips_to_the_local_guide_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            incident = f"app-network-batch57-sept27{suffix}.html"
+            field = f"field-documentation-readiness{suffix}.html"
+            for name in (incident, field):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + incident + "#incident-evidence"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#incident-evidence")
+                    expect(section).to_be_focused()
+                    incident_links = section.get_by_role("link")
+                    expect(incident_links).to_have_count(13)
+                    forward = incident_links.nth(11)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + field + "#timestamp-reconciliation-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    expect(incident_links.nth(7)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"field-service-completion-pack-2026{suffix}.html#scanner-incident-handoff")
+                    for index in range(12):
+                        page.keyboard.press("Tab")
+                        expect(incident_links.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#timestamp-reconciliation-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#timestamp-reconciliation-example")
+                    expect(example).to_be_focused()
+                    expect(example.locator("h2")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(2)).to_have_attribute("data-timestamp-checklist-return", "")
+                    expect(links.nth(2)).to_have_attribute(
+                        "href", f"app-network-operations-evidence-checklist-2026{suffix}.html#during-work")
+                    expect(links.nth(2)).to_have_attribute("hreflang", locale)
+                    first = example.locator("[data-timestamp-completion-report]")
+                    expect(first).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(first).to_be_focused()
+                    back = example.locator(".timestamp-incident-evidence-return")
+                    expect(back).to_have_attribute("href", incident + "#incident-evidence")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+
+    def test_operations_timestamp_example_round_trips_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            document = f"field-documentation-readiness{suffix}.html"
+            entry = root + checklist + "#during-work"
+            target = root + document + "#timestamp-reconciliation-example"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(entry).status, 200)
+                    heading = page.locator("#during-work")
+                    expect(heading).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(heading).to_be_in_viewport()
+                    forward = page.locator("[data-during-work-timestamp]")
+                    expect(forward).to_have_attribute("href", document + "#timestamp-reconciliation-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#timestamp-reconciliation-example")
+                    expect(example).to_be_focused()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-timestamp-completion-report", "")
+                    expect(links.nth(1)).to_have_attribute("class", "timestamp-incident-evidence-return")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("data-timestamp-checklist-return", "")
+                    expect(back).to_have_attribute("href", checklist + "#during-work")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(entry)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+    def test_sre_controlled_change_storage_evidence_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            sre = f"app-network-batch57-sept27{suffix}.html"
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            for name in (sre, storage):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + sre + "#controlled-change"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#controlled-change")
+                    expect(section).to_be_focused()
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(9)
+                    expect(links.nth(7)).to_have_attribute("href", root + f"app-network-batch77-oct04{suffix}.html#reliability")
+                    target = links.nth(8)
+                    expect(target).to_have_attribute("href", GUIDE_ROOT + storage + "#execution-evidence")
+                    expect(target).to_have_attribute("hreflang", locale)
+                    for index in range(9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(target).to_be_in_viewport()
+                    self.assertTrue(target.evaluate("el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'"))
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#execution-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    evidence = page.locator("#execution-evidence")
+                    expect(evidence).to_be_focused()
+                    options = evidence.get_by_role("link")
+                    expect(options).to_have_count(4)
+                    back = options.nth(3)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + sre + "#controlled-change")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(options.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    self.assertTrue(back.evaluate("el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'"))
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
 
     def test_govtech_document_review_table_fits_the_mobile_viewport(self):
         page = self.page
@@ -4566,13 +6672,60 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#equipment-purchase-lot")).to_be_in_viewport()
 
+    def test_storage_discovery_card_opens_local_fictional_evidence_request(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, (suffix, _) in LOCALES.items():
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            documentation = f"field-documentation-readiness{suffix}.html"
+            discovery = ORIGIN + ("/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/") + "#dq"
+            for filename in (storage, documentation):
+                page.route(root + filename, lambda route, *, name=filename:
+                           route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + storage + "#maintenance-brief").status, 200)
+                    section = page.locator("#maintenance-brief")
+                    primary = section.locator(f'a[href="{discovery}"]')
+                    evidence = section.locator(f'a[href="{GUIDE_ROOT}{documentation}#pedido-titulo"]')
+                    expect(primary).to_have_attribute("hreflang", lang)
+                    expect(evidence).to_have_attribute("hreflang", lang)
+                    primary.press("Tab")
+                    expect(evidence).to_be_focused()
+                    expect(evidence).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + documentation + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + documentation)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+                    links = page.locator("#pedido a")
+                    expect(links).to_have_count(8)
+                    for index in range(8):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    back = links.nth(7)
+                    expect(back).to_have_attribute("class", "field-documentation-maintenance-return")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + storage + "#maintenance-brief")
+                    expect(back).to_have_attribute("hreflang", lang)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#maintenance-brief")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#maintenance-brief-title")).to_be_in_viewport()
+                    # No questionnaire navigation or submission occurs.
+
     def test_storage_evidence_toc_opens_the_local_photo_restriction_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         for lang, (suffix, _) in LOCALES.items():
             storage = f"storage-maintenance-briefing-2026{suffix}.html"
             field = f"field-documentation-readiness{suffix}.html"
-            for file in (storage, field):
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for file in (storage, field, report):
                 page.route(root + file, lambda route, *, path=file: route.fulfill(
                     path=ROOT / path, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
@@ -4597,7 +6750,53 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(root + field + "#photo-restriction")
                     expect(page.locator("html")).to_have_attribute("lang", lang)
-                    expect(page.locator("#photo-restriction")).to_be_focused()
+                    photo = page.locator("#photo-restriction")
+                    expect(photo).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(photo.locator(".photo-restriction-report")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = photo.locator(".photo-restriction-storage")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("hreflang", lang)
+                    expect(back).to_have_attribute("href", storage + "#execution-evidence")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#execution-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(section).to_be_focused()
+                    correction = section.locator(f'a[href="{GUIDE_ROOT}{report}#signed-report-correction"]')
+                    expect(correction).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(section.locator('a[href$="#report"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(correction).to_be_focused()
+                    expect(correction).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#signed-report-correction")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#signed-report-correction")).to_be_focused()
+                    example = page.locator('section[aria-labelledby="signed-report-correction"]')
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    expect(links.nth(3)).to_have_attribute("class", "report-correction-asset-return")
+                    expect(links.nth(3)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#verify-return")
+                    expect(links.nth(3)).to_have_attribute("hreflang", lang)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(links.nth(0)).to_have_attribute("class", "report-correction-request")
+                    expect(links.nth(1)).to_have_attribute("class", "report-correction-signature-review")
+                    storage_back = example.locator(".report-correction-storage-evidence")
+                    expect(storage_back).to_have_attribute("href", storage + "#execution-evidence")
+                    expect(storage_back).to_have_attribute("hreflang", lang)
+                    expect(storage_back).to_be_focused()
+                    expect(storage_back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#execution-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
 
     def test_storage_review_opens_the_local_pending_acceptance_case_at_390px(self):
         page = self.page
@@ -4619,11 +6818,73 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("#acceptance-pending-example")).to_be_focused()
 
+    def test_catalog_translated_collections_preserve_return_focus_and_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-catalog-resource-path.js"
+        page.route(root + helper + "?v=translated-collections", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        catalog = {lang: f"catalog-navigation{suffix}.html" for lang, (suffix, _) in LOCALES.items()}
+        industry = {lang: f"app/network-industry-planning{suffix}.html" for lang, (suffix, _) in LOCALES.items()}
+        for filename in (*catalog.values(), *industry.values()):
+            page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        languages = list(catalog)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for index, source in enumerate(languages):
+                target = languages[(index + 1) % len(languages)]
+                with self.subTest(source=source, target=target, width=width):
+                    fragment = "#translated-collections-" + source[:2]
+                    expected_return = GUIDE_ROOT + catalog[source] + fragment
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + catalog[source]).status, 200)
+                    page.locator(f'.guide-contents a[href="{fragment}"]').press("Enter")
+                    collections = page.locator(fragment)
+                    expect(collections).to_be_focused()
+                    page.keyboard.press("Tab")
+                    first = collections.get_by_role("link").first
+                    expect(first).to_be_focused()
+                    expect(first).to_have_attribute("href", GUIDE_ROOT + industry[source] + "#planning-paths")
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + industry[source] + "#planning-paths")
+                    expect(page.locator("#planning-paths")).to_be_focused()
+                    back = page.locator("#browse-collections").get_by_role("link")
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", source)
+                    expect(back).to_have_attribute("href", expected_return)
+                    back.press("Enter")
+                    expect(page).to_have_url(ORIGIN + expected_return)
+                    expect(collections).to_be_focused()
+
+                    nav = page.locator("nav[data-preserve-catalog-resource-path]")
+                    for lang, filename in catalog.items():
+                        expect(nav.locator(f'a[hreflang="{lang}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + filename + "#translated-collections-" + lang[:2])
+                    switch = nav.locator(f'a[hreflang="{target}"]')
+                    switch.press("Enter")
+                    target_fragment = "#translated-collections-" + target[:2]
+                    expect(page).to_have_url(root + catalog[target] + target_fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + catalog[target])
+                    result = page.locator(target_fragment)
+                    expect(result).to_be_focused()
+                    expect(result.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    next_link = result.get_by_role("link").first
+                    expect(next_link).to_be_focused()
+                    expect(next_link).to_have_attribute("href", GUIDE_ROOT + industry[target] + "#planning-paths")
+
+                    reverse = nav.locator(f'a[hreflang="{source}"]')
+                    for fragment in ("", "#practice", "#translated-collections-unlisted", "#translated-collections-" + source[:2]):
+                        page.goto(root + catalog[target] + fragment)
+                        expect(reverse).to_have_attribute("href", GUIDE_ROOT + catalog[source])
+
     def test_catalog_operational_planning_stays_focused_when_switching_languages(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=operational-planning",
+        page.route(root + helper + "?v=translated-collections",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         catalog = {loc: f"catalog-navigation{suffix}.html" for loc, (suffix, _) in LOCALES.items()}
         for name in catalog.values():
@@ -4707,6 +6968,64 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(card.locator(f'a[href="{planner}"]')).to_be_focused()
 
+    def test_landed_cost_example_opens_the_native_supplier_comparison_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        overview = "supplier-coverage.html"
+        page.route(root + overview, lambda route: route.fulfill(
+            path=ROOT / overview, content_type="text/html; charset=utf-8"))
+        for locale, (suffix, _) in LOCALES.items():
+            quote = f"field-quote-readiness-2026{suffix}.html"
+            short = locale[:2]
+            target = "#confirmed-quote-" + short
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + quote + "#quote-cost-evidence-example").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    evidence = page.locator("#quote-cost-evidence-example")
+                    expect(evidence).to_be_focused()
+                    example = evidence.locator("#quote-landed-cost-example")
+                    expect(example).to_contain_text("800 + 100 + 25 = 925")
+                    expect(example).to_have_attribute("tabindex", "-1")
+                    choices = evidence.get_by_role("link")
+                    expect(choices).to_have_count(10)
+                    expect(choices.nth(8)).to_have_attribute("data-quote-warranty-return", "")
+                    link = example.get_by_role("link")
+                    expect(link).to_have_attribute("href", GUIDE_ROOT + overview + target)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    for index in range(8):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + overview + target)
+                    expected = page.locator(f'section#{short}[lang="{locale}"] {target}')
+                    expect(expected).to_be_focused()
+                    expect(expected.get_by_role("heading")).to_be_in_viewport()
+                    expect(expected.get_by_role("link")).to_have_count(2)
+                    page.keyboard.press("Tab")
+                    scope_return = expected.locator("[data-confirmed-quote-return]")
+                    expect(scope_return).to_be_focused()
+                    expect(scope_return).to_have_attribute("href", GUIDE_ROOT + f"field-visit-handoff-2026{suffix}.html#scope-change-message")
+                    expect(scope_return).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    back = expected.locator("[data-landed-cost-return]")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + quote + "#quote-landed-cost-example")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote + "#quote-landed-cost-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    returned = page.locator("#quote-landed-cost-example")
+                    expect(returned).to_be_focused()
+                    expect(returned.get_by_role("heading")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(returned.get_by_role("link")).to_be_focused()
+
     def test_catalog_cost_planner_opens_local_cost_evidence_at_both_viewports(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -4776,7 +7095,9 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#people-planning")
                     expect(section).to_be_focused()
                     case = section.locator("#shift-qualification-example")
-                    link = case.get_by_role("link")
+                    expect(case.get_by_role("link")).to_have_count(2)
+                    link = case.locator(f'a[href="{GUIDE_ROOT}{tool}#v0"]')
+                    expect(link).to_have_count(1)
                     expect(link).to_have_attribute("hreflang", locale)
                     section.locator('a[href$="#planning-tools"]').press("Tab")
                     expect(link).to_be_focused()
@@ -5063,6 +7384,57 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
                 expect(page.locator("#metric-coverage")).to_be_focused()
                 expect(page.locator("#metric-coverage")).to_be_in_viewport()
+
+    def test_education_coverage_round_trips_to_local_analytics_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            analytics_suffix = "-pt" if locale == "pt-BR" else suffix
+            analytics = f"app-network-ai-data-analytics-2026{analytics_suffix}.html"
+            education = f"app/network-green-energy-education-showcase{suffix}.html"
+            for name in (analytics, education):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + education + "#education"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#education")
+                    expect(section).to_be_focused()
+                    education_links = section.get_by_role("link")
+                    expect(education_links).to_have_count(8)
+                    forward = education_links.nth(4)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + analytics + "#metric-coverage")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(education_links.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + analytics + "#metric-coverage")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#metric-coverage")).to_be_focused()
+                    expect(page.locator("#metric-coverage")).to_be_in_viewport()
+                    links = page.locator("#metric-coverage ~ p a")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-sample-coverage-guide", "")
+                    expect(links.nth(1)).to_have_attribute("data-analytics-recovery-case", "")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("data-analytics-education-coverage", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + education + "#education")
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
 
     def test_analytics_guide_returns_to_local_home_and_labels_english_source(self):
         page = self.page
@@ -5790,6 +8162,43 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(example.locator(f'a.eyebrow[href^="{GUIDE_ROOT}cases-{code}.html#"]')).to_be_focused()
 
+    def test_certificate_renewal_evidence_opens_local_report_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=completion-departure", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for lang, (suffix, _) in LOCALES.items():
+            hub = f"app-network-operations-reliability-2026{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for name in (hub, report):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + hub + "#certificate-renewal-evidence").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    case = page.locator("#certificate-renewal-evidence")
+                    expect(case).to_be_focused()
+                    expect(case.locator("strong")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    link = case.get_by_role("link")
+                    expect(link).to_have_count(1)
+                    expect(link).to_have_attribute("data-certificate-renewal-report", "")
+                    expect(link).to_have_attribute("href", report + "#report")
+                    expect(link).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#report")
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(page.locator("#report-title")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_operations_hub_curates_local_examples_and_returns_from_quality_inspection(self):
         import json
         from liquid import Environment
@@ -5961,7 +8370,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         page.set_viewport_size({"width": 390, "height": 640})
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=operational-planning",
+        page.route(root + helper + "?v=translated-collections",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         collection = "CATALOG-PRODUCTIVITY-REVIEW.html"
         # Pages renders the tracked Markdown to .html. Serve its authored HTML
@@ -6074,7 +8483,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=operational-planning",
+        page.route(root + helper + "?v=translated-collections",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         names = {locale: f"catalog-navigation{suffix}.html"
                  for locale, (suffix, _) in LOCALES.items()}
@@ -6141,9 +8550,13 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator('a[href^="/zion-ai-rma-tracker/"]')).to_have_count(1)
                     expect(target).to_have_attribute("hreflang", lang)
                     links = section.locator("a")
-                    expect(links).to_have_count(6)
-                    # The original evidence and completion links still come first.
-                    for index in range(links.count()):
+                    expect(links).to_have_count(9)
+                    ticket_anchor = "dois-chamados" if lang == "pt-BR" else "two-tickets"
+                    expect(links.nth(6)).to_have_attribute("href", GUIDE_ROOT + f"field-service-completion-pack-2026{suffix}.html#{ticket_anchor}")
+                    expect(links.nth(5)).to_have_attribute("href", expected.removeprefix(ORIGIN))
+                    # The original receipt and RMA links still occupy the first six positions.
+                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT + f"app/network-industry-planning{suffix}.html#logistics-shift-handoff")
+                    for index in range(6):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
                     expect(target).to_be_focused()
@@ -6159,6 +8572,103 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(guide)
                     print(f"{lang} {width}px: both receipt and return keyboard routes passed")
+
+    def test_split_custody_and_two_ticket_example_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            custody = f"asset-return-verification-guide{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            anchor = "dois-chamados" if locale == "pt-BR" else "two-tickets"
+            for filename in (custody, report):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + custody + "#split-custody").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#split-custody")
+                    expect(section).to_be_focused()
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(9)
+                    expect(links.nth(2)).to_have_attribute("href", GUIDE_ROOT + report + "#report")
+                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT + f"app/network-industry-planning{suffix}.html#logistics-shift-handoff")
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(links.nth(6)).to_have_attribute("href", GUIDE_ROOT + report + "#" + anchor)
+                    expect(links.nth(6)).to_have_attribute("hreflang", locale)
+                    expect(links.nth(6)).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#" + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#" + anchor)).to_be_focused()
+                    example = page.locator(f'section[aria-labelledby="{anchor}"]')
+                    actions = example.get_by_role("link")
+                    expect(actions).to_have_count(5)
+                    expect(actions.nth(4)).to_have_attribute("href", "#shared-ticket-time")
+                    expect(actions.nth(4)).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(actions.nth(index)).to_be_focused()
+                    back = example.locator("a[data-independent-return-evidence]")
+                    expect(back).to_be_focused()
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + custody + "#split-custody")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + custody + "#split-custody")
+                    expect(section).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(links.first).to_be_focused()
+
+    def test_logistics_shift_and_split_custody_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            handoff = f"app/network-industry-planning{suffix}.html"
+            custody = f"asset-return-verification-guide{suffix}.html"
+            for filename in (handoff, custody):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + handoff + "#logistics-shift-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    shift = page.locator("#logistics-shift-handoff")
+                    expect(shift).to_be_focused()
+                    actions = shift.get_by_role("link")
+                    expect(actions).to_have_count(7)
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    target = actions.nth(1)
+                    expect(target).to_be_focused()
+                    expect(target).to_have_attribute("href", GUIDE_ROOT + custody + "#split-custody")
+                    expect(target).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + custody + "#split-custody")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    split = page.locator("#split-custody")
+                    expect(split).to_be_focused()
+                    links = split.get_by_role("link")
+                    expect(links).to_have_count(9)
+                    for index in range(8):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    back = links.nth(7)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + handoff + "#logistics-shift-handoff")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#logistics-shift-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(shift).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
 
     def test_split_custody_written_evidence_request_round_trip_by_keyboard(self):
         page = self.page
@@ -6277,11 +8787,55 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator(anchor)).to_be_focused()
                 expect(page.locator(anchor)).to_be_in_viewport()
 
+    def test_pos_quantity_example_language_switch_preserves_the_worked_section(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=completion-departure", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
+        for suffix, _ in LOCALES.values():
+            name = f"field-service-completion-pack-2026{suffix}.html"
+            page.route(root + name, lambda route, *, path=ROOT / name: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        langs = list(LOCALES)
+        anchor = "#pos-dual-barcode-test"
+        for width, height in ((390, 640), (1366, 768)):
+            for locale, destination in zip(langs, langs[1:] + langs[:1]):
+                with self.subTest(locale=locale, destination=destination, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = f"field-service-completion-pack-2026{LOCALES[locale][0]}.html"
+                    target = f"field-service-completion-pack-2026{LOCALES[destination][0]}.html"
+                    self.assertEqual(page.goto(root + source + anchor).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    language = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{destination}"]')
+                    expect(language).to_have_attribute("href", target + anchor)
+                    language.press("Enter")
+                    expect(page).to_have_url(root + target + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", destination)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_have_css("outline-style", "solid")
+                    expect(page.locator(anchor + " li")).to_have_count(4)
+                    expect(page.locator('head link[rel="canonical"]')).to_have_attribute("href", root + target)
+                    back = page.locator(f'nav[data-field-guide-fragment] a[hreflang="{locale}"]')
+                    expect(back).to_have_attribute("href", source + anchor)
+                    back.press("Enter")
+                    expect(page).to_have_url(root + source + anchor)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    page.locator(anchor + ' a[href="#report"]').press("Enter")
+                    expect(page).to_have_url(root + source + "#report")
+                    expect(page.locator("#report")).to_be_focused()
+                    expect(language).to_have_attribute("href", target)
+                    page.goto(root + source + anchor + "-extra")
+                    expect(language).to_have_attribute("href", target)
+
     def test_storage_and_completion_language_switch_retain_both_worked_sections(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=storage-spare-readiness",
+        page.route(root + helper + "?v=storage-execution-evidence",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         page.route(root + helper + "?v=completion-departure",
                    lambda route: route.fulfill(path=ROOT / helper, content_type="text/javascript"))
@@ -6681,6 +9235,35 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("html")).to_have_attribute("lang", lang)
                 expect(page.locator("#operations-reliability-2026")).to_be_focused()
                 expect(page.locator("#operations-reliability-heading")).to_be_in_viewport()
+                # Check both viewport sizes without opening the institutional or source links.
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(width=width):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + diagnostic + "#diagnostic-baseline-title").status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        institution = ORIGIN if code == "en" else f"{ORIGIN}/{code}/"
+                        links = page.locator("main > p:last-child > a")
+                        footer_links = page.locator("footer a")
+                        expect(links).to_have_count(4)
+                        expect(footer_links).to_have_count(2)
+                        closing = links.nth(1)
+                        institutional_footer = footer_links.first
+                        for link in (closing, institutional_footer):
+                            expect(link).to_have_attribute("href", institution)
+                            expect(link).to_have_attribute("hreflang", lang)
+                        links.first.press("Tab")
+                        expect(closing).to_be_focused()
+                        for link in (links.nth(2), links.nth(3), institutional_footer, footer):
+                            page.keyboard.press("Tab")
+                            expect(link).to_be_focused()
+                        expect(footer).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(entry)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator("#operations-reliability-2026")).to_be_focused()
+                        expect(page.locator("#operations-reliability-heading")).to_be_in_viewport()
+                page.set_viewport_size({"width": 390, "height": 640})
 
     def test_calculator_guide_opens_the_local_fixed_staffing_example_by_keyboard(self):
         page = self.page
@@ -7056,7 +9639,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=storage-spare-readiness", lambda route:
+        page.route(root + helper + "?v=storage-execution-evidence", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         storage = {lang: f"storage-maintenance-briefing-2026{suffix}.html"
                    for lang, (suffix, _) in LOCALES.items()}
@@ -7092,6 +9675,56 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + scope[target] + "#define-request")
                     expect(page.locator("#define-request")).to_be_focused()
 
+    def test_storage_execution_evidence_language_switch_retains_checklist(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=storage-execution-evidence", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        storage = {lang: f"storage-maintenance-briefing-2026{suffix}.html"
+                   for lang, (suffix, _) in LOCALES.items()}
+        documentation = {lang: f"field-documentation-readiness{suffix}.html"
+                         for lang, (suffix, _) in LOCALES.items()}
+        for name in (*storage.values(), *documentation.values()):
+            page.route(root + name, lambda route, *, name=name:
+                       route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+        languages = list(storage)
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for source, target in zip(languages, languages[1:] + languages[:1]):
+                with self.subTest(width=width, source=source, target=target):
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + documentation[source] + "#photo-restriction").status, 200)
+                    evidence = page.locator("#photo-restriction")
+                    expect(evidence).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(evidence.locator('a[href$="#report"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    onward = evidence.locator('a[href$="#execution-evidence"]')
+                    expect(onward).to_be_focused()
+                    expect(onward).to_have_attribute("hreflang", source)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage[source] + "#execution-evidence")
+                    expect(page.locator("#execution-evidence")).to_be_focused()
+                    for code, path in storage.items():
+                        expect(page.locator(f'nav.languages a[hreflang="{code}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + path + "#execution-evidence")
+                    page.locator(f'nav.languages a[hreflang="{target}"]').press("Enter")
+                    expect(page).to_have_url(root + storage[target] + "#execution-evidence")
+                    expect(page.locator("html")).to_have_attribute("lang", target)
+                    expect(page.locator("#execution-evidence")).to_be_focused()
+                    expect(page.locator("#execution-evidence h2")).to_be_in_viewport()
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + storage[target])
+                    page.keyboard.press("Tab")
+                    report = page.locator('#execution-evidence a[href$="#report"]')
+                    expect(report).to_be_focused()
+                    expect(report).to_have_attribute("hreflang", target)
+                    page.locator('.guide-contents a[href="#practice"]').press("Enter")
+                    expect(page).to_have_url(root + storage[target] + "#practice")
+                    for code, path in storage.items():
+                        expect(page.locator(f'nav.languages a[hreflang="{code}"]')).to_have_attribute(
+                            "href", GUIDE_ROOT + path)
+
     def test_datacenter_spare_readiness_round_trips_to_local_equipment_scope(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -7110,6 +9743,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     scope = page.locator("#define-request")
                     forward = scope.locator(f'a[href="{GUIDE_ROOT}{spare_file}#spare-readiness"]')
                     scope.locator('a[href*="form-builder-planning-guide"][href$="#practice"]').press("Tab")
+                    return_to_request = scope.locator(
+                        f'a[href="{GUIDE_ROOT}form-builder-planning-guide{suffix}.html#request-to-completion"]')
+                    expect(return_to_request).to_be_focused()
+                    expect(return_to_request).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
                     expect(forward).to_be_focused()
                     expect(forward).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Enter")
@@ -7130,6 +9768,48 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(scope_url)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(scope).to_be_focused()
+
+    def test_service_request_contents_focus_the_local_practice_section(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    filename = f"datacenter-service-request-guide-2026{suffix}.html"
+                    guide = root + filename
+                    page.route(guide, lambda route, *, path=ROOT / filename:
+                               route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(guide + "#main").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#main")).to_be_focused()
+                    toc = page.locator(".guide-contents a")
+                    expect(toc).to_have_count(5)
+                    for index, fragment in enumerate(
+                        ("define-request", "prepare-quote", "rescheduled-installation",
+                         "review-handoff", "practice")
+                    ):
+                        expect(toc.nth(index)).to_have_attribute("href", "#" + fragment)
+                        page.keyboard.press("Tab")
+                        expect(toc.nth(index)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(guide + "#practice")
+                    section = page.locator("#practice")
+                    expect(section).to_be_focused()
+                    expect(section.locator("#practice-title")).to_be_in_viewport()
+                    code = locale[:2]
+                    expected = [f"{GUIDE_ROOT}practice/field-{code}.html#batch67-sept27"]
+                    if locale == "pt-BR":
+                        expected.insert(0, "/pt/guias/preparar-chamado-de-campo/#modelo")
+                    links = section.locator("a")
+                    expect(links).to_have_count(len(expected))
+                    for index, href in enumerate(expected):
+                        expect(links.nth(index)).to_have_attribute("href", href)
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                        expect(links.nth(index)).to_be_in_viewport()
+
 
     def test_form_builder_contents_focus_the_local_worked_examples(self):
         page = self.page
@@ -7197,6 +9877,61 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator(form_anchor)).to_be_focused()
                     expect(page.locator(form_anchor).get_by_role("heading", level=2)).to_be_in_viewport()
+
+    def test_form_builder_approved_scope_opens_the_local_written_change_template_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            form = f"form-builder-planning-guide{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for name in (form, handoff):
+                page.route(root + name, lambda route, *, path=ROOT / name:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(width=width, locale=locale):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + form + "#request-to-completion").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#request-to-completion")
+                    expect(section).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(section.locator('a[href$="/ai-form-builder/"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(section.locator('a[href$="#define-request"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    change = section.locator('a[href$="#scope-change-message"]')
+                    expect(change).to_have_attribute("href", GUIDE_ROOT + handoff + "#scope-change-message")
+                    expect(change).to_have_attribute("hreflang", locale)
+                    expect(change).to_be_focused()
+                    expect(change).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#scope-change-message")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#scope-change-message")).to_be_focused()
+                    links = page.locator("#scope-change-example a[href]")
+                    expect(links).to_have_count(5)
+                    expected = (
+                        f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example",
+                        f"field-service-completion-pack-2026{suffix}.html#report",
+                        GUIDE_ROOT + f"supplier-coverage.html#confirmed-quote-{locale[:2]}",
+                        GUIDE_ROOT + f"datacenter-service-request-guide-2026{suffix}.html#review-handoff",
+                        GUIDE_ROOT + form + "#request-to-completion",
+                    )
+                    for index, href in enumerate(expected):
+                        link = links.nth(index)
+                        expect(link).to_have_attribute("href", href)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    back = links.last
+                    expect(back).to_have_attribute("data-scope-change-request-return", "")
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + form + "#request-to-completion")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_form_builder_language_switch_keeps_the_exact_example(self):
         page = self.page
@@ -7663,6 +10398,133 @@ class StartHereBrowserTests(unittest.TestCase):
                     "app-to-pilot-paths-2026", section, "pilot-acceptance-title"
                 )
 
+    def test_spare_label_exception_returns_to_local_part_identification_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            quote = f"field-quote-readiness-2026{suffix}.html"
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for file in (storage, quote, equipment):
+                page.route(root + file, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + storage + "#spare-readiness"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    readiness = page.locator("#spare-readiness")
+                    expect(readiness).to_be_focused()
+                    expect(readiness.locator("tbody tr")).to_have_count(3)
+                    expect(readiness.locator("tbody tr").last).to_contain_text("PART-B")
+                    links = readiness.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    expect(links.nth(0)).to_have_attribute("data-guide-section-return", "")
+                    expect(links.nth(1)).to_have_attribute("data-guide-section-follow-up", "")
+                    expect(links.nth(0)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"datacenter-service-request-guide-2026{suffix}.html#define-request")
+                    collection_suffix = "-pt" if locale == "pt-BR" else suffix
+                    expect(links.nth(1)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"app-network-batch73-oct03{collection_suffix}.html#calculator")
+                    for index in (0, 1):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                    target = "#quote-part-identification-example"
+                    match = links.nth(2)
+                    expect(match).to_have_attribute("href", GUIDE_ROOT + quote + target)
+                    expect(match).to_have_attribute("hreflang", locale)
+                    lot = links.nth(3)
+                    expect(lot).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-purchase-lot")
+                    expect(lot).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(match).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator(target)
+                    expect(example).to_be_focused()
+                    expect(example).to_contain_text("EX-024-B")
+                    before_spare_check = example.locator("a[data-part-identification-next]")
+                    expect(before_spare_check).to_have_attribute("href", storage + "#spare-readiness")
+                    expect(before_spare_check).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(before_spare_check).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(readiness).to_be_focused()
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(lot).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-purchase-lot")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    purchase_lot = page.locator("#equipment-purchase-lot")
+                    expect(purchase_lot).to_be_focused()
+                    expect(purchase_lot.get_by_role("heading", level=2)).to_be_in_viewport()
+
+    def test_field_intake_opens_local_conflicting_quote_deadline_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            field = f"app/network-field-service-showcase{suffix}.html"
+            quote = f"field-quote-readiness-2026{suffix}.html"
+            primary = root + f"datacenter-service-request-guide-2026{suffix}.html#prepare-quote"
+            anchor = "#quote-deadline-conflict-title"
+            for filename in (field, quote):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + field + "#service-intake").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    intake = page.locator("#service-intake")
+                    expect(intake).to_be_focused()
+                    cards = intake.get_by_role("article")
+                    expect(cards).to_have_count(7)
+                    actions = cards.nth(1).get_by_role("link")
+                    expect(actions).to_have_count(2)
+                    expect(actions.first).to_have_attribute("href", primary)
+                    new = actions.last
+                    expect(new).to_have_attribute("hreflang", locale)
+                    expect(new).to_have_attribute("href", GUIDE_ROOT + quote + anchor)
+                    page.keyboard.press("Tab")
+                    expect(cards.first.get_by_role("link")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(new).to_be_focused()
+                    expect(new).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + quote + anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator(anchor)).to_be_focused()
+                    expect(page.locator(anchor)).to_be_in_viewport()
+                    example = page.locator('section[aria-labelledby="quote-deadline-conflict-title"]')
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    expect(links.first).to_have_attribute("href", f"app-network-batch80-oct05{suffix}.html#documents")
+                    expect(links.first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(links.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = links.last
+                    expect(back).to_have_attribute("data-deadline-intake-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + field + "#service-intake")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#service-intake")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(intake).to_be_focused()
+                    expect(intake.get_by_role("heading", level=2)).to_be_in_viewport()
+
     def test_part_identification_example_preserves_locale_and_opens_spare_readiness(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -7831,6 +10693,51 @@ class StartHereBrowserTests(unittest.TestCase):
         page.locator('a.skip[href="#main"]').press("Enter")
         expect(page.locator("#main")).to_be_focused()
 
+    def test_ticket_tools_open_local_holiday_substitute_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        index = "ticket-support.html"
+        page.route(root + index, lambda route: route.fulfill(
+            path=ROOT / index, content_type="text/html; charset=utf-8"))
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            support = f"app-network-ai-customer-support-2026{'-pt' if code == 'pt' else suffix}.html"
+            page.route(root + support, lambda route, *, path=ROOT / support:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(width=width, locale=locale):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + index + "#" + code).status, 200)
+                    section = page.locator(f"section#{code}")
+                    expect(section).to_be_focused()
+                    expect(section).to_have_attribute("lang", locale)
+                    links = section.locator("a")
+                    self.assertEqual(links.count(), 8)
+                    for i in range(6):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(i)).to_be_focused()
+                    expect(links.nth(4)).to_have_attribute(
+                        "href", GUIDE_ROOT + support + "#support-handoff-worked-example")
+                    holiday = links.nth(5)
+                    expect(holiday).to_have_attribute("href", GUIDE_ROOT + support + "#holiday-substitute-example")
+                    expect(holiday).to_have_attribute("hreflang", locale)
+                    expect(holiday).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + support + "#holiday-substitute-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#holiday-substitute-example")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("[data-holiday-substitute-intake]")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator('a[href$="/discovery/#dq"]')).to_be_focused()
+                    page.keyboard.press("Tab")
+                    back = page.locator(f'a[href="{GUIDE_ROOT}{index}#{code}"]')
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + index + "#" + code)
+                    expect(section).to_be_focused()
+
     def test_voice_guide_opens_the_example_instead_of_unavailable_apps(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
@@ -7884,6 +10791,49 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(prop.get_by_role("heading", level=2)).to_be_in_viewport()
                     page.keyboard.press("Tab")
                     expect(prop.locator('.card-links a').first).to_be_focused()
+
+    def test_property_industry_round_trip_focuses_the_local_planning_choices(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            property_suffix = "" if locale == "en" else "-" + locale[:2]
+            property_file = f"app/network-batch96-showcase{property_suffix}.html"
+            industry = f"app/network-industry-planning{suffix}.html"
+            for filename in (property_file, industry):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    property_url = root + property_file + "#property-resources"
+                    self.assertEqual(page.goto(property_url).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    resources = page.locator("#property-resources")
+                    expect(resources).to_be_focused()
+                    links = resources.get_by_role("link")
+                    expect(links).to_have_count(18)
+                    back = links.nth(16)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + industry + "#planning-paths")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(17):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + industry + "#planning-paths")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    paths = page.locator("#planning-paths")
+                    expect(paths).to_be_focused()
+                    expect(paths.get_by_role("heading", level=2)).to_be_in_viewport()
+                    first = paths.get_by_role("link").first
+                    expect(first).to_have_attribute("href", GUIDE_ROOT + property_file + "#property-resources")
+                    expect(first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(first).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(property_url)
+                    expect(resources).to_be_focused()
 
     def test_property_guide_language_switch_keeps_the_focused_resources(self):
         page = self.page
@@ -8191,6 +11141,312 @@ class StartHereBrowserTests(unittest.TestCase):
                 expect(page.locator("#rollback-example-title")).to_be_in_viewport()
                 expect(page.locator("#rollback-example")).to_contain_text("DEMO-27")
 
+    def test_consolidation_and_vertical_suites_discovery_keeps_the_visitor_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        families = ("network-consolidation-2026-showcase", "network-vertical-suites-2026-showcase")
+        for stem in families:
+            for lang in LOCALES:
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                guide = f"app/{stem}{suffix}.html"
+                directory = f"directory-{code}.html"
+                destination = root + directory + "#more-guides"
+                metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+                html = template.render(page=metadata, site=site)
+                page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                    body=body, content_type="text/html; charset=utf-8"))
+                page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+                for width, height in ((390, 640), (1366, 768)):
+                    with self.subTest(family=stem, locale=lang, width=width):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + guide).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                        discovery_url = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                        nav_discovery = page.locator('nav.top a[href*="/discovery/"]')
+                        primary_discovery = page.locator('main a.cta[href*="/discovery/"]')
+                        footer_discovery = page.locator('footer a[href*="/discovery/"]')
+                        expect(page.locator('a[href*="/discovery/"]')).to_have_count(3)
+                        for action in (nav_discovery, primary_discovery, footer_discovery):
+                            expect(action).to_have_count(1)
+                            expect(action).to_have_attribute("href", discovery_url)
+                            expect(action).to_have_attribute("hreflang", lang)
+                        copilot = page.locator('a[href="https://ziontechgroup.com/e-discovery-copilot/"]')
+                        expect(copilot).to_have_count(1 if stem == families[1] else 0)
+                        # Check the conversion link's keyboard order without opening the questionnaire.
+                        previous = page.locator(f'footer a[href="{GUIDE_ROOT}{directory}#more-guides"]')
+                        expect(previous).to_have_count(1)
+                        expect(previous).to_have_attribute("href", destination.removeprefix(ORIGIN))
+                        expect(previous).to_have_attribute("hreflang", lang)
+                        previous.focus()
+                        expect(previous).to_be_focused()
+                        page.keyboard.press("Tab")
+                        expect(footer_discovery).to_be_focused()
+                        expect(footer_discovery).to_be_in_viewport()
+                        page.keyboard.press("Shift+Tab")
+                        expect(previous).to_be_focused()
+                        expect(page).to_have_url(root + guide)
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(destination)
+                        expect(page.locator("html")).to_have_attribute("lang", lang)
+                        section = page.locator("#more-guides")
+                        expect(section).to_be_focused()
+                        expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                        expect(section.locator(f'a[href="{GUIDE_ROOT}{guide}"]')).to_have_count(1)
+
+    def test_growth_media_showcase_navigation_keeps_the_visitor_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/network-growth-media-experience-2026-showcase{suffix}.html"
+            master = f"app/network-master-directory-2026{suffix}.html"
+            directory = f"directory-{code}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for url, file in ((root + guide, guide), (root + master, master), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    master_link = page.locator('main a[href*="network-master-directory-2026"]')
+                    expect(master_link).to_have_count(1)
+                    expect(master_link).to_have_attribute("href", root + master)
+                    expect(master_link).to_have_attribute("hreflang", lang)
+                    master_link.press("Enter")
+                    expect(page).to_have_url(root + master)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + master)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    nav = page.locator("nav.top a")
+                    brand, hub, discovery = nav.nth(0), nav.nth(1), nav.nth(2)
+                    institutional = ORIGIN + "/" + ("" if code == "en" else f"{code}/")
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(brand).to_have_attribute("href", institutional)
+                    expect(hub).to_have_attribute("href", root + home)
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    main_discovery = page.locator('main a.cta[href*="/discovery/"]')
+                    expect(page.locator('a[href*="/discovery/"]')).to_have_count(2)
+                    expect(main_discovery).to_have_count(1)
+                    expect(main_discovery).to_have_attribute("href", ORIGIN + route)
+                    for link in (brand, hub, discovery, main_discovery):
+                        expect(link).to_have_attribute("hreflang", lang)
+                    # Inspect the brand and questionnaire targets without activating them.
+                    brand.press("Tab")
+                    expect(hub).to_be_focused()
+                    expect(hub).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(hub).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_next_wave_conversion_and_directory_footer_parity(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/network-next-wave-2026-showcase{suffix}.html"
+            directory = f"directory-{code}.html"
+            destination = root + directory + "#more-guides"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(destination).status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    discovery = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                    header = page.locator('nav.top a[href*="/discovery/"]')
+                    primary = page.locator('main a.cta[href*="/discovery/"]')
+                    footer_discovery = page.locator('footer a[href*="/discovery/"]')
+                    expect(page.locator('a[href*="/discovery/"]')).to_have_count(3)
+                    for action in (header, primary, footer_discovery):
+                        expect(action).to_have_count(1)
+                        expect(action).to_have_attribute("href", discovery)
+                        expect(action).to_have_attribute("hreflang", lang)
+                    expect(page.locator("footer a")).to_have_count(5)
+                    back = page.locator(f'footer a[href="{GUIDE_ROOT}{directory}#more-guides"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("href", destination.removeprefix(ORIGIN))
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.locator("footer").get_by_role("link", name="GitHub hub", exact=True).press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    # Inspect keyboard order without opening Discovery.
+                    page.keyboard.press("Tab")
+                    expect(footer_discovery).to_be_focused()
+                    expect(footer_discovery).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(destination)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#more-guides")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(section.locator(entry)).to_have_count(1)
+
+
+    def test_master_directory_conversion_and_return_links_keep_the_visitor_language(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/network-master-directory-2026{suffix}.html"
+            directory = f"directory-{code}.html"
+            destination = root + directory + "#more-guides"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(destination).status, 200)
+                    entry = f'a[href="{GUIDE_ROOT}{guide}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    discovery = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                    header = page.locator('nav.top a[href*="/discovery/"]')
+                    primary = page.locator('main a.cta[href*="/discovery/"]')
+                    footer_discovery = page.locator('footer a[href*="/discovery/"]')
+                    expect(page.locator('a[href*="/discovery/"]')).to_have_count(3)
+                    for action in (header, primary, footer_discovery):
+                        expect(action).to_have_count(1)
+                        expect(action).to_have_attribute("href", discovery)
+                        expect(action).to_have_attribute("hreflang", lang)
+                    back = page.locator(f'footer a[href="{GUIDE_ROOT}{directory}#more-guides"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("href", destination.removeprefix(ORIGIN))
+                    expect(back).to_have_attribute("hreflang", lang)
+                    page.locator("footer").get_by_role("link", name="GitHub hub", exact=True).press("Tab")
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    # Inspect keyboard order without opening Discovery.
+                    page.keyboard.press("Tab")
+                    expect(footer_discovery).to_be_focused()
+                    expect(footer_discovery).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(back).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(destination)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    section = page.locator("#more-guides")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(section.locator(entry)).to_have_count(1)
+
+    def test_people_process_trust_showcase_discovery_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        stem = "network-people-process-trust-2026-showcase"
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/{stem}{suffix}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    discovery_url = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                    nav_discovery = page.locator('nav.top a[href*="/discovery/"]')
+                    primary_discovery = page.locator('main a.cta[href*="/discovery/"]')
+                    expect(page.locator('a[href*="/discovery/"]')).to_have_count(2)
+                    expect(page.locator('footer a[href*="/discovery/"]')).to_have_count(0)
+                    for action, previous in (
+                        (nav_discovery, page.locator(f'nav.top a[href="{root}"]')),
+                        (primary_discovery, page.locator(f'main a[href="{ORIGIN}/"]')),
+                    ):
+                        expect(action).to_have_count(1)
+                        expect(action).to_have_attribute("href", discovery_url)
+                        expect(action).to_have_attribute("hreflang", lang)
+                        expect(previous).to_have_count(1)
+                        previous.focus()
+                        expect(previous).to_be_focused()
+                        page.keyboard.press("Tab")
+                        expect(action).to_be_focused()
+                        expect(action).to_be_in_viewport()
+                        page.keyboard.press("Shift+Tab")
+                        expect(previous).to_be_focused()
+                    # Do not open or submit the external questionnaire.
+                    expect(page).to_have_url(root + guide)
+
     def test_platform_operations_returns_to_the_local_directory_from_the_footer(self):
         import json
         from liquid import Environment
@@ -8228,6 +11484,15 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", lang)
                     expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
                     expect(page.locator(f'nav.top a[href="{root}"]')).to_have_count(1)
+                    discovery_url = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                    nav_discovery = page.locator('nav.top a[href*="/discovery/"]')
+                    primary_discovery = page.locator('main a.cta[href*="/discovery/"]')
+                    footer_discovery = page.locator('footer a[href*="/discovery/"]')
+                    expect(page.locator('a[href*="/discovery/"]')).to_have_count(3)
+                    for action in (nav_discovery, primary_discovery, footer_discovery):
+                        expect(action).to_have_count(1)
+                        expect(action).to_have_attribute("href", discovery_url)
+                        expect(action).to_have_attribute("hreflang", lang)
                     footer = page.locator("footer")
                     back = footer.get_by_role("link", name=labels[code], exact=True)
                     expect(back).to_have_attribute("href", destination.removeprefix(ORIGIN))
@@ -8235,6 +11500,12 @@ class StartHereBrowserTests(unittest.TestCase):
                     footer.get_by_role("link", name="GitHub hub", exact=True).press("Tab")
                     expect(back).to_be_focused()
                     expect(back).to_be_in_viewport()
+                    # Check the conversion link without opening the questionnaire.
+                    page.keyboard.press("Tab")
+                    expect(footer_discovery).to_be_focused()
+                    expect(footer_discovery).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(back).to_be_focused()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(destination)
                     expect(page.locator("html")).to_have_attribute("lang", lang)
@@ -8324,7 +11595,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-catalog-resource-path.js"
-        page.route(root + helper + "?v=operational-planning", lambda route: route.fulfill(
+        page.route(root + helper + "?v=translated-collections", lambda route: route.fulfill(
             path=ROOT / helper, content_type="text/javascript"))
         catalogs = {}
         for locale, (suffix, _) in LOCALES.items():
@@ -8451,6 +11722,14 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator(f"section#{code}")
                     expect(section).to_have_attribute("lang", lang)
                     expect(section.locator("a")).to_have_count(5)
+                    expect(section).to_be_focused()
+                    links = section.get_by_role("link")
+                    for position in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(position)).to_be_focused()
+                    expect(links.nth(2)).to_have_attribute("href", f"{ORIGIN}/{code}/discovery/")
+                    page.keyboard.press("Tab")
+                    expect(section.locator(f'[data-supplier-guidance-hub-link="{code}"] a')).to_be_focused()
                     target = GUIDE_ROOT + target_file + "#quote-cost-evidence-example"
                     example = section.locator(f'a[href="{target}"]')
                     expect(example).to_have_count(1)
@@ -8720,6 +11999,51 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", other)
                     expect(page.locator("#support-handoff")).to_be_focused()
 
+    def test_voice_appointment_field_handoff_requires_local_review_by_keyboard(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        for query in ("voice-appointment-conflict", "service-request-po-site"):
+            page.route(base + helper + "?v=" + query, lambda route:
+                       route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        for locale, (suffix, _) in LOCALES.items():
+            local_suffix = "-pt" if locale == "pt-BR" else suffix
+            voice = f"app-network-ai-voice-omnichannel-2026{local_suffix}.html"
+            service = f"datacenter-service-request-guide-2026{suffix}.html"
+            page.route(base + service, lambda route, *, path=ROOT / service: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(base + voice + "#voice-appointment-conflict").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#voice-appointment-conflict")
+                    expect(example).to_be_focused()
+                    expect(example.locator("h2")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-voice-appointment-back", "")
+                    expect(links.nth(0)).to_have_attribute("href", "#voice-appointments")
+                    expect(links.nth(1)).to_have_attribute("data-voice-appointment-handoff", "")
+                    expect(links.nth(1)).to_have_attribute(
+                        "href", f"app-network-ai-customer-support-2026{local_suffix}.html#support-handoff")
+                    field = links.nth(2)
+                    expect(field).to_have_attribute("data-voice-appointment-field-handoff", "")
+                    expect(field).to_have_attribute("href", service + "#review-handoff")
+                    expect(field).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(field).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(base + service + "#review-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#review-handoff")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def activate_focused_link_with_tab(self, link, *, max_tabs):
         """Use browser Tab order instead of locator.press(), which also moves focus."""
         expect(link).to_have_count(1)
@@ -8830,6 +12154,50 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(support)
                     expect(page.locator("#support-handoff")).to_be_focused()
 
+    def test_holiday_substitute_example_opens_local_field_intake_by_keyboard(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        for suffix, _ in LOCALES.values():
+            filename = f"app/network-field-service-showcase{suffix}.html"
+            page.route(base + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                path=path, content_type="text/html; charset=utf-8"))
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(width=width, locale=locale):
+                    support_suffix = "-pt" if locale == "pt-BR" else suffix
+                    source = base + f"app-network-ai-customer-support-2026{support_suffix}.html#holiday-substitute-example"
+                    target = f"app/network-field-service-showcase{suffix}.html#service-intake"
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#holiday-substitute-example")).to_be_focused()
+                    page.keyboard.press("Tab")
+                    link = page.locator("[data-holiday-substitute-intake]")
+                    expect(link).to_be_focused()
+                    expect(link).to_have_attribute("href", target)
+                    expect(link).to_have_attribute("hreflang", locale)
+                    expect(link).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(base + target)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#service-intake")).to_be_focused()
+                    choices = page.locator("#service-intake").get_by_role("link")
+                    expect(choices).to_have_count(8)
+                    expected_return = GUIDE_ROOT + f"app-network-ai-customer-support-2026{support_suffix}.html#holiday-substitute-example"
+                    back = choices.last
+                    expect(back).to_have_attribute("href", expected_return)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(8):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#holiday-substitute-example")).to_be_focused()
+                    expect(page.locator("#holiday-substitute-example")).to_be_in_viewport()
+
     def test_support_worked_example_language_links_keep_focus(self):
         page = self.page
         anchor = "#support-handoff-worked-example"
@@ -8851,7 +12219,15 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(nav.locator("a")).to_have_count(4)
                     link = nav.locator(f'a[hreflang="{target_locale}"]')
                     expect(link).to_have_attribute("href", target)
-                    link.press("Enter")
+                    # Wait for native fragment focus before activating a language link.
+                    expect(page.locator(anchor)).to_be_focused()
+                    for language_link in nav.locator("a").all():
+                        page.keyboard.press("Tab")
+                        expect(language_link).to_be_focused()
+                        if language_link.get_attribute("hreflang") == target_locale:
+                            break
+                    expect(link).to_be_focused()
+                    page.keyboard.press("Enter")
                     expect(page).to_have_url(ORIGIN + GUIDE_ROOT + target)
                     expect(page.locator("html")).to_have_attribute("lang", target_locale)
                     expect(page.locator(anchor)).to_be_focused()
@@ -8995,6 +12371,54 @@ class StartHereBrowserTests(unittest.TestCase):
                         "href", ORIGIN + questionnaire
                     )
 
+
+    def test_discovery_scope_round_trips_to_the_local_first_scorecard_criterion_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            scorecard = f"app-selection-evidence-scorecard-2026{suffix}.html"
+            pilot = f"app-to-pilot-paths-2026{suffix}.html"
+            for name in (scorecard, pilot):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + scorecard + "#criterion-0"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    criterion = page.locator("select#criterion-0")
+                    expect(criterion).to_be_focused()
+                    expect(criterion).to_have_value("0")
+                    link = page.locator("#criterion-0-example a")
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
+                    expect(link).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + pilot + "#discovery-scope-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#discovery-scope-example")
+                    expect(example).to_be_focused()
+                    expect(example.locator("h2")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    back = example.locator(".pilot-scope-scorecard-return")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + scorecard + "#criterion-0")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(criterion).to_be_focused()
+                    expect(criterion).to_be_in_viewport()
+                    expect(criterion).to_have_value("0")
+                    page.keyboard.press("Tab")
+                    expect(link).to_be_focused()
 
     def test_translated_product_check_and_translation_case_round_trip_by_keyboard(self):
         import json
@@ -9432,6 +12856,28 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(onward).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(pilot)
+                    # Reopen the same guide before testing its institutional exits.
+                    # Inspect hrefs without navigating away from the offline fixture.
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide + "#saas-renewal-example").status, 200)
+                    expect(example).to_be_focused()
+                    institutional = ORIGIN if code == "en" else f"{ORIGIN}/{code}/"
+                    closing = page.locator("main > p:last-child > a:first-child")
+                    footer = page.locator("footer a")
+                    for link in (closing, footer):
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("href", institutional)
+                        expect(link).to_have_attribute("hreflang", locale)
+                    if code == "de":
+                        expect(page.locator(".disc h2")).to_contain_text("Kostenlose Entdeckung")
+                        expect(page.locator(".disc a.cta.green")).to_have_text("Kostenlose Entdeckung starten")
+                    for link in (onward, page.locator(".disc a.cta.green"),
+                                 page.locator(".disc a.cta.alt"), closing,
+                                 page.locator("main > p:last-child > a").nth(1),
+                                 page.locator("main > p:last-child > a").nth(2), footer):
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    expect(footer).to_be_in_viewport()
 
 
     def test_task_paths_open_the_supplier_section_in_the_same_language_by_keyboard(self):
@@ -9496,6 +12942,78 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(supplier.locator('a[href*="supplier-quote-evidence-workbench"]')).to_be_focused()
 
+
+    def test_telecom_and_agriculture_q4_return_focuses_the_local_sector_by_keyboard(self):
+        import json
+        import re
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_includes/agriculture111.html").read_text())
+        site = {"data": {"agriculture111": json.loads((ROOT / "_data/agriculture111.json").read_text())}}
+        for locale, (index_suffix, _) in LOCALES.items():
+            code = locale[:2]
+            suffix = "" if code == "en" else "-" + code
+            index = f"app-network-q4-2026-recent-clusters{index_suffix}.html"
+            telecom = f"app-network-batch112-oct07{suffix}.html"
+            agriculture = f"app-network-batch111-oct07{suffix}.html"
+            metadata = yaml.safe_load((ROOT / agriculture).read_text().split("---")[1])
+            rendered = template.render(page=metadata, site=site)
+            page.route(root + agriculture, lambda route, *, rendered=rendered:
+                       route.fulfill(body=rendered, content_type="text/html; charset=utf-8"))
+            for filename in (index, telecom):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                for sector, source in (("telecom", telecom), ("agriculture", agriculture)):
+                    with self.subTest(locale=locale, width=width, sector=sector):
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.goto("about:blank")
+                        self.assertEqual(page.goto(root + source).status, 200)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        fragment = "#" + sector + "-heading"
+                        href = index + fragment if sector == "telecom" else GUIDE_ROOT + index + fragment
+                        link = page.locator(f'a[href="{href}"]')
+                        expect(link).to_have_count(1)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        # Start on the existing neighboring control and use native Tab.
+                        if sector == "telecom":
+                            neighbors = page.locator("footer nav a")
+                            expect(neighbors).to_have_count(5)
+                            expect(neighbors.nth(3)).to_have_attribute("href", href)
+                            previous = neighbors.nth(2)
+                        else:
+                            previous = link.locator("xpath=../preceding-sibling::li[1]/a")
+                            expect(previous).to_have_count(1)
+                        previous.focus()
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                        expect(link).to_be_in_viewport()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + index + fragment)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
+                        heading = page.locator(fragment)
+                        expect(heading).to_be_focused()
+                        expect(heading).to_be_in_viewport()
+                        actions = page.locator(f'section[aria-labelledby="{sector}-heading"]').get_by_role("link")
+                        expect(actions).to_have_count(6 if sector == "telecom" else 2)
+                        expect(actions.first).to_have_attribute("href", re.compile(r"https://github\.com/Zion-support/"))
+                        for position in range(1, 6 if sector == "telecom" else 2, 2):
+                            guide_link = actions.nth(position)
+                            expect(guide_link).to_have_attribute("href", root + source)
+                            expect(guide_link).to_have_attribute("hreflang", locale)
+                        destination = actions.nth(1)
+                        expect(destination).to_have_attribute("href", root + source)
+                        expect(destination).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(actions.first).to_be_focused()
+                        page.keyboard.press("Tab")
+                        expect(destination).to_be_focused()
+                        page.keyboard.press("Enter")
+                        expect(page).to_have_url(root + source)
+                        expect(page.locator("html")).to_have_attribute("lang", locale)
 
     def test_insurance_related_sector_links_keep_the_directory_language(self):
         import json
@@ -9696,6 +13214,147 @@ class StartHereBrowserTests(unittest.TestCase):
                         expect(page).to_have_url(root + destination)
                         expect(page.locator("html")).to_have_attribute("lang", locale)
                         expect(page.locator("h1")).to_contain_text(label)
+
+    def test_restored_a_e_showcase_navigation_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            source = f"app/network-merged-release-2026-showcase{suffix}.html"
+            guide = f"app/network-restored-a-e-2026-showcase{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            site = ORIGIN + "/" + ("" if code == "en" else f"{code}/")
+            discovery = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+            for url, file in ((root + source, source), (root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    incoming = page.locator('main a[href="' + root + guide + '"]')
+                    expect(incoming).to_have_count(1)
+                    incoming.press("Enter")
+                    expect(page).to_have_url(root + guide)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    nav = page.locator("nav.top a")
+                    brand, hub, discovery_link = nav.nth(0), nav.nth(1), nav.nth(2)
+                    for link, target in ((brand, site), (hub, root + home), (discovery_link, discovery)):
+                        expect(link).to_have_attribute("href", target)
+                        expect(link).to_have_attribute("hreflang", lang)
+                    main_cta = page.locator("main a.cta")
+                    expect(main_cta).to_have_count(1)
+                    expect(main_cta).to_have_attribute("href", discovery)
+                    expect(main_cta).to_have_attribute("hreflang", lang)
+                    footer = page.locator("footer a")
+                    expect(footer).to_have_count(2)
+                    expect(footer.nth(0)).to_have_attribute("href", root + home)
+                    expect(footer.nth(0)).to_have_attribute("hreflang", lang)
+                    expect(footer.nth(1)).to_have_attribute("href", "mailto:commercial@ziontechgroup.com")
+                    # Native navigation only within the local fixture; never activate mail or questionnaire.
+                    brand.press("Tab")
+                    expect(hub).to_be_focused()
+                    expect(hub).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(discovery_link).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(hub).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_merged_release_showcase_navigation_keeps_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app/network-merged-release-2026-showcase{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            site = ORIGIN + f"/{code}/"
+            discovery = site + "discovery/"
+            for url, file in ((root + guide, guide), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
+                    actions = page.locator("header a")
+                    expect(actions).to_have_count(3)
+                    for i, target in enumerate((discovery, root + home, site)):
+                        expect(actions.nth(i)).to_have_attribute("href", target)
+                        expect(actions.nth(i)).to_have_attribute("hreflang", lang)
+                    main_discovery = page.locator("main a.btn.green")
+                    expect(main_discovery).to_have_count(1)
+                    expect(main_discovery).to_have_attribute("href", discovery)
+                    expect(main_discovery).to_have_attribute("hreflang", lang)
+                    main_home = page.locator('main a[href="' + site + '"]')
+                    expect(main_home).to_have_count(1)
+                    expect(main_home).to_have_attribute("hreflang", lang)
+                    # Native keyboard order; do not activate institutional or questionnaire links.
+                    actions.nth(0).press("Tab")
+                    expect(actions.nth(1)).to_be_focused()
+                    expect(actions.nth(1)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(actions.nth(2)).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(actions.nth(1)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_october_showcase_home_and_hub_links_keep_the_visitor_language(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang in LOCALES:
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            source = f"app/network-october-2026-cross-showcase{suffix}.html"
+            home = "" if code == "en" else f"home-{code}.html"
+            site = ORIGIN + "/" + ("" if code == "en" else f"{code}/")
+            footer = ORIGIN if code == "en" else site
+            discovery = ORIGIN + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+            for url, file in ((root + source, source), (root + home, home or "index.html")):
+                page.route(url, lambda route, *, name=file: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    hub = page.locator("main a.cta:not(.alt):not(.green)")
+                    expect(hub).to_have_count(1)
+                    expect(hub).to_have_attribute("href", root + home)
+                    expect(hub).to_have_attribute("hreflang", lang)
+                    institutional = page.locator('main a.cta.alt[href="' + site + '"]')
+                    expect(institutional).to_have_count(1)
+                    expect(institutional).to_have_attribute("hreflang", lang)
+                    expect(page.locator("footer a")).to_have_attribute("href", footer)
+                    expect(page.locator("footer a")).to_have_attribute("hreflang", lang)
+                    expect(page.locator('main a.cta.green[href="' + discovery + '"]')).to_have_attribute("hreflang", lang)
+                    finder = page.locator("main a[data-october-project-finder]")
+                    expect(finder).to_have_attribute("href", GUIDE_ROOT + f"projects-{code}.html#search")
+                    expect(finder).to_have_attribute("hreflang", lang)
+                    # Confirm native sequential focus without leaving the offline fixture.
+                    hub.press("Tab")
+                    expect(institutional).to_be_focused()
+                    expect(institutional).to_be_in_viewport()
+                    page.keyboard.press("Shift+Tab")
+                    expect(hub).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + home)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
 
     def test_october_showcase_opens_the_local_hr_and_legal_batches(self):
         page = self.page
@@ -10238,6 +13897,30 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page).to_have_url(root + home)
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.get_by_role("heading", level=1)).to_be_visible()
+                    # Reopen the guide without activating either institutional link.
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    discovery.press("Tab")
+                    expect(hub).to_be_focused()
+                    institutional = ORIGIN if locale == "en" else f"{ORIGIN}/{code}/"
+                    closing = page.locator("main > p:last-child > a").nth(0)
+                    notes = page.locator("main > p:last-child > a")
+                    footer = page.locator("footer a")
+                    expect(notes).to_have_count(3)
+                    expect(footer).to_have_count(1)
+                    for link in (closing, footer):
+                        expect(link).to_have_attribute("href", institutional)
+                        expect(link).to_have_attribute("hreflang", locale)
+                    docs = "https://github.com/Zion-support/zion-app-network/blob/main/"
+                    expect(notes.nth(1)).to_have_attribute("href", docs + "SPOTLIGHT-multilingual-localization-2026.md")
+                    expect(notes.nth(2)).to_have_attribute("href", docs + "APPS_INDEX-BATCH124-LOCALE.md")
+                    for link in (notes.nth(1), notes.nth(2)):
+                        expect(link).to_have_attribute("hreflang", "en")
+                    for link in (closing, notes.nth(1), notes.nth(2), footer):
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    expect(footer).to_be_in_viewport()
 
 
     def test_field_support_guide_opens_local_deadline_and_team_hour_tools(self):
@@ -10314,7 +13997,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
                     self.assertEqual(section.get_by_role("link").evaluate_all(
                         "(links) => links.map((link) => link.getAttribute('href'))"
-                    ), ["#main", report + "#report", custody + "#split-custody"])
+                    ), ["#main", report + "#report", custody + "#split-custody",
+                        GUIDE_ROOT + f"form-builder-planning-guide{suffix}.html#request-to-completion"])
                     find_checklist = section.locator('a[href="#main"]')
                     expect(find_checklist).to_have_count(1)
                     expect(find_checklist).to_have_attribute("href", "#main")
@@ -10355,6 +14039,75 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#split-custody")).to_be_focused()
                     expect(page.locator("#split-custody-title")).to_be_in_viewport()
 
+                    split = page.locator("#split-custody")
+                    links = split.get_by_role("link")
+                    expect(links).to_have_count(9)
+                    expect(links.nth(7)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"app/network-industry-planning{suffix}.html#logistics-shift-handoff")
+                    for index in range(9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    back = links.nth(8)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + name + "#rented-equipment-site-change")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(sample)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(find_checklist).to_be_focused()
+
+    def test_incident_timing_and_pending_acceptance_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            heading = "tempos-do-incidente" if locale == "pt-BR" else "incident-timing"
+            for filename in (report, checklist):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + report + "#" + heading).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    timing = page.locator("#" + heading)
+                    expect(timing).to_be_focused()
+                    actions = page.locator(f'section[aria-labelledby="{heading}"] a')
+                    expect(actions).to_have_count(3)
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    forward = actions.nth(1)
+                    expect(forward).to_be_focused()
+                    expect(forward).to_have_attribute("href", checklist + "#acceptance-pending-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + checklist + "#acceptance-pending-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#acceptance-pending-example")).to_be_focused()
+                    links = page.locator(".card:has(> #acceptance-pending-example) a[href]")
+                    expect(links).to_have_count(9)
+                    # The representative test is before the focused acceptance heading.
+                    for index in range(1, 9):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    back = links.last
+                    expect(back).to_have_attribute("data-acceptance-incident-timing", "")
+                    expect(back).to_have_attribute("href", report + "#" + heading)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#" + heading)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(timing).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(actions.first).to_be_focused()
+
     def test_field_completion_rollback_example_returns_to_local_report(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -10366,6 +14119,12 @@ class StartHereBrowserTests(unittest.TestCase):
             acceptance = f"app-network-operations-evidence-checklist-2026{suffix}.html"
             acceptance_url = root + acceptance
             page.route(acceptance_url, lambda route, *, path=ROOT / acceptance:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            page.route(root + handoff, lambda route, *, path=ROOT / handoff:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            review = f"app-network-batch57-sept27{suffix}.html"
+            page.route(root + review, lambda route, *, path=ROOT / review:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
             for width, height in ((390, 640), (1366, 768)):
                 with self.subTest(locale=locale, width=width):
@@ -10383,7 +14142,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(panel.locator("li").nth(1)).to_contain_text("14:20 (UTC−03:00)")
                     expect(panel.locator("li").nth(1)).to_contain_text("DEMO-27-B")
                     expect(panel.locator("li").nth(2)).to_contain_text("15:00 (UTC−03:00)")
-                    expect(panel.get_by_role("link")).to_have_count(2)
+                    expect(panel.get_by_role("link")).to_have_count(4)
                     report_link = panel.locator('a[href="#report"]')
                     acceptance_link = panel.locator("a.rollback-acceptance-evidence")
                     expect(acceptance_link).to_have_attribute("href", acceptance + "#acceptance-pending-example")
@@ -10432,7 +14191,11 @@ class StartHereBrowserTests(unittest.TestCase):
                         document_name + "#report-handoff-example",
                         name + "#rollback-example",
                     )
-                    expect(choices).to_have_count(len(ordered))
+                    expect(choices).to_have_count(len(ordered) + 1)
+                    timing_anchor = 'tempos-do-incidente' if locale == 'pt-BR' else 'incident-timing'
+                    expect(choices.last).to_have_attribute('href', name + '#' + timing_anchor)
+                    expect(choices.last).to_have_attribute('hreflang', locale)
+                    expect(choices.last).to_have_attribute('data-acceptance-incident-timing', '')
                     for index, href in enumerate(ordered):
                         choice = choices.nth(index)
                         expect(choice).to_have_attribute("href", href)
@@ -10440,8 +14203,8 @@ class StartHereBrowserTests(unittest.TestCase):
                         if index > 0:  # The representative test link precedes the focused heading.
                             page.keyboard.press("Tab")
                             expect(choice).to_be_focused()
-                    expect(choices.last).to_have_attribute("data-acceptance-rollback-example", "")
-                    expect(choices.last).to_be_in_viewport()
+                    expect(choices.nth(len(ordered) - 1)).to_have_attribute("data-acceptance-rollback-example", "")
+                    expect(choices.nth(len(ordered) - 1)).to_be_in_viewport()
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(url + "#rollback-example")
                     expect(page.locator("html")).to_have_attribute("lang", locale)
@@ -10449,6 +14212,42 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(panel.get_by_role("heading", level=2)).to_be_in_viewport()
                     expect(panel).to_contain_text("DEMO-27")
                     self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    page.keyboard.press("Tab")
+                    expect(report_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(acceptance_link).to_be_focused()
+                    page.keyboard.press("Tab")
+                    scope = panel.locator("[data-rollback-scope-change]")
+                    expect(scope).to_be_focused()
+                    expect(scope).to_be_in_viewport()
+                    expect(scope).to_have_attribute("href", handoff + "#scope-change-title")
+                    expect(scope).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#scope-change-title")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#scope-change-title")).to_be_focused()
+                    expect(page.locator("#scope-change-title")).to_be_in_viewport()
+
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(url + "#rollback-example").status, 200)
+                    expect(panel).to_be_focused()
+                    controls = panel.get_by_role("link")
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(controls.nth(index)).to_be_focused()
+                    added = panel.locator("[data-rollback-review-evidence]")
+                    expect(added).to_be_focused()
+                    expect(added).to_have_attribute("href", GUIDE_ROOT + review + "#controlled-change")
+                    expect(added).to_have_attribute("hreflang", locale)
+                    expect(added).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#controlled-change")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    destination = page.locator("#controlled-change")
+                    expect(destination).to_be_focused()
+                    expect(destination.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(destination.locator("tbody tr")).to_have_count(3)
+                    expect(destination.locator("caption")).to_contain_text("CH-07")
 
     def test_field_completion_report_links_to_shared_time_and_local_team_hours(self):
         import json
@@ -10580,6 +14379,57 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(sample).to_be_focused()
                     expect(sample.get_by_role("heading")).to_be_in_viewport()
 
+
+    def test_comparable_pilot_case_returns_to_local_planning_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            planning = f"app-network-batch40-sept25{suffix}.html"
+            pilot = f"app-to-pilot-paths-2026{suffix}.html"
+            for name in (planning, pilot):
+                page.route(root + name, lambda route, *, name=name: route.fulfill(
+                    path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    source = root + planning + "#more-planning"
+                    self.assertEqual(page.goto(source).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#more-planning")
+                    expect(section).to_be_focused()
+                    planning_links = section.get_by_role("link")
+                    expect(planning_links).to_have_count(8)
+                    forward = planning_links.nth(5)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + pilot + "#pilot-case-mix")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(6):
+                        page.keyboard.press("Tab")
+                        expect(planning_links.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + pilot + "#pilot-case-mix")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    sample = page.locator("#pilot-case-mix")
+                    expect(sample).to_be_focused()
+                    expect(sample.locator("h2")).to_be_in_viewport()
+                    links = sample.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("data-pilot-baseline-scorecard", "")
+                    expect(links.nth(1)).to_have_attribute("href", "#pilot-contents")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("data-pilot-case-mix-planning-return", "")
+                    expect(back).to_have_attribute("href", planning + "#more-planning")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(3):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(source)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
 
     def test_thirty_day_planner_opens_local_comparable_pilot_example_with_keyboard(self):
         import json
@@ -11086,6 +14936,60 @@ class StartHereBrowserTests(unittest.TestCase):
                             self.assertEqual(legacy_last.evaluate("(link) => link.hash"), "#p-cloud-cost-estimator")
 
 
+    def test_visit_window_representative_test_handoff_uses_native_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for asset in ("assets/network-guides.css", "assets/operations-cases.css"):
+            page.route(root + asset, lambda route, *, path=ROOT / asset:
+                       route.fulfill(path=path, content_type="text/css; charset=utf-8"))
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=completion-departure", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript; charset=utf-8"))
+        for locale, (report_suffix, _) in LOCALES.items():
+            case_suffix = "-pt" if locale == "pt-BR" else report_suffix
+            case = f"app-network-batch91-oct05{case_suffix}.html"
+            report = f"field-service-completion-pack-2026{report_suffix}.html"
+            for name in (case, report):
+                page.route(root + name, lambda route, *, path=ROOT / name:
+                           route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            for width in (390, 1366):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": 800})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + case + "#main").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#main")).to_be_focused()
+                    answer = page.locator("details.answer")
+                    summary = answer.locator("summary")
+                    links = answer.get_by_role("link", include_hidden=True)
+                    expect(links).to_have_count(2)
+                    expect(answer).to_have_js_property("open", False)
+                    expect(links.nth(0)).to_be_hidden()
+                    expect(links.nth(1)).to_be_hidden()
+                    page.keyboard.press("Tab")
+                    expect(summary).to_be_focused()
+                    page.keyboard.press("Space")
+                    expect(answer).to_have_js_property("open", True)
+                    first = links.nth(0)
+                    second = links.nth(1)
+                    expect(first).to_have_attribute("data-visit-report-handoff", "")
+                    expect(first).to_have_attribute("href", GUIDE_ROOT + report + "#report")
+                    expect(first).to_have_attribute("hreflang", locale)
+                    expect(second).to_have_attribute("data-visit-representative-test", "")
+                    expect(second).to_have_attribute("href", GUIDE_ROOT + report + "#representative-test")
+                    expect(second).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(second).to_be_focused()
+                    expect(second).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#representative-test")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#representative-test")).to_be_focused()
+                    expect(page.locator("#representative-test-title")).to_be_in_viewport()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
     def test_visit_window_pending_report_handoff_uses_native_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -11173,6 +15077,577 @@ class StartHereBrowserTests(unittest.TestCase):
                     prior.press("Tab")
                     expect(link).to_be_focused()
                     expect(link).to_be_in_viewport()
+
+    def test_implementation_vault_manual_cards_and_local_routes_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for lang, status, notes_text, rollup_text in (
+            ("en", "Planning concept — standalone app availability not verified", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt-BR", "Conceito de planejamento — disponibilidade do aplicativo independente não verificada", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Concepto de planificación — disponibilidad de la aplicación independiente sin verificar", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Concept de planification — disponibilité de l’application autonome non vérifiée", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Planungskonzept – Verfügbarkeit der eigenständigen App nicht bestätigt", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ):
+            code = lang[:2]
+            suffix = "" if code == "en" else f"-{code}"
+            guide = f"app-network-implementation-vault-2026{suffix}.html"
+            page.route(root + guide, lambda route, *, name=guide: route.fulfill(
+                path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(lang=lang, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    self.assertEqual(page.goto(root + guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.locator(".card")).to_have_count(6)
+                    expect(page.locator(".card :is(a,button,input,textarea,select,[tabindex])")).to_have_count(0)
+                    expect(page.locator(".app-availability")).to_have_count(6)
+                    for label in page.locator(".app-availability").all():
+                        expect(label).to_have_text(status)
+                        expect(label).to_be_visible()
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+                    discovery = page.locator(".disc a.cta.green")
+                    browse = page.locator(".disc a.cta.alt")
+                    route = "/discovery/" if code == "pt" else f"/{code}/discovery/"
+                    expect(discovery).to_have_attribute("href", ORIGIN + route)
+                    expect(discovery).to_have_attribute("hreflang", lang)
+                    expect(browse).to_have_attribute("href", root + ("" if code == "en" else f"home-{code}.html"))
+                    expect(browse).to_have_attribute("hreflang", lang)
+                    notes = page.get_by_role("link", name=notes_text, exact=True)
+                    rollup = page.get_by_role("link", name=rollup_text, exact=True)
+                    expect(notes).to_have_attribute("hreflang", "en")
+                    expect(rollup).to_have_attribute("hreflang", "en")
+                    page.locator(".langbar a").last.press("Tab")
+                    expect(discovery).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(page.locator("main > p a").first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(notes).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(rollup).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(notes).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(page.locator("main > p a").first).to_be_focused()
+                    page.keyboard.press("Shift+Tab")
+                    expect(browse).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + ("" if code == "en" else f"home-{code}.html"))
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+    def test_scope_change_returns_to_the_local_written_approval_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            review = f"datacenter-service-request-guide-2026{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for filename in (review, handoff):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + review + "#review-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#review-handoff")
+                    expect(section).to_be_focused()
+                    expect(section.locator("tbody tr")).to_have_count(2)
+                    expect(section.locator("tbody tr").nth(0)).to_contain_text("V2")
+                    expect(section.locator("tbody tr").nth(1)).to_contain_text("V3")
+                    forward = section.locator("[data-guide-section-follow-up]")
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + handoff + "#scope-change-title")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#scope-change-title")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#scope-change-title")).to_be_focused()
+                    links = page.locator("#scope-change-example a[href]")
+                    expect(links).to_have_count(5)
+                    expect(links.nth(0)).to_have_attribute("href", f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example")
+                    expect(links.nth(1)).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(links.nth(2)).to_have_attribute("data-confirmed-quote-example", "")
+                    back = links.nth(3)
+                    expect(back).to_have_attribute("data-scope-change-review-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + review + "#review-handoff")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    request = links.nth(4)
+                    expect(request).to_have_attribute("data-scope-change-request-return", "")
+                    expect(request).to_have_attribute("href", GUIDE_ROOT + f"form-builder-planning-guide{suffix}.html#request-to-completion")
+                    expect(request).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#review-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+
+    def test_equipment_availability_returns_to_local_field_intake_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            intake = f"app/network-field-service-showcase{suffix}.html"
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for filename in (intake, equipment):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + intake + "#service-intake").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#service-intake")
+                    expect(section).to_be_focused()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(8)
+                    forward = choices.nth(4)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + equipment + "#equipment-availability-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#equipment-availability-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#equipment-availability-example")
+                    expect(example).to_be_focused()
+                    expect(example.locator("#equipment-availability-title")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    expect(links.nth(0)).to_have_attribute("href", f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example")
+                    expect(links.nth(1)).to_have_attribute("href", f"asset-return-verification-guide{suffix}.html#rental-kit")
+                    expect(links.nth(2)).to_have_attribute("href", f"datacenter-service-request-guide-2026{suffix}.html#define-request")
+                    back = links.nth(3)
+                    expect(back).to_have_attribute("data-equipment-intake-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + intake + "#service-intake")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + intake + "#service-intake")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_field_report_example_returns_to_local_workflow_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            workflow = f"app/network-field-service-showcase{suffix}.html"
+            field = f"field-documentation-readiness{suffix}.html"
+            for filename in (workflow, field):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + workflow + "#service-workflow").status, 200)
+                    section = page.locator("#service-workflow")
+                    expect(section).to_be_focused()
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(9)
+                    forward = choices.nth(5)
+                    expect(forward).to_have_attribute("href", root + field + "#report-handoff-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(6):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#report-handoff-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#report-handoff-example")
+                    expect(example).to_be_focused()
+                    expect(example).to_be_in_viewport()
+                    expect(example).to_contain_text("EX01")
+                    expect(example).to_contain_text("R-02")
+                    links = example.locator("..").get_by_role("link")
+                    expect(links).to_have_count(2)
+                    expect(links.first).to_have_attribute("href", f"app-network-operations-evidence-checklist-2026{suffix}.html#acceptance-pending-example")
+                    back = links.last
+                    expect(back).to_have_attribute("class", "report-handoff-workflow")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + workflow + "#service-workflow")
+                    for index in range(2):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + workflow + "#service-workflow")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_photo_restriction_returns_to_local_field_workflow_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            workflow = f"app/network-field-service-showcase{suffix}.html"
+            field = f"field-documentation-readiness{suffix}.html"
+            for filename in (workflow, field):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + workflow + "#service-workflow").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#service-workflow")
+                    expect(section).to_be_focused()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(9)
+                    forward = choices.nth(6)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + field + "#photo-restriction")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + field + "#photo-restriction")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    photo = page.locator("#photo-restriction")
+                    expect(photo).to_be_focused()
+                    expect(photo.locator("#photo-restriction-title")).to_be_in_viewport()
+                    expect(photo).to_contain_text("P-04")
+                    links = photo.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    expect(links.nth(0)).to_have_attribute("class", "photo-restriction-report")
+                    expect(links.nth(0)).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(links.nth(1)).to_have_attribute("class", "photo-restriction-storage")
+                    expect(links.nth(1)).to_have_attribute("href", f"storage-maintenance-briefing-2026{suffix}.html#execution-evidence")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("class", "photo-restriction-workflow")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + workflow + "#service-workflow")
+                    for index in range(3):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + workflow + "#service-workflow")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_warranty_cost_returns_to_local_storage_maintenance_brief_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            storage = f"storage-maintenance-briefing-2026{suffix}.html"
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            for filename in (storage, equipment):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + storage + "#maintenance-brief").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#maintenance-brief")
+                    expect(section).to_be_focused()
+                    expect(section.locator("#maintenance-brief-title")).to_be_in_viewport()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(4)
+                    forward = choices.nth(1)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + equipment + "#warranty-repair-cost-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + "#warranty-repair-cost-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#warranty-repair-cost-example")
+                    expect(example).to_be_focused()
+                    expect(example.locator("#warranty-repair-cost-title")).to_be_in_viewport()
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    expect(links.nth(0)).to_have_attribute("data-warranty-cost-example", "")
+                    expect(links.nth(3)).to_have_attribute("data-warranty-landed-cost", "")
+                    expect(links.nth(3)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"field-quote-readiness-2026{suffix}.html#quote-landed-cost-example")
+                    expect(links.nth(3)).to_have_attribute("hreflang", locale)
+                    expect(links.nth(1)).to_have_attribute("data-warranty-provisional-quote", "")
+                    back = links.nth(2)
+                    expect(back).to_have_attribute("data-warranty-maintenance-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + storage + "#maintenance-brief")
+                    for index in range(3):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + storage + "#maintenance-brief")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#maintenance-brief-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_rented_site_change_returns_to_local_request_example_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            form = f"form-builder-planning-guide{suffix}.html"
+            handoff = f"field-visit-handoff-2026{suffix}.html"
+            for filename in (form, handoff):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + form + "#request-to-completion").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#request-to-completion")
+                    expect(section).to_be_focused()
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(7)
+                    forward = choices.last
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + handoff + "#rented-equipment-site-change")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(7):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + handoff + "#rented-equipment-site-change")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    example = page.locator("#rented-equipment-site-change")
+                    expect(example).to_be_focused()
+                    expect(example.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(example).to_contain_text("DEMO-R22")
+                    expect(example.locator("ol li").nth(1)).to_contain_text("(PO)")
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    expect(links.nth(0)).to_have_attribute("href", "#main")
+                    expect(links.nth(1)).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
+                    expect(links.nth(2)).to_have_attribute("href", f"asset-return-verification-guide{suffix}.html#split-custody")
+                    back = links.nth(3)
+                    expect(back).to_have_attribute("data-rented-site-request-return", "")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + form + "#request-to-completion")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + form + "#request-to-completion")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_datacenter_intake_returns_to_local_request_validation_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            form = f"form-builder-planning-guide{suffix}.html"
+            intake = f"datacenter-service-request-guide-2026{suffix}.html"
+            for filename in (form, intake):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + form + "#request-to-completion").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#request-to-completion")
+                    expect(section).to_be_focused()
+                    expect(section).to_contain_text("SW-014")
+                    expect(section).to_contain_text("SW-015")
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(7)
+                    forward = choices.nth(1)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + intake + "#define-request")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(forward).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + intake + "#define-request")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    definition = page.locator("#define-request")
+                    expect(definition).to_be_focused()
+                    expect(definition.get_by_role("heading", level=2)).to_be_in_viewport()
+                    links = definition.get_by_role("link")
+                    expect(links).to_have_count(6)
+                    expect(links.nth(3)).to_have_attribute("href", GUIDE_ROOT + form + "#practice")
+                    expect(links.last).to_have_attribute("href", GUIDE_ROOT + f"storage-maintenance-briefing-2026{suffix}.html#spare-readiness")
+                    back = links.nth(4)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + form + "#request-to-completion")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(5):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + form + "#request-to-completion")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+
+    def test_written_evidence_request_returns_to_local_serial_mismatch_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            asset = f"asset-return-verification-guide{suffix}.html"
+            request = f"field-documentation-readiness{suffix}.html"
+            report = f"field-service-completion-pack-2026{suffix}.html"
+            for filename in (asset, request, report):
+                page.route(root + filename, lambda route, *, path=ROOT / filename: route.fulfill(
+                    path=path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + asset + "#verify-return").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#verify-return")
+                    expect(section).to_be_focused()
+                    expect(section.locator("#verify-return-title")).to_be_in_viewport()
+                    expect(section).to_contain_text("TESTE-042")
+                    expect(section).to_contain_text("TESTE-024")
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(6)
+                    forward = choices.last
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + request + "#pedido-titulo")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(6):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + request + "#pedido-titulo")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#pedido-titulo")).to_be_focused()
+                    expect(page.locator("#pedido-titulo")).to_be_in_viewport()
+                    links = page.locator("#pedido a")
+                    expect(links).to_have_count(8)
+                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT +
+                        f"storage-maintenance-briefing-2026{suffix}.html#maintenance-brief")
+                    expect(links.nth(7)).to_have_attribute("hreflang", locale)
+                    back = links.nth(6)
+                    expect(back).to_have_attribute("class", "field-documentation-serial-return")
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + asset + "#verify-return")
+                    for index in range(7):
+                        expect(links.nth(index)).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + asset + "#verify-return")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section.locator("#verify-return-title")).to_be_in_viewport()
+                    page.keyboard.press("Tab")
+                    expect(choices.first).to_be_focused()
+                    # Continue the original native order to the signed correction,
+                    # then follow its contextual return without releasing any hold.
+                    for index in range(1, 5):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    correction = choices.nth(4)
+                    expect(correction).to_have_attribute("href", GUIDE_ROOT + report + "#signed-report-correction")
+                    expect(correction).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + report + "#signed-report-correction")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#signed-report-correction")).to_be_focused()
+                    example = page.locator('section[aria-labelledby="signed-report-correction"]')
+                    links = example.get_by_role("link")
+                    expect(links).to_have_count(4)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    asset_back = example.locator(".report-correction-asset-return")
+                    expect(asset_back).to_be_focused()
+                    expect(asset_back).to_be_in_viewport()
+                    expect(asset_back).to_have_attribute("href", GUIDE_ROOT + asset + "#verify-return")
+                    expect(asset_back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + asset + "#verify-return")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(section).to_be_focused()
+                    expect(section).to_contain_text("TESTE-042")
+                    expect(section).to_contain_text("TESTE-024")
+                    expect(section.locator("#verify-return-title")).to_be_in_viewport()
+
+
+    def test_nameplate_photo_restriction_opens_local_written_evidence_example(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            source = f"power-service-readiness{suffix}.html"
+            evidence = f"field-documentation-readiness{suffix}.html"
+            for filename in (source, evidence):
+                page.route(root + filename, lambda route, *, name=filename:
+                           route.fulfill(path=ROOT / name, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + source + "#nameplate-evidence").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#nameplate-evidence")).to_be_focused()
+                    section = page.locator('section[aria-labelledby="example"]')
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(2)
+                    first = choices.nth(0)
+                    expect(first).to_have_attribute("href", GUIDE_ROOT +
+                        f"field-quote-readiness-2026{suffix}.html#quote-part-identification-example")
+                    expect(first).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(first).to_be_focused()
+                    page.keyboard.press("Tab")
+                    target = choices.nth(1)
+                    expect(target).to_be_focused()
+                    expect(target).to_have_attribute("data-nameplate-photo-restriction", "")
+                    expect(target).to_have_attribute("href", GUIDE_ROOT + evidence + "#photo-restriction")
+                    expect(target).to_have_attribute("hreflang", locale)
+                    expect(target).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + evidence + "#photo-restriction")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + evidence)
+                    destination = page.locator("#photo-restriction")
+                    expect(destination).to_be_focused()
+                    expect(destination).to_be_in_viewport()
+                    expect(destination.get_by_role("link")).to_have_count(3)
+                    expect(destination.locator("form, input, textarea")).to_have_count(0)
 
 
 if __name__ == "__main__":

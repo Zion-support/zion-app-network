@@ -115,7 +115,11 @@
               "description": "If the site address is unconfirmed or the scope and label identify different devices, ask the responsible contact to verify the details. Update the existing request before handing it off.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026.html#define-request",
               "language": "en",
-              "linkLabel": "Open the datacenter request preparation guide"
+              "linkLabel": "Open the datacenter request preparation guide",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026.html#scope-change-message",
+                "label": "If the scope is already approved, record the proposed change separately using the written template"
+              }
             },
             {
               "name": "Prepare the completion report",
@@ -346,7 +350,11 @@
               "description": "Se o endereço não estiver confirmado ou se o escopo e a etiqueta indicarem equipamentos diferentes, peça ao contato responsável que confira os dados. Atualize a solicitação já aberta antes de encaminhá-la.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#define-request",
               "language": "pt",
-              "linkLabel": "Abrir o guia de preparação da solicitação de datacenter"
+              "linkLabel": "Abrir o guia de preparação da solicitação de datacenter",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#scope-change-message",
+                "label": "Se o escopo já foi aprovado, registre a alteração proposta separadamente no modelo escrito"
+              }
             },
             {
               "name": "Prepare o relatório de conclusão",
@@ -577,7 +585,11 @@
               "description": "Si no se ha confirmado la dirección o el alcance y la etiqueta identifican equipos distintos, pide al contacto responsable que verifique los datos. Actualiza la solicitud existente antes de derivarla.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026-es.html#define-request",
               "language": "es",
-              "linkLabel": "Abrir la guía de preparación de solicitudes de centro de datos"
+              "linkLabel": "Abrir la guía de preparación de solicitudes de centro de datos",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-es.html#scope-change-message",
+                "label": "Si el alcance ya está aprobado, registra por separado el cambio propuesto mediante el modelo escrito"
+              }
             },
             {
               "name": "Prepara el informe de cierre",
@@ -808,7 +820,11 @@
               "description": "Si l’adresse du site reste à confirmer ou si le périmètre et l’étiquette désignent des appareils différents, demandez au contact responsable de vérifier ces informations. Mettez à jour la demande existante avant de la transmettre.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026-fr.html#define-request",
               "language": "fr",
-              "linkLabel": "Ouvrir le guide de préparation des demandes d’intervention en datacenter"
+              "linkLabel": "Ouvrir le guide de préparation des demandes d’intervention en datacenter",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-fr.html#scope-change-message",
+                "label": "Si le périmètre est déjà approuvé, consignez séparément la modification proposée à l’aide du modèle écrit"
+              }
             },
             {
               "name": "Préparer le compte rendu de clôture",
@@ -1039,7 +1055,11 @@
               "description": "Wenn die Standortadresse noch nicht bestätigt ist oder Leistungsumfang und Etikett verschiedene Geräte nennen, bitten Sie die zuständige Kontaktperson um Prüfung. Aktualisieren Sie die bestehende Anfrage vor der Übergabe.",
               "href": "/zion-app-network/datacenter-service-request-guide-2026-de.html#define-request",
               "language": "de",
-              "linkLabel": "Leitfaden zur Vorbereitung einer Rechenzentrumsanfrage öffnen"
+              "linkLabel": "Leitfaden zur Vorbereitung einer Rechenzentrumsanfrage öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-visit-handoff-2026-de.html#scope-change-message",
+                "label": "Wenn der Leistungsumfang bereits freigegeben ist, die vorgeschlagene Änderung separat in der schriftlichen Vorlage festhalten"
+              }
             },
             {
               "name": "Abschlussbericht vorbereiten",

@@ -66,7 +66,11 @@
               "description": "Fictional example: the customer asks for a reply by Tuesday at noon and suggests Thursday from 9 to 11 a.m. local time at the site. Record the two times separately and mark technician availability as pending until confirmed in writing.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026.html#prepare-quote",
               "language": "en",
-              "linkLabel": "Open the quote preparation section"
+              "linkLabel": "Open the quote preparation section",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026.html#quote-deadline-conflict-title",
+                "label": "Confirm the quotation deadline and time zone when documents disagree"
+              }
             },
             {
               "name": "Recheck the visit window when parts arrive late",
@@ -94,6 +98,13 @@
               "href": "/zion-app-network/form-builder-planning-guide.html#request-to-completion",
               "language": "en",
               "linkLabel": "Open the Form Builder request example"
+            },
+            {
+              "name": "Recheck holiday coverage",
+              "description": "A proposed substitute does not confirm the visit window. Recheck local access, calendar and costs; keep the request pending until the revised scope and price are accepted in writing, the PO matches and Zion issues its separate release.",
+              "href": "/zion-app-network/app-network-ai-customer-support-2026.html#holiday-substitute-example",
+              "language": "en",
+              "linkLabel": "Return to the fictional holiday coverage example"
             }
           ]
         },
@@ -220,13 +231,13 @@
             },
             {
               "name": "Service deadlines",
-              "description": "The ticket arrived at 08:40. The team responded at 08:52 and verified service restoration at 10:30.",
+              "description": "The ticket arrived at 08:40. The team responded at 08:52 and verified service restoration at 10:30. Response took 12 minutes; 110 minutes elapsed from ticket opening to verified restoration. These are distinct measurements, not proof of SLA compliance: compare each with the agreed definition and target.",
               "href": "https://ziontechgroup.com/service-sla-tracker/",
               "language": "en"
             },
             {
               "name": "Team hours",
-              "description": "One person was on site from 09:00 to 10:30. A second person provided remote support from 09:30 to 09:50.",
+              "description": "One person was on site from 09:00 to 10:30. A second person provided remote support from 09:30 to 09:50. The visit lasted 90 minutes. The two records total 110 person-minutes, with 20 minutes of overlap. This is not automatically billable time: confirm the agreed scope and billing terms in writing.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/",
               "language": "en"
             }
@@ -289,10 +300,20 @@
               "language": "en"
             },
             {
+              "name": "Current pilot planning",
+              "description": "The current planning guide explains how to set acceptance criteria and a stop rule before testing a resource.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-acceptance-example",
+              "language": "en",
+              "linkLabel": "Open the current pilot acceptance example",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Earlier app-network article",
-              "description": "Read the earlier network article as historical context; counts and capabilities require current verification.",
+              "description": "The earlier English app-network article was unavailable when checked on 23 December 2026; its address is retained for historical reference.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Historical article URL (unavailable at last check)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Zion homepage",
@@ -386,7 +407,11 @@
               "description": "Exemplo fictício: o cliente pede resposta até terça-feira ao meio-dia e sugere a visita na quinta-feira, das 9h às 11h no horário local do site. Registre os dois horários separadamente e mantenha a disponibilidade do técnico pendente até a confirmação por escrito.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-pt-br.html#prepare-quote",
               "language": "pt",
-              "linkLabel": "Abrir a seção de preparação da cotação"
+              "linkLabel": "Abrir a seção de preparação da cotação",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-deadline-conflict-title",
+                "label": "Confirme o prazo da cotação e o fuso quando os documentos divergirem"
+              }
             },
             {
               "name": "Reavalie a janela da visita se a peça atrasar",
@@ -414,6 +439,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#request-to-completion",
               "language": "pt",
               "linkLabel": "Abra o exemplo de solicitação no Form Builder"
+            },
+            {
+              "name": "Reconfirme a cobertura em feriados",
+              "description": "Um substituto indicado não confirma a janela da visita. Confira novamente o acesso local, o calendário e os custos; mantenha a solicitação pendente até o aceite por escrito do escopo e preço revisados, o PO correspondente e a liberação separada da Zion.",
+              "href": "/zion-app-network/app-network-ai-customer-support-2026-pt.html#holiday-substitute-example",
+              "language": "pt",
+              "linkLabel": "Voltar ao exemplo fictício de cobertura em feriado"
             }
           ]
         },
@@ -540,13 +572,13 @@
             },
             {
               "name": "Prazos de atendimento",
-              "description": "O chamado chegou às 08h40. A equipe respondeu às 08h52 e confirmou a retomada às 10h30.",
+              "description": "O chamado chegou às 08h40. A equipe respondeu às 08h52 e confirmou a retomada às 10h30. A resposta levou 12 minutos; passaram-se 110 minutos da abertura à retomada verificada. São medidas distintas, não prova de cumprimento do SLA: compare cada uma com a definição e a meta acordadas.",
               "href": "https://ziontechgroup.com/service-sla-tracker/pt/",
               "language": "pt"
             },
             {
               "name": "Horas da equipe",
-              "description": "Uma pessoa ficou no local das 09h às 10h30. Outra prestou apoio remoto das 09h30 às 09h50.",
+              "description": "Uma pessoa ficou no local das 09h às 10h30. Outra prestou apoio remoto das 09h30 às 09h50. A visita durou 90 minutos. Os dois registros somam 110 minutos-pessoa, com 20 minutos simultâneos. Isso não define o tempo faturável: confirme por escrito o escopo e as condições de cobrança acordados.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/pt/",
               "language": "pt"
             }
@@ -609,10 +641,20 @@
               "language": "en"
             },
             {
+              "name": "Planejamento atual do piloto",
+              "description": "O guia atual explica como definir critérios de aceitação e uma regra de interrupção antes de testar um recurso.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-acceptance-example",
+              "language": "pt",
+              "linkLabel": "Abra o exemplo atual de aceitação do piloto",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Artigo anterior sobre a rede de apps",
-              "description": "Leia o artigo anterior como contexto histórico; contagens e capacidades precisam de verificação atual.",
+              "description": "O artigo anterior da rede de apps, em inglês, estava indisponível na verificação de 23 de dezembro de 2026; o endereço foi mantido como referência histórica.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Endereço do artigo histórico (indisponível na última verificação)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Página inicial da Zion",
@@ -705,7 +747,11 @@
               "description": "Ejemplo ficticio: el cliente pide respuesta antes del mediodía del martes y propone la visita el jueves de 9 a 11 h, en horario local del sitio. Registre ambos horarios por separado y deje pendiente la disponibilidad del técnico hasta recibir confirmación por escrito.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-es.html#prepare-quote",
               "language": "es",
-              "linkLabel": "Abrir la sección de preparación de la cotización"
+              "linkLabel": "Abrir la sección de preparación de la cotización",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-es.html#quote-deadline-conflict-title",
+                "label": "Confirme el plazo de la cotización y la zona horaria si los documentos no coinciden"
+              }
             },
             {
               "name": "Revise el horario de la visita si el repuesto se retrasa",
@@ -733,6 +779,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-es.html#request-to-completion",
               "language": "es",
               "linkLabel": "Abra el ejemplo de solicitud en Form Builder"
+            },
+            {
+              "name": "Vuelva a confirmar la cobertura en festivos",
+              "description": "Un sustituto propuesto no confirma la ventana de visita. Revise de nuevo el acceso local, el calendario y los costes; mantenga la solicitud pendiente hasta la aceptación escrita del alcance y precio revisados, el PO correspondiente y la autorización independiente de Zion.",
+              "href": "/zion-app-network/app-network-ai-customer-support-2026-es.html#holiday-substitute-example",
+              "language": "es",
+              "linkLabel": "Volver al ejemplo ficticio de cobertura en festivo"
             }
           ]
         },
@@ -859,13 +912,13 @@
             },
             {
               "name": "Plazos de servicio",
-              "description": "El aviso llegó a las 08:40. El equipo respondió a las 08:52 y confirmó el restablecimiento a las 10:30.",
+              "description": "El aviso llegó a las 08:40. El equipo respondió a las 08:52 y confirmó el restablecimiento a las 10:30. La respuesta tardó 12 minutos; transcurrieron 110 minutos desde la apertura hasta el restablecimiento verificado. Son medidas distintas, no una prueba de cumplimiento del SLA: compare cada una con la definición y el objetivo acordados.",
               "href": "https://ziontechgroup.com/service-sla-tracker/es/",
               "language": "es"
             },
             {
               "name": "Horas del equipo",
-              "description": "Una persona estuvo en el centro de 09:00 a 10:30. Otra prestó apoyo remoto de 09:30 a 09:50.",
+              "description": "Una persona estuvo en el centro de 09:00 a 10:30. Otra prestó apoyo remoto de 09:30 a 09:50. La visita duró 90 minutos. Los dos registros suman 110 minutos-persona, con 20 minutos simultáneos. Esto no determina el tiempo facturable: confirme por escrito el alcance y las condiciones de facturación acordados.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/es/",
               "language": "es"
             }
@@ -928,10 +981,20 @@
               "language": "en"
             },
             {
+              "name": "Planificación actual del piloto",
+              "description": "La guía actual explica cómo definir criterios de aceptación y una regla de detención antes de probar un recurso.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-acceptance-example",
+              "language": "es",
+              "linkLabel": "Abra el ejemplo actual de aceptación del piloto",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Artículo anterior sobre la red de apps",
-              "description": "Lea el artículo anterior como contexto histórico; las cifras y capacidades requieren verificación actual.",
+              "description": "El artículo anterior de la red de apps, en inglés, no estaba disponible en la comprobación del 23 de diciembre de 2026; se conserva su dirección como referencia histórica.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Dirección del artículo histórico (no disponible en la última comprobación)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Página inicial de Zion",
@@ -1024,7 +1087,11 @@
               "description": "Exemple fictif : le client demande une réponse au plus tard mardi à midi et propose une intervention jeudi de 9 h à 11 h, heure locale du site. Consignez ces horaires séparément et laissez la disponibilité du technicien en attente de confirmation écrite.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-fr.html#prepare-quote",
               "language": "fr",
-              "linkLabel": "Ouvrir la section de préparation du devis"
+              "linkLabel": "Ouvrir la section de préparation du devis",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-fr.html#quote-deadline-conflict-title",
+                "label": "Confirmer la date limite du devis et le fuseau horaire si les documents se contredisent"
+              }
             },
             {
               "name": "Revoir le créneau si la pièce de rechange arrive en retard",
@@ -1052,6 +1119,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-fr.html#request-to-completion",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple de demande dans Form Builder"
+            },
+            {
+              "name": "Reconfirmer la couverture un jour férié",
+              "description": "Un remplaçant proposé ne confirme pas le créneau d’intervention. Revérifiez l’accès local, le calendrier et les coûts ; laissez la demande en attente jusqu’à l’acceptation écrite du périmètre et du prix révisés, au PO correspondant et à l’autorisation distincte de Zion.",
+              "href": "/zion-app-network/app-network-ai-customer-support-2026-fr.html#holiday-substitute-example",
+              "language": "fr",
+              "linkLabel": "Revenir à l’exemple fictif de remplacement un jour férié"
             }
           ]
         },
@@ -1178,13 +1252,13 @@
             },
             {
               "name": "Délais de service",
-              "description": "Le ticket est arrivé à 8 h 40. L’équipe a répondu à 8 h 52 et confirmé le rétablissement à 10 h 30.",
+              "description": "Le ticket est arrivé à 8 h 40. L’équipe a répondu à 8 h 52 et confirmé le rétablissement à 10 h 30. La réponse a pris 12 minutes ; 110 minutes se sont écoulées de l’ouverture au rétablissement vérifié. Ce sont des mesures distinctes, pas une preuve de respect du SLA : comparez chacune à la définition et à l’objectif convenus.",
               "href": "https://ziontechgroup.com/service-sla-tracker/fr/",
               "language": "fr"
             },
             {
               "name": "Temps de l’équipe",
-              "description": "Une personne est sur place de 9 h à 10 h 30. Une autre intervient à distance de 9 h 30 à 9 h 50.",
+              "description": "Une personne est sur place de 9 h à 10 h 30. Une autre intervient à distance de 9 h 30 à 9 h 50. La visite a duré 90 minutes. Les deux relevés totalisent 110 minutes-personnes, dont 20 minutes simultanées. Cela ne définit pas le temps facturable : confirmez par écrit le périmètre et les conditions de facturation convenus.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/fr/",
               "language": "fr"
             }
@@ -1247,10 +1321,20 @@
               "language": "en"
             },
             {
+              "name": "Planification actuelle du pilote",
+              "description": "Le guide actuel explique comment définir les critères d’acceptation et une règle d’arrêt avant de tester une ressource.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-acceptance-example",
+              "language": "fr",
+              "linkLabel": "Ouvrir l’exemple actuel d’acceptation du pilote",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Ancien article sur le réseau d’apps",
-              "description": "Lisez l’ancien article comme contexte historique ; les chiffres et capacités demandent une vérification actuelle.",
+              "description": "L’ancien article en anglais sur le réseau d’apps était indisponible lors de la vérification du 23 décembre 2026 ; son adresse est conservée à titre de référence historique.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Adresse de l’article historique (indisponible lors de la dernière vérification)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Accueil de Zion",
@@ -1343,7 +1427,11 @@
               "description": "Fiktives Beispiel: Der Kunde bittet bis Dienstagmittag um eine Antwort und schlägt für den Einsatz Donnerstag von 9 bis 11 Uhr Ortszeit am Standort vor. Erfassen Sie beide Zeiten getrennt. Die Verfügbarkeit des Technikers bleibt bis zur schriftlichen Bestätigung offen.",
               "href": "https://ziontechgroup.com/zion-app-network/datacenter-service-request-guide-2026-de.html#prepare-quote",
               "language": "de",
-              "linkLabel": "Abschnitt zur Angebotsvorbereitung öffnen"
+              "linkLabel": "Abschnitt zur Angebotsvorbereitung öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-quote-readiness-2026-de.html#quote-deadline-conflict-title",
+                "label": "Angebotsfrist und Zeitzone bei widersprüchlichen Unterlagen klären"
+              }
             },
             {
               "name": "Einsatzfenster bei verspätetem Ersatzteil neu prüfen",
@@ -1371,6 +1459,13 @@
               "href": "/zion-app-network/form-builder-planning-guide-de.html#request-to-completion",
               "language": "de",
               "linkLabel": "Beispielanfrage im Form Builder öffnen"
+            },
+            {
+              "name": "Die Feiertagsabdeckung erneut bestätigen",
+              "description": "Eine vorgeschlagene Vertretung bestätigt das Einsatzzeitfenster nicht. Prüfen Sie Standortzugang, Kalender und Kosten erneut; lassen Sie die Anfrage offen, bis der überarbeitete Leistungsumfang und Preis schriftlich akzeptiert sind, die passende Bestellung (PO) vorliegt und Zion die separate Freigabe erteilt.",
+              "href": "/zion-app-network/app-network-ai-customer-support-2026-de.html#holiday-substitute-example",
+              "language": "de",
+              "linkLabel": "Zum fiktiven Beispiel zur Feiertagsvertretung zurückkehren"
             }
           ]
         },
@@ -1497,13 +1592,13 @@
             },
             {
               "name": "Servicefristen prüfen",
-              "description": "Das Ticket ging um 08:40 Uhr ein. Das Team antwortete um 08:52 Uhr und bestätigte um 10:30 Uhr die Wiederherstellung.",
+              "description": "Das Ticket ging um 08:40 Uhr ein. Das Team antwortete um 08:52 Uhr und bestätigte um 10:30 Uhr die Wiederherstellung. Die Reaktion dauerte 12 Minuten; von der Eröffnung bis zur bestätigten Wiederherstellung vergingen 110 Minuten. Das sind unterschiedliche Messwerte, kein Nachweis der SLA-Einhaltung: Vergleichen Sie jeden mit der vereinbarten Definition und dem Ziel.",
               "href": "https://ziontechgroup.com/service-sla-tracker/de/",
               "language": "de"
             },
             {
               "name": "Teamstunden prüfen",
-              "description": "Eine Person war von 09:00 bis 10:30 Uhr vor Ort. Eine zweite unterstützte von 09:30 bis 09:50 Uhr aus der Ferne.",
+              "description": "Eine Person war von 09:00 bis 10:30 Uhr vor Ort. Eine zweite unterstützte von 09:30 bis 09:50 Uhr aus der Ferne. Der Einsatz dauerte 90 Minuten. Beide Zeitnachweise ergeben zusammen 110 Personenminuten, davon 20 Minuten zeitgleich. Daraus ergibt sich noch keine abrechenbare Zeit: Bestätigen Sie den vereinbarten Leistungsumfang und die Abrechnungsbedingungen schriftlich.",
               "href": "https://ziontechgroup.com/field-workforce-analytics/de/",
               "language": "de"
             }
@@ -1566,10 +1661,20 @@
               "language": "en"
             },
             {
+              "name": "Aktuelle Pilotplanung",
+              "description": "Der aktuelle Leitfaden erklärt, wie Akzeptanzkriterien und eine Abbruchregel vor dem Test einer Ressource festgelegt werden.",
+              "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-acceptance-example",
+              "language": "de",
+              "linkLabel": "Aktuelles Beispiel für die Pilotabnahme öffnen",
+              "anchorId": "field-network-current-planning"
+            },
+            {
               "name": "Früherer Artikel zum App-Netzwerk",
-              "description": "Lesen Sie den früheren Artikel als historischen Kontext; Zahlen und Funktionen benötigen eine aktuelle Prüfung.",
+              "description": "Der frühere englische Artikel zum App-Netzwerk war bei der Prüfung am 23. Dezember 2026 nicht verfügbar; seine Adresse bleibt als historische Referenz erhalten.",
               "href": "https://ziontechgroup.com/blog/zion-ai-app-network-770-apps/",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Adresse des historischen Artikels (bei letzter Prüfung nicht verfügbar)",
+              "anchorId": "field-network-historical-article"
             },
             {
               "name": "Zion-Startseite",

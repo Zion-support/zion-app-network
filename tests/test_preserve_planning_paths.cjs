@@ -87,7 +87,8 @@ test('Does not register handlers without the opted-in guide section', () => {
 const fieldGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments.js'), 'utf8');
 const multiSectionGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments-v2.js'), 'utf8');
 const pilotSections = ['discovery-scope-example', 'pilot-acceptance-example', 'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title'];
-const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot'];
+const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot', 'warranty-repair-cost-example'];
+const datacenterSections = ['review-handoff', 'define-request', 'prepare-quote', 'rescheduled-installation', 'po-site-mismatch-example'];
 const handoffSections = [
   'sample-handoff', 'rack-access-evidence', 'scope-change-example',
   'scope-change-title', 'scope-change-message',
@@ -96,6 +97,7 @@ const handoffSections = [
 const fieldGuideCases = [
   ['app-network-batch40-sept25', 'planning-tools', '#practice'],
   ['equipment-lifecycle-decision-guide-2026', 'equipment-destination-example', '#sample-handoff'],
+  ['datacenter-service-request-guide-2026', 'review-handoff', '#practice'],
   ['field-visit-handoff-2026', 'sample-handoff', '#equipment-destination-example'],
   ['app-to-pilot-paths-2026', 'discovery-scope-example', '#pilot-acceptance-title'],
   ['app-network-batch57-sept27', 'controlled-change', '#on-call-planning'],
@@ -111,7 +113,7 @@ const fieldGuideCases = [
   ['app-network-batch79-oct05', 'services', '#practice'],
   ['app-network-batch80-oct05', 'documents', '#practice'],
   ['app-network-ai-data-analytics-2026', 'metric-coverage', '#sample-coverage'],
-  ['network-green-energy-education-showcase', 'education', '#energy'],
+  ['network-green-energy-education-showcase', 'education', '#energy-extra'],
 ];
 
 for (const [family, section, unknown] of fieldGuideCases) {
@@ -134,6 +136,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.ok(original.every((href) => !href.includes('#')));
       const isPilot = family === 'app-to-pilot-paths-2026';
       const isEquipment = family === 'equipment-lifecycle-decision-guide-2026';
+      const isDatacenter = family === 'datacenter-service-request-guide-2026';
       const isSre = family === 'app-network-batch57-sept27';
       const isCalculatorPlanning = family === 'app-network-batch40-sept25';
       const isFieldDoc = family === 'field-documentation-readiness';
@@ -143,12 +146,12 @@ for (const [family, section, unknown] of fieldGuideCases) {
       const isStorage = family === 'storage-maintenance-briefing-2026';
       const isGovTech = family === 'app-network-batch79-oct05';
       const isLegal = family === 'app-network-batch80-oct05';
-      const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-decisions'
+      const scriptName = isFieldService ? 'preserve-field-guide-fragments-v2.js?v=field-service-workflow'
         : isMining ? 'preserve-field-guide-fragments-v2.js?v=mining-sample-coverage'
         : isPeopleEnergy ? 'preserve-field-guide-fragments-v2.js?v=people-energy-baseline'
         : isRealEstate ? 'preserve-field-guide-fragments-v2.js?v=property-resources'
         : isQuarterlyShowcase ? 'preserve-field-guide-fragments-v2.js?v=q4-showcase-sections'
-        : isStorage ? 'preserve-field-guide-fragments-v2.js?v=storage-spare-readiness'
+        : isStorage ? 'preserve-field-guide-fragments-v2.js?v=storage-execution-evidence'
         : isAnalytics ? 'preserve-field-guide-fragments-v2.js?v=analytics-coverage'
         : isGovTech ? 'preserve-field-guide-fragments-v2.js?v=govtech-review-sections'
         : isLegal ? 'preserve-field-guide-fragments-v2.js?v=legal-review-sections'
@@ -156,20 +159,21 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isFormBuilder ? 'preserve-field-guide-fragments-v2.js?v=form-builder-starting-point'
         : isVoice ? 'preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict'
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
-        : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-sections'
+        : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-energy-anchor'
         : isCalculatorPlanning ? 'preserve-field-guide-fragments-v2.js?v=calculator-planning-sections'
-        : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-1'
+        : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-2'
+        : isDatacenter ? 'preserve-field-guide-fragments-v2.js?v=service-request-po-site'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=handoff-worked-examples';
       const helpers = [...page.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag)
         .filter((tag) => tag.includes(`src="/zion-app-network/assets/${scriptName}"`));
       assert.equal(helpers.length, 1);
       assert.match(helpers[0], /\sdefer(?=\s|>)/);
-      const sections = isFieldService ? ['service-intake', 'field-resources']
+      const sections = isFieldService ? ['service-intake', 'field-resources', 'service-workflow']
         : isMining ? ['sample-coverage']
         : isPeopleEnergy ? ['people-planning', 'energy-water']
         : isRealEstate ? ['property-resources']
         : isQuarterlyShowcase ? ['property', 'education', 'energy', 'space', 'platform', 'governance']
-        : isStorage ? ['client-review', 'spare-readiness']
+        : isStorage ? ['client-review', 'spare-readiness', 'execution-evidence']
         : isAnalytics ? ['metric-coverage']
         : isGovTech ? ['services', 'operations']
         : isLegal ? ['documents', 'review-status']
@@ -177,9 +181,9 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isFormBuilder ? ['request-to-completion', 'starting-point', 'tray-fit', 'return-intake']
         : isVoice ? ['transcript-review', 'voice-appointments', 'voice-appointment-conflict']
         : isSre ? ['controlled-change', 'incident-evidence']
-        : isGreenEducation ? ['education', 'pilot-decision']
+        : isGreenEducation ? ['education', 'pilot-decision', 'energy']
         : isCalculatorPlanning ? ['planning-tools', 'more-planning']
-        : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
+        : isDatacenter ? datacenterSections : isEquipment ? equipmentSections : isPilot ? pilotSections : handoffSections;
       const available = new Set(sections);
       for (const id of available) {
         const targets = page.match(new RegExp(`<[a-z][^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
@@ -224,7 +228,8 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.deepEqual(getHrefs(), anchored);
       handlers.get('pageshow')();
       assert.deepEqual(getHrefs(), anchored);
-      for (const hash of ['', '#main', unknown, '#' + section + '-extra', '#x%20y']) {
+      for (const hash of ['', '#main', unknown, '#' + section + '-extra', '#x%20y',
+        ...(isFieldService ? ['#service-workflow-extra', '#%73ervice-workflow'] : [])]) {
         window.location.hash = hash;
         handlers.get('hashchange')();
         assert.deepEqual(getHrefs(), original);
@@ -254,11 +259,13 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isSre ? 'incident-evidence'
           : isGreenEducation ? 'pilot-decision'
           : isCalculatorPlanning ? 'more-planning'
-          : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
-        const missingSections = isVoice ? [missing, ...sections.slice(1)]
+          : isDatacenter ? 'po-site-mismatch-example' : isEquipment ? 'equipment-purchase-lot' : isPilot ? 'pilot-absolute-stop' : 'scope-change-message';
+        const missingSections = isFieldService ? [missing, 'service-workflow']
+          : isVoice ? [missing, ...sections.slice(1)]
           : isFieldDoc ? [missing, 'timestamp-reconciliation-example']
           : section === 'sample-handoff' ? [missing, 'replacement-serial-mismatch', 'rented-equipment-site-change']
-          : [missing];
+          : isStorage ? [missing, 'execution-evidence']
+          : isGreenEducation ? [missing, 'energy'] : isEquipment ? [missing, 'warranty-repair-cost-example'] : [missing];
         for (const id of missingSections) {
           window.location.hash = '#' + id;
           available.delete(id);
@@ -270,6 +277,77 @@ for (const [family, section, unknown] of fieldGuideCases) {
       assert.deepEqual(decoys.map((link) => link.href), decoyHrefs);
     });
   }
+}
+
+for (const suffix of suffixes) {
+  test(`Preserve the POS quantity example only on completion guides from ${suffix || 'English'}`, () => {
+    const file = `field-service-completion-pack-2026${suffix}.html`;
+    const page = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.ok(page.includes('src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=completion-departure"'));
+    const nav = page.match(/<nav[^>]+data-field-guide-fragment="representative-test"[^>]*>(.*?)<\/nav>/s)[1];
+    const original = [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(original, suffixes.map((s) => `field-service-completion-pack-2026${s}.html`));
+    const sections = ['representative-test', 'partial-verification', 'departure-example-title', 'pos-dual-barcode-test'];
+    const available = new Set(sections);
+    for (const id of available) {
+      const targets = page.match(new RegExp(`<[a-z][^>]*\\sid="${id}"[^>]*>`, 'g')) || [];
+      assert.equal(targets.length, 1, `unique target: ${id}`);
+      assert.match(targets[0], /\stabindex="-1"(?=\s|>)/, `focusable target: ${id}`);
+    }
+    const makeLink = (href) => ({
+      href,
+      getAttribute(name) { assert.equal(name, 'href'); return this.href; },
+      setAttribute(name, value) { assert.equal(name, 'href'); this.href = value; },
+    });
+    const links = original.map(makeLink);
+    const decoys = [
+      makeLink(`https://example.org/${file}`),
+      makeLink('directory-en.html'),
+      makeLink(`/other/${file}`),
+      makeLink(`${file}?other=1`),
+      makeLink(`${file}#existing`),
+    ];
+    const decoyHrefs = decoys.map((link) => link.href);
+    const handlers = new Map();
+    const origin = 'https://ziontechgroup.com';
+    const current = 'pos-dual-barcode-test';
+    const window = {
+      location: { hash: '#' + current, origin, href: `${origin}/zion-app-network/${file}#${current}` },
+      addEventListener(name, fn) { handlers.set(name, fn); },
+    };
+    vm.runInNewContext(multiSectionGuideScript, {
+      URL, window,
+      document: {
+        querySelector(sel) {
+          assert.equal(sel, 'nav[data-field-guide-fragment]');
+          return {
+            getAttribute(name) { assert.equal(name, 'data-field-guide-fragment'); return 'representative-test'; },
+            querySelectorAll(sel) { assert.equal(sel, 'a[lang][href]'); return [...links, ...decoys]; },
+          };
+        },
+        getElementById(id) { return available.has(id) ? {} : null; },
+      },
+    });
+    const getHrefs = () => links.map((link) => link.href);
+    assert.deepEqual(getHrefs(), original.map((href) => href + '#' + current));
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), original.map((href) => href + '#' + current));
+    for (const hash of ['', '#report', '#scanner-incident-handoff', '#pos-dual-barcode-test-extra', '#%70os-dual-barcode-test']) {
+      window.location.hash = hash;
+      handlers.get('hashchange')();
+      assert.deepEqual(getHrefs(), original);
+    }
+    for (const id of sections) {
+      window.location.hash = '#' + id;
+      handlers.get('hashchange')();
+      handlers.get('pageshow')();
+      assert.deepEqual(getHrefs(), original.map((href) => href + '#' + id));
+    }
+    available.delete(current);
+    handlers.get('pageshow')();
+    assert.deepEqual(getHrefs(), original);
+    assert.deepEqual(decoys.map((link) => link.href), decoyHrefs);
+  });
 }
 
 test('Does not handle an unapproved field guide section', () => {
@@ -426,3 +504,67 @@ test('Reader enhancement exits without touching unrelated routes', () => {
     window: { location: { pathname: '/pt/discovery/' }, addEventListener() { assert.fail('unexpected handler'); } },
   });
 });
+
+const catalogCollectionsScript = fs.readFileSync(path.join(root, 'assets/preserve-catalog-resource-path.js'), 'utf8');
+const catalogCodes = ['en', 'pt', 'es', 'fr', 'de'];
+const catalogLangs = ['en', 'pt-BR', 'es', 'fr', 'de'];
+const catalogHrefs = suffixes.map((suffix) => `/zion-app-network/catalog-navigation${suffix}.html`);
+
+for (const [index, code] of catalogCodes.entries()) {
+  test(`Preserve the translated collections and existing catalog sections from ${catalogLangs[index]}`, () => {
+    const page = fs.readFileSync(path.join(root, catalogHrefs[index].split('/').pop()), 'utf8');
+    assert.match(page, /<script defer src="\/zion-app-network\/assets\/preserve-catalog-resource-path\.js\?v=translated-collections"><\/script>/);
+    const [, nav] = page.match(/<nav\s[^>]*data-preserve-catalog-resource-path[^>]*>(.*?)<\/nav>/s);
+    const entries = [...nav.matchAll(/<a href="([^"]+)" lang="[^"]+" hreflang="([^"]+)"/g)];
+    assert.deepEqual(entries.map((entry) => entry.slice(1)), catalogHrefs.map((href, i) => [href, catalogLangs[i]]));
+    const makeLink = (href, hreflang) => ({
+      href, hreflang,
+      getAttribute(name) { assert.equal(name, 'href'); return this.href; },
+      setAttribute(name, value) { assert.equal(name, 'href'); this.href = value; },
+    });
+    const links = entries.map((entry) => makeLink(entry[1], entry[2]));
+    const unrelated = makeLink('/elsewhere/catalog-navigation.html', 'en');
+    const name = `translated-collections-${code}`;
+    const sections = [...page.matchAll(new RegExp(`<section[^>]*\\sid="${name}"[^>]*>`, 'g'))];
+    assert.equal(sections.length, 1);
+    assert.match(sections[0][0], /\stabindex="-1"(?=\s|>)/);
+    const prefixes = ['start-here', 'resource-path', 'field-ticket', 'operational-planning', 'translated-collections'];
+    const available = new Set(prefixes.map((prefix) => `${prefix}-${code}`));
+    const location = new URL(`https://ziontechgroup.com${catalogHrefs[index]}#${name}`);
+    const handlers = new Map();
+    vm.runInNewContext(catalogCollectionsScript, {
+      URL,
+      window: { location, addEventListener(event, handler) { handlers.set(event, handler); } },
+      document: {
+        getElementById(id) { return available.has(id) ? {} : null; },
+        querySelector(selector) {
+          assert.equal(selector, 'nav[data-preserve-catalog-resource-path]');
+          return { querySelectorAll(query) {
+            assert.equal(query, 'a[hreflang][href]');
+            return [...links, unrelated];
+          } };
+        },
+      },
+    });
+    const hrefs = () => links.map((link) => link.href);
+    const localized = (prefix) => catalogHrefs.map((href, i) => `${href}#${prefix}-${catalogCodes[i]}`);
+    assert.deepEqual(hrefs(), localized('translated-collections'));
+    for (const prefix of prefixes) {
+      location.hash = `${prefix}-${code}`;
+      handlers.get('hashchange')();
+      handlers.get('pageshow')();
+      assert.deepEqual(hrefs(), localized(prefix));
+    }
+    const wrongCode = catalogCodes[(index + 1) % catalogCodes.length];
+    for (const hash of ['', 'practice', 'translated-collections-unlisted', `translated-collections-${wrongCode}`]) {
+      location.hash = hash;
+      handlers.get('hashchange')();
+      assert.deepEqual(hrefs(), catalogHrefs);
+    }
+    available.delete(name);
+    location.hash = name;
+    handlers.get('pageshow')();
+    assert.deepEqual(hrefs(), catalogHrefs);
+    assert.equal(unrelated.href, '/elsewhere/catalog-navigation.html');
+  });
+}

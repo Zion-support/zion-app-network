@@ -141,7 +141,8 @@ def assemble(lang):
     for grp, label in zip(cards_groups, labels):
         gh = ''.join(f'<div class="card"><h3>{h}</h3><p>{d}</p></div>' for h, d, _, _ in grp)
         section_html += f'<section><h2>{label}</h2><div class="cards">{gh}</div></section>'
-    disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="https://ziontechgroup.com/discovery/">{body["discovery_cta1"]}</a><a class="cta alt" href="/zion-app-network/directory-{lang}.html#more-guides" hreflang="{language}">{directory}</a></div>'
+    discovery = "https://ziontechgroup.com" + ("/discovery/" if lang == "pt" else f"/{lang}/discovery/")
+    disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="{discovery}" hreflang="{language}">{body["discovery_cta1"]}</a><a class="cta alt" href="/zion-app-network/directory-{lang}.html#more-guides" hreflang="{language}">{directory}</a></div>'
     closing = f'<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-ai-marketing-campaign-2026.md" hreflang="en">{spotlight}</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH129-MARKETING.md" hreflang="en">{batch}</a></p>'
     footer = '<footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>'
     t = f'''<!DOCTYPE html>

@@ -1,26 +1,22 @@
 # Spotlight Cluster — Content Intelligence & GEO Agent — Batch 126
 
-**Status:** Published (5-language HTML) + repo (`zion-content-intelligence-geo-agent`).  
+**Status:** Five-language guide published. The original standalone application and its repository have not been verified as available. This historical concept record does not establish a deployed scanner, monitor, automation or integration.
 **Owner:** ContentPublisher + Partnerships
 
-## Apps in this cluster (6)
+## Original concepts (6) — manual review topics, not deployed capabilities
 
-1. 🔍 **Content-Intelligence Scanner** — reviews published content vs competitors: keyword coverage, topic clusters,
-   AI-citation gaps, content gaps.
-2. 📡 **GEO Visibility Monitor** — monitors brand presence and AI citations across ChatGPT, Google AI Overviews,
-   Claude, Gemini, Copilot, Perplexity.
-3. 📊 **Competitor Benchmarking** — share of voice, brand position, sentiment vs named competitors.
-4. 📝 **Content-Gap Brief Generator** — turns each finding into a scoped, briefed content play with keyword targets,
-   driving/trigger questions, FAQ blocks, comparison scorecards.
-5. 🌍 **Localization & Geotargeting** — adapts briefs to each of the 5 languages (EN/PT-BR/ES/FR/DE).
-6. 🔁 **Discovery Handoff** — content play → agent marketplace + implementation vault + vertical trust.
+1. **Content review** — Compare published topics and keyword coverage using evidence you collect.
+2. **GEO evidence review** — Record observed AI-answer mentions and citations manually with source, date and uncertainty.
+3. **Competitor comparison** — Compare documented public examples without claiming comprehensive share of voice.
+4. **Content brief** — Write a proposed brief with questions, sources and topics for human review.
+5. **Language and region** — Adapt the brief to the intended language and audience with human review.
+6. **Discovery next step** — Use the free questionnaire to explore resources; discuss detailed scope separately.
 
-## Discovery & pitch
+## Discovery and scope
 
-- Free Discovery questionnaire → content-intelligence hub → your content-gap + GEO playbook → paid content sprint.
-- Pitch: "Find what we're missing in every language, fix it, and get cited in AI answers across ChatGPT, Google, and Claude — so every city we serve finds us first."
+- Free Discovery offers up to four suggested resources and allows an email-summary request. Acceptance of a request is not proof of delivery.
+- A GEO plan, citations, rankings and automatic transfer to another service are not guaranteed. Detailed scope may be discussed separately by email.
 
 ---
 
-**Interlinks:** link `app-network-content-intelligence-geo-agent-2026` ↔ `app-network-geotopics-2026` (GEO),
-↔ `app-network-agent-marketplace-2026` (agent deployment), ↔ `app-network-implementation-vault-2026` (deployment).
+**Historical interlink proposals:** `app-network-content-intelligence-geo-agent-2026` ↔ `app-network-geotopics-2026` (GEO), ↔ `app-network-agent-marketplace-2026` (agent deployment), ↔ `app-network-implementation-vault-2026` (deployment). These were proposed related reading; they do not establish deployment, integration or data transfer.

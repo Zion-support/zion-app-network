@@ -101,7 +101,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#incident-timing",
               "description": "The example shows why a response, a part delivery and a test confirming restoration belong at different points in the incident record. Use the measurement rule in the contract.",
               "language": "en",
-              "linkLabel": "Open the incident timing example"
+              "linkLabel": "Open the incident timing example",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026.html#scanner-incident-handoff",
+                "label": "Return to the fictional scanner incident handoff"
+              }
             },
             {
               "name": "Return to SLA planning",
@@ -168,7 +172,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04.html#reliability",
               "description": "See why a successful backup job is not enough to accept recovery. In the fictional example, a missing required record means documenting the gap and repeating the test, not proceeding with the release.",
               "language": "en",
-              "linkLabel": "Read the restore test example"
+              "linkLabel": "Read the restore test example",
+              "relatedLink": {
+                "href": "/zion-app-network/storage-maintenance-briefing-2026.html#execution-evidence",
+                "label": "Return to the storage maintenance evidence checklist"
+              }
             }
           ],
           "table": {
@@ -214,7 +222,11 @@
               "description": "A weekly hours total can hide a gap in the busiest window. Check confirmed availability, the required skills and who can cover escalation before assigning the shift.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04.html#people-planning",
               "linkLabel": "Open the peak coverage example",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04.html#shift-qualification-example",
+                "label": "Review the shift-qualification example"
+              }
             }
           ]
         },
@@ -310,7 +322,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#tempos-do-incidente",
               "description": "O exemplo mostra por que a resposta, a chegada da peça e o teste que confirma o restabelecimento têm registros de horário diferentes. Use a regra de contagem do contrato.",
               "language": "pt",
-              "linkLabel": "Abrir o exemplo de tempos do incidente"
+              "linkLabel": "Abrir o exemplo de tempos do incidente",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#scanner-incident-handoff",
+                "label": "Voltar ao exemplo fictício de passagem da ocorrência do leitor"
+              }
             },
             {
               "name": "Volte ao planejamento de SLA",
@@ -377,7 +393,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-pt-br.html#reliability",
               "description": "Veja por que o sucesso da tarefa de backup não basta para aceitar a recuperação. No exemplo fictício, quando falta um registro obrigatório, a ação é registrar a pendência e repetir o teste, não prosseguir com a liberação.",
               "language": "pt",
-              "linkLabel": "Ver o exemplo de teste de restauração"
+              "linkLabel": "Ver o exemplo de teste de restauração",
+              "relatedLink": {
+                "href": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html#execution-evidence",
+                "label": "Voltar à lista de evidências da manutenção de storage"
+              }
             }
           ],
           "table": {
@@ -423,7 +443,11 @@
               "description": "O total de horas da semana pode esconder uma lacuna no horário de maior demanda. Antes de montar a escala, confira a disponibilidade confirmada, as competências necessárias e quem pode assumir um escalonamento.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-pt-br.html#people-planning",
               "linkLabel": "Abrir o exemplo de cobertura no horário de pico",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-pt-br.html#shift-qualification-example",
+                "label": "Conferir o exemplo fictício de habilitação para o turno"
+              }
             }
           ]
         },
@@ -519,7 +543,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#incident-timing",
               "description": "El ejemplo muestra por qué la respuesta, la llegada del repuesto y la prueba que confirma el restablecimiento tienen horas distintas en el registro. Use la regla de medición del contrato.",
               "language": "es",
-              "linkLabel": "Abrir el ejemplo de tiempos del incidente"
+              "linkLabel": "Abrir el ejemplo de tiempos del incidente",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-es.html#scanner-incident-handoff",
+                "label": "Volver al ejemplo ficticio de traspaso de la incidencia del lector"
+              }
             },
             {
               "name": "Vuelva a la planificación del SLA",
@@ -586,7 +614,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-es.html#reliability",
               "description": "Vea por qué una copia de seguridad exitosa no basta para aceptar la recuperación. En el ejemplo ficticio, si falta un registro obligatorio, documente la incidencia y repita la prueba en lugar de autorizar el despliegue.",
               "language": "es",
-              "linkLabel": "Ver el ejemplo de prueba de restauración"
+              "linkLabel": "Ver el ejemplo de prueba de restauración",
+              "relatedLink": {
+                "href": "/zion-app-network/storage-maintenance-briefing-2026-es.html#execution-evidence",
+                "label": "Volver a la lista de pruebas de mantenimiento de almacenamiento"
+              }
             }
           ],
           "table": {
@@ -632,7 +664,11 @@
               "description": "El total de horas semanales puede ocultar un hueco en el periodo de mayor demanda. Antes de asignar el turno, confirme la disponibilidad, las competencias necesarias y quién puede atender un escalamiento.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-es.html#people-planning",
               "linkLabel": "Abrir el ejemplo de cobertura en horas punta",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-es.html#shift-qualification-example",
+                "label": "Revisar el ejemplo de habilitación para el turno"
+              }
             }
           ]
         },
@@ -728,7 +764,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#incident-timing",
               "description": "L’exemple montre pourquoi la réponse, la réception de la pièce et le test qui confirme le rétablissement sont horodatés séparément. Appliquez la règle de mesure du contrat.",
               "language": "fr",
-              "linkLabel": "Ouvrir l’exemple de chronologie de l’incident"
+              "linkLabel": "Ouvrir l’exemple de chronologie de l’incident",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#scanner-incident-handoff",
+                "label": "Revenir à l’exemple fictif de transmission de l’incident du lecteur"
+              }
             },
             {
               "name": "Revenez à la planification du SLA",
@@ -795,7 +835,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-fr.html#reliability",
               "description": "Une sauvegarde réussie ne suffit pas à valider la récupération. Dans l’exemple fictif, un enregistrement obligatoire manque : consignez l’écart et répétez le test au lieu d’autoriser la mise en production.",
               "language": "fr",
-              "linkLabel": "Voir l’exemple de test de restauration"
+              "linkLabel": "Voir l’exemple de test de restauration",
+              "relatedLink": {
+                "href": "/zion-app-network/storage-maintenance-briefing-2026-fr.html#execution-evidence",
+                "label": "Revenir à la liste des preuves de maintenance du stockage"
+              }
             }
           ],
           "table": {
@@ -841,7 +885,11 @@
               "description": "Le total d’heures de la semaine peut masquer un manque de couverture au moment le plus chargé. Avant d’attribuer le créneau, vérifiez les disponibilités confirmées, les compétences requises et la personne qui peut prendre en charge une escalade.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-fr.html#people-planning",
               "linkLabel": "Ouvrir l’exemple de couverture en heure de pointe",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-fr.html#shift-qualification-example",
+                "label": "Examiner l’exemple de qualification pour le créneau"
+              }
             }
           ]
         },
@@ -937,7 +985,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#incident-timing",
               "description": "Das Beispiel zeigt, warum Reaktion, Teilelieferung und die bestätigende Prüfung getrennte Zeitpunkte im Vorfallsprotokoll brauchen. Maßgeblich ist die Messregel des Vertrags.",
               "language": "de",
-              "linkLabel": "Beispiel für den Zeitablauf eines Vorfalls öffnen"
+              "linkLabel": "Beispiel für den Zeitablauf eines Vorfalls öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/field-service-completion-pack-2026-de.html#scanner-incident-handoff",
+                "label": "Zurück zur fiktiven Übergabe der Scannerstörung"
+              }
             },
             {
               "name": "Zurück zur SLA-Planung",
@@ -1004,7 +1056,11 @@
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch77-oct04-de.html#reliability",
               "description": "Eine erfolgreiche Sicherung reicht nicht aus, um die Wiederherstellung freizugeben. Im fiktiven Beispiel fehlt ein Pflichtdatensatz: Die Abweichung wird dokumentiert und der Test wiederholt, statt die Freigabe zu erteilen.",
               "language": "de",
-              "linkLabel": "Beispiel zum Wiederherstellungstest öffnen"
+              "linkLabel": "Beispiel zum Wiederherstellungstest öffnen",
+              "relatedLink": {
+                "href": "/zion-app-network/storage-maintenance-briefing-2026-de.html#execution-evidence",
+                "label": "Zurück zur Nachweis-Checkliste für die Speicherwartung"
+              }
             }
           ],
           "table": {
@@ -1050,7 +1106,11 @@
               "description": "Die Summe der Wochenstunden kann eine Lücke zur arbeitsreichsten Zeit verdecken. Prüfen Sie vor der Schichtplanung die bestätigte Verfügbarkeit, die nötigen Fachkenntnisse und wer Eskalationen übernehmen kann.",
               "href": "https://ziontechgroup.com/zion-app-network/app-network-batch78-oct04-de.html#people-planning",
               "linkLabel": "Beispiel zur Abdeckung in der Spitzenzeit öffnen",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch78-oct04-de.html#shift-qualification-example",
+                "label": "Beispiel zur Schichtqualifikation prüfen"
+              }
             }
           ]
         },

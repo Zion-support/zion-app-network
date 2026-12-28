@@ -1,28 +1,19 @@
 # App Network — Index Rollup — Batch 121 (Implementation Vault)
 
-## New cluster: Implementation Vault (Deployment Runbooks)
+## Published manual planning guide
 
-### Concept apps (5-language HTML + spec)
+- Five-language guide: `app-network-implementation-vault-2026.html` and `-pt/-es/-fr/-de` variants.
+- Historical concept specification: `app-network-implementation-vault-2026.md`.
+- Historical spotlight: `SPOTLIGHT-implementation-vault-2026.md`.
+- Source renderer: `gen_vault.py`.
 
-- `app-network-implementation-vault-2026.html` + `-pt/-es/-fr/-de` — 5-language hub page
-- `app-network-implementation-vault-2026.md` — spec + market signal + pricing
-- `SPOTLIGHT-implementation-vault-2026.md` — spotlight pack
-- `gen_vault.py` — generator (CSS `__CSS__` placeholder pattern)
+The historical standalone vault and automated runbook library are not verified as deployed. The guide covers six manual planning topics: implementation phases, named owners, launch checks, adoption metrics, manual runbook drafting and review. It does not produce audited deployments or certify acceptance.
 
-### Lead-discovery relevance
+## Discovery and approval
 
-- 5-phase implementation with client sign-off at each gate.
-- Named-owner checklist + launch checklist (go-live) + adoption metric.
-- The repeatable, auditable bridge between free discovery and paid implementation.
+- Free online Discovery organizes needs, suggests resources and allows a summary to be requested by email; delivery and an implementation plan are not guaranteed.
+- Commercial terms and implementation scope are agreed separately. Written acceptance, matching PO and Zion operational release are required before dispatch or purchase.
 
-## Interlink map
+## Navigation
 
-- `app-network-implementation-vault-2026` ↔ `app-network-voice-field-2026` (voice deployment runbook)
-- `app-network-implementation-vault-2026` ↔ `app-network-agent-marketplace-2026` (agent deployment)
-- `app-network-implementation-vault-2026` ↔ `app-network-diagnostic-sprint-2026` (discovery → implementation)
-
-## QE
-
-- Discovery always online and free (vault runbooks).
-- Pricing rule: min 40% markup over all-in cost for Zion; quote shared after client confirms need + PO.
-- No dispatch without client written confirmation + PO + Zion release.
+Use the published guide's native-language links to Discovery and the App Network. Historical related concepts are documented in `INTERLINKS-implementation-vault-2026.md`; they are not evidence of working integrations.

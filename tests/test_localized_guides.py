@@ -103,7 +103,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 quote = Page((ROOT / target).read_text(encoding='utf-8'))
                 self.assertEqual(quote.find('html')[0]['lang'], locale)
                 self.assertIn({'rel': 'canonical', 'href': base + target}, quote.find('link'))
-                self.assertTrue(any(a.get('id') == 'quote-fixed-and-extra' for a in quote.find('article')))
+                self.assertEqual([a for a in quote.find('article') if a.get('id') == 'quote-fixed-and-extra'],
+                                 [{'id': 'quote-fixed-and-extra', 'tabindex': '-1', 'aria-labelledby': 'quote-fixed-and-extra-title'}])
                 example = (ROOT / target).read_text(encoding='utf-8').split('<article id="quote-fixed-and-extra"', 1)[1].split('</article>', 1)[0]
                 return_href = f'field-service-completion-pack-2026{suffix}.html#report'
                 self.assertEqual([a for a in Page(example).find('a') if a.get('href') == return_href],
@@ -140,15 +141,33 @@ class LocalizedGuideTests(unittest.TestCase):
                                    for prefix in ('id="report"', 'class="card" id="partial-verification"')]
                 self.assertIn({'href': '#partial-verification'}, Page(report).find('a'))
                 handoff = f'field-visit-handoff-2026{suffix}.html'
+                request = f'field-documentation-readiness{suffix}.html'
                 self.assertEqual(Page(example).find('a'), [
                     {'href': '#report'},
                     {'href': f'{handoff}#rack-access-evidence', 'hreflang': locale,
                      'data-partial-verification-access': None},
+                    {'href': f'{request}#pedido-titulo', 'hreflang': locale,
+                     'data-partial-verification-request': None},
+                    {'href': f'storage-maintenance-briefing-2026{suffix}.html#client-review',
+                     'hreflang': locale, 'data-partial-limited-acceptance': None},
                 ])
+                storage = Page((ROOT / f'storage-maintenance-briefing-2026{suffix}.html').read_text(encoding='utf-8'))
+                self.assertEqual(storage.find('html')[0]['lang'], locale)
+                self.assertEqual([section.get('tabindex') for section in storage.find('section')
+                                  if section.get('id') == 'client-review'], ['-1'])
                 handoff_page = Page((ROOT / handoff).read_text(encoding='utf-8'))
                 self.assertEqual(handoff_page.find('html')[0]['lang'], locale)
                 self.assertEqual([section.get('tabindex') for section in handoff_page.find('section')
                                   if section.get('id') == 'rack-access-evidence'], ['-1'])
+                request_source = (ROOT / request).read_text(encoding='utf-8')
+                destination = Page(request_source)
+                request_block = request_source.split('id="pedido"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(request_block).find('a') if a.get('class') == 'field-documentation-partial-return'],
+                                 [{'class': 'field-documentation-partial-return',
+                                   'href': name + '#partial-verification', 'hreflang': locale}])
+                self.assertEqual(destination.find('html')[0]['lang'], locale)
+                self.assertEqual([a.get('tabindex') for a in destination.find('h2')
+                                  if a.get('id') == 'pedido-titulo'], ['-1'])
                 self.assertEqual(len(Page(example).find('li')), 3)
                 self.assertIn('tabindex="-1" aria-labelledby="partial-verification-title"', example)
                 self.assertIn('preserve-field-guide-fragments-v2.js?v=completion-departure', source)
@@ -180,6 +199,219 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(directory_az.render(directory_source, code), directory_source)
                 untouched = directory_az.GENERATED.sub('', directory_source)
                 self.assertEqual(directory_az.render(untouched, code), directory_source)
+
+    def test_master_directory_conversion_and_return_links_keep_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-master-directory-2026{suffix}.html"
+                source = (ROOT / "app" / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                expected = {"href": discovery, "hreflang": lang}
+                self.assertEqual([a for a in page.find("a") if "/discovery/" in a.get("href", "")],
+                                 [expected, {"class": "cta", **expected}, expected])
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                footer = Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0])
+                self.assertEqual([a for a in nav.find("a") if "/discovery/" in a.get("href", "")], [expected])
+                self.assertEqual([a for a in footer.find("a") if "/discovery/" in a.get("href", "")], [expected])
+                directory = f"/zion-app-network/directory-{code}.html#more-guides"
+                self.assertEqual([a for a in footer.find("a") if "directory-" in a.get("href", "")],
+                                 [{"href": directory, "hreflang": lang}])
+                self.assertFalse(any(a.get("href") == "https://ziontechgroup.com/zion-app-network/"
+                                     for a in footer.find("a")))
+                self.assertIn({"href": "https://ziontechgroup.com/zion-app-network/"}, nav.find("a"))
+                self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                entries = [link["href"][code] for group in groups for link in group["links"]]
+                self.assertEqual(entries.count(f"/zion-app-network/app/{name}"), 1)
+
+    def test_next_wave_conversion_and_directory_footer_parity(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-next-wave-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                expected = {"href": discovery, "hreflang": lang}
+                self.assertEqual([a for a in page.find("a") if "/discovery/" in a.get("href", "")],
+                                 [expected, {"class": "cta", **expected}, expected])
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                footer = Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0])
+                self.assertEqual([a for a in nav.find("a") if "/discovery/" in a.get("href", "")], [expected])
+                directory = f"/zion-app-network/directory-{code}.html#more-guides"
+                self.assertEqual(footer.find("a"), [
+                    {"href": "https://ziontechgroup.com"},
+                    {"href": "mailto:commercial@ziontechgroup.com"},
+                    {"href": "https://github.com/Zion-support/zion-app-network"},
+                    {"href": directory, "hreflang": lang},
+                    expected,
+                ])
+                self.assertIn({"href": "https://ziontechgroup.com/zion-app-network/"}, nav.find("a"))
+                self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                entries = [link["href"][code] for group in groups for link in group["links"]]
+                self.assertEqual(entries.count(f"/zion-app-network/app/{name}"), 1)
+
+    def test_growth_media_showcase_navigation_keeps_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-growth-media-experience-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                site = "https://ziontechgroup.com/" + ("" if code == "en" else f"{code}/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                master_file = f"network-master-directory-2026{suffix}.html"
+                master = "https://ziontechgroup.com/zion-app-network/app/" + master_file
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                self.assertEqual(nav.find("a")[:3], [
+                    {"href": site, "hreflang": lang},
+                    {"href": hub, "hreflang": lang},
+                    {"href": discovery, "hreflang": lang},
+                ])
+                self.assertEqual([a for a in page.find("a") if "/discovery/" in a.get("href", "")], [
+                    {"href": discovery, "hreflang": lang},
+                    {"class": "cta", "href": discovery, "hreflang": lang},
+                ])
+                main = Page(source.split("<main>", 1)[1].split("</main>", 1)[0])
+                self.assertEqual([a for a in main.find("a") if "network-master-directory-2026" in a.get("href", "")],
+                                 [{"href": master, "hreflang": lang}])
+                self.assertFalse(any(a.get("href") == "https://ziontechgroup.com/zion-app-network/"
+                                     for a in main.find("a")))
+                self.assertEqual(Page((ROOT / "app" / master_file).read_text()).find("html"), [{"lang": lang}])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                entries = [link["href"][code] for group in groups for link in group["links"]]
+                self.assertEqual(entries.count(f"/zion-app-network/app/{name}"), 1)
+
+    def test_october_showcase_home_and_hub_links_keep_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / "app" / f"network-october-2026-cross-showcase{suffix}.html").read_text()
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                site = "https://ziontechgroup.com/" + ("" if code == "en" else f"{code}/")
+                footer = "https://ziontechgroup.com" if code == "en" else site
+                main = Page(source.split("<main>", 1)[1].split("</main>", 1)[0])
+                self.assertEqual([a for a in main.find("a") if a.get("class") == "cta"],
+                                 [{"class": "cta", "href": hub, "hreflang": lang}])
+                home_links = [a for a in main.find("a") if a.get("class") == "cta alt"
+                              and a.get("href") in ("https://ziontechgroup.com/", site)]
+                self.assertEqual(home_links, [{"class": "cta alt", "href": site, "hreflang": lang}])
+                self.assertEqual(Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0]).find("a"),
+                                 [{"href": footer, "hreflang": lang}])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                finder = f"/zion-app-network/projects-{code}.html#search"
+                self.assertEqual([a.get("hreflang") for a in main.find("a") if a.get("href") == finder], [lang])
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                self.assertEqual([a.get("hreflang") for a in main.find("a") if a.get("href") == discovery], [lang])
+
+    def test_merged_release_showcase_navigation_keeps_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-merged-release-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text()
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                root = "https://ziontechgroup.com/zion-app-network/"
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = root + ("" if code == "en" else home_file)
+                site = f"https://ziontechgroup.com/{code}/"
+                discovery = site + "discovery/"
+                header = Page(source.split("<header>", 1)[1].split("</header>", 1)[0])
+                self.assertEqual(header.find("a"), [
+                    {"class": "btn green", "href": discovery, "hreflang": lang},
+                    {"class": "btn alt", "href": hub, "hreflang": lang},
+                    {"class": "btn", "href": site, "hreflang": lang},
+                ])
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "btn green"],
+                                 [{"class": "btn green", "href": discovery, "hreflang": lang}] * 2)
+                main = Page(source.split('<main class="wrap">', 1)[1].split("</main>", 1)[0])
+                self.assertEqual([a for a in main.find("a") if a.get("href") in
+                                  ("https://ziontechgroup.com/", site)], [{"href": site, "hreflang": lang}])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                for target in (root + f"directory-{code}.html",
+                               root + f"app/network-restored-a-e-2026-showcase{suffix}.html"):
+                    self.assertEqual([a for a in main.find("a") if a.get("href") == target], [{"href": target}])
+
+    def test_restored_a_e_showcase_navigation_keeps_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-restored-a-e-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text()
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                root = "https://ziontechgroup.com/zion-app-network/"
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = root + ("" if code == "en" else home_file)
+                site = "https://ziontechgroup.com/" + ("" if code == "en" else f"{code}/")
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                self.assertEqual(nav.find("a")[:3], [
+                    {"href": site, "hreflang": lang},
+                    {"href": hub, "hreflang": lang},
+                    {"href": discovery, "hreflang": lang},
+                ])
+                main = Page(source.split("<main>", 1)[1].split("</main>", 1)[0])
+                self.assertEqual([a for a in main.find("a") if a.get("class") == "cta"],
+                                 [{"class": "cta", "href": discovery, "hreflang": lang}])
+                self.assertEqual(Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0]).find("a"), [
+                    {"href": hub, "hreflang": lang},
+                    {"href": "mailto:commercial@ziontechgroup.com"},
+                ])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                incoming = Page((ROOT / "app" / f"network-merged-release-2026-showcase{suffix}.html").read_text())
+                self.assertEqual([a for a in incoming.find("a") if a.get("href") == root + "app/" + name],
+                                 [{"href": root + "app/" + name}])
+
+    def test_a_to_z_showcase_institutional_links_keep_the_visitor_language(self):
+        labels = {"en": "Homepage", "pt-BR": "Página inicial", "es": "Página principal",
+                  "fr": "Accueil", "de": "Startseite"}
+        for lang, label in labels.items():
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"network-complete-a-z-2026-showcase{suffix}.html"
+                source = (ROOT / "app" / name).read_text()
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                site = "https://ziontechgroup.com/" + ("" if code == "en" else f"{code}/")
+                footer = "https://ziontechgroup.com" if code == "en" else site
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else f"home-{code}.html")
+                nav = Page(source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0])
+                self.assertEqual(nav.find("a")[:2], [
+                    {"href": site, "hreflang": lang}, {"href": hub, "hreflang": lang},
+                ])
+                main = Page(source.split("<main>", 1)[1].split("</main>", 1)[0])
+                institution = ("https://ziontechgroup.com/", "https://ziontechgroup.com", site)
+                self.assertEqual([a for a in main.find("a") if a.get("href") in institution],
+                                 [{"href": site, "hreflang": lang}] * 2)
+                self.assertIn(f'<li><a href="{site}" hreflang="{lang}">{label}</a></li>', source)
+                foot = Page(source.split("<footer>", 1)[1].split("</footer>", 1)[0])
+                self.assertEqual(foot.find("a")[:2], [
+                    {"href": footer, "hreflang": lang}, {"href": "mailto:commercial@ziontechgroup.com"},
+                ])
+                self.assertEqual([a for a in page.find("a") if a.get("href") in institution],
+                                 [{"href": site, "hreflang": lang}] * 3 + [{"href": footer, "hreflang": lang}])
 
     def test_featured_readme_showcases_use_existing_canonical_language_pages(self):
         base = "https://ziontechgroup.com/zion-app-network/"
@@ -259,7 +491,200 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertNotIn('HubSpot', source)
                 self.assertNotIn('commercial@ziontechgroup.com', source)
                 self.assertEqual([a['href'] for a in page.find('a') if a.get('class') == 'cta green'],
-                                 ['https://ziontechgroup.com/discovery/'])
+                                 [f'https://ziontechgroup.com/{code}/discovery/'])
+                network = 'https://ziontechgroup.com/zion-app-network' + ('/' if code == 'en'
+                                                                          else f'/home-{code}.html')
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta alt'],
+                                 [{'class': 'cta alt', 'href': network, 'hreflang': locale}])
+                home = 'https://ziontechgroup.com' if code == 'en' else f'https://ziontechgroup.com/{code}/'
+                self.assertEqual([a for a in page.find('a') if a.get('href') == home],
+                                 [{'href': home, 'hreflang': locale}] * 2)
+                if code != 'en':
+                    self.assertFalse(any(a.get('href') == 'https://ziontechgroup.com'
+                                         for a in page.find('a')))
+
+    def test_sales_leadgen_field_request_opens_local_service_intake_before_triage(self):
+        spec = importlib.util.spec_from_file_location('leadgen', ROOT / 'gen_leadgen.py')
+        leadgen = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(leadgen)
+        for code in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-' + code
+                lang = 'pt-BR' if code == 'pt' else code
+                field_suffix = '-pt-br' if code == 'pt' else suffix
+                source = (ROOT / f'app-network-sales-leadgen-2026{suffix}.html').read_text(encoding='utf-8')
+                self.assertEqual(source, leadgen.assemble(code))
+                marker = '<p id="lead-field-request" tabindex="-1">'
+                self.assertEqual(source.count(marker), 1)
+                self.assertLess(source.index(marker), source.index('<section class="card" id="lead-triage-example"'))
+                page = Page(source)
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                self.assertEqual([p for p in page.find('p') if p.get('id') == 'lead-field-request'],
+                                 [{'id': 'lead-field-request', 'tabindex': '-1'}])
+                case = source.split(marker, 1)[1].split('</p>', 1)[0]
+                target = f'datacenter-service-request-guide-2026{field_suffix}.html'
+                href = f'/zion-app-network/{target}#define-request'
+                description, label = leadgen.FIELD_REQUEST[code]
+                self.assertEqual(case, f'{leadgen.escape(description)} <a href="{href}" hreflang="{lang}" '
+                                       f'data-lead-field-request>{leadgen.escape(label)}</a>.')
+                self.assertEqual(Page(case).find('a'),
+                                 [{'href': href, 'hreflang': lang, 'data-lead-field-request': None}])
+                self.assertEqual(Page(case).find('form') + Page(case).find('input'), [])
+                self.assertEqual(source.count(href), 1)
+                destination = Page((ROOT / target).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([s for s in destination.find('section') if s.get('id') == 'define-request'],
+                                 [{'class': 'section', 'id': 'define-request', 'tabindex': '-1',
+                                   'aria-labelledby': 'define-request-title'}])
+
+
+    def test_sales_outreach_is_a_local_manual_review_guide_without_live_agent_claims(self):
+        generator_spec = importlib.util.spec_from_file_location('outreach', ROOT / 'gen_outreach.py')
+        outreach = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(outreach)
+        for code in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-' + code
+                name = f'app-network-ai-sales-outreach-2026{suffix}.html'
+                source = (ROOT / name).read_text(encoding='utf-8')
+                self.assertEqual(source, outreach.assemble(code))
+                page = Page(source)
+                locale = 'pt-BR' if code == 'pt' else code
+                self.assertEqual(page.find('html'), [{'lang': locale}])
+                for tag in ('form', 'input', 'textarea', 'button', 'script', 'iframe'):
+                    self.assertFalse(page.find(tag), tag)
+                self.assertEqual(len(page.find('h3')), 6)
+                self.assertIn({'id': 'manual-outreach-scope'}, page.find('p'))
+                self.assertIn(guides.esc(outreach.BODY[code]['scope']), source)
+                self.assertIn(guides.esc(outreach.BODY[code]['example'][2]), source)
+                self.assertIn({'class': 'card', 'id': 'outreach-review-example', 'tabindex': '-1',
+                               'aria-labelledby': 'outreach-review-title'}, page.find('section'))
+                self.assertIn({'href': '#outreach-review-example'}, page.find('a'))
+                descriptions = [a['content'] for a in page.find('meta') if a.get('name') == 'description']
+                self.assertEqual(descriptions, [outreach.BODY[code]['desc']])
+                self.assertEqual([a['content'] for a in page.find('meta')
+                                  if a.get('property') == 'og:description'], descriptions)
+                triage = f'app-network-sales-leadgen-2026{suffix}.html'
+                target = Page((ROOT / triage).read_text(encoding='utf-8'))
+                self.assertEqual(target.find('html'), [{'lang': locale}])
+                self.assertEqual([a.get('tabindex') for a in target.find('section')
+                                  if a.get('id') == 'lead-triage-example'], ['-1'])
+                self.assertEqual([a for a in page.find('a') if 'sales-leadgen-2026' in a['href']],
+                                 [{'href': f'https://ziontechgroup.com/zion-app-network/{triage}#lead-triage-example',
+                                   'hreflang': locale}])
+                network = 'https://ziontechgroup.com/zion-app-network' + ('/' if code == 'en'
+                                                                          else f'/home-{code}.html')
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta green'],
+                                 [{'class': 'cta green', 'href': f'https://ziontechgroup.com/{code}/discovery/',
+                                   'hreflang': locale}])
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta alt'],
+                                 [{'class': 'cta alt', 'href': network, 'hreflang': locale}])
+                for unavailable in ('/ai-sales-outreach/', 'github.com/Zion-support/zion-ai-sales-outreach',
+                                    '24/7', 'Apollo', 'ZoomInfo', 'Surfe', 'Seamless', 'HubSpot',
+                                    'commercial@ziontechgroup.com', 'Live app →'):
+                    self.assertNotIn(unavailable, source)
+
+    def test_stack_matcher_is_a_local_manual_evidence_guide_without_automated_verdict(self):
+        generator_spec = importlib.util.spec_from_file_location('stack', ROOT / 'gen_stack.py')
+        stack = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(stack)
+        for code in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-' + code
+                guide_suffix = '-pt-br' if code == 'pt' else suffix
+                name = f'app-network-ai-stack-matcher-2026{suffix}.html'
+                source = (ROOT / name).read_text(encoding='utf-8')
+                self.assertEqual(source, stack.assemble(code))
+                page = Page(source)
+                locale = 'pt-BR' if code == 'pt' else code
+                self.assertEqual(page.find('html'), [{'lang': locale}])
+                for tag in ('form', 'input', 'textarea', 'button', 'script', 'iframe'):
+                    self.assertFalse(page.find(tag), tag)
+                self.assertEqual(len(page.find('h3')), 6)
+                self.assertIn({'id': 'manual-stack-scope'}, page.find('p'))
+                self.assertIn(guides.esc(stack.BODY[code]['scope']), source)
+                self.assertIn(guides.esc(stack.BODY[code]['example'][2]), source)
+                self.assertIn({'class': 'card', 'id': 'stack-review-example', 'tabindex': '-1',
+                               'aria-labelledby': 'stack-review-title'}, page.find('section'))
+                self.assertIn({'href': '#stack-review-example'}, page.find('a'))
+                descriptions = [a['content'] for a in page.find('meta') if a.get('name') == 'description']
+                self.assertEqual(descriptions, [stack.BODY[code]['desc']])
+                self.assertEqual([a['content'] for a in page.find('meta')
+                                  if a.get('property') == 'og:description'], descriptions)
+                targets = [(f'app-selection-evidence-scorecard-2026{guide_suffix}.html', 'scorecard-pilot-example', 'p'),
+                           (f'app-to-pilot-paths-2026{guide_suffix}.html', 'discovery-scope-example', 'section')]
+                expected = []
+                for filename, anchor, tag in targets:
+                    target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                    self.assertEqual(target.find('html')[0]['lang'], locale)
+                    self.assertEqual([a.get('tabindex') for a in target.find(tag)
+                                      if a.get('id') == anchor], ['-1'])
+                    expected.append({'href': f'https://ziontechgroup.com/zion-app-network/{filename}#{anchor}',
+                                     'hreflang': locale})
+                self.assertEqual([a for a in page.find('a') if any(a['href'].endswith('#' + anchor)
+                                  for _, anchor, _ in targets)], expected)
+                network = 'https://ziontechgroup.com/zion-app-network' + ('/' if code == 'en'
+                                                                          else f'/home-{code}.html')
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta green'],
+                                 [{'class': 'cta green', 'href': f'https://ziontechgroup.com/{code}/discovery/',
+                                   'hreflang': locale}])
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta alt'],
+                                 [{'class': 'cta alt', 'href': network, 'hreflang': locale}])
+                for unavailable in ('/ai-stack-matcher/', 'github.com/Zion-support/zion-ai-stack-matcher',
+                                    '24/7', 'Live app →', 'LangChain', 'LangGraph', 'crewAI',
+                                    'commercial@ziontechgroup.com', 'get a scored recommendation'):
+                    self.assertNotIn(unavailable, source)
+
+    def test_recruiting_pipeline_is_a_local_manual_coverage_guide_without_person_selection(self):
+        generator_spec = importlib.util.spec_from_file_location('recruit', ROOT / 'gen_recruit.py')
+        recruit = importlib.util.module_from_spec(generator_spec)
+        generator_spec.loader.exec_module(recruit)
+        for code in ('en', 'pt', 'es', 'fr', 'de'):
+            with self.subTest(locale=code):
+                suffix = '' if code == 'en' else '-' + code
+                guide_suffix = '-pt-br' if code == 'pt' else suffix
+                name = f'app-network-ai-recruiting-pipeline-2026{suffix}.html'
+                source = (ROOT / name).read_text(encoding='utf-8')
+                self.assertEqual(source, recruit.assemble(code))
+                page = Page(source)
+                locale = 'pt-BR' if code == 'pt' else code
+                self.assertEqual(page.find('html'), [{'lang': locale}])
+                for tag in ('form', 'input', 'textarea', 'button', 'script', 'iframe'):
+                    self.assertFalse(page.find(tag), tag)
+                self.assertEqual(len(page.find('h3')), 6)
+                self.assertIn({'id': 'manual-coverage-scope'}, page.find('p'))
+                self.assertIn(guides.esc(recruit.BODY[code]['scope']), source)
+                self.assertIn(guides.esc(recruit.BODY[code]['example'][2]), source)
+                self.assertIn({'class': 'card', 'id': 'coverage-review-example', 'tabindex': '-1',
+                               'aria-labelledby': 'coverage-review-title'}, page.find('section'))
+                self.assertIn({'href': '#coverage-review-example'}, page.find('a'))
+                descriptions = [a['content'] for a in page.find('meta') if a.get('name') == 'description']
+                self.assertEqual(descriptions, [recruit.BODY[code]['desc']])
+                self.assertEqual([a['content'] for a in page.find('meta')
+                                  if a.get('property') == 'og:description'], descriptions)
+                targets = [(f'app-network-batch78-oct04{guide_suffix}.html', 'shift-qualification-example', 'article'),
+                           (f'app/network-field-service-showcase{guide_suffix}.html', 'service-intake', 'section')]
+                expected = []
+                for filename, anchor, tag in targets:
+                    target = Page((ROOT / filename).read_text(encoding='utf-8'))
+                    self.assertEqual(target.find('html')[0]['lang'], locale)
+                    self.assertEqual([a.get('tabindex') for a in target.find(tag)
+                                      if a.get('id') == anchor], ['-1'])
+                    expected.append({'href': f'https://ziontechgroup.com/zion-app-network/{filename}#{anchor}',
+                                     'hreflang': locale})
+                self.assertEqual([a for a in page.find('a') if any(a['href'].endswith('#' + anchor)
+                                  for _, anchor, _ in targets)], expected)
+                network = 'https://ziontechgroup.com/zion-app-network' + ('/' if code == 'en'
+                                                                          else f'/home-{code}.html')
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta green'],
+                                 [{'class': 'cta green', 'href': f'https://ziontechgroup.com/{code}/discovery/',
+                                   'hreflang': locale}])
+                self.assertEqual([a for a in page.find('a') if a.get('class') == 'cta alt'],
+                                 [{'class': 'cta alt', 'href': network, 'hreflang': locale}])
+                for unavailable in ('/ai-recruiting-pipeline/', 'github.com/Zion-support/zion-ai-recruiting-pipeline',
+                                    '24/7', 'Live app →', 'LinkedIn', 'HubSpot',
+                                    'commercial@ziontechgroup.com', 'scores candidates'):
+                    self.assertNotIn(unavailable, source)
 
     def test_featured_showcases_open_the_same_language_free_discovery(self):
         families = ("governance-trust", "saas-optimization", "operations-diagnostic")
@@ -274,6 +699,76 @@ class LocalizedGuideTests(unittest.TestCase):
                     path = "/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
                     focus = "#dq" if family == "operations-diagnostic" else ""
                     self.assertEqual(links, ["https://ziontechgroup.com" + path + focus])
+
+    def test_consolidation_and_vertical_suites_discovery_keeps_the_visitor_language(self):
+        families = ("network-consolidation-2026-showcase", "network-vertical-suites-2026-showcase")
+        for stem in families:
+            for lang in ("en", "pt-BR", "es", "fr", "de"):
+                with self.subTest(family=stem, locale=lang):
+                    code = lang[:2]
+                    suffix = "" if code == "en" else f"-{code}"
+                    source = (ROOT / "app" / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                    page = Page(source)
+                    self.assertEqual(page.find("html")[0]["lang"], lang)
+                    url = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                    expected = {"href": url, "hreflang": lang}
+                    links = [a for a in page.find("a") if "/discovery/" in a.get("href", "")]
+                    self.assertEqual(links, [expected, {"class": "cta", **expected}, expected])
+                    nav = source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0]
+                    footer = source.split("<footer>", 1)[1].split("</footer>", 1)[0]
+                    for section in (nav, footer):
+                        self.assertEqual([a for a in Page(section).find("a") if "/discovery/" in a.get("href", "")], [expected])
+                    copilot = [a for a in page.find("a") if "/e-discovery-copilot/" in a.get("href", "")]
+                    self.assertEqual(copilot, [{"href": "https://ziontechgroup.com/e-discovery-copilot/"}]
+                                     if stem == families[1] else [])
+                    directory = f"/zion-app-network/directory-{code}.html#more-guides"
+                    foot = Page(footer)
+                    self.assertEqual([a for a in foot.find("a") if "directory-" in a.get("href", "")],
+                                     [{"href": directory, "hreflang": lang}])
+                    self.assertFalse(any(a.get("href") == "https://ziontechgroup.com/zion-app-network/"
+                                         for a in foot.find("a")))
+                    self.assertIn({"href": "https://ziontechgroup.com/zion-app-network/"}, Page(nav).find("a"))
+                    self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                    groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                    entries = [link["href"][code] for group in groups for link in group["links"]]
+                    self.assertEqual(entries.count(f"/zion-app-network/app/{stem}{suffix}.html"), 1)
+
+    def test_people_process_trust_showcase_discovery_keeps_the_visitor_language(self):
+        stem = "network-people-process-trust-2026-showcase"
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / "app" / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                url = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                expected = {"href": url, "hreflang": lang}
+                self.assertEqual([a for a in page.find("a") if "/discovery/" in a.get("href", "")],
+                                 [expected, {"class": "cta", **expected}])
+                nav = source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0]
+                main = source.split("<main", 1)[1].split("</main>", 1)[0]
+                footer = source.split("<footer>", 1)[1].split("</footer>", 1)[0]
+                for section, links in ((nav, [expected]), (main, [{"class": "cta", **expected}]), (footer, [])):
+                    self.assertEqual([a for a in Page(section).find("a") if "/discovery/" in a.get("href", "")], links)
+
+    def test_platform_operations_showcase_discovery_keeps_the_visitor_language(self):
+        stem = "network-ops-platform-2026-showcase"
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / "app" / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                url = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                expected = [{"href": url, "hreflang": lang}]
+                links = [a for a in page.find("a") if "/discovery/" in a.get("href", "")]
+                self.assertEqual(links, expected + [{"class": "cta", **expected[0]}] + expected)
+                nav = source.split('<nav class="top">', 1)[1].split("</nav>", 1)[0]
+                footer = source.split("<footer>", 1)[1].split("</footer>", 1)[0]
+                for section in (nav, footer):
+                    self.assertEqual([a for a in Page(section).find("a") if "/discovery/" in a.get("href", "")], expected)
 
     def test_saas_optimization_links_to_five_local_finops_guides(self):
         base = "https://ziontechgroup.com/zion-app-network/"
@@ -296,6 +791,18 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": f"/zion-app-network/{guide_path}", "hreflang": tag,
                                    "data-finops-pilot-guide": None}])
                 self.assertEqual(Page((ROOT / guide_path).read_text()).find("html")[0]["lang"], tag)
+                home = "https://ziontechgroup.com" if tag == "en" else f"https://ziontechgroup.com/{tag[:2]}/"
+                self.assertEqual([a for a in page.find("a") if a.get("href") == home],
+                                 [{"href": home, "hreflang": tag}] * 2)
+                if tag != "en":
+                    self.assertFalse(any(a.get("href") == "https://ziontechgroup.com"
+                                         for a in page.find("a")))
+                if tag == "de":
+                    source = (ROOT / f"{stem}{suffix}.html").read_text()
+                    self.assertIn("Kostenlose Entdeckung — immer online", source)
+                    self.assertIn(">Kostenlose Entdeckung starten</a>", source)
+                    self.assertNotIn("Kostenloser Entdeckung", source)
+                    self.assertNotIn("Kostenlosen Entdeckung", source)
 
     def test_finops_pilot_header_and_footer_link_to_apps_in_the_same_language(self):
         locales = {"en": ("", "/apps/"), "pt-BR": (".pt-br", "/pt/apps/"),
@@ -310,6 +817,113 @@ class LocalizedGuideTests(unittest.TestCase):
                     links = [a["href"] for a in Page(region).find("a")
                              if a.get("href", "").endswith("/apps/")]
                     self.assertEqual(links, [target])
+                    discovery = [a["href"] for a in Page(region).find("a")
+                                 if a.get("href", "").endswith("/discovery/")]
+                    discovery_path = "/pt/discovery/" if lang == "pt-BR" else f"/{lang}/discovery/"
+                    self.assertEqual(discovery, [discovery_path])
+
+    def test_customer_success_ticket_triage_is_a_local_read_only_guide(self):
+        cases = (
+            ("", "en", "",
+             "A read-only guide for recording impact, checking missing evidence and assigning a reviewer. The guide does not create, classify or route tickets.",
+             "Open the field ticket triage guide →",
+             "Automatically classify and route support tickets to the right team, reducing handle time and ensuring priority issues are escalated instantly.",
+             "Do not mark the case as accepted just because the fix works."),
+            ("-pt", "pt-BR", "index-pt-br.html",
+             "Guia de leitura para registrar impactos, conferir evidências pendentes e indicar quem deve revisar. O guia não cria, classifica nem encaminha chamados.",
+             "Abrir o guia de triagem de chamados de campo →",
+             "Classifica automaticamente os tickets de suporte e os encaminha para a equipe certa, reduzindo o tempo de atendimento e garantindo que questões prioritárias sejam escaladas imediatamente.",
+             "Não marque o chamado como aceito só porque a correção funciona."),
+            ("-es", "es", "index-es.html",
+             "Guía de consulta para registrar el impacto, comprobar las pruebas pendientes y asignar a una persona responsable. La guía no crea, clasifica ni deriva incidencias.",
+             "Abrir la guía de triaje de incidencias de campo →",
+             "Clasifica automáticamente los tickets de soporte y los enruta al equipo adecuado, reduciendo el tiempo de atención y garantizando que las cuestiones prioritarias sean escaladas al instante.",
+             "No marques el caso como aceptado solo porque la corrección funcione."),
+            ("-fr", "fr", "index-fr.html",
+             "Ce guide de consultation aide à noter l’impact, à vérifier les preuves manquantes et à désigner une personne pour la revue. Le guide ne crée, ne classe et n’achemine aucune demande.",
+             "Ouvrir le guide de tri des demandes d’intervention →",
+             "Classe automatiquement les tickets de support et les dirige vers l'équipe appropriée, réduisant le temps de traitement et assurant que les problèmesprioritaires soient escaladés immédiatement.",
+             "Une correction qui fonctionne ne vaut pas acceptation."),
+            ("-de", "de", "index-de.html",
+             "Dieser Leitfaden hilft, Auswirkungen festzuhalten, fehlende Nachweise zu prüfen und Zuständigkeiten zu benennen. Der Leitfaden erstellt, klassifiziert oder leitet keine Tickets weiter.",
+             "Leitfaden zur Ersteinstufung von Außendiensttickets öffnen →",
+             "Klassifiziert Tickets automatisch und leitet sie an das richtige Team weiter, wodurch die Bearbeitungszeit reduziert wird undprioritäre Fragen sofort eskaliert werden.",
+             "Eine funktionierende Korrektur gilt nicht als Abnahme."),
+        )
+        base = "https://ziontechgroup.com/ticket-triage-ai/"
+        stem = "app-network-customer-success-suite-2026"
+        for suffix, tag, resource, description, label, obsolete, acceptance in cases:
+            with self.subTest(locale=tag):
+                source = (ROOT / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], tag)
+                cards = re.findall(r'<div class="card">\s*<h3>🚦[^<]*</h3>(.*?)</div>', source, re.S)
+                self.assertEqual(len(cards), 1)
+                card = cards[0]
+                self.assertIn(f"<p>{description}</p>", card)
+                self.assertNotIn(obsolete, card)
+                self.assertIn(f'>{label}</a>', card)
+                self.assertEqual(Page(card).find("a"), [
+                    {"href": base + resource, "hreflang": tag},
+                    {"href": "https://github.com/Zion-support/ticket-triage-ai"},
+                ])
+                self.assertFalse(Page(card).find("form"))
+                sections = re.findall(
+                    r'<section class="card" aria-labelledby="customer-case-acceptance-title">(.*?)</section>',
+                    source, re.S)
+                self.assertEqual(len(sections), 1)
+                self.assertIn(acceptance, sections[0])
+                self.assertEqual([a for a in Page(sections[0]).find("a") if "data-customer-acceptance-guide" in a],
+                                 [{"href": f"/zion-app-network/app-network-operations-evidence-checklist-2026{'-pt-br' if tag == 'pt-BR' else suffix}.html#acceptance-pending-example",
+                                   "hreflang": tag, "data-customer-acceptance-guide": None}])
+
+    def test_customer_success_triage_summary_and_workflow_preserve_human_review(self):
+        cases = (
+            ("app-network-customer-success-suite-2026.html", "en",
+             "A coordinated suite of AI tools for support teams: triage tickets, draft support answers, build a knowledge base, prevent escalations, and close the feedback loop.",
+             "A read-only guide supports human review of tickets. Other AI tools for support teams help draft support answers, build a knowledge base, prevent escalations, and close the feedback loop.",
+             "🚦 Ticket Triage AI — read-only guide",
+             "When a customer contacts you, Ticket Triage AI routes the ticket. Support Copilot AI drafts the response while the Knowledge Base Gen suggests relevant articles. If the conversation shows signs of frustration, the CS Escalation Radar flags it for human review. The Feedback Loop AI captures the outcome and transforms it into a knowledge article or product improvement idea.",
+             "Illustrative workflow, not a connected automation: when a customer contacts you, consult the read-only Ticket Triage AI guide to record the impact and missing evidence and name a reviewer. A person decides how to classify, route or escalate the ticket. Evaluate Support Copilot AI and Knowledge Base Gen separately for response drafts and relevant articles, CS Escalation Radar for human review of escalation risk, and Feedback Loop AI for reviewing outcomes and improvement ideas. Verify each resource before relying on it; do not assume automatic transfer of ticket data."),
+            ("app-network-customer-success-suite-2026-pt.html", "pt-BR",
+             "Uma suite coordenada de ferramentas de IA para equipes de suporte: triagem de tickets, rascunho de respostas de suporte, criação de base de conhecimento, prevenção de escalas e fechamento do loop de feedback.",
+             "Um guia de leitura orienta a revisão humana de chamados. Outras ferramentas de IA para equipes de suporte apoiam rascunho de respostas de suporte, criação de base de conhecimento, prevenção de escalas e fechamento do loop de feedback.",
+             "🚦 Triagem de Tickets IA — guia de leitura",
+             "Quando um cliente entra em contato, o Ticket Triage AI encaminha o ticket. O Support Copilot AI rascunha a resposta enquanto o Knowledge Base Gen sugere artigos relevantes. Se a conversa mostrar sinais de frustração, o CS Escalation Radar o sinaliza para revisão humana. O Feedback Loop AI captura o resultado e o transforma em um artigo de conhecimento ou melhoria de produto.",
+             "Fluxo ilustrativo, não uma automação integrada: quando um cliente entra em contato, consulte o guia de leitura Ticket Triage AI para registrar o impacto e as evidências pendentes e indicar quem deve revisar. Uma pessoa decide como classificar, encaminhar ou escalar o chamado. Avalie separadamente Support Copilot AI e Knowledge Base Gen para rascunhos de respostas e artigos relevantes, CS Escalation Radar para revisão humana do risco de escalada e Feedback Loop AI para revisar resultados e ideias de melhoria. Verifique cada recurso antes de utilizá-lo; não presuma transferência automática de dados dos chamados."),
+            ("app-network-customer-success-suite-2026-es.html", "es",
+             "Una suite coordinada de herramientas de IA para equipos de soporte: clasificación de tickets, borradores de respuestas de soporte, creación de base de conocimiento, prevención de escaladas y cierre del bucle de retroalimentación.",
+             "Una guía de consulta orienta la revisión humana de incidencias. Otras herramientas de IA para equipos de soporte abarcan borradores de respuestas de soporte, creación de base de conocimiento, prevención de escaladas y cierre del bucle de retroalimentación.",
+             "🚦 Clasificación de Tickets IA — guía de consulta",
+             "Cuando un cliente entra en contacto, Ticket Triage AI enruta el ticket. Support Copilot AI redacta la respuesta mientras Knowledge Base Gen sugiere artículos relevantes. Si la conversación muestra señales de frustración, CS Escalation Radar lo señala para revisión humana. Feedback Loop AI captura el resultado y lo transforma en un artículo de conocimiento o mejora de producto.",
+             "Flujo ilustrativo, no una automatización integrada: cuando un cliente entra en contacto, consulte la guía de consulta Ticket Triage AI para registrar el impacto y las pruebas pendientes y asignar a una persona responsable. Una persona decide cómo clasificar, derivar o escalar la incidencia. Evalúe por separado Support Copilot AI y Knowledge Base Gen para borradores de respuestas y artículos pertinentes, CS Escalation Radar para la revisión humana del riesgo de escalamiento y Feedback Loop AI para revisar resultados e ideas de mejora. Verifique cada recurso antes de utilizarlo; no presuponga la transferencia automática de datos de incidencias."),
+            ("app-network-customer-success-suite-2026-fr.html", "fr",
+             "Une suite coordonnée d'outils IA pour les équipes de support : tri des tickets, rédaction de réponses, création de base de connaissances, prévention des escalades et fermeture de la boucle de rétroaction.",
+             "Un guide de consultation aide à la revue humaine des demandes. D'autres outils IA pour les équipes de support couvrent la rédaction de réponses, création de base de connaissances, prévention des escalades et fermeture de la boucle de rétroaction.",
+             "🚦 Tri des Tickets IA — guide de consultation",
+             "Lorsqu'un client entre en contact, le tri des tickets (Ticket Triage AI) oriente le ticket. Support Copilot IA rédige la réponse, tandis que Knowledge Base Gen suggère des articles pertinents. Si la conversation montre des signes de frustration, le CS Escalation Radar le signale pour une révision humaine. La boucle de rétroaction (Feedback Loop AI) capture le résultat et le transforme en article de connaissance ou amélioration de produit.",
+             "Flux de travail illustratif, et non une automatisation intégrée : lorsqu’un client entre en contact, consultez le guide Ticket Triage AI pour noter l’impact et les preuves manquantes et désigner une personne pour la revue. Une personne décide comment classer, acheminer ou escalader la demande. Évaluez séparément Support Copilot AI et Knowledge Base Gen pour les brouillons de réponse et les articles pertinents, CS Escalation Radar pour la revue humaine du risque d’escalade, et Feedback Loop AI pour examiner les résultats et pistes d’amélioration. Vérifiez chaque ressource avant de vous y fier ; ne présumez aucun transfert automatique des données des demandes."),
+            ("app-network-customer-success-suite-2026-de.html", "de",
+             "Eine koordinierte Suite KI-Tools für Support-Teams: Ticket-Triage, Support-Antworten entwerfen, Wissensdatenbank erstellen, Eskalationsrisiken erkennen und Feedback-Schleifen schließen.",
+             "Ein Leitfaden zur menschlichen Ersteinstufung von Tickets dient nur der Information. Weitere KI-Tools für Support-Teams: Support-Antworten entwerfen, Wissensdatenbank erstellen, Eskalationsrisiken erkennen und Feedback-Schleifen schließen.",
+             "🚦 Ticket-Triage KI — Leitfaden zur Ersteinstufung",
+             "Wenn ein Kunde Kontakt aufnimmt, leitet Ticket-Triage KI das Ticket weiter. Support-Copilot KI entwirft die Antwort, während Knowledge Base Gen relevante Artikel vorschlägt. Zeigt die Unterhaltung Anzeichen von Frustration, weist CS-Eskalationsradar zur menschlichen Überprüfung. Feedback-Schleife KI erfasst das Ergebnis und wandelt es in ein Wissensartikel oder Produktverbesserung um.",
+             "Beispielhafter Arbeitsablauf, keine integrierte Automatisierung: Wenn ein Kunde Kontakt aufnimmt, nutzen Sie den Leitfaden Ticket Triage AI, um Auswirkungen und fehlende Nachweise zu erfassen und die zuständige Person für die Prüfung zu benennen. Ein Mensch entscheidet, wie das Ticket klassifiziert, weitergeleitet oder eskaliert wird. Bewerten Sie Support Copilot AI und Knowledge Base Gen separat für Antwortentwürfe und relevante Artikel, CS Escalation Radar für die menschliche Prüfung von Eskalationsrisiken und Feedback Loop AI für die Auswertung von Ergebnissen und Verbesserungsideen. Prüfen Sie jede Ressource, bevor Sie sich darauf verlassen; setzen Sie keine automatische Übertragung von Ticketdaten voraus."),
+        )
+        for filename, locale, obsolete_summary, summary, heading, obsolete_flow, flow in cases:
+            with self.subTest(locale=locale):
+                source = (ROOT / filename).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], locale)
+                self.assertEqual([m.get("content") for m in page.find("meta") if m.get("name") == "description"],
+                                 [summary])
+                self.assertEqual([m.get("content") for m in page.find("meta") if m.get("property") == "og:description"],
+                                 [summary])
+                self.assertIn(f"<p>{summary}</p>", source.split("<header>", 1)[1].split("</header>", 1)[0])
+                self.assertNotIn(obsolete_summary, source)
+                self.assertIn(f"<h3>{heading}</h3>", source)
+                self.assertIn(f"<p>{flow}</p>", source)
+                self.assertNotIn(obsolete_flow, source)
 
     def test_customer_success_links_to_local_pending_acceptance_evidence(self):
         base = "https://ziontechgroup.com/zion-app-network/"
@@ -341,6 +955,52 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{"href": f"{stem}{suffix}.html#customer-case-acceptance-title",
                                    "hreflang": tag, "data-customer-acceptance-return": None}])
 
+    def test_customer_success_missing_visit_report_opens_local_written_evidence_request(self):
+        translations = {
+            "en": ("Fictional example: visit recorded, report outstanding",
+                       "The attendance record confirms that a visit took place, but the agreed signed report has not arrived and no other technical evidence is available. Record attendance as confirmed; leave the documentation, technical verification and customer acceptance pending. Request the missing report in writing, assigning an owner and a time for the next update. Attendance alone does not close the case. If a return visit or purchase is required, obtain written customer acceptance of the scope, the matching purchase order and Zion’s separate operational release before proceeding.",
+                       "Open the written request for missing evidence"),
+            "pt-BR": ("Exemplo fictício: visita registrada, relatório pendente",
+                       "O registro de presença confirma que houve uma visita, mas o relatório assinado acordado ainda não chegou e não há outra evidência técnica disponível. Registre a presença como confirmada; mantenha a documentação, a verificação técnica e o aceite do cliente pendentes. Solicite por escrito o relatório que falta, definindo responsável e horário da próxima atualização. A presença por si só não encerra o chamado. Se for necessário retorno ao local ou compra, obtenha o aceite escrito do escopo pelo cliente, a ordem de compra correspondente e a liberação operacional separada da Zion antes de prosseguir.",
+                       "Abra o modelo de solicitação escrita de evidências faltantes"),
+            "es": ("Ejemplo ficticio: visita registrada, informe pendiente",
+                       "El registro de asistencia confirma que se realizó una visita, pero el informe firmado acordado todavía no ha llegado y no hay otras evidencias técnicas disponibles. Registra la asistencia como confirmada; deja pendientes la documentación, la verificación técnica y la aceptación del cliente. Solicita por escrito el informe que falta, asignando una persona responsable y una hora para la próxima actualización. La asistencia por sí sola no cierra el caso. Si hace falta otra visita o una compra, obtén la aceptación escrita del alcance por el cliente, la orden de compra correspondiente y la autorización operativa independiente de Zion antes de proceder.",
+                       "Abre el modelo escrito para solicitar las evidencias que faltan"),
+            "fr": ("Exemple fictif : visite consignée, rapport en attente",
+                       "Le relevé de présence confirme qu’une visite a eu lieu, mais le rapport signé convenu n’est pas encore arrivé et aucune autre preuve technique n’est disponible. Consignez la présence comme confirmée ; laissez la documentation, la vérification technique et l’acceptation du client en attente. Demandez par écrit le rapport manquant, en désignant un responsable et l’heure de la prochaine mise à jour. La présence seule ne clôt pas le dossier. Si une nouvelle intervention sur site ou un achat est nécessaire, obtenez l’accord écrit du client sur le périmètre, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion avant de poursuivre.",
+                       "Ouvrir le modèle écrit de demande de preuves manquantes"),
+            "de": ("Fiktives Beispiel: Einsatz dokumentiert, Bericht ausstehend",
+                       "Der Anwesenheitsnachweis bestätigt, dass ein Vor-Ort-Einsatz stattgefunden hat, doch der vereinbarte unterzeichnete Bericht steht noch aus und weitere technische Nachweise fehlen. Erfassen Sie die Anwesenheit als bestätigt; lassen Sie Dokumentation, technische Prüfung und Kundenabnahme offen. Fordern Sie den fehlenden Bericht schriftlich an und benennen Sie eine verantwortliche Person sowie den Zeitpunkt der nächsten Rückmeldung. Die Anwesenheit allein schließt den Vorgang nicht ab. Ist ein weiterer Einsatz oder Kauf erforderlich, holen Sie zuvor die schriftliche Kundenzusage zum Leistungsumfang, die passende Bestellung und die separate operative Freigabe von Zion ein.",
+                       "Musternachfrage für fehlende Nachweise öffnen"),
+        }
+        suffixes = {"en": ("", ""), "pt-BR": ("-pt", "-pt-br"), "es": ("-es", "-es"),
+                    "fr": ("-fr", "-fr"), "de": ("-de", "-de")}
+        marker = '<section class="card" aria-labelledby="customer-documentation-pending-title">'
+        for lang, (suffix, field_suffix) in suffixes.items():
+            with self.subTest(locale=lang):
+                source = (ROOT / f"app-network-customer-success-suite-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                self.assertEqual(source.count(marker), 1)
+                self.assertEqual(source.count('id="customer-documentation-pending-title"'), 1)
+                section = source.split(marker, 1)[1].split("</section>", 1)[0]
+                title, description, label = translations[lang]
+                target = f"field-documentation-readiness{field_suffix}.html"
+                href = f"/zion-app-network/{target}#pedido-titulo"
+                self.assertEqual(section, f'<h2 id="customer-documentation-pending-title" tabindex="-1">{title}</h2>'
+                                 f'<p>{description}</p><p><a href="{href}" hreflang="{lang}" '
+                                 f'data-customer-missing-evidence>{label}</a></p>')
+                card = Page(section)
+                self.assertEqual(card.find("h2"), [{"id": "customer-documentation-pending-title", "tabindex": "-1"}])
+                self.assertEqual(card.find("a"), [{"href": href, "hreflang": lang, "data-customer-missing-evidence": None}])
+                self.assertEqual(card.find("form") + card.find("input") + card.find("button"), [])
+                self.assertEqual(source.count(href), 1)
+                self.assertEqual(source.count('data-customer-acceptance-guide'), 1)
+                destination = Page((ROOT / target).read_text(encoding="utf-8"))
+                self.assertEqual(destination.find("html")[0]["lang"], lang)
+                self.assertEqual([h for h in destination.find("h2") if h.get("id") == "pedido-titulo"],
+                                 [{"id": "pedido-titulo", "tabindex": "-1"}])
+
     def test_discovery_first_test_card_opens_a_same_language_readiness_case(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
@@ -369,8 +1029,10 @@ class LocalizedGuideTests(unittest.TestCase):
         html = (ROOT / "supplier-coverage.html").read_text(encoding="utf-8")
         page = Page(html)
         self.assertFalse(page.find("form"))
+        workbenches = {"en": "", "pt": ".pt-br", "es": ".es", "fr": ".fr", "de": ".de"}
         self.assertEqual([a.get("href") for a in page.find("a") if "supplier-quote-" in a.get("href", "")],
-                         ["/apps/supplier-quote-evidence-workbench.html"])
+                         [f"/apps/supplier-quote-evidence-workbench{workbenches[code]}.html"
+                          for code in guides.LOCALES])
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 lang = guides.UI[locale]["lang"]
@@ -386,6 +1048,10 @@ class LocalizedGuideTests(unittest.TestCase):
                     "href": f"/zion-app-network/{guide}#quote-cost-evidence-example",
                     "hreflang": lang,
                     "data-coverage-field-quote": None,
+                })
+                self.assertEqual(Page(block).find("a")[1], {
+                    "href": f"/apps/supplier-quote-evidence-workbench{workbenches[locale]}.html",
+                    "hreflang": lang,
                 })
                 destination = Page((ROOT / guide).read_text(encoding="utf-8"))
                 self.assertEqual(destination.find("html")[0]["lang"], lang)
@@ -409,6 +1075,11 @@ class LocalizedGuideTests(unittest.TestCase):
                 expected = f"https://ziontechgroup.com/apps/field-service-evidence-guide{suffix}.html"
                 self.assertEqual([a["href"] for a in page.find("a") if a["href"] == expected],
                                  [expected])
+                html = (ROOT / "field-evidence-languages.html").read_text(encoding="utf-8")
+                block = html.split(f'<section id="{code}"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a["href"] for a in Page(block).find("a")], [
+                    expected, f"https://ziontechgroup.com/{code}/discovery/", "#guide-languages",
+                ])
         self.assertEqual([a["href"] for a in page.find("a") if "data-field-evidence-language-return" in a],
                          ["#guide-languages"] * 5)
 
@@ -497,6 +1168,28 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"class": "cta alt", "href": hub_url, "hreflang": tag},
                 ])
                 self.assertEqual(Page((ROOT / hub_file).read_text()).find("html"), [{"lang": tag}])
+                home = "https://ziontechgroup.com" if tag == "en" else f"https://ziontechgroup.com/{directory}/"
+                self.assertEqual([a for a in page.find("a") if a.get("href") == home],
+                                 [{"href": home, "hreflang": tag}] * 2)
+                if tag != "en":
+                    self.assertFalse(any(a.get("href") == "https://ziontechgroup.com"
+                                         for a in page.find("a")))
+                docs = "https://github.com/Zion-support/zion-app-network/blob/main/"
+                doc_urls = [docs + "SPOTLIGHT-multilingual-localization-2026.md",
+                            docs + "APPS_INDEX-BATCH124-LOCALE.md"]
+                self.assertEqual([a for a in page.find("a") if a.get("href") in doc_urls],
+                                 [{"href": href, "hreflang": "en"} for href in doc_urls])
+                home_label, concept, collection, footer = {
+                    "en": ("Zion homepage", "Concept notes (English)", "Collection notes (English)", "Part of the Zion AI App Network"),
+                    "pt-BR": ("Página inicial da Zion", "Notas do conceito (em inglês)", "Notas da coleção (em inglês)", "Parte da rede de aplicativos de IA da Zion"),
+                    "es": ("Página de inicio de Zion", "Notas del concepto (en inglés)", "Notas de la colección (en inglés)", "Parte de la red de aplicaciones de IA de Zion"),
+                    "fr": ("Page d’accueil de Zion", "Notes du concept (en anglais)", "Notes de la collection (en anglais)", "Fait partie du réseau d’applications IA de Zion"),
+                    "de": ("Zion-Startseite", "Konzeptnotizen (Englisch)", "Sammlungsnotizen (Englisch)", "Teil des KI-App-Netzwerks von Zion"),
+                }[tag]
+                self.assertIn(f">← {home_label}</a>", html)
+                self.assertIn(f">{home_label}</a> · {footer}</footer>", html)
+                self.assertIn(f' href="{doc_urls[0]}" hreflang="en">{concept}</a>', html)
+                self.assertIn(f' href="{doc_urls[1]}" hreflang="en">{collection}</a>', html)
 
 
     def test_operations_diagnostics_link_locales_and_measurable_pilot_stop_rule(self):
@@ -550,6 +1243,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(expected[lang], notice)
                 self.assertNotRegex(html, r"(?i)48[- ]?(?:hours?|horas?|heures?|stunden)")
                 self.assertNotIn("40%", html)
+                institution = "https://ziontechgroup.com" if lang == "en" else f"https://ziontechgroup.com/{lang[:2]}/"
+                self.assertEqual([a for a in page.find("a") if a.get("href") == institution],
+                                 [{"href": institution, "hreflang": lang}] * 2)
+                if lang != "en":
+                    self.assertFalse(any(a.get("href") == "https://ziontechgroup.com"
+                                         for a in page.find("a")))
+                label = {
+                    "en": "Zion homepage",
+                    "pt-BR": "Página inicial da Zion",
+                    "es": "Página de inicio de Zion",
+                    "fr": "Page d’accueil de Zion",
+                    "de": "Zion-Startseite",
+                }[lang]
+                self.assertIn(f' href="{institution}" hreflang="{lang}">← {label}</a>', html)
+                self.assertIn(f' href="{institution}" hreflang="{lang}">{label}</a>', html)
 
     def test_field_voice_locales_switch_and_link_to_the_handoff_example(self):
         base = "https://ziontechgroup.com/zion-app-network/"
@@ -588,6 +1296,83 @@ class LocalizedGuideTests(unittest.TestCase):
                 discovery_links = [a["href"] for a in page.find("a") if "/discovery/" in a.get("href", "")]
                 self.assertEqual(discovery_links, ["https://ziontechgroup.com" + discovery_path])
                 self.assertNotIn("40%", report.read_text())
+                network = base if lang == "en" else base + f"home{suffix}.html"
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta alt"],
+                                 [{"class": "cta alt", "href": network, "hreflang": lang}])
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta green"],
+                                 [{"class": "cta green", "href": "https://ziontechgroup.com" + discovery_path,
+                                   "hreflang": lang}])
+                approval, delivery = {
+                    "en": ("the matching PO and separate Zion operational release", "does not submit it or guarantee email delivery"),
+                    "pt-BR": ("o PO correspondente e a liberação operacional separada da Zion", "não o envia nem garante a entrega por e-mail"),
+                    "es": ("el PO correspondiente y la autorización operativa independiente de Zion", "no lo envía ni garantiza la entrega por correo electrónico"),
+                    "fr": ("le PO correspondant et l’autorisation opérationnelle distincte de Zion", "ne le soumet pas et ne garantit pas la remise par e-mail"),
+                    "de": ("die passende Bestellnummer (PO) und die separate operative Freigabe von Zion", "sendet ihn nicht ab und garantiert keine E-Mail-Zustellung"),
+                }[lang]
+                self.assertIn(approval, html)
+                self.assertIn(delivery, html)
+                self.assertNotIn("commercial@ziontechgroup.com", html)
+                self.assertFalse(page.find("form"))
+
+    def test_marketing_campaign_discovery_opens_the_same_language_questionnaire(self):
+        for code in ("en", "pt", "es", "fr", "de"):
+            with self.subTest(locale=code):
+                lang = "pt-BR" if code == "pt" else code
+                suffix = "" if code == "en" else "-" + code
+                source = (ROOT / f"app-network-ai-marketing-campaign-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html"), [{"lang": lang}])
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta green"],
+                                 [{"class": "cta green", "href": discovery, "hreflang": lang}])
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta alt"],
+                                 [{"class": "cta alt", "href": f"/zion-app-network/directory-{code}.html#more-guides",
+                                   "hreflang": lang}])
+                self.assertTrue(any("data-campaign-concept" in p for p in page.find("p")))
+                self.assertFalse(page.find("form"))
+
+    def test_power_nameplate_evidence_links_to_the_local_part_quote_example(self):
+        for suffix, lang in (("", "en"), ("-pt-br", "pt-BR"), ("-es", "es"), ("-fr", "fr"), ("-de", "de")):
+            with self.subTest(locale=lang):
+                source = (ROOT / f"power-service-readiness{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html"), [{"lang": lang}])
+                self.assertIn({"id": "nameplate-evidence", "tabindex": "-1"}, page.find("h3"))
+                section = source.split('id="nameplate-evidence"', 1)[1].split("</section>", 1)[0]
+                target_name = f"field-quote-readiness-2026{suffix}.html"
+                link = {"data-nameplate-quote-example": None,
+                        "href": f"/zion-app-network/{target_name}#quote-part-identification-example",
+                        "hreflang": lang}
+                self.assertEqual([a for a in Page(section).find("a") if "data-nameplate-quote-example" in a], [link])
+                self.assertEqual([a for a in page.find("a") if "data-nameplate-quote-example" in a], [link])
+                evidence_name = f"field-documentation-readiness{suffix}.html"
+                photo = {"data-nameplate-photo-restriction": None,
+                         "href": f"/zion-app-network/{evidence_name}#photo-restriction",
+                         "hreflang": lang}
+                self.assertEqual(Page(section).find("a"), [link, photo])
+                self.assertEqual([a for a in page.find("a") if "data-nameplate-photo-restriction" in a], [photo])
+                evidence = Page((ROOT / evidence_name).read_text(encoding="utf-8"))
+                self.assertEqual(evidence.find("html"), [{"lang": lang}])
+                self.assertEqual([a.get("tabindex") for a in evidence.find("section")
+                                  if a.get("id") == "photo-restriction"], ["-1"])
+                self.assertFalse(evidence.find("form"))
+                target = Page((ROOT / target_name).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html"), [{"lang": lang}])
+                self.assertEqual([a.get("tabindex") for a in target.find("section")
+                                  if a.get("id") == "quote-part-identification-example"], ["-1"])
+                quote_example = (ROOT / target_name).read_text(encoding="utf-8").split(
+                    'id="quote-part-identification-example"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(Page(quote_example).find("a"), [{
+                    "data-part-identification-next": None,
+                    "href": f"storage-maintenance-briefing-2026{suffix}.html#spare-readiness",
+                    "hreflang": lang,
+                }, {
+                    "data-part-identification-power": None,
+                    "href": f"/zion-app-network/power-service-readiness{suffix}.html#nameplate-evidence",
+                    "hreflang": lang,
+                }])
+                self.assertFalse(page.find("form"))
+                self.assertFalse(page.find("script"))
 
     def test_governance_showcases_bind_language_navigation_and_canonical_to_real_files(self):
         import gen_html
@@ -640,11 +1425,38 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(source.count(expected), 1)
                 calculator_file = f'app-network-batch73-oct03{showcase_suffix}.html'
                 calculator_href = f'/zion-app-network/{calculator_file}#calculator'
-                self.assertEqual(Page(cards[0]).find('a')[-2:], [
+                equipment_file = f'equipment-lifecycle-decision-guide-2026{guide_suffix}.html'
+                purchase_href = f'/zion-app-network/{equipment_file}#equipment-purchase-lot'
+                self.assertEqual(Page(cards[0]).find('a')[-3:], [
                     {'href': expected, 'hreflang': lang},
                     {'href': calculator_href, 'hreflang': lang, 'data-usable-stock-calculator': None},
+                    {'href': purchase_href, 'hreflang': lang, 'data-stock-purchase-lot': None},
                 ])
                 self.assertEqual(source.count(calculator_href), 1)
+                self.assertEqual(source.count(purchase_href), 1)
+                purchase_conditions = {
+                    "en": "Supplier-advertised stock and confirmed future deliveries are not usable stock on site. Verify the matching quantity and expected arrival separately; do not purchase or dispatch without written client acceptance, the matching purchase order and Zion’s separate operational release.",
+                    "pt-BR": "Estoque anunciado pelo fornecedor e entregas futuras confirmadas não são estoque utilizável no local. Confira separadamente a quantidade compatível e a previsão de chegada; não compre nem mobilize sem o aceite escrito do cliente, a ordem de compra correspondente e a liberação operacional separada da Zion.",
+                    "es": "Las existencias anunciadas por el proveedor y las entregas futuras confirmadas no son inventario utilizable en el sitio. Comprueba por separado la cantidad compatible y la llegada prevista; no compres ni movilices sin la aceptación escrita del cliente, la orden de compra correspondiente y la autorización operativa independiente de Zion.",
+                    "fr": "Le stock annoncé par le fournisseur et les livraisons futures confirmées ne constituent pas du stock utilisable sur site. Vérifiez séparément la quantité compatible et la date d’arrivée prévue ; ne procédez à aucun achat ni déplacement sans l’accord écrit du client, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion.",
+                    "de": "Vom Lieferanten angegebener Bestand und bestätigte künftige Lieferungen sind kein einsatzbereiter Bestand vor Ort. Prüfen Sie die passende Stückzahl und die voraussichtliche Ankunft getrennt; bestellen Sie nichts und entsenden Sie niemanden ohne schriftliche Kundenfreigabe, passende Bestellung und gesonderte operative Freigabe von Zion.",
+                }
+                purchase_labels = {
+                    "en": "Review the fictional partial-batch confirmation",
+                    "pt-BR": "Veja a confirmação parcial de um lote fictício",
+                    "es": "Consulta la confirmación parcial de un lote ficticio",
+                    "fr": "Voir la confirmation partielle d’un lot fictif",
+                    "de": "Die fiktive Teilbestätigung einer Charge ansehen",
+                }
+                self.assertIn(f'<p>{purchase_conditions[lang]} <a href="{purchase_href}" '
+                              f'hreflang="{lang}" data-stock-purchase-lot>{purchase_labels[lang]}</a>.</p>',
+                              cards[0])
+                equipment = Page((ROOT / equipment_file).read_text(encoding='utf-8'))
+                self.assertEqual(equipment.find('html')[0]['lang'], lang)
+                self.assertEqual([attrs for attrs in equipment.find('section')
+                                  if attrs.get('id') == 'equipment-purchase-lot'],
+                                 [{'class': 'panel', 'id': 'equipment-purchase-lot', 'tabindex': '-1',
+                                   'aria-labelledby': 'equipment-purchase-lot-title'}])
                 calculator = Page((ROOT / calculator_file).read_text(encoding='utf-8'))
                 self.assertEqual(calculator.find('html')[0]['lang'], lang)
                 self.assertEqual([a.get('tabindex') for a in calculator.find('section')
@@ -661,6 +1473,486 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [{'href': f'/zion-app-network/{showcase}#stock-availability-card',
                                    'hreflang': lang, 'data-guide-section-return': None}])
                 self.assertEqual(output, (ROOT / guide_file).read_text())
+
+    def test_agent_marketplace_conversion_links_keep_the_visitor_language(self):
+        import ast
+
+        generator = ast.parse((ROOT / "gen_mp.py").read_text(encoding="utf-8"))
+        # Historical generator writes files at import; evaluate only its pure definitions.
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_mp.py", "exec"), namespace)
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-agent-marketplace-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                expected = [
+                    {"class": "cta green", "href": discovery, "hreflang": lang},
+                    {"class": "cta alt", "href": hub, "hreflang": lang},
+                ]
+                for html in (source, namespace["assemble"](code)):
+                    panel = Page(html.split('<div class="disc">', 1)[1].split("</div>", 1)[0])
+                    self.assertEqual(panel.find("a"), expected)
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+
+    def test_ai_sdr_multi_agent_conversion_links_keep_the_visitor_language(self):
+        import ast
+
+        generator = ast.parse((ROOT / "gen_sdr.py").read_text(encoding="utf-8"))
+        # Historical generator writes files at import; evaluate only its pure definitions.
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_sdr.py", "exec"), namespace)
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-ai-sdr-multi-agent-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                expected = [
+                    {"class": "cta green", "href": discovery, "hreflang": lang},
+                    {"class": "cta alt", "href": hub, "hreflang": lang},
+                ]
+                for html in (source, namespace["assemble"](code)):
+                    panel = Page(html.split('<div class="disc">', 1)[1].split("</div>", 1)[0])
+                    self.assertEqual(panel.find("a"), expected)
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+
+    def test_content_intelligence_geo_agent_conversion_links_keep_the_visitor_language(self):
+        import ast
+
+        generator = ast.parse((ROOT / "gen_geoagent.py").read_text(encoding="utf-8"))
+        # Historical generator writes files at import; evaluate only its pure definitions.
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_geoagent.py", "exec"), namespace)
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-content-intelligence-geo-agent-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                expected = [
+                    {"class": "cta green", "href": discovery, "hreflang": lang},
+                    {"class": "cta alt", "href": hub, "hreflang": lang},
+                ]
+                for html in (source, namespace["assemble"](code)):
+                    panel = Page(html.split('<div class="disc">', 1)[1].split("</div>", 1)[0])
+                    self.assertEqual(panel.find("a"), expected)
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+
+    def test_content_intelligence_geo_agent_manual_guide_has_no_unverified_app_links(self):
+        import ast
+        from html import unescape
+
+        generator = ast.parse((ROOT / "gen_geoagent.py").read_text(encoding="utf-8"))
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_geoagent.py", "exec"), namespace)
+        expected = [
+            ("en", "Concept only — app availability not verified", "Use this guide to plan a manual review of content and AI-answer visibility. Free Discovery offers up to four suggested resources and lets you request an email summary; delivery, a GEO playbook, and citations or rankings in third-party AI answers are not guaranteed.", "Plan a manual evidence-based review of published content, AI-answer mentions and briefs for human review. App availability is not verified."),
+            ("pt", "Apenas conceito — disponibilidade do app não verificada", "Use este guia para planejar uma revisão manual do conteúdo e da visibilidade nas respostas de IA. O Discovery gratuito oferece até quatro recursos sugeridos e permite solicitar um resumo por e-mail; a entrega, um plano GEO e citações ou posições em respostas de IA de terceiros não são garantidos.", "Planeje uma revisão manual, baseada em evidências, de conteúdo publicado, menções em respostas de IA e briefings para revisão humana. A disponibilidade do app não foi verificada."),
+            ("es", "Solo concepto — disponibilidad de la aplicación sin verificar", "Use esta guía para planificar una revisión manual del contenido y de la visibilidad en respuestas de IA. El Discovery gratuito ofrece hasta cuatro recursos sugeridos y permite solicitar un resumen por correo; no garantiza la entrega, un plan GEO ni citas o posiciones en respuestas de IA de terceros.", "Planifique una revisión manual basada en evidencias del contenido publicado, las menciones en respuestas de IA y las propuestas para revisión humana. La disponibilidad de la aplicación no está verificada."),
+            ("fr", "Concept uniquement — disponibilité de l’application non vérifiée", "Utilisez ce guide pour planifier une analyse manuelle du contenu et de sa visibilité dans les réponses de l’IA. Le Discovery gratuit propose jusqu’à quatre ressources et permet de demander un récapitulatif par courriel ; ni sa réception, ni un plan GEO, ni les citations ou classements dans les réponses d’IA tierces ne sont garantis.", "Planifiez une analyse manuelle fondée sur des preuves du contenu publié, des mentions dans les réponses de l’IA et des propositions à faire relire. La disponibilité de l’application n’est pas vérifiée."),
+            ("de", "Nur Konzept – App-Verfügbarkeit nicht bestätigt", "Nutzen Sie diesen Leitfaden zur Planung einer manuellen Prüfung von Inhalten und ihrer Sichtbarkeit in KI-Antworten. Das kostenlose Discovery bietet bis zu vier vorgeschlagene Ressourcen und ermöglicht die Anforderung einer Zusammenfassung per E-Mail. Die Zustellung, ein GEO-Plan sowie Zitate oder Platzierungen in KI-Antworten Dritter sind nicht garantiert.", "Planen Sie eine manuelle, beleggestützte Prüfung veröffentlichter Inhalte, Erwähnungen in KI-Antworten und Briefings zur menschlichen Prüfung. Die App-Verfügbarkeit ist nicht bestätigt."),
+        ]
+        for code, status, discovery, pitch in expected:
+            with self.subTest(locale=code):
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-content-intelligence-geo-agent-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                generated = namespace["assemble"](code)
+                lang = "pt-BR" if code == "pt" else code
+                for html in (source, generated):
+                    nav = Page(re.search(r'<nav class="langbar"[^>]*>.*?</nav>', html, re.S).group())
+                    links = nav.find("a")
+                    self.assertEqual(len(links), 5)
+                    active = [a for a in links if "active" in a.get("class", "").split()]
+                    self.assertEqual(len(active), 1)
+                    self.assertEqual(active[0]["href"].rsplit("/", 1)[-1], name)
+                    if html is source:
+                        self.assertEqual(active[0]["href"], "https://ziontechgroup.com/zion-app-network/" + name)
+                        self.assertEqual(active[0].get("lang"), lang)
+                        self.assertEqual(active[0].get("hreflang"), lang)
+                        self.assertEqual(active[0].get("aria-current"), "page")
+                for html in (source, generated):
+                    self.assertNotIn("https://ziontechgroup.com/content-intelligence-geo-agent/", html)
+                    self.assertNotIn("https://github.com/Zion-support/zion-content-intelligence-geo-agent", html)
+                    cards = re.findall(r'<div class="card">(.*?)</div>', html, re.S)
+                    self.assertEqual(len(cards), 6)
+                    for card in cards:
+                        self.assertEqual(Page(card).find("a"), [])
+                        self.assertEqual(Page(card).find("span"), [{"class": "app-availability"}])
+                        self.assertEqual(unescape(re.search(r'<span class="app-availability">(.*?)</span>', card).group(1)), status)
+                    panel = html.split('<div class="disc">', 1)[1].split('</div>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', panel).group(1)), discovery)
+                    header = html.split('<header>', 1)[1].split('</header>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', header).group(1)), pitch)
+                # The generator and tracked guide must agree on all six manual cards.
+                self.assertEqual(re.findall(r'<div class="card">(.*?)</div>', source, re.S),
+                                 re.findall(r'<div class="card">(.*?)</div>', generated, re.S))
+
+    def test_geo_agent_historical_documentation_distinguishes_concept_from_deployment(self):
+        from html import unescape
+
+        docs = ("SPOTLIGHT-content-intelligence-geo-agent-2026.md",
+                "APPS_INDEX-BATCH126-GEOAGENT.md",
+                "app-network-content-intelligence-geo-agent-2026.md")
+        for doc in docs:
+            with self.subTest(document=doc):
+                text = (ROOT / doc).read_text(encoding="utf-8")
+                self.assertIn("Five-language guide published.", text)
+                self.assertIn("have not been verified as available", text)
+                self.assertIn("does not establish a deployed scanner, monitor, automation or integration", text)
+                self.assertNotIn("https://ziontechgroup.com/content-intelligence-geo-agent/", text)
+                self.assertNotIn("40% markup", text)
+                self.assertNotIn("get cited in AI answers", text)
+        expected = [
+            ("en", "A manual guide to reviewing content and AI-answer visibility. App availability is not verified.", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt", "Guia manual para revisar conteúdo e visibilidade nas respostas de IA. Disponibilidade do app não verificada.", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Guía manual para revisar contenido y visibilidad en respuestas de IA. Disponibilidad de la aplicación sin verificar.", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Guide manuel pour examiner le contenu et sa visibilité dans les réponses de l’IA. Disponibilité de l’application non vérifiée.", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Manueller Leitfaden zur Prüfung von Inhalten und Sichtbarkeit in KI-Antworten. App-Verfügbarkeit nicht bestätigt.", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ]
+        for code, description, notes, rollup in expected:
+            with self.subTest(locale=code):
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / f"app-network-content-intelligence-geo-agent-2026{suffix}.html").read_text(encoding="utf-8")
+                self.assertIn(description, unescape(source))
+                self.assertIn(f'/{docs[0]}">{notes}</a>', source)
+                self.assertIn(f'/{docs[1]}">{rollup}</a>', source)
+
+    def test_geotopics_manual_guide_has_no_unverified_app_links(self):
+        import ast
+        from html import unescape
+
+        generator = ast.parse((ROOT / "gen_geo.py").read_text(encoding="utf-8"))
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_geo.py", "exec"), namespace)
+        expected = [
+            ("en", "Concept only — app availability not verified", "GEO Topic Clusters — Manual Planning Guide", "A manual guide to organizing GEO topics and reviewing content evidence. App availability is not verified.", "Plan topic clusters, direct answers and evidence-based comparisons for human review. App availability is not verified.", "Free Discovery offers up to four suggested resources and lets you request an email summary. Delivery, a GEO audit or report, and citations or rankings in third-party AI answers are not guaranteed.", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt", "Apenas conceito — disponibilidade do app não verificada", "Clusters de tópicos GEO — Guia de planejamento manual", "Guia manual para organizar tópicos GEO e revisar evidências de conteúdo. Disponibilidade do app não verificada.", "Planeje clusters de tópicos, respostas diretas e comparações baseadas em evidências para revisão humana. A disponibilidade do app não foi verificada.", "O Discovery gratuito oferece até quatro recursos sugeridos e permite solicitar um resumo por e-mail. A entrega, uma auditoria ou relatório GEO e citações ou posições em respostas de IA de terceiros não são garantidos.", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Solo concepto — disponibilidad de la aplicación sin verificar", "Clústeres de temas GEO — Guía de planificación manual", "Guía manual para organizar temas GEO y revisar evidencias de contenido. Disponibilidad de la aplicación sin verificar.", "Planifique clústeres de temas, respuestas directas y comparaciones basadas en evidencias para revisión humana. La disponibilidad de la aplicación no está verificada.", "El Discovery gratuito ofrece hasta cuatro recursos sugeridos y permite solicitar un resumen por correo. No se garantizan la entrega, una auditoría o informe GEO ni citas o posiciones en respuestas de IA de terceros.", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Concept uniquement — disponibilité de l’application non vérifiée", "Groupes thématiques GEO — Guide de planification manuelle", "Guide manuel pour organiser les sujets GEO et examiner les preuves relatives au contenu. Disponibilité de l’application non vérifiée.", "Planifiez des groupes thématiques, des réponses directes et des comparaisons fondées sur des preuves, à faire relire. La disponibilité de l’application n’est pas vérifiée.", "Le Discovery gratuit propose jusqu’à quatre ressources et permet de demander un récapitulatif par courriel. Ni sa réception, ni un audit ou rapport GEO, ni les citations ou classements dans les réponses d’IA tierces ne sont garantis.", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Nur Konzept – App-Verfügbarkeit nicht bestätigt", "GEO-Themencluster — Leitfaden zur manuellen Planung", "Manueller Leitfaden zur Gliederung von GEO-Themen und Prüfung von Inhaltsbelegen. App-Verfügbarkeit nicht bestätigt.", "Planen Sie Themencluster, direkte Antworten und beleggestützte Vergleiche zur menschlichen Prüfung. Die App-Verfügbarkeit ist nicht bestätigt.", "Das kostenlose Discovery bietet bis zu vier vorgeschlagene Ressourcen und ermöglicht die Anforderung einer Zusammenfassung per E-Mail. Die Zustellung, ein GEO-Audit oder -Bericht sowie Zitate oder Platzierungen in KI-Antworten Dritter sind nicht garantiert.", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ]
+        for code, status, title, description, pitch, discovery, notes, rollup in expected:
+            with self.subTest(locale=code):
+                lang = "pt-BR" if code == "pt" else code
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-geotopics-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                generated = namespace["assemble"](code)
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                canonical = "https://ziontechgroup.com/zion-app-network/" + name
+                self.assertEqual([a["href"] for a in Page(source).find("link") if a.get("rel") == "canonical"], [canonical])
+                discovery_href = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                for html in (source, generated):
+                    nav = Page(re.search(r'<nav class="langbar"[^>]*>.*?</nav>', html, re.S).group())
+                    links = nav.find("a")
+                    self.assertEqual(len(links), 5)
+                    active = [a for a in links if "active" in a.get("class", "").split()]
+                    self.assertEqual(len(active), 1)
+                    self.assertEqual(active[0]["href"].rsplit("/", 1)[-1], name)
+                    if html is source:
+                        self.assertEqual(active[0]["href"], canonical)
+                        self.assertEqual(active[0].get("lang"), lang)
+                        self.assertEqual(active[0].get("hreflang"), lang)
+                        self.assertEqual(active[0].get("aria-current"), "page")
+                    self.assertNotIn("https://ziontechgroup.com/geo-topics/", html)
+                    self.assertNotIn("https://github.com/Zion-support/zion-geo-topics", html)
+                    self.assertEqual(unescape(re.search(r'<title>(.*?)</title>', html).group(1)),
+                                     title + " — Zion Tech Group")
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("name") == "description"],
+                                     [f"[{description}] — Zion Tech Group · Part of the Zion AI App Network"])
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("property") == "og:description"],
+                                     [f"[{description}]"])
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("property") == "og:title"],
+                                     [f"[{title} — Zion Tech Group]"])
+                    header = html.split('<header>', 1)[1].split('</header>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<h1>(.*?)</h1>', header).group(1)), "🌐 " + title)
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', header).group(1)), pitch)
+                    cards = re.findall(r'<div class="card">(.*?)</div>', html, re.S)
+                    self.assertEqual(len(cards), 6)
+                    for card in cards:
+                        self.assertEqual(Page(card).find("a"), [])
+                        self.assertEqual(Page(card).find("span"), [{"class": "app-availability"}])
+                        self.assertEqual(unescape(re.search(r'<span class="app-availability">(.*?)</span>', card).group(1)), status)
+                    panel = html.split('<div class="disc">', 1)[1].split('</div>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', panel).group(1)), discovery)
+                    self.assertEqual(Page(panel).find("a"), [
+                        {"class": "cta green", "href": discovery_href, "hreflang": lang},
+                        {"class": "cta alt", "href": hub, "hreflang": lang},
+                    ])
+                    self.assertIn(f'/SPOTLIGHT-geotopics-2026.md">{notes}</a>', html)
+                    self.assertIn(f'/APPS_INDEX-BATCH120-GEO.md">{rollup}</a>', html)
+                self.assertEqual(re.findall(r'<div class="card">(.*?)</div>', source, re.S),
+                                 re.findall(r'<div class="card">(.*?)</div>', generated, re.S))
+
+    def test_geotopics_historical_documentation_distinguishes_concept_from_deployment(self):
+        docs = ("SPOTLIGHT-geotopics-2026.md",
+                "APPS_INDEX-BATCH120-GEO.md",
+                "app-network-geotopics-2026.md")
+        for doc in docs:
+            with self.subTest(document=doc):
+                text = (ROOT / doc).read_text(encoding="utf-8")
+                self.assertIn("Five-language guide published.", text)
+                self.assertIn("have not been verified as available", text)
+                self.assertIn("does not establish a deployed audit tool, scanner, automation or integration", text)
+                self.assertNotIn("https://ziontechgroup.com/geo-topics/", text)
+                self.assertNotIn("https://github.com/Zion-support/zion-geo-topics", text)
+                self.assertNotIn("40% markup", text)
+                self.assertIn("Acceptance of a request is not proof of delivery.", text)
+                self.assertIn("A GEO audit or report, citations and rankings are not guaranteed.", text)
+                self.assertIn("formal written acceptance, matching PO and separate Zion operational release", text)
+        spec = (ROOT / docs[-1]).read_text(encoding="utf-8")
+        for suffix in ("", "-pt", "-es", "-fr", "-de"):
+            self.assertIn(f"https://ziontechgroup.com/zion-app-network/app-network-geotopics-2026{suffix}.html", spec)
+
+    def test_vertical_trust_manual_guide_has_no_unverified_app_links(self):
+        import ast
+        from html import unescape
+
+        generator = ast.parse((ROOT / "gen_trust.py").read_text(encoding="utf-8"))
+        names = {"BASE", "CANON", "L", "LANGS", "BODY", "CSS"}
+        definitions = [
+            node for node in generator.body
+            if isinstance(node, ast.FunctionDef)
+            or (isinstance(node, ast.Assign)
+                and all(isinstance(target, ast.Name) and target.id in names
+                        for target in node.targets))
+        ]
+        namespace = {}
+        exec(compile(ast.Module(body=definitions, type_ignores=[]), "gen_trust.py", "exec"), namespace)
+        expected = [
+            ("en", "Concept only — app availability not verified", "Vertical Trust — Manual Governance Planning Guide", "A manual guide to discussing governance and evidence requirements for AI projects. App availability is not verified; this is not legal advice or a compliance assessment.", "Plan questions for qualified security, privacy and legal reviewers. This guide does not assess compliance, certify a system or access real client data. App availability is not verified.", "Free Discovery offers up to four suggested resources and lets you request an email summary. Delivery, a compliance-readiness report, certification or compliance outcomes are not guaranteed. Do not submit regulated or confidential data.", "Historical concept notes (EN)", "Historical batch rollup (EN)"),
+            ("pt", "Apenas conceito — disponibilidade do app não verificada", "Vertical Trust — Guia de planejamento manual de governança", "Guia manual para discutir requisitos de governança e evidências em projetos de IA. Disponibilidade do app não verificada; não é assessoria jurídica nem avaliação de conformidade.", "Planeje perguntas para profissionais qualificados de segurança, privacidade e direito. Este guia não avalia conformidade, certifica sistemas nem acessa dados reais de clientes. A disponibilidade do app não foi verificada.", "O Discovery gratuito oferece até quatro recursos sugeridos e permite solicitar um resumo por e-mail. A entrega, um relatório de preparação para conformidade, certificações ou resultados de conformidade não são garantidos. Não envie dados regulados ou confidenciais.", "Notas históricas do conceito (EN)", "Resumo histórico do lote (EN)"),
+            ("es", "Solo concepto — disponibilidad de la aplicación sin verificar", "Vertical Trust — Guía de planificación manual de gobernanza", "Guía manual para discutir requisitos de gobernanza y evidencias en proyectos de IA. Disponibilidad de la aplicación sin verificar; no es asesoramiento jurídico ni evaluación de cumplimiento.", "Planifique preguntas para profesionales cualificados de seguridad, privacidad y derecho. Esta guía no evalúa el cumplimiento, certifica sistemas ni accede a datos reales de clientes. La disponibilidad de la aplicación no está verificada.", "El Discovery gratuito ofrece hasta cuatro recursos sugeridos y permite solicitar un resumen por correo. No se garantizan la entrega, un informe de preparación para el cumplimiento, una certificación ni los resultados de cumplimiento. No envíe datos regulados o confidenciales.", "Notas históricas del concepto (EN)", "Resumen histórico del lote (EN)"),
+            ("fr", "Concept uniquement — disponibilité de l’application non vérifiée", "Vertical Trust — Guide de planification manuelle de la gouvernance", "Guide manuel pour examiner les exigences de gouvernance et les preuves relatives aux projets d’IA. Disponibilité de l’application non vérifiée ; ni conseil juridique ni évaluation de conformité.", "Préparez des questions à adresser aux professionnels qualifiés en sécurité, protection des données et droit. Ce guide n’évalue pas la conformité, ne certifie aucun système et n’accède pas aux données réelles des clients. La disponibilité de l’application n’est pas vérifiée.", "Le Discovery gratuit propose jusqu’à quatre ressources et permet de demander un récapitulatif par courriel. Ni sa réception, ni un rapport de préparation à la conformité, ni une certification ou un résultat de conformité ne sont garantis. Ne transmettez pas de données réglementées ou confidentielles.", "Notes historiques du concept (EN)", "Récapitulatif historique du lot (EN)"),
+            ("de", "Nur Konzept – App-Verfügbarkeit nicht bestätigt", "Vertical Trust — Leitfaden zur manuellen Governance-Planung", "Manueller Leitfaden zur Erörterung von Governance- und Nachweisanforderungen bei KI-Projekten. App-Verfügbarkeit nicht bestätigt; keine Rechtsberatung oder Konformitätsprüfung.", "Planen Sie Fragen an qualifizierte Fachleute für Sicherheit, Datenschutz und Recht. Dieser Leitfaden prüft keine Konformität, zertifiziert keine Systeme und greift nicht auf reale Kundendaten zu. Die App-Verfügbarkeit ist nicht bestätigt.", "Das kostenlose Discovery bietet bis zu vier vorgeschlagene Ressourcen und ermöglicht die Anforderung einer Zusammenfassung per E-Mail. Die Zustellung, ein Bericht zur Konformitätsbereitschaft, eine Zertifizierung oder Konformitätsergebnisse sind nicht garantiert. Übermitteln Sie keine regulierten oder vertraulichen Daten.", "Historische Konzeptnotizen (EN)", "Historische Chargenübersicht (EN)"),
+        ]
+        for code, status, title, description, pitch, discovery, notes, rollup in expected:
+            with self.subTest(locale=code):
+                lang = "pt-BR" if code == "pt" else code
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-vertical-trust-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                generated = namespace["assemble"](code)
+                self.assertEqual(generated, source, "Generator must reproduce the tracked locale exactly")
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                canonical = "https://ziontechgroup.com/zion-app-network/" + name
+                self.assertEqual([a["href"] for a in Page(source).find("link") if a.get("rel") == "canonical"], [canonical])
+                discovery_href = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                for html in (source, generated):
+                    nav = Page(re.search(r'<nav class="langbar"[^>]*>.*?</nav>', html, re.S).group())
+                    links = nav.find("a")
+                    self.assertEqual(len(links), 5)
+                    active = [a for a in links if "active" in a.get("class", "").split()]
+                    self.assertEqual(len(active), 1)
+                    self.assertEqual(active[0]["href"].rsplit("/", 1)[-1], name)
+                    if html is source:
+                        self.assertEqual(active[0]["href"], canonical)
+                        self.assertEqual(active[0].get("lang"), lang)
+                        self.assertEqual(active[0].get("hreflang"), lang)
+                        self.assertEqual(active[0].get("aria-current"), "page")
+                    self.assertNotIn("https://ziontechgroup.com/vertical-trust/", html)
+                    self.assertNotIn("https://github.com/Zion-support/zion-vertical-trust", html)
+                    self.assertEqual(unescape(re.search(r'<title>(.*?)</title>', html).group(1)),
+                                     title + " — Zion Tech Group")
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("name") == "description"],
+                                     [f"[{description}] — Zion Tech Group · Part of the Zion AI App Network"])
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("property") == "og:description"],
+                                     [f"[{description}]"])
+                    self.assertEqual([m["content"] for m in Page(html).find("meta") if m.get("property") == "og:title"],
+                                     [f"[{title} — Zion Tech Group]"])
+                    header = html.split('<header>', 1)[1].split('</header>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<h1>(.*?)</h1>', header).group(1)), "🛡️ " + title)
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', header).group(1)), pitch)
+                    cards = re.findall(r'<div class="card">(.*?)</div>', html, re.S)
+                    self.assertEqual(len(cards), 6)
+                    for card in cards:
+                        self.assertEqual(Page(card).find("a"), [])
+                        self.assertEqual(Page(card).find("span"), [{"class": "app-availability"}])
+                        self.assertEqual(unescape(re.search(r'<span class="app-availability">(.*?)</span>', card).group(1)), status)
+                    panel = html.split('<div class="disc">', 1)[1].split('</div>', 1)[0]
+                    self.assertEqual(unescape(re.search(r'<p>(.*?)</p>', panel).group(1)), discovery)
+                    self.assertEqual(Page(panel).find("a"), [
+                        {"class": "cta green", "href": discovery_href, "hreflang": lang},
+                        {"class": "cta alt", "href": hub, "hreflang": lang},
+                    ])
+                    self.assertIn(f'/SPOTLIGHT-vertical-trust-2026.md">{notes}</a>', html)
+                    self.assertIn(f'/APPS_INDEX-BATCH122-TRUST.md">{rollup}</a>', html)
+                self.assertEqual(re.findall(r'<div class="card">(.*?)</div>', source, re.S),
+                                 re.findall(r'<div class="card">(.*?)</div>', generated, re.S))
+
+    def test_vertical_trust_historical_documentation_distinguishes_concept_from_deployment(self):
+        docs = ("SPOTLIGHT-vertical-trust-2026.md",
+                "APPS_INDEX-BATCH122-TRUST.md",
+                "app-network-vertical-trust-2026.md")
+        for doc in docs:
+            with self.subTest(document=doc):
+                text = (ROOT / doc).read_text(encoding="utf-8")
+                self.assertIn("Five-language guide published.", text)
+                self.assertIn("have not been verified as available", text)
+                self.assertIn("does not establish deployed controls, audit logging, certification, compliance or automated integration", text)
+                self.assertNotIn("https://ziontechgroup.com/vertical-trust/", text)
+                self.assertNotIn("https://github.com/Zion-support/zion-vertical-trust", text)
+                self.assertNotIn("40% markup", text)
+                self.assertNotIn("45%", text)
+                self.assertNotIn("70%", text)
+                self.assertIn("not legal advice or a compliance assessment", text)
+                self.assertIn("Do not submit regulated or confidential data.", text)
+                self.assertIn("Acceptance of a request is not proof of delivery.", text)
+                self.assertIn("A compliance-readiness report, certification or compliance outcome is not guaranteed.", text)
+                self.assertIn("formal written acceptance, matching PO and separate Zion operational release", text)
+        spec = (ROOT / docs[-1]).read_text(encoding="utf-8")
+        for suffix in ("", "-pt", "-es", "-fr", "-de"):
+            self.assertIn(f"https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026{suffix}.html", spec)
+
+    def test_batch98_discovery_panel_keeps_the_visitor_language(self):
+        base = "https://ziontechgroup.com/zion-app-network/"
+        claims = {
+            "en": "Delivery is not guaranteed; a suggested resource is not proof of deployment.",
+            "pt-BR": "A entrega não é garantida; um recurso sugerido não comprova a implantação.",
+            "es": "La entrega no está garantizada; un recurso sugerido no demuestra que esté desplegado.",
+            "fr": "La livraison n’est pas garantie ; une ressource suggérée ne prouve pas son déploiement.",
+            "de": "Die Zustellung ist nicht garantiert; ein Ressourcenvorschlag belegt keine Bereitstellung.",
+        }
+        apps = ("athlete-performance-analyzer", "injury-risk-predictor", "match-day-ops-planner",
+                "fan-engagement-ai", "ticket-dynamic-pricing", "venue-demand-forecaster",
+                "team-performance-analytics", "sports-video-highlights")
+        for lang in claims:
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                source = (ROOT / f"app-network-batch98-oct06{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                panel = source.split('<div class="disc">', 1)[1].split("</div>", 1)[0]
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home = base + ("" if code == "en" else f"home-{code}.html")
+                self.assertEqual(Page(panel).find("a"), [
+                    {"class": "cta", "href": discovery, "hreflang": lang},
+                    {"class": "cta", "href": home, "hreflang": lang, "style": "background:#0f172a"},
+                ])
+                self.assertIn(claims[lang], panel)
+                self.assertNotIn("800+", panel)
+                self.assertNotIn("mailto:", panel)
+                grid = source.split('<div class="grid">', 1)[1].split('<div class="disc">', 1)[0]
+                self.assertEqual([a["href"] for a in Page(grid).find("a")], [
+                    href for app in apps for href in (
+                        f"https://ziontechgroup.com/{app}/",
+                        f"https://github.com/Zion-support/{app}",
+                    )
+                ])
+
+    def test_batch98_footer_returns_to_the_local_planning_directory(self):
+        labels = {
+            "en": "More planning guides",
+            "pt-BR": "Mais guias de planejamento",
+            "es": "Más guías de planificación",
+            "fr": "Autres guides de planification",
+            "de": "Weitere Planungsleitfäden",
+        }
+        data = json.loads((ROOT / "_data/more_guides.json").read_text(encoding="utf-8"))
+        for lang, label in labels.items():
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-batch98-oct06{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertEqual(Page(source).find("html")[0]["lang"], lang)
+                footer = source.split('<p style="margin-top:24px">', 1)[1].split("</p>", 1)[0]
+                directory = f"https://ziontechgroup.com/zion-app-network/directory-{code}.html#more-guides"
+                self.assertEqual(Page(footer).find("a"), [
+                    {"href": "https://ziontechgroup.com"},
+                    {"href": directory, "hreflang": lang},
+                ])
+                self.assertIn(f'>{label}</a>', footer)
+                self.assertNotIn("SPOTLIGHT-2026-10-06-BATCH98.md", source)
+                self.assertEqual(len([
+                    link for group in data["groups"] for link in group["links"]
+                    if link["href"].get(code) == f"/zion-app-network/{name}"
+                ]), 1)
+
+    def test_logistics_collection_conversion_links_keep_the_visitor_language(self):
+        for lang in ("en", "pt-BR", "es", "fr", "de"):
+            with self.subTest(locale=lang):
+                code = lang[:2]
+                suffix = "" if code == "en" else f"-{code}"
+                name = f"app-network-batch99-oct08{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                discovery = "https://ziontechgroup.com" + ("/discovery/" if code == "pt" else f"/{code}/discovery/")
+                home_file = "index.html" if code == "en" else f"home-{code}.html"
+                hub = "https://ziontechgroup.com/zion-app-network/" + ("" if code == "en" else home_file)
+                panel = Page(source.split('<div class="disc">', 1)[1].split("</div>", 1)[0])
+                self.assertEqual([a for a in panel.find("a") if a.get("class") == "cta"], [
+                    {"class": "cta", "href": discovery, "hreflang": lang},
+                    {"class": "cta", "href": hub, "hreflang": lang, "style": "background:#0f172a"},
+                ])
+                self.assertEqual(Page((ROOT / home_file).read_text()).find("html"), [{"lang": lang}])
+                self.assertIn(f"lang: {lang}", (ROOT / f"directory-{code}.html").read_text().splitlines())
+                groups = json.loads((ROOT / "_data/more_guides.json").read_text())["groups"]
+                entries = [link["href"][code] for group in groups for link in group["links"]]
+                self.assertEqual(entries.count(f"/zion-app-network/{name}"), 1)
 
     def test_all_maintained_families_have_complete_distinct_translations(self):
         self.assertEqual({g['id'] for g in self.models},{'catalog-navigation','calculator-planning','green-education','infrastructure','industry-planning','govtech','legal-ops','field-service','reliability-sre','people-energy','q4-showcase','real-estate','service-request','asset-return-verification','form-builder-planning','mining-planning', 'storage-maintenance'})
@@ -735,6 +2027,52 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([h for h in target.find("h3") if h.get("id") == "acceptance-pending-example"],
                                  [{"id": "acceptance-pending-example", "tabindex": "-1"}])
                 self.assertIn('href="#client-review"', html)
+                partial_name = f"field-service-completion-pack-2026{suffix}.html"
+                partial_href = f"/zion-app-network/{partial_name}#partial-verification"
+                language = guides.UI[locale]["lang"]
+                self.assertEqual(Page(source).find("a"), [
+                    {"href": f"/zion-app-network/app-network-batch77-oct04{suffix}.html#reliability", "hreflang": language},
+                    {"href": example_href, "hreflang": language},
+                    {"href": f"/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion", "hreflang": language},
+                    {"href": acceptance_href, "hreflang": language},
+                    {"href": partial_href, "hreflang": language},
+                ])
+                partial_text = (ROOT / partial_name).read_text(encoding="utf-8")
+                partial_page = Page(partial_text)
+                self.assertEqual(partial_page.find("html")[0]["lang"], language)
+                self.assertEqual([section.get("tabindex") for section in partial_page.find("section")
+                                  if section.get("id") == "partial-verification"], ["-1"])
+                partial = partial_text.split('id="partial-verification"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([link for link in Page(partial).find("a") if "data-partial-limited-acceptance" in link], [{
+                    "href": f"storage-maintenance-briefing-2026{suffix}.html#client-review",
+                    "hreflang": language, "data-partial-limited-acceptance": None,
+                }])
+
+
+    def test_service_request_contents_focus_the_local_practice_section(self):
+        guide = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                expected = [{'href': f'/zion-app-network/practice/field-{locale}.html#batch67-sept27',
+                             'hreflang': lang}]
+                if locale == 'pt':
+                    expected.insert(0, {'href': '/pt/guias/preparar-chamado-de-campo/#modelo',
+                                        'hreflang': lang})
+                rendered = guides.render(guide, locale, self.models)
+                committed = (ROOT / guides.local_path(guide, locale)).read_text(encoding='utf-8')
+                self.assertEqual(rendered, committed)
+                page = Page(committed)
+                self.assertEqual(page.find('html')[0]['lang'], lang)
+                contents = committed.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(contents).find('a')],
+                                 ['#define-request', '#prepare-quote', '#rescheduled-installation',
+                                  '#review-handoff', '#practice'])
+                self.assertEqual([s for s in page.find('section') if s.get('id') == 'practice'],
+                                 [{'class': 'section', 'id': 'practice', 'tabindex': '-1',
+                                   'aria-labelledby': 'practice-title'}])
+                practice = committed.split('id="practice"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(practice).find('a'), expected)
 
 
     def test_service_request_handoff_keeps_revised_quote_pending(self):
@@ -758,14 +2096,33 @@ class LocalizedGuideTests(unittest.TestCase):
                                    "aria-labelledby": "review-handoff-title"}])
                 source = html.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
                 self.assertIn(guides.comparison_table(table), source)
-                self.assertEqual(len(Page(source).find("article")), 4)
+                self.assertEqual(len(Page(source).find("article")), 6)
                 href = f"{guides.ORIGIN}/zion-app-network/cases-{locale}.html#dispatch"
                 self.assertEqual([a for a in Page(source).find("a") if a["href"].endswith("#dispatch")],
                                  [{"href": href, "hreflang": guides.UI[locale]["lang"]}])
                 self.assertEqual([a["href"] for a in page.find("a")].count(href), 1)
-                self.assertEqual(model["resources"][-1]["href"], href)
-                self.assertTrue(model["resources"][-1]["linkLabel"].strip())
+                self.assertEqual(model["resources"][3]["href"], href)
+                self.assertTrue(model["resources"][3]["linkLabel"].strip())
                 self.assertIn('href="#review-handoff"', html)
+                suffix = "-pt-br" if locale == "pt" else "" if locale == "en" else f"-{locale}"
+                quote = f"field-quote-readiness-2026{suffix}.html"
+                return_href = f"/zion-app-network/{quote}#quote-fixed-and-extra"
+                self.assertEqual(model["resources"][5]["href"], return_href)
+                self.assertEqual(Page(source).find("a")[-1], {"href": return_href, "hreflang": guides.UI[locale]["lang"]})
+                self.assertEqual([a["href"] for a in Page(source).find("a")].count(return_href), 1)
+                quote_page = Page((ROOT / quote).read_text(encoding="utf-8"))
+                self.assertEqual([a.get("tabindex") for a in quote_page.find("article") if a.get("id") == "quote-fixed-and-extra"], ["-1"])
+                filename = f"field-visit-handoff-2026{suffix}.html"
+                destination = f"/zion-app-network/{filename}#scope-change-title"
+                self.assertEqual(model["followUpLink"]["href"], destination)
+                self.assertEqual(Page(source).find("a")[0], {
+                    "href": destination, "hreflang": guides.UI[locale]["lang"],
+                    "data-guide-section-follow-up": None,
+                })
+                target = Page((ROOT / filename).read_text(encoding="utf-8"))
+                self.assertEqual(target.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                self.assertEqual([h.get("tabindex") for h in target.find("h2")
+                                  if h.get("id") == "scope-change-title"], ["-1"])
 
 
     def test_release_causality_question_links_to_comparable_local_observations(self):
@@ -789,6 +2146,47 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.count('id="controlled-change" tabindex="-1"'), 1)
                 self.assertIn("CH-07", target.split('id="controlled-change"', 1)[1].split("</section>", 1)[0])
 
+
+    def test_service_request_separates_po_site_mismatch_from_written_release(self):
+        guide = next(model for model in self.models if model["id"] == "service-request")
+        cases = {
+            "en": ("If the provisional hold expired, check what to reconfirm", "Site A", "Site B", "matching PO"),
+            "pt": ("Se a reserva provisória venceu, veja o que precisa reconfirmar", "Local A", "Local B", "PO correspondente"),
+            "es": ("Si venció la reserva provisional, revise qué debe reconfirmar", "Sitio A", "Sitio B", "orden correspondiente"),
+            "fr": ("Si la réservation provisoire a expiré, vérifiez les points à reconfirmer", "site A", "site B", "bon correspondant"),
+            "de": ("Wenn die vorläufige Reservierung abgelaufen ist: prüfen, was neu zu bestätigen ist", "Standort A", "Standort B", "passende Bestellung"),
+        }
+        for locale, (action_label, *terms) in cases.items():
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                lang = guides.UI[locale]["lang"]
+                review = next(s for s in guide["locales"][locale]["sections"] if s["id"] == "review-handoff")
+                card = review["resources"][4]
+                self.assertEqual(card["anchorId"], "po-site-mismatch-example")
+                self.assertEqual(card["language"], locale)
+                self.assertEqual(card["linkLabel"], action_label)
+                for term in terms:
+                    self.assertIn(term, card["description"])
+                output = guides.render(guide, locale, self.models)
+                self.assertEqual(output, (ROOT / guides.local_path(guide, locale)).read_text(encoding="utf-8"))
+                section = output.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(Page(section).find("article")[4], {
+                    "class": "card", "id": "po-site-mismatch-example", "tabindex": "-1",
+                    "aria-labelledby": "po-site-mismatch-example-title",
+                })
+                anchor = "late-po-window-example"
+                related = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                href = f"/zion-app-network/{related}#{anchor}"
+                sample = section.split('id="po-site-mismatch-example"', 1)[1].split("</article>", 1)[0]
+                self.assertIn(guides.esc(card["description"]), sample)
+                self.assertEqual(Page(sample).find("h3"), [{"id": "po-site-mismatch-example-title"}])
+                self.assertEqual(Page(sample).find("a"), [{"href": href, "hreflang": lang}])
+                self.assertIn(f'>{guides.esc(action_label)}</a>', sample)
+                self.assertFalse(Page(sample).find("form") or Page(sample).find("input"))
+                check = Page((ROOT / related).read_text(encoding="utf-8"))
+                self.assertEqual(check.find("html")[0]["lang"], lang)
+                self.assertEqual([attrs for attrs in check.find("h3") if attrs.get("id") == anchor],
+                                 [{"id": anchor, "tabindex": "-1"}])
 
     def test_field_handoff_exercise_opens_local_ownership_and_next_check(self):
         layout = (ROOT / "_layouts/practice.html").read_text(encoding="utf-8")
@@ -819,6 +2217,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = f"-{locale}"
                 guide_suffix = {"en": "", "pt": "-pt-br"}.get(locale, suffix)
                 prefix = f"/{locale}" if locale != "en" else ""
+                review = f"app-network-operations-evidence-checklist-2026{guide_suffix}.html"
+                acceptance_link = {"href": f"/zion-app-network/{review}#acceptance-pending-example",
+                                   "hreflang": lang}
                 self.assertEqual(parsed.find("a"), [
                     {"href": prefix + "/logistics-ai-suite/", "hreflang": lang},
                     {"href": f"/zion-app-network/asset-return-verification-guide{guide_suffix}.html#split-custody",
@@ -826,10 +2227,15 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-app-network/form-builder-planning-guide{guide_suffix}.html", "hreflang": lang},
                     {"href": f"/zion-app-network/field-documentation-readiness{guide_suffix}.html#pedido-titulo",
                      "hreflang": lang},
+                    acceptance_link,
                     {"href": f"/zion-app-network/practice/field{suffix}.html#batch74-oct04", "hreflang": lang},
                     {"href": f"/zion-app-network/catalog-navigation{guide_suffix}.html#resource-path-{locale}",
                      "hreflang": lang},
                 ])
+                acceptance = Page((ROOT / review).read_text(encoding="utf-8"))
+                self.assertEqual(acceptance.find("html")[0]["lang"], lang)
+                self.assertEqual([h.get("tabindex") for h in acceptance.find("h3")
+                                  if h.get("id") == "acceptance-pending-example"], ["-1"])
                 returned = Page((ROOT / f"asset-return-verification-guide{guide_suffix}.html").read_text(encoding="utf-8"))
                 self.assertEqual(returned.find("html")[0]["lang"], lang)
                 self.assertEqual([section.get("tabindex") for section in returned.find("section")
@@ -1062,6 +2468,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('BK-04', evidence)
                 self.assertIn('RT-04', evidence)
 
+    def test_sre_controlled_change_returns_to_local_storage_execution_evidence(self):
+        sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+        storage = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                html = guides.render(sre, locale, self.models)
+                self.assertEqual(html, (ROOT / guides.local_path(sre, locale)).read_text(encoding='utf-8'))
+                section = html.split('id="controlled-change"', 1)[1].split('</section>', 1)[0]
+                card = section.rsplit('<article class="card"', 1)[1].split('</article>', 1)[0]
+                self.assertEqual(Page(card).find('a'), [
+                    {'href': guides.ORIGIN + guides.route(infrastructure, locale) + '#reliability', 'hreflang': lang},
+                    {'href': guides.route(storage, locale) + '#execution-evidence', 'hreflang': lang},
+                ])
+                self.assertEqual(len(Page(section).find('a')), 9)
+                storage_html = guides.render(storage, locale, self.models)
+                self.assertEqual(storage_html.count('id="execution-evidence"'), 1)
+                evidence = storage_html.split('id="execution-evidence"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(evidence).find('a')[-1],
+                                 {'href': guides.route(sre, locale) + '#controlled-change', 'hreflang': lang})
+                self.assertEqual(Page(storage_html).find('html')[0]['lang'], lang)
+
     def test_property_maintenance_links_to_define_the_local_technical_request(self):
         property_guide = next(g for g in self.models if g['id'] == 'real-estate')
         service_request = next(g for g in self.models if g['id'] == 'service-request')
@@ -1233,6 +2662,62 @@ class LocalizedGuideTests(unittest.TestCase):
                 anchors = [s for s in target.find('section') if s.get('id') == 'scanner-incident-handoff']
                 self.assertEqual(len(anchors), 1)
                 self.assertEqual(anchors[0].get('tabindex'), '-1')
+                source = (ROOT / filename).read_text(encoding='utf-8')
+                example = source.split('id="scanner-incident-handoff"', 1)[1].split('</section>', 1)[0]
+                evidence = f'app-network-batch57-sept27{suffix}.html'
+                self.assertEqual(Page(example).find('a'), [
+                    {'data-scanner-incident-evidence': None, 'href': evidence + '#incident-evidence',
+                     'hreflang': lang},
+                    {'href': guides.route(model, locale) + '#field-resources', 'hreflang': lang,
+                     'data-scanner-field-resources-return': None},
+                ])
+                self.assertEqual([a.get('tabindex') for a in Page(html).find('section')
+                                  if a.get('id') == 'field-resources'], ['-1'])
+                evidence_page = Page((ROOT / evidence).read_text(encoding='utf-8'))
+                self.assertEqual(evidence_page.find('html')[0]['lang'], lang)
+                self.assertEqual([a.get('tabindex') for a in evidence_page.find('section')
+                                  if a.get('id') == 'incident-evidence'], ['-1'])
+                evidence_source = (ROOT / evidence).read_text(encoding='utf-8')
+                incident = evidence_source.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(incident).find('a') if a.get('href') == href],
+                                 [{'href': href, 'hreflang': lang}])
+
+    def test_fictional_pos_dual_barcode_quantity_example_keeps_evidence_separate(self):
+        locales = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
+        for lang, suffix in locales.items():
+            with self.subTest(locale=lang):
+                name = f"field-service-completion-pack-2026{suffix}.html"
+                source = (ROOT / name).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                self.assertEqual([tag for tag in page.find("section") if tag.get("id") == "pos-dual-barcode-test"], [
+                    {"class": "card", "id": "pos-dual-barcode-test", "tabindex": "-1",
+                     "aria-labelledby": "pos-dual-barcode-test-title"},
+                ])
+                scanner = source.split('id="scanner-incident-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(len(Page(scanner).find("a")), 2)
+                adjacent = source.split('id="scanner-incident-handoff"', 1)[1].split("</section>", 1)[1]
+                forward = adjacent.split('<section class="card" id="pos-dual-barcode-test"', 1)[0]
+                self.assertEqual(Page(forward).find("a"), [
+                    {"data-pos-dual-barcode-forward": None, "href": "#pos-dual-barcode-test", "hreflang": lang},
+                ])
+                example = source.split('id="pos-dual-barcode-test"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(Page(example).find("li"), [
+                    {"data-expected-quantity-delta": str(value)} for value in (1, 1, 1, 2)
+                ])
+                self.assertEqual(re.findall(r"<strong>\+([12])</strong>", example), ["1", "1", "1", "2"])
+                self.assertEqual(sum("data-pos-test-evidence" in tag for tag in Page(example).find("p")), 1)
+                self.assertEqual(sum("data-pos-test-boundary" in tag for tag in Page(example).find("p")), 1)
+                self.assertIn("GTIN", example)
+                self.assertIn("2027", example)
+                self.assertIn("WMS", example)
+                self.assertEqual(Page(example).find("a"), [
+                    {"href": "https://ref.gs1.org/guidelines/2d-in-retail/1.2.0/", "hreflang": "en"},
+                    {"href": "#scanner-incident-handoff", "hreflang": lang},
+                    {"href": "#report", "hreflang": lang},
+                ])
+                self.assertEqual(len([tag for tag in page.find("section") if tag.get("id") == "report"]), 1)
+                self.assertIn("#pos-dual-barcode-test:focus{outline:3px solid #fef08a;", source)
 
     def test_asset_return_records_expected_and_observed_serials_separately(self):
         guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
@@ -1261,6 +2746,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('id') for h in target.find('h2')].count('pedido-titulo'), 1)
         self.assertEqual(len(labels), len(guides.LOCALES))
+
+    def test_asset_return_unreadable_label_does_not_establish_identity(self):
+        guide = next(g for g in self.models if g['id'] == 'asset-return-verification')
+        notes = {
+            'en': "In a separate fictional return, the label is unreadable. Record the observed serial as unavailable, not the expected number from the return order. A matching model or packaging label does not establish device identity. Keep the device out of available stock until the authorized reviewer verifies device-specific evidence through the approved procedure and records the stock release.",
+            'pt': "Em outra devolução fictícia, a etiqueta está ilegível. Registre o número de série observado como indisponível, sem copiar o número esperado da ordem de devolução. Um modelo correspondente ou a etiqueta da embalagem não comprovam a identidade do equipamento. Mantenha o equipamento fora do estoque disponível até que o responsável autorizado verifique a evidência específica do equipamento pelo procedimento aprovado e registre a liberação para o estoque.",
+            'es': "En otra devolución ficticia, la etiqueta es ilegible. Registra el número de serie observado como no disponible, sin copiar el número previsto de la orden de devolución. Un modelo coincidente o la etiqueta del embalaje no prueban la identidad del equipo. Mantén el equipo fuera del inventario disponible hasta que la persona autorizada verifique la evidencia específica del equipo mediante el procedimiento aprobado y registre su liberación para el inventario.",
+            'fr': "Dans un autre retour fictif, l’étiquette est illisible. Indiquez que le numéro de série observé est indisponible, sans recopier le numéro attendu de l’ordre de retour. Un modèle identique ou une étiquette d’emballage ne prouve pas l’identité de l’appareil. Maintenez l’appareil hors du stock disponible jusqu’à ce que la personne habilitée vérifie les éléments probants propres à l’appareil selon la procédure approuvée et consigne sa remise en stock.",
+            'de': "Bei einer anderen fiktiven Rückgabe ist das Etikett unleserlich. Erfassen Sie die beobachtete Seriennummer als nicht verfügbar, statt die erwartete Nummer aus dem Rückgabeauftrag zu übernehmen. Ein übereinstimmendes Modell oder ein Verpackungsetikett belegt nicht die Geräteidentität. Halten Sie das Gerät vom verfügbaren Bestand getrennt, bis die befugte Person den gerätespezifischen Nachweis gemäß dem genehmigten Verfahren geprüft und die Bestandsfreigabe dokumentiert hat.",
+        }
+        self.assertEqual(set(notes), set(guides.LOCALES))
+        for locale, note in notes.items():
+            with self.subTest(locale=locale):
+                verify = next(s for s in guide['locales'][locale]['sections'] if s['id'] == 'verify-return')
+                self.assertTrue(verify['intro'].endswith(' ' + note))
+                rendered = guides.render(guide, locale, self.models)
+                published = (ROOT / guides.local_path(guide, locale)).read_text(encoding='utf-8')
+                self.assertEqual(rendered, published)
+                section = published.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(section.count(guides.esc(note)), 1)
+                self.assertIn(f'<p class="section-intro">{guides.esc(verify["intro"])}</p><table', section)
+                self.assertEqual(len(verify['table']['rows']), 3)
+                self.assertEqual(Page(section).find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
+                self.assertEqual(len(Page(section).find('a')), 6)
+
 
     def test_asset_return_links_to_the_local_completion_template_and_signed_correction(self):
         model = next(g for g in self.models if g['id'] == 'asset-return-verification')
@@ -1436,7 +2946,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]['lang']
                 entry = (ROOT / guides.local_path(industry, locale)).read_text()
                 self.assertEqual(Page(entry).find('html')[0]['lang'], lang)
-                self.assertEqual(sum(a.get('id') == 'planning-paths' for a in Page(entry).find('section')), 1)
+                self.assertEqual([(a.get('tabindex'), a.get('aria-labelledby')) for a in Page(entry).find('section')
+                                  if a.get('id') == 'planning-paths'], [('-1', 'planning-paths-title')])
                 start = entry.split('id="planning-paths"', 1)[1].split('</section>', 1)[0]
                 outbound = guides.route(property_guide, locale) + '#property-resources'
                 self.assertEqual([a['hreflang'] for a in Page(start).find('a')
@@ -1626,19 +3137,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 equipment = f'/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example'
                 evidence_file = f'field-documentation-readiness{suffix}.html'
                 evidence = f'/zion-app-network/{evidence_file}#pedido-titulo'
+                quote_file = f'field-quote-readiness-2026{suffix}.html'
+                anchor = 'quote-deadline-conflict-title'
+                deadline = f'/zion-app-network/{quote_file}#{anchor}'
                 self.assertEqual([(a['href'], a['hreflang']) for a in links], [
                     (href + '#define-request', guides.UI[locale]['lang']),
                     (href + '#prepare-quote', guides.UI[locale]['lang']),
+                    (deadline, guides.UI[locale]['lang']),
                     (f'/zion-app-network/cases-{locale}.html#window', guides.UI[locale]['lang']),
                     (equipment, guides.UI[locale]['lang']),
                     (evidence, guides.UI[locale]['lang']),
                     (f'/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion',
+                     guides.UI[locale]['lang']),
+                    (f'/zion-app-network/app-network-ai-customer-support-2026{"" if locale == "en" else "-" + locale}.html#holiday-substitute-example',
                      guides.UI[locale]['lang']),
                 ])
                 evidence_headings = Page((ROOT / evidence_file).read_text()).find('h2')
                 self.assertEqual([h.get('id') for h in evidence_headings if h.get('id') == 'pedido-titulo'],
                                  ['pedido-titulo'])
                 self.assertNotIn('aria-label', links[1])  # The link's visible label explains the destination.
+                second = section.split('</article>', 2)[1]
+                self.assertEqual(Page(second).find('a'), links[1:3])
+                self.assertNotIn('aria-label', links[2])
+                quote = Page((ROOT / quote_file).read_text(encoding='utf-8'))
+                self.assertEqual(quote.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([h for h in quote.find('h2') if h.get('id') == anchor],
+                                 [{'id': anchor, 'tabindex': '-1'}])
                 target = guides.render(request, locale, self.models)
                 for section_id in ('define-request', 'prepare-quote'):
                     self.assertEqual([s.get('id') for s in Page(target).find('section')
@@ -1812,7 +3336,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 filename = f'app-network-batch55-sept27{suffix}.html'
                 lang = guides.UI[locale]['lang']
                 href = f'/zion-app-network/{filename}#v0'
-                self.assertEqual(Page(row).find('a'), [{'href': href, 'hreflang': lang}])
+                sre = next(g for g in self.models if g['id'] == 'reliability-sre')
+                return_href = guides.route(sre, locale) + '#on-call-planning'
+                self.assertEqual(Page(row).find('a'), [
+                    {'href': href, 'hreflang': lang},
+                    {'href': return_href, 'hreflang': lang},
+                ])
+                self.assertEqual(section.count(return_href), 1)
+                sre_page = Page(guides.render(sre, locale, self.models))
+                self.assertEqual([a.get('tabindex') for a in sre_page.find('section')
+                                  if a.get('id') == 'on-call-planning'], ['-1'])
+                self.assertEqual([a.get('tabindex') for a in Page(
+                    (ROOT / guides.local_path(sre, locale)).read_text(encoding="utf-8")).find('section')
+                                  if a.get('id') == 'on-call-planning'], ['-1'])
                 self.assertIn(f'<html lang="{lang}">', (ROOT / filename).read_text())
                 self.assertIn('id="v0"', (ROOT / filename).read_text())
                 self.assertEqual(section.count(href), 1)
@@ -1957,6 +3493,34 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(paths[start:start + 3], [planner, source, href])
                 target = guides.render(infrastructure, locale, self.models)
                 self.assertIn('RT-04', target.split('id="reliability"', 1)[1].split('</section>', 1)[0])
+
+    def test_field_report_example_returns_to_local_field_workflow(self):
+        model = next(g for g in self.models if g['id'] == 'field-service')
+        suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
+        for locale, suffix in suffixes.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                field_name = f'field-documentation-readiness{suffix}.html'
+                source = (ROOT / field_name).read_text()
+                target = guides.render(model, locale, self.models)
+                before = source.split('id="report-handoff-example"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('tabindex="-1"', before.split('>', 1)[0])
+                self.assertIn('EX01', before)
+                self.assertIn('R-02', before)
+                self.assertEqual(Page(before).find('a'), [
+                    {'href': f'app-network-operations-evidence-checklist-2026{suffix}.html#acceptance-pending-example',
+                     'hreflang': lang},
+                    {'class': 'report-handoff-workflow',
+                     'href': f'/zion-app-network/app/network-field-service-showcase{suffix}.html#service-workflow',
+                     'hreflang': lang},
+                ])
+                self.assertEqual(Page(source).find('html')[0]['lang'], lang)
+                self.assertEqual(Page(target).find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in Page(target).find('section')
+                                  if s.get('id') == 'service-workflow'], ['-1'])
+                work = target.split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                forward = guides.ORIGIN + '/zion-app-network/' + field_name + '#report-handoff-example'
+                self.assertEqual([a['hreflang'] for a in Page(work).find('a') if a['href'] == forward], [lang])
 
     def test_field_showcase_links_incomplete_evidence_to_the_local_example(self):
         model = next(g for g in self.models if g['id'] == 'field-service')
@@ -2204,6 +3768,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(visit, operations.render(operations.VISIT, locale))
                 self.assertNotIn('data-visit-report-handoff', operations.render(operations.INCIDENT, locale))
                 self.assertNotIn('data-visit-report-handoff', incident)
+                self.assertEqual(incident, operations.render(operations.INCIDENT, locale))
+                self.assertNotIn('data-visit-representative-test', incident)
+                self.assertNotIn('data-visit-representative-test', operations.render(operations.INCIDENT, locale))
                 self.assertEqual(visit.count('data-visit-report-handoff'), 1)
                 answer = visit.split('<details class="answer">', 1)[1].split('</details>', 1)[0]
                 self.assertIn(operations.COPY[locale]['visitReportPending'], answer)
@@ -2211,12 +3778,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 report_file = f'field-service-completion-pack-2026{suffix}.html'
                 self.assertEqual(Page(answer).find('a'), [{
                     'href': f'/zion-app-network/{report_file}#report', 'hreflang': lang,
-                    'data-visit-report-handoff': None}])
+                    'data-visit-report-handoff': None}, {
+                    'href': f'/zion-app-network/{report_file}#representative-test', 'hreflang': lang,
+                    'data-visit-representative-test': None}])
+                self.assertEqual(visit.count('data-visit-representative-test'), 1)
+                self.assertIn(operations.escape(operations.COPY[locale]['visitRepresentativePending']), answer)
+                self.assertIn(operations.escape(operations.COPY[locale]['visitRepresentativeLink']), answer)
                 report = Page((ROOT / report_file).read_text(encoding='utf-8'))
                 self.assertEqual(report.find('html')[0]['lang'], lang)
                 sections = [attrs for attrs in report.find('section') if attrs.get('id') == 'report']
                 self.assertEqual(len(sections), 1)
                 self.assertEqual(sections[0].get('tabindex'), '-1')
+                self.assertEqual([a for a in report.find('section') if a.get('id') == 'representative-test'],
+                                 [{'class': 'card', 'id': 'representative-test', 'tabindex': '-1',
+                                   'aria-labelledby': 'representative-test-title'}])
 
     def test_equipment_warranty_cost_example_uses_written_responsibility_and_local_scope(self):
         locales = [('en', '', 'in writing'), ('pt-BR', '-pt-br', 'confirmação por escrito'),
@@ -2242,11 +3817,27 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-warranty-cost-example': None},
                     {'href': quote + '#quote-cost-evidence-example', 'hreflang': lang,
                      'data-warranty-provisional-quote': None},
+                    {'href': f'/zion-app-network/storage-maintenance-briefing-2026{suffix}.html#maintenance-brief',
+                     'hreflang': lang, 'data-warranty-maintenance-return': None},
+                    {'href': f'/zion-app-network/{quote}#quote-landed-cost-example', 'hreflang': lang,
+                     'data-warranty-landed-cost': None},
                 ])
+                storage_name = f'storage-maintenance-briefing-2026{suffix}.html'
+                storage_source = (ROOT / storage_name).read_text(encoding='utf-8')
+                storage_page = Page(storage_source)
+                self.assertEqual(storage_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in storage_page.find('section')
+                                  if section.get('id') == 'maintenance-brief'], ['-1'])
+                brief = storage_source.split('id="maintenance-brief"', 1)[1].split('</section>', 1)[0]
+                warranty_href = f'/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#warranty-repair-cost-example'
+                self.assertEqual([link for link in Page(brief).find('a') if link.get('href') == warranty_href],
+                                 [{'href': warranty_href, 'hreflang': lang}])
                 quote_page = Page((ROOT / quote).read_text(encoding='utf-8'))
                 self.assertEqual(quote_page.find('html')[0]['lang'], lang)
                 self.assertEqual([section.get('tabindex') for section in quote_page.find('section')
                                   if section.get('id') == 'quote-cost-evidence-example'], ['-1'])
+                self.assertEqual([article.get('tabindex') for article in quote_page.find('article')
+                                  if article.get('id') == 'quote-landed-cost-example'], ['-1'])
 
     def test_start_here_keyboard_skip_targets_focusable_local_main(self):
         locales = {
@@ -2298,13 +3889,14 @@ class LocalizedGuideTests(unittest.TestCase):
                 evidence = html.split('id="incident-evidence"', 1)[1].split('</section>', 1)[0]
                 links = Page(evidence).find('a')
                 href = f'{guides.ORIGIN}/zion-app-network/{filename}#{anchor}'
+                scanner_href = f'/zion-app-network/{filename}#scanner-incident-handoff'
                 self.assertEqual([a for a in links if a['href'].split('#')[0].endswith(filename)],
-                                 [{'href': href, 'hreflang': lang}])
+                                 [{'href': href, 'hreflang': lang}, {'href': scanner_href, 'hreflang': lang}])
                 self.assertIn('network-industry-planning', links[-1]['href'])
                 destination = Page((ROOT / filename).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
-                self.assertEqual([h['id'] for h in destination.find('h2') if h.get('id') == anchor],
-                                 [anchor])
+                self.assertEqual([h for h in destination.find('h2') if h.get('id') == anchor],
+                                 [{'id': anchor, 'tabindex': '-1'}])
 
     def test_sre_rehearsal_opens_local_operations_practice(self):
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
@@ -2548,7 +4140,19 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': lang},
                     {'href': target_name + '#rental-kit', 'hreflang': lang},
                     {'href': request_name + '#define-request', 'hreflang': lang},
+                    {'href': f'/zion-app-network/app/network-field-service-showcase{suffix}.html#service-intake',
+                     'hreflang': lang, 'data-equipment-intake-return': None},
                 ])
+                intake_name = f'app/network-field-service-showcase{suffix}.html'
+                intake_source = (ROOT / intake_name).read_text(encoding='utf-8')
+                intake_page = Page(intake_source)
+                self.assertEqual(intake_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in intake_page.find('section')
+                                  if section.get('id') == 'service-intake'], ['-1'])
+                intake = intake_source.split('id="service-intake"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(intake).find('a') if a.get('href', '').endswith('#equipment-availability-example')],
+                                 [{'href': f'/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example',
+                                   'hreflang': lang}])
                 request = Page((ROOT / request_name).read_text())
                 self.assertEqual(request.find('html')[0]['lang'], lang)
                 self.assertEqual([section['id'] for section in request.find('section')
@@ -2613,15 +4217,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = source.split('id="on-call-planning"', 1)[1].split("</section>", 1)[0]
                 href = guides.ORIGIN + guides.route(destination, locale) + "#people-planning"
                 lang = guides.UI[locale]["lang"]
+                qualification = guides.route(destination, locale) + "#shift-qualification-example"
                 self.assertEqual([a["href"] for a in Page(section).find("a")], [
                     "https://ziontechgroup.com/oncall-optimizer-ai/",
                     "https://github.com/Zion-support/oncall-optimizer-ai",
                     href,
+                    qualification,
                 ])
                 self.assertEqual([a for a in Page(section).find("a") if a["href"] == href],
                                  [{"href": href, "hreflang": lang}])
+                self.assertEqual([a for a in Page(section).find("a") if a["href"] == qualification],
+                                 [{"href": qualification, "hreflang": lang}])
                 self.assertEqual(len(Page(section).find("article")), 2)
                 target = Page((ROOT / guides.local_path(destination, locale)).read_text(encoding="utf-8"))
+                self.assertEqual([a.get("tabindex") for a in target.find("article")
+                                  if a.get("id") == "shift-qualification-example"], ["-1"])
                 self.assertEqual(target.find("html")[0]["lang"], lang)
                 self.assertEqual([s.get("tabindex") for s in target.find("section")
                                   if s.get("id") == "people-planning"], ["-1"])
@@ -2644,6 +4254,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': name + '#scorecard-pilot-example', 'hreflang': lang},
                 ])
                 self.assertEqual(target.count('id="scorecard-pilot-example"'), 1)
+                self.assertEqual([p for p in Page(target).find('p') if p.get('id') == 'scorecard-pilot-example'],
+                                 [{'class': 'muted', 'id': 'scorecard-pilot-example', 'tabindex': '-1'}])
+                self.assertIn('#criterion-1-baseline-example:focus,#scorecard-pilot-example:focus,a:focus-visible', target)
                 self.assertLess(target.index('id="scorecard-pilot-example"'), target.index('id="scorecard-form"'))
 
     def test_scorecard_returns_to_directory_resource_choices_in_the_same_language(self):
@@ -2901,7 +4514,13 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'href': f'/zion-app-network/app-network-start-here-2026{suffix}.html#pilot-readiness-step',
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'/zion-app-network/app-selection-evidence-scorecard-2026{suffix}.html#criterion-0',
+                     'hreflang': guides.UI[locale]['lang'], 'class': 'pilot-scope-scorecard-return'},
                 ])
+                scorecard = Page((ROOT / f'app-selection-evidence-scorecard-2026{suffix}.html').read_text())
+                self.assertEqual(scorecard.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([select.get('name') for select in scorecard.find('select')
+                                  if select.get('id') == 'criterion-0'], ['criterion-0'])
                 self.assertEqual(card.find('form') + card.find('input'), [])
                 destination = (ROOT / f'app-network-start-here-2026{suffix}.html').read_text(encoding='utf-8')
                 start = Page(destination)
@@ -2995,7 +4614,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 support_steps = support.split(steps, 1)[1].split('</section>', 1)[0]
                 back_link = {'href': source_name + '#pilot-acceptance-example', 'hreflang': lang}
                 self.assertEqual(Page(support_steps).find('a').count(back_link), 1)
-                self.assertEqual([a['href'] for a in Page(source).find('a')].count(href), 1)
+                self.assertEqual([a for a in Page(source).find('a') if a['href'] == href], [
+                    {'href': href, 'hreflang': lang},
+                    {'href': href, 'hreflang': lang, 'data-pilot-case-mix-planning-return': None},
+                ])
                 target = Page((ROOT / destination).read_text(encoding='utf-8'))
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([attrs.get('tabindex') for attrs in target.find('section')
@@ -3059,17 +4681,62 @@ class LocalizedGuideTests(unittest.TestCase):
                               .split('</div>', 1)[0])
                 self.assertEqual(len(before.find('li')), 4)
                 self.assertEqual(before.find('h3'), [{"id": "late-po-window-example", "tabindex": "-1"}])
+                support_suffix = '-pt' if locale == 'pt' else suffix
+                support_file = f'app-network-ai-customer-support-2026{support_suffix}.html'
                 self.assertEqual(before.find('a'), [
                     {'href': f'{checklist}#checklist-title', 'hreflang': lang},
                     {'href': f'/zion-app-network/directory-{locale}.html#service-planning-title', 'hreflang': lang},
+                    {'href': f'{checklist}#rack-access-evidence', 'hreflang': lang, 'data-before-work-rack-return': None},
                     {'href': f'{checklist}#sample-handoff', 'hreflang': lang, 'data-late-po-window': None},
+                    {'href': f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#po-site-mismatch-example',
+                     'hreflang': lang, 'data-po-site-mismatch-return': None},
+                    {'href': f'{support_file}#support-handoff-worked-example', 'hreflang': lang,
+                     'data-late-po-support-return': None},
                 ])
+                request = Page((ROOT / f'datacenter-service-request-guide-2026{suffix}.html').read_text())
+                self.assertEqual(request.find('html')[0]['lang'], lang)
+                self.assertEqual([a.get('tabindex') for a in request.find('article')
+                                  if a.get('id') == 'po-site-mismatch-example'], ['-1'])
                 handoff = Page((ROOT / checklist).read_text())
                 self.assertEqual(handoff.find('html')[0]['lang'], lang)
                 self.assertEqual([h.get('id') for h in handoff.find('h2')].count('checklist-title'), 1)
                 self.assertEqual([h.get('tabindex') for h in handoff.find('h2')
                                   if h.get('id') == 'sample-handoff'], ['-1'])
                 self.assertEqual(len([el for el in handoff.find('input') if el.get('type') == 'checkbox']), 12)
+
+    def test_during_work_timestamp_criterion_opens_the_local_reconciliation_example(self):
+        locales = {
+            'en': ('', 'During work'),
+            'pt': ('-pt-br', 'Durante'),
+            'es': ('-es', 'Durante'),
+            'fr': ('-fr', 'Pendant'),
+            'de': ('-de', 'Währenddessen'),
+        }
+        for locale, (suffix, heading) in locales.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                source = (ROOT / f'app-network-operations-evidence-checklist-2026{suffix}.html').read_text()
+                heading_tag = f'<h2 id="during-work" tabindex="-1">{heading}</h2>'
+                self.assertEqual(source.count(heading_tag), 1)
+                self.assertEqual([h for h in Page(source).find('h2') if h.get('id') == 'during-work'],
+                                 [{'id': 'during-work', 'tabindex': '-1'}])
+                rule = source.split(heading_tag + '<ul><li>', 1)[1].split('</li>', 1)[0]
+                block = source.split(heading_tag, 1)[1].split('</div>', 1)[0]
+                name = f'field-documentation-readiness{suffix}.html'
+                href = name + '#timestamp-reconciliation-example'
+                expected = {'href': href, 'hreflang': lang, 'data-during-work-timestamp': None}
+                self.assertEqual(Page(rule).find('a'), [expected])
+                self.assertEqual(Page(block).find('a'), [expected])
+                self.assertEqual(len(Page(block).find('li')), 4)
+                self.assertEqual([a for a in Page(source).find('a') if a.get('href') == href],
+                                 [expected])
+                target = Page((ROOT / name).read_text())
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([a for a in target.find('section')
+                                  if a.get('id') == 'timestamp-reconciliation-example'],
+                                 [{'class': 'card', 'id': 'timestamp-reconciliation-example',
+                                   'tabindex': '-1', 'aria-labelledby': 'timestamp-reconciliation-title'}])
+
 
     def test_before_closure_records_test_acceptance_and_next_update_separately(self):
         labels = set()
@@ -3109,6 +4776,9 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-field-documentation-return': None},
                     {'href': f'field-service-completion-pack-2026{suffix}.html#rollback-example', 'hreflang': lang,
                      'data-acceptance-rollback-example': None},
+                    {'href': f'field-service-completion-pack-2026{suffix}.html' +
+                             ('#tempos-do-incidente' if locale == 'pt' else '#incident-timing'),
+                     'hreflang': lang, 'data-acceptance-incident-timing': None},
                 ])
                 self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
                 destination = Page((ROOT / related).read_text())
@@ -3176,13 +4846,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a.get('data-field-guide-fragment') for a in rendered.find('nav')
                                   if 'data-field-guide-fragment' in a], ['review-handoff'])
                 self.assertIn({'defer': None,
-                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-rescheduled'},
+                               'src': '/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-po-site'},
                               rendered.find('script'))
                 sections = [a for a in rendered.find('section') if a.get('id') in
                             {'define-request', 'prepare-quote', 'rescheduled-installation', 'review-handoff'}]
                 self.assertEqual([a.get('id') for a in sections],
                                  ['define-request', 'prepare-quote', 'rescheduled-installation', 'review-handoff'])
                 self.assertTrue(all(a.get('tabindex') == '-1' for a in sections))
+                self.assertEqual([a.get('tabindex') for a in rendered.find('article')
+                                  if a.get('id') == 'po-site-mismatch-example'], ['-1'])
 
 
     def test_field_documentation_reconciles_one_test_across_two_local_dates(self):
@@ -3205,11 +4877,35 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(datetime.fromisoformat(times[0]), datetime.fromisoformat(times[1].replace('Z', '+00:00')))
                 self.assertEqual(panel.find('form'), [])
                 destination = f'field-service-completion-pack-2026{suffix}.html'
-                self.assertEqual(panel.find('a'), [{'href': destination + '#report', 'hreflang': lang,
-                                                    'data-timestamp-completion-report': None}])
-                report = Page((ROOT / destination).read_text(encoding='utf-8'))
+                incident = f'app-network-batch57-sept27{suffix}.html'
+                self.assertEqual(panel.find('a'), [
+                    {'href': destination + '#report', 'hreflang': lang, 'data-timestamp-completion-report': None},
+                    {'href': incident + '#incident-evidence', 'hreflang': lang,
+                     'class': 'timestamp-incident-evidence-return'},
+                    {'href': f'app-network-operations-evidence-checklist-2026{suffix}.html#during-work',
+                     'hreflang': lang, 'data-timestamp-checklist-return': None},
+                ])
+                checklist_name = f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                checklist = Page((ROOT / checklist_name).read_text(encoding='utf-8'))
+                self.assertEqual(checklist.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in checklist.find('h2') if h.get('id') == 'during-work'],
+                                 [{'id': 'during-work', 'tabindex': '-1'}])
+                incident_page = Page((ROOT / incident).read_text(encoding='utf-8'))
+                self.assertEqual(incident_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in incident_page.find('section')
+                                  if s.get('id') == 'incident-evidence'], ['-1'])
+                report_text = (ROOT / destination).read_text(encoding='utf-8')
+                report = Page(report_text)
                 self.assertEqual(report.find('html')[0]['lang'], lang)
                 self.assertEqual([s.get('tabindex') for s in report.find('section') if s.get('id') == 'report'], ['-1'])
+                block = report_text.split('id="report"', 1)[1].split('</section>', 1)[0]
+                links = Page(block).find('a')
+                returns = [a for a in links if 'data-report-timestamp-return' in a]
+                self.assertEqual(returns, [{'href': f'field-documentation-readiness{suffix}.html#timestamp-reconciliation-example',
+                                            'hreflang': lang, 'data-report-timestamp-return': None}])
+                index = links.index(returns[0])
+                self.assertEqual(links[index + 1].get('class'), 'report-photo-restriction')
+                self.assertIn('data-shared-time-example', links[index + 2])
 
     def test_site_photo_restriction_round_trips_to_the_local_completion_report(self):
         for locale in guides.LOCALES:
@@ -3220,7 +4916,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = f"field-service-completion-pack-2026{suffix}.html"
                 guide = (ROOT / source).read_text(encoding="utf-8")
                 report = (ROOT / target).read_text(encoding="utf-8")
-                for page, ident in ((guide, "photo-restriction"), (report, "report")):
+                storage = f"storage-maintenance-briefing-2026{suffix}.html"
+                storage_page = (ROOT / storage).read_text(encoding="utf-8")
+                for page, ident in ((guide, "photo-restriction"), (report, "report"),
+                                    (storage_page, "execution-evidence")):
                     parsed = Page(page)
                     self.assertEqual(parsed.find("html")[0]["lang"], lang)
                     self.assertEqual([a.get("tabindex") for a in parsed.find("section")
@@ -3228,8 +4927,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 block = guide.split('id="photo-restriction"', 1)[1].split("</section>", 1)[0]
                 self.assertIn("P-04", block)
                 self.assertEqual(Page(block).find("a"), [
-                    {"class": "photo-restriction-report", "href": target + "#report", "hreflang": lang}
+                    {"class": "photo-restriction-report", "href": target + "#report", "hreflang": lang},
+                    {"class": "photo-restriction-storage", "href": storage + "#execution-evidence",
+                     "hreflang": lang},
+                    {"class": "photo-restriction-workflow",
+                     "href": f"/zion-app-network/app/network-field-service-showcase{suffix}.html#service-workflow",
+                     "hreflang": lang},
                 ])
+                workflow_source = (ROOT / f"app/network-field-service-showcase{suffix}.html").read_text(encoding="utf-8")
+                workflow_page = Page(workflow_source)
+                self.assertEqual(workflow_page.find("html")[0]["lang"], lang)
+                self.assertEqual([a.get("tabindex") for a in workflow_page.find("section")
+                                  if a.get("id") == "service-workflow"], ["-1"])
+                workflow = workflow_source.split('id="service-workflow"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(workflow).find("a") if a.get("href", "").endswith("#photo-restriction")],
+                                 [{"href": f"/zion-app-network/{source}#photo-restriction", "hreflang": lang}])
                 report_block = report.split('id="report"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual([a for a in Page(report_block).find("a")
                                   if a.get("class") == "report-photo-restriction"],
@@ -3262,7 +4974,33 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'class': 'field-documentation-directory-return',
                      'href': f'/zion-app-network/directory-{locale}.html#field-documentation-card',
                      'hreflang': lang},
+                    {'class': 'field-documentation-partial-return',
+                     'href': report_name + '#partial-verification', 'hreflang': lang},
+                    {'class': 'field-documentation-serial-return',
+                     'href': f'/zion-app-network/asset-return-verification-guide{suffix}.html#verify-return',
+                     'hreflang': lang},
+                    {'class': 'field-documentation-maintenance-return',
+                     'href': f'/zion-app-network/storage-maintenance-briefing-2026{suffix}.html#maintenance-brief',
+                     'hreflang': lang},
                 ])
+                storage = (ROOT / f'storage-maintenance-briefing-2026{suffix}.html').read_text(encoding='utf-8')
+                target = Page(storage)
+                self.assertEqual(target.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('tabindex') for h in target.find('section')
+                                  if h.get('id') == 'maintenance-brief'], ['-1'])
+                brief = storage.split('id="maintenance-brief"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(brief).find('a') if a['href'].endswith('#pedido-titulo')],
+                                 [{'href': f'/zion-app-network/{source.name}#pedido-titulo', 'hreflang': lang}])
+                asset_source = (ROOT / f'asset-return-verification-guide{suffix}.html').read_text(encoding='utf-8')
+                asset_page = Page(asset_source)
+                self.assertEqual(asset_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in asset_page.find('section')
+                                  if section.get('id') == 'verify-return'], ['-1'])
+                verify = asset_source.split('id="verify-return"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('TESTE-042', verify)
+                self.assertIn('TESTE-024', verify)
+                self.assertEqual([a for a in Page(verify).find('a') if a.get('href', '').endswith('#pedido-titulo')],
+                                 [{'href': f'/zion-app-network/{source.name}#pedido-titulo', 'hreflang': lang}])
                 report = (ROOT / report_name).read_text()
                 correction = Page(report.split('aria-labelledby="signed-report-correction"', 1)[1]
                                   .split('</section>', 1)[0])
@@ -3273,6 +5011,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(correction.find('a'), [
                     {'class': 'report-correction-request',
                      'href': source.name + '#pedido-titulo', 'hreflang': lang},
+                    {'class': 'report-correction-signature-review',
+                     'href': f'app-network-batch80-oct05{suffix}.html#review-status', 'hreflang': lang},
+                    {'class': 'report-correction-storage-evidence',
+                     'href': f'storage-maintenance-briefing-2026{suffix}.html#execution-evidence', 'hreflang': lang},
+                    {'class': 'report-correction-asset-return',
+                     'href': f'/zion-app-network/asset-return-verification-guide{suffix}.html#verify-return', 'hreflang': lang},
                 ])
                 guide = Page((ROOT / f'asset-return-verification-guide{suffix}.html').read_text())
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
@@ -3360,8 +5104,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 }, {'href': calculator + '#calculator', 'hreflang': lang}])
                 coverage = Page((ROOT / calculator).read_text(encoding='utf-8'))
                 self.assertEqual(coverage.find('html')[0]['lang'], lang)
-                self.assertEqual([attrs.get('id') for _, attrs in coverage.tags
-                                  if attrs.get('id') == 'calculator'], ['calculator'])
+                self.assertEqual([attrs.get('tabindex') for tag, attrs in coverage.tags
+                                  if tag == 'section' and attrs.get('id') == 'calculator'], ['-1'])
                 route = f'/zion-app-network/field-visit-handoff-2026{suffix}.html#assisted-installation'
                 self.assertEqual([a for a in coverage.find('a') if a.get('href') == route],
                                  [{'href': route, 'hreflang': lang}])
@@ -3439,10 +5183,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('tabindex="-1" aria-labelledby="rack-access-evidence-title"', region)
                 self.assertEqual(Page(region).find('h2'), [{'id': 'rack-access-evidence-title'}])
                 dest = f'app-network-operations-evidence-checklist-2026{suffix}.html'
-                self.assertEqual(Page(region).find('a'), [{'href': dest + '#before-work', 'hreflang': lang}])
-                guide = Page((ROOT / dest).read_text(encoding='utf-8'))
+                report = f'field-service-completion-pack-2026{suffix}.html'
+                self.assertEqual(Page(region).find('a'), [
+                    {'href': dest + '#before-work', 'hreflang': lang},
+                    {'href': f'/zion-app-network/{report}#partial-verification', 'hreflang': lang,
+                     'data-rack-partial-return': None},
+                ])
+                report_source = (ROOT / report).read_text(encoding='utf-8')
+                report_page = Page(report_source)
+                self.assertEqual(report_page.find('html')[0]['lang'], lang)
+                self.assertEqual([section.get('tabindex') for section in report_page.find('section')
+                                  if section.get('id') == 'partial-verification'], ['-1'])
+                partial = report_source.split('id="partial-verification"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(partial).find('a') if 'data-partial-verification-access' in a],
+                                 [{'href': f'field-visit-handoff-2026{suffix}.html#rack-access-evidence',
+                                   'hreflang': lang, 'data-partial-verification-access': None}])
+                guide_source = (ROOT / dest).read_text(encoding='utf-8')
+                guide = Page(guide_source)
                 self.assertEqual(guide.find('html')[0]['lang'], lang)
                 self.assertIn({'id': 'before-work', 'tabindex': '-1'}, guide.find('h2'))
+                before = guide_source.split('id="before-work"', 1)[1].split('id="late-po-window-example"', 1)[0]
+                links = Page(before).find('a')
+                reverse = f'field-visit-handoff-2026{suffix}.html#rack-access-evidence'
+                self.assertEqual([a for a in links if a['href'] == reverse],
+                                 [{'href': reverse, 'hreflang': lang, 'data-before-work-rack-return': None}])
+                self.assertEqual(links[-1], {'href': reverse, 'hreflang': lang, 'data-before-work-rack-return': None})
                 self.assertIn('/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=handoff-worked-examples',
                               [script.get('src') for script in Page(source).find('script')])
 
@@ -3540,8 +5305,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 targets = [telecom] * 3 + [farming]
                 self.assertEqual([a['href'] for a in links],
                                  [f'{guides.ORIGIN}/zion-app-network/{filename}' for filename in targets])
-                if locale != 'en':
-                    self.assertEqual([a['hreflang'] for a in links], [lang] * 4)
+                self.assertEqual([a['hreflang'] for a in links], [lang] * 4)
 
     def test_network_home_start_discovery_opens_the_local_questionnaire(self):
         data = json.loads((ROOT / '_data/network-home.json').read_text())
@@ -3721,7 +5485,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 index = Page((ROOT / index_file).read_text(encoding='utf-8'))
                 self.assertEqual(index.find('html')[0]['lang'], lang)
                 for section in ('agriculture-heading', 'telecom-heading'):
-                    self.assertEqual([h for h in index.find('h2') if h.get('id') == section], [{'id': section}])
+                    self.assertEqual([h for h in index.find('h2') if h.get('id') == section],
+                                     [{'id': section, 'tabindex': '-1'}])
                     self.assertEqual(len([s for s in index.find('section') if s.get('aria-labelledby') == section]), 1)
                 self.assertEqual(routes[locale]['q4'], f'/zion-app-network/{index_file}#agriculture-heading')
                 self.assertTrue(agriculture['pages'][locale]['q4Label'].strip())
@@ -3812,7 +5577,22 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': checklist_name + '#before-closure', 'hreflang': lang},
                 ])
                 rollback = report_html.split('id="rollback-example"', 1)[1].split('</section>', 1)[0]
-                self.assertEqual(Page(rollback).find('a'), [{'href': '#report'}, rollback_link])
+                handoff_name = f'field-visit-handoff-2026{suffix}.html'
+                self.assertEqual(Page(rollback).find('a'), [
+                    {'href': '#report'}, rollback_link,
+                    {'href': handoff_name + '#scope-change-title', 'hreflang': lang,
+                     'data-rollback-scope-change': None},
+                    {'href': f'/zion-app-network/app-network-batch57-sept27{suffix}.html#controlled-change',
+                     'hreflang': lang, 'data-rollback-review-evidence': None},
+                ])
+                controlled = Page((ROOT / f'app-network-batch57-sept27{suffix}.html').read_text())
+                self.assertEqual(controlled.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('tabindex') for h in controlled.find('section')
+                                  if h.get('id') == 'controlled-change'], ['-1'])
+                handoff = Page((ROOT / handoff_name).read_text())
+                self.assertEqual(handoff.find('html')[0]['lang'], lang)
+                self.assertEqual([h.get('tabindex') for h in handoff.find('h2')
+                                  if h.get('id') == 'scope-change-title'], ['-1'])
                 self.assertEqual([h for h in checklist.find('h3') if h.get('id') == 'acceptance-pending-example'],
                                  [{'id': 'acceptance-pending-example', 'tabindex': '-1'}])
                 closure = checklist_html.split('id="before-closure"', 1)[1].split('</div>', 1)[0]
@@ -3829,6 +5609,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-field-documentation-return': None},
                     {'href': report_name + '#rollback-example', 'hreflang': lang,
                      'data-acceptance-rollback-example': None},
+                    {'href': report_name + ('#tempos-do-incidente' if locale == 'pt' else '#incident-timing'),
+                     'hreflang': lang, 'data-acceptance-incident-timing': None},
                 ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 
@@ -3848,8 +5630,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(guides.comparison_table(table), section)
                 parsed = Page(section)
                 self.assertEqual(parsed.find('th'), [{'scope': 'col'}] * 2 + [{'scope': 'row'}] * 3)
-                self.assertEqual([a['href'] for a in parsed.find('a')],
-                                 [r['href'] for r in definition['resources']])
+                expected_links = [r['href'] for r in definition['resources']]
+                form = next(g for g in self.models if g['id'] == 'form-builder-planning')
+                expected_links.insert(4, guides.route(form, locale) + '#request-to-completion')
+                self.assertEqual([a['href'] for a in parsed.find('a')], expected_links)
         self.assertEqual(len(captions), len(guides.LOCALES))
 
     def test_field_completion_footer_uses_the_same_local_home_as_main_navigation(self):
@@ -3932,6 +5716,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(Page(example).find('a'), [expected_link, acceptance, expected_return])
                 destination = Page((ROOT / checklist).read_text())
                 self.assertEqual(destination.find('html')[0]['lang'], lang)
+                self.assertEqual([a for a in destination.find('a') if 'data-acceptance-incident-timing' in a],
+                                 [{'href': f'field-service-completion-pack-2026{suffix}.html#{anchors[locale]}',
+                                   'hreflang': lang, 'data-acceptance-incident-timing': None}])
+                self.assertTrue(example.startswith(' tabindex="-1"'))
                 self.assertEqual([h['id'] for h in destination.find('h3')
                                   if h.get('id') == acceptance_anchor], [acceptance_anchor])
                 evidence_page = Page((ROOT / evidence).read_text())
@@ -3995,13 +5783,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 for html in (rendered, committed):
                     definition = html.split('id="define-request"', 1)[1].split('</section>', 1)[0]
                     scoped = [a for a in Page(definition).find('a') if 'form-builder-planning-guide' in a['href']]
-                    self.assertEqual(scoped, [{'href': href, 'hreflang': lang}])
+                    self.assertEqual(scoped, [
+                        {'href': href, 'hreflang': lang},
+                        {'href': guides.route(form, locale) + '#request-to-completion', 'hreflang': lang},
+                    ])
                     self.assertEqual([a for a in Page(html).find('a')
                                       if 'form-builder-planning-guide' in a['href']], scoped)
-                target = Page((ROOT / guides.local_path(form, locale)).read_text(encoding='utf-8'))
+                target_source = (ROOT / guides.local_path(form, locale)).read_text(encoding='utf-8')
+                target = Page(target_source)
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual([s['id'] for s in target.find('section') if s.get('id') == 'practice'],
                                  ['practice'])
+                self.assertEqual([s.get('tabindex') for s in target.find('section')
+                                  if s.get('id') == 'request-to-completion'], ['-1'])
+                original = target_source.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
+                request_href = guides.route(intake, locale) + '#define-request'
+                self.assertEqual([a for a in Page(original).find('a') if a.get('href') == request_href],
+                                 [{'href': request_href, 'hreflang': lang}])
 
     def test_form_builder_routes_incomplete_requests_to_local_datacenter_intake(self):
         form = next(g for g in self.models if g['id'] == 'form-builder-planning')
@@ -4011,20 +5809,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 form_html = guides.render(form, locale, self.models)
                 handoff = form_html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
                 links = Page(handoff).find('a')
-                self.assertEqual(len(links), 6)
+                self.assertEqual(len(links), 7)
                 self.assertTrue(links[0]['href'].endswith('/ai-form-builder/'))
                 target = guides.route(intake, locale) + '#define-request'
                 self.assertEqual(links[1], {'href': target, 'hreflang': guides.UI[locale]['lang']})
-                self.assertTrue(links[2]['href'].endswith('#report'))
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                handoff_file = f'field-visit-handoff-2026{suffix}.html'
+                self.assertEqual(links[2], {'href': f'/zion-app-network/{handoff_file}#scope-change-message',
+                                             'hreflang': guides.UI[locale]['lang']})
+                destination = Page((ROOT / handoff_file).read_text(encoding='utf-8'))
+                self.assertEqual(destination.find('html')[0]['lang'], guides.UI[locale]['lang'])
+                self.assertEqual([h.get('tabindex') for h in destination.find('h3')
+                                  if h.get('id') == 'scope-change-message'], ['-1'])
+                self.assertTrue(links[3]['href'].endswith('#report'))
                 home = '/zion-app-network/' + ('' if locale == 'en' else f'home-{locale}.html')
-                self.assertEqual(links[3], {'href': home + '#form-builder-planning',
+                self.assertEqual(links[4], {'href': home + '#form-builder-planning',
                                              'hreflang': guides.UI[locale]['lang']})
                 field = next(g for g in self.models if g['id'] == 'field-service')
-                self.assertEqual(links[4], {'href': guides.route(field, locale) + '#service-intake',
+                self.assertEqual(links[5], {'href': guides.route(field, locale) + '#service-intake',
                                              'hreflang': guides.UI[locale]['lang']})
-                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
                 example = f'/zion-app-network/field-visit-handoff-2026{suffix}.html#rented-equipment-site-change'
-                self.assertEqual(links[5], {'href': example, 'hreflang': guides.UI[locale]['lang']})
+                self.assertEqual(links[6], {'href': example, 'hreflang': guides.UI[locale]['lang']})
                 self.assertIn('id="define-request"', guides.render(intake, locale, self.models))
 
     def test_form_builder_handoff_opens_the_local_completion_report_template(self):
@@ -4053,18 +5858,49 @@ class LocalizedGuideTests(unittest.TestCase):
                     f"field-quote-readiness-2026{suffix}.html#quote-cost-evidence-example",
                     f"field-service-completion-pack-2026{suffix}.html#report",
                 ])
+                review = f"datacenter-service-request-guide-2026{suffix}.html"
                 self.assertEqual(links[2:], [{
                     "href": f"/zion-app-network/supplier-coverage.html#confirmed-quote-{code}",
                     "hreflang": lang, "data-confirmed-quote-example": None,
+                }, {
+                    "href": f"/zion-app-network/{review}#review-handoff",
+                    "hreflang": lang, "data-scope-change-review-return": None,
+                }, {
+                    "href": f"/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion",
+                    "hreflang": lang, "data-scope-change-request-return": None,
                 }])
+                target = (ROOT / review).read_text(encoding="utf-8")
+                self.assertEqual(Page(target).find("html")[0]["lang"], lang)
+                self.assertEqual([a.get("tabindex") for a in Page(target).find("section")
+                                  if a.get("id") == "review-handoff"], ["-1"])
+                review_block = target.split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(review_block).find("a")
+                                  if "data-guide-section-follow-up" in a], [{
+                    "href": f"/zion-app-network/{handoff}#scope-change-title",
+                    "hreflang": lang, "data-guide-section-follow-up": None,
+                }])
+                self.assertIn("V2", review_block)
+                self.assertIn("V3", review_block)
                 article = hub.split(f'<section id="{code}"', 1)[1].split("</section>", 1)[0]
                 example = article.split(f'id="confirmed-quote-{code}"', 1)[1]
                 self.assertIn('tabindex="-1"', example.split(">", 1)[0])
                 self.assertIn("650 (500 + 150)", example)
                 self.assertIn("620 × " + ("1.40" if code == "en" else "1,40") + " = 868", example)
+                quote = f"field-quote-readiness-2026{suffix}.html"
                 self.assertEqual(Page(example).find("a"), [{
                     "href": f"/zion-app-network/{handoff}#scope-change-message",
                     "hreflang": lang, "data-confirmed-quote-return": None,
+                }, {
+                    "href": f"/zion-app-network/{quote}#quote-landed-cost-example",
+                    "hreflang": lang, "data-landed-cost-return": None,
+                }])
+                quote_html = (ROOT / quote).read_text(encoding="utf-8")
+                self.assertEqual(Page(quote_html).find("html")[0]["lang"], lang)
+                landed = quote_html.split('id="quote-landed-cost-example"', 1)[1].split("</article>", 1)[0]
+                self.assertIn('tabindex="-1"', landed.split(">", 1)[0])
+                self.assertEqual(Page(landed).find("a"), [{
+                    "href": f"/zion-app-network/supplier-coverage.html#confirmed-quote-{code}",
+                    "hreflang": lang,
                 }])
 
     def test_completion_report_opens_the_local_scope_change_template(self):
@@ -4220,10 +6056,13 @@ class LocalizedGuideTests(unittest.TestCase):
                 text = page.split(target, 1)[1].split('</section>', 1)[0]
                 example = Page(text)
                 self.assertEqual(example.find('h2'), [{'id': 'quote-deadline-conflict-title', 'tabindex': '-1'}])
-                self.assertEqual(len(example.find('p')), 3)
+                self.assertEqual(len(example.find('p')), 4)
                 self.assertEqual(example.find('a'), [{
                     'href': f'app-network-batch80-oct05{suffix}.html#documents',
                     'hreflang': guides.UI[locale]['lang'],
+                }, {
+                    'href': f'/zion-app-network/app/network-field-service-showcase{suffix}.html#service-intake',
+                    'hreflang': guides.UI[locale]['lang'], 'data-deadline-intake-return': None,
                 }])
                 self.assertEqual(example.find('input') + example.find('button'), [])
                 for phrase in (earlier, later, timezone, internal_target):
@@ -4251,6 +6090,41 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(distinction, article)
                 self.assertIn(confirmation, article)
 
+    def test_quote_landed_cost_example_counts_confirmed_extra_costs_once(self):
+        cases = {
+            "en": ("", "1.40", "1,295", "separate and itemized"),
+            "pt": ("-pt-br", "1,40", "1.295", "Discrimine separadamente"),
+            "es": ("-es", "1,40", "1.295", "Desglose por separado"),
+            "fr": ("-fr", "1,40", "1 295", "Détaillez séparément"),
+            "de": ("-de", "1,40", "1.295", "separat aus"),
+        }
+        overview = (ROOT / 'supplier-coverage.html').read_text(encoding='utf-8')
+        for locale, (suffix, multiplier, floor, local_tax) in cases.items():
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                quote = (ROOT / f'field-quote-readiness-2026{suffix}.html').read_text(encoding='utf-8')
+                self.assertEqual(Page(quote).find('html')[0]['lang'], lang)
+                section = quote.split('id="quote-cost-evidence-example"', 1)[1].split('</section>', 1)[0]
+                articles = Page(section).find('article')
+                self.assertEqual(articles[-1], {'id': 'quote-landed-cost-example', 'tabindex': '-1',
+                                                'aria-labelledby': 'quote-landed-cost-title'})
+                last = section.split('id="quote-landed-cost-example"', 1)[1].split('</article>', 1)[0]
+                self.assertEqual(Page(last).find('h3'), [{'id': 'quote-landed-cost-title'}])
+                self.assertEqual(len(Page(last).find('p')), 4)
+                self.assertFalse(Page(last).find('input') or Page(last).find('button') or Page(last).find('form'))
+                self.assertIn('800 + 100 + 25 = 925', last)
+                self.assertIn(f'925 × {multiplier} = {floor}', last)
+                self.assertIn(local_tax, last)
+                self.assertEqual(sum((800, 100, 25)), 925)
+                self.assertEqual(925 * 140 // 100, int(''.join(c for c in floor if c.isdecimal())))
+                fragment = f'confirmed-quote-{locale}'
+                self.assertEqual(Page(last).find('a'), [
+                    {'href': '/zion-app-network/supplier-coverage.html#' + fragment, 'hreflang': lang},
+                ])
+                native = overview.split(f'<section id="{locale}" lang="{lang}"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a.get('tabindex') for a in Page(native).find('div') if a.get('id') == fragment],
+                                 ['-1'])
+
     def test_quote_cost_example_returns_to_matching_datacenter_preparation(self):
         request = next(g for g in self.models if g['id'] == 'service-request')
         suffixes = {'en': '', 'pt': '-pt-br', 'es': '-es', 'fr': '-fr', 'de': '-de'}
@@ -4276,7 +6150,14 @@ class LocalizedGuideTests(unittest.TestCase):
                      'hreflang': guides.UI[locale]['lang']},
                     {'data-revised-quote-evidence': None, 'href': revised_quote,
                      'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'/zion-app-network/supplier-coverage.html#confirmed-quote-{locale}',
+                     'hreflang': guides.UI[locale]['lang']},
+                    {'href': f'equipment-lifecycle-decision-guide-2026{suffix}.html#warranty-repair-cost-example',
+                     'hreflang': guides.UI[locale]['lang'], 'data-quote-warranty-return': None},
+                    {'href': f'/zion-app-network/supplier-coverage.html#{locale}',
+                     'hreflang': guides.UI[locale]['lang'], 'data-quote-coverage-return': None},
                 ])
+                self.assertEqual(worksheet.count('data-quote-warranty-return'), 1)
                 planner = Page((ROOT / planner_file).read_text(encoding='utf-8'))
                 self.assertEqual(planner.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual([tag for tag, attrs in planner.tags if attrs.get('id') == 'visit-window'],
@@ -4284,6 +6165,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 lifecycle = Page((ROOT / f'equipment-lifecycle-decision-guide-2026{suffix}.html').read_text(encoding='utf-8'))
                 self.assertEqual(lifecycle.find('html')[0]['lang'], guides.UI[locale]['lang'])
                 self.assertEqual(sum(s.get('id') == 'equipment-availability-example' for s in lifecycle.find('section')), 1)
+                self.assertEqual([s.get('tabindex') for s in lifecycle.find('section')
+                                  if s.get('id') == 'warranty-repair-cost-example'], ['-1'])
                 destination = (ROOT / guides.local_path(request, locale)).read_text()
                 self.assertIn('id="prepare-quote"', destination)
                 destination_page = Page(destination)
@@ -4510,7 +6393,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 timing_fragment = 'tempos-do-incidente' if locale == 'pt' else 'incident-timing'
                 timing_links = [a for a in evidence_links if a['href'].endswith('#' + timing_fragment)]
                 self.assertEqual(len(timing_links), 1)
-                self.assertEqual(evidence_links.index(return_link), evidence_links.index(timing_links[0]) + 1)
+                suffix = "" if locale == "en" else "-pt-br" if locale == "pt" else "-" + locale
+                scanner_link = {'href': f'/zion-app-network/field-service-completion-pack-2026{suffix}.html#scanner-incident-handoff',
+                                'hreflang': lang}
+                self.assertEqual([a for a in evidence_links if a['href'] == scanner_link['href']], [scanner_link])
+                self.assertEqual(evidence_links.index(scanner_link), evidence_links.index(timing_links[0]) + 1)
+                self.assertEqual(evidence_links.index(return_link), evidence_links.index(scanner_link) + 1)
                 self.assertEqual([x.get('id') for x in Page(html).find('section')].count(
                     f'operational-planning-{locale}'), 1)
 
@@ -4762,12 +6650,39 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(case.find("h2"), [{"id": "voice-appointment-conflict-title"}])
                 self.assertEqual(sample.count("VO-17"), 1)
                 self.assertEqual(case.find("time"), [{"datetime": "14:00"}, {"datetime": "16:00"}])
+                service_suffix = "-pt-br" if locale == "pt" else suffix
+                service = f"datacenter-service-request-guide-2026{service_suffix}.html"
                 self.assertEqual(case.find("a"), [
                     {"href": "#voice-appointments", "hreflang": lang, "data-voice-appointment-back": None},
                     {"href": support + "#support-handoff", "hreflang": lang,
                      "data-voice-appointment-handoff": None},
+                    {"href": service + "#review-handoff", "hreflang": lang,
+                     "data-voice-appointment-field-handoff": None},
                 ])
+                field_conditions = {
+                    "en": "If this appointment requires an on-site service, a confirmed time is not authorization to dispatch; require written acceptance of the scope, a matching purchase order and Zion’s separate operational release.",
+                    "pt-BR": "Se esse agendamento envolver atendimento presencial, um horário confirmado não autoriza a mobilização; exija o aceite escrito do escopo, a ordem de compra correspondente e a liberação operacional separada da Zion.",
+                    "es": "Si la cita requiere un servicio presencial, un horario confirmado no autoriza el desplazamiento; exija la aceptación escrita del alcance, la orden de compra correspondiente y la autorización operativa aparte de Zion.",
+                    "fr": "Si ce rendez-vous nécessite une intervention sur site, un créneau confirmé ne vaut pas autorisation de déplacement ; exigez l’accord écrit sur le périmètre, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion.",
+                    "de": "Wenn der Termin einen Vor-Ort-Service erfordert, ist eine bestätigte Uhrzeit keine Einsatzfreigabe; verlangen Sie die schriftliche Bestätigung des Leistungsumfangs, die passende Bestellung und die separate operative Freigabe von Zion.",
+                }
+                field_labels = {
+                    "en": "Review the on-site service handoff requirements",
+                    "pt-BR": "Confira os requisitos de repasse do atendimento presencial",
+                    "es": "Revise los requisitos de traspaso del servicio presencial",
+                    "fr": "Consulter les conditions de transmission de l’intervention sur site",
+                    "de": "Voraussetzungen für die Übergabe des Vor-Ort-Service prüfen",
+                }
+                self.assertIn(f'<p>{field_conditions[lang]} <a href="{service}#review-handoff" '
+                              f'hreflang="{lang}" data-voice-appointment-field-handoff>{field_labels[lang]}</a>.</p>',
+                              sample)
                 self.assertEqual(case.find("form") + case.find("input") + case.find("button"), [])
+                service_page = Page((ROOT / service).read_text(encoding="utf-8"))
+                self.assertEqual(service_page.find("html")[0]["lang"], lang)
+                self.assertEqual([attrs for attrs in service_page.find("section")
+                                  if attrs.get("id") == "review-handoff"],
+                                 [{"class": "section", "id": "review-handoff", "tabindex": "-1",
+                                   "aria-labelledby": "review-handoff-title"}])
                 self.assertIn("assets/preserve-field-guide-fragments-v2.js?v=voice-appointment-conflict", source)
                 support_page = Page((ROOT / support).read_text(encoding="utf-8"))
                 self.assertEqual(support_page.find("html")[0]["lang"], lang)
@@ -4826,6 +6741,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 ])
                 self.assertEqual([h for h in guide_page.find("h3") if h.get("id") == anchor],
                                  [{"id": anchor, "tabindex": "-1"}])
+                holiday = "holiday-substitute-example"
+                links = inside.find("a")
+                expected = {"href": f"/zion-app-network/{filename}#{holiday}", "hreflang": lang}
+                self.assertEqual([a for a in links if a.get("href", "").endswith("#" + holiday)],
+                                 [expected])
+                worked = {"href": f"/zion-app-network/{filename}#{anchor}", "hreflang": lang}
+                self.assertEqual(links[links.index(worked) + 1], expected)
+                self.assertEqual([h for h in guide_page.find("h3") if h.get("id") == holiday],
+                                 [{"id": holiday, "tabindex": "-1"}])
 
     def test_network_home_opens_the_local_worked_support_handoff(self):
         anchor = "support-handoff-worked-example"
@@ -4903,6 +6827,35 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(field_page.find("html")[0]["lang"], lang)
                 self.assertTrue(any(h.get("id") == frag for h in field_page.find("h2") + field_page.find("h3")))
 
+    def test_holiday_substitute_stays_pending_and_opens_local_intake(self):
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                support_suffix = "" if locale == "en" else f"-{locale}"
+                field_suffix = "-pt-br" if locale == "pt" else support_suffix
+                source = ROOT / f"app-network-ai-customer-support-2026{support_suffix}.html"
+                target = f"app/network-field-service-showcase{field_suffix}.html"
+                lang = guides.UI[locale]["lang"]
+                page = Page(source.read_text(encoding="utf-8"))
+                self.assertEqual([h for h in page.find("h3") if h.get("id") == "holiday-substitute-example"],
+                                 [{"id": "holiday-substitute-example", "tabindex": "-1"}])
+                self.assertEqual([a for a in page.find("a") if "data-holiday-substitute-intake" in a],
+                                 [{"data-holiday-substitute-intake": None, "href": target + "#service-intake",
+                                   "hreflang": lang}])
+                intake_source = (ROOT / target).read_text(encoding="utf-8")
+                intake = Page(intake_source)
+                self.assertEqual(intake.find("html")[0]["lang"], lang)
+                self.assertTrue(any(s.get("id") == "service-intake" and s.get("tabindex") == "-1"
+                                    for s in intake.find("section")))
+                block = intake_source.split('id="service-intake"', 1)[1].split("</section>", 1)[0]
+                reverse = f"/zion-app-network/app-network-ai-customer-support-2026{support_suffix}.html#holiday-substitute-example"
+                links = Page(block).find("a")
+                self.assertEqual([a for a in links if a["href"] == reverse],
+                                 [{"href": reverse, "hreflang": lang}])
+                self.assertEqual(links[-1], {"href": reverse, "hreflang": lang})
+                card = block.split('<article class="card">')[-1]
+                self.assertEqual(Page(card).find("a"), [links[-1]])
+                self.assertEqual(Page(card).find("form") + Page(card).find("input") + Page(card).find("button"), [])
+
     def test_support_and_field_receipt_examples_link_back_to_each_other(self):
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
@@ -4930,10 +6883,21 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"class": "support-purchase-lot-example",
                      "href": f"{equipment}#equipment-purchase-lot", "hreflang": lang},
                     {"class": "support-field-receipt-example", "href": href, "hreflang": lang},
+                    {"class": "support-late-po-window-example",
+                     "href": f"app-network-operations-evidence-checklist-2026{field_suffix}.html#late-po-window-example",
+                     "hreflang": lang},
                 ])
                 self.assertEqual(
                     [a.get("href") for a in Page(html).find("a")].count(href), 1
                 )
+                schedule = Page((ROOT / f"app-network-operations-evidence-checklist-2026{field_suffix}.html")
+                                .read_text(encoding="utf-8"))
+                self.assertEqual(schedule.find("html")[0]["lang"], lang)
+                self.assertEqual([h for h in schedule.find("h3") if h.get("id") == "late-po-window-example"],
+                                 [{"id": "late-po-window-example", "tabindex": "-1"}])
+                self.assertEqual([a for a in schedule.find("a") if 'data-late-po-support-return' in a],
+                                 [{"href": f"{source.name}#support-handoff-worked-example",
+                                   "hreflang": lang, "data-late-po-support-return": None}])
                 field_html = destination.read_text(encoding="utf-8")
                 field = Page(field_html)
                 self.assertEqual(field.find("html")[0]["lang"], lang)
@@ -4987,7 +6951,13 @@ class LocalizedGuideTests(unittest.TestCase):
                      "hreflang": lang},
                     {"class": "purchase-lot-shared-queue", "href": f"/zion-app-network/cases-{locale}.html#agents",
                      "hreflang": lang},
+                    {"href": f"storage-maintenance-briefing-2026{equipment_suffix}.html#spare-readiness",
+                     "hreflang": lang, "data-purchase-lot-spare-readiness": None},
                 ])
+                spare = Page((ROOT / f"storage-maintenance-briefing-2026{equipment_suffix}.html").read_text(encoding="utf-8"))
+                self.assertEqual(spare.find("html")[0]["lang"], lang)
+                self.assertEqual([s.get("tabindex") for s in spare.find("section")
+                                  if s.get("id") == "spare-readiness"], ["-1"])
 
     def test_q4_edge_deployment_opens_the_local_station_latency_case(self):
         q4 = next(g for g in self.models if g["id"] == "q4-showcase")
@@ -5053,10 +7023,39 @@ class LocalizedGuideTests(unittest.TestCase):
                 lang = guides.UI[locale]['lang']
                 preparation = f'datacenter-service-request-guide-2026{suffix}.html'
                 example_links = Page(example).find('a')
+                return_guide = f'asset-return-verification-guide{suffix}.html'
+                return_href = f'/zion-app-network/{return_guide}#split-custody'
                 self.assertEqual([a['href'] for a in example_links], [
                     preparation + '#prepare-quote',
-                    'https://ziontechgroup.com/pt/#instalacao-unidade-fita', href,
+                    'https://ziontechgroup.com/pt/#instalacao-unidade-fita', href, return_href,
+                    '#shared-ticket-time',
                 ])
+                self.assertEqual(example_links[3], {
+                    'href': return_href, 'hreflang': lang, 'data-independent-return-evidence': None,
+                })
+                self.assertEqual(example_links[4], {
+                    'href': '#shared-ticket-time', 'hreflang': lang, 'data-two-ticket-shared-time': None,
+                })
+                shared = source.split('id="shared-ticket-time"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(len(Page(shared).find('ol')), 1)
+                self.assertEqual(Page(shared).find('a'), [
+                    {'href': '/field-workforce-analytics/' + ('' if locale == 'en' else locale + '/'),
+                     'hreflang': lang, 'data-shared-time-tool': None},
+                    {'href': '#report', 'data-shared-time-report': None},
+                    {'href': '#' + anchor, 'hreflang': lang, 'data-shared-time-two-tickets': None},
+                    {'href': f'/zion-app-network/field-visit-handoff-2026{suffix}.html#assisted-installation',
+                     'hreflang': lang, 'data-shared-time-second-technician': None},
+                ])
+                assisted = Page((ROOT / f'field-visit-handoff-2026{suffix}.html').read_text())
+                self.assertEqual(assisted.find('html')[0]['lang'], lang)
+                self.assertEqual([h for h in assisted.find('h2') if h.get('id') == 'assisted-installation'],
+                                 [{'id': 'assisted-installation', 'tabindex': '-1'}])
+                self.assertEqual([attrs.get('tabindex') for attrs in target.find('section')
+                                  if attrs.get('id') == 'shared-ticket-time'], ['-1'])
+                return_target = Page((ROOT / return_guide).read_text(encoding='utf-8'))
+                self.assertEqual(return_target.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in return_target.find('section')
+                                  if s.get('id') == 'split-custody'], ['-1'])
                 self.assertEqual(example_links[0], {'href': preparation + '#prepare-quote',
                                                     'hreflang': lang, 'data-follow-up-visit': None})
                 guide = Page((ROOT / preparation).read_text())
@@ -5161,6 +7160,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 filename = f"field-quote-readiness-2026{suffix}.html"
                 href = f"/zion-app-network/{filename}#{anchor}"
                 self.assertEqual(len(Page(block).find("a")), 5)
+                self.assertEqual([a["href"] for a in Page(block).find("a") if "/discovery/" in a["href"]],
+                                 [f"https://ziontechgroup.com/{code}/discovery/"])
+                self.assertEqual(Page(block).find("a")[2]["href"], f"https://ziontechgroup.com/{code}/discovery/")
                 self.assertEqual([a for a in Page(block).find("a") if a["href"].endswith("#" + anchor)],
                                  [{"href": href, "hreflang": lang}])
                 target = Page((ROOT / filename).read_text(encoding="utf-8"))
@@ -5346,12 +7348,23 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([link for link in links if link['href'] == href], [links[5]])
                 self.assertIn(guides.esc(card['description']), html)
                 self.assertIn(guides.esc(card['relatedLink']['label']), html)
-                target = Page((ROOT / name).read_text(encoding='utf-8'))
+                target_text = (ROOT / name).read_text(encoding='utf-8')
+                target = Page(target_text)
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 anchors = [attrs for attrs in target.find('section') if attrs.get('id') == 'pilot-case-mix']
                 self.assertEqual([(x.get('tabindex'), x.get('aria-labelledby')) for x in anchors],
                                  [('-1', 'pilot-case-mix-title')])
                 self.assertEqual(sum(a.get('id') == 'pilot-case-mix-title' for a in target.find('h2')), 1)
+                sample = target_text.split('id="pilot-case-mix"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(sample).find('a'), [
+                    {'href': f'app-selection-evidence-scorecard-2026{suffix}.html#criterion-1-baseline-example',
+                     'hreflang': lang, 'data-pilot-baseline-scorecard': None},
+                    {'href': '#pilot-contents'},
+                    {'href': guides.local_path(guide, locale) + '#more-planning',
+                     'hreflang': lang, 'data-pilot-case-mix-planning-return': None},
+                ])
+                self.assertEqual([a.get('tabindex') for a in Page(guides.render(guide, locale, self.models)).find('section')
+                                  if a.get('id') == 'more-planning'], ['-1'])
         self.assertEqual(len(labels), len(suffixes))
 
     def test_planning_cost_example_compares_the_same_period_in_each_locale(self):
@@ -5488,6 +7501,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                             'hreflang': guides.UI[locale]['lang']})
                 self.assertIn('field-documentation-readiness', links[4]['href'])
                 workflow = guides.render(field, locale, self.models).split('id="service-workflow"', 1)[1].split('</section>', 1)[0]
+                self.assertTrue(workflow.startswith(' tabindex="-1" aria-labelledby="service-workflow-title">'))
                 self.assertIn('SW-07', workflow)
                 field_catalog_target = guides.route(catalog, locale) + f'#field-ticket-{locale}'
                 return_links = [a for a in Page(workflow).find('a')
@@ -5665,6 +7679,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(target.find('html')[0]['lang'], language)
                 self.assertEqual([a.get('tabindex') for a in target.find('h2')
                                   if a.get('id') == 'signed-report-correction'], ['-1'])
+                report = (ROOT / destination).read_text(encoding='utf-8')
+                block = report.split('aria-labelledby="signed-report-correction"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(block).find('a'), [
+                    {'class': 'report-correction-request',
+                     'href': f'field-documentation-readiness{suffix}.html#pedido-titulo', 'hreflang': language},
+                    {'class': 'report-correction-signature-review',
+                     'href': f'app-network-batch80-oct05{suffix}.html#review-status', 'hreflang': language},
+                    {'class': 'report-correction-storage-evidence',
+                     'href': f'storage-maintenance-briefing-2026{suffix}.html#execution-evidence', 'hreflang': language},
+                    {'class': 'report-correction-asset-return',
+                     'href': f'/zion-app-network/asset-return-verification-guide{suffix}.html#verify-return', 'hreflang': language},
+                ])
+                self.assertEqual([a.get('tabindex') for a in Page(html).find('section')
+                                  if a.get('id') == 'review-status'], ['-1'])
         self.assertEqual(len(labels), len(guides.LOCALES))
 
     def test_form_builder_intake_links_to_the_local_rental_site_change_example(self):
@@ -5688,10 +7716,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 field = next(s for s in model['locales'][locale]['sections'] if s['id'] == 'request-to-completion')
                 resource = next(r for r in field['resources'] if r['href'] == primary)
                 labels.add(resource['relatedLink']['label'])
-                target = Page((ROOT / destination).read_text(encoding='utf-8'))
+                target_source = (ROOT / destination).read_text(encoding='utf-8')
+                target = Page(target_source)
                 self.assertEqual(target.find('html')[0]['lang'], language)
                 self.assertEqual([a.get('tabindex') for a in target.find('section')
                                   if a.get('id') == 'rented-equipment-site-change'], ['-1'])
+                example = target_source.split('id="rented-equipment-site-change"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(example).find('a'), [
+                    {'href': '#main'},
+                    {'href': f'field-service-completion-pack-2026{suffix}.html#report', 'hreflang': language},
+                    {'href': f'asset-return-verification-guide{suffix}.html#split-custody', 'hreflang': language},
+                    {'href': f'/zion-app-network/form-builder-planning-guide{suffix}.html#request-to-completion',
+                     'hreflang': language, 'data-rented-site-request-return': None},
+                ])
+                self.assertEqual([a.get('tabindex') for a in Page(html).find('section')
+                                  if a.get('id') == 'request-to-completion'], ['-1'])
         self.assertEqual(len(labels), len(guides.LOCALES))
 
     def test_legal_review_and_form_planning_link_in_the_same_locale(self):
@@ -5823,6 +7862,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('420 kWh', example)
                 self.assertIn('330 kWh', example)
 
+    def test_missing_meter_reading_has_a_focusable_local_round_trip(self):
+        for suffix, lang in (('', 'en'), ('-pt-br', 'pt-BR'), ('-es', 'es'),
+                             ('-fr', 'fr'), ('-de', 'de')):
+            with self.subTest(lang=lang):
+                baseline = f'app-network-batch78-oct04{suffix}.html'
+                missing = f'app/network-green-energy-education-showcase{suffix}.html'
+                for filename, section_id, link_index, expected_count, href in (
+                    (baseline, 'energy-water', 12, 14, f'/zion-app-network/{missing}#energy'),
+                    (missing, 'energy', 1, 6,
+                     f'https://ziontechgroup.com/zion-app-network/{baseline}#energy-water'),
+                ):
+                    html = (ROOT / filename).read_text(encoding='utf-8')
+                    sections = [attr for attr in Page(html).find('section') if attr.get('id') == section_id]
+                    self.assertEqual(sections, [{
+                        'class': 'section', 'id': section_id, 'tabindex': '-1',
+                        'aria-labelledby': section_id + '-title',
+                    }])
+                    section = html.split(f'id="{section_id}"', 1)[1].split('</section>', 1)[0]
+                    links = Page(section).find('a')
+                    self.assertEqual(len(links), expected_count)
+                    self.assertEqual(links[link_index], {'href': href, 'hreflang': lang})
+                    self.assertEqual(sum(link.get('href') == href for link in links), 1)
+
     def test_green_energy_reports_missing_readings_without_claiming_savings(self):
         guide = next(g for g in self.models if g['id'] == 'green-education')
         captions = set()
@@ -5884,10 +7946,23 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([link['href'] for link in links], [primary, coverage])
                     self.assertEqual(links[1]['hreflang'], lang)
                     self.assertEqual(section.count(coverage), 1)
-                target_page = Page((ROOT / target).read_text(encoding='utf-8'))
+                target_text = (ROOT / target).read_text(encoding='utf-8')
+                target_page = Page(target_text)
                 self.assertEqual(target_page.find('html')[0]['lang'], lang)
                 self.assertEqual([attrs.get('tabindex') for _, attrs in target_page.tags
                                   if attrs.get('id') == 'metric-coverage'], ['-1'])
+                metric = target_text.split('id="metric-coverage"', 1)[1].split('</div>', 1)[0]
+                mining_suffix = '-pt-br' if locale == 'pt' else suffix
+                self.assertEqual(Page(metric).find('a'), [
+                    {'href': f'/zion-app-network/mining-sample-planning-guide{mining_suffix}.html#sample-coverage',
+                     'hreflang': lang, 'data-sample-coverage-guide': None},
+                    {'href': f'/zion-app-network/cases-{locale}.html#restore',
+                     'hreflang': lang, 'data-analytics-recovery-case': None},
+                    {'href': guides.route(model, locale) + '#education',
+                     'hreflang': lang, 'data-analytics-education-coverage': None},
+                ])
+                self.assertEqual([s.get('tabindex') for s in Page(html).find('section')
+                                  if s.get('id') == 'education'], ['-1'])
 
     def test_tutoring_reference_links_to_local_pilot_case_mix_example(self):
         model = next(guide for guide in self.models if guide['id'] == 'green-education')
@@ -6089,26 +8164,26 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(scripts, [{'defer': None, 'src': '/zion-app-network/assets/preserve-return-guide-v2.js'}])
                 elif model['id'] == 'catalog-navigation':
                     self.assertEqual(scripts, [
-                        {'defer': None, 'src': '/zion-app-network/assets/preserve-catalog-resource-path.js?v=operational-planning'},
+                        {'defer': None, 'src': '/zion-app-network/assets/preserve-catalog-resource-path.js?v=translated-collections'},
                     ])
                     self.assertEqual(sum('data-preserve-catalog-resource-path' in n for n in p.find('nav')), 1)
-                    self.assertGreaterEqual(set(ids), {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'})
-                    self.assertEqual([a.get('tabindex') for a in p.find('section')
-                                      if a.get('id') in {f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}'}],
-                                     ['-1', '-1', '-1'])
+                    self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'}, {
+                        f'start-here-{locale}', f'resource-path-{locale}', f'field-ticket-{locale}',
+                        f'operational-planning-{locale}', f'translated-collections-{locale}',
+                    })
                 elif model['id'] in {'mining-planning', 'storage-maintenance', 'reliability-sre', 'service-request', 'field-service', 'legal-ops', 'form-builder-planning', 'people-energy', 'calculator-planning', 'real-estate', 'q4-showcase', 'green-education', 'govtech'}:
                     fragment, version = {
-                        'green-education': ('education', 'green-education-sections'),
+                        'green-education': ('education', 'green-education-energy-anchor'),
                         'govtech': ('services', 'govtech-review-sections'),
                         'calculator-planning': ('planning-tools', 'calculator-planning-sections'),
                         'mining-planning': ('sample-coverage', 'mining-sample-coverage'),
-                        'storage-maintenance': ('client-review', 'storage-spare-readiness'),
+                        'storage-maintenance': ('client-review', 'storage-execution-evidence'),
                         'people-energy': ('people-planning', 'people-energy-baseline'),
                         'real-estate': ('property-resources', 'property-resources'),
                         'q4-showcase': ('property', 'q4-showcase-sections'),
                         'reliability-sre': ('controlled-change', 'incident-evidence'),
-                        'service-request': ('review-handoff', 'service-request-rescheduled'),
-                        'field-service': ('service-intake', 'field-service-decisions'),
+                        'service-request': ('review-handoff', 'service-request-po-site'),
+                        'field-service': ('service-intake', 'field-service-workflow'),
                         'legal-ops': ('documents', 'legal-review-sections'),
                         'form-builder-planning': ('request-to-completion', 'form-builder-starting-point'),
                     }[model['id']]
@@ -6120,7 +8195,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertIn(fragment, ids)
                     if model['id'] == 'field-service':
                         self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'},
-                                         {'service-intake', 'field-resources'})
+                                         {'service-intake', 'service-workflow', 'field-resources'})
                     if model['id'] == 'q4-showcase':
                         sections = {'property', 'education', 'energy', 'space', 'platform', 'governance'}
                         self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'}, sections)
@@ -6132,7 +8207,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                          {'services', 'operations'})
                     if model['id'] == 'green-education':
                         self.assertEqual({a['id'] for a in p.find('section') if a.get('tabindex') == '-1'},
-                                         {'education', 'pilot-decision'})
+                                         {'education', 'pilot-decision', 'energy'})
                     if model['id'] == 'calculator-planning':
                         self.assertEqual([a.get('tabindex') for a in p.find('section')
                                           if a.get('id') in {'planning-tools', 'more-planning'}], ['-1', '-1'])
@@ -6180,7 +8255,18 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": f"/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-destination-example",
                      "hreflang": language},
                     {"href": f"/zion-ai-rma-tracker/{rma_file}#rma-example", "hreflang": language},
+                    {"href": f"/zion-app-network/{report_path}#"+("dois-chamados" if locale == "pt" else "two-tickets"),
+                     "hreflang": language},
+                    {"href": f"/zion-app-network/app/network-industry-planning{suffix}.html#logistics-shift-handoff",
+                     "hreflang": language},
+                    {"href": f"/zion-app-network/field-visit-handoff-2026{suffix}.html#rented-equipment-site-change",
+                     "hreflang": language},
                 ])
+                logistics = next(g for g in self.models if g["id"] == "industry-planning")
+                handoff = guides.render(logistics, locale, self.models).split('id="logistics-shift-handoff"', 1)[1].split("</section>", 1)[0]
+                self.assertTrue(handoff.startswith(' tabindex="-1"'))
+                self.assertEqual([a for a in Page(handoff).find("a") if a["href"].endswith("#split-custody")],
+                                 [{"href": guides.route(model, locale) + "#split-custody", "hreflang": language}])
                 move = next(g for g in self.models if g["id"] == "service-request")
                 move_block = guides.render(move, locale, self.models).split('id="review-handoff"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual([a for a in Page(move_block).find("a") if a["href"].endswith("#split-custody")],
@@ -6189,6 +8275,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(report.find("html")[0]["lang"], language)
                 self.assertEqual([s.get("tabindex") for s in report.find("section")
                                   if s.get("id") == "report"], ["-1"])
+                tickets = "dois-chamados" if locale == "pt" else "two-tickets"
+                self.assertEqual([h.get("tabindex") for h in report.find("h2") if h.get("id") == tickets], ["-1"])
+                example = (ROOT / report_path).read_text(encoding="utf-8").split(f'<section aria-labelledby="{tickets}">', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(example).find("a") if "data-independent-return-evidence" in a],
+                                 [{"href": guides.route(model, locale) + "#split-custody", "hreflang": language,
+                                   "data-independent-return-evidence": None}])
                 self.assertFalse(Page(block).find("form") or Page(block).find("input"))
 
     def test_calculator_guide_explains_the_capacity_demo_growth_rates(self):
@@ -6356,10 +8448,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 request = f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#define-request'
                 discovery = guides.ORIGIN + ('/discovery/' if locale == 'pt' else f'/{locale}/discovery/') + '#dq'
                 self.assertEqual(len(sec['resources']), 2)
+                evidence = f'/zion-app-network/field-documentation-readiness{suffix}.html#pedido-titulo'
+                discovery_card = sec['resources'][1]
+                self.assertEqual(discovery_card['href'], discovery)
+                self.assertEqual(discovery_card['relatedLink']['href'], evidence)
                 rendered = guides.render(model, locale, self.models)
                 block = rendered.split('id="maintenance-brief"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual(Page(block).find('a'), [{'href': url, 'hreflang': lang}
-                                                         for url in (request, href, discovery)])
+                                                         for url in (request, href, discovery, evidence)])
+                self.assertIn(guides.esc(discovery_card['description']), block)
+                self.assertIn(guides.esc(discovery_card['relatedLink']['label']), block)
+                documentation = Page((ROOT / f'field-documentation-readiness{suffix}.html').read_text(encoding='utf-8'))
+                self.assertEqual(documentation.find('html')[0]['lang'], lang)
+                self.assertEqual([(h.get('id'), h.get('tabindex')) for h in documentation.find('h2')
+                                  if h.get('id') == 'pedido-titulo'], [('pedido-titulo', '-1')])
                 self.assertIn(guides.comparison_table(sec['table']), block)
                 self.assertEqual([a['href'] for a in Page(rendered).find('a')].count(href), 1)
                 self.assertIn(guides.esc(card['description']), block)
@@ -6643,6 +8745,42 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = Page((ROOT / sre).read_text())
                 self.assertEqual(target.find('html')[0]['lang'], lang)
                 self.assertEqual(sum(s.get('id') == 'controlled-change' for s in target.find('section')), 1)
+                report_file = f'field-service-completion-pack-2026{suffix}.html'
+                report_href = report_file + '#report'
+                self.assertEqual(links[-3:], [
+                    {'href': f'app-network-batch77-oct04{suffix}.html#reliability', 'hreflang': lang},
+                    {'href': href, 'hreflang': lang},
+                    {'href': report_href, 'hreflang': lang, 'data-certificate-renewal-report': None},
+                ])
+                self.assertEqual(hub.count('id="certificate-renewal-evidence"'), 1)
+                self.assertEqual([a for a in Page(card).find('p') if a.get('id') == 'certificate-renewal-evidence'],
+                                 [{'id': 'certificate-renewal-evidence', 'tabindex': '-1'}])
+                case = card.split('<p id="certificate-renewal-evidence" tabindex="-1">', 1)[1].split('</p>', 1)[0]
+                translations = {
+                    "en": ("Fictional certificate renewal:",
+                             "The issuer confirms renewal, but installation and the agreed service check remain pending. Record issuance, observed validity after authorized installation and the service-check result separately; keep customer sign-off pending until separately confirmed. If purchase or an on-site visit is required, obtain written customer acceptance of the scope, the matching purchase order and Zion’s separate operational release before proceeding.",
+                             "Record the evidence and open items in the completion report"),
+                    "pt-BR": ("Renovação fictícia de certificado:",
+                             "O emissor confirma a renovação, mas a instalação e a verificação de serviço acordada seguem pendentes. Registre separadamente a emissão, a validade observada após a instalação autorizada e o resultado da verificação; mantenha o aceite final do cliente pendente até sua confirmação separada. Se for necessária compra ou visita presencial, obtenha o aceite escrito do escopo pelo cliente, a ordem de compra correspondente e a liberação operacional separada da Zion antes de prosseguir.",
+                             "Registre as evidências e pendências no relatório de conclusão"),
+                    "es": ("Renovación ficticia de un certificado:",
+                             "El emisor confirma la renovación, pero la instalación y la comprobación del servicio acordada siguen pendientes. Registre por separado la emisión, la validez observada tras la instalación autorizada y el resultado de la comprobación; mantenga pendiente la aceptación final del cliente hasta su confirmación por separado. Si hace falta una compra o visita presencial, obtenga la aceptación escrita del alcance por el cliente, la orden de compra correspondiente y la autorización operativa independiente de Zion antes de proceder.",
+                             "Registre las evidencias y los puntos pendientes en el informe de cierre"),
+                    "fr": ("Renouvellement fictif d’un certificat :",
+                             "L’émetteur confirme le renouvellement, mais l’installation et le contrôle du service convenu restent en attente. Consignez séparément l’émission, la validité constatée après l’installation autorisée et le résultat du contrôle ; laissez la validation finale du client en attente jusqu’à sa confirmation distincte. Si un achat ou une intervention sur site est nécessaire, obtenez l’accord écrit du client sur le périmètre, le bon de commande correspondant et l’autorisation opérationnelle distincte de Zion avant de poursuivre.",
+                             "Consigner les preuves et les points en attente dans le compte rendu"),
+                    "de": ("Fiktive Zertifikatserneuerung:",
+                             "Der Aussteller bestätigt die Erneuerung, doch die Installation und die vereinbarte Serviceprüfung stehen noch aus. Dokumentieren Sie Ausstellung, festgestellte Gültigkeit nach genehmigter Installation und Ergebnis der Serviceprüfung getrennt; lassen Sie die abschließende Kundenabnahme bis zu ihrer gesonderten Bestätigung offen. Sind ein Kauf oder ein Vor-Ort-Einsatz erforderlich, holen Sie zuvor die schriftliche Kundenzusage zum Leistungsumfang, die passende Bestellung und die separate operative Freigabe von Zion ein.",
+                             "Nachweise und offene Punkte im Abschlussbericht dokumentieren"),
+                }
+                title, description, label = translations[lang]
+                self.assertEqual(case, f'<strong>{title}</strong> {description} <a href="{report_href}" '
+                                       f'hreflang="{lang}" data-certificate-renewal-report>{label}</a>.')
+                self.assertEqual(Page(case).find('form') + Page(case).find('input'), [])
+                report = Page((ROOT / report_file).read_text(encoding='utf-8'))
+                self.assertEqual(report.find('html')[0]['lang'], lang)
+                self.assertEqual([s for s in report.find('section') if s.get('id') == 'report'],
+                                 [{'id': 'report', 'tabindex': '-1', 'aria-labelledby': 'report-title'}])
 
 
     def test_devops_catalog_locale_sections_keep_focus_and_local_home_links(self):
@@ -6905,6 +9043,9 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 home = 'index.html' if locale == 'en' else f'home-{locale}.html'
                 source = (ROOT / home).read_text(encoding='utf-8')
+                self.assertEqual([a for a in Page(source).find('article') if a.get('id') == 'field-calculators'],
+                                 [{'class': 'visit-case', 'id': 'field-calculators', 'tabindex': '-1',
+                                   'aria-labelledby': 'calculators-title'}])
                 panel = source.split('id="field-calculators"', 1)[1].split('</article>', 1)[0]
                 expected = [renderer.path(model, locale) + '#calculator' for model in ('delay', 'team', 'stock', 'line')]
                 self.assertEqual([a['href'] for a in Page(panel).find('a')], expected)
@@ -6913,7 +9054,9 @@ class LocalizedGuideTests(unittest.TestCase):
                     dest_source = (ROOT / dest).read_text(encoding='utf-8')
                     page = Page(dest_source)
                     self.assertEqual(page.find('html')[0]['lang'], guides.UI[locale]['lang'])
-                    self.assertEqual(len([s for s in page.find('section') if s.get('id') == 'calculator']), 1)
+                    self.assertEqual([s.get('tabindex') for s in page.find('section') if s.get('id') == 'calculator'], ['-1'])
+                    back = renderer.BASE + ('' if locale == 'en' else home) + '#field-calculators'
+                    self.assertEqual([a['href'] for a in page.find('a') if a['href'] == back], [back])
                     calculator = dest_source.split('id="calculator"', 1)[1].split('</section>', 1)[0]
                     self.assertTrue(Page(calculator).find('input'))
                     self.assertTrue(Page(calculator).find('output'))
@@ -6982,7 +9125,7 @@ class LocalizedGuideTests(unittest.TestCase):
                                           if s.get("id") == "spare-readiness"], ["-1"])
                         spare = target_text.split('id="spare-readiness"', 1)[1].split('</section>', 1)[0]
                         links = Page(spare).find("a")
-                        self.assertEqual(len(links), 2)
+                        self.assertEqual(len(links), 4)
                         self.assertEqual(links[0], {
                             "href": f"{renderer.BASE}datacenter-service-request-guide-2026{suffix}.html#define-request",
                             "hreflang": lang, "data-guide-section-return": None,
@@ -6991,7 +9134,30 @@ class LocalizedGuideTests(unittest.TestCase):
                             "href": renderer.path("stock", locale) + "#calculator",
                             "hreflang": lang, "data-guide-section-follow-up": None,
                         })
-                    if model in ("stock", "delay"):
+                        quote_file = f"field-quote-readiness-2026{suffix}.html"
+                        part_anchor = "quote-part-identification-example"
+                        self.assertEqual(links[2], {
+                            "href": renderer.BASE + quote_file + "#" + part_anchor, "hreflang": lang,
+                        })
+                        self.assertEqual(links[3], {
+                            "href": request["href"], "hreflang": lang,
+                        })
+                        self.assertEqual(target_text.count(request["href"]), 1)
+                        quote_text = (ROOT / quote_file).read_text(encoding="utf-8")
+                        quote = Page(quote_text)
+                        self.assertEqual(quote.find("html")[0]["lang"], lang)
+                        self.assertEqual([s.get("tabindex") for s in quote.find("section")
+                                          if s.get("id") == part_anchor], ["-1"])
+                        example = quote_text.split(f'id="{part_anchor}"', 1)[1].split("</section>", 1)[0]
+                        self.assertEqual(Page(example).find("a"), [{
+                            "data-part-identification-next": None,
+                            "href": target + "#spare-readiness", "hreflang": lang,
+                        }, {
+                            "data-part-identification-power": None,
+                            "href": renderer.BASE + f"power-service-readiness{suffix}.html#nameplate-evidence",
+                            "hreflang": lang,
+                        }])
+                    if model in ("stock", "delay", "team", "line"):
                         self.assertEqual(page, renderer.render(model, locale))
                         self.assertIn('id="calculator" tabindex="-1"', page)
                     else:
@@ -7275,10 +9441,15 @@ class LocalizedGuideTests(unittest.TestCase):
                 analytics = (ROOT / f"app-network-ai-data-analytics-2026{analytics_suffix}.html").read_text()
                 coverage = analytics.split('id="metric-coverage"', 1)[1].split("</div>", 1)[0]
                 coverage_links = Page(coverage).find("a")
-                self.assertEqual(len(coverage_links), 2)
+                self.assertEqual(len(coverage_links), 3)
                 self.assertIn("data-sample-coverage-guide", coverage_links[0])
                 self.assertEqual(coverage_links[1], {
                     "href": href, "hreflang": guides.UI[locale]["lang"], "data-analytics-recovery-case": None,
+                })
+                education_suffix = "-pt-br" if locale == "pt" else analytics_suffix
+                self.assertEqual(coverage_links[2], {
+                    "href": f"/zion-app-network/app/network-green-energy-education-showcase{education_suffix}.html#education",
+                    "hreflang": guides.UI[locale]["lang"], "data-analytics-education-coverage": None,
                 })
                 for number in ("492", "500", "8"):
                     self.assertRegex(coverage, rf"\b{number}\b")
@@ -7462,6 +9633,61 @@ class LocalizedGuideTests(unittest.TestCase):
                     route = (ROOT / f"practice/{slug}-{locale}.html").read_text(encoding="utf-8")
                     self.assertIn(f"locale: {locale}\n", route)
                     self.assertIn(f"topic: {slug}\n", route)
+
+    def test_implementation_vault_manual_guide_preserves_evidence_and_local_routes(self):
+        spec = importlib.util.spec_from_file_location("vault", ROOT / "gen_vault.py")
+        vault = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(vault)
+        base = "https://ziontechgroup.com/zion-app-network/"
+        locales = (("en", "en"), ("pt", "pt-BR"), ("es", "es"), ("fr", "fr"), ("de", "de"))
+        for code, lang in locales:
+            with self.subTest(locale=lang):
+                name = vault.filename(code)
+                source = (ROOT / name).read_text(encoding="utf-8")
+                self.assertEqual(source, vault.assemble(code))
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                self.assertEqual([a["href"] for a in page.find("link") if a["rel"] == "canonical"], [base + name])
+                self.assertEqual([a["content"] for a in page.find("meta") if a.get("property") == "og:url"], [base + name])
+                nav = Page(source.split('<nav class="langbar"', 1)[1].split("</nav>", 1)[0])
+                active = [a for a in nav.find("a") if a.get("aria-current") == "page"]
+                self.assertEqual(active, [{"class": "active", "aria-current": "page", "href": base + name,
+                                           "lang": lang, "hreflang": lang}])
+                cards = re.findall(r'<div class="card">(.*?)</div>', source, re.S)
+                self.assertEqual(len(cards), 6)
+                for card in cards:
+                    self.assertEqual(Page(card).find("a"), [])
+                    self.assertIn('<span class="app-availability">', card)
+                self.assertEqual(source.count('<span class="app-availability">'), 6)
+                gate = {
+                    "en": "written confirmation, a matching PO and Zion operational release",
+                    "pt": "confirmação por escrito, PO correspondente e liberação operacional da Zion",
+                    "es": "confirmación escrita, una orden de compra correspondiente y autorización operativa de Zion",
+                    "fr": "confirmation écrite, un bon de commande correspondant et le feu vert opérationnel de Zion",
+                    "de": "schriftliche Bestätigung, eine passende Bestellung und die betriebliche Freigabe durch Zion",
+                }[code]
+                self.assertIn(gate, source)
+                self.assertNotIn("https://ziontechgroup.com/implementation-vault/", source)
+                self.assertNotIn("https://github.com/Zion-support/zion-implementation-vault", source)
+                self.assertNotIn(base + "app/app-network-implementation-vault", source)
+                actions = Page(source.split('<div class="disc">', 1)[1].split("</div>", 1)[0]).find("a")
+                discovery = "https://ziontechgroup.com/" + ("" if code == "pt" else code + "/") + "discovery/"
+                home = base + ("" if code == "en" else f"home-{code}.html")
+                self.assertEqual(actions, [{"class": "cta green", "href": discovery, "hreflang": lang},
+                                           {"class": "cta alt", "href": home, "hreflang": lang}])
+                self.assertIn('hreflang="en">' + vault.BODY[code]["notes"] + "</a>", source)
+                self.assertIn('hreflang="en">' + vault.BODY[code]["rollup"] + "</a>", source)
+                self.assertEqual(source.count(f'href="https://ziontechgroup.com/{code}/" hreflang="{lang}"'), 2)
+        for doc in ("SPOTLIGHT-implementation-vault-2026.md", "APPS_INDEX-BATCH121-VAULT.md",
+                    "app-network-implementation-vault-2026.md", "INTERLINKS-implementation-vault-2026.md"):
+            with self.subTest(doc=doc):
+                text = (ROOT / doc).read_text(encoding="utf-8")
+                self.assertNotIn("https://ziontechgroup.com/implementation-vault/", text)
+                self.assertNotIn("https://github.com/Zion-support/zion-implementation-vault", text)
+                self.assertNotIn(base + "app/app-network-implementation-vault", text)
+                self.assertIn("not verified", text)
+                self.assertIn("matching PO", text)
+                self.assertIn("Zion operational release", text)
 
 
 if __name__=='__main__':

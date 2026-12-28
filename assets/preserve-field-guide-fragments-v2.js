@@ -43,7 +43,8 @@
   }
 
   const additionalSections = {
-    education: ['pilot-decision'],
+    'before-closure': ['acceptance-pending-example'],
+    education: ['pilot-decision', 'energy'],
     'planning-tools': ['more-planning'],
     property: ['education', 'energy', 'space', 'platform', 'governance'],
     'transcript-review': ['voice-appointments', 'voice-appointment-conflict'],
@@ -51,12 +52,12 @@
     documents: ['review-status'],
     'report-handoff-example': ['pedido-titulo', 'timestamp-reconciliation-example', 'photo-restriction'],
     'controlled-change': ['incident-evidence'],
-    'service-intake': ['field-resources'],
-    'client-review': ['spare-readiness'],
+    'service-intake': ['field-resources', 'service-workflow'],
+    'client-review': ['spare-readiness', 'execution-evidence'],
     'people-planning': ['energy-water'],
-    'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation'],
+    'review-handoff': ['define-request', 'prepare-quote', 'rescheduled-installation', 'po-site-mismatch-example'],
     'request-to-completion': ['starting-point', 'tray-fit', 'return-intake'],
-    'representative-test': ['partial-verification', 'departure-example-title'],
+    'representative-test': ['partial-verification', 'departure-example-title', 'pos-dual-barcode-test'],
     'sample-handoff': [
       'rack-access-evidence', 'scope-change-example', 'scope-change-title', 'scope-change-message',
       'replacement-serial-mismatch', 'rented-equipment-site-change',
@@ -66,7 +67,7 @@
       'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title',
     ],
     'equipment-destination-example': [
-      'equipment-availability-example', 'equipment-purchase-lot',
+      'equipment-availability-example', 'equipment-purchase-lot', 'warranty-repair-cost-example',
     ],
   };
   const allowed = new Set([sectionId, ...(additionalSections[sectionId] || [])].map(id => '#' + id));

@@ -1,25 +1,23 @@
-# Interlink Map — AI Recruiting Pipeline Agent (Batch 127)
+# Historical interlink map — Field-service coverage planning (Batch 127)
 
-Master interlink map for the ai-recruiting-pipeline cluster, linking all apps and the live hub.
+The five published guides retain the original Recruiting Pipeline filenames for link continuity. Their current subject is manual field-service coverage planning with fictional service requests, not candidate records. They do not recruit, rank or screen people, make employment decisions, schedule visits or update an ATS or CRM. Standalone app and repository availability are not verified.
 
-## Live hub & showcase
+## Published guides and free Discovery
 
-- Hub: `app-network-ai-recruiting-pipeline-2026.html` → `https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026.html`
-- Repo: `zion-ai-recruiting-pipeline` → `https://github.com/Zion-support/zion-ai-recruiting-pipeline`
+| Language | Field-service coverage guide | Free Discovery |
+| --- | --- | --- |
+| English | [Guide](https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026.html) | [Discovery](https://ziontechgroup.com/en/discovery/#dq) |
+| Português (Brasil) | [Guia](https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026-pt.html) | [Discovery](https://ziontechgroup.com/pt/discovery/#dq) |
+| Español | [Guía](https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026-es.html) | [Discovery](https://ziontechgroup.com/es/discovery/#dq) |
+| Français | [Guide](https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026-fr.html) | [Discovery](https://ziontechgroup.com/fr/discovery/#dq) |
+| Deutsch | [Leitfaden](https://ziontechgroup.com/zion-app-network/app-network-ai-recruiting-pipeline-2026-de.html) | [Discovery](https://ziontechgroup.com/de/discovery/#dq) |
 
-## App-cluster interlinks (internal)
+Each guide links to an illustrative shift-coverage example and a field-visit intake checklist in the same language. These are planning references, not confirmed staff availability or authorization for a visit. Free Discovery offers suggested resources and an email-summary request; acceptance is not proof of delivery.
 
-- `app-network-ai-recruiting-pipeline-2026` ↔ `app-network-ai-sdr-multi-agent-2026` (same multi-agent engine)
-- `app-network-ai-recruiting-pipeline-2026` ↔ `app-network-sales-leadgen-2026` (sourcing the same way)
-- `app-network-ai-recruiting-pipeline-2026` ↔ `app-network-implementation-vault-2026` (ATS integration deployment)
+## Historical related-reading proposals
 
-## Discovery & commercial
+- `app-network-ai-sdr-multi-agent-2026` — original concept reference.
+- `app-network-sales-leadgen-2026` — historical related guide reference.
+- `app-network-implementation-vault-2026` — implementation planning reference.
 
-- Discovery: `https://ziontechgroup.com/discovery/`
-- Commercial BCC: `commercial@ziontechgroup.com`
-- Pricing rule: minimum 40% markup over all-in cost for Zion; no order without client written confirmation + PO.
-
-## Notes
-
-- All interlinks follow the canonical URL convention `https://ziontechgroup.com/zion-app-network/app/<slug>.html` + `hreflang` alternates for EN/PT-BR/ES/FR/DE.
-- Languages: en (canonical), pt-BR, es, fr, de.
+These historical proposals do not establish a recruiting system, ATS integration, deployment or automatic data transfer.

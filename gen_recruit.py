@@ -1,171 +1,331 @@
-import os
+"""Render the five-language static field-service coverage planning guide."""
+from html import escape
+from pathlib import Path
 
-WORK = '/Users/miami2/.hermes/profiles/agent-finops-ops/cache/apphub'
-os.makedirs(WORK, exist_ok=True)
-
-BASE = 'https://ziontechgroup.com/zion-app-network/app'
-CANON = f'{BASE}/app-network-ai-recruiting-pipeline-2026.html'
-L = {
-    'pt': f'{BASE}/app-network-ai-recruiting-pipeline-2026-pt.html',
-    'es': f'{BASE}/app-network-ai-recruiting-pipeline-2026-es.html',
-    'fr': f'{BASE}/app-network-ai-recruiting-pipeline-2026-fr.html',
-    'de': f'{BASE}/app-network-ai-recruiting-pipeline-2026-de.html',
-}
-LANGS = [('en', CANON), ('pt-BR', L['pt']), ('es', L['es']), ('fr', L['fr']), ('de', L['de'])]
-
+BASE = 'https://ziontechgroup.com/zion-app-network'
+NAMES = ('English', 'Português', 'Español', 'Français', 'Deutsch')
 BODY = {
-    'en': {
-        'langbar': '<nav class="langbar">🌐 <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-de.html">Deutsch</a></nav>',
-        'title': 'AI Recruiting Pipeline Agent — End-to-End Hiring Automation — Zion Tech Group',
-        'description': 'Free AI Recruiting Pipeline Agent hub: sourcing, conversational screening, interview scheduling, candidate engagement, and ATS/CRM write-back — for FE/technician hiring, done in your language.',
-        'h1': '🤖 AI Recruiting Pipeline Agent',
-        'pitch': 'Every FE or technician we need is one screen away — sourcing, screening, scheduling, and booked, without a single manual step. Multi-agent orchestrator (sourcing → screening → scheduling → engagement → ATS write-back) with recruiter-in-the-loop approvals. 24/7, multilingual, built for Zion\'s service team.',
-        'cards': [
-            ('🔍 Sourcing Agent', 'Searches LinkedIn, job boards, and professional networks for FE/technician candidates, ranked by fit.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📝 Screening Agent (conversational)', 'Chat/voice AI screening that scores candidates against role criteria, with interviewer confirmation.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📅 Interview Scheduling Agent', 'Resolves the three-sided scheduling problem (candidate × hiring manager × interviewer) via calendar integration.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('🗣️ Candidate Engagement Agent', '24/7 conversational engagement: instant answers, status updates, interview reminders, feedback delivery.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📋 ATS/CRM Write-Back', 'Writes candidate records and interview outcomes to the ATS/CRM (HubSpot), with audit trail.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📊 Pipeline & Time-to-Hire Analytics', 'Dashboards for sourcing sources, time-to-fill, quality-of-hire, and pipeline health.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
+    "en": {
+        "lang": "en",
+        "nav": "Language",
+        "title": "Plan field-service coverage with human review",
+        "desc": "A manual planning guide for field-service coverage, service windows, documented prerequisites and written operational approvals.",
+        "scope": "This static guide uses fictional service requests, not candidate records. It does not recruit, rank or screen people, make employment decisions, schedule visits or update an ATS or CRM.",
+        "groups": [
+            "Define the service requirement",
+            "Coordinate and document coverage"
         ],
-        'discovery_h2': '🧭 Free Discovery — always online, always free',
-        'discovery_p': 'Get your hiring pipeline automated: sourced, screened, scheduled, and booked, for FE/technicians and service roles. Your pipeline is generated instantly and emailed to you and our commercial team (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Start Free Discovery',
-        'discovery_cta2': 'Browse the App Network',
-    },
-    'pt': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-de.html">Deutsch</a></nav>',
-        'title': 'Agente Multi-Agente de Recrutamento com IA — automação completa de contratação — Zion Tech Group',
-        'description': 'Hub gratuito de Agente Multi-Agente de Recrutamento com IA: sourcing, triagem conversacional, agendamento de entrevistas, engajamento de candidatos e escrita no ATS/CRM — para contratações de FE/técnicos, no seu idioma.',
-        'h1': '🤖 Agente Multi-Agente de Recrutamento com IA',
-        'pitch': 'Todo FE ou técnico que precisarmos está a um ecrã de distância — sourcing, triagem, agendamento e contratados, sem um único passo manual. Orquestrador multi-agente (sourcing → triagem → agendamento → engajamento → escrita no ATS) com aprovações no recrutador. 24/7, multilíngue, feito para a equipa de serviço Zion.',
-        'cards': [
-            ('🔍 Agente Sourcing', 'Pesquisa LinkedIn, portais de emprego e redes profissionais de FE/técnicos, classificados por afinidade.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📝 Agente de Triagem (conversacional)', 'Triagem IA conversacional (chat/voz) que pontua candidatos por critérios do cargo, com confirmação do entrevistador.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📅 Agente de Agendamento de Entrevista', 'Resolve o problema de agendamento de três lados (candidato × gestor × entrevistador) via integração de calendário.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('🗣️ Agente de Engajamento de Candidatos', 'Engajamento conversacional 24/7: respostas instantâneas, atualizações de estado, lembretes de entrevista, entrega de feedback.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📋 Escrita no ATS/CRM', 'Escreve registos de candidatos e resultados de entrevistas no ATS/CRM (HubSpot), com registo de auditoria.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📊 Análise de Pipeline e Tempo de Preenchimento', 'Painéis de fonte de candidatos, tempo de preenchimento, qualidade de recrutamento e saúde do pipeline.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
+        "cards": [
+            [
+                "Define the coverage need",
+                "Record the approved task, site area, number of service slots, time zone, duration and required technical scope. Keep unknown prerequisites open."
+            ],
+            [
+                "Check the service prerequisites",
+                "Ask the authorized coordinator to document the required technical qualifications, access, tools and remote support for the task. This is a review of service requirements, not an assessment of people."
+            ],
+            [
+                "Compare proposed windows",
+                "Keep the requested window separate from an offered window. Confirm which service slots are covered in writing before treating a proposed window as available."
+            ],
+            [
+                "Prepare the service communication",
+                "Record the open questions, responsible coordinator and next update in the existing service thread. This guide does not send messages or arrange visits."
+            ],
+            [
+                "Maintain the approval record",
+                "Keep the approved scope, written customer acceptance and matching PO in the authorized service record. Obtain separate Zion operational release before any reservation, purchase or dispatch."
+            ],
+            [
+                "Review coverage gaps",
+                "Compare required service slots with confirmed service slots. Keep gaps open; do not infer availability from an estimate or an unanswered request."
+            ]
         ],
-        'discovery_h2': '🧭 Descoberta Gratuita — sempre online, sempre gratuita',
-        'discovery_p': 'Receba o seu pipeline de contratação automatizado: sourcing, triagem, agendamento e contratados, para FE/técnicos e posições de serviço. O seu pipeline é gerado instantaneamente e enviado por e-mail para você e nossa equipe comercial (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Iniciar Descoberta Gratuita',
-        'discovery_cta2': 'Navegar pela Rede de Aplicativos',
-    },
-    'es': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-de.html">Deutsch</a></nav>',
-        'title': 'Agente Multi-Agence de Contratación con IA — automatización completa de contratación — Zion Tech Group',
-        'description': 'Hub gratuito de Agente Multi-Agence de Contratación con IA: sourcing, triaje conversacional, agendamiento de entrevistas, gestión de candidatos y escritura en ATS/CRM — para contrataciones de FE/técnicos, en su idioma.',
-        'h1': '🤖 Agente Multi-Agence de Contratación con IA',
-        'pitch': 'Cada FE o técnico que necesitemos está a un ecrá de distancia — sourcing, triaje, agendamiento y contratados, sin un solo paso manual. Orquestador multi-agente (sourcing → triaje → agendamiento → gestión → escritura en ATS) con aprobación del reclutador. 24/7, multilenguaje, hecho para el equipo de servicios Zion.',
-        'cards': [
-            ('🔍 Agente Sourcing', 'Busca LinkedIn, portales de empleo y redes profesionales de FE/técnicos, clasificados por afinidad.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📝 Agente de Triaje (conversacional)', 'Triage IA conversacional (chat/voz) que puntúa candidatos por criterios del puesto, con confirmación del entrevistador.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📅 Agente de Agendamiento de Entrevistas', 'Resuelve el problema de tres lados (candidato × gestor × entrevistador) vía integración de calendario.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('🗣️ Agente de Gestión de Candidatos', 'Gestión conversacional 24/7: respuestas instantáneas, actualizaciones de estado, recordatorios de entrevista, entrega de feedback.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📋 Escritura en ATS/CRM', 'Escribe registros de candidatos y resultados de entrevistas en ATS/CRM (HubSpot), con registro de auditoría.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📊 Análisis de Pipeline y Tiempo de Poblamiento', 'Paneles de fuente de candidatos, tiempo de llenado, calidad de reclutamiento y salud del pipeline.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
+        "example": [
+            "Fictional example: a proposed window is not confirmed coverage",
+            "A fictional service request needs two service slots during the same local window. One slot is confirmed in writing; the second is only proposed. No real people or customer details are used.",
+            "Record one confirmed slot and one pending slot. Ask the authorized coordinator to reconfirm coverage and prerequisites; do not reserve, purchase or dispatch until the client accepts the scope and price in writing, the matching PO is received and Zion issues separate operational release.",
+            "Review the illustrative shift coverage example",
+            "Open the field visit intake checklist"
         ],
-        'discovery_h2': '🧭 Descubrimiento Gratuito — siempre en línea, siempre gratuito',
-        'discovery_p': 'Obtenga su pipeline de contratación automatizado: sourcing, triaje, agendamiento y contratados, para FE/técnicos y puestos de servicio. Su pipeline se genera instantáneamente y se envía por correo a usted y nuestro equipo comercial (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Comenzar Descubrimiento Gratuito',
-        'discovery_cta2': 'Explorar la Red de Aplicaciones',
+        "discovery": [
+            "Free online Discovery",
+            "Use the separate questionnaire to describe your needs. This guide does not submit it or guarantee email delivery.",
+            "Open free Discovery",
+            "Browse the App Network"
+        ]
     },
-    'fr': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-fr.html">Français</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-de.html">Deutsch</a></nav>',
-        'title': 'Agent Multi-Agents de Recrutement IA — automatisation intégrée de l\'embauche — Zion Tech Group',
-        'description': 'Hub gratuit de Agent Multi-Agents de Recrutement IA : sourcing, tri conversationnel, planification d\'entretiens, engagement des candidats et écriture ATS/CRM — pour l\'embauche de FE/techniciens, dans votre langue.',
-        'h1': '🤖 Agent Multi-Agents de Recrutement IA',
-        'pitch': 'Chaque FE ou technicien dont nous avons besoin est à un cran de distance — sourcing, tri, planification et confirmés, sans un seul pas manuel. Orchestrateur multi-agents (sourcing → tri → planification → engagement → écriture ATS) avec validation du recruteur. 24/7, multilingue, conçu pour l\'équipe services Zion.',
-        'cards': [
-            ('🔍 Agent Sourcing', 'Recherche LinkedIn, offres d\'emploi et réseaux professionnels de FE/techniciens, classés par affinité.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📝 Agent de Tri (conversationnel)', 'Tri IA conversationnel (chat/voix) qui évalue les candidats selon les critères du poste, avec confirmation de l\'entretien.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📅 Agent de Planification d\'Entretiens', 'Résout le problème à trois côtés (candidat × responsable × interviewer) via l\'intégration calendrier.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('🗣️ Agent d\'Engagement des Candidats', 'Engagement conversationnel 24/7 : réponses instantanées, mises à jour de statut, rappels d\'entretien, diffusion de feedback.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📋 Écriture ATS/CRM', 'Écrit les dossiers de candidats et résultats d\'entretiens dans l\'ATS/CRM (HubSpot), avec traçabilité.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📊 Analyse de Pipeline et Délai de Plein', 'Tableaux de bord : sources de candidats, délai de remplissage, qualité de recrutement, état du pipeline.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
+    "pt": {
+        "lang": "pt-BR",
+        "nav": "Idioma",
+        "title": "Planeje a cobertura de serviços de campo com revisão humana",
+        "desc": "Guia de planejamento manual de cobertura de serviços de campo, janelas de atendimento, pré-requisitos documentados e autorizações operacionais por escrito.",
+        "scope": "Este guia estático usa solicitações de serviço fictícias, não registros de candidatos. Não recruta, classifica ou tria pessoas, não toma decisões de contratação, não agenda visitas nem atualiza ATS ou CRM.",
+        "groups": [
+            "Definição dos requisitos do serviço",
+            "Coordenação e registro da cobertura"
         ],
-        'discovery_h2': '🧭 Découverte Gratuite — toujours en ligne, toujours gratuite',
-        'discovery_p': 'Obtenez votre pipeline de recrutement automatisé : sourcing, tri, planification et confirmés, pour les postes FE/techniciens et services. Votre pipeline est généré instantanément et envoyé par e-mail à vous et à notre équipe commerciale (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Commencer la Découverte Gratuite',
-        'discovery_cta2': 'Parcourir le Réseau d\'Applications',
-    },
-    'de': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-de.html">Deutsch</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-ai-recruiting-pipeline-2026-fr.html">Français</a></nav>',
-        'title': 'KI-Rekrutierung-Agent & Multi-Agenten-Lead-Agent — Hiring-Vollautomatisierung — Zion Tech Group',
-        'description': 'Kostenloser KI-Rekrutierungs-Agent & Multi-Agenten-Lead-Agent-HuB: Sourcing, konversationelle Screening, Interview-Terminplanung, Kandidaten-Engagement und ATS/CRM-Schreibvorgänge — für FE/tchniker-Mietungen, auf deiner Sprache.',
-        'h1': '🤖 KI-Rekrutierungs-Agent & Multi-Agenten-Lead-Agent',
-        'pitch': 'Jeder FE oder Techniker, den wir benötigen, ist ein Bildschirm entfernt — Sourcing, Screening, Terminplanung und gebucht, ohne einen einzigen manuellen Schritt. Multi-Agenten-Orchestriert (Sourcing → Screening → Terminplanung → Engagement → ATS-Schreibvorgang) mit Freigabe durch den Recruiter. 24/7, mehrsprachig, auf Zion\'s Service-Team zugeschnitten.',
-        'cards': [
-            ('🔍 Sourcing-Agent', 'Durchsucht LinkedIn, Jobportale und professionelle Netzwerke nach FE/Technikern, sortiert nach Passgenauigkeit.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📝 Screening-Agent (konversationell)', 'Chat/Voice-KI-Screening, das Kandidaten nach Rollenkriterien bewertet, inkl. Freigabe des Interviewers.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📅 Interview-Terminplanungs-Agent', 'Löst das dreiseitige Terminierungsproblem (Kandidat × Anwerber × Interviewer) via Kalender-Integration.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('🗣️ Kandidaten-Engagement-Agent', '24/7 konversationelles Engagement: sofortige Antworten, Status-Updates, Interview-Erinnerungen, Feedback-Distribution.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📋 ATS/CRM-Schreibvorgang', 'Schreibt Kandidaten-Einträge und Interview-Ergebnisse in das ATS/CRM (HubSpot) mit Audit-Trail.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
-            ('📊 Pipeline & Time-to-Hire-Analysen', 'Dashboards für Kandidatenquellen, Time-to-Fill, Hire-Qualität und Pipeline-Health.', 'https://ziontechgroup.com/ai-recruiting-pipeline/', 'https://github.com/Zion-support/zion-ai-recruiting-pipeline'),
+        "cards": [
+            [
+                "Defina a necessidade de cobertura",
+                "Registre a tarefa aprovada, a área do local, o número de postos de atendimento, o fuso horário, a duração e o escopo técnico exigido. Mantenha os pré-requisitos desconhecidos em aberto."
+            ],
+            [
+                "Confira os pré-requisitos do serviço",
+                "Peça à coordenação autorizada que documente as qualificações técnicas exigidas, acesso, ferramentas e suporte remoto para a tarefa. Esta é uma revisão dos requisitos do serviço, não uma avaliação de pessoas."
+            ],
+            [
+                "Compare as janelas propostas",
+                "Mantenha a janela solicitada separada da janela oferecida. Confirme por escrito quais postos de atendimento estão cobertos antes de tratar uma janela proposta como disponível."
+            ],
+            [
+                "Prepare a comunicação do serviço",
+                "Registre as perguntas em aberto, a coordenação responsável e a próxima atualização no fio de serviço existente. Este guia não envia mensagens nem organiza visitas."
+            ],
+            [
+                "Mantenha o registro de aprovações",
+                "Mantenha o escopo aprovado, o aceite escrito do cliente e o PO correspondente no registro autorizado do serviço. Obtenha liberação operacional separada da Zion antes de qualquer reserva, compra ou deslocamento."
+            ],
+            [
+                "Revise as lacunas de cobertura",
+                "Compare os postos de atendimento necessários com os postos confirmados. Mantenha as lacunas em aberto; não presuma disponibilidade a partir de uma estimativa ou solicitação sem resposta."
+            ]
         ],
-        'discovery_h2': '🧭 Kostenloser Entdeckung — immer online, immer kostenlos',
-        'discovery_p': '-Erfahren Sie Ihre Mietung automatisiert: Sourced, gescreened, termingebucht und gebucht, für FE/Techniker und Service-Rollen. Ihr Pipeline wird augenblicklich generiert und per E-Mail an Sie und unser Vertriebsteam (commercial@ziontechgroup.com) gesendet.',
-        'discovery_cta1': 'Kostenlosen Entdeckung starten',
-        'discovery_cta2': 'App-Netzwerk durchsuchen',
+        "example": [
+            "Exemplo fictício: janela proposta não é cobertura confirmada",
+            "Uma solicitação fictícia precisa de dois postos de atendimento na mesma janela local. Um posto está confirmado por escrito; o segundo está apenas proposto. Nenhuma pessoa real ou dado de cliente é utilizado.",
+            "Registre um posto confirmado e um pendente. Peça à coordenação autorizada que reconfirme a cobertura e os pré-requisitos; não reserve, compre nem mobilize até o aceite escrito do cliente quanto ao escopo e preço, recebimento do PO correspondente e liberação operacional separada da Zion.",
+            "Revise o exemplo ilustrativo de cobertura de turno",
+            "Abra o checklist de preparação da visita técnica"
+        ],
+        "discovery": [
+            "Discovery gratuita online",
+            "Use o questionário separado para descrever sua necessidade. Este guia não o envia nem garante a entrega por e-mail.",
+            "Abrir Discovery gratuita",
+            "Navegar pela Rede de Aplicativos"
+        ]
     },
+    "es": {
+        "lang": "es",
+        "nav": "Idioma",
+        "title": "Planifica la cobertura de servicios en campo con revisión humana",
+        "desc": "Guía de planificación manual de cobertura de servicios en campo, ventanas de atención, requisitos previos documentados y autorizaciones operativas por escrito.",
+        "scope": "Esta guía estática utiliza solicitudes de servicio ficticias, no registros de candidatos. No recluta, clasifica ni filtra personas, no toma decisiones de contratación, no programa visitas ni actualiza un ATS o CRM.",
+        "groups": [
+            "Definición de los requisitos del servicio",
+            "Coordinación y registro de la cobertura"
+        ],
+        "cards": [
+            [
+                "Define la necesidad de cobertura",
+                "Registra la tarea aprobada, la zona del sitio, el número de puestos de servicio, la zona horaria, la duración y el alcance técnico exigido. Deja abiertos los requisitos previos desconocidos."
+            ],
+            [
+                "Comprueba los requisitos previos del servicio",
+                "Pide a la coordinación autorizada que documente las cualificaciones técnicas exigidas, el acceso, las herramientas y el soporte remoto para la tarea. Es una revisión de requisitos del servicio, no una evaluación de personas."
+            ],
+            [
+                "Compara las ventanas propuestas",
+                "Mantén separadas la ventana solicitada y la ofrecida. Confirma por escrito qué puestos de servicio están cubiertos antes de tratar una ventana propuesta como disponible."
+            ],
+            [
+                "Prepara la comunicación del servicio",
+                "Registra las preguntas pendientes, la coordinación responsable y la próxima actualización en el hilo de servicio existente. Esta guía no envía mensajes ni organiza visitas."
+            ],
+            [
+                "Mantén el registro de aprobaciones",
+                "Conserva el alcance aprobado, la aceptación escrita del cliente y el PO correspondiente en el registro autorizado del servicio. Obtén la autorización operativa independiente de Zion antes de cualquier reserva, compra o desplazamiento."
+            ],
+            [
+                "Revisa las carencias de cobertura",
+                "Compara los puestos de servicio requeridos con los confirmados. Deja las carencias abiertas; no deduzcas disponibilidad de una estimación o una solicitud sin respuesta."
+            ]
+        ],
+        "example": [
+            "Ejemplo ficticio: una ventana propuesta no es cobertura confirmada",
+            "Una solicitud ficticia necesita dos puestos de servicio en la misma ventana local. Un puesto está confirmado por escrito; el segundo solo está propuesto. No se utilizan personas reales ni datos de clientes.",
+            "Registra un puesto confirmado y otro pendiente. Pide a la coordinación autorizada que reconfirme la cobertura y los requisitos previos; no reserves, compres ni movilices hasta que el cliente acepte por escrito el alcance y precio, se reciba el PO correspondiente y Zion emita su autorización operativa independiente.",
+            "Revisa el ejemplo ilustrativo de cobertura de turnos",
+            "Abre la lista de preparación de la visita técnica"
+        ],
+        "discovery": [
+            "Discovery gratuita en línea",
+            "Utiliza el cuestionario independiente para describir tus necesidades. Esta guía no lo envía ni garantiza la entrega por correo electrónico.",
+            "Abrir Discovery gratuita",
+            "Explorar la red de aplicaciones"
+        ]
+    },
+    "fr": {
+        "lang": "fr",
+        "nav": "Langue",
+        "title": "Planifier la couverture des services sur site avec une validation humaine",
+        "desc": "Guide de planification manuelle de la couverture des services sur site, des créneaux, des prérequis documentés et des autorisations opérationnelles écrites.",
+        "scope": "Ce guide statique utilise des demandes de service fictives, pas de dossiers de candidats. Il ne recrute, ne classe ni ne filtre de personnes, ne prend pas de décisions d’embauche, ne planifie pas d’interventions et ne met pas à jour d’ATS ou de CRM.",
+        "groups": [
+            "Définir les exigences du service",
+            "Coordonner et documenter la couverture"
+        ],
+        "cards": [
+            [
+                "Définir le besoin de couverture",
+                "Consignez la tâche approuvée, la zone du site, le nombre de postes de service, le fuseau horaire, la durée et le périmètre technique requis. Laissez ouverts les prérequis inconnus."
+            ],
+            [
+                "Vérifier les prérequis du service",
+                "Demandez à la coordination autorisée de documenter les qualifications techniques requises, l’accès, les outils et l’assistance à distance pour la tâche. Il s’agit d’examiner les exigences du service, pas d’évaluer des personnes."
+            ],
+            [
+                "Comparer les créneaux proposés",
+                "Distinguez le créneau demandé du créneau proposé. Confirmez par écrit quels postes de service sont couverts avant de considérer un créneau proposé comme disponible."
+            ],
+            [
+                "Préparer la communication du service",
+                "Consignez les questions en suspens, la coordination responsable et la prochaine mise à jour dans le fil de service existant. Ce guide n’envoie pas de messages et n’organise pas d’interventions."
+            ],
+            [
+                "Tenir le registre des autorisations",
+                "Conservez le périmètre approuvé, l’acceptation écrite du client et le bon de commande (PO) correspondant dans le registre de service autorisé. Obtenez l’autorisation opérationnelle distincte de Zion avant toute réservation, tout achat ou déplacement."
+            ],
+            [
+                "Examiner les écarts de couverture",
+                "Comparez les postes de service requis aux postes confirmés. Laissez les écarts en attente ; ne déduisez pas une disponibilité d’une estimation ou d’une demande sans réponse."
+            ]
+        ],
+        "example": [
+            "Exemple fictif : un créneau proposé ne confirme pas la couverture",
+            "Une demande fictive nécessite deux postes de service dans le même créneau local. Un poste est confirmé par écrit ; le second est seulement proposé. Aucune personne réelle ni donnée de client n’est utilisée.",
+            "Consignez un poste confirmé et un poste en attente. Demandez à la coordination autorisée de reconfirmer la couverture et les prérequis ; ne réservez, n’achetez ni ne mobilisez avant l’acceptation écrite du client du périmètre et du prix, la réception du PO correspondant et l’autorisation opérationnelle distincte de Zion.",
+            "Consultez l’exemple illustratif de couverture d’un créneau",
+            "Ouvrez la liste de préparation de l’intervention sur site"
+        ],
+        "discovery": [
+            "Discovery gratuite en ligne",
+            "Utilisez le questionnaire distinct pour décrire vos besoins. Ce guide ne le transmet pas et ne garantit pas la livraison par e-mail.",
+            "Ouvrir Discovery gratuite",
+            "Parcourir le réseau d’applications"
+        ]
+    },
+    "de": {
+        "lang": "de",
+        "nav": "Sprache",
+        "title": "Abdeckung von Vor-Ort-Diensten mit menschlicher Prüfung planen",
+        "desc": "Manueller Planungsleitfaden für die Abdeckung von Vor-Ort-Diensten, Zeitfenster, dokumentierte Voraussetzungen und schriftliche operative Freigaben.",
+        "scope": "Dieser statische Leitfaden verwendet fiktive Serviceanfragen, keine Bewerberdaten. Er rekrutiert, bewertet oder filtert keine Personen, trifft keine Einstellungsentscheidungen, plant keine Einsätze und aktualisiert kein ATS oder CRM.",
+        "groups": [
+            "Serviceanforderungen definieren",
+            "Abdeckung koordinieren und dokumentieren"
+        ],
+        "cards": [
+            [
+                "Abdeckungsbedarf definieren",
+                "Erfassen Sie die freigegebene Aufgabe, den Standortbereich, die Anzahl der benötigten Serviceplätze, die Zeitzone, die Dauer und den technischen Umfang. Lassen Sie unbekannte Voraussetzungen offen."
+            ],
+            [
+                "Servicevoraussetzungen prüfen",
+                "Bitten Sie die autorisierte Koordination, die erforderlichen technischen Qualifikationen, den Zugang, die Werkzeuge und den Fernsupport für die Aufgabe zu dokumentieren. Dabei werden Serviceanforderungen geprüft, nicht Personen bewertet."
+            ],
+            [
+                "Vorgeschlagene Zeitfenster vergleichen",
+                "Halten Sie das angefragte und das angebotene Zeitfenster getrennt. Bestätigen Sie schriftlich, welche Serviceplätze abgedeckt sind, bevor Sie ein vorgeschlagenes Zeitfenster als verfügbar behandeln."
+            ],
+            [
+                "Servicekommunikation vorbereiten",
+                "Dokumentieren Sie offene Fragen, die zuständige Koordination und die nächste Rückmeldung im bestehenden Serviceverlauf. Dieser Leitfaden versendet keine Nachrichten und organisiert keine Einsätze."
+            ],
+            [
+                "Freigabestand dokumentieren",
+                "Bewahren Sie den freigegebenen Leistungsumfang, die schriftliche Kundenfreigabe und die passende Bestellnummer (PO) im autorisierten Servicenachweis auf. Holen Sie vor Reservierung, Kauf oder Entsendung die separate operative Freigabe von Zion ein."
+            ],
+            [
+                "Abdeckungslücken prüfen",
+                "Vergleichen Sie erforderliche Serviceplätze mit bestätigten Serviceplätzen. Lassen Sie Lücken offen und leiten Sie keine Verfügbarkeit aus einer Schätzung oder unbeantworteten Anfrage ab."
+            ]
+        ],
+        "example": [
+            "Fiktives Beispiel: ein vorgeschlagenes Zeitfenster ist keine bestätigte Abdeckung",
+            "Eine fiktive Serviceanfrage erfordert zwei Serviceplätze im gleichen lokalen Zeitfenster. Ein Platz ist schriftlich bestätigt; der zweite ist nur vorgeschlagen. Es werden keine echten Personen oder Kundendaten verwendet.",
+            "Dokumentieren Sie einen bestätigten und einen offenen Platz. Bitten Sie die autorisierte Koordination, die Abdeckung und Voraussetzungen erneut zu bestätigen. Erst nach schriftlicher Kundenfreigabe von Leistungsumfang und Preis, Eingang der passenden Bestellnummer (PO) und separater operativer Freigabe von Zion darf reserviert, gekauft oder entsendet werden.",
+            "Fiktives Beispiel zur Schichtabdeckung prüfen",
+            "Checkliste zur Vorbereitung des Vor-Ort-Einsatzes öffnen"
+        ],
+        "discovery": [
+            "Kostenlose Online-Discovery",
+            "Nutzen Sie den separaten Fragebogen, um Ihren Bedarf zu beschreiben. Dieser Leitfaden übermittelt ihn nicht und garantiert keine E-Mail-Zustellung.",
+            "Kostenlose Discovery öffnen",
+            "App-Netzwerk durchsuchen"
+        ]
+    }
 }
-
-def alternate_links():
-    out = []
-    for l2, u in LANGS:
-        out.append(f'<link rel="alternate" hreflang="{l2}" href="{u}" />')
-    return ''.join(out)
 
 CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.card a{color:#2563eb;font-weight:600;text-decoration:none}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#059669;color:#fff}.disc .cta.alt{background:#0f1720;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#64748b}\n"
 
-def assemble(lang):
-    url_map = {'en': CANON, 'pt': L['pt'], 'es': L['es'], 'fr': L['fr'], 'de': L['de']}
-    body = BODY[lang]
-    urls = dict(LANGS); urls['en'] = CANON
-    al = alternate_links()
-    cards_groups = [g for g in (body['cards'][:3], body['cards'][3:6], body['cards'][6:9]) if g]
-    labels = ['🔍 Sourcing + Screening', '📅 Interview Scheduling', '🗣️ Candidate Engagement', '📋 ATS/CRM Write-Back', '📊 Pipeline Analytics']
-    section_html = ''
-    for grp, label in zip(cards_groups, labels):
-        gh = ''.join(f'<div class="card"><h3>{h}</h3><p>{d}</p><a href="{live}">Live app →</a> · <a href="{repo}">Repo</a></div>' for h, d, live, repo in grp)
-        section_html += f'<section><h2>{label}</h2><div class="cards">{gh}</div></section>'
-    disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="https://ziontechgroup.com/discovery/">{body["discovery_cta1"]}</a><a class="cta alt" href="https://ziontechgroup.com/zion-app-network/">{body["discovery_cta2"]}</a></div>'
-    closing = '<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-ai-recruiting-pipeline-2026.md">Spotlight doc</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH127-RECRUIT.md">Batch rollup</a></p>'
-    footer = '<footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>'
-    t = f'''<!DOCTYPE html>
-<html>
+def suffix(code):
+    return '' if code == 'en' else '-' + code
+
+
+def page_url(code):
+    return f'{BASE}/app-network-ai-recruiting-pipeline-2026{suffix(code)}.html'
+
+
+def assemble(code):
+    b = BODY[code]
+    lang = b['lang']
+    e = escape
+    title = e(b['title'] + ' | Zion Tech Group')
+    description = e(b['desc'])
+    canonical = page_url(code)
+    alternates = ''.join(f'<link rel="alternate" hreflang="{BODY[c]["lang"]}" href="{page_url(c)}" />'
+                         for c in BODY)
+    languages = []
+    for c, name in zip(BODY, NAMES):
+        tag = BODY[c]['lang']
+        active = ' class="active" aria-current="page"' if c == code else ''
+        languages.append(f'<a{active} href="{page_url(c)}" lang="{tag}" hreflang="{tag}">{name}</a>')
+    langbar = ' · '.join(languages)
+    sections = []
+    for label, cards in zip(b['groups'], (b['cards'][:3], b['cards'][3:])):
+        content = ''.join(f'<div class="card"><h3>{e(h)}</h3><p>{e(d)}</p></div>' for h, d in cards)
+        sections.append(f'<section><h2>{e(label)}</h2><div class="cards">{content}</div></section>')
+    heading, story, decision, shift_label, intake_label = map(e, b['example'])
+    guide_suffix = '-pt-br' if code == 'pt' else suffix(code)
+    shift = f'{BASE}/app-network-batch78-oct04{guide_suffix}.html#shift-qualification-example'
+    intake = f'{BASE}/app/network-field-service-showcase{guide_suffix}.html#service-intake'
+    discovery = f'https://ziontechgroup.com/{code}/discovery/'
+    network = BASE + ('/' if code == 'en' else f'/home-{code}.html')
+    disc_heading, disc_text, disc_cta, network_cta = map(e, b['discovery'])
+    style = CSS + 'a:focus-visible,[tabindex="-1"]:focus{outline:3px solid #b45309;outline-offset:3px}'
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{body['title']}</title>
-  <meta name="description" content="[{body['description']}] — Zion Tech Group · Part of the Zion AI App Network" />
-  <link rel="canonical" href="{url_map[lang]}" />
-  <meta property="og:title" content="[{body['title']}]" />
-  <meta property="og:description" content="[{body['description']}]" />
-  <meta property="og:url" content="{url_map[lang]}" />
-  {al}
-  <style>__CSS__</style>
+  <title>{title}</title>
+  <meta name="description" content="{description}" />
+  <link rel="canonical" href="{canonical}" />
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{description}" />
+  <meta property="og:url" content="{canonical}" />
+  {alternates}
+  <style>{style}</style>
 </head>
 <body>
-  {body['langbar']}
+  <nav class="langbar" aria-label="{e(b['nav'])}">🌐 {langbar}</nav>
   <header>
-    <h1>{body['h1']}</h1>
-    <p>{body['pitch']}</p>
+    <h1>{e(b['title'])}</h1>
+    <p id="manual-coverage-scope">{e(b['scope'])}</p>
   </header>
   <main>
-    {section_html}
-    {disc}
-    {closing}
+    <p><a href="#coverage-review-example">{heading}</a></p>
+    {''.join(sections)}
+    <section class="card" id="coverage-review-example" tabindex="-1" aria-labelledby="coverage-review-title"><h2 id="coverage-review-title">{heading}</h2><p>{story}</p><p>{decision}</p><p><a href="{shift}" hreflang="{lang}">{shift_label}</a> · <a href="{intake}" hreflang="{lang}">{intake_label}</a></p></section>
+    <div class="disc"><h2>{disc_heading}</h2><p>{disc_text}</p><a class="cta green" href="{discovery}" hreflang="{lang}">{disc_cta}</a> <a class="cta alt" href="{network}" hreflang="{lang}">{network_cta}</a></div>
   </main>
-  {footer}
+  <footer>© 2026 Zion Tech Group · <a href="https://ziontechgroup.com/{code}/" hreflang="{lang}">ziontechgroup.com</a></footer>
 </body>
 </html>'''
-    return t.replace('__CSS__', CSS)
 
-for lang, ext in [('en',''), ('pt','pt'), ('es','es'), ('fr','fr'), ('de','de')]:
-    content = assemble(lang)
-    path = os.path.join(WORK, f'app-network-ai-recruiting-pipeline-2026{"-"+ext if ext else ""}.html')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(content)
-    print("wrote", path, "len", len(content))
+
+if __name__ == '__main__':
+    root = Path(__file__).resolve().parent
+    for code in BODY:
+        (root / f'app-network-ai-recruiting-pipeline-2026{suffix(code)}.html').write_text(assemble(code), encoding='utf-8')

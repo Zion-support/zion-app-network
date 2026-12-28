@@ -21,7 +21,7 @@
             "label": "Return to the stock availability card"
           },
           "title": "Hold mismatched returns for review",
-          "intro": "Keep the device out of available stock while the assigned reviewer checks the return order and device identification. Record the reason for the hold and the reviewer’s decision.",
+          "intro": "Keep the device out of available stock while the assigned reviewer checks the return order and device identification. Record the reason for the hold and the reviewer’s decision. In a separate fictional return, the label is unreadable. Record the observed serial as unavailable, not the expected number from the return order. A matching model or packaging label does not establish device identity. Keep the device out of available stock until the authorized reviewer verifies device-specific evidence through the approved procedure and records the stock release.",
           "resources": [
             {
               "name": "Check the asset’s next step",
@@ -196,6 +196,18 @@
                 {
                   "href": "/zion-ai-rma-tracker/#rma-example",
                   "label": "See why delivery is not vendor acceptance (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026.html#two-tickets",
+                  "label": "Return to the two-ticket completion example"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning.html#logistics-shift-handoff",
+                  "label": "Return to the shift handoff to assign the missing receipt and next check"
+                },
+                {
+                  "href": "/zion-app-network/field-visit-handoff-2026.html#rented-equipment-site-change",
+                  "label": "Return to the rental site-change example to review authorization before dispatch"
                 }
               ]
             }
@@ -239,7 +251,7 @@
             "label": "Voltar ao cartão sobre disponibilidade de estoque"
           },
           "title": "Mantenha devoluções divergentes em revisão",
-          "intro": "Mantenha o equipamento indisponível enquanto o responsável confere a ordem de devolução e a identificação do ativo. Registre o motivo do bloqueio e a decisão tomada.",
+          "intro": "Mantenha o equipamento indisponível enquanto o responsável confere a ordem de devolução e a identificação do ativo. Registre o motivo do bloqueio e a decisão tomada. Em outra devolução fictícia, a etiqueta está ilegível. Registre o número de série observado como indisponível, sem copiar o número esperado da ordem de devolução. Um modelo correspondente ou a etiqueta da embalagem não comprovam a identidade do equipamento. Mantenha o equipamento fora do estoque disponível até que o responsável autorizado verifique a evidência específica do equipamento pelo procedimento aprovado e registre a liberação para o estoque.",
           "resources": [
             {
               "name": "Avalie o destino do ativo",
@@ -414,6 +426,18 @@
                 {
                   "href": "/zion-ai-rma-tracker/index-pt-br.html#rma-example",
                   "label": "Veja por que entrega não é aceite do fornecedor (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#dois-chamados",
+                  "label": "Voltar ao exemplo dos dois chamados da mesma visita"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning-pt-br.html#logistics-shift-handoff",
+                  "label": "Voltar à passagem de turno para definir o responsável pelo comprovante pendente e a próxima verificação"
+                },
+                {
+                  "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rented-equipment-site-change",
+                  "label": "Voltar ao exemplo de mudança de local do equipamento locado para revisar a autorização antes do despacho"
                 }
               ]
             }
@@ -457,7 +481,7 @@
             "label": "Volver a la tarjeta sobre disponibilidad de existencias"
           },
           "title": "Bloquea las devoluciones con discrepancias",
-          "intro": "Mantén el equipo fuera del inventario disponible mientras la persona responsable verifica la orden de devolución y la identificación del activo. Documenta el motivo del bloqueo y su decisión.",
+          "intro": "Mantén el equipo fuera del inventario disponible mientras la persona responsable verifica la orden de devolución y la identificación del activo. Documenta el motivo del bloqueo y su decisión. En otra devolución ficticia, la etiqueta es ilegible. Registra el número de serie observado como no disponible, sin copiar el número previsto de la orden de devolución. Un modelo coincidente o la etiqueta del embalaje no prueban la identidad del equipo. Mantén el equipo fuera del inventario disponible hasta que la persona autorizada verifique la evidencia específica del equipo mediante el procedimiento aprobado y registre su liberación para el inventario.",
           "resources": [
             {
               "name": "Evalúa el destino del activo",
@@ -632,6 +656,18 @@
                 {
                   "href": "/zion-ai-rma-tracker/index-es.html#rma-example",
                   "label": "Por qué la entrega no equivale a la aceptación del proveedor (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-es.html#two-tickets",
+                  "label": "Volver al ejemplo de los dos tickets en una visita"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning-es.html#logistics-shift-handoff",
+                  "label": "Volver al relevo de turno para asignar un responsable del justificante pendiente y la próxima revisión"
+                },
+                {
+                  "href": "/zion-app-network/field-visit-handoff-2026-es.html#rented-equipment-site-change",
+                  "label": "Volver al ejemplo del cambio de ubicación del equipo alquilado para revisar la autorización antes del envío del técnico"
                 }
               ]
             }
@@ -675,7 +711,7 @@
             "label": "Revenir à la fiche sur la disponibilité du stock"
           },
           "title": "Bloquer les retours présentant un écart",
-          "intro": "Gardez l’appareil hors du stock disponible pendant que le responsable vérifie l’ordre de retour et l’identité de l’actif. Consignez le motif du blocage et la décision prise.",
+          "intro": "Gardez l’appareil hors du stock disponible pendant que le responsable vérifie l’ordre de retour et l’identité de l’actif. Consignez le motif du blocage et la décision prise. Dans un autre retour fictif, l’étiquette est illisible. Indiquez que le numéro de série observé est indisponible, sans recopier le numéro attendu de l’ordre de retour. Un modèle identique ou une étiquette d’emballage ne prouve pas l’identité de l’appareil. Maintenez l’appareil hors du stock disponible jusqu’à ce que la personne habilitée vérifie les éléments probants propres à l’appareil selon la procédure approuvée et consigne sa remise en stock.",
           "resources": [
             {
               "name": "Déterminer le devenir du matériel",
@@ -850,6 +886,18 @@
                 {
                   "href": "/zion-ai-rma-tracker/index-fr.html#rma-example",
                   "label": "Pourquoi la livraison ne vaut pas acceptation du fournisseur (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-fr.html#two-tickets",
+                  "label": "Revenir à l’exemple des deux tickets pendant une visite"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning-fr.html#logistics-shift-handoff",
+                  "label": "Revenir à la relève pour désigner le responsable du justificatif manquant et la prochaine vérification"
+                },
+                {
+                  "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rented-equipment-site-change",
+                  "label": "Revenir à l’exemple du changement de site de l’équipement loué pour vérifier l’autorisation avant l’intervention"
                 }
               ]
             }
@@ -893,7 +941,7 @@
             "label": "Zurück zur Karte zur Bestandsverfügbarkeit"
           },
           "title": "Rückgaben bei Abweichungen sperren",
-          "intro": "Halten Sie das Gerät aus dem verfügbaren Bestand heraus, während die zuständige Person den Rückgabeauftrag und die Geräteidentität prüft. Dokumentieren Sie den Grund der Sperre und die Entscheidung.",
+          "intro": "Halten Sie das Gerät aus dem verfügbaren Bestand heraus, während die zuständige Person den Rückgabeauftrag und die Geräteidentität prüft. Dokumentieren Sie den Grund der Sperre und die Entscheidung. Bei einer anderen fiktiven Rückgabe ist das Etikett unleserlich. Erfassen Sie die beobachtete Seriennummer als nicht verfügbar, statt die erwartete Nummer aus dem Rückgabeauftrag zu übernehmen. Ein übereinstimmendes Modell oder ein Verpackungsetikett belegt nicht die Geräteidentität. Halten Sie das Gerät vom verfügbaren Bestand getrennt, bis die befugte Person den gerätespezifischen Nachweis gemäß dem genehmigten Verfahren geprüft und die Bestandsfreigabe dokumentiert hat.",
           "resources": [
             {
               "name": "Die weitere Verwendung prüfen",
@@ -1068,6 +1116,18 @@
                 {
                   "href": "/zion-ai-rma-tracker/index-de.html#rma-example",
                   "label": "Warum Zustellung keine Annahme durch den Lieferanten ist (RMA)"
+                },
+                {
+                  "href": "/zion-app-network/field-service-completion-pack-2026-de.html#two-tickets",
+                  "label": "Zum Beispiel mit zwei Tickets bei einem Einsatz zurückkehren"
+                },
+                {
+                  "href": "/zion-app-network/app/network-industry-planning-de.html#logistics-shift-handoff",
+                  "label": "Zur Schichtübergabe zurückkehren, um die Zuständigkeit für den fehlenden Beleg und die nächste Prüfung festzulegen"
+                },
+                {
+                  "href": "/zion-app-network/field-visit-handoff-2026-de.html#rented-equipment-site-change",
+                  "label": "Zum Beispiel für den Standortwechsel eines Mietgeräts zurückkehren, um die Freigabe vor der Entsendung zu prüfen"
                 }
               ]
             }

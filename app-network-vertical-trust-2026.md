@@ -1,51 +1,48 @@
-# App Network — New Concept App: Vertical Trust & Regulated-Industry AI Agents
+# Historical concept specification — Vertical Trust & Regulated-Industry AI Agents (Batch 122)
 
-**Cluster:** Trust / Governance / Vertical Agents · **Batch:** 122 (2026-11-14) · **Status:** Published (5-language HTML) + repo in GitHub  
+**Cluster:** Trust / Governance / Vertical Agents · **Batch:** 122 (2026-11-14)  
+**Status:** Five-language guide published. The original standalone application and its repository have not been verified as available. This historical concept record does not establish deployed controls, audit logging, certification, compliance or automated integration. The original notes described the proposed live site as awaiting enablement; this is not a claim of current deployment.  
 **Owner:** Zion Tech Group · **Lead:** Security + Compliance + ContentPublisher
+
+This manual planning material is not legal advice or a compliance assessment. It does not certify a system, verify deployed controls, confirm data residency or access real client data.
 
 ## 1. Purpose
 
-A free, always-online **Vertical Trust & Regulated-Industry AI Agents** hub: the trust layer for high-stakes,
-regulated verticals (financial services, healthcare, legal, government). It publishes the compliance rules, audit
-trails, human-approval workflows, and data-residency controls that make agents safe to deploy — so Zion can sell
-AI to regulated buyers without losing the deal on governance.
+The concept outlines manual governance planning: identify questions for qualified security, privacy and legal reviewers, plan audit evidence and human approvals, ask about data location and request independent documentation. It does not establish deployed controls or certify compliance.
 
-## 2. Why now (market signal)
+## 2. Historical rationale
 
-- Regulated industries (financial services, healthcare, legal, government) face heavy compliance requirements
-  (SOX, HIPAA, SOC 2, ISO, GDPR, EU AI Act, FedRAMP/NIST).
-- 45%+ of organizations have audit logging for agents; 70%+ experienced an AI-contributing production incident in 12 months.
-- Market leaders (Google Cloud, Infor, Norm) win on "governed architecture" — audit trails and human-approval built in, not bolted on.
-- This is the compliance-ready layer that the Batch 117 agent marketplace needs: regulated buyers will not touch an agent without a trust signal.
+The concept was proposed to support governance discussions for AI projects in regulated industries. Applicable requirements and evidence must be evaluated separately by qualified professionals.
 
-## 3. Core features
+## 3. Manual planning topics (original concepts)
 
-1. **Regulatory rule index** — per vertical: SOX/Basel/AML for financial services, HIPAA/PHI for healthcare, attorney-client privilege for legal, FedRAMP/NIST for government.
-2. **Audit-trail runbook** — every agent action logged, timestamped, and exportable for examination.
-3. **Human-approval workflow** — configurable approval gates for high-risk actions (no silent AI in regulated flows).
-4. **Data-residency controls** — EU/EEA residency, private-cloud, and on-prem deployment options.
-5. **Trust-signal vault** — SOC 2, ISO 27001, HIPAA, GDPR readiness checklists + attestation templates.
-6. **Discovery handoff** — trust report → paid implementation sprint (Batch 121 vault) → agent marketplace deployment.
+1. **Requirements discussion** — List applicable requirements as questions for qualified reviewers; do not assume rules apply or have been satisfied.
+2. **Audit evidence planning** — Define what evidence and retention questions reviewers need, using fictional examples without real records.
+3. **Human approval planning** — Identify proposed review roles, escalation paths and decisions requiring written approval before any action.
+4. **Data-location questions** — Ask where information would be stored, processed and transferred; do not assume residency or hosting options are available.
+5. **Evidence requests** — List the independent evidence or attestations to request; a checklist is not a certification or proof of compliance.
+6. **Discovery next step** — Use the free questionnaire to explore resources; discuss scope with qualified reviewers before any implementation.
 
-## 4. Pricing & markup (Zion)
+## 4. Commercial next steps
 
-- **Vertical trust hub:** free, always online.
-- **Regulated-industry implementation sprint:** priced per engagement, **minimum 40% markup over all-in cost for Zion**.
-- No contract begins without client written confirmation + PO.
+- The guide and online Discovery are free. Detailed governance and implementation work may be scoped separately with qualified reviewers.
+- No purchase or dispatch without formal written acceptance, matching PO and separate Zion operational release.
 
-## 5. Discovery & pitch
+## 5. Discovery and scope
 
-- Free Discovery questionnaire → vertical trust hub → your compliance-readiness report → paid implementation sprint.
-- Pitch: "Sell AI to regulated buyers without losing the deal on governance. We bake the compliance in."
+- Free Discovery offers up to four suggested resources and allows an email-summary request. Acceptance of a request is not proof of delivery.
+- A compliance-readiness report, certification or compliance outcome is not guaranteed. Do not submit regulated or confidential data.
 
-## 6. Repo & links
+## 6. Published guide and availability
 
-- Repo: `zion-vertical-trust` (GitHub, `Zion-support` org).
-- Live app: `https://ziontechgroup.com/vertical-trust/` (awaiting sites enable).
-- App-network hub page: generated 5-language HTML in `zion-app-network/app/`.
+The standalone application and repository were proposed; availability has not been verified. The five-language manual guide is published in the App Network:
+
+- English: [guide](https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026.html)
+- Português: [guide](https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026-pt.html)
+- Español: [guide](https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026-es.html)
+- Français: [guide](https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026-fr.html)
+- Deutsch: [guide](https://ziontechgroup.com/zion-app-network/app-network-vertical-trust-2026-de.html)
 
 ---
 
-**Interlinks:** link `app-network-vertical-trust-2026` ↔ `app-network-voice-field-2026` (trust for voice agents),
-↔ `app-network-agent-marketplace-2026` (regulated marketplace agents),
-↔ `app-network-implementation-vault-2026` (governance-aware deployment).
+**Historical interlink proposals:** `app-network-vertical-trust-2026` ↔ `app-network-voice-field-2026` (trust for voice agents), ↔ `app-network-agent-marketplace-2026` (regulated agents), ↔ `app-network-implementation-vault-2026` (governance-aware deployment). These were proposed related reading; they do not establish deployment, integration or data transfer.

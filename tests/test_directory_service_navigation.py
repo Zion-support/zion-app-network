@@ -132,6 +132,46 @@ class DirectoryTests(unittest.TestCase):
                 self.assertEqual(len(section), 1)
                 self.assertEqual(section[0].get('tabindex'), '-1')
 
+    def test_field_documentation_photo_restriction_follows_both_original_links(self):
+        labels = {
+            "en": "Fictional example: photography is not permitted",
+            "pt": "Exemplo fictício: o local não permite fotografar",
+            "es": "Ejemplo ficticio: no se permite fotografiar",
+            "fr": "Exemple fictif : les photos sont interdites",
+            "de": "Fiktives Beispiel: Fotografieren ist nicht erlaubt",
+        }
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                html = self.render(page)
+                card = html.split('<article class="card" aria-labelledby="field-documentation-card">', 1)[1].split('</article>', 1)[0]
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'field-documentation-readiness{suffix}.html'
+                base = '/zion-app-network/' + name
+                actions = [a for a in Document(card).attrs('a') if a.get('href', '').startswith(base)]
+                self.assertEqual(actions, [
+                    {'href': base + '#pedido-titulo', 'class': 'field-documentation-card-link',
+                     'hreflang': page['lang']},
+                    {'href': base + '#timestamp-reconciliation-example', 'class': 'field-documentation-timestamp-link',
+                     'hreflang': page['lang']},
+                    {'href': base + '#photo-restriction', 'class': 'field-documentation-photo-link',
+                     'hreflang': page['lang']},
+                ])
+                self.assertEqual(page['services']['field_documentation_photo_restriction_label'], labels[loc])
+                self.assertIn(f'>{labels[loc]}</a>', card)
+                self.assertEqual(len([a for a in Document(html).attrs('a')
+                                      if a.get('class') == 'field-documentation-photo-link']), 1)
+                source = (ROOT / name).read_text(encoding='utf-8')
+                destination = Document(source)
+                self.assertEqual(destination.attrs('html')[0]['lang'], page['lang'])
+                sections = [a for a in destination.attrs('section') if a.get('id') == 'photo-restriction']
+                self.assertEqual(len(sections), 1)
+                self.assertEqual(sections[0]['tabindex'], '-1')
+                self.assertEqual(sections[0]['aria-labelledby'], 'photo-restriction-title')
+                example = source.split('id="photo-restriction"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('P-04', example)
+                self.assertFalse(any(Document(example).attrs(tag) for tag in
+                                     ('form', 'input', 'select', 'textarea', 'button')))
+
     def test_reversible_experiment_opens_the_localized_planner(self):
         expected = {
             'en': '/en/automation-pilot-planner/',
@@ -210,6 +250,8 @@ class DirectoryTests(unittest.TestCase):
                     {'href': base + '#report'},
                     {'href': base + '#rollback-example', 'class': 'field-closeout-rollback-link',
                      'hreflang': page['lang']},
+                    {'href': base + '#signed-report-correction', 'class': 'field-closeout-correction-link',
+                     'hreflang': page['lang']},
                 ])
                 copy = page['services']['field_completion_rollback_label']
                 self.assertIn(f'>{copy}</a>', cards[0])
@@ -220,6 +262,75 @@ class DirectoryTests(unittest.TestCase):
                 self.assertEqual(sections[0]['tabindex'], '-1')
         self.assertEqual(len({p['services']['field_completion_rollback_label']
                               for p in self.pages.values()}), 5)
+
+    def test_field_closeout_preserves_signed_report_correction_example(self):
+        labels = {
+            'en': 'Fictional example: correcting a photo reference after sign-off',
+            'pt': 'Exemplo fictício: corrigir a referência de uma foto após a assinatura',
+            'es': 'Ejemplo ficticio: corregir la referencia de una foto tras la firma',
+            'fr': 'Exemple fictif : corriger la référence d’une photo après signature',
+            'de': 'Fiktives Beispiel: einen Fotoverweis nach der Unterschrift korrigieren',
+        }
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'field-service-completion-pack-2026{suffix}.html'
+                base = '/zion-app-network/' + name
+                rendered = self.render(page)
+                card, = (part for part in rendered.split('</article>') if f'href="{base}#report"' in part)
+                self.assertEqual(page['services']['field_completion_signed_correction_label'], labels[loc])
+                self.assertIn(f'>{labels[loc]}</a>', card)
+                self.assertEqual(len([a for a in Document(rendered).attrs('a')
+                                      if a.get('class') == 'field-closeout-correction-link']), 1)
+                source = (ROOT / name).read_text(encoding='utf-8')
+                target = Document(source)
+                self.assertEqual(target.attrs('html')[0]['lang'], page['lang'])
+                headings = [a for a in target.attrs('h2') if a.get('id') == 'signed-report-correction']
+                self.assertEqual(len(headings), 1)
+                self.assertEqual(headings[0]['tabindex'], '-1')
+                segment = source.split('id="signed-report-correction"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('DEMO-41', segment)
+                self.assertIn('F-08', segment)
+                self.assertFalse(any(Document(segment).attrs(tag) for tag in
+                                     ('form', 'input', 'select', 'textarea', 'button')))
+
+
+
+    def test_lifecycle_card_opens_the_local_availability_example_after_the_original_guide(self):
+        labels = {
+            'en': 'Fictional example: cover a 10-day gap without assuming availability',
+            'pt': 'Exemplo fictício: cubra 10 dias sem presumir disponibilidade',
+            'es': 'Ejemplo ficticio: cubra 10 días sin dar por hecha la disponibilidad',
+            'fr': 'Exemple fictif : couvrir 10 jours sans présumer de la disponibilité',
+            'de': 'Fiktives Beispiel: 10 Tage überbrücken, ohne Verfügbarkeit anzunehmen',
+        }
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'equipment-lifecycle-decision-guide-2026{suffix}.html'
+                base = '/zion-app-network/' + name
+                rendered = self.render(page)
+                planning = rendered.split('<section aria-labelledby="service-planning-title">', 1)[1].split('</section>', 1)[0]
+                cards = [part for part in planning.split('<article class="card"') if f'href="{base}"' in part]
+                self.assertEqual(len(cards), 1)
+                card = cards[0].split('</article>', 1)[0]
+                self.assertEqual(page['services']['cards'][1][3], base)
+                self.assertEqual(Document(card).attrs('a'), [
+                    {'href': base},
+                    {'href': base + '#equipment-availability-example',
+                     'class': 'lifecycle-availability-example-link', 'hreflang': page['lang']},
+                ])
+                self.assertEqual(page['services']['lifecycle_availability_example_label'], labels[loc])
+                self.assertIn(f'>{labels[loc]}</a>', card)
+                self.assertEqual(len([a for a in Document(rendered).attrs('a')
+                                      if a.get('class') == 'lifecycle-availability-example-link']), 1)
+                source = (ROOT / name).read_text(encoding='utf-8')
+                target = Document(source)
+                self.assertEqual(target.attrs('html')[0]['lang'], page['lang'])
+                sections = [a for a in target.attrs('section') if a.get('id') == 'equipment-availability-example']
+                self.assertEqual(len(sections), 1)
+                self.assertEqual(sections[0]['tabindex'], '-1')
+                self.assertIn(f'directory-{loc}.html#service-planning-title', [a.get('href') for a in target.attrs('a')])
 
     def test_footer_hub_returns_to_the_current_local_app_network(self):
         for loc, page in self.pages.items():

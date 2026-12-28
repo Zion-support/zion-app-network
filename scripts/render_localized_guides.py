@@ -76,10 +76,10 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-return-guide-v2.js"></script>'
     if guide['id'] == 'field-service':
         language_nav_attrs = ' data-field-guide-fragment="service-intake"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=field-service-decisions"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=field-service-workflow"></script>'
     if guide['id'] == 'service-request':
         language_nav_attrs = ' data-field-guide-fragment="review-handoff"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-rescheduled"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=service-request-po-site"></script>'
     if guide['id'] == 'govtech':
         language_nav_attrs = ' data-field-guide-fragment="services"'
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=govtech-review-sections"></script>'
@@ -88,7 +88,7 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=legal-review-sections"></script>'
     if guide['id'] == 'storage-maintenance':
         language_nav_attrs = ' data-field-guide-fragment="client-review"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-spare-readiness"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=storage-execution-evidence"></script>'
     if guide['id'] == 'people-energy':
         language_nav_attrs = ' data-field-guide-fragment="people-planning"'
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=people-energy-baseline"></script>'
@@ -112,10 +112,10 @@ def render(guide, locale, guides):
         language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=calculator-planning-sections"></script>'
     if guide['id'] == 'green-education':
         language_nav_attrs = ' data-field-guide-fragment="education"'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=green-education-sections"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-field-guide-fragments-v2.js?v=green-education-energy-anchor"></script>'
     if guide['id'] == 'catalog-navigation':
         language_nav_attrs = ' data-preserve-catalog-resource-path'
-        language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js?v=operational-planning"></script>'
+        language_script = '<script defer src="/zion-app-network/assets/preserve-catalog-resource-path.js?v=translated-collections"></script>'
     guide_style = ('<style>#reliability:focus{outline:2px solid var(--focus);outline-offset:4px}</style>'
                    if guide['id'] == 'infrastructure' else '')
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{UI[l]["lang"]}" href="{ORIGIN + route(guide,l)}">' for l in LOCALES)
@@ -158,9 +158,10 @@ def render(guide, locale, guides):
                     recovery_link = recovery_link.replace('<a ', '<a data-recovery-data-gap ', 1)
             cards.append(f'<article class="card"{card_attrs}><h3{heading_attrs}>{esc(resource["name"])}</h3><p>{esc(resource["description"])}</p>{recovery_note}<div class="card-links">{link(resource["href"],label,attrs)}{nearby}{recovery_link}{source}</div>{language_note}</article>')
         table = comparison_table(section.get('table'))
-        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('service-request', 'review-handoff'), ('service-request', 'rescheduled-installation'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('field-service', 'field-resources'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'client-review'), ('storage-maintenance', 'spare-readiness'), ('storage-maintenance', 'execution-evidence'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('govtech', 'services'), ('govtech', 'operations'), ('legal-ops', 'documents'), ('legal-ops', 'review-status'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'rental-kit'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources'), ('q4-showcase', 'property'), ('q4-showcase', 'education'), ('q4-showcase', 'energy'), ('q4-showcase', 'space'), ('q4-showcase', 'platform'), ('q4-showcase', 'governance'), ('green-education', 'pilot-decision'), ('green-education', 'education'), ('form-builder-planning', 'starting-point'), ('form-builder-planning', 'tray-fit'), ('form-builder-planning', 'return-intake')} else ''
+        focus = ' tabindex="-1"' if (guide['id'], section['id']) in {('people-energy', 'energy-water'), ('mining-planning', 'sample-coverage'), ('reliability-sre', 'controlled-change'), ('reliability-sre', 'incident-evidence'), ('reliability-sre', 'on-call-planning'), ('service-request', 'review-handoff'), ('service-request', 'rescheduled-installation'), ('service-request', 'define-request'), ('service-request', 'prepare-quote'), ('field-service', 'service-intake'), ('field-service', 'service-workflow'), ('field-service', 'field-resources'), ('form-builder-planning', 'request-to-completion'), ('storage-maintenance', 'maintenance-brief'), ('storage-maintenance', 'client-review'), ('storage-maintenance', 'spare-readiness'), ('storage-maintenance', 'execution-evidence'), ('calculator-planning', 'more-planning'), ('calculator-planning', 'planning-tools'), ('govtech', 'services'), ('govtech', 'operations'), ('legal-ops', 'documents'), ('legal-ops', 'review-status'), ('industry-planning', 'planning-paths'), ('industry-planning', 'logistics-shift-handoff'), ('infrastructure', 'reliability'), ('asset-return-verification', 'split-custody'), ('asset-return-verification', 'rental-kit'), ('asset-return-verification', 'verify-return'), ('people-energy', 'people-planning'), ('real-estate', 'property-resources'), ('q4-showcase', 'property'), ('q4-showcase', 'education'), ('q4-showcase', 'energy'), ('q4-showcase', 'space'), ('q4-showcase', 'platform'), ('q4-showcase', 'governance'), ('green-education', 'pilot-decision'), ('green-education', 'education'), ('green-education', 'energy'), ('form-builder-planning', 'starting-point'), ('form-builder-planning', 'tray-fit'), ('form-builder-planning', 'return-intake')} else ''
         if guide['id'] == 'catalog-navigation' and section['id'] in {
             f'start-here-{locale}', f'resource-path-{locale}', f'operational-planning-{locale}', f'field-ticket-{locale}',
+            f'translated-collections-{locale}',
         }:
             focus = ' tabindex="-1"'
         return_action = ''
@@ -203,7 +204,7 @@ def render(guide, locale, guides):
         return f'<li><h3>{esc(step["title"])}</h3><p>{esc(step["body"])}</p>{action}</li>'
 
     steps = ''.join(render_step(step) for step in c['steps'])
-    practice_focus = ' tabindex="-1"' if guide['id'] == 'form-builder-planning' else ''
+    practice_focus = ' tabindex="-1"' if guide['id'] in {'form-builder-planning', 'service-request'} else ''
     # A staged family can link outward without rewriting every existing guide.
     related_ids = set(guide.get('relatedGuideIds', []))
     related = ''.join(link(route(g,locale),g['locales'][locale]['title']) for g in guides if g['id'] != guide['id'] and (g.get('showInRelatedGuides', True) or g['id'] in related_ids))

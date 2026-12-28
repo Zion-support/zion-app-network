@@ -108,6 +108,13 @@
               }
             },
             {
+              "name": "Carry the approved version into onboarding",
+              "description": "Fictional onboarding example: the approved document is ONB-07 v3, but the signed copy is ONB-07 v2. Keep the checklist item pending, record both versions, and ask the designated reviewer to resolve the mismatch in writing before completing the item.",
+              "href": "/zion-app-network/app-network-batch75-oct04.html",
+              "language": "en",
+              "linkLabel": "Explore the HR and workforce collection"
+            },
+            {
               "name": "Continue the lease review in the property collection",
               "description": "Once the reviewer confirms the version, go back to the property collection to decide which lease terms to check against the source document.",
               "href": "/zion-app-network/app/network-batch96-showcase.html#property-resources",
@@ -237,6 +244,13 @@
                 "href": "/zion-app-network/field-service-completion-pack-2026-pt-br.html#signed-report-correction",
                 "label": "Exemplo fictício: corrija uma referência de evidência em um laudo de campo assinado"
               }
+            },
+            {
+              "name": "Leve a versão aprovada à integração de novos colaboradores",
+              "description": "Exemplo fictício de integração: o documento aprovado é ONB-07 v3, mas a cópia assinada é ONB-07 v2. Mantenha o item da lista pendente, registre as duas versões e peça ao responsável pela revisão que resolva a divergência por escrito antes de concluir o item.",
+              "href": "/zion-app-network/app-network-batch75-oct04-pt.html",
+              "language": "pt",
+              "linkLabel": "Explore a coleção de RH e força de trabalho"
             },
             {
               "name": "Continue a revisão do contrato na coleção de imóveis",
@@ -370,6 +384,13 @@
               }
             },
             {
+              "name": "Traslade la versión aprobada a la incorporación",
+              "description": "Ejemplo ficticio de incorporación: el documento aprobado es ONB-07 v3, pero la copia firmada es ONB-07 v2. Mantenga pendiente el elemento de la lista, registre ambas versiones y pida a la persona responsable de la revisión que resuelva la discrepancia por escrito antes de completarlo.",
+              "href": "/zion-app-network/app-network-batch75-oct04-es.html",
+              "language": "es",
+              "linkLabel": "Explore la colección de RR. HH. y plantilla"
+            },
+            {
               "name": "Continúe la revisión del arrendamiento en la colección inmobiliaria",
               "description": "Cuando la persona revisora confirme la versión, vuelva a la colección inmobiliaria para decidir qué cláusulas del arrendamiento comprobar en el documento original.",
               "href": "/zion-app-network/app/network-batch96-showcase-es.html#property-resources",
@@ -501,6 +522,13 @@
               }
             },
             {
+              "name": "Transmettre la version approuvée à l’équipe d’intégration",
+              "description": "Exemple fictif d’intégration : le document approuvé est ONB-07 v3, mais la copie signée est ONB-07 v2. Laissez l’élément de la liste en attente, consignez les deux versions et demandez à la personne responsable de la revue de résoudre l’écart par écrit avant de valider l’élément.",
+              "href": "/zion-app-network/app-network-batch75-oct04-fr.html",
+              "language": "fr",
+              "linkLabel": "Explorer la collection RH et gestion du personnel"
+            },
+            {
               "name": "Poursuivez la revue du bail dans la collection immobilière",
               "description": "Une fois la version confirmée par la personne chargée de la revue, revenez à la collection immobilière pour choisir les clauses du bail à vérifier dans le document d’origine.",
               "href": "/zion-app-network/app/network-batch96-showcase-fr.html#property-resources",
@@ -630,6 +658,13 @@
                 "href": "/zion-app-network/field-service-completion-pack-2026-de.html#signed-report-correction",
                 "label": "Fiktives Beispiel: Einen Nachweisverweis in einem unterschriebenen Einsatzbericht korrigieren"
               }
+            },
+            {
+              "name": "Die freigegebene Fassung ins Onboarding übernehmen",
+              "description": "Fiktives Onboarding-Beispiel: Das freigegebene Dokument ist ONB-07 v3, die unterzeichnete Kopie ist jedoch ONB-07 v2. Lassen Sie den Checklistenpunkt offen, halten Sie beide Fassungen fest und bitten Sie die zuständige Person für die Prüfung, die Abweichung vor dem Abschluss schriftlich zu klären.",
+              "href": "/zion-app-network/app-network-batch75-oct04-de.html",
+              "language": "de",
+              "linkLabel": "Die Sammlung zu HR und Personalplanung ansehen"
             },
             {
               "name": "Mietvertragsprüfung in der Immobilien-Sammlung fortsetzen",

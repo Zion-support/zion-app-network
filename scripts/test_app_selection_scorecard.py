@@ -118,6 +118,65 @@ class ScorecardContract(unittest.TestCase):
                 self.assertEqual(target.count(f'id="{anchor}"'), 1)
                 self.assertIn(f'id="{anchor}" tabindex="-1"', target)
 
+    def test_data_boundary_criterion_links_to_native_privacy_checklist(self):
+        labels = {
+            "en": "Review the pilot privacy checklist",
+            "pt-BR": "Revise o checklist de privacidade do piloto",
+            "es": "Revise la lista de privacidad del piloto",
+            "fr": "Vérifier la confidentialité avant le pilote",
+            "de": "Datenschutz-Checkliste für den Piloten prüfen",
+        }
+        for lang, suffix in LOCALES:
+            with self.subTest(locale=lang):
+                scorecard = NAME + suffix + ".html"
+                source = (ROOT / scorecard).read_text(encoding="utf-8")
+                filename = "app-to-pilot-paths-2026" + suffix + ".html"
+                href = "/zion-app-network/" + filename + "#pilot-privacy-title"
+                self.assertEqual(Page(source).anchors[href], 1)
+                self.assertEqual(source.count('id="criterion-2-privacy-example"'), 1)
+                criterion_end = source.index("</select>", source.index('id="criterion-2"'))
+                next_label = source.index('for="criterion-3"')
+                prompt = source[criterion_end + len("</select>"):next_label]
+                self.assertTrue(prompt.startswith('<p class="muted" id="criterion-2-privacy-example">'))
+                self.assertIn(f'<a href="{href}" hreflang="{lang}">{labels[lang]}</a>', prompt)
+                self.assertEqual(prompt.count("<a "), 1)
+                self.assertNotIn("tabindex=", prompt)
+                self.assertNotIn("<button", prompt)
+                self.assertNotIn("<input", prompt)
+                target = (ROOT / filename).read_text(encoding="utf-8")
+                self.assertEqual(Page(target).lang, lang)
+                self.assertEqual(target.count('id="pilot-privacy-title" tabindex="-1"'), 1)
+                checklist = target.split('id="pilot-privacy-title"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(checklist.count("<li>"), 3)
+                self.assertIn(f'<a href="{scorecard}#criterion-2" hreflang="{lang}" data-pilot-data-criterion>', checklist)
+                for control in ("<form", "<input", "<select", "<button", "<textarea"):
+                    self.assertNotIn(control, checklist)
+
+    def test_human_review_criterion_links_to_native_written_extension_example(self):
+        title_by_locale = {
+            "en": "See the fictional deadline-extension example",
+            "pt-BR": "Veja o exemplo fictício de prorrogação de prazo",
+            "es": "Vea el ejemplo ficticio de prórroga del plazo",
+            "fr": "Voir l’exemple fictif de demande de délai supplémentaire",
+            "de": "Fiktives Beispiel zur Fristverlängerung ansehen",
+        }
+        for lang, suffix in LOCALES:
+            with self.subTest(locale=lang):
+                source = (ROOT / (NAME + suffix + ".html")).read_text(encoding="utf-8")
+                href = "/contract-obligation-tracker/" + ("index" + suffix + ".html" if suffix else "") + "#extension-example"
+                self.assertEqual(Page(source).anchors[href], 1)
+                self.assertEqual(source.count('id="criterion-3-approval-example"'), 1)
+                criterion_end = source.index("</select>", source.index('id="criterion-3"'))
+                next_label = source.index('for="criterion-4"')
+                # The single native anchor is the next sequential focus stop after criterion 3.
+                prompt = source[criterion_end + len("</select>"):next_label]
+                self.assertTrue(prompt.startswith('<p class="muted" id="criterion-3-approval-example">'))
+                self.assertIn(f'<a href="{href}" hreflang="{lang}">{title_by_locale[lang]}</a>', prompt)
+                self.assertEqual(prompt.count("<a "), 1)
+                self.assertNotIn("tabindex=", prompt)
+                self.assertNotIn("<button", prompt)
+                self.assertNotIn("<input", prompt)
+
     def test_client_script_is_local_only(self):
         code = (ROOT / (NAME + ".js")).read_text(encoding="utf-8")
         for forbidden in ("fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage", "eval("):

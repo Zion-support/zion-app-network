@@ -1,25 +1,27 @@
 # Interlink Map — Implementation Vault (Batch 121)
 
-Master interlink map for the implementation vault cluster, linking all apps and the live hub.
+## Published guide
 
-## Live hub & showcase
+The guide is a manual implementation planning reference. It is not a verified standalone deployment application or an audited runbook library.
 
-- Hub: `app-network-implementation-vault-2026.html` → `https://ziontechgroup.com/zion-app-network/app/app-network-implementation-vault-2026.html`
-- Repo: `zion-implementation-vault` → `https://github.com/Zion-support/zion-implementation-vault`
+- [EN](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026.html)
+- [PT-BR](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026-pt.html)
+- [ES](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026-es.html)
+- [FR](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026-fr.html)
+- [DE](https://ziontechgroup.com/zion-app-network/app-network-implementation-vault-2026-de.html)
 
-## App-cluster interlinks (internal)
+## Free online Discovery
 
-- `app-network-implementation-vault-2026` ↔ `app-network-voice-field-2026` (voice deployment runbook)
-- `app-network-implementation-vault-2026` ↔ `app-network-agent-marketplace-2026` (agent deployment)
-- `app-network-implementation-vault-2026` ↔ `app-network-diagnostic-sprint-2026` (discovery → implementation)
+- [EN](https://ziontechgroup.com/en/discovery/)
+- [PT-BR](https://ziontechgroup.com/discovery/)
+- [ES](https://ziontechgroup.com/es/discovery/)
+- [FR](https://ziontechgroup.com/fr/discovery/)
+- [DE](https://ziontechgroup.com/de/discovery/)
 
-## Discovery & commercial
+Discovery suggests resources and allows a summary to be requested by email; delivery or an implementation plan is not guaranteed.
 
-- Discovery: `https://ziontechgroup.com/discovery/`
-- Commercial BCC: `commercial@ziontechgroup.com`
-- Pricing rule: minimum 40% markup over all-in cost for Zion; quote shared after client confirms need + PO.
+## Historical concept references
 
-## Notes
+Voice-field, agent marketplace and diagnostic sprint were proposed related concepts. This is not evidence of a working integration. The historically proposed standalone vault and repository are not verified as publicly available.
 
-- All interlinks follow the canonical URL convention `https://ziontechgroup.com/zion-app-network/app/<slug>.html` + `hreflang` alternates for EN/PT-BR/ES/FR/DE.
-- Languages: en (canonical), pt-BR, es, fr, de.
+Commercial scope and terms are agreed separately; dispatch or purchase requires written customer confirmation, a matching PO and Zion operational release.

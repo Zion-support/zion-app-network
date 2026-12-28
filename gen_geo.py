@@ -15,99 +15,119 @@ LANGS = [('en', CANON), ('pt-BR', L['pt']), ('es', L['es']), ('fr', L['fr']), ('
 
 BODY = {
     'en': {
-        'langbar': '<nav class="langbar">🌐 <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html">Deutsch</a></nav>',
-        'title': 'GEO Topic Clusters & AI Search Visibility — Zion Tech Group',
-        'description': 'Free GEO Topic Clusters hub: pillar pages, subquestions, FAQ blocks and comparison scorecards — optimized for Google AI Overviews, ChatGPT, Perplexity and Gemini.',
-        'h1': '🌐 GEO Topic Clusters & AI Search Visibility',
-        'pitch': 'Free GEO hub: turn Zion into a semantic topic-cluster authority — pillar pages, subquestions, FAQ blocks, comparison scorecards — optimized for ChatGPT, Perplexity and Google AI Overviews. Feeds the homepage advertising and client SEO/GEO services.',
+        'langbar': "<nav class=\"langbar\">🌐 <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html\">English</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html\">Deutsch</a></nav>",
+        'title': "GEO Topic Clusters — Manual Planning Guide — Zion Tech Group",
+        'description': "A manual guide to organizing GEO topics and reviewing content evidence. App availability is not verified.",
+        'h1': "🌐 GEO Topic Clusters — Manual Planning Guide",
+        'pitch': "Plan topic clusters, direct answers and evidence-based comparisons for human review. App availability is not verified.",
+        'sections': ("📘 Topic structure and evidence", "📝 Manual review and next steps"),
+        'status': "Concept only — app availability not verified",
         'cards': [
-            ('📘 Pillar Content Engine', 'Comprehensive guide per core service + subpages on every related question.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('❓ FAQ + Direct-Answer Blocks', 'AI-extracted first lines; prompt-aligned FAQ sections — the highest-citation levers.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('⚖️ Comparison Scorecards', 'Structured comparisons (e.g., SaaS vs open-source) that AI engines can cite directly.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🔍 GEO Audit Tool', 'Free check of any page\'s AI-readability: structured data, E-E-A-T, citation readiness.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🎯 BOFU Content Templates', 'Conversion-oriented page → pillar → supporting posts, linked intentionally.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🧭 Discovery Handoff', 'GEO report → free discovery questionnaire (Batch 116) → SEO/GEO sprint.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
+            ("Pillar and supporting topics", "Choose a core topic and list related questions and supporting pages by audience need."),
+            ("FAQ and direct answers", "Draft concise answers supported by sources; separate verified facts from open questions."),
+            ("Comparison criteria", "Compare options using documented criteria and sources, without promising AI citations."),
+            ("Manual GEO review", "Inspect published content, links and structured data manually; record evidence, date and uncertainty."),
+            ("Content planning template", "Outline a proposed page and relevant supporting links for human review before publication."),
+            ("Discovery next step", "Use the free questionnaire to explore suggested resources; discuss detailed scope separately."),
         ],
-        'discovery_h2': '🧭 Free Discovery — always online, always free',
-        'discovery_p': 'Make Zion the source AI citations trust. Your AI-search-visibility report is generated instantly and emailed to you and our commercial team (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Start Free Discovery',
-        'discovery_cta2': 'Browse the App Network',
+        'discovery_h2': "🧭 Free Discovery",
+        'discovery_p': "Free Discovery offers up to four suggested resources and lets you request an email summary. Delivery, a GEO audit or report, and citations or rankings in third-party AI answers are not guaranteed.",
+        'discovery_cta1': "Start Free Discovery",
+        'discovery_cta2': "Browse the App Network",
+        'notes_label': "Historical concept notes (EN)",
+        'rollup_label': "Historical batch rollup (EN)",
     },
     'pt': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html">English</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html">Deutsch</a></nav>',
-        'title': 'Clusters de Tópicos GEO e Visibilidade na Busca AI — Zion Tech Group',
-        'description': 'Hub gratuito de Clusters de Tópicos GEO: páginas-pilão, subperguntas, blocos FAQ e placas de comparação — otimizado para Google AI Overviews, ChatGPT, Perplexity e Gemini.',
-        'h1': '🌐 Clusters de Tópicos GEO e Visibilidade na Busca AI',
-        'pitch': 'Hub GEO gratuito: transforme a Zion em uma autoridade de cluster semântico — páginas-pilão, subperguntas, blocos FAQ, placas de comparação — otimizado para ChatGPT, Perplexity e Google AI Overviews. Alimenta a publicidade da homepage e os serviços de SEO/GEO do cliente.',
+        'langbar': "<nav class=\"langbar\">🌐 <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html\">English</a> · <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html\">Deutsch</a></nav>",
+        'title': "Clusters de tópicos GEO — Guia de planejamento manual — Zion Tech Group",
+        'description': "Guia manual para organizar tópicos GEO e revisar evidências de conteúdo. Disponibilidade do app não verificada.",
+        'h1': "🌐 Clusters de tópicos GEO — Guia de planejamento manual",
+        'pitch': "Planeje clusters de tópicos, respostas diretas e comparações baseadas em evidências para revisão humana. A disponibilidade do app não foi verificada.",
+        'sections': ("📘 Estrutura de tópicos e evidências", "📝 Revisão manual e próximos passos"),
+        'status': "Apenas conceito — disponibilidade do app não verificada",
         'cards': [
-            ('📘 Motor de Conteúdo Pilão', 'Guia abrangente por serviço principal + subpáginas em cada pergunta relacionada.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('❓ Blocos FAQ + Resposta Direta', 'Primeiras linhas extraídas por IA; seções FAQ alinhadas a prompts — os bigodes de citação mais altos.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('⚖️ Placas de Comparação', 'Comparações estruturadas (ex.: SaaS vs código aberto) que os motores de busca podem citar diretamente.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🔍 Ferramenta de Auditoria GEO', 'Verificação gratuita do perfil de inteligência artificial de qualquer página: dados estruturados, E-E-A-T, prontidão para citação.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🎯 Modelos de Conteúdo BOFU', 'Página orientada à conversão → pilão → posts subsidiários, vinculados intencionalmente.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🧭 Mão de Obra de Descoberta', 'Relatório GEO → questionário de descoberta gratuito (Lote 116) → sprint SEO/GEO.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
+            ("Tópico principal e tópicos de apoio", "Escolha um tópico central e liste perguntas relacionadas e páginas de apoio conforme a necessidade do público."),
+            ("Perguntas frequentes e respostas diretas", "Redija respostas concisas apoiadas por fontes; diferencie fatos verificados de questões em aberto."),
+            ("Critérios de comparação", "Compare opções usando critérios e fontes documentados, sem prometer citações de IA."),
+            ("Revisão GEO manual", "Examine manualmente conteúdo publicado, links e dados estruturados; registre evidências, data e incerteza."),
+            ("Modelo de planejamento de conteúdo", "Delineie uma página proposta e links de apoio relevantes para revisão humana antes da publicação."),
+            ("Próximo passo no Discovery", "Use o questionário gratuito para explorar os recursos sugeridos; discuta o escopo detalhado separadamente."),
         ],
-        'discovery_h2': '🧭 Descoberta Gratuita — sempre online, sempre gratuita',
-        'discovery_p': 'Torne a Zion a fonte em que a IA confia nas citações. Seu relatório de visibilidade na busca AI é gerado instantaneamente e enviado por e-mail para você e nossa equipe comercial (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Iniciar Descoberta Gratuita',
-        'discovery_cta2': 'Navegar pela Rede de Aplicativos',
+        'discovery_h2': "🧭 Discovery gratuito",
+        'discovery_p': "O Discovery gratuito oferece até quatro recursos sugeridos e permite solicitar um resumo por e-mail. A entrega, uma auditoria ou relatório GEO e citações ou posições em respostas de IA de terceiros não são garantidos.",
+        'discovery_cta1': "Iniciar Descoberta Gratuita",
+        'discovery_cta2': "Navegar pela Rede de Aplicativos",
+        'notes_label': "Notas históricas do conceito (EN)",
+        'rollup_label': "Resumo histórico do lote (EN)",
     },
     'es': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html">Français</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html">Deutsch</a></nav>',
-        'title': 'Clusters de Temas GEO y Visibilidad en la Búsqueda IA — Zion Tech Group',
-        'description': 'Hub gratuito de Clusters de Temas GEO: páginas pilares, subpreguntas, bloques FAQ y placas de comparación — optimizado para Google AI Overviews, ChatGPT, Perplexity y Gemini.',
-        'h1': '🌐 Clusters de Temas GEO y Visibilidad en la Búsqueda IA',
-        'pitch': 'Hub GEO gratuito: convierta a Zion en una autoridad de cluster temático — páginas pilares, subpreguntas, bloques FAQ, placas de comparación — optimizado para ChatGPT, Perplexity y Google AI Overviews. Alimenta la publicidad de la homepage y los servicios de SEO/GEO del cliente.',
+        'langbar': "<nav class=\"langbar\">🌐 <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html\">English</a> · <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html\">Deutsch</a></nav>",
+        'title': "Clústeres de temas GEO — Guía de planificación manual — Zion Tech Group",
+        'description': "Guía manual para organizar temas GEO y revisar evidencias de contenido. Disponibilidad de la aplicación sin verificar.",
+        'h1': "🌐 Clústeres de temas GEO — Guía de planificación manual",
+        'pitch': "Planifique clústeres de temas, respuestas directas y comparaciones basadas en evidencias para revisión humana. La disponibilidad de la aplicación no está verificada.",
+        'sections': ("📘 Estructura temática y evidencias", "📝 Revisión manual y próximos pasos"),
+        'status': "Solo concepto — disponibilidad de la aplicación sin verificar",
         'cards': [
-            ('📘 Motor de Contenido Pilár', 'Guía abarcativa por servicio principal + subpáginas en cada pregunta relacionada.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('❓ Bloques FAQ + Respuesta Directa', 'Primeras líneas extraídas por IA; secciones FAQ alineadas a prompts — los bigodes de cita más altos.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('⚖️ Placas de Comparación', 'Comparaciones estructuradas (p. ej., SaaS vs código abierto) que los motores de búsqueda pueden citar directamente.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🔍 Herramienta de Auditoría GEO', 'Verificación gratuita del perfil de inteligencia artificial de cualquier página: datos estructurados, E-E-A-T, prontitud para cita.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🎯 Plantillas de Contenido BOFU', 'Página orientada a la conversión → pilár → posts subsidiarios, vinculados intencionalmente.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🧭 Mano de Obra de Descubrimiento', 'Informe GEO → cuestionario de descubrimiento gratuito (Lote 116) → sprint SEO/GEO.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
+            ("Tema principal y temas de apoyo", "Elija un tema central y enumere preguntas relacionadas y páginas de apoyo según las necesidades del público."),
+            ("Preguntas frecuentes y respuestas directas", "Redacte respuestas concisas apoyadas en fuentes; distinga los hechos verificados de las preguntas abiertas."),
+            ("Criterios de comparación", "Compare opciones con criterios y fuentes documentados, sin prometer citas de IA."),
+            ("Revisión GEO manual", "Examine manualmente el contenido publicado, los enlaces y los datos estructurados; registre evidencias, fecha e incertidumbre."),
+            ("Plantilla de planificación de contenido", "Esboce una página propuesta y enlaces de apoyo relevantes para revisión humana antes de publicarla."),
+            ("Siguiente paso en Discovery", "Use el cuestionario gratuito para explorar los recursos sugeridos; trate el alcance detallado por separado."),
         ],
-        'discovery_h2': '🧭 Descubrimiento Gratuito — siempre en línea, siempre gratuito',
-        'discovery_p': 'Haga que Zion sea la fuente en la que la IA confía en las citas. Su informe de visibilidad en la búsqueda AI se genera instantáneamente y se envía por correo a usted y a nuestro equipo comercial (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Comenzar Descubrimiento Gratuito',
-        'discovery_cta2': 'Explorar la Red de Aplicaciones',
+        'discovery_h2': "🧭 Discovery gratuito",
+        'discovery_p': "El Discovery gratuito ofrece hasta cuatro recursos sugeridos y permite solicitar un resumen por correo. No se garantizan la entrega, una auditoría o informe GEO ni citas o posiciones en respuestas de IA de terceros.",
+        'discovery_cta1': "Comenzar Descubrimiento Gratuito",
+        'discovery_cta2': "Explorar la Red de Aplicaciones",
+        'notes_label': "Notas históricas del concepto (EN)",
+        'rollup_label': "Resumen histórico del lote (EN)",
     },
     'fr': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html">Français</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html">Deutsch</a></nav>',
-        'title': 'Clusters de Sujets GEO et Visibilité en Recherche IA — Zion Tech Group',
-        'description': 'Hub gratuit de Clusters de Sujets GEO : pages-pilotes, sous-questions, blocs FAQ et fiches de comparaison — optimisé pour Google AI Overviews, ChatGPT, Perplexity et Gemini.',
-        'h1': '🌐 Clusters de Sujets GEO et Visibilité en Recherche IA',
-        'pitch': 'Hub GEO gratuit : transformez la Zion en autorité de cluster sémantique — pages-pilotes, sous-questions, blocs FAQ, fiches de comparaison — optimisé pour ChatGPT, Perplexity et Google AI Overviews. Alimente la publicité de la homepage et les services SEO/GEO du client.',
+        'langbar': "<nav class=\"langbar\">🌐 <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html\">English</a> · <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html\">Français</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html\">Deutsch</a></nav>",
+        'title': "Groupes thématiques GEO — Guide de planification manuelle — Zion Tech Group",
+        'description': "Guide manuel pour organiser les sujets GEO et examiner les preuves relatives au contenu. Disponibilité de l’application non vérifiée.",
+        'h1': "🌐 Groupes thématiques GEO — Guide de planification manuelle",
+        'pitch': "Planifiez des groupes thématiques, des réponses directes et des comparaisons fondées sur des preuves, à faire relire. La disponibilité de l’application n’est pas vérifiée.",
+        'sections': ("📘 Structure thématique et preuves", "📝 Analyse manuelle et prochaines étapes"),
+        'status': "Concept uniquement — disponibilité de l’application non vérifiée",
         'cards': [
-            ('📘 Moteur de Contenu Pilote', 'Guide complet par service principal + sous-pages sur chaque question liée.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('❓ Blocs FAQ + Réponse Directe', 'Premières lignes extraites par IA ; sections FAQ alignées sur les requêtes — les gros gagnants de citation.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('⚖️ Fiches de Comparaison', 'Comparaisons structurées (ex. SaaS vs open-source) que les moteurs de recherche peuvent citer directement.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🔍 Outil d\'Audit GEO', 'Vérification gratuite du profil IA de chaque page : données structurées, E-E-A-T, prêt pour citation.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🎯 Modèles de Contenu BOFU', 'Page orientée conversion → pilote → articles subsidiaires, liés intentionnellement.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🧭 Main d\'œuvre de Découverte', 'Rapport GEO → questionnaire de découverte gratuit (Lot 116) → sprint SEO/GEO.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
+            ("Sujet principal et sujets complémentaires", "Choisissez un sujet central et recensez les questions liées et les pages complémentaires selon les besoins du public."),
+            ("FAQ et réponses directes", "Rédigez des réponses concises étayées par des sources ; distinguez les faits vérifiés des questions ouvertes."),
+            ("Critères de comparaison", "Comparez les options selon des critères et des sources documentés, sans promettre de citations par l’IA."),
+            ("Analyse GEO manuelle", "Examinez manuellement le contenu publié, les liens et les données structurées ; consignez les preuves, la date et les incertitudes."),
+            ("Modèle de planification du contenu", "Esquissez une page et des liens complémentaires pertinents à faire relire avant publication."),
+            ("Suite avec Discovery", "Utilisez le questionnaire gratuit pour explorer les ressources proposées ; définissez le périmètre détaillé séparément."),
         ],
-        'discovery_h2': '🧭 Découverte Gratuite — toujours en ligne, toujours gratuite',
-        'discovery_p': 'Rendez Zion la source en laquelle l\'IA fait confiance. Votre rapport de visibilité en recherche IA est généré instantanément et envoyé par e-mail à vous et à notre équipe commerciale (commercial@ziontechgroup.com).',
-        'discovery_cta1': 'Commencer la Découverte Gratuite',
-        'discovery_cta2': 'Parcourir le Réseau d\'Applications',
+        'discovery_h2': "🧭 Discovery gratuit",
+        'discovery_p': "Le Discovery gratuit propose jusqu’à quatre ressources et permet de demander un récapitulatif par courriel. Ni sa réception, ni un audit ou rapport GEO, ni les citations ou classements dans les réponses d’IA tierces ne sont garantis.",
+        'discovery_cta1': "Commencer la Découverte Gratuite",
+        'discovery_cta2': "Parcourir le Réseau d'Applications",
+        'notes_label': "Notes historiques du concept (EN)",
+        'rollup_label': "Récapitulatif historique du lot (EN)",
     },
     'de': {
-        'langbar': '<nav class="langbar">🌐 <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html">English</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html">Deutsch</a> · <a class="active" href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html">Português</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html">Español</a> · <a href="https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html">Français</a></nav>',
-        'title': 'GEO-Themen-Cluster & KI-Browse-Sichtbarkeit — Zion Tech Group',
-        'description': 'Kostenloser GEO-Themen-Cluster-Hub: Pilypages, Unterfragen, FAQ-Blöcke und Vergleichstabellen — optimiert für Google AI Overviews, ChatGPT, Perplexity und Gemini.',
-        'h1': '🌐 GEO-Themen-Cluster & KI-Browse-Sichtbarkeit',
-        'pitch': 'Kostenloser GEO-Adapter: machen Sie Zion zu einer semantischen Themen-Clustherautorität — Pilypages, Unterfragen, FAQ-Blöcke, Vergleichstabellen — optimiert für ChatGPT, Perplexity und Google AI Overviews. Speist die Homepage-Werbung und die Kunden-SEO/GEO-Dienstleistungen.',
+        'langbar': "<nav class=\"langbar\">🌐 <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026.html\">English</a> · <a class=\"active\" href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-de.html\">Deutsch</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-pt.html\">Português</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-es.html\">Español</a> · <a href=\"https://ziontechgroup.com/zion-app-network/app/app-network-geotopics-2026-fr.html\">Français</a></nav>",
+        'title': "GEO-Themencluster — Leitfaden zur manuellen Planung — Zion Tech Group",
+        'description': "Manueller Leitfaden zur Gliederung von GEO-Themen und Prüfung von Inhaltsbelegen. App-Verfügbarkeit nicht bestätigt.",
+        'h1': "🌐 GEO-Themencluster — Leitfaden zur manuellen Planung",
+        'pitch': "Planen Sie Themencluster, direkte Antworten und beleggestützte Vergleiche zur menschlichen Prüfung. Die App-Verfügbarkeit ist nicht bestätigt.",
+        'sections': ("📘 Themenstruktur und Belege", "📝 Manuelle Prüfung und nächste Schritte"),
+        'status': "Nur Konzept – App-Verfügbarkeit nicht bestätigt",
         'cards': [
-            ('📘 Pilarpfad-Inhalt', 'Umfassende Anleitung pro Kern-Dienstleistung + Unterseiten zu jeder verwandten Frage.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('❓ FAQ- und Direktantwort-Blocke', 'KI-extrahierte ersten Zeilen; prompt-angepasste FAQ-Bereiche — die hochwertigsten Zitier-Bigoden.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('⚖️ Vergleichstabellen', 'Strukturierte Vergleiche (z. B. SaaS vs Open-Source), die KI-Motoren direkt zitieren können.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🔍 GEO-Prüfwerk', 'Kostenlose Überprüfung der KI-Lesbarkeit jeder Seite: strukturierte Daten, E-E-A-T, Zitierfähigkeit.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🎯 BOFU-Inhalts-Vorlagen', 'Umsetzungsgerichtete Seite → Pilarpfad → unterstützende Beiträge, bewusst verlinkt.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
-            ('🧭 Entdeckungs-Handoff', 'GEO-Bericht → kostenloses Entdeckungsfragebogen (Nummer 116) → SEO/GEO-Sprint.', 'https://ziontechgroup.com/geo-topics/', 'https://github.com/Zion-support/zion-geo-topics'),
+            ("Hauptthema und ergänzende Themen", "Wählen Sie ein Hauptthema und erfassen Sie dazugehörige Fragen und ergänzende Seiten nach dem Bedarf der Zielgruppe."),
+            ("Häufige Fragen und direkte Antworten", "Formulieren Sie kurze, durch Quellen gestützte Antworten; unterscheiden Sie bestätigte Fakten von offenen Fragen."),
+            ("Vergleichskriterien", "Vergleichen Sie Optionen anhand dokumentierter Kriterien und Quellen, ohne KI-Zitate zu versprechen."),
+            ("Manuelle GEO-Prüfung", "Prüfen Sie veröffentlichte Inhalte, Links und strukturierte Daten manuell; halten Sie Belege, Datum und Unsicherheiten fest."),
+            ("Vorlage zur Inhaltsplanung", "Entwerfen Sie eine Seite und relevante ergänzende Links zur menschlichen Prüfung vor der Veröffentlichung."),
+            ("Nächster Schritt mit Discovery", "Nutzen Sie den kostenlosen Fragebogen zur Orientierung anhand vorgeschlagener Ressourcen; besprechen Sie den genauen Umfang separat."),
         ],
-        'discovery_h2': '🧭 Kostenloser Entdeckung — immer online, immer kostenlos',
-        'discovery_p': 'Machen Sie Zion zur Quelle, die künstliche Intelligenz bei Zitaten vertraut. Ihr Bericht zur Sichtbarkeit in der Suchmaschine wird augenblicklich generiert und per E-Mail an Sie und unser Vertriebsteam (commercial@ziontechgroup.com) gesendet.',
-        'discovery_cta1': 'Kostenlosen Entdeckung starten',
-        'discovery_cta2': 'App-Netzwerk durchsuchen',
+        'discovery_h2': "🧭 Kostenloses Discovery",
+        'discovery_p': "Das kostenlose Discovery bietet bis zu vier vorgeschlagene Ressourcen und ermöglicht die Anforderung einer Zusammenfassung per E-Mail. Die Zustellung, ein GEO-Audit oder -Bericht sowie Zitate oder Platzierungen in KI-Antworten Dritter sind nicht garantiert.",
+        'discovery_cta1': "Kostenloses Discovery starten",
+        'discovery_cta2': "App-Netzwerk durchsuchen",
+        'notes_label': "Historische Konzeptnotizen (EN)",
+        'rollup_label': "Historische Chargenübersicht (EN)",
     },
 }
 
@@ -117,7 +137,7 @@ def alternate_links():
         out.append(f'<link rel="alternate" hreflang="{l2}" href="{u}" />')
     return ''.join(out)
 
-CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.card a{color:#2563eb;font-weight:600;text-decoration:none}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#059669;color:#fff}.disc .cta.alt{background:#0f1720;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#64748b}\n"
+CSS = "body{font-family:system-ui,sans-serif;margin:0;color:#0f172a;background:#f8fafc}header,footer{background:#0b1220;color:#fff;padding:1rem}main{max-width:1100px;margin:0 auto;padding:1.5rem}.langbar{margin-bottom:1rem}.langbar a.active{color:#2563eb;font-weight:600}.cards{display:grid;gap:1rem}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(15,23,42,.06)}.card h3{margin:.4rem 0 .3rem;color:#0f172a}.card p{color:#475569;font-size:.92rem}.app-availability{color:#475569;font-weight:600;font-size:.85rem}.disc{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-top:1.25rem}.disc h2{margin-top:0}.disc .cta{display:inline-block;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:650}.disc .cta.green{background:#059669;color:#fff}.disc .cta.alt{background:#0f1720;color:#fff}footer{background:#0b1220;color:#94a3b8;padding:1rem}footer a{color:#64748b}\n"
 
 def assemble(lang):
     url_map = {'en': CANON, 'pt': L['pt'], 'es': L['es'], 'fr': L['fr'], 'de': L['de']}
@@ -125,13 +145,16 @@ def assemble(lang):
     urls = dict(LANGS); urls['en'] = CANON
     al = alternate_links()
     cards_groups = [g for g in (body['cards'][:3], body['cards'][3:6], body['cards'][6:9]) if g]
-    labels = ['📘 Pillar Content Engine', '❓ FAQ + Direct-Answer Blocks', '⚖️ Comparison Scorecards', '🆕 Open-Source Engine']
+    labels = body['sections']
     section_html = ''
     for grp, label in zip(cards_groups, labels):
-        gh = ''.join(f'<div class="card"><h3>{h}</h3><p>{d}</p><a href="{live}">Live app →</a> · <a href="{repo}">Repo</a></div>' for h, d, live, repo in grp)
+        gh = ''.join(f'<div class="card"><h3>{h}</h3><p>{d}</p><span class="app-availability">{body["status"]}</span></div>' for h, d in grp)
         section_html += f'<section><h2>{label}</h2><div class="cards">{gh}</div></section>'
-    disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="https://ziontechgroup.com/discovery/">{body["discovery_cta1"]}</a><a class="cta alt" href="https://ziontechgroup.com/zion-app-network/">{body["discovery_cta2"]}</a></div>'
-    closing = '<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-geotopics-2026.md">Spotlight doc</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH120-GEO.md">Batch rollup</a></p>'
+    locale = 'pt-BR' if lang == 'pt' else lang
+    discovery = 'https://ziontechgroup.com' + ('/discovery/' if lang == 'pt' else f'/{lang}/discovery/')
+    hub = 'https://ziontechgroup.com/zion-app-network/' + ('' if lang == 'en' else f'home-{lang}.html')
+    disc = f'<div class="disc"><h2>{body["discovery_h2"]}</h2><p>{body["discovery_p"]}</p><a class="cta green" href="{discovery}" hreflang="{locale}">{body["discovery_cta1"]}</a><a class="cta alt" href="{hub}" hreflang="{locale}">{body["discovery_cta2"]}</a></div>'
+    closing = f'<p style="margin-top:24px"><a href="https://ziontechgroup.com">← ziontechgroup.com</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/SPOTLIGHT-geotopics-2026.md">{body["notes_label"]}</a> · <a href="https://github.com/Zion-support/zion-app-network/blob/main/APPS_INDEX-BATCH120-GEO.md">{body["rollup_label"]}</a></p>'
     footer = '<footer>© 2026 Zion Tech Group — <a href="https://ziontechgroup.com">ziontechgroup.com</a> · Part of the Zion AI App Network</footer>'
     t = f'''<!DOCTYPE html>
 <html>

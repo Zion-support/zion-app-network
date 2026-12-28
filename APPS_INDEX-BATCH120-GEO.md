@@ -1,27 +1,26 @@
 # App Network — Index Rollup — Batch 120 (GEO Topic Clusters)
 
-## New cluster: GEO Topic Clusters & AI Search Visibility
+## Original concept and published five-language guide
 
-### Concept apps (5-language HTML + spec)
+**Status:** Five-language guide published. The original standalone application and its repository have not been verified as available. This historical concept record does not establish a deployed audit tool, scanner, automation or integration.
 
-- `app-network-geotopics-2026.html` + `-pt/-es/-fr/-de` — 5-language hub page
-- `app-network-geotopics-2026.md` — spec + market signal + pricing
-- `SPOTLIGHT-geotopics-2026.md` — spotlight pack
-- `gen_geo.py` — generator (CSS `__CSS__` placeholder pattern)
+- `app-network-geotopics-2026.html` + `-pt/-es/-fr/-de` — five-language manual planning guide
+- `app-network-geotopics-2026.md` — historical concept specification
+- `SPOTLIGHT-geotopics-2026.md` — historical spotlight notes
+- `gen_geo.py` — historical generator (CSS `__CSS__` placeholder pattern)
 
-### Lead-discovery relevance
+## Content-planning relevance
 
-- Pillar content engine, FAQ + direct-answer blocks, comparison scorecards.
-- GEO audit tool (structured data + E-E-A-T + citation readiness).
-- Content foundation for home-page advertising and client SEO/GEO services.
+- Manual planning topics: pillar and supporting topics, FAQ and direct answers, comparison criteria, manual GEO review, proposed content planning template and optional Discovery next step.
+- This record does not verify a standalone tool, automated audit, citation tracking or automatic transfer.
 
-## Interlink map
+## Discovery and commercial next steps
 
-- `app-network-geotopics-2026` ↔ `app-network-agent-marketplace-2026` (AI visibility)
-- `app-network-geotopics-2026` ↔ `app-network-diagnostic-sprint-2026` (lead generation)
+- Free Discovery offers up to four suggested resources and allows an email-summary request. Acceptance of a request is not proof of delivery.
+- A GEO audit or report, citations and rankings are not guaranteed.
+- The guide and online Discovery are free. Detailed SEO/GEO work may be scoped separately.
+- No purchase or dispatch without formal written acceptance, matching PO and separate Zion operational release.
 
-## QE
+---
 
-- Discovery always online and free (GEO hub + audit tool).
-- Pricing rule: min 40% markup over all-in cost for Zion; quote shared after client confirms need + PO.
-- No dispatch without client written confirmation + PO + Zion release.
+**Historical interlink proposals:** `app-network-geotopics-2026` ↔ `app-network-agent-marketplace-2026` (AI visibility), ↔ `app-network-diagnostic-sprint-2026` (lead generation). These were proposed related reading; they do not establish deployment, integration or data transfer.

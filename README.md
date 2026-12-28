@@ -3,7 +3,7 @@
 Interconnected apps, tools, workflow concepts and field playbooks by [Zion Tech Group](https://ziontechgroup.com/). Repository counts are not verified counts of functioning AI engines; check each entry's implementation status before selecting a pilot.
 
 - 💼 Plans & pricing: https://ziontechgroup.com/en/plans/
-- 🔎 Free online Discovery (no call required): https://ziontechgroup.com/discovery/
+- 🔎 Free online Discovery (no call required): [English](https://ziontechgroup.com/en/discovery/#dq) · [Português](https://ziontechgroup.com/pt/discovery/#dq) · [Español](https://ziontechgroup.com/es/discovery/#dq) · [Français](https://ziontechgroup.com/fr/discovery/#dq) · [Deutsch](https://ziontechgroup.com/de/discovery/#dq)
 - 🛠️ All tools: https://ziontechgroup.com/tools/
 - 🌐 Hub page: https://ziontechgroup.com/zion-app-network/
 - 🗂️ [Master index](APPS_INDEX.md) · [Catalog](CATALOG.md) · [Insurance catalog supplement](CATALOG-INSURANCE-EVIDENCE.md)
@@ -29,7 +29,7 @@ Quando um cliente abre um chamado sobre um equipamento alugado, a primeira infor
 
 1. [Monte a ficha de abertura no guia AI Form Builder](https://ziontechgroup.com/pt/ai-form-builder/). Inclua identificação, endereço atual, horário do relato e contato no local.
 2. [Prepare o relatório da visita](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html). Registre trabalho, evidência do teste e pendências.
-3. [Experimente o Discovery online gratuito](https://ziontechgroup.com/discovery/). Use um caso fictício para escolher quais campos testar com a sua equipe.
+3. [Experimente o Discovery online gratuito](https://ziontechgroup.com/pt/discovery/#dq). Use um caso fictício para escolher quais campos testar com a sua equipe.
 
 ### Conferência de acessórios na devolução de um kit
 
@@ -52,7 +52,7 @@ Use o Discovery para avaliar como o Comercial pode conferir formato, material, a
 
 **Exemplo fictício.** Um pedido de 20 mil rótulos traz duas revisões da arte e omite o acabamento. A triagem registra a tiragem, sinaliza a divergência de revisão e prepara uma pergunta sobre o acabamento. O Comercial confere o resumo antes de responder.
 
-[Começar o Discovery online gratuito](https://ziontechgroup.com/discovery/) · [Escolher um recurso para a próxima etapa](https://ziontechgroup.com/apps/discovery-app-paths.html) · [Consultar planos e opções de pagamento](https://ziontechgroup.com/plans/)
+[Começar o Discovery online gratuito](https://ziontechgroup.com/pt/discovery/#dq) · [Escolher um recurso para a próxima etapa](https://ziontechgroup.com/pt/apps/discovery-app-paths.html) · [Consultar planos e opções de pagamento](https://ziontechgroup.com/plans/)
 
 ## AI Form Builder — five languages
 
