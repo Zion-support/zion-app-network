@@ -232,5 +232,40 @@ class StartHereI18nTest(unittest.TestCase):
                 self.assertNotIn("<form", segment)
 
 
+    def test_confirmed_landed_cost_example_preserves_the_quote_card_link_order(self):
+        labels = {
+            "en": "See the fictional landed-cost example",
+            "pt-BR": "Veja o exemplo fictício de composição do custo integral",
+            "es": "Vea el ejemplo ficticio de cálculo del coste completo",
+            "fr": "Voir l’exemple fictif de calcul du coût complet",
+            "de": "Fiktives Beispiel zur Berechnung der Gesamtkosten ansehen",
+        }
+        for locale, filename in PAGES.items():
+            with self.subTest(locale=locale):
+                source = (ROOT / filename).read_text(encoding="utf-8")
+                suffix = filename.removeprefix("app-network-start-here-2026").removesuffix(".html")
+                name = f"field-quote-readiness-2026{suffix}.html"
+                base = "/zion-app-network/" + name
+                target = base + "#quote-landed-cost-example"
+                cards = re.findall(r'<article class="card step">.*?</article>', source, flags=re.S)
+                card, = (card for card in cards if f'href="{base}"' in card)
+                self.assertEqual([href for _, href in JourneyLinks(card).anchors], [
+                    f"/zion-app-network/datacenter-service-request-guide-2026{suffix}.html",
+                    base, base + "#quote-cost-evidence-example", target,
+                    f"/zion-app-network/field-visit-handoff-2026{suffix}.html",
+                ])
+                self.assertEqual(source.count('data-start-here-landed-cost-example'), 1)
+                self.assertEqual(source.count(f'href="{target}"'), 1)
+                self.assertIn(f'<a href="{target}" hreflang="{locale}" data-start-here-landed-cost-example>{labels[locale]}</a>', card)
+                destination = (ROOT / name).read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{locale}">', destination)
+                self.assertEqual(destination.count('id="quote-landed-cost-example" tabindex="-1"'), 1)
+                section = destination.split('id="quote-landed-cost-example"', 1)[1].split('</article>', 1)[0]
+                for number in ("800", "100", "25", "925"):
+                    self.assertIn(number, section)
+                self.assertRegex(section, r'1[,.\s]295')
+                self.assertNotRegex(section, r'<(?:form|input|select|button|textarea)\b')
+
+
 if __name__ == "__main__":
     unittest.main()
