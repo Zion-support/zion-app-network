@@ -250,6 +250,8 @@ class DirectoryTests(unittest.TestCase):
                     {'href': base + '#report'},
                     {'href': base + '#rollback-example', 'class': 'field-closeout-rollback-link',
                      'hreflang': page['lang']},
+                    {'href': base + '#signed-report-correction', 'class': 'field-closeout-correction-link',
+                     'hreflang': page['lang']},
                 ])
                 copy = page['services']['field_completion_rollback_label']
                 self.assertIn(f'>{copy}</a>', cards[0])
@@ -260,6 +262,39 @@ class DirectoryTests(unittest.TestCase):
                 self.assertEqual(sections[0]['tabindex'], '-1')
         self.assertEqual(len({p['services']['field_completion_rollback_label']
                               for p in self.pages.values()}), 5)
+
+    def test_field_closeout_preserves_signed_report_correction_example(self):
+        labels = {
+            'en': 'Fictional example: correcting a photo reference after sign-off',
+            'pt': 'Exemplo fictício: corrigir a referência de uma foto após a assinatura',
+            'es': 'Ejemplo ficticio: corregir la referencia de una foto tras la firma',
+            'fr': 'Exemple fictif : corriger la référence d’une photo après signature',
+            'de': 'Fiktives Beispiel: einen Fotoverweis nach der Unterschrift korrigieren',
+        }
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'field-service-completion-pack-2026{suffix}.html'
+                base = '/zion-app-network/' + name
+                rendered = self.render(page)
+                card, = (part for part in rendered.split('</article>') if f'href="{base}#report"' in part)
+                self.assertEqual(page['services']['field_completion_signed_correction_label'], labels[loc])
+                self.assertIn(f'>{labels[loc]}</a>', card)
+                self.assertEqual(len([a for a in Document(rendered).attrs('a')
+                                      if a.get('class') == 'field-closeout-correction-link']), 1)
+                source = (ROOT / name).read_text(encoding='utf-8')
+                target = Document(source)
+                self.assertEqual(target.attrs('html')[0]['lang'], page['lang'])
+                headings = [a for a in target.attrs('h2') if a.get('id') == 'signed-report-correction']
+                self.assertEqual(len(headings), 1)
+                self.assertEqual(headings[0]['tabindex'], '-1')
+                segment = source.split('id="signed-report-correction"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('DEMO-41', segment)
+                self.assertIn('F-08', segment)
+                self.assertFalse(any(Document(segment).attrs(tag) for tag in
+                                     ('form', 'input', 'select', 'textarea', 'button')))
+
+
 
     def test_lifecycle_card_opens_the_local_availability_example_after_the_original_guide(self):
         labels = {
