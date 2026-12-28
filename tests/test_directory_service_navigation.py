@@ -132,6 +132,46 @@ class DirectoryTests(unittest.TestCase):
                 self.assertEqual(len(section), 1)
                 self.assertEqual(section[0].get('tabindex'), '-1')
 
+    def test_field_documentation_photo_restriction_follows_both_original_links(self):
+        labels = {
+            "en": "Fictional example: photography is not permitted",
+            "pt": "Exemplo fictício: o local não permite fotografar",
+            "es": "Ejemplo ficticio: no se permite fotografiar",
+            "fr": "Exemple fictif : les photos sont interdites",
+            "de": "Fiktives Beispiel: Fotografieren ist nicht erlaubt",
+        }
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                html = self.render(page)
+                card = html.split('<article class="card" aria-labelledby="field-documentation-card">', 1)[1].split('</article>', 1)[0]
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'field-documentation-readiness{suffix}.html'
+                base = '/zion-app-network/' + name
+                actions = [a for a in Document(card).attrs('a') if a.get('href', '').startswith(base)]
+                self.assertEqual(actions, [
+                    {'href': base + '#pedido-titulo', 'class': 'field-documentation-card-link',
+                     'hreflang': page['lang']},
+                    {'href': base + '#timestamp-reconciliation-example', 'class': 'field-documentation-timestamp-link',
+                     'hreflang': page['lang']},
+                    {'href': base + '#photo-restriction', 'class': 'field-documentation-photo-link',
+                     'hreflang': page['lang']},
+                ])
+                self.assertEqual(page['services']['field_documentation_photo_restriction_label'], labels[loc])
+                self.assertIn(f'>{labels[loc]}</a>', card)
+                self.assertEqual(len([a for a in Document(html).attrs('a')
+                                      if a.get('class') == 'field-documentation-photo-link']), 1)
+                source = (ROOT / name).read_text(encoding='utf-8')
+                destination = Document(source)
+                self.assertEqual(destination.attrs('html')[0]['lang'], page['lang'])
+                sections = [a for a in destination.attrs('section') if a.get('id') == 'photo-restriction']
+                self.assertEqual(len(sections), 1)
+                self.assertEqual(sections[0]['tabindex'], '-1')
+                self.assertEqual(sections[0]['aria-labelledby'], 'photo-restriction-title')
+                example = source.split('id="photo-restriction"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('P-04', example)
+                self.assertFalse(any(Document(example).attrs(tag) for tag in
+                                     ('form', 'input', 'select', 'textarea', 'button')))
+
     def test_reversible_experiment_opens_the_localized_planner(self):
         expected = {
             'en': '/en/automation-pilot-planner/',
