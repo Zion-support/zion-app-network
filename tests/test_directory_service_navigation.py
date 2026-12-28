@@ -221,6 +221,42 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(len({p['services']['field_completion_rollback_label']
                               for p in self.pages.values()}), 5)
 
+    def test_lifecycle_card_opens_the_local_availability_example_after_the_original_guide(self):
+        labels = {
+            'en': 'Fictional example: cover a 10-day gap without assuming availability',
+            'pt': 'Exemplo fictício: cubra 10 dias sem presumir disponibilidade',
+            'es': 'Ejemplo ficticio: cubra 10 días sin dar por hecha la disponibilidad',
+            'fr': 'Exemple fictif : couvrir 10 jours sans présumer de la disponibilité',
+            'de': 'Fiktives Beispiel: 10 Tage überbrücken, ohne Verfügbarkeit anzunehmen',
+        }
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'equipment-lifecycle-decision-guide-2026{suffix}.html'
+                base = '/zion-app-network/' + name
+                rendered = self.render(page)
+                planning = rendered.split('<section aria-labelledby="service-planning-title">', 1)[1].split('</section>', 1)[0]
+                cards = [part for part in planning.split('<article class="card"') if f'href="{base}"' in part]
+                self.assertEqual(len(cards), 1)
+                card = cards[0].split('</article>', 1)[0]
+                self.assertEqual(page['services']['cards'][1][3], base)
+                self.assertEqual(Document(card).attrs('a'), [
+                    {'href': base},
+                    {'href': base + '#equipment-availability-example',
+                     'class': 'lifecycle-availability-example-link', 'hreflang': page['lang']},
+                ])
+                self.assertEqual(page['services']['lifecycle_availability_example_label'], labels[loc])
+                self.assertIn(f'>{labels[loc]}</a>', card)
+                self.assertEqual(len([a for a in Document(rendered).attrs('a')
+                                      if a.get('class') == 'lifecycle-availability-example-link']), 1)
+                source = (ROOT / name).read_text(encoding='utf-8')
+                target = Document(source)
+                self.assertEqual(target.attrs('html')[0]['lang'], page['lang'])
+                sections = [a for a in target.attrs('section') if a.get('id') == 'equipment-availability-example']
+                self.assertEqual(len(sections), 1)
+                self.assertEqual(sections[0]['tabindex'], '-1')
+                self.assertIn(f'directory-{loc}.html#service-planning-title', [a.get('href') for a in target.attrs('a')])
+
     def test_footer_hub_returns_to_the_current_local_app_network(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
