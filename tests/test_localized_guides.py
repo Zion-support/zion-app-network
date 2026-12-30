@@ -3696,7 +3696,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = filename + '#discovery-scope-example'
                 actions = [a for a in links if a['href'] == href]
                 self.assertEqual(actions, [{'href': href, 'hreflang': lang}])
-                route = f'{guides.ORIGIN}/' + ('' if locale == 'en' else locale + '/') + 'discovery/'
+                route = f'{guides.ORIGIN}/{locale}/discovery/'
+                discovery_links = [a['href'] for a in links
+                                   if urlsplit(a['href']).path.endswith('/discovery/')]
+                self.assertEqual(discovery_links, [route] * (4 if locale == 'pt' else 3))
                 first_cta = next(i for i, a in enumerate(links)
                                  if a['href'] == route and a.get('class') in ('btn green', 'button'))
                 self.assertEqual(links[first_cta + 1], actions[0])
