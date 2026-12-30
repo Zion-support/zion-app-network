@@ -8853,6 +8853,38 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn(f' · {footer}</footer>', source)
 
 
+    def test_looker_continuity_addendum_is_localized_and_keeps_discovery(self):
+        expected = {
+            "en": ("Looker BI continuity check", "must update manually", "/en/discovery/#dq"),
+            "pt": ("Verificação de continuidade do BI no Looker", "precisam atualizar manualmente", "/discovery/#dq"),
+            "es": ("Verificación de continuidad de BI en Looker", "deben actualizarlo manualmente", "/es/discovery/#dq"),
+            "fr": ("Vérification de la continuité BI avec Looker", "mise à jour manuelle", "/fr/discovery/#dq"),
+            "de": ("BI-Kontinuitätsprüfung für Looker", "müssen manuell aktualisieren", "/de/discovery/#dq"),
+        }
+        source_url = "https://docs.cloud.google.com/looker/docs/release-notes"
+        for locale, (heading, manual, discovery_url) in expected.items():
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-" + locale
+                source = (ROOT / f"app-network-ai-data-analytics-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], guides.UI[locale]["lang"])
+                section_start = '<section class="card" aria-labelledby="looker-continuity-title">'
+                self.assertEqual(source.count(section_start), 1)
+                section = source.split(section_start, 1)[1].split("</section>", 1)[0]
+                self.assertIn(f'<h2 id="looker-continuity-title">{heading}</h2>', section)
+                self.assertIn(manual, section)
+                for term in ("26.24", "26.18 ESR", "API/SDK", "LDAP/SSO", "LookML"):
+                    self.assertIn(term, section)
+                self.assertEqual(Page(section).find("a"), [{"href": source_url, "hreflang": "en"}])
+                self.assertEqual(Page(section).find("form") + Page(section).find("input") +
+                                 Page(section).find("script"), [])
+                self.assertEqual(source.count('data-analytics-scope'), 1)
+                self.assertEqual(source.count('<div class="card"><h3>'), 6)
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta green"],
+                                 [{"class": "cta green", "href": discovery_url,
+                                   "hreflang": guides.UI[locale]["lang"]}])
+
+
     def test_scorecard_stop_rule_opens_the_localized_pilot_acceptance_example(self):
         suffixes = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
         base = "https://ziontechgroup.com/zion-app-network/"
