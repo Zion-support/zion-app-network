@@ -568,3 +568,63 @@ for (const [index, code] of catalogCodes.entries()) {
     assert.equal(unrelated.href, '/elsewhere/catalog-navigation.html');
   });
 }
+
+
+// Cross-family navigation must stay local to each language, including PT suffixes.
+const analyticsShowcasePairs = [
+  [
+    "en",
+    "app-network-consolidated-2026-10-23.html",
+    "app-network-ai-data-analytics-2026.html",
+    "AI, data and analytics guide",
+    "Consolidated App Network showcase"
+  ],
+  [
+    "pt-BR",
+    "app-network-consolidated-2026-10-23-pt-br.html",
+    "app-network-ai-data-analytics-2026-pt.html",
+    "Guia de IA, dados e análise",
+    "Vitrine consolidada da rede de apps"
+  ],
+  [
+    "es",
+    "app-network-consolidated-2026-10-23-es.html",
+    "app-network-ai-data-analytics-2026-es.html",
+    "Guía de IA, datos y análisis",
+    "Muestra consolidada de la red de apps"
+  ],
+  [
+    "fr",
+    "app-network-consolidated-2026-10-23-fr.html",
+    "app-network-ai-data-analytics-2026-fr.html",
+    "Guide IA, données et analytique",
+    "Vitrine consolidée du réseau d’apps"
+  ],
+  [
+    "de",
+    "app-network-consolidated-2026-10-23-de.html",
+    "app-network-ai-data-analytics-2026-de.html",
+    "Leitfaden KI, Daten und Analytik",
+    "Konsolidierte Übersicht des App-Netzwerks"
+  ]
+];
+for (const [lang, showcase, analytics, analyticsLabel, showcaseLabel] of analyticsShowcasePairs) {
+  test(`Reciprocal analytics and consolidated showcase links in ${lang}`, () => {
+    const links = [[showcase, analytics, analyticsLabel], [analytics, showcase, showcaseLabel]];
+    for (const [source, target, label] of links) {
+      const page = fs.readFileSync(path.join(root, source), 'utf8');
+      const destination = fs.readFileSync(path.join(root, target), 'utf8');
+      assert.ok(page.includes(`<html lang="${lang}">`));
+      assert.ok(destination.includes(`<html lang="${lang}">`));
+      const canonical = 'https://ziontechgroup.com/zion-app-network/' + target;
+      assert.ok(destination.includes(`<link rel="canonical" href="${canonical}"`));
+      const anchor = `<a href="${target}" hreflang="${lang}">${label}</a>`;
+      assert.equal(page.split(anchor).length - 1, 1);
+      const family = target.startsWith('app-network-consolidated-')
+        ? 'app-network-consolidated-2026-10-23' : 'app-network-ai-data-analytics-2026';
+      const actual = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
+        .map((m) => m[1]).filter((href) => href.includes(family));
+      assert.deepEqual(actual, [target]);
+    }
+  });
+}
