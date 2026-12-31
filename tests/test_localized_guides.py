@@ -2067,12 +2067,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 contents = committed.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
                 self.assertEqual([a['href'] for a in Page(contents).find('a')],
                                  ['#define-request', '#prepare-quote', '#rescheduled-installation',
-                                  '#review-handoff', '#practice'])
+                                  '#review-handoff', '#gdc-air-gapped-readiness', '#practice'])
                 self.assertEqual([s for s in page.find('section') if s.get('id') == 'practice'],
                                  [{'class': 'section', 'id': 'practice', 'tabindex': '-1',
                                    'aria-labelledby': 'practice-title'}])
                 practice = committed.split('id="practice"', 1)[1].split('</section>', 1)[0]
                 self.assertEqual(Page(practice).find('a'), expected)
+
+
+    def test_gdc_readiness_remains_localized_and_nonbinding(self):
+        guide = next(g for g in self.models if g['id'] == 'service-request')
+        dates = {'en': '21 December 2026', 'pt': '21 de dezembro de 2026',
+                 'es': '21 de diciembre de 2026', 'fr': '21 décembre 2026',
+                 'de': '21. Dezember 2026'}
+        source = 'https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/resources/release-notes-1171'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                model = next(s for s in guide['locales'][locale]['sections']
+                             if s['id'] == 'gdc-air-gapped-readiness')
+                original_discovery = next(r['href'] for r in guide['locales'][locale]['sections'][0]['resources']
+                                          if '/discovery/' in r['href'])
+                self.assertEqual(len(model['resources']), 1)
+                self.assertTrue(all(term in model['intro'] for term in
+                                    (dates[locale], '1.16.2', '1.17.1', 'Hotfix 1', 'Rocky Linux 8', '9.6', source)))
+                rendered = guides.render(guide, locale, self.models)
+                self.assertEqual(rendered, (ROOT / guides.local_path(guide, locale)).read_text(encoding='utf-8'))
+                section = rendered.split('id="gdc-air-gapped-readiness"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(section).find('a'), [{'href': original_discovery,
+                                                            'hreflang': guides.UI[locale]['lang']}])
+                self.assertFalse(Page(section).find('form'))
+                self.assertIn(source, section)  # Provenance is text; the approved URL policy is unchanged.
 
 
     def test_service_request_handoff_keeps_revised_quote_pending(self):
@@ -8528,7 +8552,11 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertNotIn(exact_discovery, hrefs)
                         exact_discovery += '#dq'
                     absolute_links = [a.get('hreflang') for a in anchors if a['href'] == exact_discovery]
-                    expected = [] if model['id'] == 'asset-return-verification' else ['en']
+                    if model['id'] == 'service-request':
+                        # Existing intake card plus the explicit GDC readiness card.
+                        expected = ['en', 'en']
+                    else:
+                        expected = [] if model['id'] == 'asset-return-verification' else ['en']
                     self.assertEqual(absolute_links, expected)
                     self.assertTrue({'/discovery/',guides.ORIGIN+'/discovery/'}.isdisjoint(hrefs))
                 self.assertIn('/zion-app-network/directory-'+locale+'.html',hrefs)

@@ -272,6 +272,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "gdc-air-gapped-readiness",
+          "title": "Plan readiness for an air-gapped GDC upgrade",
+          "intro": "Google announced GDC air-gapped 1.17.1 on 21 December 2026. If your organization plans to move from 1.16.2 to 1.17.1, Google requires Hotfix 1 with the base release and describes reimaging each bare-metal server from Rocky Linux 8 to 9.6, along with a two-minor-version Kubernetes upgrade. This requires extended maintenance windows and capacity planning; it is not a universal upgrade instruction or a promise of uninterrupted service. Official release notes: https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/resources/release-notes-1171",
+          "resources": [
+            {
+              "name": "Free Discovery for GDC readiness",
+              "description": "Use a fictional or approved non-confidential inventory to assess capacity, offline media handling, recovery evidence, dependencies and site access. Paid implementation and any field visit are separate: written scope and price confirmation, a matching PO and Zion's operational release are required.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -561,6 +575,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "gdc-air-gapped-readiness",
+          "title": "Planeje a preparação para uma atualização do GDC isolado",
+          "intro": "Em 21 de dezembro de 2026, o Google anunciou o GDC air-gapped 1.17.1. Se a sua organização planeja migrar da versão 1.16.2 para a 1.17.1, o Google exige o Hotfix 1 junto à versão base e descreve a reinstalação da imagem de cada servidor bare metal, do Rocky Linux 8 para o 9.6, além de atualizar duas versões menores do Kubernetes. Isso exige janelas de manutenção ampliadas e planejamento de capacidade; não é uma instrução universal de atualização nem promessa de continuidade sem interrupção. Notas oficiais: https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/resources/release-notes-1171",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparação do GDC",
+              "description": "Use um inventário fictício ou não confidencial autorizado para avaliar capacidade, manuseio de mídias offline, evidências de recuperação, dependências e acesso ao local. A implementação paga e qualquer visita de campo são separadas: exigem confirmação escrita do escopo e preço, PO correspondente e liberação operacional da Zion.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
         }
       ],
       "steps": [
@@ -854,6 +882,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "gdc-air-gapped-readiness",
+          "title": "Prepare una actualización de GDC aislado",
+          "intro": "Google anunció GDC air-gapped 1.17.1 el 21 de diciembre de 2026. Si su organización prevé pasar de 1.16.2 a 1.17.1, Google exige Hotfix 1 junto con la versión base y describe la reinstalación de la imagen de cada servidor bare metal, de Rocky Linux 8 a 9.6, además de actualizar dos versiones menores de Kubernetes. Esto exige ventanas de mantenimiento ampliadas y planificación de capacidad; no es una instrucción universal de actualización ni una promesa de servicio ininterrumpido. Notas oficiales: https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/resources/release-notes-1171",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar GDC",
+              "description": "Use un inventario ficticio o no confidencial autorizado para evaluar capacidad, manejo de medios sin conexión, evidencias de recuperación, dependencias y acceso al sitio. La implementación de pago y cualquier visita de campo son independientes: requieren confirmación escrita del alcance y precio, una orden de compra correspondiente y autorización operativa de Zion.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1143,6 +1185,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "gdc-air-gapped-readiness",
+          "title": "Préparez une mise à niveau de GDC isolé",
+          "intro": "Google a annoncé GDC air-gapped 1.17.1 le 21 décembre 2026. Si votre organisation envisage de passer de 1.16.2 à 1.17.1, Google exige Hotfix 1 avec la version de base et décrit la réinstallation de l’image de chaque serveur bare metal, de Rocky Linux 8 vers 9.6, ainsi qu’une mise à niveau de deux versions mineures de Kubernetes. Cela exige des fenêtres de maintenance prolongées et une planification de capacité ; il ne s’agit ni d’une consigne universelle de mise à niveau ni d’une promesse de service sans interruption. Notes officielles : https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/resources/release-notes-1171",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer GDC",
+              "description": "Utilisez un inventaire fictif ou non confidentiel autorisé pour examiner la capacité, la gestion des supports hors ligne, les preuves de reprise, les dépendances et l’accès au site. La mise en œuvre payante et toute visite sont distinctes : elles nécessitent une confirmation écrite du périmètre et du prix, un bon de commande correspondant et la validation opérationnelle de Zion.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1432,6 +1488,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "gdc-air-gapped-readiness",
+          "title": "Bereiten Sie ein Upgrade des isolierten GDC vor",
+          "intro": "Google hat GDC air-gapped 1.17.1 am 21. Dezember 2026 angekündigt. Wenn Ihre Organisation den Wechsel von 1.16.2 auf 1.17.1 plant, verlangt Google Hotfix 1 zusammen mit der Basisversion und beschreibt die Neuinstallation des Images jedes Bare-Metal-Servers von Rocky Linux 8 auf 9.6 sowie ein Upgrade um zwei Kubernetes-Nebenversionen. Dafür sind längere Wartungsfenster und Kapazitätsplanung erforderlich; dies ist weder eine allgemeine Upgrade-Anweisung noch eine Zusicherung unterbrechungsfreien Betriebs. Offizielle Versionshinweise: https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/resources/release-notes-1171",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur GDC-Vorbereitung",
+              "description": "Nutzen Sie ein fiktives oder freigegebenes nicht vertrauliches Inventar für Kapazität, Umgang mit Offline-Medien, Wiederherstellungsnachweise, Abhängigkeiten und Standortzugang. Kostenpflichtige Implementierung und jeder Vor-Ort-Einsatz sind separat: erforderlich sind schriftliche Bestätigung von Umfang und Preis, die passende Bestellung und Zions operative Freigabe.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
         }
       ],
       "steps": [
