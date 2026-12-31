@@ -344,6 +344,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "splunk-uba-continuity-readiness",
+          "title": "Prepare Splunk standalone UBA continuity",
+          "intro": "Splunk User Behavior Analytics (UBA) standalone software reached end of sale in December 2025 and reaches EOL on 2027-01-31. Continued use depends on the current license term; support, fixes and updates cease thereafter. This is neither retirement of Splunk Enterprise as a whole nor a confirmed shutdown of installed systems. The replacement UEBA capability is native to Splunk Enterprise Security (ES) Premier, not a standalone product or an add-on to ES Essentials. Cloud and on-premises UEBA currently differ in data and available detections. There is no direct migration path for data or configuration from standalone UBA to UEBA. Plan a fresh implementation and separately preserve required historical evidence under approved retention rules; confirm contract, entitlement and feature coverage with the account team. Do not assume detection parity. https://help.splunk.com/en/security-offerings/splunk-user-behavior-analytics/release-notes/5.4.6/additional-resources/splunk-announces-end-of-sale-and-end-of-life-for-standalone-splunk-user-behavior-analytics-software · https://www.splunk.com/en_us/pdfs/product-briefs/splunk-uba-end-of-sale-faq.pdf · https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+          "resources": [
+            {
+              "name": "Free Splunk UBA continuity Discovery",
+              "description": "Review sanitized edition/version, data source categories, normalization, detection models, alert and case dependencies, SOAR interfaces, retention and access requirements. Rehearse fictional parallel detection, false positives/negatives, acceptance and contingency before retiring legacy dependencies. No credentials, personal data, live system access or changes; no detection, availability or rollback guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -644,6 +658,20 @@
             {
               "name": "Discovery gratuito de continuidade IBM Elasticsearch",
               "description": "Revise inventário sanitizado de geração, versão, plano, dependências, responsáveis, janela e retenção. Ensaie restauração de backup, compatibilidade e testes de escrita/leitura com dados fictícios isolados; compare evidências de recuperação e defina critérios de parada e aprovação humana. Sem credenciais, dados de clientes, acesso a sistemas reais ou atualização automática; sem garantia de rollback, recuperação ou disponibilidade. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "splunk-uba-continuity-readiness",
+          "title": "Prepare a continuidade do Splunk UBA independente",
+          "intro": "O Splunk User Behavior Analytics (UBA) independente encerrou vendas em dezembro de 2025 e chega ao EOL em 2027-01-31. A continuidade de uso depende da vigência da licença atual; suporte, correções e atualizações cessam depois. Isso não encerra todo o Splunk Enterprise nem confirma desligamento dos sistemas instalados. A capacidade substituta UEBA é nativa do Splunk Enterprise Security (ES) Premier, não um produto independente ou complemento do ES Essentials. UEBA cloud e on-premises diferem atualmente em dados e detecções disponíveis. Não há caminho direto de migração de dados ou configurações do UBA independente para UEBA. Planeje nova implementação e preserve separadamente evidências históricas necessárias conforme regras de retenção aprovadas; confirme contrato, direitos de uso e cobertura com a equipe responsável do fabricante. Não presuma paridade. https://help.splunk.com/en/security-offerings/splunk-user-behavior-analytics/release-notes/5.4.6/additional-resources/splunk-announces-end-of-sale-and-end-of-life-for-standalone-splunk-user-behavior-analytics-software · https://www.splunk.com/en_us/pdfs/product-briefs/splunk-uba-end-of-sale-faq.pdf · https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Splunk UBA",
+              "description": "Revise dados sanitizados de edição/versão, categorias de fontes, normalização, modelos de detecção, dependências de alertas e casos, interfaces SOAR, retenção e acesso. Simule detecção paralela fictícia, falsos positivos/negativos, aceite e contingência antes de desativar dependências legadas. Sem credenciais, dados pessoais, acesso ou alterações reais; sem garantia de detecção, disponibilidade ou reversão. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -954,6 +982,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "splunk-uba-continuity-readiness",
+          "title": "Prepare la continuidad de Splunk UBA independiente",
+          "intro": "Splunk User Behavior Analytics (UBA) independiente dejó de venderse en diciembre de 2025 y alcanza EOL el 2027-01-31. El uso continuado depende de la vigencia de la licencia actual; después terminan soporte, correcciones y actualizaciones. No se retira todo Splunk Enterprise ni se confirma el apagado de sistemas instalados. La capacidad alternativa UEBA es nativa de Splunk Enterprise Security (ES) Premier, no un producto independiente ni complemento de ES Essentials. UEBA cloud y on-premises difieren actualmente en datos y detecciones disponibles. No existe una ruta directa de migración de datos o configuración desde UBA independiente a UEBA. Planifique una implementación nueva y conserve por separado las pruebas históricas necesarias según las reglas de retención aprobadas; confirme contrato, derechos de uso y cobertura con el equipo de cuenta. No suponga paridad. https://help.splunk.com/en/security-offerings/splunk-user-behavior-analytics/release-notes/5.4.6/additional-resources/splunk-announces-end-of-sale-and-end-of-life-for-standalone-splunk-user-behavior-analytics-software · https://www.splunk.com/en_us/pdfs/product-briefs/splunk-uba-end-of-sale-faq.pdf · https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad Splunk UBA",
+              "description": "Revise datos anonimizados de edición/versión, categorías de fuentes, normalización, modelos de detección, dependencias de alertas y casos, interfaces SOAR, retención y acceso. Ensaye detección paralela ficticia, falsos positivos/negativos, aceptación y contingencia antes de retirar dependencias heredadas. Sin credenciales, datos personales, acceso ni cambios reales; sin garantías de detección, disponibilidad o reversión. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -1259,6 +1301,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "splunk-uba-continuity-readiness",
+          "title": "Préparez la continuité de Splunk UBA autonome",
+          "intro": "Splunk User Behavior Analytics (UBA) autonome n’est plus vendu depuis décembre 2025 et atteint son EOL le 2027-01-31. La poursuite de l’utilisation dépend de la durée de la licence en cours ; le support, les correctifs et les mises à jour cessent ensuite. Il ne s’agit ni du retrait de tout Splunk Enterprise ni d’un arrêt confirmé des systèmes installés. La capacité UEBA de remplacement est native de Splunk Enterprise Security (ES) Premier, non autonome et non proposée comme extension ES Essentials. UEBA cloud et on-premises diffèrent actuellement par leurs données et détections disponibles. Il n’existe aucun chemin de migration directe des données ou configurations d’UBA autonome vers UEBA. Planifiez une nouvelle mise en œuvre et conservez séparément les preuves historiques nécessaires selon les règles de rétention approuvées ; confirmez contrat, droits et couverture auprès de l’équipe de compte. Ne supposez pas de parité. https://help.splunk.com/en/security-offerings/splunk-user-behavior-analytics/release-notes/5.4.6/additional-resources/splunk-announces-end-of-sale-and-end-of-life-for-standalone-splunk-user-behavior-analytics-software · https://www.splunk.com/en_us/pdfs/product-briefs/splunk-uba-end-of-sale-faq.pdf · https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Splunk UBA",
+              "description": "Examinez des données anonymisées sur édition/version, catégories de sources, normalisation, modèles de détection, dépendances d’alertes et de dossiers, interfaces SOAR, rétention et accès. Simulez la détection parallèle fictive, les faux positifs/négatifs, l’acceptation et le secours avant retrait des dépendances historiques. Sans identifiants, données personnelles, accès ni changements réels ; aucune garantie de détection, disponibilité ou retour. Mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1559,6 +1615,20 @@
             {
               "name": "Kostenlose IBM-Elasticsearch-Kontinuitäts-Discovery",
               "description": "Bereinigtes Inventar zu Generation, Version, Tarif, Abhängigkeiten, Zuständigkeiten, Wartungsfenster und Aufbewahrung prüfen. Backup-Wiederherstellung, Kompatibilität und Schreib-/Lesetests mit isolierten fiktiven Daten erproben; Wiederherstellungsnachweise vergleichen, Abbruchkriterien und menschliche Genehmigung vereinbaren. Keine Zugangsdaten, Kundendaten, echten Systemzugriffe oder automatischen Upgrades; keine Rollback-, Wiederherstellungs- oder Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "splunk-uba-continuity-readiness",
+          "title": "Bereiten Sie die Kontinuität von eigenständigem Splunk UBA vor",
+          "intro": "Der Verkauf von eigenständigem Splunk User Behavior Analytics (UBA) endete im Dezember 2025; EOL ist am 2027-01-31. Eine weitere Nutzung hängt von der Laufzeit der aktuellen Lizenz ab; danach enden Support, Korrekturen und Updates. Weder wird ganz Splunk Enterprise eingestellt noch die Abschaltung installierter Systeme bestätigt. UEBA als Ersatzfunktion ist in Splunk Enterprise Security (ES) Premier integriert, nicht eigenständig oder als Add-on für ES Essentials erhältlich. Cloud- und On-premises-UEBA unterscheiden sich derzeit bei Daten und verfügbaren Erkennungen. Es gibt keinen direkten Migrationspfad für Daten oder Konfigurationen von eigenständigem UBA zu UEBA. Planen Sie eine Neuimplementierung und bewahren Sie erforderliche historische Nachweise getrennt nach genehmigten Aufbewahrungsregeln auf; prüfen Sie Vertrag, Berechtigung und Abdeckung mit dem zuständigen Account-Team. Keine Parität voraussetzen. https://help.splunk.com/en/security-offerings/splunk-user-behavior-analytics/release-notes/5.4.6/additional-resources/splunk-announces-end-of-sale-and-end-of-life-for-standalone-splunk-user-behavior-analytics-software · https://www.splunk.com/en_us/pdfs/product-briefs/splunk-uba-end-of-sale-faq.pdf · https://www.splunk.com/en_us/products/user-and-entity-behavior-analytics.html",
+          "resources": [
+            {
+              "name": "Kostenlose Splunk UBA Kontinuitäts-Discovery",
+              "description": "Prüfen Sie anonymisierte Angaben zu Edition/Version, Datenquellenkategorien, Normalisierung, Erkennungsmodellen, Alarm- und Fallabhängigkeiten, SOAR-Schnittstellen, Aufbewahrung und Zugriff. Proben Sie fiktive parallele Erkennung, Fehlalarme/übersehene Ereignisse, Abnahme und Notfallplan vor Stilllegung alter Abhängigkeiten. Keine Zugangsdaten, personenbezogenen Daten, Live-Zugriffe oder Änderungen; keine Erkennungs-, Verfügbarkeits- oder Rollback-Garantie. Kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
