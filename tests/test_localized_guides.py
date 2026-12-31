@@ -9779,5 +9779,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_firestore_request_tag_preview_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'calculator-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="firestore-request-tag-preview"'), 1)
+                self.assertEqual(html.count('href="#firestore-request-tag-preview"'), 1)
+                section = html.split('id="firestore-request-tag-preview"', 1)[1].split('</section>', 1)[0]
+                for term in ('MongoDB', 'Preview', '2026', '50', '510', 'comment',
+                             'pass-request-tags', 'release-notes'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()

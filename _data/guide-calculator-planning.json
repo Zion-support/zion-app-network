@@ -192,6 +192,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "firestore-request-tag-preview",
+          "title": "Review Firestore request tag usage before a pilot",
+          "intro": "On 29 December 2026 Google introduced request tags in Preview for Firestore with MongoDB compatibility. The MongoDB comment field can carry tags to the usage insights dashboard. Each request retains at most the first 50 valid tags; each tag is limited to 510 characters, outer whitespace is removed and duplicates are dropped. Incorrectly structured tags can be ignored without an error or a recorded tag. Preview is not GA. https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/pass-request-tags · https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes",
+          "resources": [
+            {
+              "name": "Free Discovery for request-level visibility",
+              "description": "Plan a small test with fictitious or approved non-sensitive application and operation labels. Exclude personal information, credentials, customer identifiers and confidential content. Check actual recorded tags against expected tags and separately validate dashboard coverage, support terms and cost interpretation. No savings or full attribution is guaranteed.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -398,6 +412,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "firestore-request-tag-preview",
+          "title": "Revise as tags de requisição do Firestore antes de um piloto",
+          "intro": "Em 29 de dezembro de 2026, o Google lançou em Preview as tags de requisição para Firestore com compatibilidade MongoDB. O campo comment do MongoDB permite enviar tags para o painel de insights de uso. Cada requisição mantém no máximo as primeiras 50 tags válidas; cada tag é limitada a 510 caracteres, espaços externos são removidos e duplicatas eliminadas. Tags com estrutura incorreta podem ser ignoradas silenciosamente, sem erro ou registro. Preview não é GA. https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/pass-request-tags · https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuito de visibilidade por requisição",
+              "description": "Planeje um teste pequeno com rótulos fictícios ou não sensíveis autorizados de aplicações e operações. Exclua dados pessoais, credenciais, identificadores de clientes e informações confidenciais. Compare as tags efetivamente registradas com as esperadas e valide separadamente a cobertura do painel, condições de suporte e interpretação dos custos. Sem garantia de economia ou atribuição completa.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
         }
       ],
       "steps": [
@@ -604,6 +632,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "firestore-request-tag-preview",
+          "title": "Revise las etiquetas de solicitudes de Firestore antes de un piloto",
+          "intro": "El 29 de diciembre de 2026 Google presentó en Preview las etiquetas de solicitudes para Firestore con compatibilidad con MongoDB. El campo comment de MongoDB permite enviar etiquetas al panel de información de uso. Cada solicitud conserva como máximo las primeras 50 etiquetas válidas; cada etiqueta se limita a 510 caracteres, se eliminan espacios externos y duplicados. Las etiquetas con estructura incorrecta pueden ignorarse silenciosamente, sin error ni registro. Preview no es GA. https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/pass-request-tags · https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuito de visibilidad por solicitud",
+              "description": "Planifique una prueba pequeña con etiquetas ficticias o no sensibles autorizadas de aplicaciones y operaciones. Excluya datos personales, credenciales, identificadores de clientes e información confidencial. Compare las etiquetas registradas con las esperadas y valide por separado la cobertura del panel, las condiciones de soporte y la interpretación de costes. No se garantizan ahorros ni atribución completa.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -810,6 +852,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "firestore-request-tag-preview",
+          "title": "Évaluez les tags de requête Firestore avant un pilote",
+          "intro": "Le 29 décembre 2026, Google a présenté en Preview les tags de requête pour Firestore avec compatibilité MongoDB. Le champ comment de MongoDB permet de transmettre des tags au tableau de bord des informations d’utilisation. Une requête conserve au maximum les 50 premiers tags valides ; chaque tag est limité à 510 caractères, les espaces périphériques et doublons sont supprimés. Un tag mal structuré peut être ignoré silencieusement, sans erreur ni enregistrement. Preview n’est pas GA. https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/pass-request-tags · https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour la visibilité par requête",
+              "description": "Planifiez un test limité avec des libellés d’applications et d’opérations fictifs ou non sensibles autorisés. Excluez les données personnelles, identifiants de connexion ou de clients et informations confidentielles. Comparez les tags enregistrés aux tags attendus et validez séparément la couverture du tableau de bord, les conditions de support et l’interprétation des coûts. Aucune économie ni attribution complète n’est garantie.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1016,6 +1072,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "firestore-request-tag-preview",
+          "title": "Firestore-Anforderungs-Tags vor einem Pilotprojekt prüfen",
+          "intro": "Google stellte am 29. Dezember 2026 Anforderungs-Tags als Preview für Firestore mit MongoDB-Kompatibilität vor. Das MongoDB-Feld comment übermittelt Tags an das Dashboard für Nutzungseinblicke. Je Anfrage werden höchstens die ersten 50 gültigen Tags übernommen; pro Tag gelten maximal 510 Zeichen, äußere Leerzeichen und Duplikate werden entfernt. Fehlerhaft strukturierte Tags können ohne Fehlermeldung und ohne Erfassung ignoriert werden. Preview ist nicht GA. https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/pass-request-tags · https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur Anfrage-Transparenz",
+              "description": "Planen Sie einen kleinen Test mit fiktiven oder freigegebenen nicht sensiblen Anwendungs- und Vorgangsbezeichnungen. Schließen Sie personenbezogene Daten, Zugangsdaten, Kundenkennungen und vertrauliche Inhalte aus. Vergleichen Sie erfasste mit erwarteten Tags und prüfen Sie Dashboard-Abdeckung, Supportbedingungen und Kostenauslegung separat. Einsparungen oder eine vollständige Zuordnung sind nicht garantiert.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
         }
       ],
       "steps": [
