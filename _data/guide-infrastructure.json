@@ -272,6 +272,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "suse-edge-32-continuity-readiness",
+          "title": "Prepare SUSE Edge 3.2 continuity",
+          "intro": "The SUSE Edge 3.2 release stream ended full support on 2025-07-20, ends maintenance support on 2027-01-20 and reaches EOL on 2027-01-21. The stack may continue operating under its license, but SUSE support plans no longer apply after EOL. The components are tested together; upgrading individual components outside the supported matrix may cause downtime. The historical 3.2 latest z-stream to 3.3.0 migration documents management and downstream clusters, but 3.3 itself reached EOL on 2026-11-21. Do not choose 3.3 as a durable supported target or assume an undocumented jump. Confirm the supported path and entitlement with SUSE or an approved redeployment plan. The Upgrade Controller in the referenced 3.3 guide covers only non-air-gapped management clusters; isolated sites need separately validated procedures. Plan capacity, service interruptions and recovery evidence, not guaranteed uptime or rollback. https://documentation.suse.com/suse-edge/3.2/single-html/edge/ · https://documentation.suse.com/suse-edge/support-matrix/html/support-matrix/ · https://documentation.suse.com/suse-edge/3.3/single-html/edge/",
+          "resources": [
+            {
+              "name": "Free SUSE Edge continuity Discovery",
+              "description": "Review sanitized management/downstream clusters, site connectivity, SUSE Linux Micro, K3s/RKE2, Rancher, Longhorn, NeuVector, Metal3, subscriptions, private registry, network/ingress and storage dependencies. Rehearse fictional independent backups and recovery, patch sequence and cutover acceptance with maintenance windows and owners. No credentials, live systems, deployment or upgrade; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -558,6 +572,20 @@
             {
               "name": "Discovery gratuito de continuidade SD-WAN",
               "description": "Revise versões sanitizadas de Conductor/Mist, roteadores e locais, compatibilidade de hardware, direitos de suporte, HA, IPsec, plugins, evidência de backup e recuperação, rotas alternativas e responsáveis. Simule tráfego fictício e critérios de reversão com contingência independente e janela aprovada. Sem credenciais, sistemas ativos, configuração ou atualização; implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "suse-edge-32-continuity-readiness",
+          "title": "Prepare a continuidade do SUSE Edge 3.2",
+          "intro": "A linha SUSE Edge 3.2 encerrou suporte pleno em 2025-07-20, encerra suporte de manutenção em 2027-01-20 e chega ao EOL em 2027-01-21. A plataforma pode continuar operando nos termos da licença, mas planos de suporte SUSE não se aplicam após EOL. Os componentes são testados em conjunto; atualizar componentes isoladamente fora da matriz suportada pode causar indisponibilidade. A migração histórica do último z-stream 3.2 para 3.3.0 documenta clusters de gestão e downstream, mas o próprio 3.3 chegou ao EOL em 2026-11-21. Não escolha 3.3 como alvo suportado permanente nem presuma salto não documentado. Confirme caminho suportado e direitos de suporte com a SUSE ou um plano de reimplantação aprovado. O Upgrade Controller no guia 3.3 citado abrange apenas clusters de gestão não air-gapped; locais isolados exigem procedimentos validados separadamente. Planeje capacidade, interrupções de serviço e evidência de recuperação, sem garantia de disponibilidade ou reversão. https://documentation.suse.com/suse-edge/3.2/single-html/edge/ · https://documentation.suse.com/suse-edge/support-matrix/html/support-matrix/ · https://documentation.suse.com/suse-edge/3.3/single-html/edge/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade SUSE Edge",
+              "description": "Revise dados sanitizados de clusters de gestão/downstream, conectividade dos locais, SUSE Linux Micro, K3s/RKE2, Rancher, Longhorn, NeuVector, Metal3, assinaturas, registro privado, dependências de rede/ingress e armazenamento. Simule backups independentes e recuperação fictícios, sequência de patches e aceite de transição com janelas de manutenção e responsáveis. Sem credenciais, sistemas ativos, implantação ou atualização; implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -854,6 +882,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "suse-edge-32-continuity-readiness",
+          "title": "Prepare la continuidad de SUSE Edge 3.2",
+          "intro": "La rama SUSE Edge 3.2 finalizó el soporte completo el 2025-07-20, termina mantenimiento el 2027-01-20 y alcanza EOL el 2027-01-21. La plataforma puede seguir operando según su licencia, pero los planes de soporte SUSE no se aplican después de EOL. Los componentes se prueban en conjunto; actualizar componentes individuales fuera de la matriz soportada puede causar interrupciones. La migración histórica desde el último z-stream 3.2 a 3.3.0 documenta clústeres de gestión y downstream, pero 3.3 alcanzó EOL el 2026-11-21. No elija 3.3 como destino soportado permanente ni presuma un salto no documentado. Confirme la ruta soportada y derechos de soporte con SUSE o un plan de redespliegue aprobado. El Upgrade Controller de la guía 3.3 citada cubre solo clústeres de gestión no air-gapped; los sitios aislados requieren procedimientos validados por separado. Planifique capacidad, interrupciones y pruebas de recuperación, sin disponibilidad ni reversión garantizadas. https://documentation.suse.com/suse-edge/3.2/single-html/edge/ · https://documentation.suse.com/suse-edge/support-matrix/html/support-matrix/ · https://documentation.suse.com/suse-edge/3.3/single-html/edge/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad SUSE Edge",
+              "description": "Revise datos anonimizados de clústeres de gestión/downstream, conectividad de sedes, SUSE Linux Micro, K3s/RKE2, Rancher, Longhorn, NeuVector, Metal3, suscripciones, registro privado y dependencias de red/ingress y almacenamiento. Ensaye copias independientes y recuperación ficticias, secuencia de parches y aceptación de transición con ventanas de mantenimiento y responsables. Sin credenciales, sistemas activos, despliegue ni actualización; implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1145,6 +1187,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "suse-edge-32-continuity-readiness",
+          "title": "Préparez la continuité de SUSE Edge 3.2",
+          "intro": "La branche SUSE Edge 3.2 a quitté le support complet le 2025-07-20, termine le support de maintenance le 2027-01-20 et atteint son EOL le 2027-01-21. La plateforme peut continuer à fonctionner selon sa licence, mais les plans de support SUSE ne s’appliquent plus après EOL. Les composants sont testés ensemble ; une mise à niveau isolée hors de la matrice prise en charge peut provoquer des interruptions. La migration historique du dernier z-stream 3.2 vers 3.3.0 documente les clusters de gestion et downstream, mais 3.3 a atteint son EOL le 2026-11-21. Ne choisissez pas 3.3 comme cible durable prise en charge ni ne supposez un saut non documenté. Confirmez auprès de SUSE le chemin et les droits de support ou un redéploiement approuvé. L’Upgrade Controller du guide 3.3 cité couvre uniquement les clusters de gestion non air-gapped ; les sites isolés exigent des procédures validées séparément. Planifiez la capacité, les interruptions et les preuves de reprise, sans disponibilité ni retour arrière garantis. https://documentation.suse.com/suse-edge/3.2/single-html/edge/ · https://documentation.suse.com/suse-edge/support-matrix/html/support-matrix/ · https://documentation.suse.com/suse-edge/3.3/single-html/edge/",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité SUSE Edge",
+              "description": "Examinez des données anonymisées sur les clusters de gestion/downstream, connectivité des sites, SUSE Linux Micro, K3s/RKE2, Rancher, Longhorn, NeuVector, Metal3, abonnements, registre privé, dépendances réseau/ingress et stockage. Simulez des sauvegardes indépendantes et une reprise fictive, la séquence de correctifs et la réception de transition avec fenêtres de maintenance et responsables. Sans identifiants, systèmes actifs, déploiement ni mise à niveau ; mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1431,6 +1487,20 @@
             {
               "name": "Kostenlose SD-WAN-Kontinuitäts-Discovery",
               "description": "Prüfen Sie anonymisierte Angaben zu Conductor/Mist-, Router- und Standortversionen, Hardwarekompatibilität, Supportberechtigung, HA, IPsec, Plugins, Sicherungs- und Wiederherstellungsnachweisen, Alternativrouten und Verantwortlichen. Proben Sie fiktiven Verkehr und Rollback-Abnahmekriterien mit unabhängigem Notfallplan und freigegebenem Wartungsfenster. Keine Zugangsdaten, Live-Systeme, Konfiguration oder Upgrades; kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "suse-edge-32-continuity-readiness",
+          "title": "Bereiten Sie die Kontinuität von SUSE Edge 3.2 vor",
+          "intro": "Für SUSE Edge 3.2 endete der volle Support am 2025-07-20, der Wartungssupport endet am 2027-01-20 und EOL ist am 2027-01-21. Die Plattform kann gemäß Lizenz weiter betrieben werden, doch SUSE-Supportpläne gelten nach EOL nicht mehr. Die Komponenten werden gemeinsam getestet; Einzelupgrades außerhalb der unterstützten Matrix können zu Ausfällen führen. Die historische Migration vom letzten 3.2 z-stream auf 3.3.0 dokumentiert Management- und Downstream-Cluster, doch 3.3 erreichte bereits am 2026-11-21 EOL. Wählen Sie 3.3 nicht als dauerhaft unterstütztes Ziel und setzen Sie keinen undokumentierten Sprung voraus. Klären Sie mit SUSE den unterstützten Pfad und die Supportberechtigung oder einen genehmigten Neuaufbau. Der Upgrade Controller im genannten 3.3-Leitfaden beschränkt sich auf nicht air-gapped Management-Cluster; isolierte Standorte benötigen getrennt validierte Verfahren. Planen Sie Kapazität, Dienstunterbrechungen und Wiederherstellungsnachweise ohne Verfügbarkeits- oder Rollback-Garantie. https://documentation.suse.com/suse-edge/3.2/single-html/edge/ · https://documentation.suse.com/suse-edge/support-matrix/html/support-matrix/ · https://documentation.suse.com/suse-edge/3.3/single-html/edge/",
+          "resources": [
+            {
+              "name": "Kostenlose SUSE Edge Kontinuitäts-Discovery",
+              "description": "Prüfen Sie anonymisierte Angaben zu Management-/Downstream-Clustern, Standortkonnektivität, SUSE Linux Micro, K3s/RKE2, Rancher, Longhorn, NeuVector, Metal3, Abonnements, privater Registry sowie Netzwerk-/Ingress- und Speicherabhängigkeiten. Proben Sie fiktive unabhängige Sicherungen und Wiederherstellung, Patch-Reihenfolge und Übergangsabnahme mit Wartungsfenstern und Verantwortlichen. Keine Zugangsdaten, Live-Systeme, Bereitstellung oder Upgrades; kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
