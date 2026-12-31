@@ -258,6 +258,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "session-smart-router-62-continuity-readiness",
+          "title": "Prepare Session Smart Router 6.2 LTS continuity",
+          "intro": "Juniper/HPE Session Smart Router (SSR) 6.2 LTS ended engineering support on 2026-09-06 and reaches end of support on 2027-03-06; after that, TAC requires an upgrade. This is a software lifecycle, not a hardware shutdown. For 7.x, a Conductor on 6.3.4 or earlier requires a transitional upgrade through 6.3.5–6.3.7; routers do not require that transition. The 6.3 stream itself ended support on 2026-06-30, so confirm the approved path and entitlement with the vendor; do not select it as a steady-state target. Review IPsec Client plugin group compatibility, HA Sync Redundancy and configuration integrity; mixed-version HA does not permit configuration commits. After 7.1.3, downgrade to software without Configuration Integrity (CI) is unsupported; rollback to the immediately previous installed version is distinct and is not a guarantee. Reinstallation can lose state outside the data model, including logs. Validate the changes and maintenance window before deployment. https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/about_releases/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_upgrade_considerations/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_rollback/",
+          "resources": [
+            {
+              "name": "Free SD-WAN continuity Discovery",
+              "description": "Review sanitized Conductor/Mist, router and site versions, hardware compatibility, entitlement, HA, IPsec, plugins, backup and recovery evidence, alternate routes and owners. Rehearse fictional traffic and rollback acceptance with an independent contingency and approved maintenance window. No credentials, live systems, configuration or upgrade; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -530,6 +544,20 @@
             {
               "name": "Discovery gratuito de continuidade OpenStack",
               "description": "Revise dados sanitizados de versões OSPdO, OCP e RHEL, assinaturas, controladores virtualizados e computação bare-metal, compatibilidade de rede e armazenamento, dependências Heat/Ansible/Git, evidência de recuperação, responsáveis e janelas de manutenção. Simule um plano fictício de capacidade e migração com aprovação do fabricante, testes de restauração e critérios de aceite. Sem credenciais, acesso ou alterações de produção; implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "session-smart-router-62-continuity-readiness",
+          "title": "Prepare a continuidade do Session Smart Router 6.2 LTS",
+          "intro": "O Juniper/HPE Session Smart Router (SSR) 6.2 LTS encerrou suporte de engenharia em 2026-09-06 e chega ao fim do suporte em 2027-03-06; depois, o TAC exige atualização. É o ciclo do software, não desligamento de hardware. Para 7.x, um Conductor em 6.3.4 ou anterior exige etapa de transição 6.3.5–6.3.7; roteadores não exigem essa etapa. A linha 6.3 encerrou suporte em 2026-06-30, portanto confirme caminho aprovado e direitos de suporte com o fabricante; não a escolha como alvo permanente. Revise compatibilidade de grupos do plugin IPsec Client, HA Sync Redundancy e integridade de configuração; HA com versões mistas não permite commits de configuração. Após 7.1.3, downgrade para software sem Configuration Integrity (CI) não é suportado; rollback para a versão imediatamente anterior instalada é distinto e não é garantia. Reinstalação pode perder estado fora do modelo de dados, inclusive logs. Valide mudanças e janela de manutenção antes da implantação. https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/about_releases/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_upgrade_considerations/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_rollback/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade SD-WAN",
+              "description": "Revise versões sanitizadas de Conductor/Mist, roteadores e locais, compatibilidade de hardware, direitos de suporte, HA, IPsec, plugins, evidência de backup e recuperação, rotas alternativas e responsáveis. Simule tráfego fictício e critérios de reversão com contingência independente e janela aprovada. Sem credenciais, sistemas ativos, configuração ou atualização; implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -812,6 +840,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "session-smart-router-62-continuity-readiness",
+          "title": "Prepare la continuidad de Session Smart Router 6.2 LTS",
+          "intro": "Juniper/HPE Session Smart Router (SSR) 6.2 LTS finalizó el soporte de ingeniería el 2026-09-06 y termina soporte el 2027-03-06; después, TAC requiere actualizar. Es el ciclo del software, no un apagado de hardware. Para 7.x, un Conductor en 6.3.4 o anterior requiere transición por 6.3.5–6.3.7; los routers no la requieren. La rama 6.3 terminó soporte el 2026-06-30, por lo que debe confirmar la ruta aprobada y derechos de soporte con el fabricante; no elegirla como destino permanente. Revise compatibilidad de grupos del plugin IPsec Client, HA Sync Redundancy e integridad de configuración; HA con versiones mixtas no permite commits de configuración. Después de 7.1.3 no se admite downgrade a software sin Configuration Integrity (CI); rollback a la versión instalada inmediatamente anterior es distinto y no es garantía. La reinstalación puede perder estado fuera del modelo de datos, incluidos registros. Valide cambios y ventana de mantenimiento antes del despliegue. https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/about_releases/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_upgrade_considerations/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_rollback/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad SD-WAN",
+              "description": "Revise datos anonimizados de versiones Conductor/Mist, routers y sedes, compatibilidad de hardware, derechos de soporte, HA, IPsec, plugins, pruebas de backup y recuperación, rutas alternativas y responsables. Ensaye tráfico ficticio y criterios de reversión con contingencia independiente y ventana aprobada. Sin credenciales, sistemas activos, configuración ni actualización; implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1089,6 +1131,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "session-smart-router-62-continuity-readiness",
+          "title": "Préparez la continuité de Session Smart Router 6.2 LTS",
+          "intro": "Juniper/HPE Session Smart Router (SSR) 6.2 LTS a quitté le support d’ingénierie le 2026-09-06 et atteint sa fin de support le 2027-03-06 ; ensuite, TAC exige une mise à niveau. Il s’agit du cycle du logiciel, pas d’un arrêt matériel. Pour 7.x, un Conductor en 6.3.4 ou antérieur requiert une transition par 6.3.5–6.3.7 ; les routeurs n’en ont pas besoin. La branche 6.3 a atteint sa fin de support le 2026-06-30 ; confirmez donc le chemin approuvé et les droits de support auprès du constructeur, sans la choisir comme cible durable. Vérifiez la compatibilité des groupes du plugin IPsec Client, HA Sync Redundancy et l’intégrité de configuration ; les versions HA mixtes n’autorisent pas de commit de configuration. Après 7.1.3, un downgrade vers un logiciel sans Configuration Integrity (CI) n’est pas pris en charge ; le rollback vers la version installée immédiatement précédente est distinct et non garanti. Une réinstallation peut perdre l’état hors du modèle de données, dont les journaux. Validez les changements et la fenêtre de maintenance avant déploiement. https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/about_releases/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_upgrade_considerations/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_rollback/",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité SD-WAN",
+              "description": "Examinez des données anonymisées sur les versions Conductor/Mist, routeurs et sites, compatibilité matérielle, droits de support, HA, IPsec, plugins, preuves de sauvegarde et reprise, routes alternatives et responsables. Simulez un trafic fictif et critères de retour avec secours indépendant et fenêtre approuvée. Sans identifiants, systèmes actifs, configuration ni mise à niveau ; mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1361,6 +1417,20 @@
             {
               "name": "Kostenlose OpenStack-Kontinuitäts-Discovery",
               "description": "Prüfen Sie anonymisierte Angaben zu OSPdO-, OCP- und RHEL-Versionen, Abonnements, virtualisierten Controllern und Bare-metal-Compute, Netzwerk-/Speicherkompatibilität, Heat/Ansible/Git-Abhängigkeiten, Wiederherstellungsnachweisen, Verantwortlichen und Wartungsfenstern. Proben Sie einen fiktiven Kapazitäts- und Migrationsplan mit Herstellergenehmigung, Wiederherstellungstests und Abnahmekriterien. Keine Zugangsdaten, Produktionszugriffe oder Änderungen; kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "session-smart-router-62-continuity-readiness",
+          "title": "Bereiten Sie die Kontinuität von Session Smart Router 6.2 LTS vor",
+          "intro": "Für Juniper/HPE Session Smart Router (SSR) 6.2 LTS endete der Engineering-Support am 2026-09-06; das Supportende ist am 2027-03-06, danach verlangt TAC ein Upgrade. Dies betrifft den Softwarelebenszyklus, keine Hardwareabschaltung. Für 7.x benötigt ein Conductor mit 6.3.4 oder früher einen Zwischenschritt über 6.3.5–6.3.7; Router nicht. Der 6.3-Zweig erreichte am 2026-06-30 das Supportende; klären Sie daher den zulässigen Pfad und Supportberechtigung mit dem Hersteller, ohne 6.3 als dauerhaftes Ziel zu wählen. Prüfen Sie Gruppenkompatibilität des IPsec Client-Plugins, HA Sync Redundancy und Konfigurationsintegrität; gemischte HA-Versionen erlauben keine Konfigurations-Commits. Nach 7.1.3 werden Downgrades auf Software ohne Configuration Integrity (CI) nicht unterstützt; ein Rollback zur unmittelbar vorher installierten Version ist davon zu unterscheiden und nicht garantiert. Eine Neuinstallation kann Zustände außerhalb des Datenmodells verlieren, einschließlich Protokolle. Prüfen Sie Änderungen und Wartungsfenster vor der Bereitstellung. https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/about_releases/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_upgrade_considerations/ · https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/intro_rollback/",
+          "resources": [
+            {
+              "name": "Kostenlose SD-WAN-Kontinuitäts-Discovery",
+              "description": "Prüfen Sie anonymisierte Angaben zu Conductor/Mist-, Router- und Standortversionen, Hardwarekompatibilität, Supportberechtigung, HA, IPsec, Plugins, Sicherungs- und Wiederherstellungsnachweisen, Alternativrouten und Verantwortlichen. Proben Sie fiktiven Verkehr und Rollback-Abnahmekriterien mit unabhängigem Notfallplan und freigegebenem Wartungsfenster. Keine Zugangsdaten, Live-Systeme, Konfiguration oder Upgrades; kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"

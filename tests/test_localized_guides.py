@@ -10314,6 +10314,31 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
+    def test_session_smart_router_62_continuity_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'infrastructure')
+        prior = ('space', 'reliability', 'ocvs-upgrade-readiness', 'ec2-allowed-amis-readiness',
+                 'gke-node-patch-readiness', 'scc-sensitive-data-discovery-readiness', 'azure-blueprints-retirement-readiness', 'ibm-cos-flex-to-csi-readiness', 'red-hat-satellite-620-readiness', 'azure-front-door-classic-readiness', 'rhosp-director-operator-continuity-readiness')
+        anchor = 'session-smart-router-62-continuity-readiness'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="' + anchor + '"'), 1)
+                self.assertEqual(html.count('href="#' + anchor + '"'), 1)
+                self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
+                section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                for term in ('2026-09-06', '2027-03-06', '2026-06-30', 'Session Smart Router (SSR) 6.2 LTS', 'TAC', '7.x', 'Conductor', '6.3.4', '6.3.5–6.3.7', 'IPsec Client', 'HA Sync Redundancy', '7.1.3', 'Configuration Integrity (CI)', 'about_releases', 'intro_upgrade_considerations', 'intro_rollback'):
+                    self.assertIn(term, section)
+                for tag in ('form', 'input', 'button', 'iframe', 'script'):
+                    self.assertNotIn('<' + tag, section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                for existing in prior:
+                    self.assertEqual(html.count('id="' + existing + '"'), 1)
+                    self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
     def test_ibm_cos_flex_to_csi_readiness_uses_local_free_discovery(self):
         model = next(g for g in self.models if g['id'] == 'infrastructure')
         prior = ('space', 'reliability', 'ocvs-upgrade-readiness', 'ec2-allowed-amis-readiness',
