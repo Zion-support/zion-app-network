@@ -24,11 +24,23 @@
           "intro": "For remote hands, list the permitted observations and the remote technical owner. For break/fix, record the reported symptom, business impact and available diagnostic evidence without assuming the cause. For planned maintenance, state the approved procedure and expected outcome. For a lifecycle decision, identify whether you are comparing repair, rental, replacement or reuse.",
           "table": {
             "caption": "Fictional example: request an inspection without assuming a replacement",
-            "columns": ["Part of the request", "What to record"],
+            "columns": [
+              "Part of the request",
+              "What to record"
+            ],
             "rows": [
-              ["Reported symptom", "Device DC-04 unexpectedly restarted twice. A defective component has not been confirmed."],
-              ["Requested scope", "Inspect DC-04 and record its status. The request does not include installing parts or making a return visit."],
-              ["Review before expanding the work", "The designated reviewer checks the inspection record and decides whether to request a separate repair. Record who will reply and by when; a recommendation does not authorize the work."]
+              [
+                "Reported symptom",
+                "Device DC-04 unexpectedly restarted twice. A defective component has not been confirmed."
+              ],
+              [
+                "Requested scope",
+                "Inspect DC-04 and record its status. The request does not include installing parts or making a return visit."
+              ],
+              [
+                "Review before expanding the work",
+                "The designated reviewer checks the inspection record and decides whether to request a separate repair. Record who will reply and by when; a recommendation does not authorize the work."
+              ]
             ]
           },
           "resources": [
@@ -286,6 +298,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "azure-arc-agent-certificate-readiness",
+          "title": "Plan Azure Arc agent and certificate readiness",
+          "intro": "Microsoft's December 2026 Connected Machine agent release 1.71 for Windows and Linux improves TPM-backed managed identity certificate renewal and heartbeat continuity after resource moves. It corrects TLS 1.2 handling on Windows earlier than Windows 11 and Windows Server 2022 and updates bundled Linux OpenSSL to 3.5.10. Microsoft supports agent releases only within the preceding year. Starting February 2027, the agent rejects certificates with negative serial numbers under RFC 5280; no exact day is stated. This is not a general Azure Arc retirement. https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes",
+          "resources": [
+            {
+              "name": "Free Discovery for Azure Arc agent readiness",
+              "description": "Use fictional offline inventory rows to identify OS/version, certificate issuer and positive serial compliance, proxy dependency, identity renewal and heartbeat evidence. Ask authorized PKI owners to plan compliant reissuance if needed, and check secure staging, window and recovery evidence before a change. Do not weaken certificate validation, collect private keys or access a real tenant. No promised result; paid implementation and any field visit require separate scope/approval.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -327,11 +353,23 @@
           "intro": "Para apoio presencial orientado remotamente, liste as observações permitidas e o responsável técnico remoto. Para reparo corretivo, registre o sintoma informado, o impacto no negócio e as evidências disponíveis, sem presumir a causa. Para manutenção programada, indique o procedimento aprovado e o resultado esperado. Para uma decisão de ciclo de vida, identifique se está comparando reparo, locação, substituição ou reutilização.",
           "table": {
             "caption": "Exemplo fictício: peça uma inspeção sem presumir que haverá troca",
-            "columns": ["Parte da solicitação", "O que registrar"],
+            "columns": [
+              "Parte da solicitação",
+              "O que registrar"
+            ],
             "rows": [
-              ["Sintoma informado", "O equipamento DC-04 reiniciou inesperadamente duas vezes. Não há confirmação de componente defeituoso."],
-              ["Escopo solicitado", "Inspecionar o DC-04 e registrar seu estado. A solicitação não inclui instalar peças nem voltar ao local."],
-              ["Revisão antes de ampliar o trabalho", "A pessoa responsável pela revisão confere o registro da inspeção e decide se vai solicitar um reparo separado. Registre quem dará o retorno e até quando; uma recomendação não autoriza o serviço."]
+              [
+                "Sintoma informado",
+                "O equipamento DC-04 reiniciou inesperadamente duas vezes. Não há confirmação de componente defeituoso."
+              ],
+              [
+                "Escopo solicitado",
+                "Inspecionar o DC-04 e registrar seu estado. A solicitação não inclui instalar peças nem voltar ao local."
+              ],
+              [
+                "Revisão antes de ampliar o trabalho",
+                "A pessoa responsável pela revisão confere o registro da inspeção e decide se vai solicitar um reparo separado. Registre quem dará o retorno e até quando; uma recomendação não autoriza o serviço."
+              ]
             ]
           },
           "resources": [
@@ -589,6 +627,20 @@
               "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
+        },
+        {
+          "id": "azure-arc-agent-certificate-readiness",
+          "title": "Planeje a prontidão do agente e certificados Azure Arc",
+          "intro": "A versão 1.71 de dezembro de 2026 do agente Connected Machine do Microsoft Azure Arc para Windows e Linux melhora a renovação de certificado de identidade gerenciada com TPM e a continuidade de heartbeat após movimentação de recurso. Corrige TLS 1.2 em Windows anteriores ao Windows 11 e Windows Server 2022 e atualiza OpenSSL incluído no Linux para 3.5.10. Microsoft oferece suporte apenas às versões lançadas no último ano. A partir de fevereiro de 2027, o agente rejeita certificados com número de série negativo conforme RFC 5280, sem dia exato informado. Não é aposentadoria geral do Azure Arc. https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão do agente Azure Arc",
+              "description": "Use registros fictícios offline para identificar OS/versão, emissor e conformidade do número de série positivo, dependência de proxy, renovação de identidade e evidência de heartbeat. Acione responsáveis PKI autorizados para planejar reemissão conforme necessário e valide homologação segura, janela e recuperação antes de mudança. Não enfraqueça validação de certificados, recolha chaves privadas ou acesse tenant real. Sem garantia de resultado; execução paga e visita técnica requerem escopo/aprovação separados.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
         }
       ],
       "steps": [
@@ -634,11 +686,23 @@
           "intro": "Para apoyo presencial guiado a distancia, enumere las observaciones permitidas y el responsable técnico remoto. Para reparación correctiva, registre el síntoma comunicado, el impacto empresarial y las evidencias disponibles sin presuponer la causa. Para mantenimiento programado, indique el procedimiento aprobado y el resultado esperado. Para una decisión de ciclo de vida, identifique si compara reparación, alquiler, sustitución o reutilización.",
           "table": {
             "caption": "Ejemplo ficticio: solicite una inspección sin dar por hecho un reemplazo",
-            "columns": ["Parte de la solicitud", "Qué registrar"],
+            "columns": [
+              "Parte de la solicitud",
+              "Qué registrar"
+            ],
             "rows": [
-              ["Síntoma comunicado", "El equipo DC-04 se reinició inesperadamente dos veces. No se ha confirmado que algún componente esté averiado."],
-              ["Alcance solicitado", "Inspeccionar el DC-04 y registrar su estado. La solicitud no incluye instalar piezas ni volver al sitio."],
-              ["Revisión antes de ampliar el trabajo", "La persona responsable revisa el registro de la inspección y decide si solicita una reparación por separado. Indique quién responderá y antes de cuándo; una recomendación no autoriza el trabajo."]
+              [
+                "Síntoma comunicado",
+                "El equipo DC-04 se reinició inesperadamente dos veces. No se ha confirmado que algún componente esté averiado."
+              ],
+              [
+                "Alcance solicitado",
+                "Inspeccionar el DC-04 y registrar su estado. La solicitud no incluye instalar piezas ni volver al sitio."
+              ],
+              [
+                "Revisión antes de ampliar el trabajo",
+                "La persona responsable revisa el registro de la inspección y decide si solicita una reparación por separado. Indique quién responderá y antes de cuándo; una recomendación no autoriza el trabajo."
+              ]
             ]
           },
           "resources": [
@@ -896,6 +960,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "azure-arc-agent-certificate-readiness",
+          "title": "Planifique la preparación del agente y certificados Azure Arc",
+          "intro": "La versión 1.71 de diciembre de 2026 del agente Connected Machine de Microsoft Azure Arc para Windows y Linux mejora la renovación de certificados de identidad administrada con TPM y la continuidad de heartbeat tras mover recursos. Corrige TLS 1.2 en Windows anteriores a Windows 11 y Windows Server 2022 y actualiza OpenSSL incluido en Linux a 3.5.10. Microsoft solo admite versiones publicadas en el último año. Desde febrero de 2027, el agente rechaza certificados con números de serie negativos según RFC 5280; no se indica un día exacto. No es la retirada general de Azure Arc. https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar el agente Azure Arc",
+              "description": "Utilice registros ficticios sin conexión para identificar OS/versión, emisor y conformidad de serie positiva, dependencia de proxy, renovación de identidad y evidencias de heartbeat. Solicite a responsables PKI autorizados planificar reemisión conforme si es necesaria y comprobar homologación segura, ventana y recuperación antes de cambios. No debilite la validación de certificados, recoja claves privadas ni acceda a un tenant real. Sin garantía de resultado; implementación de pago y visita requieren alcance/aprobación separados.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -937,11 +1015,23 @@
           "intro": "Pour une assistance sur site guidée à distance, indiquez les observations autorisées et le responsable technique distant. Pour une réparation corrective, consignez le symptôme signalé, l’impact métier et les éléments de diagnostic disponibles sans présumer la cause. Pour une maintenance planifiée, précisez la procédure approuvée et le résultat attendu. Pour une décision de cycle de vie, indiquez si vous comparez réparation, location, remplacement ou réutilisation.",
           "table": {
             "caption": "Exemple fictif : demander une inspection sans présumer d’un remplacement",
-            "columns": ["Partie de la demande", "Que consigner"],
+            "columns": [
+              "Partie de la demande",
+              "Que consigner"
+            ],
             "rows": [
-              ["Symptôme signalé", "L’équipement DC-04 a redémarré deux fois de façon inattendue. Aucun composant défectueux n’a été confirmé."],
-              ["Périmètre demandé", "Inspecter le DC-04 et consigner son état. La demande n’inclut ni pose de pièces ni retour sur site."],
-              ["Revue avant d’élargir le périmètre", "La personne désignée examine le compte rendu d’inspection et décide s’il faut demander une réparation distincte. Consignez qui répondra et dans quel délai ; une recommandation n’autorise pas les travaux."]
+              [
+                "Symptôme signalé",
+                "L’équipement DC-04 a redémarré deux fois de façon inattendue. Aucun composant défectueux n’a été confirmé."
+              ],
+              [
+                "Périmètre demandé",
+                "Inspecter le DC-04 et consigner son état. La demande n’inclut ni pose de pièces ni retour sur site."
+              ],
+              [
+                "Revue avant d’élargir le périmètre",
+                "La personne désignée examine le compte rendu d’inspection et décide s’il faut demander une réparation distincte. Consignez qui répondra et dans quel délai ; une recommandation n’autorise pas les travaux."
+              ]
             ]
           },
           "resources": [
@@ -1199,6 +1289,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "azure-arc-agent-certificate-readiness",
+          "title": "Préparez l’agent et les certificats Azure Arc",
+          "intro": "La version 1.71 de décembre 2026 de l’agent Connected Machine de Microsoft Azure Arc pour Windows et Linux améliore le renouvellement des certificats d’identité managée avec TPM et la continuité heartbeat après déplacement de ressource. Elle corrige TLS 1.2 sur les Windows antérieurs à Windows 11 et Windows Server 2022 et met à jour OpenSSL fourni sous Linux vers 3.5.10. Microsoft ne prend en charge que les versions publiées durant l’année écoulée. Dès février 2027, l’agent refuse les certificats à numéro de série négatif selon RFC 5280 ; aucun jour précis indiqué. Il ne s’agit pas d’un retrait global d’Azure Arc. https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer l’agent Azure Arc",
+              "description": "Utilisez des exemples fictifs hors ligne pour identifier OS/version, émetteur et conformité du numéro de série positif, dépendance proxy, renouvellement d’identité et preuves heartbeat. Demandez aux responsables PKI autorisés de planifier une réémission conforme si nécessaire et de vérifier préproduction sécurisée, fenêtre et reprise avant changement. N’affaiblissez pas la validation des certificats, ne collectez pas de clés privées et n’accédez pas à un tenant réel. Aucun résultat garanti ; mise en œuvre payante et intervention sur site séparément cadrées et approuvées.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1240,11 +1344,23 @@
           "intro": "Bei Unterstützung vor Ort unter Fernanleitung nennen Sie die erlaubten Beobachtungen und die verantwortliche technische Kontaktperson. Bei Störungsbehebung dokumentieren Sie das gemeldete Symptom, die betrieblichen Auswirkungen und vorhandene Diagnosebelege, ohne eine Ursache vorauszusetzen. Bei geplanter Wartung nennen Sie das freigegebene Verfahren und das erwartete Ergebnis. Bei einer Lebenszyklusentscheidung geben Sie an, ob Reparatur, Miete, Ersatz oder Wiederverwendung verglichen werden.",
           "table": {
             "caption": "Fiktives Beispiel: Eine Prüfung anfragen, ohne einen Austausch vorauszusetzen",
-            "columns": ["Teil der Anfrage", "Was festzuhalten ist"],
+            "columns": [
+              "Teil der Anfrage",
+              "Was festzuhalten ist"
+            ],
             "rows": [
-              ["Gemeldetes Symptom", "Das Gerät DC-04 startete zweimal unerwartet neu. Ein defektes Bauteil ist nicht bestätigt."],
-              ["Angefragter Umfang", "DC-04 prüfen und seinen Zustand dokumentieren. Teile einzubauen oder erneut vor Ort zu erscheinen, gehört nicht zum Auftrag."],
-              ["Prüfung vor einer Ausweitung", "Die zuständige Person prüft den Bericht und entscheidet, ob eine Reparatur separat angefragt wird. Halten Sie fest, wer bis wann antwortet; eine Empfehlung ist keine Freigabe für die Arbeiten."]
+              [
+                "Gemeldetes Symptom",
+                "Das Gerät DC-04 startete zweimal unerwartet neu. Ein defektes Bauteil ist nicht bestätigt."
+              ],
+              [
+                "Angefragter Umfang",
+                "DC-04 prüfen und seinen Zustand dokumentieren. Teile einzubauen oder erneut vor Ort zu erscheinen, gehört nicht zum Auftrag."
+              ],
+              [
+                "Prüfung vor einer Ausweitung",
+                "Die zuständige Person prüft den Bericht und entscheidet, ob eine Reparatur separat angefragt wird. Halten Sie fest, wer bis wann antwortet; eine Empfehlung ist keine Freigabe für die Arbeiten."
+              ]
             ]
           },
           "resources": [
@@ -1497,6 +1613,20 @@
             {
               "name": "Kostenloses Discovery zur GDC-Vorbereitung",
               "description": "Nutzen Sie ein fiktives oder freigegebenes nicht vertrauliches Inventar für Kapazität, Umgang mit Offline-Medien, Wiederherstellungsnachweise, Abhängigkeiten und Standortzugang. Kostenpflichtige Implementierung und jeder Vor-Ort-Einsatz sind separat: erforderlich sind schriftliche Bestätigung von Umfang und Preis, die passende Bestellung und Zions operative Freigabe.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "azure-arc-agent-certificate-readiness",
+          "title": "Azure Arc-Agent und Zertifikate vorbereiten",
+          "intro": "Die Version 1.71 des Connected Machine-Agenten von Microsoft Azure Arc vom Dezember 2026 für Windows und Linux verbessert TPM-gestützte Zertifikatserneuerung verwalteter Identitäten und Heartbeat-Kontinuität nach Ressourcenverschiebungen. Sie korrigiert TLS 1.2 auf Windows vor Windows 11 und Windows Server 2022 und aktualisiert mitgeliefertes OpenSSL unter Linux auf 3.5.10. Microsoft unterstützt nur im letzten Jahr veröffentlichte Versionen. Ab Februar 2027 lehnt der Agent Zertifikate mit negativen Seriennummern gemäß RFC 5280 ab; kein genaues Datum genannt. Dies ist keine allgemeine Einstellung von Azure Arc. https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur Azure Arc-Agent-Vorbereitung",
+              "description": "Fiktive Offline-Inventarzeilen zu OS/Version, Aussteller und positiver Seriennummer, Proxy-Abhängigkeit, Identitätserneuerung und Heartbeat-Nachweis prüfen. Zuständige PKI-Verantwortliche gegebenenfalls konforme Neuausstellung planen lassen und sichere Staging-Prüfung, Zeitfenster und Wiederherstellung vor Änderungen prüfen. Zertifikatsvalidierung nicht schwächen, keine privaten Schlüssel erfassen oder echten Tenant aufrufen. Kein Ergebnis garantiert; kostenpflichtige Umsetzung und Vor-Ort-Einsatz separat vereinbaren/freigeben.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"

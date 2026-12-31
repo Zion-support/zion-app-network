@@ -8559,8 +8559,11 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertNotIn(exact_discovery, hrefs)
                         exact_discovery += '#dq'
                     absolute_links = [a.get('hreflang') for a in anchors if a['href'] == exact_discovery]
-                    if model['id'] in {'service-request', 'catalog-navigation'}:
-                        # Existing intake card plus the explicit GDC or KMS readiness card.
+                    if model['id'] == 'service-request':
+                        # Existing intake, GDC and Azure Arc readiness cards.
+                        expected = ['en', 'en', 'en']
+                    elif model['id'] == 'catalog-navigation':
+                        # Existing intake and KMS readiness cards.
                         expected = ['en', 'en']
                     else:
                         expected = [] if model['id'] == 'asset-return-verification' else ['en']
@@ -9975,6 +9978,27 @@ class LocalizedGuideTests(unittest.TestCase):
                              'Chrome', 'Firefox', 'URL',
                              'https://aws.amazon.com/security/security-bulletins/2026-240-aws/'):
                     self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
+    def test_azure_arc_agent_certificate_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'service-request')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="azure-arc-agent-certificate-readiness"'), 1)
+                self.assertEqual(html.count('href="#azure-arc-agent-certificate-readiness"'), 1)
+                section = html.split('id="azure-arc-agent-certificate-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('Azure Arc', 'Connected Machine', '1.71', '2026', '2027',
+                             'TPM', 'TLS 1.2', 'Windows 11', 'Windows Server 2022',
+                             'OpenSSL', '3.5.10', 'RFC 5280', 'PKI', 'agent-release-notes'):
+                    self.assertIn(term, section)
+                self.assertIn('heartbeat', section.lower())
                 self.assertNotIn('<form', section)
                 prefix = '' if locale == 'pt' else '/' + locale
                 target = guides.ORIGIN + prefix + '/discovery/#dq'
