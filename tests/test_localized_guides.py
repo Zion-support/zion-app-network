@@ -9958,11 +9958,38 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_dell_vplex_vs2_continuity_readiness_uses_local_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
+                        '#client-review', '#netapp-unified-maintenance-readiness',
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#practice']
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="dell-vplex-vs2-continuity-readiness"'), 1)
+                self.assertEqual(html.count('href="#dell-vplex-vs2-continuity-readiness"'), 1)
+                self.assertEqual(html.count('id="netapp-unified-maintenance-readiness"'), 1)
+                self.assertIn('id="dell-vplex-vs2-continuity-readiness" tabindex="-1"', html)
+                toc = html.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(toc).find('a')], expected_toc)
+                section = html.split('id="dell-vplex-vs2-continuity-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('VPLEX VS2', 'GeoSynchrony 6.2 SP1', '2011-06-13', '2024-01-29', '2027-01-31', 'VS6', 'Local', 'Metro', 'vplex-vs2/overview', 'vplex-geosynchrony/overview'):
+                    self.assertIn(term, section)
+                self.assertIn({'en':'independent backup','pt':'backup independente','es':'backup independiente','fr':'sauvegarde indépendante','de':'unabhängiges Backup'}[locale], section)
+                self.assertFalse(any(Page(section).find(tag) for tag in
+                                     ('form', 'input', 'button', 'script', 'iframe')))
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
     def test_ibm_vpc_file_storage_nfs_readiness_uses_local_discovery(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
@@ -9989,7 +10016,7 @@ class LocalizedGuideTests(unittest.TestCase):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
@@ -10016,7 +10043,7 @@ class LocalizedGuideTests(unittest.TestCase):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
