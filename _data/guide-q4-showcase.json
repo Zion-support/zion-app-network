@@ -333,6 +333,20 @@
           ]
         },
         {
+          "id": "secops-labs-continuity",
+          "title": "Plan continuity for Google SecOps Labs experiments",
+          "intro": "Google listed SecOps Labs as deprecated on 30 December 2026, with Labs and its experiments shutting down after 11 January 2027. This is the experimental area, not a retirement of the entire Google SecOps platform. The Labs guide also explains that experiment outputs are temporary and are lost when leaving the interface or starting a new iteration. Do not rely on Labs as a persistent evidence store. https://docs.cloud.google.com/chronicle/docs/deprecations · https://docs.cloud.google.com/chronicle/docs/secops/google-secops-labs",
+          "resources": [
+            {
+              "name": "Free Discovery for SecOps Labs continuity",
+              "description": "Identify authorized experiment dependencies and responsible owners. Before the shutdown, document approved, non-sensitive conclusions in the designated record system; do not copy raw alerts, personal data, credentials or confidential records. Review supported alternatives, test a human-approved triage process and record fallback criteria. Paid implementation is separate; no automatic replacement or result recovery is guaranteed.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
+        },
+        {
           "id": "discovery-contact",
           "title": "Discovery and contact",
           "intro": "Use the questionnaire or contact route to describe one priority and agree on the next conversation.",
@@ -681,6 +695,20 @@
               "href": "https://ziontechgroup.com/security-training-tracker/",
               "description": "Defina evidências de conclusão dos cursos, períodos de revisão e cobertura. Utilize registros de treinamento autorizados e confira lacunas com a equipe responsável.",
               "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "secops-labs-continuity",
+          "title": "Planeje a continuidade dos experimentos Google SecOps Labs",
+          "intro": "Em 30 de dezembro de 2026, o Google declarou SecOps Labs em descontinuação, com encerramento do Labs e dos experimentos após 11 de janeiro de 2027. O aviso refere-se à área experimental, não ao encerramento de toda a plataforma Google SecOps. O guia do Labs também informa que os resultados são temporários e se perdem ao sair da interface ou iniciar nova iteração. Não use o Labs como repositório persistente de evidências. https://docs.cloud.google.com/chronicle/docs/deprecations · https://docs.cloud.google.com/chronicle/docs/secops/google-secops-labs",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade do SecOps Labs",
+              "description": "Identifique dependências experimentais autorizadas e responsáveis. Antes do encerramento, registre conclusões não sensíveis aprovadas no sistema de registros designado; não copie alertas brutos, dados pessoais, credenciais ou registros confidenciais. Avalie alternativas suportadas, teste uma triagem aprovada por pessoas e registre critérios de contingência. A implementação paga é separada; não há garantia de substituição automática ou recuperação de resultados.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
         },
@@ -1037,6 +1065,20 @@
           ]
         },
         {
+          "id": "secops-labs-continuity",
+          "title": "Planifique la continuidad de los experimentos Google SecOps Labs",
+          "intro": "Google declaró SecOps Labs obsoleto el 30 de diciembre de 2026, con el cierre de Labs y sus experimentos después del 11 de enero de 2027. El aviso se refiere al área experimental, no al cierre de toda la plataforma Google SecOps. La guía de Labs indica además que los resultados son temporales y se pierden al salir de la interfaz o iniciar una nueva iteración. No utilice Labs como repositorio persistente de evidencias. https://docs.cloud.google.com/chronicle/docs/deprecations · https://docs.cloud.google.com/chronicle/docs/secops/google-secops-labs",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad de SecOps Labs",
+              "description": "Identifique las dependencias experimentales autorizadas y sus responsables. Antes del cierre, documente las conclusiones no sensibles aprobadas en el sistema de registros designado; no copie alertas brutas, datos personales, credenciales ni registros confidenciales. Evalúe alternativas compatibles, pruebe un triaje aprobado por personas y registre criterios de contingencia. La implementación de pago se define por separado; no se garantiza la sustitución automática ni la recuperación de resultados.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
+        },
+        {
           "id": "discovery-contact",
           "title": "Discovery y contacto",
           "intro": "Utilice el cuestionario o el canal de contacto para describir una prioridad y acordar la siguiente conversación.",
@@ -1389,6 +1431,20 @@
           ]
         },
         {
+          "id": "secops-labs-continuity",
+          "title": "Planifiez la continuité des expériences Google SecOps Labs",
+          "intro": "Google a déclaré SecOps Labs obsolète le 30 décembre 2026, avec l’arrêt de Labs et de ses expériences après le 11 janvier 2027. L’annonce concerne l’espace expérimental, et non l’arrêt de toute la plateforme Google SecOps. Le guide Labs indique également que les résultats sont temporaires et perdus lorsque l’on quitte l’interface ou lance une nouvelle itération. Ne comptez pas sur Labs comme dépôt de preuves persistant. https://docs.cloud.google.com/chronicle/docs/deprecations · https://docs.cloud.google.com/chronicle/docs/secops/google-secops-labs",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité SecOps Labs",
+              "description": "Identifiez les dépendances expérimentales autorisées et leurs responsables. Avant l’arrêt, documentez les conclusions non sensibles approuvées dans le système de dossiers désigné ; ne copiez pas les alertes brutes, données personnelles, identifiants de connexion ou dossiers confidentiels. Évaluez les alternatives prises en charge, testez un triage validé par des personnes et consignez les critères de repli. La mise en œuvre payante est distincte ; aucun remplacement automatique ni récupération des résultats n’est garanti.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
+        },
+        {
           "id": "discovery-contact",
           "title": "Discovery et contact",
           "intro": "Utilisez le questionnaire ou le contact pour présenter une priorité et convenir de la prochaine discussion.",
@@ -1737,6 +1793,20 @@
               "href": "https://ziontechgroup.com/security-training-tracker/",
               "description": "Definieren Sie Teilnahme- und Abschlussnachweise, Prüfzeiträume und Abdeckung. Nutzen Sie freigegebene Schulungsdaten und klären Sie Lücken mit dem verantwortlichen Team.",
               "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "secops-labs-continuity",
+          "title": "Kontinuität für Experimente in Google SecOps Labs planen",
+          "intro": "Google kündigte am 30. Dezember 2026 die Einstellung von SecOps Labs an; Labs und seine Experimente werden nach dem 11. Januar 2027 abgeschaltet. Betroffen ist der experimentelle Bereich, nicht die gesamte Google SecOps-Plattform. Laut Labs-Dokumentation sind Ergebnisse vorübergehend und gehen beim Verlassen der Oberfläche oder beim Start einer neuen Iteration verloren. Verwenden Sie Labs nicht als dauerhaften Nachweisspeicher. https://docs.cloud.google.com/chronicle/docs/deprecations · https://docs.cloud.google.com/chronicle/docs/secops/google-secops-labs",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur SecOps Labs-Kontinuität",
+              "description": "Ermitteln Sie freigegebene experimentelle Abhängigkeiten und Zuständigkeiten. Dokumentieren Sie vor der Abschaltung freigegebene, nicht sensible Schlussfolgerungen im vorgesehenen Nachweissystem; kopieren Sie keine Rohwarnungen, personenbezogenen Daten, Zugangsdaten oder vertraulichen Datensätze. Prüfen Sie unterstützte Alternativen, testen Sie einen von Menschen freigegebenen Triage-Prozess und halten Sie Rückfallkriterien fest. Eine kostenpflichtige Umsetzung wird separat vereinbart; automatischer Ersatz oder Wiederherstellung von Ergebnissen sind nicht garantiert.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
             }
           ]
         },
