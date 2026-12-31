@@ -230,6 +230,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "azure-front-door-classic-readiness",
+          "title": "Prepare Azure Front Door (classic) continuity",
+          "intro": "Microsoft retires Azure Front Door (classic) on 2027-03-31; Standard and Premium are not retired. This is distinct from compatibility of the legacy endpoint after migration through 2028-03-31. Plan a Standard/Premium migration: verify HTTPS for custom domains, consistent session affinity within shared origin groups, managed identity and Key Vault for BYOC, and WAF rules (managed rules require Premium). Confirm quotas and regional eligibility; Azure Government does not support managed certificates. Allow the new X-Azure-FDID at origins before committing, alongside the old ID until validation; logs and metrics do not migrate automatically. Preparation freezes the classic configuration; abort is possible before commit only, not rollback after commit. Do not promise uninterrupted traffic. Validate custom DNS/CNAME and direct-hostname consumers before retiring legacy dependencies. https://learn.microsoft.com/en-us/azure/frontdoor/classic-retirement-faq · https://learn.microsoft.com/en-us/azure/frontdoor/tier-migration · https://learn.microsoft.com/en-us/azure/frontdoor/migration-faq",
+          "resources": [
+            {
+              "name": "Free Azure edge continuity Discovery",
+              "description": "Review sanitized inventory of profiles, domains, certificates, WAF, origins and allowlists, hardcoded hostnames, diagnostic schema, costs and owners. Rehearse fictional test traffic, independent contingency and acceptance criteria. No tenant access, credentials, real DNS changes, commitment or migration; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -474,6 +488,20 @@
             {
               "name": "Discovery gratuito de prontidão Red Hat Satellite",
               "description": "Revise metadados sanitizados de versão/topologia Satellite/Capsule, prontidão do host RHEL, recursos e integrações necessários, direito de uso, evidências de backup/recuperação offline e responsáveis. Ensaie piloto paralelo fictício isolado com sincronização de conteúdo, revisão de conteúdo assinado, aceitação de host de teste, critérios de parada por recursos ausentes e aprovação humana. Sem assinaturas ou credenciais, sistemas reais, dados, instalação ou upgrade; sem garantia de funcionalidades futuras, segurança ou disponibilidade. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "azure-front-door-classic-readiness",
+          "title": "Prepare a continuidade do Azure Front Door (classic)",
+          "intro": "A Microsoft encerra o Azure Front Door (classic) em 2027-03-31; Standard e Premium não são encerrados. Isso é diferente da compatibilidade do endpoint legado após migração até 2028-03-31. Planeje a migração para Standard/Premium: valide HTTPS nos domínios personalizados, afinidade de sessão consistente nos grupos de origem compartilhados, identidade gerenciada e Key Vault para BYOC e regras WAF (regras gerenciadas exigem Premium). Confirme cotas e elegibilidade regional; Azure Government não oferece certificados gerenciados. Autorize o novo X-Azure-FDID nas origens antes de confirmar, mantendo o ID antigo até a validação; logs e métricas não migram automaticamente. A preparação congela a configuração classic; é possível abortar somente antes da confirmação, sem reversão depois. Não prometa tráfego ininterrupto. Valide DNS/CNAME personalizado e consumidores do hostname direto antes de desativar dependências legadas. https://learn.microsoft.com/en-us/azure/frontdoor/classic-retirement-faq · https://learn.microsoft.com/en-us/azure/frontdoor/tier-migration · https://learn.microsoft.com/en-us/azure/frontdoor/migration-faq",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade de borda Azure",
+              "description": "Revise inventário sanitizado de perfis, domínios, certificados, WAF, origens e listas de permissão, hostnames fixos, esquema de diagnóstico, custos e responsáveis. Simule tráfego fictício, contingência independente e critérios de aceite. Sem acesso ao tenant, credenciais, mudanças reais de DNS, confirmação ou migração; implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -728,6 +756,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "azure-front-door-classic-readiness",
+          "title": "Prepare la continuidad de Azure Front Door (classic)",
+          "intro": "Microsoft retira Azure Front Door (classic) el 2027-03-31; Standard y Premium no se retiran. Es distinto de la compatibilidad del endpoint heredado después de migrar hasta 2028-03-31. Planifique la migración a Standard/Premium: verifique HTTPS para dominios personalizados, afinidad de sesión coherente en grupos de origen compartidos, identidad administrada y Key Vault para BYOC y reglas WAF (las administradas requieren Premium). Confirme cuotas y disponibilidad regional; Azure Government no admite certificados administrados. Permita el nuevo X-Azure-FDID en los orígenes antes de confirmar, junto al ID anterior hasta validar; registros y métricas no migran automáticamente. La preparación congela la configuración classic; se puede abortar solo antes de confirmar, sin reversión después. No prometa tráfico ininterrumpido. Valide DNS/CNAME personalizado y consumidores del hostname directo antes de retirar dependencias heredadas. https://learn.microsoft.com/en-us/azure/frontdoor/classic-retirement-faq · https://learn.microsoft.com/en-us/azure/frontdoor/tier-migration · https://learn.microsoft.com/en-us/azure/frontdoor/migration-faq",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad perimetral Azure",
+              "description": "Revise inventario anonimizado de perfiles, dominios, certificados, WAF, orígenes y permisos, hostnames fijos, esquema de diagnóstico, costes y responsables. Ensaye tráfico ficticio, contingencia independiente y criterios de aceptación. Sin acceso al tenant, credenciales, cambios reales DNS, confirmación ni migración; implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -977,6 +1019,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "azure-front-door-classic-readiness",
+          "title": "Préparez la continuité d’Azure Front Door (classic)",
+          "intro": "Microsoft retire Azure Front Door (classic) le 2027-03-31 ; Standard et Premium ne sont pas retirés. La compatibilité du point de terminaison hérité après migration jusqu’au 2028-03-31 est distincte. Planifiez la migration Standard/Premium : vérifiez HTTPS pour les domaines personnalisés, la cohérence d’affinité de session dans les groupes d’origine partagés, l’identité managée et Key Vault pour BYOC et les règles WAF (règles managées : Premium requis). Confirmez quotas et disponibilité régionale ; Azure Government ne prend pas en charge les certificats managés. Autorisez le nouveau X-Azure-FDID sur les origines avant validation définitive, avec l’ancien ID jusqu’aux vérifications ; journaux et métriques ne migrent pas automatiquement. La préparation fige la configuration classic ; abandon possible seulement avant validation définitive, aucun retour après. Ne promettez pas un trafic sans interruption. Vérifiez DNS/CNAME personnalisé et consommateurs du nom d’hôte direct avant de retirer les dépendances héritées. https://learn.microsoft.com/en-us/azure/frontdoor/classic-retirement-faq · https://learn.microsoft.com/en-us/azure/frontdoor/tier-migration · https://learn.microsoft.com/en-us/azure/frontdoor/migration-faq",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité edge Azure",
+              "description": "Examinez un inventaire anonymisé des profils, domaines, certificats, WAF, origines et autorisations, noms d’hôte codés en dur, schéma de diagnostic, coûts et responsables. Simulez un trafic fictif, un plan de secours indépendant et des critères d’acceptation. Sans accès au tenant, identifiants, changements DNS réels, validation ni migration ; mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1221,6 +1277,20 @@
             {
               "name": "Kostenlose Red-Hat-Satellite-Bereitschafts-Discovery",
               "description": "Bereinigte Metadaten zu Satellite/Capsule-Version und Topologie, RHEL-Host-Bereitschaft, benötigten Funktionen und Integrationen, Nutzungsrecht, Offline-Backup-/Wiederherstellungsnachweisen und Zuständigkeiten prüfen. Fiktiven isolierten Parallelpiloten mit Inhaltssynchronisierung, Prüfung signierter Inhalte, Testhost-Akzeptanz, Abbruchkriterien bei fehlenden Funktionen und menschlicher Genehmigung erproben. Keine Abonnements oder Zugangsdaten, echten Systeme, Daten, Installation oder Upgrades; keine Garantie für künftige Funktionen, Sicherheit oder Verfügbarkeit. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "azure-front-door-classic-readiness",
+          "title": "Bereiten Sie die Kontinuität von Azure Front Door (classic) vor",
+          "intro": "Microsoft stellt Azure Front Door (classic) am 2027-03-31 ein; Standard und Premium bleiben bestehen. Davon zu unterscheiden ist die Kompatibilität des alten Endpunkts nach der Migration bis 2028-03-31. Planen Sie die Migration zu Standard/Premium: prüfen Sie HTTPS für benutzerdefinierte Domänen, einheitliche Sitzungsaffinität in gemeinsam genutzten Ursprungsgruppen, verwaltete Identität und Key Vault für BYOC sowie WAF-Regeln (verwaltete Regeln erfordern Premium). Prüfen Sie Kontingente und regionale Verfügbarkeit; Azure Government unterstützt keine verwalteten Zertifikate. Erlauben Sie die neue X-Azure-FDID an den Ursprüngen vor dem Commit, zusätzlich zur alten ID bis zur Validierung; Protokolle und Metriken werden nicht automatisch migriert. Die Vorbereitung friert die classic-Konfiguration ein; Abbruch ist nur vor dem Commit möglich, danach kein Rollback. Versprechen Sie keinen unterbrechungsfreien Datenverkehr. Prüfen Sie benutzerdefiniertes DNS/CNAME und direkte Hostname-Verbraucher vor der Stilllegung alter Abhängigkeiten. https://learn.microsoft.com/en-us/azure/frontdoor/classic-retirement-faq · https://learn.microsoft.com/en-us/azure/frontdoor/tier-migration · https://learn.microsoft.com/en-us/azure/frontdoor/migration-faq",
+          "resources": [
+            {
+              "name": "Kostenlose Azure-Edge-Kontinuitäts-Discovery",
+              "description": "Prüfen Sie anonymisierte Angaben zu Profilen, Domänen, Zertifikaten, WAF, Ursprüngen und Freigaben, fest codierten Hostnamen, Diagnoseschema, Kosten und Verantwortlichen. Proben Sie fiktiven Datenverkehr, unabhängigen Notfallplan und Abnahmekriterien. Kein Mandantenzugriff, keine Zugangsdaten, echten DNS-Änderungen, Commits oder Migration; kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
