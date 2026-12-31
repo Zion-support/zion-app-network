@@ -326,6 +326,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "amazon-workmail-continuity-readiness",
+          "title": "Prepare Amazon WorkMail migration continuity",
+          "intro": "AWS closed new customer signups on 2026-04-30 and will end Amazon WorkMail support on 2027-03-31; existing customers cannot use WorkMail after that date. Plan migration to an appropriate separate mail service before the cutoff. AWS mailbox export writes email and calendar items as MIME in a ZIP to private S3; contacts, tasks and notes are not exported. It is not a point-in-time snapshot. The export requires a WorkMail administrator, IAM role, nonpublic S3 bucket and symmetric customer-managed KMS key in the same AWS Region as WorkMail; up to 10 concurrent jobs per organization and one per mailbox every 24 hours. Export completion is not proof of successful import. https://docs.aws.amazon.com/workmail/latest/adminguide/workmail-end-of-support.html · https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html",
+          "resources": [
+            {
+              "name": "Free Amazon WorkMail continuity Discovery",
+              "description": "Review sanitized counts, mailbox sizes, calendars, contacts/tasks/notes, aliases, shared access, retention, DNS MX/SPF/DKIM/DMARC, SSO/MFA, capacity and cutover owners. Rehearse fictional encrypted export/import, reconciliation and mail flow acceptance before authorized cutover. No email content, credentials, real tenant or DNS access, migration or restore guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -664,6 +678,20 @@
             {
               "name": "Discovery gratuito de continuidade PKI privada IBM",
               "description": "Revise lista sanitizada de âncoras de confiança, dependências de CA intermediárias, aplicativos dependentes, renovação, revogação/CRL e responsáveis. Ensaie com certificados fictícios em ambiente isolado; compare evidência de confiança, emissão, renovação, revogação e transição. Obtenha aprovação autorizada antes da migração real. Sem chaves, credenciais, dados de clientes ou acesso real; sem garantia de continuidade ou rollback. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "amazon-workmail-continuity-readiness",
+          "title": "Prepare a continuidade da migração Amazon WorkMail",
+          "intro": "A AWS encerrou inscrições de novos clientes em 2026-04-30 e encerrará o suporte do Amazon WorkMail em 2027-03-31; clientes existentes não poderão usar WorkMail após essa data. Planeje migração para serviço de e-mail separado adequado antes do prazo. A exportação de caixas postais AWS grava e-mails e calendários em formato MIME em ZIP no S3 privado; contatos, tarefas e notas não são exportados. Não é snapshot de um instante. Exige administrador WorkMail, função IAM, bucket S3 não público e chave KMS simétrica gerenciada pelo cliente na mesma região AWS do WorkMail; até 10 jobs simultâneos por organização e um por caixa a cada 24 horas. Exportação concluída não comprova importação bem-sucedida. https://docs.aws.amazon.com/workmail/latest/adminguide/workmail-end-of-support.html · https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Amazon WorkMail",
+              "description": "Revise contagens sanitizadas, tamanhos de caixas, calendários, contatos/tarefas/notas, aliases, acesso compartilhado, retenção, DNS MX/SPF/DKIM/DMARC, SSO/MFA, capacidade e responsáveis pelo cutover. Ensaie exportação/importação criptografada fictícia, reconciliação e aceitação de fluxo de e-mail antes de cutover autorizado. Sem conteúdo de e-mails, credenciais, acesso a tenant ou DNS real, garantia de migração ou restauração. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -1016,6 +1044,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "amazon-workmail-continuity-readiness",
+          "title": "Prepara la continuidad de la migración de Amazon WorkMail",
+          "intro": "AWS cerró el alta de nuevos clientes el 2026-04-30 y finalizará el soporte de Amazon WorkMail el 2027-03-31; los clientes existentes no podrán usar WorkMail después de esa fecha. Planifica la migración a otro servicio de correo apropiado antes del plazo. La exportación de buzones AWS escribe correos y calendarios en formato MIME en ZIP en S3 privado; contactos, tareas y notas no se exportan. No es una instantánea de un momento. Requiere administrador WorkMail, rol IAM, bucket S3 no público y clave KMS simétrica administrada por el cliente en la misma región AWS de WorkMail; hasta 10 trabajos simultáneos por organización y uno por buzón cada 24 horas. Una exportación finalizada no prueba una importación correcta. https://docs.aws.amazon.com/workmail/latest/adminguide/workmail-end-of-support.html · https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad Amazon WorkMail",
+              "description": "Revisa recuentos saneados, tamaños de buzones, calendarios, contactos/tareas/notas, aliases, acceso compartido, retención, DNS MX/SPF/DKIM/DMARC, SSO/MFA, capacidad y responsables del cutover. Ensaya exportación/importación cifrada ficticia, conciliación y aceptación del flujo de correo antes del cutover autorizado. Sin contenido de correo, credenciales, acceso real a tenant o DNS ni garantía de migración o restauración. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1359,6 +1401,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "amazon-workmail-continuity-readiness",
+          "title": "Préparer la continuité de la migration Amazon WorkMail",
+          "intro": "AWS a fermé les inscriptions des nouveaux clients le 2026-04-30 et mettra fin au support d’Amazon WorkMail le 2027-03-31 ; les clients existants ne pourront plus utiliser WorkMail après cette date. Planifiez la migration vers un service de messagerie distinct adapté avant l’échéance. L’export AWS écrit messages et calendriers au format MIME dans un ZIP sur S3 privé ; contacts, tâches et notes ne sont pas exportés. Il ne s’agit pas d’un instantané à un instant donné. Il faut un administrateur WorkMail, un rôle IAM, un bucket S3 non public et une clé KMS symétrique gérée par le client dans la même région AWS que WorkMail ; jusqu’à 10 tâches simultanées par organisation et une par boîte toutes les 24 heures. Un export achevé ne prouve pas un import réussi. https://docs.aws.amazon.com/workmail/latest/adminguide/workmail-end-of-support.html · https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Amazon WorkMail",
+              "description": "Examiner les comptages assainis, tailles des boîtes, calendriers, contacts/tâches/notes, alias, accès partagé, rétention, DNS MX/SPF/DKIM/DMARC, SSO/MFA, capacité et responsables de la bascule. Répéter un export/import chiffré fictif, rapprochement et validation des flux de courrier avant bascule autorisée. Aucun contenu de courrier, identifiant secret, accès réel au tenant ou DNS ni garantie de migration/restauration. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1697,6 +1753,20 @@
             {
               "name": "Kostenlose IBM-Private-PKI-Kontinuitäts-Discovery",
               "description": "Bereinigte Liste von Vertrauensankern, Intermediate-CA-Abhängigkeiten, abhängigen Anwendungen, Erneuerung, Widerruf/CRL und Zuständigkeiten prüfen. Mit fiktiven Zertifikaten in isolierter Umgebung erproben; Nachweise zu Vertrauen, Ausstellung, Erneuerung, Widerruf und Übergang vergleichen. Vor realer Migration autorisierte Änderungsfreigabe einholen. Keine Schlüssel, Zugangsdaten, Kundendaten oder echten Zugriffe; keine Kontinuitäts- oder Rollback-Garantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "amazon-workmail-continuity-readiness",
+          "title": "Kontinuität der Amazon-WorkMail-Migration vorbereiten",
+          "intro": "AWS beendete Neuanmeldungen am 2026-04-30 und stellt den Amazon-WorkMail-Support am 2027-03-31 ein; Bestandskunden können WorkMail danach nicht mehr nutzen. Migration zu einem geeigneten separaten E-Mail-Dienst vor dem Stichtag planen. Der AWS-Postfachexport schreibt E-Mails und Kalender im MIME-Format als ZIP in privates S3; Kontakte, Aufgaben und Notizen werden nicht exportiert. Kein Zeitpunkt-Snapshot. Erfordert WorkMail-Administrator, IAM-Rolle, nicht öffentlichen S3-Bucket sowie symmetrischen kundenverwalteten KMS-Schlüssel in derselben AWS-Region wie WorkMail; bis zu 10 parallele Jobs pro Organisation und einer je Postfach alle 24 Stunden. Abgeschlossener Export beweist keinen erfolgreichen Import. https://docs.aws.amazon.com/workmail/latest/adminguide/workmail-end-of-support.html · https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html",
+          "resources": [
+            {
+              "name": "Kostenlose Amazon-WorkMail-Kontinuitäts-Discovery",
+              "description": "Bereinigte Zählwerte, Postfachgrößen, Kalender, Kontakte/Aufgaben/Notizen, Aliase, gemeinsame Zugriffe, Aufbewahrung, DNS MX/SPF/DKIM/DMARC, SSO/MFA, Kapazität und Cutover-Verantwortliche prüfen. Fiktiven verschlüsselten Export/Import, Abgleich und Mailfluss-Akzeptanz vor autorisiertem Cutover erproben. Keine E-Mail-Inhalte, Zugangsdaten, echten Tenant- oder DNS-Zugriffe, Migrations- oder Wiederherstellungsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
