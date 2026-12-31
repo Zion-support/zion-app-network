@@ -9862,5 +9862,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_knowledge_catalog_connector_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'industry-planning')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="knowledge-catalog-connector-readiness"'), 1)
+                self.assertEqual(html.count('href="#knowledge-catalog-connector-readiness"'), 1)
+                section = html.split('id="knowledge-catalog-connector-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('kc-connector', 'FULL', '20', 'ACL', 'acryl-datahub', 'managed-connectivity-overview',
+                             'Amazon DynamoDB', 'Amazon Redshift', 'Azure Data Factory', 'Elasticsearch',
+                             'Fivetran', 'Informatica Cloud (IDMC)', 'Neo4j', 'Teradata', 'Vertica'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()
