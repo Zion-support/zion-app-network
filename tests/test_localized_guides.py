@@ -8924,6 +8924,40 @@ class LocalizedGuideTests(unittest.TestCase):
                                    "hreflang": guides.UI[locale]["lang"]}])
 
 
+    def test_spark_image_readiness_is_localized_and_keeps_discovery(self):
+        expected = {
+            "en": ("Spark cluster image readiness", "en", "/en/discovery/#dq"),
+            "pt": ("Prontidão das imagens de cluster Spark", "pt-BR", "/discovery/#dq"),
+            "es": ("Preparación de imágenes de clúster Spark", "es", "/es/discovery/#dq"),
+            "fr": ("Préparer les images de cluster Spark", "fr", "/fr/discovery/#dq"),
+            "de": ("Spark-Cluster-Images vorbereiten", "de", "/de/discovery/#dq"),
+        }
+        source_url = "https://docs.cloud.google.com/managed-spark/docs/release-notes"
+        for locale, (heading, lang, discovery_url) in expected.items():
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-" + locale
+                source = (ROOT / f"app-network-ai-data-analytics-2026{suffix}.html").read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html")[0]["lang"], lang)
+                section_start = '<section class="card" aria-labelledby="spark-image-readiness-title">'
+                self.assertEqual(source.count(section_start), 1)
+                section = source.split(section_start, 1)[1].split("</section>", 1)[0]
+                self.assertEqual(source.count('id="spark-image-readiness-title"'), 1)
+                self.assertIn(f'<h2 id="spark-image-readiness-title">{heading}</h2>', section)
+                for term in ("Dataproc", "Compute Engine", "Serverless", "3.0.9", "4.0.4", "2.3.43",
+                             "2.3.39", "Docker-on-YARN", "host/none", "ZooKeeper AdminServer",
+                             "127.0.0.1", "snapshot/restore", "google-cloud-spark-connect 2.4.2",
+                             "Conda/Pixi nodejs 22.x", "CVE-2026-143945", "Node.js 26", "npm 11"):
+                    self.assertIn(term, section)
+                self.assertEqual(Page(section).find("a"), [{"href": source_url, "hreflang": "en"}])
+                self.assertFalse(any(Page(section).find(tag) for tag in
+                                     ("form", "input", "button", "script", "iframe")))
+                self.assertEqual(source.count('id="looker-continuity-title"'), 1)
+                self.assertEqual(source.count('<div class="card"><h3>'), 6)
+                self.assertEqual([a for a in page.find("a") if a.get("class") == "cta green"],
+                                 [{"class": "cta green", "href": discovery_url, "hreflang": lang}])
+
+
     def test_scorecard_stop_rule_opens_the_localized_pilot_acceptance_example(self):
         suffixes = {"en": "", "pt-BR": "-pt-br", "es": "-es", "fr": "-fr", "de": "-de"}
         base = "https://ziontechgroup.com/zion-app-network/"
