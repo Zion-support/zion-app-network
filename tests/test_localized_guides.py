@@ -10029,5 +10029,29 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_secops_ingestion_continuity_links_discovery_and_existing_labs_guide(self):
+        model = next(g for g in self.models if g['id'] == 'industry-planning')
+        labs = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="secops-ingestion-continuity"'), 1)
+                self.assertEqual(html.count('href="#secops-ingestion-continuity"'), 1)
+                section = html.split('id="secops-ingestion-continuity"', 1)[1].split('</section>', 1)[0]
+                for term in ('SecOps', 'Labs', 'Forwarder', '2026', '2027', 'Bindplane OpenTelemetry',
+                             'GOOGLE_CLOUD_STORAGE', 'AMAZON_S3', 'AMAZON_SQS', 'AZURE_BLOBSTORE',
+                             'Storage Transfer Service', 'STS', 'https://docs.cloud.google.com/chronicle/docs/deprecations'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                lang = guides.UI[locale]['lang']
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': lang},
+                                  {'href': guides.route(labs, locale) + '#secops-labs-continuity', 'hreflang': lang}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+                self.assertEqual(guides.render(labs, locale, self.models).count('id="secops-labs-continuity"'), 1)
+
+
 if __name__=='__main__':
     unittest.main()
