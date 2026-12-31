@@ -2067,7 +2067,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 contents = committed.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
                 self.assertEqual([a['href'] for a in Page(contents).find('a')],
                                  ['#define-request', '#prepare-quote', '#rescheduled-installation',
-                                  '#review-handoff', '#gdc-air-gapped-readiness', '#practice'])
+                                  '#review-handoff', '#gdc-air-gapped-readiness',
+                                  '#azure-arc-agent-certificate-readiness', '#practice'])
                 self.assertEqual([s for s in page.find('section') if s.get('id') == 'practice'],
                                  [{'class': 'section', 'id': 'practice', 'tabindex': '-1',
                                    'aria-labelledby': 'practice-title'}])
