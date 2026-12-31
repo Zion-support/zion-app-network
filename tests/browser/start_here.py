@@ -6841,6 +6841,8 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#ontap-tools-106-readiness")
                     toc.nth(5).press("Enter")
                     expect(page).to_have_url(guide + "#ontap-tools-106-readiness")
+                    expect(section).to_have_attribute("tabindex", "-1")
+                    expect(section).to_be_focused()
                     expect(section.locator("h2")).to_be_in_viewport()
                     expect(section).to_contain_text("ONTAP tools 10.6")
                     expect(section.locator("form, input, button, iframe, script")).to_have_count(0)
