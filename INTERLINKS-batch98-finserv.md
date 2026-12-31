@@ -1,6 +1,6 @@
 # INTERLINKS — Batch 98: Financial Services & Insurance AI
 
-Full mesh across the 7 Batch 98 apps + cross-batch links. Every repo README and ZION_APP_NETWORK.md should carry these links.
+Proposed interlink map across the seven historical Batch 98 app projects and related batches. Verify destination availability before adding these links to current READMEs or the network guide.
 
 ## In-batch mesh
 - policy-comparison-ai <-> underwriting-copilot-ai <-> claims-automation-ai (insurance value chain: compare -> underwrite -> claims)
@@ -14,9 +14,9 @@ Full mesh across the 7 Batch 98 apps + cross-batch links. Every repo README and 
 - Batch 76 Sales & Revenue: revenue pipeline apps feed AR Collections
 - Batch 73 Infrastructure: backup-integrity & capacity apps for core-banking ops
 - Hub: https://github.com/Zion-support/zion-app-network · Live: https://ziontechgroup.com/zion-app-network/
-- Free Discovery (always online, always free, instant email to client + commercial@ziontechgroup.com): https://ziontechgroup.com/discovery/
+- Free online Discovery (questionnaire and on-screen recommendations; request an email copy for yourself and commercial@ziontechgroup.com; provider acceptance does not confirm inbox delivery): https://ziontechgroup.com/discovery/
 
-## Live URLs
+## Historical URLs (current availability unverified)
 - https://ziontechgroup.com/policy-comparison-ai/
 - https://ziontechgroup.com/ar-collections-copilot/
 - https://ziontechgroup.com/cash-flow-forecaster/
