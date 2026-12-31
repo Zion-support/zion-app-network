@@ -235,6 +235,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "netapp-unified-maintenance-readiness",
+          "title": "Check NetApp Volumes planned maintenance alerts",
+          "intro": "Google announced on 23 November 2026 that Google Cloud NetApp Volumes maintenance-group emails continue through 31 December 2026; after that date Unified Maintenance is the only source for planned maintenance notices. This applies to Flex Unified, Flex File, Standard, Premium and Extreme service levels, not every NetApp product or an end of storage service. Review Cloud Hub maintenance events and Cloud Logging maintenance event records; use Personalized Service Health for unplanned incidents. Unified Maintenance does not show events scheduled before its API was enabled. https://docs.cloud.google.com/netapp/volumes/docs/release-notes · https://docs.cloud.google.com/netapp/volumes/docs/monitor/maintenance-events · https://docs.cloud.google.com/netapp/volumes/docs/plan-and-prepare/initiate-console-settings",
+          "resources": [
+            {
+              "name": "Free Discovery for maintenance alert readiness",
+              "description": "Review an approved sanitized pool/project inventory and authorized alert owners. Check available maintenance evidence and test notification routing with a synthetic or approved sample, without initiating maintenance or altering production; lack of events is not proof of coverage. Agree escalation, maintenance windows and recovery evidence. No uptime guarantee; paid implementation separate.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -479,6 +493,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "netapp-unified-maintenance-readiness",
+          "title": "Confira alertas de manutenção programada do NetApp Volumes",
+          "intro": "Em 23 de novembro de 2026, o Google anunciou que os e-mails do grupo de manutenção do Google Cloud NetApp Volumes continuam até 31 de dezembro de 2026 inclusive; depois dessa data, Unified Maintenance é a única fonte de avisos de manutenção programada. Abrange Flex Unified, Flex File, Standard, Premium e Extreme, não todos os produtos NetApp nem fim do serviço de storage. Revise eventos no Cloud Hub e registros no Cloud Logging; use Personalized Service Health para incidentes não programados. Unified Maintenance não mostra eventos agendados antes da habilitação da API. https://docs.cloud.google.com/netapp/volumes/docs/release-notes · https://docs.cloud.google.com/netapp/volumes/docs/monitor/maintenance-events · https://docs.cloud.google.com/netapp/volumes/docs/plan-and-prepare/initiate-console-settings",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar os alertas de manutenção",
+              "description": "Revise inventário sanitizado autorizado de pools/projetos e responsáveis pelos alertas. Confira evidências disponíveis e teste o encaminhamento de notificações com amostra fictícia ou autorizada, sem iniciar manutenção nem alterar produção; ausência de eventos não prova cobertura. Combine escalonamento, janelas e evidências de recuperação. Sem garantia de disponibilidade; implementação paga separada.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
         }
       ],
       "steps": [
@@ -723,6 +751,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "netapp-unified-maintenance-readiness",
+          "title": "Revise alertas de mantenimiento programado de NetApp Volumes",
+          "intro": "El 23 de noviembre de 2026 Google anunció que los correos del grupo de mantenimiento de Google Cloud NetApp Volumes continúan hasta el 31 de diciembre de 2026 inclusive; después Unified Maintenance es la única fuente de avisos de mantenimiento programado. Abarca Flex Unified, Flex File, Standard, Premium y Extreme, no todos los productos NetApp ni el fin del servicio de almacenamiento. Revise eventos en Cloud Hub y registros en Cloud Logging; use Personalized Service Health para incidentes no programados. Unified Maintenance no muestra eventos programados antes de habilitar su API. https://docs.cloud.google.com/netapp/volumes/docs/release-notes · https://docs.cloud.google.com/netapp/volumes/docs/monitor/maintenance-events · https://docs.cloud.google.com/netapp/volumes/docs/plan-and-prepare/initiate-console-settings",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar alertas de mantenimiento",
+              "description": "Revise inventario sanitizado autorizado de pools/proyectos y responsables de alertas. Compruebe evidencias disponibles y pruebe el enrutamiento de notificaciones con muestras ficticias o autorizadas sin iniciar mantenimiento ni alterar producción; la ausencia de eventos no prueba cobertura. Acuerde escalamiento, ventanas y evidencias de recuperación. Sin garantía de disponibilidad; implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -967,6 +1009,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "netapp-unified-maintenance-readiness",
+          "title": "Vérifiez les alertes de maintenance planifiée NetApp Volumes",
+          "intro": "Le 23 novembre 2026, Google a annoncé que les courriels du groupe de maintenance Google Cloud NetApp Volumes continuent jusqu’au 31 décembre 2026 inclus ; après cette date Unified Maintenance est la seule source d’avis de maintenance planifiée. Cela concerne Flex Unified, Flex File, Standard, Premium et Extreme, pas tous les produits NetApp ni la fin du service de stockage. Consultez les événements Cloud Hub et les journaux Cloud Logging ; utilisez Personalized Service Health pour les incidents non planifiés. Unified Maintenance n’affiche pas les événements planifiés avant l’activation de son API. https://docs.cloud.google.com/netapp/volumes/docs/release-notes · https://docs.cloud.google.com/netapp/volumes/docs/monitor/maintenance-events · https://docs.cloud.google.com/netapp/volumes/docs/plan-and-prepare/initiate-console-settings",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer les alertes de maintenance",
+              "description": "Examinez un inventaire assaini autorisé des pools/projets et les responsables des alertes. Vérifiez les preuves disponibles et testez l’acheminement des notifications avec des exemples fictifs ou autorisés, sans lancer de maintenance ni modifier la production ; l’absence d’événements ne prouve pas la couverture. Définissez escalade, fenêtres et preuves de reprise. Aucune garantie de disponibilité ; mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1211,6 +1267,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "netapp-unified-maintenance-readiness",
+          "title": "Geplante Wartungswarnungen von NetApp Volumes prüfen",
+          "intro": "Google kündigte am 23. November 2026 an, dass E-Mails der Wartungsgruppe von Google Cloud NetApp Volumes bis einschließlich 31. Dezember 2026 fortgeführt werden; danach ist Unified Maintenance die einzige Quelle für geplante Wartungsmeldungen. Betroffen sind Flex Unified, Flex File, Standard, Premium und Extreme, nicht alle NetApp-Produkte oder das Ende des Speicherdienstes. Prüfen Sie Ereignisse in Cloud Hub und Protokolle in Cloud Logging; nutzen Sie Personalized Service Health für ungeplante Vorfälle. Unified Maintenance zeigt keine Ereignisse an, die vor Aktivierung seiner API geplant wurden. https://docs.cloud.google.com/netapp/volumes/docs/release-notes · https://docs.cloud.google.com/netapp/volumes/docs/monitor/maintenance-events · https://docs.cloud.google.com/netapp/volumes/docs/plan-and-prepare/initiate-console-settings",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur Vorbereitung von Wartungswarnungen",
+              "description": "Prüfen Sie freigegebene bereinigte Pool-/Projektinventare und Alarmverantwortliche. Prüfen Sie verfügbare Nachweise und testen Sie Benachrichtigungswege mit fiktiven oder freigegebenen Beispielen, ohne Wartung zu starten oder Produktion zu ändern; fehlende Ereignisse beweisen keine Abdeckung. Vereinbaren Sie Eskalation, Wartungsfenster und Wiederherstellungsnachweise. Keine Verfügbarkeitsgarantie; kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
         }
       ],
       "steps": [
