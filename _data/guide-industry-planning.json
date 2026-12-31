@@ -81,6 +81,20 @@
           ]
         },
         {
+          "id": "dynamics-nav-business-central-readiness",
+          "title": "Plan Dynamics NAV 2017 migration readiness",
+          "intro": "Microsoft's 2027 lifecycle list gives 11 January 2027 for Dynamics NAV 2017 end of support; the product page displays 12 January 2027, 06:59:59 Pacific Time (PT), for extended support. Use the earlier date for planning, confirm with Microsoft and do not infer a global shutdown time. Microsoft lists an on-premises upgrade path from NAV 2017 v10 through Business Central v14, v25 and v29, including C/AL to AL conversion. v14 is an intermediate upgrade step, not a new production deployment for new customers. Confirm current compatibility matrix and cumulative update (CU) requirements for each hop; not every minor version is compatible. https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 · https://learn.microsoft.com/en-us/lifecycle/products/dynamics-nav-2017?branch=live · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-paths · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-v14-v15-compatibility",
+          "resources": [
+            {
+              "name": "Free Discovery for ERP migration readiness",
+              "description": "Review approved sanitized version and extension inventory, integrations, licensing, financial and operational reconciliation rules, backups/restoration evidence, staged trial with fictional data, rollback and go/no-go owners. A cloud migration is a separate path to assess; do not assume a direct migration, actual customer use or downtime/recovery guarantee. Paid implementation separate.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
+        },
+        {
           "id": "logistics-shift-handoff",
           "title": "Logistics shift handoff: delivery evidence pending",
           "intro": "Fictional planning example. At the 18:00 shift change, shipment L-204 is reported as delivered at 17:40, but the signed proof of delivery has not arrived. Pass the missing evidence to a named owner without marking the shipment as verified.",
@@ -252,6 +266,20 @@
                 "href": "/zion-app-network/app/network-q4-2026-showcase-pt.html#secops-labs-continuity",
                 "label": "Revisar guia separado de continuidade SecOps Labs"
               }
+            }
+          ]
+        },
+        {
+          "id": "dynamics-nav-business-central-readiness",
+          "title": "Planeje a prontidão da migração Dynamics NAV 2017",
+          "intro": "A lista Microsoft de ciclo de vida 2027 aponta 11 de janeiro de 2027 para fim de suporte Dynamics NAV 2017; a página do produto mostra 12 de janeiro de 2027, 06:59:59 Pacific Time (PT), para fim do suporte estendido. Use a data anterior para planejar, confirme com Microsoft e não infira horário global de desligamento. A Microsoft lista o caminho de atualização on-premises NAV 2017 v10 por Business Central v14, v25 e v29, incluindo conversão C/AL para AL. v14 é etapa intermediária de atualização, não novo ambiente de produção para novos clientes. Confirme matriz de compatibilidade e atualizações cumulativas (CU) para cada etapa; nem toda versão minor é compatível. https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 · https://learn.microsoft.com/en-us/lifecycle/products/dynamics-nav-2017?branch=live · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-paths · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-v14-v15-compatibility",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão de migração ERP",
+              "description": "Revise inventário sanitizado autorizado de versões e extensões, integrações, licenciamento, regras de reconciliação financeira/operacional, evidências de backup/restauração, piloto em ambiente isolado com dados fictícios, rollback e responsáveis por decisão. Migração cloud é caminho distinto a avaliar; sem presumir migração direta, uso do cliente ou garantir disponibilidade/recuperação. Implementação paga separada.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
         },
@@ -431,6 +459,20 @@
           ]
         },
         {
+          "id": "dynamics-nav-business-central-readiness",
+          "title": "Planifique la preparación de migración Dynamics NAV 2017",
+          "intro": "La lista Microsoft de ciclo de vida 2027 indica 11 de enero de 2027 para el fin de soporte de Dynamics NAV 2017; la página del producto muestra 12 de enero de 2027, 06:59:59 Pacific Time (PT), para el fin del soporte extendido. Utilice la fecha anterior para planificar, confirme con Microsoft y no infiera una hora global de apagado. Microsoft indica una ruta on-premises desde NAV 2017 v10 pasando por Business Central v14, v25 y v29, incluida conversión C/AL a AL. v14 es un paso intermedio de actualización, no nueva producción para nuevos clientes. Confirme matriz de compatibilidad y actualizaciones acumulativas (CU) por paso; no todas las versiones menores son compatibles. https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 · https://learn.microsoft.com/en-us/lifecycle/products/dynamics-nav-2017?branch=live · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-paths · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-v14-v15-compatibility",
+          "resources": [
+            {
+              "name": "Discovery gratuito de preparación de migración ERP",
+              "description": "Revise inventario saneado autorizado de versiones y extensiones, integraciones, licencias, reglas de conciliación financiera/operativa, evidencia de copia/restauración, prueba aislada con datos ficticios, rollback y responsables de decisión. Migración cloud es una ruta distinta que evaluar; no presuma migración directa, uso del cliente ni garantice disponibilidad/recuperación. Implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
+        },
+        {
           "id": "logistics-shift-handoff",
           "title": "Relevo de turno en logística: comprobante de entrega pendiente",
           "intro": "Ejemplo ficticio de planificación. En el cambio de turno de las 18:00, el envío L-204 figura como entregado a las 17:40, pero aún no ha llegado el comprobante firmado. Asigne la evidencia pendiente a un responsable sin marcar la entrega como verificada.",
@@ -606,6 +648,20 @@
           ]
         },
         {
+          "id": "dynamics-nav-business-central-readiness",
+          "title": "Préparez la migration Dynamics NAV 2017",
+          "intro": "La liste Microsoft du cycle de vie 2027 indique le 11 janvier 2027 pour la fin du support Dynamics NAV 2017 ; la page produit affiche le 12 janvier 2027, 06:59:59 Pacific Time (PT), pour la fin du support étendu. Retenez la date antérieure pour planifier, confirmez auprès de Microsoft et n'en déduisez pas une heure mondiale d’arrêt. Microsoft indique un chemin de mise à niveau on-premises depuis NAV 2017 v10 via Business Central v14, v25 et v29 avec conversion C/AL vers AL. v14 est une étape intermédiaire, pas une nouvelle production pour de nouveaux clients. Vérifiez la matrice de compatibilité et les mises à jour cumulatives (CU) à chaque étape ; toutes les versions mineures ne sont pas compatibles. https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 · https://learn.microsoft.com/en-us/lifecycle/products/dynamics-nav-2017?branch=live · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-paths · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-v14-v15-compatibility",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer une migration ERP",
+              "description": "Examinez l’inventaire assaini autorisé des versions/extensions, intégrations, licences, règles de rapprochement financier/opérationnel, preuves sauvegarde/restauration, essai isolé avec données fictives, rollback et responsables de décision. La migration cloud est une voie distincte à évaluer ; aucune migration directe, utilisation client ou disponibilité/reprise garantie. Mise en œuvre payante séparée.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
+        },
+        {
           "id": "logistics-shift-handoff",
           "title": "Relève en logistique : preuve de livraison en attente",
           "intro": "Exemple fictif de planification. À la relève de 18 h, l’envoi L-204 est signalé comme livré à 17 h 40, mais la preuve de livraison signée n’est pas encore arrivée. Confiez ce suivi à un responsable désigné sans marquer la livraison comme vérifiée.",
@@ -777,6 +833,20 @@
                 "href": "/zion-app-network/app/network-q4-2026-showcase-de.html#secops-labs-continuity",
                 "label": "Separaten SecOps Labs-Kontinuitätsleitfaden lesen"
               }
+            }
+          ]
+        },
+        {
+          "id": "dynamics-nav-business-central-readiness",
+          "title": "Migration von Dynamics NAV 2017 vorbereiten",
+          "intro": "Microsofts Lebenszyklusliste 2027 nennt den 11. Januar 2027 als Supportende für Dynamics NAV 2017; die Produktseite zeigt den 12. Januar 2027, 06:59:59 Pacific Time (PT), als Ende des erweiterten Supports an. Für die Planung das frühere Datum verwenden, bei Microsoft bestätigen und keinen weltweiten Abschaltzeitpunkt daraus ableiten. Microsoft nennt einen On-Premises-Upgradepfad von NAV 2017 v10 über Business Central v14, v25 und v29 mit Konvertierung von C/AL zu AL. v14 dient als Zwischenschritt, nicht als neue Produktionsumgebung für Neukunden. Kompatibilitätsmatrix und kumulative Updates (CU) je Schritt prüfen; nicht jede Minor-Version ist kompatibel. https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027 · https://learn.microsoft.com/en-us/lifecycle/products/dynamics-nav-2017?branch=live · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-paths · https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-v14-v15-compatibility",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur ERP-Migrationsvorbereitung",
+              "description": "Freigegebenes bereinigtes Inventar von Versionen/Erweiterungen, Integrationen, Lizenzen, Regeln für Finanz-/Betriebsabgleich, Nachweise zu Backup/Wiederherstellung, isolierten Test mit fiktiven Daten, Rollback und Entscheidungsverantwortliche prüfen. Cloud-Migration ist ein separat zu prüfender Pfad; keine direkte Migration, Kundennutzung oder Verfügbarkeit/Wiederherstellung unterstellt. Kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
             }
           ]
         },
