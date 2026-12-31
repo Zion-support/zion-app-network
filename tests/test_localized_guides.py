@@ -10209,6 +10209,32 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_ibm_cloud_elasticsearch_gen1_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        prior = ('incident-evidence', 'controlled-change', 'on-call-planning', 'source-history',
+                 'oci-opensearch-continuity', 'opensearch-dls-patch-readiness',
+                 'gemini-request-id-readiness', 'lakewatch-explorations-continuity', 'azure-pipelines-hosted-image-readiness')
+        anchor = 'ibm-cloud-elasticsearch-gen1-readiness'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="' + anchor + '"'), 1)
+                self.assertEqual(html.count('href="#' + anchor + '"'), 1)
+                self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
+                section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                for term in ('2027-02-11', 'Gen1', 'Gen2', 'v9.1', 'v8.19', 'Enterprise', 'Platinum', 'Terraform', '1.79.2', 'GREEN', '2 GB', '85%', 'READ-ONLY', 'cloud-databases-versioning-policy', 'databases-for-elasticsearch-upgrading', 'cloud-databases-gen2-versioning-policy'):
+                    self.assertIn(term, section)
+                for tag in ('form', 'input', 'button', 'iframe', 'script'):
+                    self.assertNotIn('<' + tag, section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                for existing in prior:
+                    self.assertEqual(html.count('id="' + existing + '"'), 1)
+                    self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
     def test_azure_pipelines_hosted_image_readiness_uses_local_free_discovery(self):
         model = next(g for g in self.models if g['id'] == 'reliability-sre')
         dates = {
