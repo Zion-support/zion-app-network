@@ -10145,7 +10145,6 @@ class LocalizedGuideTests(unittest.TestCase):
         for locale, lang in (("en", "en"), ("pt", "pt-BR"), ("es", "es"), ("fr", "fr"), ("de", "de")):
             with self.subTest(locale=locale):
                 suffix = "" if locale == "en" else "-" + locale
-                pilot_suffix = "-pt-br" if locale == "pt" else suffix
                 filename = f"app-network-ai-customer-support-2026{suffix}.html"
                 source = (ROOT / filename).read_text(encoding="utf-8")
                 page = Page(source)
@@ -10163,10 +10162,12 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(section.find("a"), [
                     {"href": notice, "hreflang": "en"},
                     {"href": api, "hreflang": "en"},
-                    {"href": f"/{locale}/discovery/#dq", "hreflang": lang},
-                    {"href": f"app-to-pilot-paths-2026{pilot_suffix}.html#pilot-acceptance-example",
-                     "hreflang": lang},
+                    {"href": f"/{locale}/discovery/", "hreflang": lang},
                 ])
+                self.assertEqual(sum(link.get("href", "").endswith("#pilot-acceptance-example")
+                                     for link in page.find("a")), 1)
+                self.assertEqual(sum(link.get("href", "").endswith("/discovery/#dq")
+                                     for link in page.find("a")), 1)
                 self.assertEqual(section.find("form") + section.find("input") + section.find("button")
                                  + section.find("script"), [])
 
