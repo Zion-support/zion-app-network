@@ -63,6 +63,24 @@
           ]
         },
         {
+          "id": "secops-ingestion-continuity",
+          "title": "Plan Google SecOps ingestion continuity",
+          "intro": "Google's deprecation list updated 30 December 2026 distinguishes Labs experiments ending after 11 January 2027 from two separate ingestion changes. Forwarder EOL is 1 January 2027 (no further patches, including security); ingestion from Forwarder is blocked 1 April 2027. Google recommends Bindplane OpenTelemetry (OTel) collector. The v1 connectors GOOGLE_CLOUD_STORAGE, AMAZON_S3, AMAZON_SQS and AZURE_BLOBSTORE stop returning data 15 March 2027; v2 uses Storage Transfer Service (STS). The revised list says automatic waves began 10 April 2026 and v1 support ceased 1 November 2026. Confirm actual migration, including potentially required IP allowlist and service account permission updates; not a whole-platform shutdown. https://docs.cloud.google.com/chronicle/docs/deprecations",
+          "resources": [
+            {
+              "name": "Free Discovery for SecOps ingestion readiness",
+              "description": "Review authorized sanitized collector/feed inventory, owners, dependency and parser compatibility, least-privilege access, volumes/latency/gaps/duplicates, replay and detection evidence in isolated fictional samples. Agree migration windows and supported fallback, not reliance on an expired source. No live calls, tenant access, real logs or production changes; no continuity guarantee. Paid implementation separate.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery",
+              "relatedLink": {
+                "href": "/zion-app-network/app/network-q4-2026-showcase.html#secops-labs-continuity",
+                "label": "Review the separate SecOps Labs continuity guide"
+              }
+            }
+          ]
+        },
+        {
           "id": "logistics-shift-handoff",
           "title": "Logistics shift handoff: delivery evidence pending",
           "intro": "Fictional planning example. At the 18:00 shift change, shipment L-204 is reported as delivered at 17:40, but the signed proof of delivery has not arrived. Pass the missing evidence to a named owner without marking the shipment as verified.",
@@ -216,6 +234,24 @@
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "secops-ingestion-continuity",
+          "title": "Planeje a continuidade da ingestão Google SecOps",
+          "intro": "A lista de descontinuações do Google atualizada em 30 de dezembro de 2026 distingue experimentos Labs encerrados após 11 de janeiro de 2027 de duas mudanças de ingestão. Forwarder chega ao EOL em 1 de janeiro de 2027 (sem novos patches, inclusive segurança); ingestão via Forwarder bloqueada em 1 de abril de 2027. Google recomenda o coletor Bindplane OpenTelemetry (OTel). Conectores v1 GOOGLE_CLOUD_STORAGE, AMAZON_S3, AMAZON_SQS e AZURE_BLOBSTORE deixam de retornar dados em 15 de março de 2027; v2 usa Storage Transfer Service (STS). A lista revisada informa ondas automáticas desde 10 de abril de 2026 e suporte v1 encerrado em 1 de novembro de 2026. Confirme a migração real, inclusive eventuais ajustes de allowlist IP e permissões de conta de serviço; não é fim da plataforma. https://docs.cloud.google.com/chronicle/docs/deprecations",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão da ingestão SecOps",
+              "description": "Revise inventário sanitizado autorizado de coletores/feeds, responsáveis, compatibilidade de dependências/parsers, acesso mínimo, volume/latência/lacunas/duplicatas, evidências de replay e detecção em amostras fictícias isoladas. Combine janela e fallback suportado, sem depender de fonte descontinuada. Sem chamadas reais, acesso a tenant, logs reais ou mudança em produção; sem garantia de continuidade. Implementação paga separada.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito",
+              "relatedLink": {
+                "href": "/zion-app-network/app/network-q4-2026-showcase-pt.html#secops-labs-continuity",
+                "label": "Revisar guia separado de continuidade SecOps Labs"
+              }
             }
           ]
         },
@@ -377,6 +413,24 @@
           ]
         },
         {
+          "id": "secops-ingestion-continuity",
+          "title": "Planifique la continuidad de ingesta Google SecOps",
+          "intro": "La lista de bajas de Google actualizada el 30 de diciembre de 2026 distingue los experimentos Labs que terminan después del 11 de enero de 2027 de dos cambios de ingesta. Forwarder alcanza EOL el 1 de enero de 2027 (sin más parches, incluso de seguridad); se bloquea su ingesta el 1 de abril de 2027. Google recomienda el colector Bindplane OpenTelemetry (OTel). Los conectores v1 GOOGLE_CLOUD_STORAGE, AMAZON_S3, AMAZON_SQS y AZURE_BLOBSTORE dejan de devolver datos el 15 de marzo de 2027; v2 utiliza Storage Transfer Service (STS). La lista revisada indica oleadas automáticas desde el 10 de abril de 2026 y soporte v1 finalizado el 1 de noviembre de 2026. Confirme la migración real, incluida posible actualización de allowlist IP y permisos de cuenta de servicio; no es el cierre de la plataforma. https://docs.cloud.google.com/chronicle/docs/deprecations",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar la ingesta SecOps",
+              "description": "Revise inventario saneado autorizado de colectores/feeds, responsables, dependencias/parsers, acceso mínimo, volumen/latencia/brechas/duplicados, evidencias de replay y detección con muestras ficticias aisladas. Acuerde ventana y alternativa con soporte, no depender de fuente retirada. Sin llamadas reales, acceso a tenant, registros reales ni cambios en producción; sin garantía de continuidad. Implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea",
+              "relatedLink": {
+                "href": "/zion-app-network/app/network-q4-2026-showcase-es.html#secops-labs-continuity",
+                "label": "Revisar la guía separada de continuidad SecOps Labs"
+              }
+            }
+          ]
+        },
+        {
           "id": "logistics-shift-handoff",
           "title": "Relevo de turno en logística: comprobante de entrega pendiente",
           "intro": "Ejemplo ficticio de planificación. En el cambio de turno de las 18:00, el envío L-204 figura como entregado a las 17:40, pero aún no ha llegado el comprobante firmado. Asigne la evidencia pendiente a un responsable sin marcar la entrega como verificada.",
@@ -534,6 +588,24 @@
           ]
         },
         {
+          "id": "secops-ingestion-continuity",
+          "title": "Planifiez la continuité d’ingestion Google SecOps",
+          "intro": "La liste des retraits Google mise à jour le 30 décembre 2026 distingue les expériences Labs arrêtées après le 11 janvier 2027 de deux changements d’ingestion. Forwarder atteint son EOL le 1 janvier 2027 (plus de correctifs, y compris sécurité) ; son ingestion est bloquée le 1 avril 2027. Google recommande le collecteur Bindplane OpenTelemetry (OTel). Les connecteurs v1 GOOGLE_CLOUD_STORAGE, AMAZON_S3, AMAZON_SQS et AZURE_BLOBSTORE cessent de retourner des données le 15 mars 2027 ; v2 utilise Storage Transfer Service (STS). La liste révisée indique des vagues automatiques depuis le 10 avril 2026 et la fin du support v1 le 1 novembre 2026. Confirmez la migration effective, y compris d’éventuelles mises à jour des listes IP autorisées et des permissions de compte de service ; pas un arrêt global. https://docs.cloud.google.com/chronicle/docs/deprecations",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer l’ingestion SecOps",
+              "description": "Examinez l’inventaire assaini autorisé des collecteurs/feeds, responsables, dépendances/parseurs, accès minimal, volumes/latence/lacunes/doublons, preuves de rejeu et détection avec des exemples fictifs isolés. Convenez d’une fenêtre et d’un repli pris en charge, sans dépendre d’une source retirée. Aucun appel réel, accès tenant, journal réel ou modification de production ; aucune garantie de continuité. Mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne",
+              "relatedLink": {
+                "href": "/zion-app-network/app/network-q4-2026-showcase-fr.html#secops-labs-continuity",
+                "label": "Consulter le guide distinct de continuité SecOps Labs"
+              }
+            }
+          ]
+        },
+        {
           "id": "logistics-shift-handoff",
           "title": "Relève en logistique : preuve de livraison en attente",
           "intro": "Exemple fictif de planification. À la relève de 18 h, l’envoi L-204 est signalé comme livré à 17 h 40, mais la preuve de livraison signée n’est pas encore arrivée. Confiez ce suivi à un responsable désigné sans marquer la livraison comme vérifiée.",
@@ -687,6 +759,24 @@
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "secops-ingestion-continuity",
+          "title": "Google SecOps-Datenerfassung absichern",
+          "intro": "Googles am 30. Dezember 2026 aktualisierte Abkündigungsliste unterscheidet die nach dem 11. Januar 2027 endenden Labs-Experimente von zwei Änderungen der Datenerfassung. Forwarder erreicht EOL am 1. Januar 2027 (keine weiteren Patches, auch Sicherheit); Datenerfassung über Forwarder ist ab 1. April 2027 gesperrt. Google empfiehlt den Bindplane OpenTelemetry (OTel)-Collector. Die v1-Konnektoren GOOGLE_CLOUD_STORAGE, AMAZON_S3, AMAZON_SQS und AZURE_BLOBSTORE liefern ab 15. März 2027 keine Daten; v2 nutzt Storage Transfer Service (STS). Die überarbeitete Liste nennt automatische Wellen ab 10. April 2026 und Ende des v1-Supports am 1. November 2026. Tatsächliche Migration sowie ggf. IP-Allowlist und Dienstkontoberechtigungen prüfen; kein allgemeines Plattformende. https://docs.cloud.google.com/chronicle/docs/deprecations",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur SecOps-Datenerfassung",
+              "description": "Freigegebenes bereinigtes Collector-/Feed-Inventar, Zuständigkeiten, Abhängigkeiten/Parser, minimale Rechte, Menge/Latenz/Lücken/Duplikate, Replay- und Erkennungsnachweise mit isolierten fiktiven Daten prüfen. Wartungsfenster und unterstützte Ausweichoption vereinbaren, nicht auf eingestellte Quellen verlassen. Keine Live-Aufrufe, Tenant-Zugriffe, echten Logs oder Produktionsänderungen; keine Kontinuitätsgarantie. Kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten",
+              "relatedLink": {
+                "href": "/zion-app-network/app/network-q4-2026-showcase-de.html#secops-labs-continuity",
+                "label": "Separaten SecOps Labs-Kontinuitätsleitfaden lesen"
+              }
             }
           ]
         },
