@@ -1,8 +1,8 @@
 # APPS INDEX — Batch 98: Financial Services & Insurance AI (Oct 6, 2026)
 
-Seven free, open-source AI micro-apps for financial services, insurance and SMB finance teams. All live at ziontechgroup.com and interlinked in the Zion AI App Network.
+Historical Batch 98 index of seven AI micro-app projects for financial services, insurance and SMB finance teams. The listed destinations are historical references; current availability and interlinks are not verified.
 
-| App | Live | Repo |
+| App | Historical URL | Repo |
 |---|---|---|
 | Policy Comparison AI | https://ziontechgroup.com/policy-comparison-ai/ | https://github.com/Zion-support/policy-comparison-ai |
 | AR Collections Copilot | https://ziontechgroup.com/ar-collections-copilot/ | https://github.com/Zion-support/ar-collections-copilot |
@@ -12,9 +12,9 @@ Seven free, open-source AI micro-apps for financial services, insurance and SMB 
 | Fraud Transaction Monitor | https://ziontechgroup.com/fraud-transaction-monitor/ | https://github.com/Zion-support/fraud-transaction-monitor |
 | AML Screening AI | https://ziontechgroup.com/aml-screening-ai/ | https://github.com/Zion-support/aml-screening-ai |
 
-- Showcase: https://ziontechgroup.com/apps/october-2026-batch98.html
-- Spotlight: https://ziontechgroup.com/apps/spotlight-2026-10-06-finserv.html
+- Historical showcase URL (current availability unverified): https://ziontechgroup.com/apps/october-2026-batch98.html
+- Historical spotlight URL (current availability unverified): https://ziontechgroup.com/apps/spotlight-2026-10-06-finserv.html
 - Interlinks: INTERLINKS-batch98-finserv.md
-- Free AI Discovery (always online, always free; results emailed instantly to client + commercial@ziontechgroup.com): https://ziontechgroup.com/discovery/
+- Free AI Discovery (online questionnaire and on-screen recommendations; request an email copy for yourself and commercial@ziontechgroup.com; provider acceptance does not confirm inbox delivery): https://ziontechgroup.com/discovery/
 
 Related batches: 96 (Real Estate AI), 97 (Education AI), 76 (Sales & Revenue), 94 (Legal/Compliance), 73 (Infrastructure & Continuity).
