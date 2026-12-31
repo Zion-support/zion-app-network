@@ -9784,12 +9784,14 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#main")).to_be_focused()
                     toc = page.locator(".guide-contents a")
-                    expect(toc).to_have_count(5)
+                    expect(toc).to_have_count(7)
                     for index, fragment in enumerate(
                         ("define-request", "prepare-quote", "rescheduled-installation",
-                         "review-handoff", "practice")
+                         "review-handoff", "gdc-air-gapped-readiness",
+                         "azure-arc-agent-certificate-readiness", "practice")
                     ):
                         expect(toc.nth(index)).to_have_attribute("href", "#" + fragment)
+                        expect(page.locator("#" + fragment)).to_have_count(1)
                         page.keyboard.press("Tab")
                         expect(toc.nth(index)).to_be_focused()
                     page.keyboard.press("Enter")
