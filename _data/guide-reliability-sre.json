@@ -302,6 +302,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "lakewatch-explorations-continuity",
+          "title": "Prepare Lakewatch investigation and alert continuity",
+          "intro": "Microsoft announced Lakewatch Explorations on 11 December 2026. Lakewatch is Beta; the former query page retires on 1 January 2027, not Azure Databricks as a whole. Migrate desired saved queries before that date. Migration creates a draft to run and save; query history, permissions, favorites and prior results do not transfer. Revalidate warehouse and Unity Catalog access. Shared definitions run with recipient permissions; saved-result permalinks are different, and Dynamic mode can reveal rows hidden by initial filters. From 10 December 2026, Jira, ServiceNow, Tines and webhook alert/system error exports use workspace-region serverless outbound IP addresses; verify actual region and approved destination allowlists. The original query stays unchanged; Explorations run one read-only SQL statement. Workspace admins control Beta access. https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/explorations/ · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/alerts/alert-destinations/",
+          "resources": [
+            {
+              "name": "Free Lakewatch continuity Discovery",
+              "description": "Review sanitized query inventory, owners, authorized access, retention/sharing rules, regional egress and synthetic alert delivery/reconciliation, with fictional offline data and an approved change and recovery plan. No live tenant, personal data, credentials, real query or firewall change; no guarantee of delivery, access or savings. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -563,6 +577,20 @@
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "lakewatch-explorations-continuity",
+          "title": "Prepare a continuidade das investigações e alertas Lakewatch",
+          "intro": "A Microsoft anunciou Lakewatch Explorations em 11 de dezembro de 2026. Lakewatch está em Beta; a antiga página de consultas será retirada em 1º de janeiro de 2027, não todo o Azure Databricks. Migre as consultas salvas desejadas antes dessa data. A migração cria um rascunho a executar e salvar; histórico, permissões, favoritos e resultados anteriores não são transferidos. Revalide acesso ao warehouse e Unity Catalog. Definições compartilhadas são executadas com permissões do destinatário; permalinks de resultados salvos são diferentes, e o modo Dynamic pode revelar linhas ocultas por filtros iniciais. Desde 10 de dezembro de 2026, exportações de alertas/erros de sistema para Jira, ServiceNow, Tines e webhook usam IPs de saída serverless da região do workspace; valide a região real e as allowlists autorizadas. A consulta original permanece intacta; Explorations executam uma instrução SQL de somente leitura. Administradores do workspace controlam o acesso Beta. https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/explorations/ · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/alerts/alert-destinations/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Lakewatch",
+              "description": "Revise inventário sanitizado de consultas, responsáveis, acessos autorizados, retenção e compartilhamento, saída regional e entrega/reconciliação de alertas sintéticos, com dados fictícios offline e plano aprovado de mudança e recuperação. Sem tenant real, dados pessoais, credenciais, consulta real ou mudança de firewall; sem garantia de entrega, acesso ou economia. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
             }
           ]
         }
@@ -828,6 +856,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "lakewatch-explorations-continuity",
+          "title": "Prepara la continuidad de investigaciones y alertas Lakewatch",
+          "intro": "Microsoft anunció Lakewatch Explorations el 11 de diciembre de 2026. Lakewatch está en Beta; la página de consultas anterior se retira el 1 de enero de 2027, no todo Azure Databricks. Migra las consultas guardadas que quieras conservar antes de esa fecha. La migración crea un borrador para ejecutar y guardar; historial, permisos, favoritos y resultados anteriores no se transfieren. Revalida el acceso al warehouse y Unity Catalog. Las definiciones compartidas se ejecutan con permisos del destinatario; los permalinks de resultados guardados son distintos y el modo Dynamic puede revelar filas ocultas por filtros iniciales. Desde el 10 de diciembre de 2026, las exportaciones de alertas/errores de sistema a Jira, ServiceNow, Tines y webhook utilizan las IP de salida serverless de la región del workspace; verifica la región real y las allowlists autorizadas. La consulta original queda intacta; Explorations ejecuta una instrucción SQL de solo lectura. Los administradores del workspace controlan el acceso Beta. https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/explorations/ · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/alerts/alert-destinations/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad Lakewatch",
+              "description": "Revisa inventario saneado de consultas, responsables, acceso autorizado, retención y reglas para compartir, salida regional y entrega/reconciliación de alertas sintéticas, con datos ficticios offline y un plan aprobado de cambio y recuperación. Sin tenant real, datos personales, credenciales, consultas reales ni cambios de firewall; sin garantías de entrega, acceso o ahorro. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -1091,6 +1133,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "lakewatch-explorations-continuity",
+          "title": "Préparer la continuité des investigations et alertes Lakewatch",
+          "intro": "Microsoft a annoncé Lakewatch Explorations le 11 décembre 2026. Lakewatch est en Beta ; l’ancienne page de requêtes est retirée le 1er janvier 2027, et non l’ensemble d’Azure Databricks. Migrez les requêtes enregistrées à conserver avant cette date. La migration produit un brouillon à exécuter et enregistrer ; historique, autorisations, favoris et anciens résultats ne sont pas transférés. Revalidez l’accès au warehouse et à Unity Catalog. Les définitions partagées s’exécutent avec les droits du destinataire ; les permalinks de résultats enregistrés sont différents, et le mode Dynamic peut révéler des lignes masquées par les filtres initiaux. Depuis le 10 décembre 2026, les exports d’alertes et d’erreurs système vers Jira, ServiceNow, Tines et webhook utilisent les adresses IP sortantes serverless de la région du workspace ; vérifiez la région réelle et les listes d’autorisation approuvées. La requête originale reste inchangée ; Explorations exécute une instruction SQL en lecture seule. Les administrateurs du workspace contrôlent l'accès Beta. https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/explorations/ · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/alerts/alert-destinations/",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Lakewatch",
+              "description": "Examiner un inventaire assaini des requêtes, les responsables, les accès autorisés, les règles de conservation/partage, la sortie régionale et la remise/réconciliation d’alertes synthétiques, avec données fictives hors ligne et plan de changement/reprise approuvé. Aucun tenant réel, donnée personnelle, identifiant secret, requête réelle ou changement de pare-feu ; aucune garantie de livraison, d’accès ou d’économie. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1352,6 +1408,20 @@
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "lakewatch-explorations-continuity",
+          "title": "Kontinuität von Lakewatch-Untersuchungen und Alarmen vorbereiten",
+          "intro": "Microsoft stellte Lakewatch Explorations am 11. Dezember 2026 vor. Lakewatch ist in Beta; die bisherige Abfrageseite wird am 1. Januar 2027 eingestellt, nicht ganz Azure Databricks. Benötigte gespeicherte Abfragen vor diesem Datum migrieren. Bei der Migration entsteht ein Entwurf, der ausgeführt und gespeichert werden muss; Verlauf, Berechtigungen, Favoriten und frühere Ergebnisse werden nicht übernommen. Zugriff auf Warehouse und Unity Catalog erneut prüfen. Geteilte Definitionen laufen mit den Rechten des Empfängers; Permalinks gespeicherter Ergebnisse sind anders, und der Modus Dynamic kann durch anfängliche Filter verborgene Zeilen offenlegen. Seit 10. Dezember 2026 nutzen Alarm-/Systemfehlerexporte an Jira, ServiceNow, Tines und webhook die ausgehenden serverless IP-Adressen der Workspace-Region; tatsächliche Region und genehmigte Allowlists prüfen. Die ursprüngliche Abfrage bleibt unverändert; Explorations führt eine schreibgeschützte SQL-Anweisung aus. Workspace-Administratoren steuern den Beta-Zugriff. https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/explorations/ · https://learn.microsoft.com/en-us/azure/databricks/lakewatch/alerts/alert-destinations/",
+          "resources": [
+            {
+              "name": "Kostenlose Lakewatch-Kontinuitäts-Discovery",
+              "description": "Bereinigtes Abfrageinventar, Zuständigkeiten, autorisierte Zugriffe, Aufbewahrungs-/Freigaberegeln, regionale ausgehende Verbindungen und synthetische Alarmzustellung/-abstimmung mit fiktiven Offline-Daten und genehmigtem Änderungs-/Wiederherstellungsplan prüfen. Kein echter Tenant, keine personenbezogenen Daten, Zugangsdaten, echte Abfrage oder Firewall-Änderung; keine Garantie für Zustellung, Zugriff oder Einsparungen. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
             }
           ]
         }
