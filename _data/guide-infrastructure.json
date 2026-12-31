@@ -160,6 +160,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "gke-node-patch-readiness",
+          "title": "Prepare GKE node security patch readiness",
+          "intro": "Google's 23 December 2026 bulletin GCP-2026-102 (CVE-2026-145930, High) covers GKE Standard Container-Optimized OS (COS) nodes and Autopilot on x86_64 and Arm64; Standard Ubuntu nodes are in scope only when the TLS kernel module is loaded. GKE Sandbox workloads, Windows Server nodes and control planes are not affected by this specific issue. The bulletin lists minimum fixed COS versions by minor release: 1.32.13-gke.3586000; 1.33.13-gke.2870000; 1.34.13-gke.1521000; 1.35.12-gke.1152000; 1.36.8-gke.1202000; 1.37.4-gke.1236000. Ubuntu image fixes were still in progress in that bulletin. Confirm current guidance and regional availability before planning an upgrade. https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-102",
+          "resources": [
+            {
+              "name": "Free Discovery for GKE patch readiness",
+              "description": "Review a sanitized and authorized node OS/version/channel inventory, dependencies, PodDisruptionBudget, spare capacity and maintenance windows. Plan owner-approved staging, post-upgrade health evidence and secure recovery options; consider GKE Sandbox compatibility when applicable. No live inspection, exploit testing or production changes; no assumed exposure or uptime guarantee. Paid implementation separate.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -334,6 +348,20 @@
             {
               "name": "Discovery gratuito para preparação de governança de imagens",
               "description": "Revise inventário sanitizado de contas/regiões e imagens, critérios de proprietário para AMIs sem registro, dependências do AWS Marketplace e serviços gerenciados, testes de restauração AWS Backup (inclusive cofres logicamente isolados quando aplicável), responsáveis por exceções e rollback. Valide em ambiente isolado antes de uma mudança autorizada; sem credenciais, ativação de políticas ou garantias de segurança. Implementação paga separada.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "gke-node-patch-readiness",
+          "title": "Prepare a atualização de segurança dos nós GKE",
+          "intro": "O boletim GCP-2026-102 do Google de 23 de dezembro de 2026 (CVE-2026-145930, gravidade alta) abrange nós GKE Standard Container-Optimized OS (COS) e Autopilot em x86_64 e Arm64; nós Standard Ubuntu entram no escopo apenas quando o módulo TLS do kernel está carregado. Workloads GKE Sandbox, nós Windows Server e planos de controle não são afetados por este problema específico. O boletim lista versões COS mínimas corrigidas por versão minor: 1.32.13-gke.3586000; 1.33.13-gke.2870000; 1.34.13-gke.1521000; 1.35.12-gke.1152000; 1.36.8-gke.1202000; 1.37.4-gke.1236000. As correções de imagens Ubuntu ainda estavam em andamento nesse boletim. Confirme orientação atual e disponibilidade regional antes de planejar a atualização. https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-102",
+          "resources": [
+            {
+              "name": "Discovery gratuito para prontidão de patch GKE",
+              "description": "Revise inventário sanitizado e autorizado de OS/versão/canal dos nós, dependências, PodDisruptionBudget, capacidade reserva e janelas de manutenção. Planeje homologação aprovada pelos responsáveis, evidência de saúde pós-atualização e recuperação em versões seguras; avalie compatibilidade GKE Sandbox quando aplicável. Sem inspeção real, testes de exploração ou alterações de produção; sem presumir exposição ou garantir disponibilidade. Implementação paga separada.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -518,6 +546,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "gke-node-patch-readiness",
+          "title": "Prepare la actualización de seguridad de nodos GKE",
+          "intro": "El boletín de Google del 23 de diciembre de 2026 GCP-2026-102 (CVE-2026-145930, gravedad alta) cubre nodos GKE Standard Container-Optimized OS (COS) y Autopilot en x86_64 y Arm64; los nodos Standard Ubuntu solo cuando el módulo TLS del kernel está cargado. Las cargas GKE Sandbox, nodos Windows Server y planos de control no están afectados por este problema concreto. El boletín lista versiones COS corregidas mínimas por versión menor: 1.32.13-gke.3586000; 1.33.13-gke.2870000; 1.34.13-gke.1521000; 1.35.12-gke.1152000; 1.36.8-gke.1202000; 1.37.4-gke.1236000. Las correcciones de imágenes Ubuntu aún estaban en curso en ese boletín. Confirme las indicaciones actuales y disponibilidad regional antes de planificar la actualización. https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-102",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar el parche GKE",
+              "description": "Revise inventario saneado y autorizado de OS/versión/canal de nodos, dependencias, PodDisruptionBudget, capacidad de reserva y ventanas de mantenimiento. Planifique pruebas aprobadas por responsables, evidencia de salud posterior y recuperación segura; valore compatibilidad GKE Sandbox cuando corresponda. Sin inspección real, pruebas de explotación o cambios en producción; sin presumir exposición ni garantizar disponibilidad. Implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -697,6 +739,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "gke-node-patch-readiness",
+          "title": "Préparez la mise à jour de sécurité des nœuds GKE",
+          "intro": "Le bulletin Google du 23 décembre 2026 GCP-2026-102 (CVE-2026-145930, gravité élevée) couvre les nœuds GKE Standard Container-Optimized OS (COS) et Autopilot sur x86_64 et Arm64 ; les nœuds Standard Ubuntu uniquement lorsque le module TLS du noyau est chargé. Les charges GKE Sandbox, nœuds Windows Server et plans de contrôle ne sont pas concernés par ce problème précis. Le bulletin liste les versions COS corrigées minimales par version mineure : 1.32.13-gke.3586000; 1.33.13-gke.2870000; 1.34.13-gke.1521000; 1.35.12-gke.1152000; 1.36.8-gke.1202000; 1.37.4-gke.1236000. Les correctifs d’images Ubuntu étaient encore en préparation dans ce bulletin. Confirmez les recommandations actuelles et la disponibilité régionale avant de planifier la mise à jour. https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-102",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer les correctifs GKE",
+              "description": "Examinez l’inventaire assaini autorisé des OS/versions/canaux des nœuds, les dépendances, PodDisruptionBudget, capacité de réserve et fenêtres de maintenance. Prévoyez des tests approuvés, les preuves de santé après mise à jour et la reprise sécurisée ; évaluez la compatibilité GKE Sandbox si applicable. Aucune inspection réelle, test d’exploitation ou modification de production ; aucune exposition présumée ni garantie de disponibilité. Mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -871,6 +927,20 @@
             {
               "name": "Kostenloses Discovery zur Image-Governance",
               "description": "Prüfen Sie bereinigte Konto-/Regions- und Image-Inventare, Eigentümerkriterien für unmarkierte AMIs, AWS Marketplace- und Managed-Service-Abhängigkeiten, AWS Backup-Wiederherstellungstests (einschließlich logisch isolierter Tresore, soweit anwendbar), Ausnahmeverantwortliche und Rollback. Validieren Sie in einer isolierten Umgebung vor einer freigegebenen Änderung; keine Zugangsdaten, Richtlinienaktivierung oder Sicherheitsgarantien. Kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "gke-node-patch-readiness",
+          "title": "GKE-Knotensicherheitsupdates vorbereiten",
+          "intro": "Googles Meldung vom 23. Dezember 2026 GCP-2026-102 (CVE-2026-145930, hohe Schwere) betrifft GKE Standard Container-Optimized OS (COS)-Knoten und Autopilot auf x86_64 und Arm64; Standard-Ubuntu-Knoten nur bei geladenem TLS-Kernelmodul. GKE Sandbox-Workloads, Windows Server-Knoten und Control Planes sind von diesem konkreten Problem nicht betroffen. Die Meldung nennt je Minor-Version die minimale korrigierte COS-Version: 1.32.13-gke.3586000; 1.33.13-gke.2870000; 1.34.13-gke.1521000; 1.35.12-gke.1152000; 1.36.8-gke.1202000; 1.37.4-gke.1236000. Korrekturen für Ubuntu-Images waren laut Meldung noch in Arbeit. Vor der Upgrade-Planung aktuelle Empfehlungen und regionale Verfügbarkeit prüfen. https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-102",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur GKE-Update-Vorbereitung",
+              "description": "Freigegebenes bereinigtes Inventar der Knoten-OS/Versionen/Kanäle, Abhängigkeiten, PodDisruptionBudget, Reservekapazität und Wartungsfenster prüfen. Genehmigte Tests, Zustandsnachweise nach dem Upgrade und sichere Wiederherstellung planen; GKE Sandbox-Kompatibilität gegebenenfalls prüfen. Keine Live-Prüfung, Exploit-Tests oder Produktionsänderung; keine Kompromittierung unterstellt oder Verfügbarkeit garantiert. Kostenpflichtige Umsetzung separat.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
