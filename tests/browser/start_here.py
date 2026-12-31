@@ -6836,7 +6836,7 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#maintenance-brief h2")).to_be_in_viewport()
                     toc.last.press("Enter")
                     expect(page).to_have_url(guide + "#practice")
-                    expect(page.locator("#practice h2")).to_be_in_viewport()
+                    expect(page.locator("#practice-title")).to_be_in_viewport()
 
                     section = page.locator("#ontap-tools-106-readiness")
                     toc.nth(5).press("Enter")
