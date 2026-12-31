@@ -276,6 +276,20 @@
           ]
         },
         {
+          "id": "opensearch-dls-patch-readiness",
+          "title": "Prepare OpenSearch document access patch readiness",
+          "intro": "AWS bulletin 2026-241-AWS of 30 December 2026 (CVE-2026-156607) concerns Document-Level Security (DLS) in the OpenSearch Security Plugin and Amazon OpenSearch Service. The issue is limited to unauthorized reading, not document modification. Plugin versions from 1.0.0.0 up to but excluding 2.19.8.0 and from 3.0.0.0 up to but excluding 3.10.0.0 are affected; Amazon OpenSearch Service covers supported engine versions before service software release R20260720-P1. AWS recommends plugin 3.10.0.0 or later, or 2.19.8.0 on the 2.19 line, and equivalent fixes in derivatives; managed domains need R20260720-P1 or later. No configuration workaround; until patched AWS recommends limiting read access to DLS-protected indices to users trusted for every document. https://aws.amazon.com/security/security-bulletins/2026-241-aws/",
+          "resources": [
+            {
+              "name": "Free Discovery for OpenSearch security readiness",
+              "description": "Review an authorized sanitized inventory distinguishing plugin/fork, managed engine and service software. Plan owner-approved access restriction if needed, secure target, backup/restore evidence, staging with synthetic permissions and post-update access validation. Do not run exploit tests, inspect real restricted documents or change a live tenant. No compromise, recovery or availability assumption; paid implementation separate.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
+        },
+        {
           "id": "gemini-request-id-readiness",
           "title": "Prepare Gemini support request evidence",
           "intro": "Google's API error guide updated 27 December 2026 describes identifiers for Gemini on Google Cloud Agent Platform generateContent and streamGenerateContent v1/v1beta1. On standard success retain responseId or x-goog-request-id; on streaming success or mid-stream failure retain an earlier chunk's responseId, and on backend error before the first chunk retain the case-insensitive header if present. An early rejection or timeout can return neither. The header does not cover Chat Completions (OpenAI-compatible), Interactions, Gemini Live or batch prediction, and BigQuery request_id is distinct. https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests-for-support",
@@ -518,6 +532,20 @@
             {
               "name": "Discovery gratuito de continuidade OpenSearch",
               "description": "Revise inventário não confidencial autorizado de versões, índices e integrações, evidências de restauração de snapshots, destino compatível, validação de consultas e RAG, critérios de corte e recuperação. A implementação paga tem escopo separado; sem garantia de recuperação ou disponibilidade.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "opensearch-dls-patch-readiness",
+          "title": "Prepare a atualização de segurança de acesso a documentos OpenSearch",
+          "intro": "O boletim AWS 2026-241-AWS de 30 de dezembro de 2026 (CVE-2026-156607) refere-se a Document-Level Security (DLS) no OpenSearch Security Plugin e Amazon OpenSearch Service. A falha limita-se à leitura não autorizada, não à modificação. Versões do plugin de 1.0.0.0 até 2.19.8.0 exclusive e de 3.0.0.0 até 3.10.0.0 exclusive estão afetadas; no Amazon OpenSearch Service, versões de engine suportadas anteriores ao software de serviço R20260720-P1. A AWS recomenda plugin 3.10.0.0 ou posterior, ou 2.19.8.0 na linha 2.19, e correções equivalentes nos derivados; domínios gerenciados requerem R20260720-P1 ou posterior. Não há workaround de configuração; até corrigir, AWS recomenda limitar a leitura de índices protegidos por DLS a usuários autorizados a ver todos os documentos. https://aws.amazon.com/security/security-bulletins/2026-241-aws/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão de segurança OpenSearch",
+              "description": "Revise inventário sanitizado autorizado que distinga plugin/fork, engine gerenciada e software de serviço. Planeje restrição de acesso aprovada se necessária, destino seguro, evidências de backup/restore, homologação com permissões fictícias e validação pós-atualização. Não faça testes de exploração, inspecione documentos protegidos reais ou altere tenant real. Sem presumir comprometimento, recuperação ou disponibilidade; implementação paga separada.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -774,6 +802,20 @@
           ]
         },
         {
+          "id": "opensearch-dls-patch-readiness",
+          "title": "Prepare el parche de seguridad de acceso a documentos OpenSearch",
+          "intro": "El boletín AWS 2026-241-AWS del 30 de diciembre de 2026 (CVE-2026-156607) se refiere a Document-Level Security (DLS) en OpenSearch Security Plugin y Amazon OpenSearch Service. El problema se limita a lectura no autorizada, no modificación. Afecta versiones del plugin desde 1.0.0.0 hasta 2.19.8.0 excluida y desde 3.0.0.0 hasta 3.10.0.0 excluida; en Amazon OpenSearch Service, motores soportados anteriores al software de servicio R20260720-P1. AWS recomienda plugin 3.10.0.0 o posterior, o 2.19.8.0 en la línea 2.19, y correcciones equivalentes en derivados; dominios gestionados necesitan R20260720-P1 o posterior. No existe solución alternativa de configuración; hasta corregir, AWS recomienda limitar lectura de índices protegidos por DLS a usuarios autorizados a ver todos los documentos. https://aws.amazon.com/security/security-bulletins/2026-241-aws/",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar seguridad OpenSearch",
+              "description": "Revise inventario saneado autorizado que distinga plugin/fork, motor gestionado y software de servicio. Planifique restricción de acceso aprobada si se necesita, destino seguro, evidencias de backup/restore, pruebas con permisos ficticios y validación posterior. No realice pruebas de explotación, inspeccione documentos restringidos reales ni cambie un tenant real. Sin presumir compromiso, recuperación ni disponibilidad; implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
+        },
+        {
           "id": "gemini-request-id-readiness",
           "title": "Prepare evidencias para soporte de Gemini",
           "intro": "La guía de errores de API de Google, actualizada el 27 de diciembre de 2026, describe identificadores de Gemini en Google Cloud Agent Platform para generateContent y streamGenerateContent v1/v1beta1. En éxito normal conserve responseId o x-goog-request-id; en éxito de streaming o fallo a mitad, guarde responseId de un fragmento anterior; en error del backend antes del primer fragmento, conserve la cabecera si existe, sin distinguir mayúsculas. Un rechazo temprano o timeout puede no devolver ninguno. La cabecera no cubre Chat Completions (compatible con OpenAI), Interactions, Gemini Live ni predicción por lotes; request_id de BigQuery es distinto. https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests-for-support",
@@ -1023,6 +1065,20 @@
           ]
         },
         {
+          "id": "opensearch-dls-patch-readiness",
+          "title": "Préparez le correctif de sécurité d’accès aux documents OpenSearch",
+          "intro": "Le bulletin AWS 2026-241-AWS du 30 décembre 2026 (CVE-2026-156607) concerne Document-Level Security (DLS) dans OpenSearch Security Plugin et Amazon OpenSearch Service. Le problème se limite à la lecture non autorisée, pas à la modification. Versions du plugin affectées de 1.0.0.0 à 2.19.8.0 exclue et de 3.0.0.0 à 3.10.0.0 exclue ; pour Amazon OpenSearch Service, moteurs pris en charge avant le logiciel de service R20260720-P1. AWS recommande le plugin 3.10.0.0 ou ultérieur, ou 2.19.8.0 sur la branche 2.19, et des correctifs équivalents pour dérivés ; les domaines gérés exigent R20260720-P1 ou ultérieur. Aucun contournement de configuration ; avant correction AWS recommande de réserver la lecture des index DLS aux utilisateurs autorisés à voir tous les documents. https://aws.amazon.com/security/security-bulletins/2026-241-aws/",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer la sécurité OpenSearch",
+              "description": "Examinez l’inventaire assaini autorisé distinguant plugin/fork, moteur géré et logiciel de service. Planifiez si nécessaire les restrictions approuvées, cible sûre, preuves de sauvegarde/restauration, préproduction avec autorisations fictives et vérification après mise à jour. Aucun test d’exploitation, inspection de documents restreints réels ou changement de tenant réel. Aucune compromission, reprise ou disponibilité présumée ; mise en œuvre payante séparée.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
+        },
+        {
           "id": "gemini-request-id-readiness",
           "title": "Préparez les preuves pour le support Gemini",
           "intro": "Le guide Google des erreurs API, mis à jour le 27 décembre 2026, décrit les identifiants Gemini sur Google Cloud Agent Platform pour generateContent et streamGenerateContent v1/v1beta1. En succès normal, conservez responseId ou x-goog-request-id ; en succès de streaming ou échec en cours, gardez responseId d’un fragment antérieur ; en erreur backend avant le premier fragment, conservez l’en-tête s’il existe, sans distinction de casse. Un rejet précoce ou timeout peut ne renvoyer aucun identifiant. L’en-tête ne couvre pas Chat Completions (compatible OpenAI), Interactions, Gemini Live ni les prédictions par lots ; request_id BigQuery est distinct. https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests-for-support",
@@ -1265,6 +1321,20 @@
             {
               "name": "Kostenloses Discovery zur OpenSearch-Kontinuität",
               "description": "Prüfen Sie freigegebene, nicht vertrauliche Inventare von Versionen, Indizes und Integrationen, Nachweise zur Snapshot-Wiederherstellung, kompatible Ziele, Abfrage- und RAG-Validierung sowie Umschalt- und Wiederherstellungskriterien. Die kostenpflichtige Umsetzung wird separat vereinbart; keine Garantie für Wiederherstellung oder Verfügbarkeit.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "opensearch-dls-patch-readiness",
+          "title": "Sicherheitsupdate für OpenSearch-Dokumentzugriff vorbereiten",
+          "intro": "AWS-Meldung 2026-241-AWS vom 30. Dezember 2026 (CVE-2026-156607) betrifft Document-Level Security (DLS) in OpenSearch Security Plugin und Amazon OpenSearch Service. Das Problem ist auf unberechtigtes Lesen begrenzt, nicht Dokumentänderungen. Betroffen sind Plugin-Versionen ab 1.0.0.0 bis ausschließlich 2.19.8.0 und ab 3.0.0.0 bis ausschließlich 3.10.0.0; bei Amazon OpenSearch Service unterstützte Engines vor Service-Software R20260720-P1. AWS empfiehlt Plugin 3.10.0.0 oder neuer, oder 2.19.8.0 im 2.19-Zweig, sowie entsprechende Korrekturen in Ableitungen; verwaltete Domains benötigen R20260720-P1 oder neuer. Kein Konfigurations-Workaround; bis zur Korrektur laut AWS Lesezugriff auf DLS-Indizes auf Nutzer beschränken, die alle Dokumente sehen dürfen. https://aws.amazon.com/security/security-bulletins/2026-241-aws/",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur OpenSearch-Sicherheitsvorbereitung",
+              "description": "Freigegebenes bereinigtes Inventar nach Plugin/Fork, verwalteter Engine und Service-Software prüfen. Falls nötig genehmigte Zugriffsbeschränkung, sicheres Ziel, Backup-/Restore-Nachweis, Tests mit fiktiven Berechtigungen und Zugriffskontrolle nach Update planen. Keine Exploit-Tests, echten geschützten Dokumente prüfen oder realen Tenant verändern. Keine Kompromittierung, Wiederherstellung oder Verfügbarkeit unterstellt; kostenpflichtige Umsetzung separat.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
