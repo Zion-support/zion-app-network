@@ -244,6 +244,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "rhosp-director-operator-continuity-readiness",
+          "title": "Prepare Red Hat OpenStack Platform director Operator continuity",
+          "intro": "Red Hat OpenStack Platform director Operator (OSPdO) 16.2 reaches the end of ELS 3 on 2027-04-30. After that date, support is limited to assistance migrating to supported RHOSO or an eligible in-place move to RHOSP 17.1 with bare-metal director under ELS 2 terms, not an extension of OSPdO. OSPdO 17.1 has a distinct end of support on 2027-09-22, with no ELS 2 or ELS 3 subscriptions for that Operator. Architecture approval from Red Hat Services or a Technical Account Manager is required for Operator support. Confirm the supported path and entitlement with Red Hat before planning; parallel migration may require additional capacity and workload interruption. These dates do not establish a forced shutdown, guaranteed availability or a guaranteed rollback. https://docs.redhat.com/en/documentation/red_hat_openstack_platform/16.2/html/rhosp_director_operator_for_openshift_container_platform/assembly_introduction-to-the-red-hat-openstack-platform-director-operator_rhosp-director-operator · https://access.redhat.com/support/policy/updates/openstack/platform",
+          "resources": [
+            {
+              "name": "Free OpenStack continuity Discovery",
+              "description": "Review sanitized OSPdO, OCP and RHEL versions, subscriptions, virtualized controllers and bare-metal compute, network and storage compatibility, Heat/Ansible/Git dependencies, recovery evidence, service owners and maintenance windows. Rehearse a fictional capacity and migration plan with vendor approval, restoration tests and acceptance criteria. No credentials, production access or changes; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -502,6 +516,20 @@
             {
               "name": "Discovery gratuito de continuidade de borda Azure",
               "description": "Revise inventário sanitizado de perfis, domínios, certificados, WAF, origens e listas de permissão, hostnames fixos, esquema de diagnóstico, custos e responsáveis. Simule tráfego fictício, contingência independente e critérios de aceite. Sem acesso ao tenant, credenciais, mudanças reais de DNS, confirmação ou migração; implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "rhosp-director-operator-continuity-readiness",
+          "title": "Prepare a continuidade do Red Hat OpenStack Platform director Operator",
+          "intro": "O Red Hat OpenStack Platform director Operator (OSPdO) 16.2 chega ao fim do ELS 3 em 2027-04-30. Depois dessa data, o suporte fica limitado à assistência de migração para RHOSO suportado ou à atualização in-place elegível para RHOSP 17.1 com director bare-metal nos termos do ELS 2, sem estender o suporte do OSPdO. O OSPdO 17.1 tem fim de suporte distinto em 2027-09-22, sem assinaturas ELS 2 ou ELS 3 para esse Operator. A aprovação da arquitetura por Red Hat Services ou por um Technical Account Manager é exigida para o suporte do Operator. Confirme o caminho suportado e os direitos de suporte com a Red Hat antes de planejar; a migração paralela pode exigir capacidade adicional e interrupção de cargas. Essas datas não demonstram desligamento obrigatório, disponibilidade garantida ou reversão garantida. https://docs.redhat.com/en/documentation/red_hat_openstack_platform/16.2/html/rhosp_director_operator_for_openshift_container_platform/assembly_introduction-to-the-red-hat-openstack-platform-director-operator_rhosp-director-operator · https://access.redhat.com/support/policy/updates/openstack/platform",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade OpenStack",
+              "description": "Revise dados sanitizados de versões OSPdO, OCP e RHEL, assinaturas, controladores virtualizados e computação bare-metal, compatibilidade de rede e armazenamento, dependências Heat/Ansible/Git, evidência de recuperação, responsáveis e janelas de manutenção. Simule um plano fictício de capacidade e migração com aprovação do fabricante, testes de restauração e critérios de aceite. Sem credenciais, acesso ou alterações de produção; implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -770,6 +798,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "rhosp-director-operator-continuity-readiness",
+          "title": "Prepare la continuidad de Red Hat OpenStack Platform director Operator",
+          "intro": "Red Hat OpenStack Platform director Operator (OSPdO) 16.2 finaliza ELS 3 el 2027-04-30. A partir de esa fecha, el soporte se limita a asistencia para migrar a RHOSO soportado o una actualización in-place elegible a RHOSP 17.1 con director bare-metal en condiciones ELS 2, sin ampliar el soporte de OSPdO. OSPdO 17.1 tiene su propio fin de soporte el 2027-09-22, sin suscripciones ELS 2 ni ELS 3 para ese Operator. El soporte del Operator exige aprobación de arquitectura por Red Hat Services o un Technical Account Manager. Confirme la ruta soportada y los derechos de soporte con Red Hat antes de planificar; la migración paralela puede exigir capacidad adicional e interrupción de cargas. Estas fechas no establecen apagado obligatorio, disponibilidad garantizada ni reversión garantizada. https://docs.redhat.com/en/documentation/red_hat_openstack_platform/16.2/html/rhosp_director_operator_for_openshift_container_platform/assembly_introduction-to-the-red-hat-openstack-platform-director-operator_rhosp-director-operator · https://access.redhat.com/support/policy/updates/openstack/platform",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad OpenStack",
+              "description": "Revise datos anonimizados de versiones OSPdO, OCP y RHEL, suscripciones, controladores virtualizados y cómputo bare-metal, compatibilidad de red y almacenamiento, dependencias Heat/Ansible/Git, pruebas de recuperación, responsables y ventanas de mantenimiento. Ensaye un plan ficticio de capacidad y migración con aprobación del fabricante, pruebas de restauración y criterios de aceptación. Sin credenciales, acceso ni cambios en producción; implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1033,6 +1075,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "rhosp-director-operator-continuity-readiness",
+          "title": "Préparez la continuité de Red Hat OpenStack Platform director Operator",
+          "intro": "Red Hat OpenStack Platform director Operator (OSPdO) 16.2 atteint la fin de ELS 3 le 2027-04-30. Après cette date, le support se limite à l’assistance pour migrer vers RHOSO pris en charge ou à une mise à niveau in-place éligible vers RHOSP 17.1 avec director bare-metal selon ELS 2, sans prolonger le support OSPdO. OSPdO 17.1 possède une date de fin de support distincte au 2027-09-22, sans abonnement ELS 2 ni ELS 3 pour cet Operator. Le support de l’Operator requiert l’approbation de l’architecture par Red Hat Services ou un Technical Account Manager. Confirmez le chemin pris en charge et les droits de support auprès de Red Hat avant de planifier ; une migration parallèle peut nécessiter une capacité supplémentaire et interrompre des charges. Ces dates ne démontrent ni arrêt forcé, ni disponibilité ou retour arrière garantis. https://docs.redhat.com/en/documentation/red_hat_openstack_platform/16.2/html/rhosp_director_operator_for_openshift_container_platform/assembly_introduction-to-the-red-hat-openstack-platform-director-operator_rhosp-director-operator · https://access.redhat.com/support/policy/updates/openstack/platform",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité OpenStack",
+              "description": "Examinez des données anonymisées sur les versions OSPdO, OCP et RHEL, abonnements, contrôleurs virtualisés et calcul bare-metal, compatibilité réseau et stockage, dépendances Heat/Ansible/Git, preuves de reprise, responsables et fenêtres de maintenance. Simulez un plan fictif de capacité et migration avec approbation du constructeur, essais de restauration et critères d’acceptation. Sans identifiants, accès ni modifications de production ; mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1291,6 +1347,20 @@
             {
               "name": "Kostenlose Azure-Edge-Kontinuitäts-Discovery",
               "description": "Prüfen Sie anonymisierte Angaben zu Profilen, Domänen, Zertifikaten, WAF, Ursprüngen und Freigaben, fest codierten Hostnamen, Diagnoseschema, Kosten und Verantwortlichen. Proben Sie fiktiven Datenverkehr, unabhängigen Notfallplan und Abnahmekriterien. Kein Mandantenzugriff, keine Zugangsdaten, echten DNS-Änderungen, Commits oder Migration; kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "rhosp-director-operator-continuity-readiness",
+          "title": "Bereiten Sie die Kontinuität des Red Hat OpenStack Platform director Operator vor",
+          "intro": "Für Red Hat OpenStack Platform director Operator (OSPdO) 16.2 endet ELS 3 am 2027-04-30. Danach beschränkt sich der Support auf Unterstützung bei der Migration zu unterstütztem RHOSO oder einem berechtigten In-place-Upgrade zu RHOSP 17.1 mit Bare-metal-director gemäß ELS 2, nicht auf eine Verlängerung des OSPdO-Supports. OSPdO 17.1 hat ein eigenes Supportende am 2027-09-22; für diesen Operator gibt es keine ELS 2- oder ELS 3-Abonnements. Operator-Support setzt die Architekturgenehmigung durch Red Hat Services oder einen Technical Account Manager voraus. Klären Sie unterstützten Pfad und Supportberechtigung mit Red Hat vor der Planung; eine parallele Migration kann zusätzliche Kapazität und Workload-Unterbrechung erfordern. Die Termine bedeuten keine erzwungene Abschaltung, garantierte Verfügbarkeit oder garantierten Rollback. https://docs.redhat.com/en/documentation/red_hat_openstack_platform/16.2/html/rhosp_director_operator_for_openshift_container_platform/assembly_introduction-to-the-red-hat-openstack-platform-director-operator_rhosp-director-operator · https://access.redhat.com/support/policy/updates/openstack/platform",
+          "resources": [
+            {
+              "name": "Kostenlose OpenStack-Kontinuitäts-Discovery",
+              "description": "Prüfen Sie anonymisierte Angaben zu OSPdO-, OCP- und RHEL-Versionen, Abonnements, virtualisierten Controllern und Bare-metal-Compute, Netzwerk-/Speicherkompatibilität, Heat/Ansible/Git-Abhängigkeiten, Wiederherstellungsnachweisen, Verantwortlichen und Wartungsfenstern. Proben Sie einen fiktiven Kapazitäts- und Migrationsplan mit Herstellergenehmigung, Wiederherstellungstests und Abnahmekriterien. Keine Zugangsdaten, Produktionszugriffe oder Änderungen; kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
