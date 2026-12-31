@@ -7655,7 +7655,14 @@ class LocalizedGuideTests(unittest.TestCase):
                         urlsplit(a['href']).path for a in Page(html).find('a')
                         if urlsplit(a['href']).path.endswith('/discovery/')
                     ]
-                    self.assertEqual(routes, [f'/{locale}/discovery/'] * 4)
+                    overview = f'/{locale}/discovery/'
+                    if model['id'] == 'q4-showcase':
+                        # Preserve the four existing overview links and the explicit
+                        # SecOps Labs questionnaire, whose PT-BR canonical is /discovery/.
+                        questionnaire = '/discovery/' if locale == 'pt' else overview
+                        self.assertEqual(routes, [overview, questionnaire, overview, overview, overview])
+                    else:
+                        self.assertEqual(routes, [overview] * 4)
                     self.assertEqual(
                         [a['href'] for a in Page(html).find('a') if a['href'].startswith('mailto:')],
                         ['mailto:commercial@ziontechgroup.com'],
@@ -9789,6 +9796,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = html.split('id="firestore-request-tag-preview"', 1)[1].split('</section>', 1)[0]
                 for term in ('MongoDB', 'Preview', '2026', '50', '510', 'comment',
                              'pass-request-tags', 'release-notes'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
+    def test_secops_labs_continuity_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'q4-showcase')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="secops-labs-continuity"'), 1)
+                self.assertEqual(html.count('href="#secops-labs-continuity"'), 1)
+                section = html.split('id="secops-labs-continuity"', 1)[1].split('</section>', 1)[0]
+                for term in ('SecOps Labs', '2026', '2027', '11',
+                             'chronicle/docs/deprecations', 'secops/google-secops-labs'):
                     self.assertIn(term, section)
                 self.assertNotIn('<form', section)
                 prefix = '' if locale == 'pt' else '/' + locale
