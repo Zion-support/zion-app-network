@@ -10093,5 +10093,27 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_scc_sensitive_data_discovery_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'infrastructure')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="scc-sensitive-data-discovery-readiness"'), 1)
+                self.assertEqual(html.count('href="#scc-sensitive-data-discovery-readiness"'), 1)
+                section = html.split('id="scc-sensitive-data-discovery-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('2026', 'Security Command Center Premium', 'Sensitive Data Protection',
+                             'Cloud SQL', 'Amazon S3', 'Azure Blob Storage', 'Enterprise', 'PII',
+                             'activate-sensitive-data-discovery', 'security-command-center/docs/release-notes'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                for anchor in ('ocvs-upgrade-readiness', 'ec2-allowed-amis-readiness', 'gke-node-patch-readiness'):
+                    self.assertEqual(html.count('id="' + anchor + '"'), 1)
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()

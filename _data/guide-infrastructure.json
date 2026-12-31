@@ -174,6 +174,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "scc-sensitive-data-discovery-readiness",
+          "title": "Plan Security Command Center sensitive data discovery",
+          "intro": "On 14 December 2026, Google announced automatic Sensitive Data Protection discovery when Security Command Center Premium is activated at organization level. This one-time setup covers resource types supported at activation, not a recurring rollout to all existing organizations. Existing organization configurations keep their active or paused status; folder configurations prevent a duplicate organization scan for that resource type. Project configurations run independently; project-scope discovery has separate charges even with an organization subscription. Included capacity is finite. Cloud SQL needs service connections and appropriate permissions before scanning; Amazon S3 and Azure Blob Storage profiling requires Enterprise and authorized connectors. Enterprise is deprecated and its transition should be evaluated separately. https://docs.cloud.google.com/security-command-center/docs/activate-sensitive-data-discovery · https://docs.cloud.google.com/security-command-center/docs/release-notes",
+          "resources": [
+            {
+              "name": "Free sensitive data discovery readiness assessment",
+              "description": "Review sanitized inventory, scan scope, existing settings, ownership, service agent IAM, Cloud SQL connection prerequisites, Enterprise connector dependencies, capacity and billing boundaries. Use fictional offline examples to review exclusions, findings and recovery/approval evidence. No live scan, personal data (PII), credentials or production change; no coverage or savings guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -365,6 +379,20 @@
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "scc-sensitive-data-discovery-readiness",
+          "title": "Planeje a descoberta de dados sensíveis no Security Command Center",
+          "intro": "Em 14 de dezembro de 2026, o Google anunciou a descoberta automática do Sensitive Data Protection na ativação do Security Command Center Premium no nível da organização. A configuração ocorre uma única vez para tipos de recursos suportados na ativação, não em todas as organizações existentes de forma recorrente. Configurações da organização preservam o estado ativo ou pausado; configurações de pasta impedem uma varredura duplicada da organização para o mesmo tipo. Configurações de projeto operam independentemente; descoberta no escopo de projeto tem cobrança separada mesmo com assinatura da organização. A capacidade inclusa é finita. Cloud SQL requer conexões de serviço e permissões adequadas antes da varredura; o perfil de Amazon S3 e Azure Blob Storage requer Enterprise e conectores autorizados. Enterprise está descontinuado gradualmente; avalie sua transição separadamente. https://docs.cloud.google.com/security-command-center/docs/activate-sensitive-data-discovery · https://docs.cloud.google.com/security-command-center/docs/release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão para dados sensíveis",
+              "description": "Revise inventário sanitizado, escopo de varredura, configurações existentes, responsáveis, IAM do agente de serviço, pré-requisitos Cloud SQL, dependências de conectores Enterprise, capacidade e limites de cobrança. Use exemplos fictícios offline para avaliar exclusões, achados e evidências de recuperação/aprovação. Sem varredura real, dados pessoais (PII), credenciais ou alteração em produção; sem garantia de cobertura ou economia. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
             }
           ]
         }
@@ -560,6 +588,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "scc-sensitive-data-discovery-readiness",
+          "title": "Planifica el descubrimiento de datos sensibles en Security Command Center",
+          "intro": "El 14 de diciembre de 2026, Google anunció el descubrimiento automático de Sensitive Data Protection al activar Security Command Center Premium a nivel de organización. Esta configuración única abarca tipos de recursos compatibles en la activación, no un despliegue recurrente en todas las organizaciones existentes. Las configuraciones de organización conservan su estado activo o en pausa; las de carpeta impiden un escaneo duplicado de organización para ese tipo. Las de proyecto funcionan de forma independiente; el alcance de proyecto implica cargos separados aun con suscripción de organización. La capacidad incluida es finita. Cloud SQL requiere conexiones de servicio y permisos adecuados antes del escaneo; el perfilado de Amazon S3 y Azure Blob Storage requiere Enterprise y conectores autorizados. Enterprise está en desuso; evalúa su transición por separado. https://docs.cloud.google.com/security-command-center/docs/activate-sensitive-data-discovery · https://docs.cloud.google.com/security-command-center/docs/release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuito de preparación para datos sensibles",
+              "description": "Revisa inventario saneado, alcance, configuraciones existentes, responsables, IAM del agente de servicio, requisitos de Cloud SQL, dependencias de conectores Enterprise, capacidad y límites de facturación. Usa ejemplos ficticios sin conexión para revisar exclusiones, hallazgos y evidencias de recuperación/aprobación. Sin escaneo real, datos personales (PII), credenciales ni cambios en producción; sin garantía de cobertura o ahorro. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -753,6 +795,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "scc-sensitive-data-discovery-readiness",
+          "title": "Préparer la découverte de données sensibles dans Security Command Center",
+          "intro": "Le 14 décembre 2026, Google a annoncé la découverte automatique de Sensitive Data Protection lors de l’activation de Security Command Center Premium au niveau de l’organisation. Cette configuration unique couvre les types de ressources pris en charge à l’activation, sans déploiement récurrent à toutes les organisations existantes. Les configurations de l’organisation conservent leur état actif ou suspendu ; celles d’un dossier empêchent un scan d’organisation en doublon pour ce type. Les configurations de projet sont indépendantes ; un périmètre projet entraîne des frais distincts même avec un abonnement d’organisation. La capacité incluse est finie. Cloud SQL nécessite des connexions de service et les autorisations appropriées avant le scan ; le profilage Amazon S3 et Azure Blob Storage nécessite Enterprise et des connecteurs autorisés. Enterprise est en voie de retrait ; évaluez sa transition séparément. https://docs.cloud.google.com/security-command-center/docs/activate-sensitive-data-discovery · https://docs.cloud.google.com/security-command-center/docs/release-notes",
+          "resources": [
+            {
+              "name": "Discovery gratuit de préparation aux données sensibles",
+              "description": "Examiner un inventaire assaini, le périmètre des scans, les configurations existantes, les responsables, l’IAM de l’agent de service, les prérequis Cloud SQL, les dépendances des connecteurs Enterprise, la capacité et les limites de facturation. Utiliser des exemples fictifs hors ligne pour revoir exclusions, résultats et preuves de reprise/approbation. Aucun scan réel, donnée personnelle (PII), identifiant secret ou changement en production ; aucune garantie de couverture ou d’économie. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -944,6 +1000,20 @@
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "scc-sensitive-data-discovery-readiness",
+          "title": "Erkennung sensibler Daten in Security Command Center planen",
+          "intro": "Am 14. Dezember 2026 kündigte Google die automatische Erkennung durch Sensitive Data Protection bei Aktivierung von Security Command Center Premium auf Organisationsebene an. Diese einmalige Einrichtung umfasst damals unterstützte Ressourcentypen, keine wiederkehrende Einführung bei allen vorhandenen Organisationen. Organisationskonfigurationen behalten ihren aktiven oder pausierten Zustand; Ordnerkonfigurationen verhindern einen doppelten Organisationsscan für diesen Typ. Projektkonfigurationen laufen unabhängig; Erkennung auf Projektebene wird auch bei Organisationsabonnement separat berechnet. Die enthaltene Kapazität ist begrenzt. Cloud SQL benötigt Dienstverbindungen und passende Berechtigungen vor einem Scan; Profilierung von Amazon S3 und Azure Blob Storage setzt Enterprise und autorisierte Konnektoren voraus. Enterprise läuft aus; die Umstellung ist gesondert zu prüfen. https://docs.cloud.google.com/security-command-center/docs/activate-sensitive-data-discovery · https://docs.cloud.google.com/security-command-center/docs/release-notes",
+          "resources": [
+            {
+              "name": "Kostenlose Discovery zur Erkennung sensibler Daten",
+              "description": "Bereinigte Inventarliste, Scanumfang, bestehende Einstellungen, Zuständigkeiten, IAM des Dienst-Agenten, Cloud-SQL-Verbindungsvoraussetzungen, Enterprise-Konnektoren, Kapazität und Abrechnungsgrenzen prüfen. Fiktive Offline-Beispiele für Ausschlüsse, Befunde und Wiederherstellungs-/Freigabenachweise verwenden. Keine echten Scans, personenbezogenen Daten (PII), Zugangsdaten oder Produktionsänderungen; keine Garantie für Abdeckung oder Einsparungen. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
             }
           ]
         }
