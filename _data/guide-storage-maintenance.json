@@ -277,6 +277,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "ibm-vpc-file-storage-nfs-readiness",
+          "title": "Prepare IBM VPC File Storage profile and NFS access continuity",
+          "intro": "IBM schedules end of support on 2027-05-06 for legacy zonal file-share profiles general purpose, 5-iops, 10-iops and custom, and separately for deprecated vpc access mode. Confirm profile conversion to dp2 per share; multi-share updates are not supported and dp2-created shares cannot switch to an earlier profile. Regional rfs is selective preview; zonal and regional shares cannot be converted directly. The documented no-outage statement is for IOPS adjustment, not profile conversion. For vpc to security-group access migration, schedule temporary unavailability: IBM requires all client unmounts, replacement of mount targets and applicable replica shares, then remount. Review NFS v4.1+, IAM and restricted TCP 2049 access. https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-profiles · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-faqs · https://cloud.ibm.com/docs/vpc?topic=vpc-fs-migrate-access-mode · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-about",
+          "resources": [
+            {
+              "name": "Free IBM NFS continuity Discovery",
+              "description": "Review sanitized profile, access mode, mount/replica dependencies, host compatibility, authorization, maintenance window and recovery acceptance evidence; confirm a tested independent backup before changes, as snapshots and replicas are not necessarily independent backups. Rehearse fictional access tests. No credentials, customer data, live access, deletion, migration or recovery guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -558,6 +572,20 @@
             {
               "name": "Discovery gratuito de retenção de backup Oracle",
               "description": "Revise somente metadados sanitizados: modelo de computação, tipo de banco, evidência do primeiro backup, horários, retenção configurada, Backup Retention Lock, expiração dos backups de longo prazo, estimativa de armazenamento, dependências e responsável autorizado. Ensaie cenário fictício de expiração/cobrança e critérios de aceitação da recuperação. Sem tenant, credenciais, acesso a dados reais, exclusão, restauração ou garantia de recuperação. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "ibm-vpc-file-storage-nfs-readiness",
+          "title": "Prepare a continuidade dos perfis e acesso NFS do IBM VPC File Storage",
+          "intro": "A IBM prevê 2027-05-06 para fim do suporte dos perfis zonais legados general purpose, 5-iops, 10-iops e custom, e separadamente do modo de acesso vpc depreciado. Confirme conversão para dp2 por compartilhamento; não há atualização de múltiplos compartilhamentos em uma operação e os criados em dp2 não retornam a perfil anterior. rfs regional é prévia seletiva; não há conversão direta entre zonal e regional. A afirmação documentada de ausência de interrupção se refere ao ajuste de IOPS, não à conversão de perfil. Para migrar acesso vpc a security-group, planeje indisponibilidade temporária: a IBM exige desmontar todos os clientes, substituir mount targets e réplicas aplicáveis, depois remontar. Revise NFS v4.1+, IAM e acesso restrito TCP 2049. https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-profiles · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-faqs · https://cloud.ibm.com/docs/vpc?topic=vpc-fs-migrate-access-mode · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-about",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade IBM NFS",
+              "description": "Revise metadados sanitizados de perfil, modo de acesso, dependências de montagens/réplicas, compatibilidade dos hosts, autorização, janela e evidências de aceitação da recuperação; confirme backup independente testado antes de mudanças, pois snapshots e réplicas não são necessariamente backups independentes. Ensaie testes fictícios. Sem credenciais, dados de clientes, acesso real, exclusão ou garantia de migração ou recuperação. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -849,6 +877,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "ibm-vpc-file-storage-nfs-readiness",
+          "title": "Prepara la continuidad de perfiles y acceso NFS de IBM VPC File Storage",
+          "intro": "IBM prevé el 2027-05-06 como fin del soporte de perfiles zonales legados general purpose, 5-iops, 10-iops y custom, y por separado del modo de acceso vpc obsoleto. Confirma la conversión a dp2 por recurso compartido; no se admiten actualizaciones múltiples en una operación y los creados con dp2 no vuelven a un perfil anterior. rfs regional está en vista previa selectiva; no existe conversión directa entre recursos zonales y regionales. La afirmación documentada sin interrupción corresponde al ajuste de IOPS, no a la conversión de perfil. Para migrar acceso vpc a security-group, planifica indisponibilidad temporal: IBM exige desmontar todos los clientes, sustituir mount targets y réplicas aplicables, y volver a montar. Revisa NFS v4.1+, IAM y acceso TCP 2049 restringido. https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-profiles · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-faqs · https://cloud.ibm.com/docs/vpc?topic=vpc-fs-migrate-access-mode · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-about",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad IBM NFS",
+              "description": "Revisa metadatos saneados de perfil, modo de acceso, dependencias de montajes/réplicas, compatibilidad de hosts, autorización, ventana y evidencias de aceptación de recuperación; confirma un backup independiente probado antes de cambios, porque snapshots y réplicas no son necesariamente backups independientes. Ensaya pruebas ficticias. Sin credenciales, datos de clientes, acceso real, eliminación ni garantía de migración o recuperación. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1135,6 +1177,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "ibm-vpc-file-storage-nfs-readiness",
+          "title": "Préparer la continuité des profils et de l’accès NFS d’IBM VPC File Storage",
+          "intro": "IBM prévoit le 2027-05-06 comme fin de support des profils zonaux hérités general purpose, 5-iops, 10-iops et custom, et séparément du mode d’accès vpc obsolète. Confirmez la conversion vers dp2 par partage ; les mises à jour multiples en une seule opération ne sont pas prises en charge et les partages créés en dp2 ne reviennent pas à un profil antérieur. rfs régional est en préversion sélective ; aucune conversion directe entre partage zonal et régional. L’absence d’interruption documentée concerne l’ajustement des IOPS, pas la conversion du profil. Pour migrer l’accès vpc vers security-group, prévoyez une indisponibilité temporaire : IBM exige le démontage de tous les clients, le remplacement des mount targets et répliques applicables, puis le remontage. Examinez NFS v4.1+, IAM et accès TCP 2049 restreint. https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-profiles · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-faqs · https://cloud.ibm.com/docs/vpc?topic=vpc-fs-migrate-access-mode · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-about",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité IBM NFS",
+              "description": "Examiner seulement les métadonnées assainies de profil, mode d’accès, dépendances montages/répliques, compatibilité hôtes, autorisation, fenêtre et preuves d’acceptation de récupération ; confirmer une sauvegarde indépendante testée avant les changements, les snapshots et répliques n’étant pas nécessairement des sauvegardes indépendantes. Répéter des essais fictifs. Aucun identifiant secret, donnée client, accès réel, suppression ni garantie de migration ou récupération. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1416,6 +1472,20 @@
             {
               "name": "Kostenlose Oracle-Backup-Aufbewahrungs-Discovery",
               "description": "Nur bereinigte Metadaten prüfen: Compute-Modell, Datenbanktyp, Nachweis erstes Backup, Zeitpunkte, Aufbewahrung, Backup Retention Lock, Langzeit-Backup-Ablauf, geschätzte Speicherkosten, Abhängigkeiten und autorisierte Zuständigkeit. Fiktives Ablauf-/Abrechnungsszenario sowie Akzeptanzkriterien der Wiederherstellung erproben. Kein Tenant, keine Zugangsdaten, echten Datenzugriffe, Löschung, Wiederherstellung oder Wiederherstellungsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "ibm-vpc-file-storage-nfs-readiness",
+          "title": "Kontinuität der Profile und des NFS-Zugriffs von IBM VPC File Storage vorbereiten",
+          "intro": "IBM plant das Supportende der alten zonalen Profile general purpose, 5-iops, 10-iops und custom am 2027-05-06, ebenso separat des veralteten Zugriffsmodus vpc. Umstellung auf dp2 pro Freigabe bestätigen; keine Aktualisierung mehrerer Freigaben in einem Vorgang, mit dp2 erstellte Freigaben können nicht auf frühere Profile zurückwechseln. Regionales rfs ist eine selektive Vorschau; keine direkte Umwandlung zwischen zonalen und regionalen Freigaben. Die dokumentierte Ausfallfreiheit gilt für IOPS-Anpassungen, nicht für die Profilumstellung. Für die Migration von vpc auf security-group vorübergehende Nichtverfügbarkeit einplanen: IBM verlangt Aushängen aller Clients, Ersetzen der mount targets und gegebenenfalls Replikate, danach erneutes Einhängen. NFS v4.1+, IAM und eingeschränkten TCP 2049-Zugriff prüfen. https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-profiles · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-faqs · https://cloud.ibm.com/docs/vpc?topic=vpc-fs-migrate-access-mode · https://cloud.ibm.com/docs/vpc?topic=vpc-file-storage-vpc-about",
+          "resources": [
+            {
+              "name": "Kostenlose IBM-NFS-Kontinuitäts-Discovery",
+              "description": "Nur bereinigte Metadaten zu Profil, Zugriff, Mount-/Replikatabhängigkeiten, Host-Kompatibilität, Genehmigung, Wartungsfenster und Wiederherstellungsnachweisen prüfen; vor Änderungen ein getestetes unabhängiges Backup bestätigen, da Snapshots und Replikate nicht zwingend unabhängige Backups sind. Fiktive Zugriffstests erproben. Keine Zugangsdaten, Kundendaten, echten Zugriffe, Löschung oder Migrations- bzw. Wiederherstellungsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"

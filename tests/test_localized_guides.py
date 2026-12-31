@@ -9958,11 +9958,38 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_ibm_vpc_file_storage_nfs_readiness_uses_local_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
+                        '#client-review', '#netapp-unified-maintenance-readiness',
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#practice']
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="ibm-vpc-file-storage-nfs-readiness"'), 1)
+                self.assertEqual(html.count('href="#ibm-vpc-file-storage-nfs-readiness"'), 1)
+                self.assertEqual(html.count('id="netapp-unified-maintenance-readiness"'), 1)
+                self.assertIn('id="ibm-vpc-file-storage-nfs-readiness" tabindex="-1"', html)
+                toc = html.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(toc).find('a')], expected_toc)
+                section = html.split('id="ibm-vpc-file-storage-nfs-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('2027-05-06', 'general purpose', '5-iops', '10-iops', 'custom', 'dp2', 'rfs', 'vpc', 'security-group', 'IOPS', 'NFS v4.1+', 'IAM', 'TCP 2049', 'snapshots' if locale != 'de' else 'Snapshots', 'vpc-file-storage-profiles', 'vpc-file-storage-vpc-faqs', 'vpc-fs-migrate-access-mode'):
+                    self.assertIn(term, section)
+                self.assertIn({'en':'independent backup','pt':'backup independente','es':'backup independiente','fr':'sauvegarde indépendante','de':'unabhängiges Backup'}[locale], section)
+                self.assertFalse(any(Page(section).find(tag) for tag in
+                                     ('form', 'input', 'button', 'script', 'iframe')))
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
     def test_oracle_autonomous_backup_retention_readiness_uses_local_discovery(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
@@ -9989,7 +10016,7 @@ class LocalizedGuideTests(unittest.TestCase):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
