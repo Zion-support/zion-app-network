@@ -216,6 +216,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "red-hat-satellite-620-readiness",
+          "title": "Evaluate optional Red Hat Satellite 6.20 limited availability",
+          "intro": "Red Hat announced the access program on 2026-09-02, with registration expected to close sometime in early Q1 2027; customers must request and receive approval. Satellite 6.20 is an optional, supported production release, not a beta or alpha, available only for fresh container-based deployments on a new RHEL 10 host, with a post-quantum cryptography (PQC) capable foundation. Its lifecycle is six months; Satellite 6.21 is planned for spring 2027, with upgrade details still to be published. Complex existing deployments can remain on 6.19 and evaluate 6.20 in parallel; no mandatory upgrade. Examples currently unavailable in 6.20 include host provisioning, Puppet/OpenVox, OpenSCAP compliance, Git template synchronization, RHEL in-place upgrades with leapp, online backup and restore (only offline backups), and Capsule load balancing. Confirm feature needs and approved access before a pilot; expected return in a future release is not confirmed functionality. https://access.redhat.com/kb/7150806 · https://docs.redhat.com/en/documentation/red_hat_satellite/6.20/whats_new-ref_features_unavailable_in_project_projectversion",
+          "resources": [
+            {
+              "name": "Free Red Hat Satellite readiness Discovery",
+              "description": "Review sanitized Satellite/Capsule version and topology, RHEL host readiness, required features and integrations, entitlement, offline backup/recovery evidence and owners. Rehearse a fictional isolated parallel pilot with content synchronization, signed-content review, test-host acceptance, missing-feature stop criteria and a human change approval. No subscriptions or credentials, real systems, data, installation or upgrade; no guarantee of future features, security or availability. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -446,6 +460,20 @@
             {
               "name": "Discovery gratuito de migração IBM COS",
               "description": "Revise apenas metadados sanitizados: tipo de cluster, versão suportada, SO do worker, add-on, mapa PVC/PV, status auto-delete, alias de bucket, referências de dependências Secret sem valores e responsável pela mudança. Ensaie dry run fictício, testes de montagem/acesso, decisão de rollback e aprovação de limpeza. Sem cluster, credenciais, dados de cliente, alteração real de bucket, cutover, exclusão ou garantia de disponibilidade. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "red-hat-satellite-620-readiness",
+          "title": "Avalie a disponibilidade limitada opcional do Red Hat Satellite 6.20",
+          "intro": "A Red Hat anunciou o programa de acesso em 2026-09-02, com encerramento de inscrições previsto para algum momento do início de Q1 2027; clientes devem solicitar e receber aprovação. Satellite 6.20 é versão opcional suportada em produção, não beta nem alpha, disponível somente para novas implantações em contêineres sobre novo host RHEL 10, com base apta a criptografia pós-quântica (PQC). O ciclo de vida é de seis meses; Satellite 6.21 está planejado para primavera de 2027 no hemisfério norte, detalhes de atualização ainda a publicar. Ambientes complexos existentes podem permanecer em 6.19 e avaliar 6.20 em paralelo; não há upgrade obrigatório. Exemplos indisponíveis em 6.20: provisionamento de hosts, Puppet/OpenVox, conformidade OpenSCAP, sincronização de templates via Git, upgrades RHEL in-place com leapp, backup e restauração online (somente backups offline) e balanceamento de Capsule. Confirme recursos necessários e acesso aprovado antes de piloto; retorno esperado em versão futura não é funcionalidade comprovada. https://access.redhat.com/kb/7150806 · https://docs.redhat.com/en/documentation/red_hat_satellite/6.20/whats_new-ref_features_unavailable_in_project_projectversion",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão Red Hat Satellite",
+              "description": "Revise metadados sanitizados de versão/topologia Satellite/Capsule, prontidão do host RHEL, recursos e integrações necessários, direito de uso, evidências de backup/recuperação offline e responsáveis. Ensaie piloto paralelo fictício isolado com sincronização de conteúdo, revisão de conteúdo assinado, aceitação de host de teste, critérios de parada por recursos ausentes e aprovação humana. Sem assinaturas ou credenciais, sistemas reais, dados, instalação ou upgrade; sem garantia de funcionalidades futuras, segurança ou disponibilidade. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -686,6 +714,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "red-hat-satellite-620-readiness",
+          "title": "Evalúa la disponibilidad limitada opcional de Red Hat Satellite 6.20",
+          "intro": "Red Hat anunció el programa de acceso el 2026-09-02, con cierre de registro previsto para algún momento de principios de Q1 2027; los clientes deben solicitar y recibir aprobación. Satellite 6.20 es una versión opcional soportada en producción, no beta ni alpha, disponible solo para instalaciones nuevas en contenedores sobre un host RHEL 10 nuevo, con base apta para criptografía poscuántica (PQC). Su ciclo de vida es de seis meses; Satellite 6.21 está previsto para la primavera de 2027 del hemisferio norte, con detalles de actualización aún pendientes. Las instalaciones complejas pueden seguir en 6.19 y evaluar 6.20 en paralelo; no hay actualización obligatoria. Ejemplos no disponibles en 6.20: aprovisionamiento de hosts, Puppet/OpenVox, conformidad OpenSCAP, sincronización de plantillas desde Git, actualizaciones RHEL in-place con leapp, backup y restauración en línea (solo backups offline) y balanceo de Capsule. Confirma recursos necesarios y acceso aprobado antes del piloto; retorno previsto en una versión futura no prueba funcionalidad. https://access.redhat.com/kb/7150806 · https://docs.redhat.com/en/documentation/red_hat_satellite/6.20/whats_new-ref_features_unavailable_in_project_projectversion",
+          "resources": [
+            {
+              "name": "Discovery gratuito de preparación Red Hat Satellite",
+              "description": "Revisa metadatos saneados de versión/topología Satellite/Capsule, preparación del host RHEL, funcionalidades e integraciones, derechos de uso, evidencias de backup/recuperación offline y responsables. Ensaya un piloto paralelo ficticio aislado con sincronización de contenido, revisión de contenido firmado, aceptación de host de pruebas, criterios de parada por funcionalidades ausentes y aprobación humana. Sin suscripciones ni credenciales, sistemas reales, datos, instalación ni actualización; sin garantía de funcionalidades futuras, seguridad o disponibilidad. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -921,6 +963,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "red-hat-satellite-620-readiness",
+          "title": "Évaluer la disponibilité limitée facultative de Red Hat Satellite 6.20",
+          "intro": "Red Hat a annoncé le programme d’accès le 2026-09-02 ; la clôture des inscriptions est prévue à un moment du début de Q1 2027. Les clients doivent demander et obtenir une approbation. Satellite 6.20 est une version facultative prise en charge en production, ni beta ni alpha, réservée aux nouvelles installations conteneurisées sur un nouvel hôte RHEL 10, avec une base apte à la cryptographie post-quantique (PQC). Son cycle de vie est de six mois ; Satellite 6.21 est prévu au printemps 2027 de l’hémisphère nord, détails de mise à niveau encore à publier. Les environnements complexes peuvent rester en 6.19 et évaluer 6.20 en parallèle ; aucune mise à niveau obligatoire. Exemples indisponibles en 6.20 : provisioning des hôtes, Puppet/OpenVox, conformité OpenSCAP, synchronisation de modèles via Git, mises à niveau RHEL in-place avec leapp, sauvegarde et restauration en ligne (sauvegardes offline uniquement) et équilibrage de Capsule. Confirmez besoins et accès approuvé avant pilote ; le retour attendu dans une version future ne prouve pas une disponibilité. https://access.redhat.com/kb/7150806 · https://docs.redhat.com/en/documentation/red_hat_satellite/6.20/whats_new-ref_features_unavailable_in_project_projectversion",
+          "resources": [
+            {
+              "name": "Discovery gratuit de préparation Red Hat Satellite",
+              "description": "Examiner les métadonnées assainies de version/topologie Satellite/Capsule, préparation de l’hôte RHEL, fonctions et intégrations, droits d’usage, preuves de sauvegarde/récupération offline et responsables. Répéter un pilote parallèle fictif isolé avec synchronisation de contenu, examen du contenu signé, validation d’hôte de test, critères d’arrêt pour fonctions manquantes et approbation humaine. Aucun abonnement ou identifiant secret, système réel, donnée, installation ou mise à niveau ; aucune garantie de fonctionnalités futures, sécurité ou disponibilité. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1151,6 +1207,20 @@
             {
               "name": "Kostenlose IBM-COS-Migrations-Discovery",
               "description": "Nur bereinigte Metadaten prüfen: Clustertyp, unterstützte Version, Worker-OS, Add-on, PVC/PV-Zuordnung, auto-delete-Status, Bucket-Alias, Secret-Abhängigkeiten ohne Werte und Zuständigkeit. Fiktiven Dry-run, Mount-/Zugriffstests, Rollback-Entscheidung und Bereinigungsfreigabe erproben. Kein Cluster, keine Zugangsdaten, Kundendaten, echten Bucket-Änderungen, Cutover, Löschung oder Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "red-hat-satellite-620-readiness",
+          "title": "Optionale eingeschränkte Verfügbarkeit von Red Hat Satellite 6.20 bewerten",
+          "intro": "Red Hat kündigte das Zugangsprogramm am 2026-09-02 an; die Registrierung soll irgendwann zu Beginn von Q1 2027 schließen. Kunden müssen Zugang beantragen und genehmigt bekommen. Satellite 6.20 ist eine optionale, für Produktion unterstützte Version, keine beta oder alpha, nur für neue containerbasierte Installationen auf einem neuen RHEL 10-Host, mit Post-Quanten-Kryptografie-fähiger Grundlage (PQC). Lebenszyklus sechs Monate; Satellite 6.21 ist für Frühjahr 2027 auf der Nordhalbkugel geplant, Upgrade-Details folgen. Komplexe bestehende Umgebungen können bei 6.19 bleiben und 6.20 parallel prüfen; kein Pflichtupgrade. Beispiele in 6.20 nicht verfügbar: Host-Provisionierung, Puppet/OpenVox, OpenSCAP-Compliance, Git-Template-Synchronisierung, RHEL In-place-Upgrades mit leapp, Online-Backup und -Wiederherstellung (nur Offline-Backups) und Capsule-Lastverteilung. Funktionsbedarf und genehmigten Zugang vor Pilot bestätigen; erwartete Rückkehr in einer künftigen Version belegt keine Funktion. https://access.redhat.com/kb/7150806 · https://docs.redhat.com/en/documentation/red_hat_satellite/6.20/whats_new-ref_features_unavailable_in_project_projectversion",
+          "resources": [
+            {
+              "name": "Kostenlose Red-Hat-Satellite-Bereitschafts-Discovery",
+              "description": "Bereinigte Metadaten zu Satellite/Capsule-Version und Topologie, RHEL-Host-Bereitschaft, benötigten Funktionen und Integrationen, Nutzungsrecht, Offline-Backup-/Wiederherstellungsnachweisen und Zuständigkeiten prüfen. Fiktiven isolierten Parallelpiloten mit Inhaltssynchronisierung, Prüfung signierter Inhalte, Testhost-Akzeptanz, Abbruchkriterien bei fehlenden Funktionen und menschlicher Genehmigung erproben. Keine Abonnements oder Zugangsdaten, echten Systeme, Daten, Installation oder Upgrades; keine Garantie für künftige Funktionen, Sicherheit oder Verfügbarkeit. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"

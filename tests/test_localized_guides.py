@@ -10239,6 +10239,31 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_red_hat_satellite_620_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'infrastructure')
+        prior = ('space', 'reliability', 'ocvs-upgrade-readiness', 'ec2-allowed-amis-readiness',
+                 'gke-node-patch-readiness', 'scc-sensitive-data-discovery-readiness', 'azure-blueprints-retirement-readiness', 'ibm-cos-flex-to-csi-readiness')
+        anchor = 'red-hat-satellite-620-readiness'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="' + anchor + '"'), 1)
+                self.assertEqual(html.count('href="#' + anchor + '"'), 1)
+                self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
+                section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                for term in ('2026-09-02', 'Q1 2027', 'Satellite 6.20', 'RHEL 10', 'PQC', '6.19', '6.21', 'Puppet/OpenVox', 'OpenSCAP', 'Git', 'leapp', 'Capsule', 'offline' if locale != 'de' else 'Offline', '7150806', 'whats_new-ref_features_unavailable_in_project_projectversion'):
+                    self.assertIn(term, section)
+                for tag in ('form', 'input', 'button', 'iframe', 'script'):
+                    self.assertNotIn('<' + tag, section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                for existing in prior:
+                    self.assertEqual(html.count('id="' + existing + '"'), 1)
+                    self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
     def test_ibm_cos_flex_to_csi_readiness_uses_local_free_discovery(self):
         model = next(g for g in self.models if g['id'] == 'infrastructure')
         prior = ('space', 'reliability', 'ocvs-upgrade-readiness', 'ec2-allowed-amis-readiness',
