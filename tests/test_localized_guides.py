@@ -9741,5 +9741,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn("Zion operational release", text)
 
 
+    def test_ocvs_upgrade_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'infrastructure')
+        source = 'https://docs.oracle.com/en-us/iaas/Content/VMware/Concepts/upgrade.htm'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="ocvs-upgrade-readiness"'), 1)
+                self.assertEqual(html.count('href="#ocvs-upgrade-readiness"'), 1)
+                section = html.split('id="ocvs-upgrade-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('OCVS', 'ESXi', 'OCI', source):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()

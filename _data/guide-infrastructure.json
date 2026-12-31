@@ -132,6 +132,20 @@
               }
             }
           ]
+        },
+        {
+          "id": "ocvs-upgrade-readiness",
+          "title": "Plan Oracle Cloud VMware Solution upgrade readiness",
+          "intro": "Oracle's rolling-upgrade improvements were announced on 17 November 2026. For OCVS, a major VMware version change requires replacement ESXi hosts; a supported minor upgrade within the same major version can be in place or use replacement hosts. The VMware administrator completes the actual software upgrade before recording the new version in OCI; a console or API version update alone does not install software. Official guidance: https://docs.oracle.com/en-us/iaas/Content/VMware/Concepts/upgrade.htm",
+          "resources": [
+            {
+              "name": "Free Discovery for OCVS readiness",
+              "description": "Review approved non-confidential version and cluster inventory, available capacity/reservations, compatibility, tested backup and recovery, change windows, validation and a documented rollback or recovery decision. Implementation is separately scoped; uninterrupted operation is not guaranteed.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -281,6 +295,20 @@
                 "href": "/zion-app-network/brief/pt/ai-backup-recovery.html#task-example",
                 "label": "Comparar a indisponibilidade com a lacuna de dados"
               }
+            }
+          ]
+        },
+        {
+          "id": "ocvs-upgrade-readiness",
+          "title": "Planeje a preparação para atualização do Oracle Cloud VMware Solution",
+          "intro": "A Oracle anunciou melhorias nas atualizações progressivas em 17 de novembro de 2026. No OCVS, a mudança de versão principal do VMware exige substituir hosts ESXi; uma atualização secundária suportada dentro da mesma versão principal pode ser in-place ou usar hosts substitutos. O administrador conclui a atualização real do VMware antes de registrar a nova versão no OCI; mudar a versão pelo console ou API não instala o software. Orientação oficial: https://docs.oracle.com/en-us/iaas/Content/VMware/Concepts/upgrade.htm",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparação do OCVS",
+              "description": "Revise o inventário não confidencial autorizado de versões e clusters, capacidade/reservas, compatibilidade, backup e recuperação testados, janelas, validação e decisão documentada de rollback ou recuperação. A implementação tem escopo separado; não há garantia de operação sem interrupção.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
         }
@@ -434,6 +462,20 @@
               }
             }
           ]
+        },
+        {
+          "id": "ocvs-upgrade-readiness",
+          "title": "Prepare la actualización de Oracle Cloud VMware Solution",
+          "intro": "Oracle anunció mejoras en la actualización gradual el 17 de noviembre de 2026. En OCVS, un cambio de versión principal de VMware requiere reemplazar hosts ESXi; una actualización menor compatible dentro de la misma versión principal puede realizarse in situ o con hosts de reemplazo. El administrador completa la actualización real de VMware antes de registrar la nueva versión en OCI; cambiar la versión en la consola o API no instala el software. Guía oficial: https://docs.oracle.com/en-us/iaas/Content/VMware/Concepts/upgrade.htm",
+          "resources": [
+            {
+              "name": "Discovery gratuito para la preparación de OCVS",
+              "description": "Revise el inventario autorizado no confidencial de versiones y clústeres, capacidad/reservas, compatibilidad, pruebas de copias y recuperación, ventanas de cambio, validación y una decisión documentada de reversión o recuperación. La implementación se define por separado; no se garantiza la continuidad sin interrupción.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -585,6 +627,20 @@
               }
             }
           ]
+        },
+        {
+          "id": "ocvs-upgrade-readiness",
+          "title": "Préparez la mise à niveau d’Oracle Cloud VMware Solution",
+          "intro": "Oracle a annoncé des améliorations des mises à niveau progressives le 17 novembre 2026. Dans OCVS, un changement de version majeure de VMware nécessite le remplacement des hôtes ESXi ; une mise à niveau mineure prise en charge au sein de la même version majeure peut être effectuée sur place ou avec des hôtes de remplacement. L’administrateur termine la mise à niveau effective de VMware avant d’enregistrer la nouvelle version dans OCI ; modifier la version via la console ou l’API n’installe pas le logiciel. Guide officiel : https://docs.oracle.com/en-us/iaas/Content/VMware/Concepts/upgrade.htm",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer OCVS",
+              "description": "Examinez l’inventaire non confidentiel autorisé des versions et clusters, la capacité et les réservations, la compatibilité, les sauvegardes et restaurations testées, les fenêtres de changement, la validation et une décision documentée de retour arrière ou de reprise. La mise en œuvre est définie séparément ; la continuité sans interruption n’est pas garantie.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -734,6 +790,20 @@
                 "href": "/zion-app-network/brief/de/ai-backup-recovery.html#task-example",
                 "label": "Ausfallzeit mit der Datenlücke vergleichen"
               }
+            }
+          ]
+        },
+        {
+          "id": "ocvs-upgrade-readiness",
+          "title": "Upgrade-Bereitschaft für Oracle Cloud VMware Solution planen",
+          "intro": "Oracle kündigte Verbesserungen für rollierende Upgrades am 17. November 2026 an. Bei OCVS erfordert ein VMware-Wechsel der Hauptversion den Austausch von ESXi-Hosts; ein unterstütztes Minor-Upgrade innerhalb derselben Hauptversion kann direkt auf dem Host oder mit Ersatzhosts erfolgen. Die Administration führt das tatsächliche VMware-Upgrade durch, bevor die neue Version in OCI erfasst wird; eine Versionsänderung per Konsole oder API installiert keine Software. Offizielle Anleitung: https://docs.oracle.com/en-us/iaas/Content/VMware/Concepts/upgrade.htm",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur OCVS-Bereitschaft",
+              "description": "Prüfen Sie freigegebene, nicht vertrauliche Versions- und Clusterinventare, Kapazität und Reservierungen, Kompatibilität, getestete Sicherung und Wiederherstellung, Wartungsfenster, Validierung und eine dokumentierte Rollback- oder Wiederherstellungsentscheidung. Die Umsetzung wird separat vereinbart; ein unterbrechungsfreier Betrieb ist nicht garantiert.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
             }
           ]
         }
