@@ -7489,7 +7489,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 questionnaire = guides.ORIGIN + expected + '#dq'
                 all_discovery = [a['href'] for a in Page(rendered).find('a')
                                  if urlsplit(a['href']).path.endswith('/discovery/')]
-                self.assertEqual(all_discovery, [expected, questionnaire, questionnaire, expected, expected])
+                self.assertEqual(all_discovery, [expected, questionnaire, questionnaire, questionnaire, expected, expected])
                 start = rendered.split(f'id="start-here-{locale}"', 1)[1].split('</section>', 1)[0]
                 actions = [a for a in Page(start).find('a')
                            if urlsplit(a['href']).path.endswith('/discovery/')]
@@ -8564,8 +8564,8 @@ class LocalizedGuideTests(unittest.TestCase):
                         # Existing intake, GDC and Azure Arc readiness cards.
                         expected = ['en', 'en', 'en']
                     elif model['id'] == 'catalog-navigation':
-                        # Existing intake and KMS readiness cards.
-                        expected = ['en', 'en']
+                        # Existing intake, KMS and EPM readiness cards.
+                        expected = ['en', 'en', 'en']
                     else:
                         expected = [] if model['id'] == 'asset-return-verification' else ['en']
                     self.assertEqual(absolute_links, expected)
@@ -10051,6 +10051,26 @@ class LocalizedGuideTests(unittest.TestCase):
                                   {'href': guides.route(labs, locale) + '#secops-labs-continuity', 'hreflang': lang}])
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
                 self.assertEqual(guides.render(labs, locale, self.models).count('id="secops-labs-continuity"'), 1)
+
+
+    def test_oracle_epm_automation_ai_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="oracle-epm-automation-ai-readiness"'), 1)
+                self.assertEqual(html.count('href="#oracle-epm-automation-ai-readiness"'), 1)
+                section = html.split('id="oracle-epm-automation-ai-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('Cloud EPM', 'EPM Automate', 'EPM Agent', '26.08', '26.09', '26.10',
+                             '26.12', '27.01', '2027', 'JDK 17', 'JDK 21', 'Linux/UNIX',
+                             '.epw', '26dec-edmcs-wn-t80627.htm', '26nov-edmcs-wn-t79821.htm'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
 if __name__=='__main__':
