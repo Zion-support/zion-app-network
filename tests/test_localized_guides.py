@@ -8552,7 +8552,11 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertNotIn(exact_discovery, hrefs)
                         exact_discovery += '#dq'
                     absolute_links = [a.get('hreflang') for a in anchors if a['href'] == exact_discovery]
-                    expected = [] if model['id'] == 'asset-return-verification' else ['en']
+                    if model['id'] == 'service-request':
+                        # Existing intake card plus the explicit GDC readiness card.
+                        expected = ['en', 'en']
+                    else:
+                        expected = [] if model['id'] == 'asset-return-verification' else ['en']
                     self.assertEqual(absolute_links, expected)
                     self.assertTrue({'/discovery/',guides.ORIGIN+'/discovery/'}.isdisjoint(hrefs))
                 self.assertIn('/zion-app-network/directory-'+locale+'.html',hrefs)
