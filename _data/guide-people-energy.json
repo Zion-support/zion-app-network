@@ -153,6 +153,20 @@
           ]
         },
         {
+          "id": "amazon-q-browser-extension-readiness",
+          "title": "Prepare Amazon Q Business browser extension security",
+          "intro": "The AWS bulletin 2026-240-AWS of 30 December 2026 (CVE-2026-156608) applies to the Amazon Q Business extension for Chrome and Firefox before 1.0.2003.0, not all Amazon Q products. AWS recommends the latest version. An upgrade leaves the stored URL intact: users who signed in through a suggested URL on an affected version should also sign out and enter their known organizational Amazon Q URL. If updating is delayed, avoid suggested URLs and verify the organization’s URL before sign-in. https://aws.amazon.com/security/security-bulletins/2026-240-aws/",
+          "resources": [
+            {
+              "name": "Free AI browser extension security Discovery",
+              "description": "Review an authorized sanitized browser/extension version inventory, organizational URL verification ownership, managed update policy, communication and user confirmation evidence with fictional offline cases. Refer any suspected incident to the authorized security team; do not infer compromise, collect credentials or use real accounts. No live changes; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
+        },
+        {
           "id": "energy-water",
           "returnLink": {
             "href": "/zion-app-network/app-network-energy-utilities.html#operating-hours",
@@ -377,6 +391,20 @@
             {
               "name": "Discovery gratuito para preparação de acesso WorkSpaces",
               "description": "Revise inventário sanitizado de desktops e diretórios, privilégio mínimo, condições de confiança, necessidades dos aplicativos, testes isolados, responsáveis e plano autorizado de revogação e recuperação. Sem credenciais, dados pessoais, alterações de acesso ou garantias de segurança. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "amazon-q-browser-extension-readiness",
+          "title": "Prepare a segurança da extensão Amazon Q Business",
+          "intro": "O boletim AWS 2026-240-AWS de 30 de dezembro de 2026 (CVE-2026-156608) abrange a extensão Amazon Q Business para Chrome e Firefox anterior à versão 1.0.2003.0, não todos os produtos Amazon Q. A AWS recomenda a versão mais recente. A atualização preserva a URL armazenada: quem entrou por uma URL sugerida em versão afetada deve também sair da extensão e inserir a URL Amazon Q conhecida da organização. Se a atualização atrasar, evite URLs sugeridas e confirme a URL da organização antes de entrar. https://aws.amazon.com/security/security-bulletins/2026-240-aws/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de segurança de extensões de IA",
+              "description": "Revise inventário sanitizado autorizado de navegador/versão de extensão, responsáveis pela verificação da URL organizacional, política de atualização gerenciada, comunicação e evidências de confirmação dos usuários com casos fictícios offline. Encaminhe suspeitas à equipe de segurança autorizada; não presuma comprometimento, não recolha credenciais nem use contas reais. Sem mudanças reais; implementação paga separada.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -615,6 +643,20 @@
           ]
         },
         {
+          "id": "amazon-q-browser-extension-readiness",
+          "title": "Prepare la seguridad de la extensión Amazon Q Business",
+          "intro": "El boletín AWS 2026-240-AWS del 30 de diciembre de 2026 (CVE-2026-156608) cubre la extensión Amazon Q Business para Chrome y Firefox anterior a 1.0.2003.0, no todos los productos Amazon Q. AWS recomienda la última versión. La actualización conserva la URL guardada: quienes iniciaron sesión mediante una URL sugerida en una versión afectada también deben cerrar sesión e introducir la URL Amazon Q conocida de su organización. Si se retrasa la actualización, evite las URL sugeridas y confirme la URL de la organización antes de iniciar sesión. https://aws.amazon.com/security/security-bulletins/2026-240-aws/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de seguridad de extensiones de IA",
+              "description": "Revise inventario saneado autorizado de navegadores/versiones, responsables de verificar la URL organizacional, política de actualizaciones gestionadas, comunicación y pruebas de confirmación de usuarios con casos ficticios sin conexión. Derive sospechas al equipo de seguridad autorizado; no presuponga compromiso ni recopile credenciales o use cuentas reales. Sin cambios reales; implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
+        },
+        {
           "id": "energy-water",
           "returnLink": {
             "href": "/zion-app-network/app-network-energy-utilities-es.html#operating-hours",
@@ -846,6 +888,20 @@
           ]
         },
         {
+          "id": "amazon-q-browser-extension-readiness",
+          "title": "Préparez la sécurité de l’extension Amazon Q Business",
+          "intro": "Le bulletin AWS 2026-240-AWS du 30 décembre 2026 (CVE-2026-156608) concerne l’extension Amazon Q Business pour Chrome et Firefox antérieure à 1.0.2003.0, pas tous les produits Amazon Q. AWS recommande la dernière version. La mise à jour conserve l’URL mémorisée : les personnes connectées via une URL suggérée sur une version concernée doivent aussi se déconnecter puis saisir l’URL Amazon Q connue de leur organisation. Si la mise à jour est retardée, évitez les URL suggérées et confirmez l’URL de l’organisation avant connexion. https://aws.amazon.com/security/security-bulletins/2026-240-aws/",
+          "resources": [
+            {
+              "name": "Discovery gratuit de sécurité des extensions IA",
+              "description": "Examinez l’inventaire assaini autorisé des navigateurs/versions, les responsables de vérification de l’URL organisationnelle, la politique de mise à jour gérée, la communication et les preuves de confirmation utilisateur avec des cas fictifs hors ligne. Confiez les soupçons à l’équipe de sécurité autorisée ; ne présumez pas une compromission, ne collectez pas d’identifiants d’accès et n’utilisez pas de comptes réels. Aucune modification réelle ; mise en œuvre payante séparée.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
+        },
+        {
           "id": "energy-water",
           "returnLink": {
             "href": "/zion-app-network/app-network-energy-utilities-fr.html#operating-hours",
@@ -1070,6 +1126,20 @@
             {
               "name": "Kostenloses Discovery zur WorkSpaces-Zugriffsbereitschaft",
               "description": "Prüfen Sie bereinigte Desktop- und Verzeichnisinventare, geringste Rechte, Vertrauensbedingungen, Anwendungsbedarf, isolierte Tests, Zuständigkeiten und einen freigegebenen Widerrufs- und Wiederherstellungsplan. Keine Zugangsdaten, personenbezogenen Daten, Zugriffsänderungen oder Sicherheitsgarantien. Kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "amazon-q-browser-extension-readiness",
+          "title": "Sicherheit der Amazon Q Business-Browsererweiterung vorbereiten",
+          "intro": "Die AWS-Meldung 2026-240-AWS vom 30. Dezember 2026 (CVE-2026-156608) betrifft die Amazon Q Business-Erweiterung für Chrome und Firefox vor 1.0.2003.0, nicht alle Amazon Q-Produkte. AWS empfiehlt die neueste Version. Ein Update behält die gespeicherte URL bei: Wer sich über eine vorgeschlagene URL mit einer betroffenen Version angemeldet hat, sollte sich zusätzlich abmelden und die bekannte Amazon Q-URL der Organisation eingeben. Bei verspätetem Update vorgeschlagene URLs vermeiden und die Organisations-URL vor der Anmeldung bestätigen. https://aws.amazon.com/security/security-bulletins/2026-240-aws/",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery für die Sicherheit von KI-Erweiterungen",
+              "description": "Freigegebenes bereinigtes Browser-/Versionsinventar, Zuständigkeit für die Prüfung der Organisations-URL, verwaltete Update-Richtlinie, Kommunikation und Nutzerbestätigungen anhand fiktiver Offline-Fälle prüfen. Verdachtsfälle dem zuständigen Sicherheitsteam melden; keine Kompromittierung unterstellen, Zugangsdaten erfassen oder echte Konten nutzen. Keine Live-Änderungen; kostenpflichtige Umsetzung separat.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"

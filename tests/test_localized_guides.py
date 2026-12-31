@@ -9963,5 +9963,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_amazon_q_browser_extension_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="amazon-q-browser-extension-readiness"'), 1)
+                self.assertEqual(html.count('href="#amazon-q-browser-extension-readiness"'), 1)
+                section = html.split('id="amazon-q-browser-extension-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('2026-240-AWS', 'CVE-2026-156608', '1.0.2003.0', 'Amazon Q Business',
+                             'Chrome', 'Firefox', 'URL',
+                             'https://aws.amazon.com/security/security-bulletins/2026-240-aws/'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()
