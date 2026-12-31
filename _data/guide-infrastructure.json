@@ -146,6 +146,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "ec2-allowed-amis-readiness",
+          "title": "Plan organization-based EC2 Allowed AMIs controls",
+          "intro": "AWS announced on 29 December 2026 that EC2 can stamp the owning account’s organization path on newly created AMIs in Regions where stamping is enabled, and use organization or OU criteria in Allowed AMIs. The stamp is not backfilled onto older AMIs, is not updated after creation, and identifies the image owner rather than its ancestry or trusted provenance. Start with audit mode to identify affected images before enforcement. https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/ · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html",
+          "resources": [
+            {
+              "name": "Free Discovery for image governance readiness",
+              "description": "Review a sanitized account/Region and image inventory, owner criteria for unstamped images, AWS Marketplace and managed-service dependencies, AWS Backup restore tests (including logically air-gapped vaults where applicable), exception owners and rollback. Validate in an isolated environment before an authorized change; no credentials, policy activation or security guarantee. Paid implementation separate.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -306,6 +320,20 @@
             {
               "name": "Discovery gratuito para preparação do OCVS",
               "description": "Revise o inventário não confidencial autorizado de versões e clusters, capacidade/reservas, compatibilidade, backup e recuperação testados, janelas, validação e decisão documentada de rollback ou recuperação. A implementação tem escopo separado; não há garantia de operação sem interrupção.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "ec2-allowed-amis-readiness",
+          "title": "Planeje controles EC2 Allowed AMIs por organização",
+          "intro": "Em 29 de dezembro de 2026, a AWS anunciou que o EC2 pode registrar o caminho da organização da conta proprietária em AMIs recém-criadas nas regiões com essa funcionalidade habilitada, e usar critérios de organização ou OU no Allowed AMIs. O registro não é inserido retroativamente em AMIs antigas, não é atualizado após criação e identifica o proprietário da imagem, não a ancestralidade nem a procedência confiável. Comece pelo modo de auditoria para identificar imagens afetadas antes de aplicar restrições. https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/ · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparação de governança de imagens",
+              "description": "Revise inventário sanitizado de contas/regiões e imagens, critérios de proprietário para AMIs sem registro, dependências do AWS Marketplace e serviços gerenciados, testes de restauração AWS Backup (inclusive cofres logicamente isolados quando aplicável), responsáveis por exceções e rollback. Valide em ambiente isolado antes de uma mudança autorizada; sem credenciais, ativação de políticas ou garantias de segurança. Implementação paga separada.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -476,6 +504,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "ec2-allowed-amis-readiness",
+          "title": "Planifique controles EC2 Allowed AMIs por organización",
+          "intro": "El 29 de diciembre de 2026 AWS anunció que EC2 puede registrar la ruta de organización de la cuenta propietaria en AMIs nuevas en regiones con esta función habilitada y usar criterios de organización u OU en Allowed AMIs. La marca no se aplica retroactivamente a las AMIs antiguas ni se actualiza después de la creación; identifica al propietario, no la ascendencia ni la procedencia fiable. Comience en modo auditoría para identificar imágenes afectadas antes de aplicar restricciones. https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/ · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar la gobernanza de imágenes",
+              "description": "Revise inventario sanitizado de cuentas/regiones e imágenes, criterios de propietario para AMIs sin marca, dependencias de AWS Marketplace y servicios gestionados, pruebas de restauración AWS Backup (incluidas bóvedas aisladas lógicamente cuando corresponda), responsables de excepciones y reversión. Valide en un entorno aislado antes de un cambio autorizado; sin credenciales, activación de políticas ni garantías de seguridad. Implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -641,6 +683,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "ec2-allowed-amis-readiness",
+          "title": "Planifiez les contrôles EC2 Allowed AMIs par organisation",
+          "intro": "Le 29 décembre 2026, AWS a annoncé qu’EC2 peut enregistrer le chemin d’organisation du compte propriétaire sur les nouvelles AMIs dans les régions où cette fonction est activée, et utiliser des critères d’organisation ou d’OU dans Allowed AMIs. Le marquage n’est pas rétroactif, n’est pas actualisé après création et identifie le propriétaire plutôt que la filiation ou une provenance fiable. Commencez en mode audit pour identifier les images concernées avant toute restriction. https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/ · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer la gouvernance des images",
+              "description": "Examinez un inventaire assaini des comptes/régions et images, les critères de propriétaire pour les AMIs non marquées, les dépendances AWS Marketplace et services gérés, les tests de restauration AWS Backup (y compris les coffres logiquement isolés le cas échéant), les responsables des exceptions et le retour arrière. Validez en environnement isolé avant tout changement autorisé ; sans identifiants, activation de politique ni garantie de sécurité. Mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -801,6 +857,20 @@
             {
               "name": "Kostenloses Discovery zur OCVS-Bereitschaft",
               "description": "Prüfen Sie freigegebene, nicht vertrauliche Versions- und Clusterinventare, Kapazität und Reservierungen, Kompatibilität, getestete Sicherung und Wiederherstellung, Wartungsfenster, Validierung und eine dokumentierte Rollback- oder Wiederherstellungsentscheidung. Die Umsetzung wird separat vereinbart; ein unterbrechungsfreier Betrieb ist nicht garantiert.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "ec2-allowed-amis-readiness",
+          "title": "Organisationsbasierte EC2 Allowed AMIs planen",
+          "intro": "AWS kündigte am 29. Dezember 2026 an, dass EC2 den Organisationspfad des Eigentümerkontos bei neu erstellten AMIs in Regionen mit aktivierter Funktion erfassen und Organisations- oder OU-Kriterien in Allowed AMIs nutzen kann. Die Kennzeichnung wird nicht rückwirkend ergänzt oder nach Erstellung aktualisiert und identifiziert den Eigentümer, nicht die Abstammung oder vertrauenswürdige Herkunft. Beginnen Sie im Audit-Modus, um betroffene Images vor der Durchsetzung zu ermitteln. https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/ · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html · https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur Image-Governance",
+              "description": "Prüfen Sie bereinigte Konto-/Regions- und Image-Inventare, Eigentümerkriterien für unmarkierte AMIs, AWS Marketplace- und Managed-Service-Abhängigkeiten, AWS Backup-Wiederherstellungstests (einschließlich logisch isolierter Tresore, soweit anwendbar), Ausnahmeverantwortliche und Rollback. Validieren Sie in einer isolierten Umgebung vor einer freigegebenen Änderung; keine Zugangsdaten, Richtlinienaktivierung oder Sicherheitsgarantien. Kostenpflichtige Umsetzung separat.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
