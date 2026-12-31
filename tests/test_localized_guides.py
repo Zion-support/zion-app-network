@@ -10172,5 +10172,39 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_ibm_support_case_api_continuity_has_local_links_and_no_live_submission(self):
+        anchor = "ibm-support-api-continuity"
+        notice = "https://cloud.ibm.com/docs/overview?topic=overview-whatsnew"
+        api = "https://cloud.ibm.com/docs/apis/support-center/case-management-v2"
+        for locale, lang in (("en", "en"), ("pt", "pt-BR"), ("es", "es"), ("fr", "fr"), ("de", "de")):
+            with self.subTest(locale=locale):
+                suffix = "" if locale == "en" else "-" + locale
+                filename = f"app-network-ai-customer-support-2026{suffix}.html"
+                source = (ROOT / filename).read_text(encoding="utf-8")
+                page = Page(source)
+                self.assertEqual(page.find("html"), [{"lang": lang}])
+                self.assertIn({"rel": "canonical", "href": f"https://ziontechgroup.com/zion-app-network/{filename}"},
+                              page.find("link"))
+                self.assertEqual(source.count(f'id="{anchor}"'), 1)
+                wrapper = f'<section aria-labelledby="{anchor}">'
+                self.assertEqual(source.count(wrapper), 1)
+                block = source.split(wrapper, 1)[1].split("</section>", 1)[0]
+                section = Page(block)
+                self.assertEqual(section.find("h2"), [{"id": anchor, "tabindex": "-1"}])
+                for term in ("IBM", "2026", "2027", "V1", "V2", "IAM"):
+                    self.assertIn(term, block)
+                self.assertEqual(section.find("a"), [
+                    {"href": notice, "hreflang": "en"},
+                    {"href": api, "hreflang": "en"},
+                    {"href": f"/{locale}/discovery/", "hreflang": lang},
+                ])
+                self.assertEqual(sum(link.get("href", "").endswith("#pilot-acceptance-example")
+                                     for link in page.find("a")), 1)
+                self.assertEqual(sum(link.get("href", "").endswith("/discovery/#dq")
+                                     for link in page.find("a")), 1)
+                self.assertEqual(section.find("form") + section.find("input") + section.find("button")
+                                 + section.find("script"), [])
+
+
 if __name__=='__main__':
     unittest.main()
