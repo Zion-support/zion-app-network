@@ -260,6 +260,20 @@
               "language": "en"
             }
           ]
+        },
+        {
+          "id": "oci-opensearch-continuity",
+          "title": "Plan OCI Search with OpenSearch 1.2.4 continuity",
+          "intro": "Oracle says that remaining OCI Search with OpenSearch 1.2.4 clusters will be backed up during the January 2027 maintenance cycle, become inaccessible for 30 days and then be deleted. No exact January date is stated. Verify your affected clusters now; this is not a guarantee that Oracle's backup will be recoverable. Oracle recommends cloning and upgrading for risk reduction; a direct upgrade cannot be cancelled once started, and downgrades are unsupported. If an index uses a RAG pipeline, direct upgrade to 3.2.0 fails; Oracle identifies snapshot and restore as the workaround. Confirm eligible target versions and test before changing live traffic. https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Concepts/supportedversions.htm · https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Tasks/inlineupgradingacluster.htm",
+          "resources": [
+            {
+              "name": "Free OpenSearch continuity Discovery",
+              "description": "Review approved non-confidential versions, index and integration inventory, snapshot restoration evidence, compatible target, query and RAG validation, cutover and recovery criteria. Paid implementation is separately scoped; no recovery or uptime guarantee.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -479,6 +493,20 @@
               "href": "https://ziontechgroup.com/zion-app-network/home-pt.html",
               "description": "Volte ao ponto de entrada existente da rede e às demais coleções.",
               "language": "pt"
+            }
+          ]
+        },
+        {
+          "id": "oci-opensearch-continuity",
+          "title": "Planeje a continuidade do OCI Search with OpenSearch 1.2.4",
+          "intro": "A Oracle informa que os clusters OCI Search with OpenSearch 1.2.4 restantes receberão backup no ciclo de manutenção de janeiro de 2027, ficarão inacessíveis por 30 dias e depois serão excluídos. Não há data exata em janeiro. Verifique os clusters afetados agora; isso não garante que o backup da Oracle seja recuperável. A Oracle recomenda clonar e atualizar para reduzir riscos; uma atualização direta não pode ser cancelada após começar, e downgrade não é suportado. Se algum índice usar pipeline RAG, a atualização direta para 3.2.0 falha; a Oracle indica snapshot e restauração como alternativa. Confirme as versões de destino elegíveis e teste antes de mudar o tráfego real. https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Concepts/supportedversions.htm · https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Tasks/inlineupgradingacluster.htm",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade OpenSearch",
+              "description": "Revise inventário não confidencial autorizado de versões, índices e integrações, evidências de restauração de snapshots, destino compatível, validação de consultas e RAG, critérios de corte e recuperação. A implementação paga tem escopo separado; sem garantia de recuperação ou disponibilidade.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
         }
@@ -702,6 +730,20 @@
               "language": "es"
             }
           ]
+        },
+        {
+          "id": "oci-opensearch-continuity",
+          "title": "Planifique la continuidad de OCI Search with OpenSearch 1.2.4",
+          "intro": "Oracle indica que los clústeres restantes de OCI Search with OpenSearch 1.2.4 tendrán copia de seguridad durante el ciclo de mantenimiento de enero de 2027, quedarán inaccesibles durante 30 días y después se eliminarán. No se indica una fecha exacta en enero. Verifique ahora sus clústeres afectados; esto no garantiza la recuperación de la copia de Oracle. Oracle recomienda clonar y actualizar para reducir riesgos; una actualización directa no puede cancelarse una vez iniciada, y no se admite volver a una versión anterior. Si un índice utiliza un pipeline RAG, la actualización directa a 3.2.0 falla; Oracle indica instantánea y restauración como alternativa. Confirme versiones de destino elegibles y pruebe antes de cambiar el tráfico real. https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Concepts/supportedversions.htm · https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Tasks/inlineupgradingacluster.htm",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad de OpenSearch",
+              "description": "Revise el inventario autorizado no confidencial de versiones, índices e integraciones, evidencias de restauración de instantáneas, destino compatible, validación de consultas y RAG, criterios de transición y recuperación. La implementación de pago se define por separado; sin garantías de recuperación ni disponibilidad.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -923,6 +965,20 @@
               "language": "fr"
             }
           ]
+        },
+        {
+          "id": "oci-opensearch-continuity",
+          "title": "Planifiez la continuité d’OCI Search with OpenSearch 1.2.4",
+          "intro": "Oracle indique que les clusters OCI Search with OpenSearch 1.2.4 restants seront sauvegardés lors du cycle de maintenance de janvier 2027, rendus inaccessibles pendant 30 jours puis supprimés. Aucune date précise en janvier n’est indiquée. Vérifiez vos clusters concernés sans attendre ; la sauvegarde Oracle ne garantit pas la récupération. Oracle recommande de cloner puis de mettre à niveau pour réduire les risques ; une mise à niveau directe ne peut plus être annulée après son démarrage et le retour à une version antérieure n’est pas pris en charge. Si un index utilise un pipeline RAG, la mise à niveau directe vers 3.2.0 échoue ; Oracle préconise l’instantané et la restauration comme solution de contournement. Confirmez les versions cibles éligibles et testez avant de modifier le trafic réel. https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Concepts/supportedversions.htm · https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Tasks/inlineupgradingacluster.htm",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité OpenSearch",
+              "description": "Examinez l’inventaire non confidentiel autorisé des versions, index et intégrations, les preuves de restauration des instantanés, la cible compatible, la validation des requêtes et du RAG, les critères de bascule et de reprise. La mise en œuvre payante est définie séparément ; aucune garantie de récupération ou de disponibilité.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1142,6 +1198,20 @@
               "href": "https://ziontechgroup.com/zion-app-network/home-de.html",
               "description": "Kehren Sie zum bestehenden Netzwerkzugang und seinen weiteren Sammlungen zurück.",
               "language": "de"
+            }
+          ]
+        },
+        {
+          "id": "oci-opensearch-continuity",
+          "title": "Kontinuität für OCI Search with OpenSearch 1.2.4 planen",
+          "intro": "Oracle teilt mit, dass verbleibende OCI Search with OpenSearch 1.2.4-Cluster im Wartungszyklus Januar 2027 gesichert, 30 Tage lang unzugänglich gemacht und anschließend gelöscht werden. Ein konkretes Januardatum ist nicht angegeben. Prüfen Sie betroffene Cluster jetzt; die Oracle-Sicherung garantiert keine Wiederherstellung. Oracle empfiehlt Klonen und Upgrade zur Risikominimierung; ein direktes Upgrade kann nach dem Start nicht abgebrochen werden, und ein Downgrade wird nicht unterstützt. Nutzt ein Index eine RAG-Pipeline, schlägt das direkte Upgrade auf 3.2.0 fehl; Oracle nennt Snapshot und Wiederherstellung als Alternative. Bestätigen Sie zulässige Zielversionen und testen Sie vor der Änderung des produktiven Datenverkehrs. https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Concepts/supportedversions.htm · https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Tasks/inlineupgradingacluster.htm",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur OpenSearch-Kontinuität",
+              "description": "Prüfen Sie freigegebene, nicht vertrauliche Inventare von Versionen, Indizes und Integrationen, Nachweise zur Snapshot-Wiederherstellung, kompatible Ziele, Abfrage- und RAG-Validierung sowie Umschalt- und Wiederherstellungskriterien. Die kostenpflichtige Umsetzung wird separat vereinbart; keine Garantie für Wiederherstellung oder Verfügbarkeit.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
             }
           ]
         }

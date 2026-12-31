@@ -9760,5 +9760,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_oci_opensearch_continuity_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="oci-opensearch-continuity"'), 1)
+                self.assertEqual(html.count('href="#oci-opensearch-continuity"'), 1)
+                section = html.split('id="oci-opensearch-continuity"', 1)[1].split('</section>', 1)[0]
+                for term in ('1.2.4', '2027', '30', 'RAG', '3.2.0',
+                             'supportedversions.htm', 'inlineupgradingacluster.htm'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()
