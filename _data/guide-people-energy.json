@@ -139,6 +139,20 @@
           ]
         },
         {
+          "id": "workspaces-personal-iam-readiness",
+          "title": "Review IAM roles for WorkSpaces Personal",
+          "intro": "AWS announced IAM roles for WorkSpaces Personal on 29 December 2026. The role must be in the same account, with a WorkSpaces trust policy; AWS recommends the aws:SourceAccount condition. A desktop-specific role overrides the inherited directory role; removing it can restore inheritance. An attached role without permission policies can prevent that inheritance. Every user and application on the desktop can use its role permissions. Temporary credentials last up to one hour; removing a role does not immediately revoke them, and revoking role sessions affects every use of that role. https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/ · https://docs.aws.amazon.com/workspaces/latest/adminguide/manage-iam-roles.html",
+          "resources": [
+            {
+              "name": "Free Discovery for WorkSpaces access readiness",
+              "description": "Review a sanitized desktop and directory inventory, least privilege, trust conditions, application needs, test isolation, ownership, and an approved revocation and recovery plan. No credentials or personal data needed; no access changes or security guarantees. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
+        },
+        {
           "id": "energy-water",
           "returnLink": {
             "href": "/zion-app-network/app-network-energy-utilities.html#operating-hours",
@@ -352,6 +366,20 @@
               "source": "https://github.com/Zion-support/employee-sentiment-pulse",
               "description": "Referência original mantida com limite de privacidade. Não use dados de atividade para inferir emoções, saúde ou perspectivas de emprego de uma pessoa. Considere apenas feedback voluntário e agregado após revisar privacidade e acesso.",
               "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "workspaces-personal-iam-readiness",
+          "title": "Revise funções IAM no WorkSpaces Personal",
+          "intro": "Em 29 de dezembro de 2026, a AWS anunciou funções IAM para WorkSpaces Personal. A função deve estar na mesma conta, com uma política de confiança para WorkSpaces; a AWS recomenda a condição aws:SourceAccount. Uma função específica do desktop substitui a herdada do diretório; removê-la pode restaurar a herança. Uma função associada sem políticas de permissões pode impedir essa herança. Todos os usuários e aplicativos do desktop podem usar as permissões da função. As credenciais temporárias duram até uma hora; remover a função não as revoga de imediato, e revogar sessões afeta todos os usos dessa função. https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/ · https://docs.aws.amazon.com/workspaces/latest/adminguide/manage-iam-roles.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparação de acesso WorkSpaces",
+              "description": "Revise inventário sanitizado de desktops e diretórios, privilégio mínimo, condições de confiança, necessidades dos aplicativos, testes isolados, responsáveis e plano autorizado de revogação e recuperação. Sem credenciais, dados pessoais, alterações de acesso ou garantias de segurança. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
         },
@@ -573,6 +601,20 @@
           ]
         },
         {
+          "id": "workspaces-personal-iam-readiness",
+          "title": "Revise los roles IAM de WorkSpaces Personal",
+          "intro": "AWS anunció roles IAM para WorkSpaces Personal el 29 de diciembre de 2026. El rol debe pertenecer a la misma cuenta y tener una política de confianza para WorkSpaces; AWS recomienda la condición aws:SourceAccount. Un rol específico del escritorio sustituye al heredado del directorio; eliminarlo puede restaurar la herencia. Un rol asociado sin políticas de permisos puede impedir esa herencia. Todos los usuarios y aplicaciones del escritorio pueden usar los permisos del rol. Las credenciales temporales duran hasta una hora; retirar el rol no las revoca inmediatamente y revocar sesiones afecta todos los usos de ese rol. https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/ · https://docs.aws.amazon.com/workspaces/latest/adminguide/manage-iam-roles.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar el acceso WorkSpaces",
+              "description": "Revise un inventario sanitizado de escritorios y directorios, privilegio mínimo, condiciones de confianza, necesidades de aplicaciones, pruebas aisladas, responsables y plan autorizado de revocación y recuperación. Sin credenciales, datos personales, cambios de acceso ni garantías de seguridad. Implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
+        },
+        {
           "id": "energy-water",
           "returnLink": {
             "href": "/zion-app-network/app-network-energy-utilities-es.html#operating-hours",
@@ -790,6 +832,20 @@
           ]
         },
         {
+          "id": "workspaces-personal-iam-readiness",
+          "title": "Examinez les rôles IAM de WorkSpaces Personal",
+          "intro": "AWS a annoncé les rôles IAM pour WorkSpaces Personal le 29 décembre 2026. Le rôle doit appartenir au même compte et avoir une politique de confiance pour WorkSpaces ; AWS recommande la condition aws:SourceAccount. Un rôle propre au poste remplace celui hérité du répertoire ; le retirer peut rétablir l’héritage. Un rôle associé sans politique d’autorisation peut empêcher cet héritage. Tous les utilisateurs et applications du poste peuvent utiliser les permissions du rôle. Les identifiants temporaires durent jusqu’à une heure ; retirer le rôle ne les révoque pas immédiatement et révoquer les sessions affecte tous les usages du rôle. https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/ · https://docs.aws.amazon.com/workspaces/latest/adminguide/manage-iam-roles.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer les accès WorkSpaces",
+              "description": "Examinez un inventaire assaini des postes et répertoires, le moindre privilège, les conditions de confiance, les besoins des applications, les tests isolés, les responsables et un plan autorisé de révocation et reprise. Sans identifiants, données personnelles, modification des accès ni garantie de sécurité. Mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
+        },
+        {
           "id": "energy-water",
           "returnLink": {
             "href": "/zion-app-network/app-network-energy-utilities-fr.html#operating-hours",
@@ -1003,6 +1059,20 @@
               "source": "https://github.com/Zion-support/employee-sentiment-pulse",
               "description": "Ursprüngliche Referenz mit Datenschutzgrenze erhalten. Leiten Sie aus Aktivitätsdaten keine individuellen Emotionen, Gesundheit oder Beschäftigungsaussichten ab. Erwägen Sie nur freiwillige, zusammengefasste Rückmeldungen nach Prüfung von Datenschutz und Zugriff.",
               "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "workspaces-personal-iam-readiness",
+          "title": "IAM-Rollen für WorkSpaces Personal prüfen",
+          "intro": "AWS kündigte am 29. Dezember 2026 IAM-Rollen für WorkSpaces Personal an. Die Rolle muss demselben Konto angehören und eine Vertrauensrichtlinie für WorkSpaces enthalten; AWS empfiehlt die Bedingung aws:SourceAccount. Eine desktopspezifische Rolle überschreibt die geerbte Verzeichnisrolle; ihre Entfernung kann die Vererbung wiederherstellen. Eine zugewiesene Rolle ohne Berechtigungsrichtlinien kann diese Vererbung verhindern. Alle Benutzer und Anwendungen des Desktops können die Rollenberechtigungen nutzen. Temporäre Zugangsdaten gelten bis zu einer Stunde; das Entfernen der Rolle widerruft sie nicht sofort, und der Sitzungswiderruf betrifft jede Nutzung dieser Rolle. https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/ · https://docs.aws.amazon.com/workspaces/latest/adminguide/manage-iam-roles.html",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur WorkSpaces-Zugriffsbereitschaft",
+              "description": "Prüfen Sie bereinigte Desktop- und Verzeichnisinventare, geringste Rechte, Vertrauensbedingungen, Anwendungsbedarf, isolierte Tests, Zuständigkeiten und einen freigegebenen Widerrufs- und Wiederherstellungsplan. Keine Zugangsdaten, personenbezogenen Daten, Zugriffsänderungen oder Sicherheitsgarantien. Kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
             }
           ]
         },

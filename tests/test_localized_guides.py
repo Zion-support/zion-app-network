@@ -9843,5 +9843,24 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_workspaces_personal_iam_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'people-energy')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="workspaces-personal-iam-readiness"'), 1)
+                self.assertEqual(html.count('href="#workspaces-personal-iam-readiness"'), 1)
+                section = html.split('id="workspaces-personal-iam-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('WorkSpaces Personal', 'IAM', 'aws:SourceAccount', '2026',
+                             'workspaces-iam-roles-personal', 'manage-iam-roles'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()
