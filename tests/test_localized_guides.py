@@ -10008,5 +10008,26 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_opensearch_dls_patch_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="opensearch-dls-patch-readiness"'), 1)
+                self.assertEqual(html.count('href="#opensearch-dls-patch-readiness"'), 1)
+                section = html.split('id="opensearch-dls-patch-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('2026-241-AWS', 'CVE-2026-156607', 'Document-Level Security', 'DLS',
+                             'OpenSearch Security Plugin', 'Amazon OpenSearch Service', '1.0.0.0',
+                             '2.19.8.0', '3.0.0.0', '3.10.0.0', 'R20260720-P1',
+                             'https://aws.amazon.com/security/security-bulletins/2026-241-aws/'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()
