@@ -7488,7 +7488,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 questionnaire = guides.ORIGIN + expected + '#dq'
                 all_discovery = [a['href'] for a in Page(rendered).find('a')
                                  if urlsplit(a['href']).path.endswith('/discovery/')]
-                self.assertEqual(all_discovery, [expected, questionnaire, expected, expected])
+                self.assertEqual(all_discovery, [expected, questionnaire, questionnaire, expected, expected])
                 start = rendered.split(f'id="start-here-{locale}"', 1)[1].split('</section>', 1)[0]
                 actions = [a for a in Page(start).find('a')
                            if urlsplit(a['href']).path.endswith('/discovery/')]
@@ -8559,8 +8559,8 @@ class LocalizedGuideTests(unittest.TestCase):
                         self.assertNotIn(exact_discovery, hrefs)
                         exact_discovery += '#dq'
                     absolute_links = [a.get('hreflang') for a in anchors if a['href'] == exact_discovery]
-                    if model['id'] == 'service-request':
-                        # Existing intake card plus the explicit GDC readiness card.
+                    if model['id'] in {'service-request', 'catalog-navigation'}:
+                        # Existing intake card plus the explicit GDC or KMS readiness card.
                         expected = ['en', 'en']
                     else:
                         expected = [] if model['id'] == 'asset-return-verification' else ['en']
@@ -9815,6 +9815,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 section = html.split('id="secops-labs-continuity"', 1)[1].split('</section>', 1)[0]
                 for term in ('SecOps Labs', '2026', '2027', '11',
                              'chronicle/docs/deprecations', 'secops/google-secops-labs'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
+    def test_rds_blue_green_kms_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="rds-blue-green-kms-readiness"'), 1)
+                self.assertEqual(html.count('href="#rds-blue-green-kms-readiness"'), 1)
+                section = html.split('id="rds-blue-green-kms-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('2026', 'KMS', 'Aurora Global Database', 'TargetResourceConfigurations', 'PITR',
+                             'amazon-rds-blue-green-encryption-changes', 'blue-green-deployments-considerations'):
                     self.assertIn(term, section)
                 self.assertNotIn('<form', section)
                 prefix = '' if locale == 'pt' else '/' + locale

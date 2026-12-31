@@ -131,6 +131,20 @@
           ]
         },
         {
+          "id": "rds-blue-green-kms-readiness",
+          "title": "Plan an RDS Blue/Green encryption change",
+          "intro": "AWS announced on 29 December 2026 that eligible RDS MySQL, PostgreSQL, MariaDB and Aurora MySQL/PostgreSQL Blue/Green deployments can encrypt an unencrypted database or change its AWS KMS key. Changing encrypted storage to unencrypted is not supported. Aurora Global Database does not support TargetResourceConfigurations for this change. Different KMS keys prevent Aurora volume cloning; green preparation takes longer and both full-size volumes incur charges while they coexist. https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/ · https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-considerations.html · https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-considerations.html",
+          "resources": [
+            {
+              "name": "Free Discovery for encryption change readiness",
+              "description": "Review eligible engine/version, least-privilege KMS access, tested backups, PITR history, replication, cutover and rollback or recovery criteria. Budget coexistence and retained blue resources; no zero-downtime or savings guarantee. Paid implementation separate.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
+        },
+        {
           "id": "resource-path-en",
           "title": "Prepare work and review it",
           "intro": "Use the collections to find local draft tools, manual review guides and technical planning resources.",
@@ -497,6 +511,20 @@
               "description": "Confira a disponibilidade confirmada e as competências necessárias. O guia mostra por que a capacidade semanal, por si só, não garante cobertura no pico.",
               "language": "pt",
               "linkLabel": "Abrir o guia de equipe e escalas"
+            }
+          ]
+        },
+        {
+          "id": "rds-blue-green-kms-readiness",
+          "title": "Planeje a mudança de criptografia RDS Blue/Green",
+          "intro": "Em 29 de dezembro de 2026, a AWS anunciou que implantações Blue/Green elegíveis de RDS MySQL, PostgreSQL, MariaDB e Aurora MySQL/PostgreSQL podem criptografar bancos não criptografados ou trocar a chave AWS KMS. Não é possível remover a criptografia. Aurora Global Database não suporta TargetResourceConfigurations para essa mudança. Chaves KMS diferentes impedem a clonagem do volume Aurora, prolongam a preparação do green e geram cobrança por ambos os volumes completos enquanto coexistirem. https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/ · https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-considerations.html · https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-considerations.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar a mudança de criptografia",
+              "description": "Revise engine/versão elegível, acesso KMS com privilégio mínimo, backups testados, histórico PITR, replicação, corte e critérios de rollback ou recuperação. Orce coexistência e retenção do blue; sem garantia de ausência de interrupção ou economia. Implementação paga separada.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
         },
@@ -870,6 +898,20 @@
           ]
         },
         {
+          "id": "rds-blue-green-kms-readiness",
+          "title": "Planifique el cambio de cifrado RDS Blue/Green",
+          "intro": "El 29 de diciembre de 2026 AWS anunció que implementaciones Blue/Green elegibles de RDS MySQL, PostgreSQL, MariaDB y Aurora MySQL/PostgreSQL pueden cifrar bases no cifradas o cambiar su clave AWS KMS. No se admite quitar el cifrado. Aurora Global Database no admite TargetResourceConfigurations para este cambio. Claves KMS distintas impiden clonar el volumen Aurora, alargan la preparación de green y generan cargos por ambos volúmenes completos mientras coexistan. https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/ · https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-considerations.html · https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-considerations.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparar el cambio de cifrado",
+              "description": "Revise motor/versión elegible, acceso KMS de mínimo privilegio, copias probadas, historial PITR, replicación, transición y criterios de reversión o recuperación. Presupueste coexistencia y retención de blue; sin garantías de continuidad ni ahorros. Implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
+        },
+        {
           "id": "resource-path-es",
           "title": "Prepare y revise el trabajo",
           "intro": "Use las colecciones para encontrar herramientas locales de borradores, guías de revisión manual y recursos de planificación técnica.",
@@ -1239,6 +1281,20 @@
           ]
         },
         {
+          "id": "rds-blue-green-kms-readiness",
+          "title": "Planifiez un changement de chiffrement RDS Blue/Green",
+          "intro": "Le 29 décembre 2026, AWS a annoncé que les déploiements Blue/Green éligibles RDS MySQL, PostgreSQL, MariaDB et Aurora MySQL/PostgreSQL peuvent chiffrer une base non chiffrée ou changer sa clé AWS KMS. La suppression du chiffrement n’est pas prise en charge. Aurora Global Database ne prend pas en charge TargetResourceConfigurations pour ce changement. Des clés KMS différentes empêchent le clonage du volume Aurora, prolongent la préparation de green et entraînent des frais pour les deux volumes complets tant qu’ils coexistent. https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/ · https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-considerations.html · https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-considerations.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer le changement de chiffrement",
+              "description": "Examinez moteur/version éligible, accès KMS au moindre privilège, sauvegardes testées, historique PITR, réplication, bascule et critères de retour arrière ou reprise. Prévoyez les coûts de coexistence et de conservation de blue ; aucune garantie de continuité ni d’économie. Mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
+        },
+        {
           "id": "resource-path-fr",
           "title": "Préparez et relisez le travail",
           "intro": "Les collections regroupent des outils locaux de rédaction, des guides de relecture manuelle et des ressources de préparation technique.",
@@ -1604,6 +1660,20 @@
               "description": "Prüfen Sie bestätigte Verfügbarkeit und die nötigen Fähigkeiten. Der Leitfaden zeigt, warum Wochenkapazität keine Abdeckung zur Spitzenzeit garantiert.",
               "language": "de",
               "linkLabel": "Leitfaden zur Personal- und Schichtplanung öffnen"
+            }
+          ]
+        },
+        {
+          "id": "rds-blue-green-kms-readiness",
+          "title": "RDS Blue/Green-Verschlüsselungsänderung planen",
+          "intro": "AWS kündigte am 29. Dezember 2026 an, dass geeignete Blue/Green-Bereitstellungen von RDS MySQL, PostgreSQL, MariaDB und Aurora MySQL/PostgreSQL unverschlüsselte Datenbanken verschlüsseln oder ihren AWS KMS-Schlüssel wechseln können. Das Entfernen der Verschlüsselung wird nicht unterstützt. Aurora Global Database unterstützt TargetResourceConfigurations für diese Änderung nicht. Unterschiedliche KMS-Schlüssel verhindern das Klonen des Aurora-Volumes, verlängern die Green-Vorbereitung und verursachen Kosten für beide vollständigen Volumes während der Koexistenz. https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/ · https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments-considerations.html · https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-considerations.html",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur Verschlüsselungsänderung",
+              "description": "Prüfen Sie geeignete Engine/Version, KMS-Zugriff nach dem Prinzip geringster Rechte, getestete Sicherungen, PITR-Historie, Replikation, Umschaltung und Rollback- oder Wiederherstellungskriterien. Budgetieren Sie Koexistenz und Aufbewahrung von Blue; keine Garantie für unterbrechungsfreien Betrieb oder Einsparungen. Kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
             }
           ]
         },
