@@ -9940,5 +9940,28 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_gke_node_patch_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'infrastructure')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="gke-node-patch-readiness"'), 1)
+                self.assertEqual(html.count('href="#gke-node-patch-readiness"'), 1)
+                section = html.split('id="gke-node-patch-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('GCP-2026-102', 'CVE-2026-145930', '2026', 'COS', 'Ubuntu',
+                             'Autopilot', 'GKE Sandbox', 'Windows Server', 'TLS',
+                             '1.32.13-gke.3586000', '1.33.13-gke.2870000',
+                             '1.34.13-gke.1521000', '1.35.12-gke.1152000',
+                             '1.36.8-gke.1202000', '1.37.4-gke.1236000',
+                             'PodDisruptionBudget', 'security-bulletins'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()
