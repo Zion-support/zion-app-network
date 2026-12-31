@@ -263,6 +263,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "oracle-autonomous-backup-retention-readiness",
+          "title": "Review Oracle Autonomous AI Database backup retention after termination",
+          "intro": "On 2026-11-24 Oracle introduced post-termination retention for Autonomous Database Serverless ECPU. Default retention is up to 72 hours, less if the automatic backup retention is shorter; alternatively retain each backup for the remainder of the configured 1–60 day window, not a fresh window. Backup storage is billed hourly while retained; charges cease as backups expire. Long-term backups may expire earlier than their individual terms and are for cloning, not restoring the source. Undelete requires a first automatic backup (which can take up to 4 hours); OCPU and Developers, refreshable clones, Backup-Based Disaster Recovery peers and Autonomous Data Guard standby databases cannot use Undelete. Developers ECPU does support the retention setting. Undelete backbills the running database period; storage already billed under full retention is not double billed. Backup Retention Lock prevents changing automatic and post-termination retention; after termination under full retention settings cannot be changed or self-purged. Contact Oracle Support if assistance is required. https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-retain-backup.htm · https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/backup-intro.html · https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-undelete.html",
+          "resources": [
+            {
+              "name": "Free Oracle backup retention Discovery",
+              "description": "Review only sanitized metadata: compute model, database type, first backup evidence, timestamps, configured retention, Backup Retention Lock, long-term backup expiry, estimated storage costs, dependencies and authorized decision maker. Rehearse a fictional expiry/charge scenario and recovery acceptance criteria. No tenant, credentials, actual data access, deletion, restoration or recovery guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -530,6 +544,20 @@
             {
               "name": "Discovery gratuito de integração de storage",
               "description": "Revise inventário autorizado e sanitizado de versões e datastores, dependências do VASA Provider/SRA e funções dos sites; valide confiança nos certificados e RBAC de menor privilégio sem enfraquecer controles. O backup do appliance ONTAP tools permite recuperar o appliance, não substitui backup do storage ONTAP ou da configuração vCenter. Planeje ensaio isolado de failover/recuperação com cargas fictícias, rollback aprovado e responsável pela decisão. Não é necessário fornecer credenciais, configuração real ou acesso à produção. Implementação com escopo e orçamento separados.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "oracle-autonomous-backup-retention-readiness",
+          "title": "Revise a retenção de backup após encerramento do Oracle Autonomous AI Database",
+          "intro": "Em 2026-11-24 a Oracle introduziu retenção após encerramento no Autonomous Database Serverless ECPU. O padrão retém backups por até 72 horas, menos se a retenção automática for menor; alternativamente cada backup permanece pelo restante da janela configurada de 1–60 dias, sem reiniciá-la. O armazenamento de backup é cobrado por hora enquanto retido; a cobrança cessa conforme backups expiram. Backups de longo prazo podem expirar antes do prazo individual e servem para clonagem, não restauração da origem. Undelete exige primeiro backup automático (pode levar até 4 horas); OCPU e Developers, clones atualizáveis, peers Backup-Based Disaster Recovery e standby Autonomous Data Guard não suportam Undelete. Developers ECPU suporta a configuração de retenção. Undelete cobra retroativamente o período como banco ativo; armazenamento já faturado na retenção integral não é cobrado duas vezes. Backup Retention Lock impede alterar retenção automática e pós-encerramento; após encerramento com retenção integral, não é possível alterar configurações ou expurgar por conta própria. Contate Oracle Support se precisar de assistência. https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-retain-backup.htm · https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/backup-intro.html · https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-undelete.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de retenção de backup Oracle",
+              "description": "Revise somente metadados sanitizados: modelo de computação, tipo de banco, evidência do primeiro backup, horários, retenção configurada, Backup Retention Lock, expiração dos backups de longo prazo, estimativa de armazenamento, dependências e responsável autorizado. Ensaie cenário fictício de expiração/cobrança e critérios de aceitação da recuperação. Sem tenant, credenciais, acesso a dados reais, exclusão, restauração ou garantia de recuperação. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -807,6 +835,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "oracle-autonomous-backup-retention-readiness",
+          "title": "Revisa la retención de backups tras la terminación de Oracle Autonomous AI Database",
+          "intro": "El 2026-11-24 Oracle introdujo retención tras terminación en Autonomous Database Serverless ECPU. Por defecto conserva backups hasta 72 horas, menos si la retención automática es inferior; alternativamente cada backup queda por el resto de la ventana configurada de 1–60 días, sin reiniciarla. El almacenamiento se factura por hora mientras se conserva; cesa a medida que expiran backups. Las copias de largo plazo pueden expirar antes de su plazo individual y sirven para clonar, no restaurar el origen. Undelete requiere el primer backup automático (puede tardar hasta 4 horas); OCPU y Developers, clones actualizables, pares Backup-Based Disaster Recovery y standby Autonomous Data Guard no soportan Undelete. Developers ECPU sí soporta la configuración de retención. Undelete factura retroactivamente el período como base activa; almacenamiento ya facturado bajo retención completa no se cobra de nuevo. Backup Retention Lock impide modificar retención automática y posterior; tras terminar con retención completa no se pueden cambiar ajustes ni purgar por cuenta propia. Contacta con Oracle Support si necesitas asistencia. https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-retain-backup.htm · https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/backup-intro.html · https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-undelete.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de retención de backups Oracle",
+              "description": "Revisa solo metadatos saneados: modelo de cómputo, tipo de base, evidencia del primer backup, tiempos, retención configurada, Backup Retention Lock, expiración de copias a largo plazo, costes de almacenamiento estimados, dependencias y responsable autorizado. Ensaya un escenario ficticio de expiración/cobro y criterios de aceptación de recuperación. Sin tenant, credenciales, acceso a datos reales, eliminación, restauración ni garantía de recuperación. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1079,6 +1121,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "oracle-autonomous-backup-retention-readiness",
+          "title": "Examiner la rétention des sauvegardes Oracle Autonomous AI Database après résiliation",
+          "intro": "Le 2026-11-24 Oracle a introduit la rétention après résiliation pour Autonomous Database Serverless ECPU. Par défaut, les sauvegardes sont conservées jusqu’à 72 heures, moins si la rétention automatique est plus courte ; sinon chaque sauvegarde reste pour le solde de la fenêtre configurée de 1–60 jours, sans nouveau délai. Le stockage est facturé à l’heure tant que conservé ; les frais cessent à expiration des sauvegardes. Les sauvegardes à long terme peuvent expirer avant leur durée individuelle et servent au clonage, pas à restaurer la source. Undelete exige une première sauvegarde automatique (jusqu’à 4 heures) ; OCPU et Developers, clones actualisables, pairs Backup-Based Disaster Recovery et standby Autonomous Data Guard ne prennent pas en charge Undelete. Developers ECPU permet toutefois le réglage de rétention. Undelete refacture rétroactivement la période comme base active ; le stockage déjà facturé sous rétention intégrale ne l’est pas deux fois. Backup Retention Lock empêche de modifier les rétentions automatique et après résiliation ; après résiliation avec rétention intégrale, aucun changement de réglage ni purge autonome. Contactez Oracle Support si nécessaire. https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-retain-backup.htm · https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/backup-intro.html · https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-undelete.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit de rétention des sauvegardes Oracle",
+              "description": "Examiner uniquement des métadonnées assainies : modèle de calcul, type de base, preuve de première sauvegarde, horaires, rétention, Backup Retention Lock, expiration des sauvegardes à long terme, coûts estimés, dépendances et responsable autorisé. Répéter un scénario fictif d’expiration/facturation et les critères d’acceptation de récupération. Aucun tenant, identifiant secret, accès à des données réelles, suppression, restauration ni garantie de récupération. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1346,6 +1402,20 @@
             {
               "name": "Kostenloses Discovery zur Storage-Integration",
               "description": "Prüfen Sie ein freigegebenes bereinigtes Inventar aus Versionen, Datastore-Typen, VASA Provider/SRA-Abhängigkeiten und Standortrollen; validieren Sie Zertifikatsvertrauen und RBAC mit minimalen Rechten ohne Sicherheitskontrollen abzuschwächen. Backups der ONTAP tools-Appliance dienen ihrer Wiederherstellung, nicht dem Backup des ONTAP-Speichers oder der vCenter-Konfiguration. Planen Sie einen isolierten Failover-/Wiederherstellungstest mit fiktiven Lasten, freigegebenem Rollback und Entscheidungsverantwortlichen. Keine Zugangsdaten, reale Konfiguration oder Produktionszugriff erforderlich. Kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "oracle-autonomous-backup-retention-readiness",
+          "title": "Oracle Autonomous AI Database Backup-Aufbewahrung nach Beendigung prüfen",
+          "intro": "Am 2026-11-24 führte Oracle Aufbewahrung nach Beendigung für Autonomous Database Serverless ECPU ein. Standardmäßig bleiben Backups bis zu 72 Stunden, kürzer bei kürzerer automatischer Aufbewahrung; alternativ bleibt jedes Backup für den Rest des konfigurierten 1–60-Tage-Fensters, nicht für eine neue Frist. Backup-Speicher wird stündlich berechnet, solange er aufbewahrt wird; Kosten enden mit Ablauf der Backups. Langzeit-Backups können vor ihrer individuellen Frist ablaufen und dienen zum Klonen, nicht zur Wiederherstellung der Quelle. Undelete setzt ein erstes automatisches Backup voraus (bis zu 4 Stunden); OCPU und Developers, aktualisierbare Klone, Backup-Based Disaster Recovery-Peers und Autonomous Data Guard-Standby-Datenbanken unterstützen Undelete nicht. Developers ECPU unterstützt die Aufbewahrungseinstellung. Undelete berechnet rückwirkend den Zeitraum als laufende Datenbank; bereits berechneter Backup-Speicher bei voller Aufbewahrung wird nicht doppelt berechnet. Backup Retention Lock sperrt Änderungen an automatischer und nachgelagerter Aufbewahrung; nach Beendigung bei voller Aufbewahrung keine Änderung oder eigenständige Löschung. Bei Bedarf Oracle Support kontaktieren. https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-11-retain-backup.htm · https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/backup-intro.html · https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-undelete.html",
+          "resources": [
+            {
+              "name": "Kostenlose Oracle-Backup-Aufbewahrungs-Discovery",
+              "description": "Nur bereinigte Metadaten prüfen: Compute-Modell, Datenbanktyp, Nachweis erstes Backup, Zeitpunkte, Aufbewahrung, Backup Retention Lock, Langzeit-Backup-Ablauf, geschätzte Speicherkosten, Abhängigkeiten und autorisierte Zuständigkeit. Fiktives Ablauf-/Abrechnungsszenario sowie Akzeptanzkriterien der Wiederherstellung erproben. Kein Tenant, keine Zugangsdaten, echten Datenzugriffe, Löschung, Wiederherstellung oder Wiederherstellungsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
