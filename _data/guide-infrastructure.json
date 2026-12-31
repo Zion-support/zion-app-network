@@ -202,6 +202,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "ibm-cos-flex-to-csi-readiness",
+          "title": "Prepare IBM Kubernetes Object Storage FlexVolume-to-CSI readiness",
+          "intro": "IBM Cloud Kubernetes Service 1.34 support ends 2027-01-20, separately from the tentative end-2027 FlexVolume support deadline on VPC only; Classic remains supported. IBM’s migration guide, updated 2026-12-29, requires VPC Gen 2, IBM Object CSI add-on, at least one Ubuntu worker (RHEL-only unsupported), and authorized RBAC. cos-flex-to-csi creates CSI PVC and Secret beside the originals, pointing at the same bucket, not a duplicate backup; the new Secret is in the PVC namespace. A backing PV with ibm.io/auto-delete-bucket: true blocks migration until reviewed and corrected by an authorized operator; the tool does not change it automatically. Preview the dry run and review both resource definitions. Bound confirms PVC binding, not working application mounts or read/write behavior. Validate workload access and shared Secret dependencies before any manual legacy cleanup; no automatic removal. The current documented offline version-check setting is --check-version=false; verify the release separately. https://paver.cloud.ibm.com/docs/containers?topic=containers-storage-cos-flex-to-csi · https://cloud.ibm.com/docs/containers?topic=containers-containers-relnotes",
+          "resources": [
+            {
+              "name": "Free IBM COS migration Discovery",
+              "description": "Review sanitized metadata only: cluster type, supported version, worker OS, add-on, PVC/PV mapping, auto-delete status, bucket alias, Secret dependency references without values, and change owner. Rehearse a fictional dry run, app mount and access checks, rollback decision and cleanup approval. No cluster, credential, customer data, actual bucket modification, workload cutover, deletion or uptime guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -418,6 +432,20 @@
             {
               "name": "Discovery gratuito de continuidade Azure Blueprints",
               "description": "Revise inventário sanitizado de definições, atribuições, dependências, responsáveis, RBAC efetivo e requisitos de bloqueio/negação. Ensaie a migração com templates ARM/Bicep fictícios isolados, compare o comportamento de permissões e ciclo de vida aprovado e registre alternativa e aprovação de mudança antes da transição real. Sem acesso a tenant real, credenciais, dados de clientes, exclusão ou alteração automática de acesso; sem garantia de proteção ou disponibilidade. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "ibm-cos-flex-to-csi-readiness",
+          "title": "Prepare a migração FlexVolume para CSI do Object Storage no IBM Kubernetes",
+          "intro": "O suporte ao IBM Cloud Kubernetes Service 1.34 termina em 2027-01-20, separado do prazo provisório de fim de 2027 para FlexVolume somente em VPC; Classic continua suportado. O guia IBM, atualizado em 2026-12-29, exige VPC Gen 2, add-on IBM Object CSI, pelo menos um worker Ubuntu (somente RHEL não suportado) e RBAC autorizado. cos-flex-to-csi cria PVC e Secret CSI ao lado dos originais, apontando para o mesmo bucket, não um backup duplicado; o novo Secret fica no namespace do PVC. PV com ibm.io/auto-delete-bucket: true bloqueia migração até revisão e correção por operador autorizado; a ferramenta não altera automaticamente. Revise a prévia dry run e as duas definições de recursos. Bound comprova vínculo do PVC, não montagem da aplicação ou leitura/escrita funcional. Valide acesso de workloads e dependências de Secret compartilhado antes da limpeza manual legada; sem remoção automática. A configuração offline atual documentada para check de versão é --check-version=false; valide a versão separadamente. https://paver.cloud.ibm.com/docs/containers?topic=containers-storage-cos-flex-to-csi · https://cloud.ibm.com/docs/containers?topic=containers-containers-relnotes",
+          "resources": [
+            {
+              "name": "Discovery gratuito de migração IBM COS",
+              "description": "Revise apenas metadados sanitizados: tipo de cluster, versão suportada, SO do worker, add-on, mapa PVC/PV, status auto-delete, alias de bucket, referências de dependências Secret sem valores e responsável pela mudança. Ensaie dry run fictício, testes de montagem/acesso, decisão de rollback e aprovação de limpeza. Sem cluster, credenciais, dados de cliente, alteração real de bucket, cutover, exclusão ou garantia de disponibilidade. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -644,6 +672,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "ibm-cos-flex-to-csi-readiness",
+          "title": "Prepara la migración FlexVolume a CSI de Object Storage en IBM Kubernetes",
+          "intro": "El soporte de IBM Cloud Kubernetes Service 1.34 termina el 2027-01-20, separado del plazo provisional de fines de 2027 para FlexVolume solo en VPC; Classic sigue soportado. La guía IBM, actualizada el 2026-12-29, exige VPC Gen 2, complemento IBM Object CSI, al menos un worker Ubuntu (solo RHEL no soportado) y RBAC autorizado. cos-flex-to-csi crea PVC y Secret CSI junto a los originales, apuntando al mismo bucket, no una copia de seguridad duplicada; el nuevo Secret queda en el namespace del PVC. Un PV con ibm.io/auto-delete-bucket: true bloquea la migración hasta la revisión y corrección por un operador autorizado; la herramienta no lo modifica automáticamente. Revisa la vista previa dry run y ambas definiciones de recursos. Bound confirma enlace de PVC, no montaje de la aplicación ni lectura/escritura funcional. Valida el acceso de workloads y las dependencias de Secret compartido antes de la limpieza manual de recursos legados; sin eliminación automática. La configuración offline documentada actual para verificar versión es --check-version=false; verifica la versión por separado. https://paver.cloud.ibm.com/docs/containers?topic=containers-storage-cos-flex-to-csi · https://cloud.ibm.com/docs/containers?topic=containers-containers-relnotes",
+          "resources": [
+            {
+              "name": "Discovery gratuito de migración IBM COS",
+              "description": "Revisa solo metadatos saneados: tipo de clúster, versión soportada, SO del worker, complemento, mapa PVC/PV, estado auto-delete, alias de bucket, referencias de dependencias Secret sin valores y responsable del cambio. Ensaya dry run ficticio, pruebas de montaje/acceso, decisión de rollback y aprobación de limpieza. Sin clúster, credenciales, datos de clientes, modificación real del bucket, cutover, eliminación ni garantía de disponibilidad. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -865,6 +907,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "ibm-cos-flex-to-csi-readiness",
+          "title": "Préparer la migration FlexVolume vers CSI pour Object Storage sur IBM Kubernetes",
+          "intro": "Le support d’IBM Cloud Kubernetes Service 1.34 prend fin le 2027-01-20, indépendamment de l’échéance provisoire fin 2027 de FlexVolume uniquement sur VPC ; Classic reste pris en charge. Le guide IBM, mis à jour le 2026-12-29, exige VPC Gen 2, le module IBM Object CSI, au moins un worker Ubuntu (RHEL seul non pris en charge) et RBAC autorisé. cos-flex-to-csi crée PVC et Secret CSI à côté des originaux, vers le même bucket, pas une sauvegarde dupliquée ; le nouveau Secret est dans le namespace du PVC. Un PV avec ibm.io/auto-delete-bucket: true bloque la migration avant examen et correction par un opérateur autorisé ; l’outil ne le modifie pas automatiquement. Examinez l’aperçu dry run et les deux définitions de ressources. Bound confirme la liaison du PVC, pas le montage applicatif ni la lecture/écriture opérationnelle. Validez l’accès des workloads et les dépendances de Secret partagé avant nettoyage manuel des ressources héritées ; aucune suppression automatique. Le réglage hors ligne documenté actuel de vérification de version est --check-version=false ; vérifiez la version séparément. https://paver.cloud.ibm.com/docs/containers?topic=containers-storage-cos-flex-to-csi · https://cloud.ibm.com/docs/containers?topic=containers-containers-relnotes",
+          "resources": [
+            {
+              "name": "Discovery gratuit de migration IBM COS",
+              "description": "Examiner uniquement les métadonnées assainies : type de cluster, version prise en charge, OS worker, module, carte PVC/PV, statut auto-delete, alias de bucket, références des dépendances Secret sans valeurs et responsable. Répéter dry run fictif, tests de montage/accès, décision de rollback et approbation du nettoyage. Aucun cluster, identifiant secret, donnée client, modification réelle de bucket, cutover, suppression ni garantie de disponibilité. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1081,6 +1137,20 @@
             {
               "name": "Kostenlose Azure-Blueprints-Kontinuitäts-Discovery",
               "description": "Bereinigtes Inventar von Definitionen, Zuweisungen, Abhängigkeiten, Zuständigkeiten, effektivem RBAC und Sperr-/Verweigerungsanforderungen prüfen. Migration mit isolierten fiktiven ARM/Bicep-Vorlagen erproben, genehmigtes Berechtigungs- und Lebenszyklusverhalten vergleichen, Rückfall und Änderungsfreigabe vor realem Wechsel dokumentieren. Kein echter Tenant-Zugriff, keine Zugangsdaten, Kundendaten, Löschung oder automatische Zugriffsänderung; keine Schutz- oder Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "ibm-cos-flex-to-csi-readiness",
+          "title": "IBM Kubernetes Object Storage FlexVolume-zu-CSI-Migration vorbereiten",
+          "intro": "Der Support für IBM Cloud Kubernetes Service 1.34 endet am 2027-01-20, unabhängig vom vorläufigen FlexVolume-Supportende Ende 2027 nur auf VPC; Classic bleibt unterstützt. Der IBM-Leitfaden, aktualisiert am 2026-12-29, verlangt VPC Gen 2, IBM Object CSI-Add-on, mindestens einen Ubuntu-Worker (nur RHEL nicht unterstützt) und autorisiertes RBAC. cos-flex-to-csi erstellt CSI-PVC und Secret neben den Originalen, auf denselben Bucket gerichtet, keine Backup-Kopie; das neue Secret liegt im PVC-Namespace. Ein PV mit ibm.io/auto-delete-bucket: true blockiert Migration bis zur Prüfung und Korrektur durch autorisierte Verantwortliche; keine automatische Änderung. Dry-run-Vorschau und beide Ressourcendefinitionen prüfen. Bound bestätigt PVC-Bindung, nicht den Anwendungsmount oder funktionale Lese-/Schreibvorgänge. Workload-Zugriff und gemeinsam genutzte Secret-Abhängigkeiten vor manueller Bereinigung der Altdatenressourcen validieren; keine automatische Löschung. Die aktuell dokumentierte Offline-Einstellung zur Versionsprüfung ist --check-version=false; Release separat prüfen. https://paver.cloud.ibm.com/docs/containers?topic=containers-storage-cos-flex-to-csi · https://cloud.ibm.com/docs/containers?topic=containers-containers-relnotes",
+          "resources": [
+            {
+              "name": "Kostenlose IBM-COS-Migrations-Discovery",
+              "description": "Nur bereinigte Metadaten prüfen: Clustertyp, unterstützte Version, Worker-OS, Add-on, PVC/PV-Zuordnung, auto-delete-Status, Bucket-Alias, Secret-Abhängigkeiten ohne Werte und Zuständigkeit. Fiktiven Dry-run, Mount-/Zugriffstests, Rollback-Entscheidung und Bereinigungsfreigabe erproben. Kein Cluster, keine Zugangsdaten, Kundendaten, echten Bucket-Änderungen, Cutover, Löschung oder Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
