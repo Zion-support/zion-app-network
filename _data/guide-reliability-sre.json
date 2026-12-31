@@ -274,6 +274,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "gemini-request-id-readiness",
+          "title": "Prepare Gemini support request evidence",
+          "intro": "Google's API error guide updated 27 December 2026 describes identifiers for Gemini on Google Cloud Agent Platform generateContent and streamGenerateContent v1/v1beta1. On standard success retain responseId or x-goog-request-id; on streaming success or mid-stream failure retain an earlier chunk's responseId, and on backend error before the first chunk retain the case-insensitive header if present. An early rejection or timeout can return neither. The header does not cover Chat Completions (OpenAI-compatible), Interactions, Gemini Live or batch prediction, and BigQuery request_id is distinct. https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests-for-support",
+          "resources": [
+            {
+              "name": "Free Discovery for support readiness",
+              "description": "Review the actual SDK and endpoint; check synthetic success, pre-chunk and mid-stream errors offline. Preserve IDs unchanged and only approved logs; if absent, keep UTC time, model, status/sanitized error, region and project reference in restricted support records. Do not collect prompts, output, credentials or personal data; no live calls, no support resolution guarantee. Paid implementation separate.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -504,6 +518,20 @@
             {
               "name": "Discovery gratuito de continuidade OpenSearch",
               "description": "Revise inventário não confidencial autorizado de versões, índices e integrações, evidências de restauração de snapshots, destino compatível, validação de consultas e RAG, critérios de corte e recuperação. A implementação paga tem escopo separado; sem garantia de recuperação ou disponibilidade.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "gemini-request-id-readiness",
+          "title": "Prepare evidências para suporte Gemini",
+          "intro": "O guia de erros de API do Google, atualizado em 27 de dezembro de 2026, descreve identificadores do Gemini no Google Cloud Agent Platform para generateContent e streamGenerateContent v1/v1beta1. Em sucesso comum, guarde responseId ou x-goog-request-id; em sucesso de streaming ou falha após início, preserve responseId de um bloco anterior; em erro do backend antes do primeiro bloco, guarde o cabeçalho, se presente, sem distinguir maiúsculas. Rejeição precoce ou timeout pode não fornecer nenhum. O cabeçalho não abrange Chat Completions (compatível OpenAI), Interactions, Gemini Live ou previsões em lote; request_id do BigQuery é distinto. https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests-for-support",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão para suporte",
+              "description": "Revise SDK e endpoint efetivos; teste offline casos fictícios de sucesso e erro antes e durante streaming. Preserve IDs intactos e apenas logs autorizados; se ausentes, guarde horário UTC, modelo, status/erro sanitizado, região e referência de projeto em registro restrito de suporte. Não recolha prompts, saídas, credenciais ou dados pessoais; sem chamadas reais nem garantia de resolução. Implementação paga separada.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -744,6 +772,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "gemini-request-id-readiness",
+          "title": "Prepare evidencias para soporte de Gemini",
+          "intro": "La guía de errores de API de Google, actualizada el 27 de diciembre de 2026, describe identificadores de Gemini en Google Cloud Agent Platform para generateContent y streamGenerateContent v1/v1beta1. En éxito normal conserve responseId o x-goog-request-id; en éxito de streaming o fallo a mitad, guarde responseId de un fragmento anterior; en error del backend antes del primer fragmento, conserve la cabecera si existe, sin distinguir mayúsculas. Un rechazo temprano o timeout puede no devolver ninguno. La cabecera no cubre Chat Completions (compatible con OpenAI), Interactions, Gemini Live ni predicción por lotes; request_id de BigQuery es distinto. https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests-for-support",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparación del soporte",
+              "description": "Revise SDK y endpoint reales; pruebe sin conexión casos ficticios de éxito y error antes y durante streaming. Conserve IDs íntegros y solo registros autorizados; si faltan, guarde hora UTC, modelo, estado/error saneado, región y referencia del proyecto en registros restringidos de soporte. No recoja prompts, salidas, credenciales ni datos personales; sin llamadas reales ni garantía de resolución. Implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -979,6 +1021,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "gemini-request-id-readiness",
+          "title": "Préparez les preuves pour le support Gemini",
+          "intro": "Le guide Google des erreurs API, mis à jour le 27 décembre 2026, décrit les identifiants Gemini sur Google Cloud Agent Platform pour generateContent et streamGenerateContent v1/v1beta1. En succès normal, conservez responseId ou x-goog-request-id ; en succès de streaming ou échec en cours, gardez responseId d’un fragment antérieur ; en erreur backend avant le premier fragment, conservez l’en-tête s’il existe, sans distinction de casse. Un rejet précoce ou timeout peut ne renvoyer aucun identifiant. L’en-tête ne couvre pas Chat Completions (compatible OpenAI), Interactions, Gemini Live ni les prédictions par lots ; request_id BigQuery est distinct. https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests-for-support",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer le support",
+              "description": "Vérifiez le SDK et le point d’accès réels ; testez hors ligne les cas fictifs de succès et d’erreur avant et pendant le streaming. Conservez les IDs intacts et uniquement les journaux autorisés ; en leur absence, gardez heure UTC, modèle, statut/erreur assainie, région et référence projet dans des dossiers de support restreints. Ne collectez ni prompts, sorties, identifiants d’accès ni données personnelles ; aucun appel réel ni garantie de résolution. Mise en œuvre payante séparée.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1209,6 +1265,20 @@
             {
               "name": "Kostenloses Discovery zur OpenSearch-Kontinuität",
               "description": "Prüfen Sie freigegebene, nicht vertrauliche Inventare von Versionen, Indizes und Integrationen, Nachweise zur Snapshot-Wiederherstellung, kompatible Ziele, Abfrage- und RAG-Validierung sowie Umschalt- und Wiederherstellungskriterien. Die kostenpflichtige Umsetzung wird separat vereinbart; keine Garantie für Wiederherstellung oder Verfügbarkeit.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "gemini-request-id-readiness",
+          "title": "Nachweise für den Gemini-Support vorbereiten",
+          "intro": "Googles API-Fehlerleitfaden vom 27. Dezember 2026 beschreibt Kennungen für Gemini auf Google Cloud Agent Platform bei generateContent und streamGenerateContent v1/v1beta1. Bei normalem Erfolg responseId oder x-goog-request-id speichern; bei Streaming-Erfolg oder Fehler im Verlauf responseId eines früheren Fragments sichern; bei Backend-Fehler vor dem ersten Fragment vorhandenen Header ohne Beachtung der Groß-/Kleinschreibung erfassen. Frühe Ablehnung oder Timeout kann ohne Kennung erfolgen. Der Header gilt nicht für Chat Completions (OpenAI-kompatibel), Interactions, Gemini Live oder Batch-Vorhersagen; BigQuery request_id ist anders. https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests-for-support",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur Support-Vorbereitung",
+              "description": "Tatsächliches SDK und Endpunkt prüfen; fiktive Erfolgs- und Fehlerfälle vor und während Streaming offline testen. IDs unverändert und nur freigegebene Protokolle speichern; fehlen sie, UTC-Zeit, Modell, Status/bereinigten Fehler, Region und Projektverweis in geschützten Support-Unterlagen erfassen. Keine Prompts, Ausgaben, Zugangsdaten oder personenbezogenen Daten sammeln; keine Live-Aufrufe oder Lösungsgarantie. Kostenpflichtige Umsetzung separat.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
