@@ -10180,6 +10180,43 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_azure_pipelines_hosted_image_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        dates = {
+            'en': ('17 September 2026', '23 and 30 March', '6 and 13 April 2027', '17 April 2027'),
+            'pt': ('17 de setembro de 2026', '23 e 30 de março', '6 e 13 de abril de 2027', '17 de abril de 2027'),
+            'es': ('17 de septiembre de 2026', '23 y 30 de marzo', '6 y 13 de abril de 2027', '17 de abril de 2027'),
+            'fr': ('17 septembre 2026', '23 et 30 mars', '6 et 13 avril 2027', '17 avril 2027'),
+            'de': ('17. September 2026', '23. und 30. März', '6. und 13. April 2027', '17. April 2027'),
+        }
+        prior = ('incident-evidence', 'controlled-change', 'on-call-planning', 'source-history',
+                 'oci-opensearch-continuity', 'opensearch-dls-patch-readiness',
+                 'gemini-request-id-readiness', 'lakewatch-explorations-continuity')
+        anchor = 'azure-pipelines-hosted-image-readiness'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="' + anchor + '"'), 1)
+                self.assertEqual(html.count('href="#' + anchor + '"'), 1)
+                self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
+                section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                for term in ('ubuntu-22.04', 'ubuntu-latest', 'ubuntu-24.04', 'ubuntu-26.04',
+                             'Azure DevOps Services', 'Managed DevOps Pools', '14:00 UTC', '00:00 UTC',
+                             'vmImage', 'Agent Specification',
+                             'learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops',
+                             *dates[locale]):
+                    self.assertIn(term, section)
+                for tag in ('form', 'input', 'button', 'iframe', 'script'):
+                    self.assertNotIn('<' + tag, section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                for existing in prior:
+                    self.assertEqual(html.count('id="' + existing + '"'), 1)
+                    self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
     def test_lakewatch_explorations_continuity_uses_local_free_discovery(self):
         model = next(g for g in self.models if g['id'] == 'reliability-sre')
         for locale in guides.LOCALES:

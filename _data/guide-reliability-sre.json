@@ -316,6 +316,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "azure-pipelines-hosted-image-readiness",
+          "title": "Prepare Azure Pipelines hosted image continuity",
+          "intro": "Microsoft's schedule covers Microsoft-hosted Ubuntu 22.04 agents (ubuntu-22.04) in Azure DevOps Services. Deprecation began on 17 September 2026. Scheduled brownouts temporarily fail affected jobs on 23 and 30 March and 6 and 13 April 2027, each from 14:00 UTC to 00:00 UTC the following day. Scheduled removal is 17 April 2027. Microsoft recommends moving to ubuntu-latest, ubuntu-24.04 or ubuntu-26.04 before removal; verify the actual software and version compatibility. This is not an Ubuntu OS retirement: self-hosted agents and container images are not directly affected, although a container job still needs a valid host. Managed DevOps Pools follow their own image lifecycle. https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops",
+          "resources": [
+            {
+              "name": "Free Azure Pipelines continuity Discovery",
+              "description": "Review sanitized agent queue/job-history inventory, templated YAML vmImage and classic Agent Specification. Identify compiler/runtime, packages, task and permissions dependencies; test an isolated fictional pipeline on a supported image and compare build, test and artifact evidence. Record approved cutover and fallback to a compatible supported image or separately managed environment, not to a removed image. No tenant access, credentials, customer data or production change; no build or uptime guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -588,6 +602,20 @@
             {
               "name": "Discovery gratuito de continuidade Lakewatch",
               "description": "Revise inventário sanitizado de consultas, responsáveis, acessos autorizados, retenção e compartilhamento, saída regional e entrega/reconciliação de alertas sintéticos, com dados fictícios offline e plano aprovado de mudança e recuperação. Sem tenant real, dados pessoais, credenciais, consulta real ou mudança de firewall; sem garantia de entrega, acesso ou economia. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "azure-pipelines-hosted-image-readiness",
+          "title": "Prepare a continuidade de imagens hospedadas do Azure Pipelines",
+          "intro": "O calendário da Microsoft abrange agentes Ubuntu 22.04 hospedados pela Microsoft (ubuntu-22.04) no Azure DevOps Services. A descontinuação começou em 17 de setembro de 2026. Interrupções programadas causarão falhas temporárias nos jobs afetados em 23 e 30 de março e 6 e 13 de abril de 2027, sempre das 14:00 UTC às 00:00 UTC do dia seguinte. A remoção está prevista para 17 de abril de 2027. A Microsoft recomenda migrar para ubuntu-latest, ubuntu-24.04 ou ubuntu-26.04 antes da remoção; valide compatibilidade real de software e versões. Não é a retirada do sistema Ubuntu: agentes autogerenciados e imagens de contêiner não são afetados diretamente, embora o job em contêiner ainda precise de um host válido. Managed DevOps Pools têm ciclo de vida próprio. https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Azure Pipelines",
+              "description": "Revise inventário sanitizado das filas e histórico de jobs, vmImage em YAML e templates, e Agent Specification em pipelines clássicos. Identifique dependências de compiladores/runtimes, pacotes, tarefas e permissões; teste um pipeline fictício isolado em imagem suportada e compare evidências de build, testes e artefatos. Registre transição aprovada e alternativa em imagem compatível suportada ou ambiente gerenciado em separado, não em imagem removida. Sem acesso a tenant, credenciais, dados de clientes ou mudança de produção; sem garantia de build ou disponibilidade. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -870,6 +898,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "azure-pipelines-hosted-image-readiness",
+          "title": "Prepara la continuidad de imágenes hospedadas de Azure Pipelines",
+          "intro": "El calendario de Microsoft cubre los agentes Ubuntu 22.04 hospedados por Microsoft (ubuntu-22.04) en Azure DevOps Services. La retirada comenzó el 17 de septiembre de 2026. Las interrupciones programadas provocarán fallos temporales de los trabajos afectados el 23 y 30 de marzo y el 6 y 13 de abril de 2027, de 14:00 UTC a 00:00 UTC del día siguiente en cada caso. La eliminación está prevista para el 17 de abril de 2027. Microsoft recomienda migrar a ubuntu-latest, ubuntu-24.04 o ubuntu-26.04 antes de esa fecha; verifica la compatibilidad real de software y versiones. No es la retirada del sistema Ubuntu: los agentes autohospedados y las imágenes de contenedor no se ven afectados directamente, aunque los trabajos en contenedores siguen necesitando un host válido. Managed DevOps Pools tiene su propio ciclo de vida de imágenes. https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad de Azure Pipelines",
+              "description": "Revisa un inventario saneado de colas e historial de trabajos, vmImage en YAML y plantillas, y Agent Specification de pipelines clásicos. Identifica dependencias de compiladores/runtimes, paquetes, tareas y permisos; prueba un pipeline ficticio aislado en una imagen admitida y compara evidencias de compilación, pruebas y artefactos. Registra una transición aprobada y una alternativa en una imagen compatible admitida o un entorno gestionado por separado, no en una imagen retirada. Sin acceso al tenant, credenciales, datos de clientes ni cambios de producción; sin garantía de compilación o disponibilidad. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -1147,6 +1189,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "azure-pipelines-hosted-image-readiness",
+          "title": "Préparer la continuité des images hébergées Azure Pipelines",
+          "intro": "Le calendrier de Microsoft concerne les agents Ubuntu 22.04 hébergés par Microsoft (ubuntu-22.04) dans Azure DevOps Services. La dépréciation a commencé le 17 septembre 2026. Des interruptions programmées feront temporairement échouer les travaux concernés les 23 et 30 mars et les 6 et 13 avril 2027, chaque fois de 14:00 UTC à 00:00 UTC le lendemain. La suppression est prévue le 17 avril 2027. Microsoft recommande de migrer vers ubuntu-latest, ubuntu-24.04 ou ubuntu-26.04 avant la suppression ; vérifiez la compatibilité réelle des logiciels et versions. Il ne s’agit pas du retrait du système Ubuntu : les agents auto-hébergés et les images de conteneur ne sont pas directement concernés, mais un travail en conteneur nécessite toujours un hôte valide. Managed DevOps Pools suit son propre cycle de vie des images. https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Azure Pipelines",
+              "description": "Examiner un inventaire assaini des files et historiques de travaux, vmImage dans YAML et les modèles, et Agent Specification des pipelines classiques. Identifier les dépendances de compilateurs/runtimes, paquets, tâches et autorisations ; tester un pipeline fictif isolé sur une image prise en charge et comparer les preuves de compilation, tests et artefacts. Consigner une transition approuvée et une solution de repli sur une image compatible prise en charge ou un environnement géré séparément, jamais une image supprimée. Aucun accès au tenant, identifiant secret, donnée client ou changement en production ; aucune garantie de compilation ou disponibilité. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1419,6 +1475,20 @@
             {
               "name": "Kostenlose Lakewatch-Kontinuitäts-Discovery",
               "description": "Bereinigtes Abfrageinventar, Zuständigkeiten, autorisierte Zugriffe, Aufbewahrungs-/Freigaberegeln, regionale ausgehende Verbindungen und synthetische Alarmzustellung/-abstimmung mit fiktiven Offline-Daten und genehmigtem Änderungs-/Wiederherstellungsplan prüfen. Kein echter Tenant, keine personenbezogenen Daten, Zugangsdaten, echte Abfrage oder Firewall-Änderung; keine Garantie für Zustellung, Zugriff oder Einsparungen. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "azure-pipelines-hosted-image-readiness",
+          "title": "Kontinuität gehosteter Azure-Pipelines-Images vorbereiten",
+          "intro": "Microsofts Zeitplan betrifft Microsoft-gehostete Ubuntu-22.04-Agents (ubuntu-22.04) in Azure DevOps Services. Die Abkündigung begann am 17. September 2026. Geplante Unterbrechungen lassen betroffene Jobs am 23. und 30. März sowie am 6. und 13. April 2027 vorübergehend fehlschlagen, jeweils von 14:00 UTC bis 00:00 UTC am Folgetag. Die Entfernung ist für den 17. April 2027 vorgesehen. Microsoft empfiehlt den Wechsel zu ubuntu-latest, ubuntu-24.04 oder ubuntu-26.04 vor der Entfernung; tatsächliche Software- und Versionskompatibilität prüfen. Es handelt sich nicht um die Abkündigung des Ubuntu-Betriebssystems: selbst gehostete Agents und Container-Images sind nicht direkt betroffen, doch Container-Jobs benötigen weiterhin einen gültigen Host. Managed DevOps Pools haben einen eigenen Image-Lebenszyklus. https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops",
+          "resources": [
+            {
+              "name": "Kostenlose Azure-Pipelines-Kontinuitäts-Discovery",
+              "description": "Bereinigtes Inventar von Agent-Warteschlangen und Jobverlauf, vmImage in YAML und Vorlagen sowie Agent Specification klassischer Pipelines prüfen. Abhängigkeiten von Compilern/Laufzeiten, Paketen, Tasks und Berechtigungen erfassen; eine isolierte fiktive Pipeline auf einem unterstützten Image testen und Build-, Test- und Artefaktnachweise vergleichen. Genehmigten Umstieg und Rückfall auf ein kompatibles unterstütztes Image oder eine separat verwaltete Umgebung dokumentieren, nicht auf ein entferntes Image. Kein Tenant-Zugriff, keine Zugangsdaten, Kundendaten oder Produktionsänderung; keine Build- oder Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"

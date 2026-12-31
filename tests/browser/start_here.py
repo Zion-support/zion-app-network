@@ -6798,6 +6798,67 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section).to_be_focused()
                     expect(section.locator("h2")).to_be_in_viewport()
 
+    def test_azure_pipelines_readiness_toc_and_discovery_are_local_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=incident-evidence", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        anchors = ("incident-evidence", "controlled-change", "on-call-planning", "source-history",
+                   "oci-opensearch-continuity", "opensearch-dls-patch-readiness",
+                   "gemini-request-id-readiness", "lakewatch-explorations-continuity",
+                   "azure-pipelines-hosted-image-readiness", "practice")
+        for locale, (suffix, _) in LOCALES.items():
+            name = f"app-network-batch57-sept27{suffix}.html"
+            guide = root + name
+            page.route(guide, lambda route, *, path=ROOT / name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            prefix = "" if locale == "pt-BR" else "/" + locale
+            discovery = ORIGIN + prefix + "/discovery/#dq"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", guide)
+                    toc = page.locator(".guide-contents a")
+                    expect(toc).to_have_count(len(anchors))
+                    for index, fragment in enumerate(anchors):
+                        expect(toc.nth(index)).to_have_attribute("href", "#" + fragment)
+                        expect(page.locator("#" + fragment)).to_have_count(1)
+                        if index:
+                            toc.nth(index - 1).press("Tab")
+                            expect(toc.nth(index)).to_be_focused()
+
+                    toc.nth(0).press("Enter")
+                    expect(page).to_have_url(guide + "#incident-evidence")
+                    expect(page.locator("#incident-evidence")).to_be_focused()
+                    expect(page.locator("#incident-evidence-title")).to_be_in_viewport()
+                    toc.last.press("Enter")
+                    expect(page).to_have_url(guide + "#practice")
+                    expect(page.locator("#practice-title")).to_be_in_viewport()
+
+                    section = page.locator("#azure-pipelines-hosted-image-readiness")
+                    toc.nth(8).press("Enter")
+                    expect(page).to_have_url(guide + "#azure-pipelines-hosted-image-readiness")
+                    expect(section).to_have_attribute("tabindex", "-1")
+                    expect(section).to_be_focused()
+                    expect(page.locator("#azure-pipelines-hosted-image-readiness-title")).to_be_in_viewport()
+                    expect(section).to_contain_text("ubuntu-22.04")
+                    expect(section.locator("form, input, button, iframe, script")).to_have_count(0)
+                    cta = section.get_by_role("link")
+                    expect(cta).to_have_count(1)
+                    expect(cta).to_have_attribute("href", discovery)
+                    expect(cta).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(cta).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(discovery)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#dq")).to_have_count(1)
+                    # The context serves a local landing marker, not the live questionnaire.
+
     def test_ontap_tools_readiness_toc_and_discovery_are_local_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
