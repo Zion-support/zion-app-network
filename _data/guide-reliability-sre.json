@@ -330,6 +330,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "ibm-cloud-elasticsearch-gen1-readiness",
+          "title": "Prepare for IBM Cloud Databases Elasticsearch Gen1 9.1 end of life",
+          "intro": "IBM lists 2027-02-11 as end of life for Databases for Elasticsearch v9.1 (Gen1). Active outdated deployments are forcibly upgraded to the next supported version; IBM offers no SLA or control over timing for forced upgrades, and downtime, incompatibilities or data loss may occur. Verify the permitted transition for the actual deployment; the published Gen2 policy instead lists no Elasticsearch EOL date and v8.19 as preferred. Do not assume Gen1 and Gen2 paths are interchangeable. For eligible Enterprise or Platinum in-place upgrades, verify Terraform provider 1.79.2 or later if using Terraform, cluster GREEN, at least 2 GB free disk and disk usage below 85%. Writes pause in READ-ONLY mode; a short outage is expected. Once started, upgrade cannot be cancelled or downgraded. Retain backup and rehearse restoration into a separate staging deployment. https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-versioning-policy · https://cloud.ibm.com/docs/databases-for-elasticsearch?topic=databases-for-elasticsearch-upgrading · https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy",
+          "resources": [
+            {
+              "name": "Free IBM Elasticsearch continuity Discovery",
+              "description": "Review a sanitized inventory of generation, version, plan, dependencies, owners, maintenance window and retention. Rehearse backup restoration, compatibility and write/read checks with fictional isolated data; compare recovery evidence and agree stop criteria and human approval. No credentials, customer data, live system access or automated upgrade; no rollback, recovery or availability guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -616,6 +630,20 @@
             {
               "name": "Discovery gratuito de continuidade Azure Pipelines",
               "description": "Revise inventário sanitizado das filas e histórico de jobs, vmImage em YAML e templates, e Agent Specification em pipelines clássicos. Identifique dependências de compiladores/runtimes, pacotes, tarefas e permissões; teste um pipeline fictício isolado em imagem suportada e compare evidências de build, testes e artefatos. Registre transição aprovada e alternativa em imagem compatível suportada ou ambiente gerenciado em separado, não em imagem removida. Sem acesso a tenant, credenciais, dados de clientes ou mudança de produção; sem garantia de build ou disponibilidade. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "ibm-cloud-elasticsearch-gen1-readiness",
+          "title": "Prepare-se para o fim de vida do IBM Cloud Databases Elasticsearch Gen1 9.1",
+          "intro": "A IBM indica 2027-02-11 como fim de vida do Databases for Elasticsearch v9.1 (Gen1). Implantações ativas desatualizadas passam por atualização forçada para a próxima versão suportada; não há SLA nem controle do horário, e podem ocorrer indisponibilidade, incompatibilidades ou perda de dados. Confirme a transição permitida para a implantação real; a política Gen2 publicada indica Elasticsearch sem data de fim de vida anunciada e v8.19 como preferencial. Não presuma equivalência entre caminhos Gen1 e Gen2. Para atualização in-place elegível nos planos Enterprise ou Platinum, confira provider Terraform 1.79.2 ou superior se usar Terraform, cluster GREEN, ao menos 2 GB de disco livre e uso de disco abaixo de 85%. Escritas param no modo READ-ONLY; espera-se breve indisponibilidade. Após iniciar, não há cancelamento nem downgrade. Preserve backup e ensaie restauração em implantação separada de homologação. https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-versioning-policy · https://cloud.ibm.com/docs/databases-for-elasticsearch?topic=databases-for-elasticsearch-upgrading · https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade IBM Elasticsearch",
+              "description": "Revise inventário sanitizado de geração, versão, plano, dependências, responsáveis, janela e retenção. Ensaie restauração de backup, compatibilidade e testes de escrita/leitura com dados fictícios isolados; compare evidências de recuperação e defina critérios de parada e aprovação humana. Sem credenciais, dados de clientes, acesso a sistemas reais ou atualização automática; sem garantia de rollback, recuperação ou disponibilidade. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -912,6 +940,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "ibm-cloud-elasticsearch-gen1-readiness",
+          "title": "Prepara el fin de vida de IBM Cloud Databases Elasticsearch Gen1 9.1",
+          "intro": "IBM indica 2027-02-11 como fin de vida de Databases for Elasticsearch v9.1 (Gen1). Las implementaciones activas desactualizadas se actualizan forzosamente a la siguiente versión compatible; IBM no ofrece SLA ni control del horario, y puede haber indisponibilidad, incompatibilidad o pérdida de datos. Verifica la transición permitida para la instancia real; la política Gen2 publicada indica Elasticsearch sin fecha EOL anunciada y v8.19 preferida. No supongas equivalencia entre Gen1 y Gen2. Para actualizaciones in-place elegibles Enterprise o Platinum, verifica el proveedor Terraform 1.79.2 o posterior si usas Terraform, clúster GREEN, al menos 2 GB de disco libre y uso inferior al 85%. Las escrituras se pausan en READ-ONLY; se espera una breve interrupción. Una vez iniciada la actualización, no se puede cancelar ni hacer downgrade. Conserva una copia de seguridad y ensaya la restauración en una instancia de pruebas separada. https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-versioning-policy · https://cloud.ibm.com/docs/databases-for-elasticsearch?topic=databases-for-elasticsearch-upgrading · https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad IBM Elasticsearch",
+              "description": "Revisa un inventario saneado de generación, versión, plan, dependencias, responsables, ventana y retención. Ensaya restauración de backup, compatibilidad y pruebas de escritura/lectura con datos ficticios aislados; compara evidencias de recuperación y acuerda criterios de parada y aprobación humana. Sin credenciales, datos de clientes, acceso a sistemas reales ni actualización automática; sin garantía de rollback, recuperación o disponibilidad. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -1203,6 +1245,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "ibm-cloud-elasticsearch-gen1-readiness",
+          "title": "Préparer la fin de vie d’IBM Cloud Databases Elasticsearch Gen1 9.1",
+          "intro": "IBM indique le 2027-02-11 comme fin de vie de Databases for Elasticsearch v9.1 (Gen1). Les déploiements actifs obsolètes sont mis à niveau de force vers la prochaine version prise en charge ; IBM ne fournit ni SLA ni maîtrise du calendrier, et interruptions, incompatibilités ou pertes de données sont possibles. Vérifiez la transition autorisée pour le déploiement réel ; la politique Gen2 publiée indique Elasticsearch sans date de fin de vie annoncée et v8.19 comme version préférée. Ne présumez pas de l’équivalence des chemins Gen1 et Gen2. Pour une mise à niveau in-place admissible Enterprise ou Platinum, vérifiez le fournisseur Terraform 1.79.2 ou ultérieur si Terraform est utilisé, cluster GREEN, au moins 2 GB d’espace disque libre et utilisation inférieure à 85%. Les écritures sont suspendues en READ-ONLY ; une brève interruption est attendue. Une fois démarrée, la mise à niveau ne peut être annulée ni rétrogradée. Conservez une sauvegarde et répétez la restauration dans un déploiement de test distinct. https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-versioning-policy · https://cloud.ibm.com/docs/databases-for-elasticsearch?topic=databases-for-elasticsearch-upgrading · https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité IBM Elasticsearch",
+              "description": "Examinez un inventaire assaini de génération, version, offre, dépendances, responsables, fenêtre et rétention. Répétez restauration de sauvegarde, compatibilité et tests d’écriture/lecture avec des données fictives isolées ; comparez les preuves de récupération et convenez des critères d’arrêt et de l’approbation humaine. Aucun identifiant secret, donnée client, accès réel ni mise à niveau automatique ; aucune garantie de rollback, récupération ou disponibilité. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1489,6 +1545,20 @@
             {
               "name": "Kostenlose Azure-Pipelines-Kontinuitäts-Discovery",
               "description": "Bereinigtes Inventar von Agent-Warteschlangen und Jobverlauf, vmImage in YAML und Vorlagen sowie Agent Specification klassischer Pipelines prüfen. Abhängigkeiten von Compilern/Laufzeiten, Paketen, Tasks und Berechtigungen erfassen; eine isolierte fiktive Pipeline auf einem unterstützten Image testen und Build-, Test- und Artefaktnachweise vergleichen. Genehmigten Umstieg und Rückfall auf ein kompatibles unterstütztes Image oder eine separat verwaltete Umgebung dokumentieren, nicht auf ein entferntes Image. Kein Tenant-Zugriff, keine Zugangsdaten, Kundendaten oder Produktionsänderung; keine Build- oder Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "ibm-cloud-elasticsearch-gen1-readiness",
+          "title": "Das Supportende von IBM Cloud Databases Elasticsearch Gen1 9.1 vorbereiten",
+          "intro": "IBM nennt den 2027-02-11 als Supportende für Databases for Elasticsearch v9.1 (Gen1). Aktive veraltete Bereitstellungen werden zwangsweise auf die nächste unterstützte Version aktualisiert; IBM bietet dafür weder SLA noch Kontrolle des Zeitpunkts, Ausfälle, Inkompatibilitäten oder Datenverlust sind möglich. Zulässigen Übergang der tatsächlichen Bereitstellung prüfen; die veröffentlichte Gen2-Richtlinie nennt kein angekündigtes Elasticsearch-Supportende und v8.19 als bevorzugte Version. Keine Gleichwertigkeit der Gen1- und Gen2-Pfade annehmen. Bei zulässigen In-place-Upgrades für Enterprise oder Platinum Terraform-Provider ab 1.79.2 prüfen, falls Terraform verwendet wird, zudem Cluster GREEN, mindestens 2 GB freien Speicher und Festplattenauslastung unter 85%. Im READ-ONLY-Modus ruhen Schreibvorgänge; kurze Nichtverfügbarkeit ist zu erwarten. Nach Beginn sind Abbruch und Downgrade ausgeschlossen. Backup aufbewahren und Wiederherstellung in separater Testbereitstellung erproben. https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-versioning-policy · https://cloud.ibm.com/docs/databases-for-elasticsearch?topic=databases-for-elasticsearch-upgrading · https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy",
+          "resources": [
+            {
+              "name": "Kostenlose IBM-Elasticsearch-Kontinuitäts-Discovery",
+              "description": "Bereinigtes Inventar zu Generation, Version, Tarif, Abhängigkeiten, Zuständigkeiten, Wartungsfenster und Aufbewahrung prüfen. Backup-Wiederherstellung, Kompatibilität und Schreib-/Lesetests mit isolierten fiktiven Daten erproben; Wiederherstellungsnachweise vergleichen, Abbruchkriterien und menschliche Genehmigung vereinbaren. Keine Zugangsdaten, Kundendaten, echten Systemzugriffe oder automatischen Upgrades; keine Rollback-, Wiederherstellungs- oder Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
