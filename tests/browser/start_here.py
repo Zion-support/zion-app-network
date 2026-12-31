@@ -10023,11 +10023,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#main")).to_be_focused()
                     toc = page.locator(".guide-contents a")
-                    expect(toc).to_have_count(7)
+                    expect(toc).to_have_count(8)
                     for index, fragment in enumerate(
                         ("define-request", "prepare-quote", "rescheduled-installation",
                          "review-handoff", "gdc-air-gapped-readiness",
-                         "azure-arc-agent-certificate-readiness", "practice")
+                         "azure-arc-agent-certificate-readiness", "ibm-hpcs-private-pki-readiness", "practice")
                     ):
                         expect(toc.nth(index)).to_have_attribute("href", "#" + fragment)
                         expect(page.locator("#" + fragment)).to_have_count(1)
@@ -10050,6 +10050,45 @@ class StartHereBrowserTests(unittest.TestCase):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
                         expect(links.nth(index)).to_be_in_viewport()
+
+
+    def test_ibm_hpcs_private_pki_readiness_toc_and_discovery_are_local_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            name = f"datacenter-service-request-guide-2026{suffix}.html"
+            guide = root + name
+            page.route(guide, lambda route, *, path=ROOT / name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            prefix = "" if locale == "pt-BR" else "/" + locale
+            discovery = ORIGIN + prefix + "/discovery/#dq"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", guide)
+                    toc = page.locator(".guide-contents a")
+                    expect(toc).to_have_count(8)
+                    section = page.locator("#ibm-hpcs-private-pki-readiness")
+                    toc.nth(6).press("Enter")
+                    expect(page).to_have_url(guide + "#ibm-hpcs-private-pki-readiness")
+                    expect(section).to_have_attribute("tabindex", "-1")
+                    expect(section).to_be_focused()
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    expect(section).to_contain_text("2027-03-30")
+                    expect(section.locator("form, input, button, iframe, script")).to_have_count(0)
+                    cta = section.get_by_role("link")
+                    expect(cta).to_have_count(1)
+                    expect(cta).to_have_attribute("href", discovery)
+                    expect(cta).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(cta).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(discovery)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#dq")).to_have_count(1)
 
 
     def test_form_builder_contents_focus_the_local_worked_examples(self):

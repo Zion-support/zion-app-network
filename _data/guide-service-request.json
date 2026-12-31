@@ -24,11 +24,23 @@
           "intro": "For remote hands, list the permitted observations and the remote technical owner. For break/fix, record the reported symptom, business impact and available diagnostic evidence without assuming the cause. For planned maintenance, state the approved procedure and expected outcome. For a lifecycle decision, identify whether you are comparing repair, rental, replacement or reuse.",
           "table": {
             "caption": "Fictional example: request an inspection without assuming a replacement",
-            "columns": ["Part of the request", "What to record"],
+            "columns": [
+              "Part of the request",
+              "What to record"
+            ],
             "rows": [
-              ["Reported symptom", "Device DC-04 unexpectedly restarted twice. A defective component has not been confirmed."],
-              ["Requested scope", "Inspect DC-04 and record its status. The request does not include installing parts or making a return visit."],
-              ["Review before expanding the work", "The designated reviewer checks the inspection record and decides whether to request a separate repair. Record who will reply and by when; a recommendation does not authorize the work."]
+              [
+                "Reported symptom",
+                "Device DC-04 unexpectedly restarted twice. A defective component has not been confirmed."
+              ],
+              [
+                "Requested scope",
+                "Inspect DC-04 and record its status. The request does not include installing parts or making a return visit."
+              ],
+              [
+                "Review before expanding the work",
+                "The designated reviewer checks the inspection record and decides whether to request a separate repair. Record who will reply and by when; a recommendation does not authorize the work."
+              ]
             ]
           },
           "resources": [
@@ -300,6 +312,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "ibm-hpcs-private-pki-readiness",
+          "title": "Prepare HPCS-backed Private Certificate PKI continuity",
+          "intro": "IBM announced the retirement of the HPCS-backed Private Certificate PKI integration in Secrets Manager on 2026-08-06. New configurations have been blocked at API level since 2026-10-30; existing configurations continue to run before end of support on 2027-03-30. Secrets Manager remains supported: only the Hyper Protect Crypto Services (HPCS) root-of-trust integration is affected. Identify affected Private Certificate CA configurations; confirm supported replacement with IBM's Secrets Manager team or IBM representative and plan migration before the deadline. Do not assume private keys are exportable or that existing chains can be reused. https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-root-certificate-authorities",
+          "resources": [
+            {
+              "name": "Free IBM private PKI continuity Discovery",
+              "description": "Review a sanitized list of trust anchors, intermediate CA dependencies, relying applications, renewal, revocation/CRL and owners. Rehearse with fictional certificates in an isolated environment; compare chain trust, issuance, renewal, revocation and transition evidence. Obtain authorized change approval before real migration. No keys, credentials, client data or live access; no guaranteed continuity or rollback. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -341,11 +367,23 @@
           "intro": "Para apoio presencial orientado remotamente, liste as observações permitidas e o responsável técnico remoto. Para reparo corretivo, registre o sintoma informado, o impacto no negócio e as evidências disponíveis, sem presumir a causa. Para manutenção programada, indique o procedimento aprovado e o resultado esperado. Para uma decisão de ciclo de vida, identifique se está comparando reparo, locação, substituição ou reutilização.",
           "table": {
             "caption": "Exemplo fictício: peça uma inspeção sem presumir que haverá troca",
-            "columns": ["Parte da solicitação", "O que registrar"],
+            "columns": [
+              "Parte da solicitação",
+              "O que registrar"
+            ],
             "rows": [
-              ["Sintoma informado", "O equipamento DC-04 reiniciou inesperadamente duas vezes. Não há confirmação de componente defeituoso."],
-              ["Escopo solicitado", "Inspecionar o DC-04 e registrar seu estado. A solicitação não inclui instalar peças nem voltar ao local."],
-              ["Revisão antes de ampliar o trabalho", "A pessoa responsável pela revisão confere o registro da inspeção e decide se vai solicitar um reparo separado. Registre quem dará o retorno e até quando; uma recomendação não autoriza o serviço."]
+              [
+                "Sintoma informado",
+                "O equipamento DC-04 reiniciou inesperadamente duas vezes. Não há confirmação de componente defeituoso."
+              ],
+              [
+                "Escopo solicitado",
+                "Inspecionar o DC-04 e registrar seu estado. A solicitação não inclui instalar peças nem voltar ao local."
+              ],
+              [
+                "Revisão antes de ampliar o trabalho",
+                "A pessoa responsável pela revisão confere o registro da inspeção e decide se vai solicitar um reparo separado. Registre quem dará o retorno e até quando; uma recomendação não autoriza o serviço."
+              ]
             ]
           },
           "resources": [
@@ -617,6 +655,20 @@
               "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
+        },
+        {
+          "id": "ibm-hpcs-private-pki-readiness",
+          "title": "Prepare a continuidade de Private Certificate PKI baseada em HPCS",
+          "intro": "A IBM anunciou a retirada da integração Private Certificate PKI baseada em HPCS no Secrets Manager em 2026-08-06. Novas configurações estão bloqueadas na API desde 2026-10-30; as existentes continuam em operação antes do fim do suporte em 2027-03-30. Secrets Manager segue suportado: apenas a integração de raiz de confiança Hyper Protect Crypto Services (HPCS) é afetada. Identifique configurações de CA de Private Certificate afetadas, confirme a substituição suportada com a equipe IBM Secrets Manager ou representante IBM e planeje migração antes do prazo. Não presuma que chaves privadas sejam exportáveis ou cadeias existentes reutilizáveis. https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-root-certificate-authorities",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade PKI privada IBM",
+              "description": "Revise lista sanitizada de âncoras de confiança, dependências de CA intermediárias, aplicativos dependentes, renovação, revogação/CRL e responsáveis. Ensaie com certificados fictícios em ambiente isolado; compare evidência de confiança, emissão, renovação, revogação e transição. Obtenha aprovação autorizada antes da migração real. Sem chaves, credenciais, dados de clientes ou acesso real; sem garantia de continuidade ou rollback. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
         }
       ],
       "steps": [
@@ -662,11 +714,23 @@
           "intro": "Para apoyo presencial guiado a distancia, enumere las observaciones permitidas y el responsable técnico remoto. Para reparación correctiva, registre el síntoma comunicado, el impacto empresarial y las evidencias disponibles sin presuponer la causa. Para mantenimiento programado, indique el procedimiento aprobado y el resultado esperado. Para una decisión de ciclo de vida, identifique si compara reparación, alquiler, sustitución o reutilización.",
           "table": {
             "caption": "Ejemplo ficticio: solicite una inspección sin dar por hecho un reemplazo",
-            "columns": ["Parte de la solicitud", "Qué registrar"],
+            "columns": [
+              "Parte de la solicitud",
+              "Qué registrar"
+            ],
             "rows": [
-              ["Síntoma comunicado", "El equipo DC-04 se reinició inesperadamente dos veces. No se ha confirmado que algún componente esté averiado."],
-              ["Alcance solicitado", "Inspeccionar el DC-04 y registrar su estado. La solicitud no incluye instalar piezas ni volver al sitio."],
-              ["Revisión antes de ampliar el trabajo", "La persona responsable revisa el registro de la inspección y decide si solicita una reparación por separado. Indique quién responderá y antes de cuándo; una recomendación no autoriza el trabajo."]
+              [
+                "Síntoma comunicado",
+                "El equipo DC-04 se reinició inesperadamente dos veces. No se ha confirmado que algún componente esté averiado."
+              ],
+              [
+                "Alcance solicitado",
+                "Inspeccionar el DC-04 y registrar su estado. La solicitud no incluye instalar piezas ni volver al sitio."
+              ],
+              [
+                "Revisión antes de ampliar el trabajo",
+                "La persona responsable revisa el registro de la inspección y decide si solicita una reparación por separado. Indique quién responderá y antes de cuándo; una recomendación no autoriza el trabajo."
+              ]
             ]
           },
           "resources": [
@@ -938,6 +1002,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "ibm-hpcs-private-pki-readiness",
+          "title": "Prepara la continuidad de Private Certificate PKI basada en HPCS",
+          "intro": "IBM anunció la retirada de la integración Private Certificate PKI basada en HPCS en Secrets Manager el 2026-08-06. Las nuevas configuraciones están bloqueadas en la API desde 2026-10-30; las existentes siguen operativas antes del fin del soporte el 2027-03-30. Secrets Manager sigue soportado: solo se afecta la integración de raíz de confianza Hyper Protect Crypto Services (HPCS). Identifica configuraciones CA Private Certificate afectadas, confirma el reemplazo soportado con el equipo IBM Secrets Manager o representante de IBM y planifica la migración antes de la fecha límite. No supongas que las claves privadas son exportables o las cadenas existentes reutilizables. https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-root-certificate-authorities",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad PKI privada IBM",
+              "description": "Revisa una lista saneada de anclas de confianza, dependencias de CA intermedias, aplicaciones dependientes, renovación, revocación/CRL y responsables. Ensaya con certificados ficticios en un entorno aislado; compara evidencias de confianza, emisión, renovación, revocación y transición. Obtén aprobación autorizada antes de la migración real. Sin claves, credenciales, datos de clientes ni acceso real; sin garantía de continuidad o rollback. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -979,11 +1057,23 @@
           "intro": "Pour une assistance sur site guidée à distance, indiquez les observations autorisées et le responsable technique distant. Pour une réparation corrective, consignez le symptôme signalé, l’impact métier et les éléments de diagnostic disponibles sans présumer la cause. Pour une maintenance planifiée, précisez la procédure approuvée et le résultat attendu. Pour une décision de cycle de vie, indiquez si vous comparez réparation, location, remplacement ou réutilisation.",
           "table": {
             "caption": "Exemple fictif : demander une inspection sans présumer d’un remplacement",
-            "columns": ["Partie de la demande", "Que consigner"],
+            "columns": [
+              "Partie de la demande",
+              "Que consigner"
+            ],
             "rows": [
-              ["Symptôme signalé", "L’équipement DC-04 a redémarré deux fois de façon inattendue. Aucun composant défectueux n’a été confirmé."],
-              ["Périmètre demandé", "Inspecter le DC-04 et consigner son état. La demande n’inclut ni pose de pièces ni retour sur site."],
-              ["Revue avant d’élargir le périmètre", "La personne désignée examine le compte rendu d’inspection et décide s’il faut demander une réparation distincte. Consignez qui répondra et dans quel délai ; une recommandation n’autorise pas les travaux."]
+              [
+                "Symptôme signalé",
+                "L’équipement DC-04 a redémarré deux fois de façon inattendue. Aucun composant défectueux n’a été confirmé."
+              ],
+              [
+                "Périmètre demandé",
+                "Inspecter le DC-04 et consigner son état. La demande n’inclut ni pose de pièces ni retour sur site."
+              ],
+              [
+                "Revue avant d’élargir le périmètre",
+                "La personne désignée examine le compte rendu d’inspection et décide s’il faut demander une réparation distincte. Consignez qui répondra et dans quel délai ; une recommandation n’autorise pas les travaux."
+              ]
             ]
           },
           "resources": [
@@ -1255,6 +1345,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "ibm-hpcs-private-pki-readiness",
+          "title": "Préparer la continuité Private Certificate PKI adossée à HPCS",
+          "intro": "IBM a annoncé le retrait de l’intégration Private Certificate PKI adossée à HPCS dans Secrets Manager le 2026-08-06. Les nouvelles configurations sont bloquées au niveau de l’API depuis le 2026-10-30 ; les configurations existantes restent opérationnelles avant la fin de support le 2027-03-30. Secrets Manager reste pris en charge : seule l’intégration de racine de confiance Hyper Protect Crypto Services (HPCS) est concernée. Identifiez les configurations CA Private Certificate touchées, confirmez la configuration de remplacement prise en charge auprès de l’équipe IBM Secrets Manager ou de votre représentant IBM et planifiez la migration avant l’échéance. Ne présumez ni l’exportabilité des clés privées ni la réutilisation des chaînes existantes. https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-root-certificate-authorities",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité PKI privée IBM",
+              "description": "Examinez une liste assainie des ancres de confiance, dépendances CA intermédiaires, applications dépendantes, renouvellement, révocation/CRL et responsables. Répétez avec des certificats fictifs dans un environnement isolé ; comparez les preuves de confiance, émission, renouvellement, révocation et transition. Obtenez une approbation autorisée avant la migration réelle. Aucune clé, aucun identifiant secret, donnée client ou accès réel ; aucune garantie de continuité ou rollback. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1296,11 +1400,23 @@
           "intro": "Bei Unterstützung vor Ort unter Fernanleitung nennen Sie die erlaubten Beobachtungen und die verantwortliche technische Kontaktperson. Bei Störungsbehebung dokumentieren Sie das gemeldete Symptom, die betrieblichen Auswirkungen und vorhandene Diagnosebelege, ohne eine Ursache vorauszusetzen. Bei geplanter Wartung nennen Sie das freigegebene Verfahren und das erwartete Ergebnis. Bei einer Lebenszyklusentscheidung geben Sie an, ob Reparatur, Miete, Ersatz oder Wiederverwendung verglichen werden.",
           "table": {
             "caption": "Fiktives Beispiel: Eine Prüfung anfragen, ohne einen Austausch vorauszusetzen",
-            "columns": ["Teil der Anfrage", "Was festzuhalten ist"],
+            "columns": [
+              "Teil der Anfrage",
+              "Was festzuhalten ist"
+            ],
             "rows": [
-              ["Gemeldetes Symptom", "Das Gerät DC-04 startete zweimal unerwartet neu. Ein defektes Bauteil ist nicht bestätigt."],
-              ["Angefragter Umfang", "DC-04 prüfen und seinen Zustand dokumentieren. Teile einzubauen oder erneut vor Ort zu erscheinen, gehört nicht zum Auftrag."],
-              ["Prüfung vor einer Ausweitung", "Die zuständige Person prüft den Bericht und entscheidet, ob eine Reparatur separat angefragt wird. Halten Sie fest, wer bis wann antwortet; eine Empfehlung ist keine Freigabe für die Arbeiten."]
+              [
+                "Gemeldetes Symptom",
+                "Das Gerät DC-04 startete zweimal unerwartet neu. Ein defektes Bauteil ist nicht bestätigt."
+              ],
+              [
+                "Angefragter Umfang",
+                "DC-04 prüfen und seinen Zustand dokumentieren. Teile einzubauen oder erneut vor Ort zu erscheinen, gehört nicht zum Auftrag."
+              ],
+              [
+                "Prüfung vor einer Ausweitung",
+                "Die zuständige Person prüft den Bericht und entscheidet, ob eine Reparatur separat angefragt wird. Halten Sie fest, wer bis wann antwortet; eine Empfehlung ist keine Freigabe für die Arbeiten."
+              ]
             ]
           },
           "resources": [
@@ -1567,6 +1683,20 @@
             {
               "name": "Kostenloses Discovery zur Azure Arc-Agent-Vorbereitung",
               "description": "Fiktive Offline-Inventarzeilen zu OS/Version, Aussteller und positiver Seriennummer, Proxy-Abhängigkeit, Identitätserneuerung und Heartbeat-Nachweis prüfen. Zuständige PKI-Verantwortliche gegebenenfalls konforme Neuausstellung planen lassen und sichere Staging-Prüfung, Zeitfenster und Wiederherstellung vor Änderungen prüfen. Zertifikatsvalidierung nicht schwächen, keine privaten Schlüssel erfassen oder echten Tenant aufrufen. Kein Ergebnis garantiert; kostenpflichtige Umsetzung und Vor-Ort-Einsatz separat vereinbaren/freigeben.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "ibm-hpcs-private-pki-readiness",
+          "title": "Kontinuität der HPCS-gestützten Private Certificate PKI vorbereiten",
+          "intro": "IBM kündigte am 2026-08-06 die Einstellung der HPCS-gestützten Private Certificate PKI-Integration in Secrets Manager an. Neue Konfigurationen sind seit 2026-10-30 auf API-Ebene gesperrt; bestehende Konfigurationen laufen vor dem Supportende am 2027-03-30 weiter. Secrets Manager bleibt unterstützt: nur die Hyper Protect Crypto Services (HPCS)-Vertrauensanker-Integration ist betroffen. Betroffene Private Certificate CA-Konfigurationen ermitteln, unterstützte Ersatzkonfiguration mit IBM Secrets Manager-Team oder IBM-Vertretung bestätigen und Migration vor dem Stichtag planen. Exportierbarkeit privater Schlüssel oder Wiederverwendbarkeit bestehender Ketten nicht voraussetzen. https://cloud.ibm.com/docs/secrets-manager?topic=secrets-manager-root-certificate-authorities",
+          "resources": [
+            {
+              "name": "Kostenlose IBM-Private-PKI-Kontinuitäts-Discovery",
+              "description": "Bereinigte Liste von Vertrauensankern, Intermediate-CA-Abhängigkeiten, abhängigen Anwendungen, Erneuerung, Widerruf/CRL und Zuständigkeiten prüfen. Mit fiktiven Zertifikaten in isolierter Umgebung erproben; Nachweise zu Vertrauen, Ausstellung, Erneuerung, Widerruf und Übergang vergleichen. Vor realer Migration autorisierte Änderungsfreigabe einholen. Keine Schlüssel, Zugangsdaten, Kundendaten oder echten Zugriffe; keine Kontinuitäts- oder Rollback-Garantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
