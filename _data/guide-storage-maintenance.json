@@ -249,6 +249,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "ontap-tools-106-readiness",
+          "title": "Plan ONTAP tools 10.6 migration readiness",
+          "intro": "NetApp’s FAQ dated 10 December 2026 distinguishes the appliance deployment requirements from versions that it can manage. Confirm the exact vCenter Server, ESXi, ONTAP and ONTAP tools versions against the Interoperability Matrix Tool (IMT) and requirements. The documented 9.x to 10.6 migration supports 9.12D1, 9.13D2 and 9.13P2; NFS/VMFS-only and vVols environments need different paths. NVMe/FC vVols datastores become non-operational after migration because 10.6 supports NVMe-oF only with VMFS. HA is recommended for vVols and SRA; for NFS/VMFS without vVols it is not required. In VMware Live Site Recovery, both sites need the same ONTAP tools version with local vCenter registration. https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/faq-ontap-tools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/migrate/migrate-to-latest-ontaptools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/deploy/prerequisites.html",
+          "resources": [
+            {
+              "name": "Free Discovery for storage integration readiness",
+              "description": "Inventory approved sanitized version and datastore types, VASA Provider/SRA dependencies and site roles; validate certificate trust and least-privilege RBAC without weakening controls. ONTAP tools appliance backups support appliance recovery, not a backup of ONTAP storage or vCenter configuration. Plan an isolated failover/recovery rehearsal with fictional workloads, an approved rollback and named decision owner. No credentials, real configuration or production access needed. Implementation separately scoped and priced.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -502,6 +516,20 @@
             {
               "name": "Discovery gratuito para preparar os alertas de manutenção",
               "description": "Revise inventário sanitizado autorizado de pools/projetos e responsáveis pelos alertas. Confira evidências disponíveis e teste o encaminhamento de notificações com amostra fictícia ou autorizada, sem iniciar manutenção nem alterar produção; ausência de eventos não prova cobertura. Combine escalonamento, janelas e evidências de recuperação. Sem garantia de disponibilidade; implementação paga separada.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "ontap-tools-106-readiness",
+          "title": "Planeje a migração do ONTAP tools 10.6",
+          "intro": "O FAQ da NetApp de 10 de dezembro de 2026 distingue os requisitos de implantação do appliance das versões que ele pode gerenciar. Confira vCenter Server, ESXi, ONTAP e ONTAP tools na Interoperability Matrix Tool (IMT) e nos requisitos. A migração documentada de 9.x para 10.6 aceita 9.12D1, 9.13D2 e 9.13P2; ambientes apenas NFS/VMFS e ambientes vVols exigem caminhos diferentes. Datastores vVols NVMe/FC tornam-se inoperantes após a migração porque 10.6 aceita NVMe-oF somente com VMFS. HA é recomendada para vVols e SRA; NFS/VMFS sem vVols não exige HA. No VMware Live Site Recovery, ambos os sites precisam da mesma versão do ONTAP tools e registro no vCenter local. https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/faq-ontap-tools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/migrate/migrate-to-latest-ontaptools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/deploy/prerequisites.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de integração de storage",
+              "description": "Revise inventário autorizado e sanitizado de versões e datastores, dependências do VASA Provider/SRA e funções dos sites; valide confiança nos certificados e RBAC de menor privilégio sem enfraquecer controles. O backup do appliance ONTAP tools permite recuperar o appliance, não substitui backup do storage ONTAP ou da configuração vCenter. Planeje ensaio isolado de failover/recuperação com cargas fictícias, rollback aprovado e responsável pela decisão. Não é necessário fornecer credenciais, configuração real ou acesso à produção. Implementação com escopo e orçamento separados.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -765,6 +793,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "ontap-tools-106-readiness",
+          "title": "Planifique la migración de ONTAP tools 10.6",
+          "intro": "La FAQ de NetApp del 10 de diciembre de 2026 distingue los requisitos de despliegue del appliance de las versiones que puede gestionar. Compruebe vCenter Server, ESXi, ONTAP y ONTAP tools mediante Interoperability Matrix Tool (IMT) y los requisitos. La migración documentada de 9.x a 10.6 admite 9.12D1, 9.13D2 y 9.13P2; los entornos solo NFS/VMFS y los de vVols requieren rutas distintas. Los datastores vVols NVMe/FC dejan de funcionar tras migrar porque 10.6 admite NVMe-oF solo con VMFS. HA se recomienda para vVols y SRA; NFS/VMFS sin vVols no exige HA. VMware Live Site Recovery exige la misma versión de ONTAP tools en ambos sitios, registrada en su vCenter local. https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/faq-ontap-tools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/migrate/migrate-to-latest-ontaptools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/deploy/prerequisites.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de integración de almacenamiento",
+              "description": "Revise un inventario autorizado y saneado de versiones y tipos de datastore, dependencias VASA Provider/SRA y funciones de sitios; valide confianza de certificados y RBAC de privilegio mínimo sin debilitar controles. La copia del appliance ONTAP tools sirve para recuperarlo, no sustituye la copia de almacenamiento ONTAP ni de configuración vCenter. Planifique una prueba aislada de failover/recuperación con cargas ficticias, rollback autorizado y responsable de decisión. No requiere credenciales, configuración real ni acceso a producción. Implementación y coste separados.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1023,6 +1065,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "ontap-tools-106-readiness",
+          "title": "Préparer la migration d’ONTAP tools 10.6",
+          "intro": "La FAQ NetApp du 10 décembre 2026 distingue les prérequis de déploiement de l’appliance des versions qu’elle peut gérer. Vérifiez vCenter Server, ESXi, ONTAP et ONTAP tools dans Interoperability Matrix Tool (IMT) et les prérequis. La migration documentée de 9.x vers 10.6 accepte 9.12D1, 9.13D2 et 9.13P2 ; les environnements NFS/VMFS seuls et vVols suivent des chemins distincts. Les datastores vVols NVMe/FC deviennent inopérants après migration, car 10.6 accepte NVMe-oF uniquement avec VMFS. HA est recommandée pour vVols et SRA ; NFS/VMFS sans vVols n’exige pas HA. VMware Live Site Recovery exige la même version ONTAP tools sur les deux sites, enregistrée sur leur vCenter local. https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/faq-ontap-tools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/migrate/migrate-to-latest-ontaptools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/deploy/prerequisites.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour préparer l’intégration du stockage",
+              "description": "Vérifiez l’inventaire approuvé et assaini des versions et datastores, dépendances VASA Provider/SRA et rôles des sites ; validez la confiance des certificats et le RBAC à privilèges minimaux sans affaiblir les contrôles. Les sauvegardes de l’appliance ONTAP tools servent à sa restauration et non à sauvegarder le stockage ONTAP ou les configurations vCenter. Planifiez un essai isolé de failover/restauration avec charges fictives, rollback approuvé et responsable de décision. Aucun identifiant, configuration réelle ni accès production requis. Mise en œuvre et devis séparés.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1276,6 +1332,20 @@
             {
               "name": "Kostenloses Discovery zur Vorbereitung von Wartungswarnungen",
               "description": "Prüfen Sie freigegebene bereinigte Pool-/Projektinventare und Alarmverantwortliche. Prüfen Sie verfügbare Nachweise und testen Sie Benachrichtigungswege mit fiktiven oder freigegebenen Beispielen, ohne Wartung zu starten oder Produktion zu ändern; fehlende Ereignisse beweisen keine Abdeckung. Vereinbaren Sie Eskalation, Wartungsfenster und Wiederherstellungsnachweise. Keine Verfügbarkeitsgarantie; kostenpflichtige Umsetzung separat.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "ontap-tools-106-readiness",
+          "title": "Migration von ONTAP tools 10.6 vorbereiten",
+          "intro": "Die NetApp-FAQ vom 10. Dezember 2026 unterscheidet die Bereitstellungsanforderungen der Appliance von den Versionen, die sie verwalten kann. Prüfen Sie vCenter Server, ESXi, ONTAP und ONTAP tools anhand Interoperability Matrix Tool (IMT) und Voraussetzungen. Die dokumentierte Migration von 9.x auf 10.6 unterstützt 9.12D1, 9.13D2 und 9.13P2; reine NFS/VMFS-Umgebungen und vVols benötigen verschiedene Pfade. NVMe/FC-vVols-Datastores funktionieren nach der Migration nicht mehr, da 10.6 NVMe-oF nur mit VMFS unterstützt. HA ist für vVols und SRA empfohlen, für NFS/VMFS ohne vVols nicht erforderlich. VMware Live Site Recovery braucht an beiden Standorten dieselbe ONTAP tools-Version mit lokaler vCenter-Registrierung. https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/faq-ontap-tools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/migrate/migrate-to-latest-ontaptools.html · https://docs.netapp.com/us-en/ontap-tools-vmware-vsphere-10/deploy/prerequisites.html",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur Storage-Integration",
+              "description": "Prüfen Sie ein freigegebenes bereinigtes Inventar aus Versionen, Datastore-Typen, VASA Provider/SRA-Abhängigkeiten und Standortrollen; validieren Sie Zertifikatsvertrauen und RBAC mit minimalen Rechten ohne Sicherheitskontrollen abzuschwächen. Backups der ONTAP tools-Appliance dienen ihrer Wiederherstellung, nicht dem Backup des ONTAP-Speichers oder der vCenter-Konfiguration. Planen Sie einen isolierten Failover-/Wiederherstellungstest mit fiktiven Lasten, freigegebenem Rollback und Entscheidungsverantwortlichen. Keine Zugangsdaten, reale Konfiguration oder Produktionszugriff erforderlich. Kostenpflichtige Umsetzung separat.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"

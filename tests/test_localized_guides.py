@@ -9958,6 +9958,37 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_ontap_tools_106_readiness_uses_distinct_local_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
+                        '#client-review', '#netapp-unified-maintenance-readiness',
+                        '#ontap-tools-106-readiness', '#practice']
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="ontap-tools-106-readiness"'), 1)
+                self.assertEqual(html.count('href="#ontap-tools-106-readiness"'), 1)
+                self.assertEqual(html.count('id="netapp-unified-maintenance-readiness"'), 1)
+                toc = html.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(toc).find('a')], expected_toc)
+                section = html.split('id="ontap-tools-106-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('ONTAP tools', '10.6', 'Interoperability Matrix Tool (IMT)',
+                             'ESXi', 'vCenter', '9.12D1', '9.13D2', '9.13P2', 'NFS/VMFS',
+                             'vVols', 'NVMe/FC', 'NVMe-oF', 'HA', 'SRA',
+                             'VMware Live Site Recovery', 'VASA Provider/SRA', 'RBAC',
+                             'faq-ontap-tools.html', 'migrate-to-latest-ontaptools.html',
+                             'prerequisites.html'):
+                    self.assertIn(term, section)
+                self.assertIn('rollback', section.lower())
+                self.assertFalse(any(Page(section).find(tag) for tag in
+                                     ('form', 'input', 'button', 'script', 'iframe')))
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
     def test_gemini_request_id_readiness_uses_local_free_discovery(self):
         model = next(g for g in self.models if g['id'] == 'reliability-sre')
         for locale in guides.LOCALES:
