@@ -291,6 +291,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "dell-vplex-vs2-continuity-readiness",
+          "title": "Prepare Dell VPLEX VS2 hardware and GeoSynchrony continuity",
+          "intro": "Dell UK lists the VPLEX VS2 hardware service life as 2011-06-13 to 2027-01-31. Separately, Dell US lists standard software support for GeoSynchrony 6.2 SP1 as 2024-01-29 to 2027-01-31. The same end date does not make hardware and software entitlement equivalent. These references do not establish support for any other model, including VS6, any other code version, parts availability, an upgrade path or downtime. Confirm exact model, installed code/patch, contract and service entitlement, and supported interoperability with Dell or authorized support before planning any change. https://www.dell.com/support/product-details/en-gb/product/vplex-vs2/overview · https://www.dell.com/support/product-details/en-us/product/vplex-geosynchrony/overview",
+          "resources": [
+            {
+              "name": "Free Dell VPLEX continuity Discovery",
+              "description": "Review sanitized inventory metadata, Local or Metro topology, connected arrays and host paths, consistency groups, witness dependencies where applicable, support term, spare availability evidence and tested independent backup/recovery evidence. Rehearse fictional failover acceptance, change window, rollback criteria and approval; replication alone is not evidence of independent backup. No service tags or credentials in a public form, real customer data, device access, production changes or guarantee of parts, uptime or recovery. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -586,6 +600,20 @@
             {
               "name": "Discovery gratuito de continuidade IBM NFS",
               "description": "Revise metadados sanitizados de perfil, modo de acesso, dependências de montagens/réplicas, compatibilidade dos hosts, autorização, janela e evidências de aceitação da recuperação; confirme backup independente testado antes de mudanças, pois snapshots e réplicas não são necessariamente backups independentes. Ensaie testes fictícios. Sem credenciais, dados de clientes, acesso real, exclusão ou garantia de migração ou recuperação. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "dell-vplex-vs2-continuity-readiness",
+          "title": "Prepare a continuidade do hardware Dell VPLEX VS2 e GeoSynchrony",
+          "intro": "A Dell UK informa vida de serviço do hardware VPLEX VS2 de 2011-06-13 a 2027-01-31. Separadamente, a Dell US informa suporte padrão de software do GeoSynchrony 6.2 SP1 de 2024-01-29 a 2027-01-31. A mesma data final não torna equivalentes os direitos de suporte do hardware e do software. Essas referências não comprovam suporte para outro modelo, inclusive VS6, outra versão de código, disponibilidade de peças, caminho de upgrade ou indisponibilidade. Confirme modelo exato, código/patch instalado, contrato e direito de suporte, e interoperabilidade suportada com a Dell ou suporte autorizado antes de planejar mudanças. https://www.dell.com/support/product-details/en-gb/product/vplex-vs2/overview · https://www.dell.com/support/product-details/en-us/product/vplex-geosynchrony/overview",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Dell VPLEX",
+              "description": "Revise metadados sanitizados de inventário, topologia Local ou Metro, arrays conectados e caminhos dos hosts, grupos de consistência, dependências de witness quando aplicável, prazo de suporte, evidência de disponibilidade de peças e de backup/recuperação independente testado. Ensaie aceitação fictícia de failover, janela, critérios de rollback e aprovação; replicação por si só não comprova backup independente. Sem service tags ou credenciais em formulário público, dados reais de clientes, acesso a dispositivos, mudanças em produção ou garantia de peças, disponibilidade ou recuperação. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -891,6 +919,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "dell-vplex-vs2-continuity-readiness",
+          "title": "Prepara la continuidad del hardware Dell VPLEX VS2 y GeoSynchrony",
+          "intro": "Dell UK indica vida de servicio del hardware VPLEX VS2 de 2011-06-13 a 2027-01-31. Por separado, Dell US indica soporte estándar de software GeoSynchrony 6.2 SP1 de 2024-01-29 a 2027-01-31. La misma fecha final no hace equivalentes los derechos de soporte del hardware y del software. Estas referencias no prueban soporte de otro modelo, incluido VS6, otra versión de código, disponibilidad de piezas, ruta de actualización o indisponibilidad. Confirma modelo exacto, código/parche instalado, contrato y derechos de soporte e interoperabilidad soportada con Dell o soporte autorizado antes de planear cambios. https://www.dell.com/support/product-details/en-gb/product/vplex-vs2/overview · https://www.dell.com/support/product-details/en-us/product/vplex-geosynchrony/overview",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad Dell VPLEX",
+              "description": "Revisa metadatos saneados de inventario, topología Local o Metro, arrays conectados y rutas de hosts, grupos de consistencia, dependencias de witness cuando aplique, plazo de soporte, evidencia de disponibilidad de piezas y backup/recuperación independiente probado. Ensaya aceptación ficticia de failover, ventana, criterios de rollback y aprobación; replicación sola no prueba un backup independiente. Sin service tags ni credenciales en formulario público, datos reales de clientes, acceso a dispositivos, cambios en producción ni garantía de piezas, disponibilidad o recuperación. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1191,6 +1233,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "dell-vplex-vs2-continuity-readiness",
+          "title": "Préparer la continuité du matériel Dell VPLEX VS2 et de GeoSynchrony",
+          "intro": "Dell UK indique la durée de service du matériel VPLEX VS2 du 2011-06-13 au 2027-01-31. Séparément, Dell US indique le support logiciel standard de GeoSynchrony 6.2 SP1 du 2024-01-29 au 2027-01-31. La même date de fin ne rend pas équivalents les droits de support matériel et logiciel. Ces références ne prouvent ni le support d’un autre modèle, dont VS6, ni celui d’une autre version de code, ni la disponibilité des pièces, le chemin de mise à niveau ou l’indisponibilité. Confirmez modèle exact, code/patch installé, contrat et droits de support, et interopérabilité prise en charge avec Dell ou support autorisé avant tout changement. https://www.dell.com/support/product-details/en-gb/product/vplex-vs2/overview · https://www.dell.com/support/product-details/en-us/product/vplex-geosynchrony/overview",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Dell VPLEX",
+              "description": "Examiner les métadonnées assainies d’inventaire, topologie Local ou Metro, baies connectées et chemins hôtes, groupes de cohérence, dépendances witness le cas échéant, durée de support, preuves de disponibilité des pièces et de sauvegarde/récupération indépendante testée. Répéter acceptation fictive du failover, fenêtre, critères de rollback et approbation ; la réplication seule ne prouve pas une sauvegarde indépendante. Aucun service tag ni identifiant secret dans un formulaire public, donnée client réelle, accès aux appareils, changement en production ni garantie de pièces, disponibilité ou récupération. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1486,6 +1542,20 @@
             {
               "name": "Kostenlose IBM-NFS-Kontinuitäts-Discovery",
               "description": "Nur bereinigte Metadaten zu Profil, Zugriff, Mount-/Replikatabhängigkeiten, Host-Kompatibilität, Genehmigung, Wartungsfenster und Wiederherstellungsnachweisen prüfen; vor Änderungen ein getestetes unabhängiges Backup bestätigen, da Snapshots und Replikate nicht zwingend unabhängige Backups sind. Fiktive Zugriffstests erproben. Keine Zugangsdaten, Kundendaten, echten Zugriffe, Löschung oder Migrations- bzw. Wiederherstellungsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "dell-vplex-vs2-continuity-readiness",
+          "title": "Kontinuität der Dell VPLEX VS2-Hardware und GeoSynchrony vorbereiten",
+          "intro": "Dell UK nennt die Servicelebensdauer der VPLEX VS2-Hardware vom 2011-06-13 bis 2027-01-31. Separat nennt Dell US den Standard-Softwaresupport für GeoSynchrony 6.2 SP1 vom 2024-01-29 bis 2027-01-31. Das gleiche Enddatum setzt Hardware- und Software-Supportansprüche nicht gleich. Diese Quellen belegen weder Support anderer Modelle, darunter VS6, noch anderer Codeversionen, Teileverfügbarkeit, Upgrade-Pfad oder Ausfallzeit. Exaktes Modell, installierten Code/Patch, Vertrag und Supportanspruch sowie unterstützte Interoperabilität mit Dell oder autorisiertem Support vor Änderungsplanung bestätigen. https://www.dell.com/support/product-details/en-gb/product/vplex-vs2/overview · https://www.dell.com/support/product-details/en-us/product/vplex-geosynchrony/overview",
+          "resources": [
+            {
+              "name": "Kostenlose Dell-VPLEX-Kontinuitäts-Discovery",
+              "description": "Bereinigte Inventarmetadaten, Local- oder Metro-Topologie, verbundene Arrays und Hostpfade, Konsistenzgruppen, gegebenenfalls Witness-Abhängigkeiten, Supportlaufzeit, Nachweis zur Teileverfügbarkeit sowie getestete unabhängige Backup-/Wiederherstellungsnachweise prüfen. Fiktive Failover-Akzeptanz, Wartungsfenster, Rollback-Kriterien und Genehmigung erproben; Replikation allein belegt kein unabhängiges Backup. Keine Service-Tags oder Zugangsdaten in einem öffentlichen Formular, echten Kundendaten, Gerätezugriffe, Produktionsänderungen oder Teile-, Verfügbarkeits- oder Wiederherstellungsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
