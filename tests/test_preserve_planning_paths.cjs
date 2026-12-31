@@ -628,3 +628,50 @@ for (const [lang, showcase, analytics, analyticsLabel, showcaseLabel] of analyti
     }
   });
 }
+
+
+// A provider's acceptance is not a guarantee of recipient inbox delivery.
+const discoveryDeliveryCopy = [
+  [
+    "en",
+    "app-network-consolidated-2026-10-23.html",
+    "Instant dual delivery: results to you and to commercial@ziontechgroup.com",
+    "Request a report copy by email for you and commercial@ziontechgroup.com; provider acceptance does not confirm inbox delivery."
+  ],
+  [
+    "pt-BR",
+    "app-network-consolidated-2026-10-23-pt-br.html",
+    null,
+    "Você pode copiar ou baixar o relatório. O envio por e-mail para o endereço informado e para commercial@ziontechgroup.com é solicitado ao provedor. A página informa a aceitação da solicitação ou oferece uma alternativa manual; aceitação não confirma recebimento nas caixas de entrada."
+  ],
+  [
+    "es",
+    "app-network-consolidated-2026-10-23-es.html",
+    "Entrega doble instantánea: para ti y commercial@ziontechgroup.com",
+    "Solicita una copia del informe por correo electrónico para ti y commercial@ziontechgroup.com; la aceptación del proveedor no confirma la recepción en las bandejas de entrada."
+  ],
+  [
+    "fr",
+    "app-network-consolidated-2026-10-23-fr.html",
+    "Double envoi instantané : résultats pour vous et pour commercial@ziontechgroup.com",
+    "Demandez une copie du rapport par e-mail pour vous et commercial@ziontechgroup.com ; l’acceptation par le fournisseur ne confirme pas la réception dans les boîtes de réception."
+  ],
+  [
+    "de",
+    "app-network-consolidated-2026-10-23-de.html",
+    "Sofortige Doppelzustellung: Ergebnisse an Sie und an commercial@ziontechgroup.com",
+    "Fordern Sie eine Berichtskopie per E-Mail für sich und commercial@ziontechgroup.com an; die Annahme durch den Anbieter bestätigt nicht den Eingang in den Postfächern."
+  ]
+];
+for (const [lang, showcase, obsolete, copy] of discoveryDeliveryCopy) {
+  test(`Discovery delivery wording in ${lang}`, () => {
+    const page = fs.readFileSync(path.join(root, showcase), 'utf8');
+    assert.ok(page.includes(`<html lang="${lang}">`));
+    assert.equal(page.split(copy).length - 1, 1);
+    if (obsolete) {
+      assert.ok(page.includes(`<li>${copy}</li>`));
+      assert.ok(!page.includes(obsolete));
+    }
+    assert.ok(page.includes('commercial@ziontechgroup.com'));
+  });
+}
