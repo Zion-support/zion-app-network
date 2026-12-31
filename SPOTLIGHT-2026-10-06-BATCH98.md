@@ -1,6 +1,6 @@
 # SPOTLIGHT 2026-10-06 — Batch 98: Financial Services & Insurance AI
 
-Seven free, open-source AI apps for banks, insurers, fintechs and SMB finance teams — live, interlinked, and advertised from the Zion homepage.
+Historical Batch 98 index of seven AI app projects for banks, insurers, fintechs and SMB finance teams. The listed destinations are historical references, not a verification of current availability or homepage placement.
 
 1. **Policy Comparison AI** — policy document analysis & comparison → https://ziontechgroup.com/policy-comparison-ai/
 2. **AR Collections Copilot** — aging-aware dunning & cash application → https://ziontechgroup.com/ar-collections-copilot/
@@ -10,7 +10,7 @@ Seven free, open-source AI apps for banks, insurers, fintechs and SMB finance te
 6. **Fraud Transaction Monitor** — real-time payment fraud scoring → https://ziontechgroup.com/fraud-transaction-monitor/
 7. **AML Screening AI** — sanctions/PEP/adverse-media screening → https://ziontechgroup.com/aml-screening-ai/
 
-- Spotlight page: https://ziontechgroup.com/apps/spotlight-2026-10-06-finserv.html
-- Showcase: https://ziontechgroup.com/apps/october-2026-batch98.html
-- Discovery v2 banner on all pages: always online, always free, instant dual email delivery (client + commercial@ziontechgroup.com): https://ziontechgroup.com/discovery/
+- Historical spotlight URL (current availability unverified): https://ziontechgroup.com/apps/spotlight-2026-10-06-finserv.html
+- Historical showcase URL (current availability unverified): https://ziontechgroup.com/apps/october-2026-batch98.html
+- Discovery v2: free online questionnaire with an on-screen result. You can request an email copy for yourself and commercial@ziontechgroup.com; provider acceptance does not confirm inbox delivery: https://ziontechgroup.com/discovery/
 - Docs: APPS_INDEX-BATCH-98.md · INTERLINKS-batch98-finserv.md
