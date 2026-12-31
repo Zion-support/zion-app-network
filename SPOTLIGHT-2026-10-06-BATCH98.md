@@ -12,5 +12,5 @@ Seven free, open-source AI apps for banks, insurers, fintechs and SMB finance te
 
 - Spotlight page: https://ziontechgroup.com/apps/spotlight-2026-10-06-finserv.html
 - Showcase: https://ziontechgroup.com/apps/october-2026-batch98.html
-- Discovery v2 banner on all pages: always online, always free, instant dual email delivery (client + commercial@ziontechgroup.com): https://ziontechgroup.com/discovery/
+- Discovery v2: free online questionnaire with an on-screen result. You can request an email copy for yourself and commercial@ziontechgroup.com; provider acceptance does not confirm inbox delivery: https://ziontechgroup.com/discovery/
 - Docs: APPS_INDEX-BATCH-98.md · INTERLINKS-batch98-finserv.md
