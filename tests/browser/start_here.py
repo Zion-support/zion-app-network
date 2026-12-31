@@ -6798,6 +6798,64 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section).to_be_focused()
                     expect(section.locator("h2")).to_be_in_viewport()
 
+    def test_ontap_tools_readiness_toc_and_discovery_are_local_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        helper = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + helper + "?v=storage-execution-evidence", lambda route:
+                   route.fulfill(path=ROOT / helper, content_type="text/javascript"))
+        anchors = ("maintenance-brief", "spare-readiness", "execution-evidence",
+                   "client-review", "netapp-unified-maintenance-readiness",
+                   "ontap-tools-106-readiness", "practice")
+        for locale, (suffix, _) in LOCALES.items():
+            name = f"storage-maintenance-briefing-2026{suffix}.html"
+            guide = root + name
+            page.route(guide, lambda route, *, path=ROOT / name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            prefix = "" if locale == "pt-BR" else "/" + locale
+            discovery = ORIGIN + prefix + "/discovery/#dq"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", guide)
+                    toc = page.locator(".guide-contents a")
+                    expect(toc).to_have_count(len(anchors))
+                    for index, fragment in enumerate(anchors):
+                        expect(toc.nth(index)).to_have_attribute("href", "#" + fragment)
+                        expect(page.locator("#" + fragment)).to_have_count(1)
+                        if index:
+                            toc.nth(index - 1).press("Tab")
+                            expect(toc.nth(index)).to_be_focused()
+
+                    toc.nth(0).press("Enter")
+                    expect(page).to_have_url(guide + "#maintenance-brief")
+                    expect(page.locator("#maintenance-brief")).to_be_focused()
+                    expect(page.locator("#maintenance-brief h2")).to_be_in_viewport()
+                    toc.last.press("Enter")
+                    expect(page).to_have_url(guide + "#practice")
+                    expect(page.locator("#practice h2")).to_be_in_viewport()
+
+                    section = page.locator("#ontap-tools-106-readiness")
+                    toc.nth(5).press("Enter")
+                    expect(page).to_have_url(guide + "#ontap-tools-106-readiness")
+                    expect(section.locator("h2")).to_be_in_viewport()
+                    expect(section).to_contain_text("ONTAP tools 10.6")
+                    expect(section.locator("form, input, button, iframe, script")).to_have_count(0)
+                    cta = section.get_by_role("link")
+                    expect(cta).to_have_count(1)
+                    expect(cta).to_have_attribute("href", discovery)
+                    expect(cta).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(cta).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(discovery)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#dq")).to_have_count(1)
+                    # The context serves a local landing marker, not the live questionnaire.
+
     def test_storage_review_opens_the_local_pending_acceptance_case_at_390px(self):
         page = self.page
         page.set_viewport_size({"width": 390, "height": 640})
