@@ -9920,5 +9920,25 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_gemini_request_id_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="gemini-request-id-readiness"'), 1)
+                self.assertEqual(html.count('href="#gemini-request-id-readiness"'), 1)
+                section = html.split('id="gemini-request-id-readiness"', 1)[1].split('</section>', 1)[0]
+                for term in ('Gemini', 'generateContent', 'streamGenerateContent', 'v1/v1beta1',
+                             'x-goog-request-id', 'responseId', 'BigQuery', 'request_id', 'UTC',
+                             'Interactions', 'Gemini Live', 'api-errors'):
+                    self.assertIn(term, section)
+                self.assertNotIn('<form', section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+
 if __name__=='__main__':
     unittest.main()
