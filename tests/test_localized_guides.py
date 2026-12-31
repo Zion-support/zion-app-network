@@ -7655,7 +7655,14 @@ class LocalizedGuideTests(unittest.TestCase):
                         urlsplit(a['href']).path for a in Page(html).find('a')
                         if urlsplit(a['href']).path.endswith('/discovery/')
                     ]
-                    self.assertEqual(routes, [f'/{locale}/discovery/'] * 4)
+                    overview = f'/{locale}/discovery/'
+                    if model['id'] == 'q4-showcase':
+                        # Preserve the four existing overview links and the explicit
+                        # SecOps Labs questionnaire, whose PT-BR canonical is /discovery/.
+                        questionnaire = '/discovery/' if locale == 'pt' else overview
+                        self.assertEqual(routes, [overview, questionnaire, overview, overview, overview])
+                    else:
+                        self.assertEqual(routes, [overview] * 4)
                     self.assertEqual(
                         [a['href'] for a in Page(html).find('a') if a['href'].startswith('mailto:')],
                         ['mailto:commercial@ziontechgroup.com'],
