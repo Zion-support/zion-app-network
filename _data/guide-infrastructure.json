@@ -188,6 +188,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "azure-blueprints-retirement-readiness",
+          "title": "Prepare Azure Blueprints retirement and access-control continuity",
+          "intro": "Microsoft's phase 3 begins on 2026-12-31: existing Azure Blueprints (Preview) assignments can no longer be modified. Read and delete remain available until retirement; creation and updates (PUT) are blocked. On 2027-01-31 the portal feature, API, CLI and PowerShell support end; unexported definitions, versions and assignments are permanently deleted. Existing deployed resources remain, but Blueprint locks and deny assignments are removed, changing effective protection under parent RBAC. Export required records before retirement. The impacted-subscription view misses management group definitions without assignments; check the actual scope. Microsoft recommends Azure Deployment Stacks for resource lifecycle and deny protection, plus template specs or Git for definitions and versioning. https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement · https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement-faq",
+          "resources": [
+            {
+              "name": "Free Azure Blueprints continuity Discovery",
+              "description": "Review a sanitized inventory of definitions, assignments, dependencies, owners, effective RBAC and lock/deny requirements. Rehearse migration with fictional isolated ARM/Bicep templates, compare approved permission and lifecycle behavior, record fallback and change approval before real transition. No live tenant access, credentials, customer data, deletion or automatic access changes; no protection or uptime guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -390,6 +404,20 @@
             {
               "name": "Discovery gratuito de prontidão para dados sensíveis",
               "description": "Revise inventário sanitizado, escopo de varredura, configurações existentes, responsáveis, IAM do agente de serviço, pré-requisitos Cloud SQL, dependências de conectores Enterprise, capacidade e limites de cobrança. Use exemplos fictícios offline para avaliar exclusões, achados e evidências de recuperação/aprovação. Sem varredura real, dados pessoais (PII), credenciais ou alteração em produção; sem garantia de cobertura ou economia. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "azure-blueprints-retirement-readiness",
+          "title": "Prepare a retirada do Azure Blueprints e a continuidade de controles de acesso",
+          "intro": "A fase 3 da Microsoft começa em 2026-12-31: atribuições existentes do Azure Blueprints (Preview) não podem mais ser modificadas. Leitura e exclusão permanecem disponíveis até a retirada; criação e atualizações (PUT) estão bloqueadas. Em 2027-01-31 terminam a função no portal, API, CLI e PowerShell; definições, versões e atribuições não exportadas serão excluídas permanentemente. Recursos já implantados permanecem, mas bloqueios e deny assignments do Blueprints são removidos, alterando a proteção efetiva sob RBAC herdado. Exporte os registros necessários antes da retirada. A visão de assinaturas impactadas não inclui definições de management groups sem atribuição; confira o escopo real. A Microsoft recomenda Azure Deployment Stacks para ciclo de vida e proteção por negação, mais template specs ou Git para definições e versionamento. https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement · https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement-faq",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Azure Blueprints",
+              "description": "Revise inventário sanitizado de definições, atribuições, dependências, responsáveis, RBAC efetivo e requisitos de bloqueio/negação. Ensaie a migração com templates ARM/Bicep fictícios isolados, compare o comportamento de permissões e ciclo de vida aprovado e registre alternativa e aprovação de mudança antes da transição real. Sem acesso a tenant real, credenciais, dados de clientes, exclusão ou alteração automática de acesso; sem garantia de proteção ou disponibilidade. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -602,6 +630,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "azure-blueprints-retirement-readiness",
+          "title": "Prepara la retirada de Azure Blueprints y la continuidad del control de acceso",
+          "intro": "La fase 3 de Microsoft comienza el 2026-12-31: las asignaciones existentes de Azure Blueprints (Preview) ya no pueden modificarse. Se mantienen lectura y eliminación hasta la retirada; creación y actualizaciones (PUT) quedan bloqueadas. El 2027-01-31 terminan la función del portal, la API, CLI y PowerShell; las definiciones, versiones y asignaciones no exportadas se eliminan permanentemente. Los recursos desplegados permanecen, pero se eliminan los bloqueos y deny assignments de Blueprints, modificando la protección efectiva bajo RBAC heredado. Exporta los registros necesarios antes de la retirada. La vista de suscripciones afectadas omite las definiciones de management groups sin asignación; comprueba el alcance real. Microsoft recomienda Azure Deployment Stacks para ciclo de vida y protección por denegación, más template specs o Git para definiciones y versiones. https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement · https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement-faq",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad Azure Blueprints",
+              "description": "Revisa un inventario saneado de definiciones, asignaciones, dependencias, responsables, RBAC efectivo y requisitos de bloqueo/denegación. Ensaya la migración con plantillas ARM/Bicep ficticias aisladas, compara el comportamiento aprobado de permisos y ciclo de vida y registra alternativa y aprobación del cambio antes de la transición real. Sin acceso a tenant real, credenciales, datos de clientes, eliminación ni cambios automáticos de acceso; sin garantía de protección o disponibilidad. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -809,6 +851,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "azure-blueprints-retirement-readiness",
+          "title": "Préparer le retrait d’Azure Blueprints et la continuité des contrôles d’accès",
+          "intro": "La phase 3 de Microsoft débute le 2026-12-31 : les affectations existantes d’Azure Blueprints (Preview) ne peuvent plus être modifiées. Lecture et suppression restent disponibles jusqu’au retrait ; création et mises à jour (PUT) sont bloquées. Le 2027-01-31, la fonctionnalité du portail, l’API, CLI et PowerShell prennent fin ; les définitions, versions et affectations non exportées sont définitivement supprimées. Les ressources déployées restent en place, mais les verrous et deny assignments Blueprints sont supprimés, modifiant la protection effective sous RBAC hérité. Exportez les enregistrements requis avant le retrait. La vue des abonnements concernés omet les définitions de management groups non affectées ; vérifiez le périmètre réel. Microsoft recommande Azure Deployment Stacks pour le cycle de vie et la protection par refus, ainsi que template specs ou Git pour les définitions et versions. https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement · https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement-faq",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Azure Blueprints",
+              "description": "Examiner un inventaire assaini des définitions, affectations, dépendances, responsables, RBAC effectif et besoins de verrouillage/refus. Répéter la migration avec des modèles ARM/Bicep fictifs isolés, comparer le comportement approuvé des autorisations et du cycle de vie, consigner repli et approbation avant la transition réelle. Aucun accès à un tenant réel, identifiant secret, donnée client, suppression ni modification automatique d’accès ; aucune garantie de protection ou disponibilité. Mise en œuvre payante définie séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1011,6 +1067,20 @@
             {
               "name": "Kostenlose Discovery zur Erkennung sensibler Daten",
               "description": "Bereinigte Inventarliste, Scanumfang, bestehende Einstellungen, Zuständigkeiten, IAM des Dienst-Agenten, Cloud-SQL-Verbindungsvoraussetzungen, Enterprise-Konnektoren, Kapazität und Abrechnungsgrenzen prüfen. Fiktive Offline-Beispiele für Ausschlüsse, Befunde und Wiederherstellungs-/Freigabenachweise verwenden. Keine echten Scans, personenbezogenen Daten (PII), Zugangsdaten oder Produktionsänderungen; keine Garantie für Abdeckung oder Einsparungen. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "azure-blueprints-retirement-readiness",
+          "title": "Azure-Blueprints-Abkündigung und Kontinuität der Zugriffskontrollen vorbereiten",
+          "intro": "Microsofts Phase 3 beginnt am 2026-12-31: bestehende Azure-Blueprints-Zuweisungen (Preview) können nicht mehr geändert werden. Lesen und Löschen bleiben bis zur Einstellung möglich; Erstellung und Aktualisierung (PUT) sind gesperrt. Am 2027-01-31 enden Portalfunktion, API, CLI und PowerShell; nicht exportierte Definitionen, Versionen und Zuweisungen werden dauerhaft gelöscht. Bereitgestellte Ressourcen bleiben bestehen, aber Blueprint-Sperren und deny assignments werden entfernt, wodurch sich der effektive Schutz unter geerbtem RBAC ändert. Benötigte Datensätze vor der Einstellung exportieren. Die Ansicht betroffener Abonnements erfasst Definitionen ohne Zuweisungen in management groups nicht; tatsächlichen Umfang prüfen. Microsoft empfiehlt Azure Deployment Stacks für Lebenszyklus und Verweigerungsschutz sowie template specs oder Git für Definitionen und Versionierung. https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement · https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement-faq",
+          "resources": [
+            {
+              "name": "Kostenlose Azure-Blueprints-Kontinuitäts-Discovery",
+              "description": "Bereinigtes Inventar von Definitionen, Zuweisungen, Abhängigkeiten, Zuständigkeiten, effektivem RBAC und Sperr-/Verweigerungsanforderungen prüfen. Migration mit isolierten fiktiven ARM/Bicep-Vorlagen erproben, genehmigtes Berechtigungs- und Lebenszyklusverhalten vergleichen, Rückfall und Änderungsfreigabe vor realem Wechsel dokumentieren. Kein echter Tenant-Zugriff, keine Zugangsdaten, Kundendaten, Löschung oder automatische Zugriffsänderung; keine Schutz- oder Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
