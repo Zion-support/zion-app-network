@@ -3384,9 +3384,37 @@ class LocalizedGuideTests(unittest.TestCase):
                     'de': ('fiktiven Personalschätzung', 'berechnet nicht'),
                 }[locale]:
                     self.assertIn(phrase, card)
-                self.assertLess(rendered.index(return_href),
-                                rendered.index('https://ziontechgroup.com/ai-model-cost-calculator/'))
+                model_cost = 'https://ziontechgroup.com/ai-model-cost-calculator/' + (
+                    '' if locale == 'en' else '?lang=' + ('pt-br' if locale == 'pt' else locale))
+                self.assertLess(rendered.index(return_href), rendered.index(f'href="{model_cost}"'))
                 self.assertEqual(guides.render(people, locale, self.models).count('id="people-planning"'), 1)
+
+    def test_calculator_planning_opens_the_native_model_cost_calculator(self):
+        model = next(g for g in self.models if g['id'] == 'calculator-planning')
+        root = 'https://ziontechgroup.com/ai-model-cost-calculator/'
+        queries = {'en': '', 'pt': '?lang=pt-br', 'es': '?lang=es', 'fr': '?lang=fr', 'de': '?lang=de'}
+        titles = {'en': 'AI model costs', 'pt': 'Custos de modelos de IA',
+                  'es': 'Costes de modelos de IA', 'fr': 'Coûts des modèles d’IA',
+                  'de': 'Kosten von KI-Modellen'}
+        source_href = 'https://github.com/Zion-support/ai-model-cost-calculator'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                href = root + queries[locale]
+                lang = guides.UI[locale]['lang']
+                rendered = guides.render(model, locale, self.models)
+                self.assertEqual(rendered, (ROOT / guides.local_path(model, locale)).read_text())
+                section = rendered.split('id="planning-tools"', 1)[1].split('</section>', 1)[0]
+                cards = [c for c in section.split('</article>') if f'<h3>{titles[locale]}</h3>' in c]
+                self.assertEqual(len(cards), 1)
+                links = Page(cards[0]).find('a')
+                self.assertEqual([(a['href'], a.get('hreflang')) for a in links],
+                                 [(href, lang), (source_href, None)])
+                self.assertNotIn('class="language-note"', cards[0])
+                model_links = [a for a in Page(section).find('a') if a['href'].startswith(root)]
+                self.assertEqual([(a['href'], a['hreflang']) for a in model_links], [(href, lang)])
+                self.assertEqual(len(Page(section).find('article')), 10)
+                if locale != 'en':
+                    self.assertNotIn(f'href="{root}"', section)
 
     def test_people_planning_links_to_the_local_shift_qualification_example(self):
         people = next(g for g in self.models if g['id'] == 'people-energy')
@@ -8334,6 +8362,11 @@ class LocalizedGuideTests(unittest.TestCase):
                         if route in expected:
                             expected.remove(route)
                             expected.add(route + locale + '/')
+                if locale != 'en' and model['id'] == 'calculator-planning':
+                    # This original calculator intentionally uses query-controlled native language.
+                    path = guides.ORIGIN + '/ai-model-cost-calculator/'
+                    expected.remove(path)
+                    expected.add(path + '?lang=' + ('pt-br' if locale == 'pt' else locale))
                 if model['id'] == 'q4-showcase':
                     # The original vendor resource opens its verified localized qualification example.
                     path = guides.ORIGIN + '/vendor-onboarding-copilot/'
