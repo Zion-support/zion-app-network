@@ -274,9 +274,9 @@
             {
               "name": "Custos de modelos de IA",
               "description": "Compare consumo e preços unitários de modelos para a mesma carga de trabalho.",
-              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/?lang=pt-br",
               "source": "https://github.com/Zion-support/ai-model-cost-calculator",
-              "language": "en"
+              "language": "pt-BR"
             },
             {
               "name": "Compare a estimativa de custo com o critério do piloto",
@@ -494,9 +494,9 @@
             {
               "name": "Costes de modelos de IA",
               "description": "Compara el consumo y los precios unitarios de distintos modelos con la misma carga de trabajo.",
-              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/?lang=es",
               "source": "https://github.com/Zion-support/ai-model-cost-calculator",
-              "language": "en"
+              "language": "es"
             },
             {
               "name": "Vincule la estimación de costes con el criterio del piloto",
@@ -714,9 +714,9 @@
             {
               "name": "Coûts des modèles d’IA",
               "description": "Comparez la consommation et le prix unitaire de plusieurs modèles pour une même charge.",
-              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/?lang=fr",
               "source": "https://github.com/Zion-support/ai-model-cost-calculator",
-              "language": "en"
+              "language": "fr"
             },
             {
               "name": "Associez l’estimation des coûts à un critère de décision du pilote",
@@ -934,9 +934,9 @@
             {
               "name": "Kosten von KI-Modellen",
               "description": "Vergleichen Sie Nutzung und Stückpreise verschiedener Modelle bei gleicher Arbeitslast.",
-              "href": "https://ziontechgroup.com/ai-model-cost-calculator/",
+              "href": "https://ziontechgroup.com/ai-model-cost-calculator/?lang=de",
               "source": "https://github.com/Zion-support/ai-model-cost-calculator",
-              "language": "en"
+              "language": "de"
             },
             {
               "name": "Kostenschätzung mit einer Entscheidungsregel für den Pilotversuch verbinden",
