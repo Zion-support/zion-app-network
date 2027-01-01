@@ -17,7 +17,7 @@ New regression hardening in [2274991](https://github.com/Zion-support/zion-suppo
 Continue via [homepage](https://ziontechgroup.com/), [network map](https://ziontechgroup.com/apps/network.html), [free Discovery](https://ziontechgroup.com/discovery/), [supplier quote evidence](https://ziontechgroup.com/apps/supplier-quote-evidence-workbench.html), [SLA](https://ziontechgroup.com/sla-calculator/), [ROI](https://ziontechgroup.com/roi-calc/) and [pilot planning](https://ziontechgroup.com/automation-pilot-planner/). Linked tools retain their published language and capability; this note does not certify integrations or production readiness.
 
 ## Bounded production audit
-[Download CSV and JSON results](https://backend.composio.dev/api/v3/sl/k8yhgKbISx).
+CSV and JSON results (private evidence not published).
 
 Scope: all 167 HTML files listed directly in public/apps at commit 2274991; generated language-prefix pages, other routes and the separate hub are excluded. All 167 requested addresses returned HTTP 200. Declared HTML languages: en 147, pt-BR 8, es 4, fr 4, de 4. These declarations do not prove translated-body quality.
 

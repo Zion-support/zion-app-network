@@ -14,7 +14,7 @@ Hub source commit `dd52af2dceb96f8cbcae59035b18ccf0484686e7`; immutable translat
 
 Website commit `509d7da29c116dd919d7c0e73f13b148ef8f1158`; immutable renderer matches tested bytes and the old build hook is an exact unchanged prefix. [Simple Static Deploy38334588364](https://github.com/Zion-support/zion-support.github.io/actions/runs/38334588364), job115091715143, completed SUCCESS13Oct02:01:44UTC. Rendering, offline regression, Pages publication and existing live regression steps all passed. No workflow replacement or force push.
 
-Independent fresh GET-only checks passed34distinct production URLs:15release pages, expected manifest, two stylesheets and linked Discovery/Planner/Field Evidence/network destinations. Verified full bodies, six cards, four steps, language/canonical/alternate metadata, one promotion per homepage and reciprocal navigation. [Verification JSON](https://backend.composio.dev/api/v3/sl/P_eYpZa6jz).
+Independent fresh GET-only checks passed34distinct production URLs:15release pages, expected manifest, two stylesheets and linked Discovery/Planner/Field Evidence/network destinations. Verified full bodies, six cards, four steps, language/canonical/alternate metadata, one promotion per homepage and reciprocal navigation. Verification JSON (private artifact link not published).
 
 Legacy alias and truthful batch index consolidated in commit`9589ef91084eb4250ffe2b298fe5a382beb50c46`; Pages build1280235756 BUILT02:02:45UTC. Fresh alias check returned200, expected release marker, canonical main guide and six alternates, with unsupported all-live/instant-email claims absent.
 
