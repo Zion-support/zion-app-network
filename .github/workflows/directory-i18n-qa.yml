@@ -6,6 +6,19 @@ name: Directory i18n QA
       - '_layouts/network_directory.html'
       - 'directory-*.html'
       - 'tests/test_directory_service_navigation.py'
+      # The full offline suite reads root and nested published sources, generators and fixtures.
+      - '*.html'
+      - '**/*.html'
+      - '*.md'
+      - '**/*.md'
+      - '*.json'
+      - '**/*.json'
+      - '*.py'
+      - '**/*.py'
+      - '*.js'
+      - '**/*.js'
+      - '*.css'
+      - '**/*.css'
       - '.github/workflows/directory-i18n-qa.yml'
   push:
     branches: [main]
@@ -13,6 +26,19 @@ name: Directory i18n QA
       - '_layouts/network_directory.html'
       - 'directory-*.html'
       - 'tests/test_directory_service_navigation.py'
+      # The full offline suite reads root and nested published sources, generators and fixtures.
+      - '*.html'
+      - '**/*.html'
+      - '*.md'
+      - '**/*.md'
+      - '*.json'
+      - '**/*.json'
+      - '*.py'
+      - '**/*.py'
+      - '*.js'
+      - '**/*.js'
+      - '*.css'
+      - '**/*.css'
       - '.github/workflows/directory-i18n-qa.yml'
 
 permissions:
@@ -29,5 +55,5 @@ jobs:
           persist-credentials: false
       - name: Install pinned template test dependencies
         run: python3 -m pip install --disable-pip-version-check --no-input 'PyYAML==6.0.3' 'python-liquid==2.3.6'
-      - name: Verify directory rendering, locale links and preserved entries
-        run: python3 -m unittest discover -s tests -p 'test_directory_service_navigation.py' -v
+      - name: Verify directory rendering, locale links, preserved entries and Python contracts
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
