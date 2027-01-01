@@ -6361,6 +6361,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
                 target = guides.render(returns, locale, self.models)
                 self.assertIn('C-03', target.split('id="rental-kit"', 1)[1].split('</section>', 1)[0])
+                lang = guides.UI[locale]['lang']
+                return_href = guides.route(catalog, locale) + f'#field-ticket-{locale}'
+                for rendered in (target, (ROOT / guides.local_path(returns, locale)).read_text(encoding='utf-8')):
+                    kit = rendered.split('id="rental-kit"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a for a in Page(kit).find('a') if a['href'] == return_href],
+                                     [{'href': return_href, 'hreflang': lang}])
+                    self.assertEqual(kit.count('RK-12'), 1)
+                    self.assertEqual(len(Page(kit).find('article')), 4)
+                catalog_page = Page((ROOT / guides.local_path(catalog, locale)).read_text(encoding='utf-8'))
+                self.assertEqual(catalog_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in catalog_page.find('section')
+                                  if s.get('id') == f'field-ticket-{locale}'], ['-1'])
+
 
     def test_catalog_operational_planning_opens_the_local_supplier_governance_example(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')

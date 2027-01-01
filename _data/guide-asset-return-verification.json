@@ -131,6 +131,13 @@
               "description": "Before booking a future rental, confirm the compatible equipment, dates and who owns the return in writing.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-availability-example",
               "linkLabel": "Return to the repair, rental and purchase comparison"
+            },
+            {
+              "name": "Close the return with separate checks",
+              "description": "Fictional follow-up RK-12: the previously missing issued cable comes back later. Its issue and return counts are now 1 and 1. Record the quantity as reconciled; keep condition inspection and written closure pending until confirmed. A matching count alone does not establish damage, a charge or acceptance.",
+              "href": "/zion-app-network/catalog-navigation.html#field-ticket-en",
+              "language": "en",
+              "linkLabel": "Return to field visit preparation and closure"
             }
           ]
         },
@@ -361,6 +368,13 @@
               "description": "Antes de reservar uma próxima locação, confirme por escrito o equipamento compatível, as datas e quem ficará responsável pela devolução.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-availability-example",
               "linkLabel": "Voltar à comparação entre reparo, locação e compra"
+            },
+            {
+              "name": "Finalize a devolução com verificações separadas",
+              "description": "Exercício fictício de continuidade RK-12: o cabo entregue que estava faltando volta depois. As quantidades de retirada e devolução desse item passam a ser 1 e 1. Registre a quantidade conciliada; mantenha pendentes a inspeção de condição e a conclusão por escrito até confirmação. A quantidade correta, por si só, não comprova dano, cobrança ou aceite.",
+              "href": "/zion-app-network/catalog-navigation-pt-br.html#field-ticket-pt",
+              "language": "pt",
+              "linkLabel": "Volte à preparação e conclusão da visita técnica"
             }
           ]
         },
@@ -591,6 +605,13 @@
               "description": "Antes de reservar otro alquiler, confirma por escrito el equipo compatible, las fechas y quién se hará cargo de la devolución.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-availability-example",
               "linkLabel": "Volver a la comparación entre reparación, alquiler y compra"
+            },
+            {
+              "name": "Cierre la devolución con comprobaciones separadas",
+              "description": "Ejercicio ficticio de seguimiento RK-12: el cable entregado que faltaba vuelve más tarde. Las cantidades de entrega y devolución del artículo pasan a ser 1 y 1. Registre la cantidad conciliada; mantenga pendientes la inspección del estado y el cierre escrito hasta su confirmación. La coincidencia de cantidades no demuestra daños, un cargo ni aceptación.",
+              "href": "/zion-app-network/catalog-navigation-es.html#field-ticket-es",
+              "language": "es",
+              "linkLabel": "Vuelva a la preparación y cierre de la visita técnica"
             }
           ]
         },
@@ -821,6 +842,13 @@
               "description": "Avant de réserver une autre location, confirmez par écrit le matériel compatible, les dates et la personne responsable du retour.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-availability-example",
               "linkLabel": "Revenir à la comparaison entre réparation, location et achat"
+            },
+            {
+              "name": "Clôturez le retour avec des contrôles distincts",
+              "description": "Exercice fictif de suivi RK-12 : le câble remis qui manquait revient plus tard. Les quantités remises et rendues pour cet article sont désormais 1 et 1. Consignez la quantité rapprochée ; laissez le contrôle de l’état et la clôture écrite en attente de confirmation. L’égalité des quantités ne prouve ni dommage, ni frais, ni acceptation.",
+              "href": "/zion-app-network/catalog-navigation-fr.html#field-ticket-fr",
+              "language": "fr",
+              "linkLabel": "Revenez à la préparation et à la clôture de l’intervention"
             }
           ]
         },
@@ -1051,6 +1079,13 @@
               "description": "Bestätigen Sie vor einer weiteren Reservierung schriftlich das kompatible Gerät, die Termine und die Zuständigkeit für die Rückgabe.",
               "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-availability-example",
               "linkLabel": "Zum Vergleich von Reparatur, Miete und Kauf zurückkehren"
+            },
+            {
+              "name": "Rückgabe mit getrennten Prüfungen abschließen",
+              "description": "Fiktive Folgeübung RK-12: Das zuvor fehlende ausgegebene Kabel wird später zurückgegeben. Ausgabe- und Rückgabemenge dieses Teils betragen nun 1 und 1. Dokumentieren Sie den Mengenabgleich; lassen Sie Zustandsprüfung und schriftlichen Abschluss bis zur Bestätigung offen. Übereinstimmende Mengen allein belegen weder einen Schaden noch eine Gebühr oder Abnahme.",
+              "href": "/zion-app-network/catalog-navigation-de.html#field-ticket-de",
+              "language": "de",
+              "linkLabel": "Zur Vorbereitung und zum Abschluss des Vor-Ort-Einsatzes zurückkehren"
             }
           ]
         },
