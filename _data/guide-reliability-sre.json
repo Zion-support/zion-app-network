@@ -372,6 +372,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "azure-cli-contract-readiness",
+          "title": "Prepare Azure CLI contract readiness",
+          "intro": "Microsoft plans Azure CLI 2.100.0 for June 2027 with breaking changes to Azure Batch and the separate redisenterprise extension. In Batch account creation, --mi-system-assigned false will omit the system-assigned identity; today even false is treated as enabled when nonempty, unless a user-assigned identity is supplied. In Batch application configuration, --allow-updates false will prevent package-version overwrites, whereas today a nonempty value including false permits them. Both arguments will accept only case-insensitive true or false; a bare flag will mean true. Verify explicit intent, not blindly enabling identities or overwrites. Batch pool resize and node reboot/delete lose retaineddata because API 2026-10-01 removed it; plan task outputs in Azure Storage and taskcompletion, with authorized retention and evidence. The pool usage metrics API retired on 2024-09-30; CLI removal in June 2027 is not a new Batch service retirement. The redisenterprise create command will require an explicit --public-network-access argument and have --access-keys-auth Disabled by default rather than Enabled. Verify approved network and identity controls; do not open public access or re-enable keys merely to preserve a script. Track the Core CLI and extension versions separately; this is not a Redis service retirement notice. https://learn.microsoft.com/en-us/cli/azure/upcoming-breaking-changes?view=azure-cli-latest",
+          "resources": [
+            {
+              "name": "Free Azure CLI contract Discovery",
+              "description": "Review sanitized version/extension pins, shell boolean inputs, identity intent, overwrite policy, task output durability, monitoring dependencies, and approved network/authentication defaults. Rehearse fictional command contract, output persistence and negative tests on isolated fixtures before promotion; use an approved rollback or recovery plan subject to supported API versions. No credentials, real commands on cloud resources, live data or changes; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -700,6 +714,20 @@
             {
               "name": "Discovery gratuito de continuidade Cloud SQL MySQL",
               "description": "Revise versão, região, vCPU ou tipo compartilhado, HA, topologia de réplicas/read pool, janelas de manutenção, orçamento, retenção de backup e dependências fictícias. Simule pré-validação sanitizada, recuperação em instância separada, compatibilidade, saúde das réplicas e aceite de tráfego. Sem credenciais, dados reais, acesso ou alterações; implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "azure-cli-contract-readiness",
+          "title": "Prepare a prontidão dos contratos da Azure CLI",
+          "intro": "A Microsoft planeja a Azure CLI 2.100.0 para junho de 2027, com mudanças incompatíveis no Azure Batch e na extensão redisenterprise separada. Na criação de conta Batch, --mi-system-assigned false omitirá a identidade atribuída pelo sistema; hoje até false não vazio é tratado como ativado, exceto quando uma identidade atribuída pelo usuário é fornecida. Na configuração de aplicação Batch, --allow-updates false impedirá sobrescrever versões de pacotes; hoje qualquer valor não vazio, inclusive false, permite sobrescrever. Ambos aceitarão somente true ou false sem distinguir maiúsculas/minúsculas; flag isolada significará true. Confirme intenção explícita, sem ativar identidades ou sobrescrita indiscriminadamente. Redimensionar pool e reiniciar/excluir nó Batch perderão retaineddata, removido na API 2026-10-01; planeje saídas das tarefas no Azure Storage e taskcompletion, com retenção e evidências autorizadas. A API de métricas de uso de pool foi descontinuada em 2024-09-30; remover o comando em junho de 2027 não é nova descontinuação do serviço Batch. O comando redisenterprise create exigirá --public-network-access explícito e terá --access-keys-auth Disabled por padrão em vez de Enabled. Valide controles aprovados de rede e identidade; não abra acesso público nem reative chaves só para manter um script. Acompanhe versões da CLI Core e da extensão separadamente; não é aviso de descontinuação do Redis. https://learn.microsoft.com/en-us/cli/azure/upcoming-breaking-changes?view=azure-cli-latest",
+          "resources": [
+            {
+              "name": "Discovery gratuito de contratos Azure CLI",
+              "description": "Revise versões fixadas de CLI/extensão, entradas booleanas, intenção da identidade, política de sobrescrita, durabilidade das saídas, dependências de monitoramento e padrões aprovados de rede/autenticação sanitizados. Simule contratos de comandos fictícios, persistência das saídas e testes negativos isolados antes da promoção; use plano autorizado de reversão ou recuperação sujeito às versões de API compatíveis. Sem credenciais, comandos reais na nuvem, dados reais ou alterações; implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -1038,6 +1066,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "azure-cli-contract-readiness",
+          "title": "Prepare la disponibilidad de contratos Azure CLI",
+          "intro": "Microsoft prevé Azure CLI 2.100.0 para junio de 2027, con cambios incompatibles en Azure Batch y la extensión redisenterprise separada. En la creación de cuentas Batch, --mi-system-assigned false omitirá la identidad asignada por el sistema; hoy incluso false no vacío se trata como habilitado, salvo cuando se proporciona una identidad asignada por el usuario. En la configuración de aplicaciones Batch, --allow-updates false impedirá sobrescribir versiones de paquetes; hoy cualquier valor no vacío, incluido false, permite sobrescribir. Ambos aceptarán solo true o false sin distinguir mayúsculas/minúsculas; el indicador solo significará true. Confirme la intención explícita, sin habilitar identidades ni sobrescrituras indiscriminadamente. El cambio de tamaño del pool y el reinicio/eliminación de nodos Batch perderán retaineddata, eliminado en API 2026-10-01; planifique salidas de tareas en Azure Storage y taskcompletion, con retención y evidencias autorizadas. La API de métricas de uso del pool se retiró el 2024-09-30; la retirada del comando en junio de 2027 no es una nueva retirada del servicio Batch. El comando redisenterprise create exigirá --public-network-access explícito y tendrá --access-keys-auth Disabled por defecto en lugar de Enabled. Valide los controles aprobados de red e identidad; no abra acceso público ni reactive claves solo para mantener un script. Controle por separado las versiones de CLI Core y extensión; no es un aviso de retirada del servicio Redis. https://learn.microsoft.com/en-us/cli/azure/upcoming-breaking-changes?view=azure-cli-latest",
+          "resources": [
+            {
+              "name": "Discovery gratuito de contratos Azure CLI",
+              "description": "Revise versiones fijadas CLI/extensión, entradas booleanas, intención de identidad, política de sobrescritura, durabilidad de resultados, monitorización y valores aprobados de red/autenticación con datos saneados. Ensaye contratos de comandos ficticios, persistencia de resultados y pruebas negativas aisladas antes de promoción; use un plan de reversión o recuperación autorizado sujeto a versiones API compatibles. Sin credenciales, comandos reales en nube, datos reales ni cambios; implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -1371,6 +1413,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "azure-cli-contract-readiness",
+          "title": "Préparez les contrats Azure CLI",
+          "intro": "Microsoft prévoit Azure CLI 2.100.0 pour juin 2027, avec des changements incompatibles dans Azure Batch et l’extension redisenterprise distincte. À la création d’un compte Batch, --mi-system-assigned false omettra l’identité affectée par le système ; aujourd’hui même false non vide est interprété comme activé, sauf si une identité affectée par l’utilisateur est fournie. Dans la configuration d’une application Batch, --allow-updates false empêchera d’écraser les versions de packages ; aujourd’hui toute valeur non vide, dont false, autorise l’écrasement. Les deux n’accepteront que true ou false sans distinction de casse ; l’option seule signifiera true. Confirmez l’intention explicite sans activer identités ni écrasements à l’aveugle. Le redimensionnement du pool et le redémarrage/la suppression de nœuds Batch perdront retaineddata, supprimé de l’API 2026-10-01 ; planifiez les sorties de tâches dans Azure Storage et taskcompletion, avec rétention et preuves autorisées. L’API des métriques d’utilisation du pool a été retirée le 2024-09-30 ; la suppression de la commande en juin 2027 n’est pas un nouveau retrait du service Batch. La commande redisenterprise create exigera --public-network-access explicite et aura --access-keys-auth Disabled par défaut au lieu de Enabled. Validez les contrôles réseau et identité approuvés ; n’ouvrez pas l’accès public et ne réactivez pas les clés juste pour conserver un script. Suivez séparément les versions CLI Core et extension ; ce n’est pas un avis de retrait du service Redis. https://learn.microsoft.com/en-us/cli/azure/upcoming-breaking-changes?view=azure-cli-latest",
+          "resources": [
+            {
+              "name": "Discovery gratuit des contrats Azure CLI",
+              "description": "Examinez des versions fixées CLI/extension, entrées booléennes, intention d’identité, politique d’écrasement, durabilité des sorties, dépendances de supervision et valeurs réseau/authentification approuvées avec données assainies. Simulez les contrats de commandes fictives, la persistance et les tests négatifs isolés avant promotion ; prévoyez un retour ou une récupération approuvée selon les versions API prises en charge. Sans identifiants, commandes cloud réelles, données réelles ni changements ; mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1699,6 +1755,20 @@
             {
               "name": "Kostenlose Cloud SQL MySQL Kontinuitäts-Discovery",
               "description": "Prüfen Sie fiktive Version, Region, vCPU oder geteilten Instanztyp, HA, Replikat/read pool Topologie, Wartungsfenster, Budget, Backup-Aufbewahrung und Abhängigkeiten. Proben Sie bereinigte Vorprüfungen, Wiederherstellung auf getrennter Instanz, Kompatibilität, Replikatstatus und Verkehrsabnahme. Keine Zugangsdaten, realen Daten, Live-Zugriffe oder Änderungen; kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "azure-cli-contract-readiness",
+          "title": "Bereiten Sie Azure CLI Vertragsänderungen vor",
+          "intro": "Microsoft plant Azure CLI 2.100.0 für Juni 2027 mit inkompatiblen Änderungen bei Azure Batch und der separaten redisenterprise-Erweiterung. Beim Erstellen eines Batch-Kontos wird --mi-system-assigned false die systemseitig zugewiesene Identität weglassen; heute gilt selbst ein nicht leeres false als aktiviert, außer wenn eine benutzerseitig zugewiesene Identität angegeben wird. Bei Batch-Anwendungskonfiguration verhindert --allow-updates false künftig das Überschreiben von Paketversionen; heute erlaubt jeder nicht leere Wert einschließlich false das Überschreiben. Beide Optionen akzeptieren künftig nur true oder false unabhängig von Groß-/Kleinschreibung; die Option ohne Wert bedeutet true. Prüfen Sie die Absicht explizit, ohne Identitäten oder Überschreiben pauschal zu aktivieren. Batch-Pool-Größenänderung und Knoten-Neustart/-Löschung verlieren retaineddata, das die API 2026-10-01 entfernt; planen Sie Aufgabenergebnisse in Azure Storage und taskcompletion mit genehmigter Aufbewahrung und Nachweisen. Die API der Pool-Nutzungsmetriken wurde am 2024-09-30 eingestellt; CLI-Entfernung im Juni 2027 ist keine neue Einstellung des Batch-Dienstes. redisenterprise create erfordert künftig ausdrücklich --public-network-access und verwendet standardmäßig --access-keys-auth Disabled statt Enabled. Prüfen Sie genehmigte Netzwerk- und Identitätskontrollen; öffnen Sie keinen öffentlichen Zugriff und reaktivieren Sie keine Schlüssel nur zur Skriptkompatibilität. Verfolgen Sie CLI Core- und Erweiterungsversionen getrennt; dies ist keine Einstellungsmeldung des Redis-Dienstes. https://learn.microsoft.com/en-us/cli/azure/upcoming-breaking-changes?view=azure-cli-latest",
+          "resources": [
+            {
+              "name": "Kostenlose Azure CLI Vertrags-Discovery",
+              "description": "Prüfen Sie bereinigte CLI-/Erweiterungsversionen, boolesche Eingaben, Identitätsabsicht, Überschreibungsregeln, Haltbarkeit der Ausgaben, Monitoring-Abhängigkeiten und genehmigte Netzwerk-/Authentifizierungsstandards. Proben Sie fiktive Befehlsverträge, Persistenz und isolierte Negativtests vor Freigabe; genehmigter Rollback- oder Wiederherstellungsplan abhängig von unterstützten API-Versionen. Keine Zugangsdaten, echten Cloud-Befehle, realen Daten oder Änderungen; kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
