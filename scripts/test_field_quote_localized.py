@@ -241,6 +241,12 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertLess(source.index('id="quote-cost-evidence-example"'), source.index('id="labor"'))
                 self.assertLess(source.index('id="labor"'), source.index('id="calculate"'))
 
+    def test_cost_inputs_start_blank(self):
+        for filename, _, _, _, _, tags in self.each_page():
+            with self.subTest(filename=filename):
+                for field in ("labor", "travel", "parts", "tax", "other"):
+                    self.assertEqual(tags.inputs[field].get("value", ""), "", field)
+
     def test_all_in_cost_fields_and_nonbinding_floor(self):
         for filename, _, _, _, source, tags in self.each_page():
             with self.subTest(filename=filename):

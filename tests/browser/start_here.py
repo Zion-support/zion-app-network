@@ -8613,6 +8613,50 @@ class StartHereBrowserTests(unittest.TestCase):
                     reverse = page.locator(f'nav[data-preserve-catalog-resource-path] a[hreflang="{src}"]')
                     expect(reverse).to_have_attribute("href", GUIDE_ROOT + catalog[src])
 
+    def test_quote_worksheet_requires_explicit_costs_before_calculation_or_copy(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        costs = ("labor", "travel", "parts", "tax", "other")
+        # Clipboard remains isolated in this exact-source offline browser fixture.
+        page.add_init_script("""window.quoteTestWrites = [];
+            Object.defineProperty(navigator, 'clipboard', {value: {writeText: async text => {
+                window.quoteTestWrites.push(text);
+            }}});""")
+        for locale, (suffix, _) in LOCALES.items():
+            with self.subTest(locale=locale):
+                name = f"field-quote-readiness-2026{suffix}.html"
+                self.assertEqual(page.goto(root + name).status, 200)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                for cost in costs:
+                    expect(page.locator("#" + cost)).to_have_value("")
+                expect(page.locator("form")).to_have_count(0)
+                page.locator("#labor").fill("250")
+                for button in ("calculate", "copy"):
+                    page.locator("#" + button).press("Enter")
+                    expect(page.locator("#result")).to_be_hidden()
+                    expect(page.locator("#brief")).to_have_value("")
+                    expect(page.locator("#travel")).to_be_focused()
+                    self.assertEqual(page.evaluate("window.quoteTestWrites.length"), 0)
+                for cost, value in zip(costs, ("800", "0", "0", "125", "0")):
+                    page.locator("#" + cost).fill(value)
+                page.locator("#calculate").press("Enter")
+                expect(page.locator("#result")).to_be_visible()
+                money = page.evaluate("""locale => [925, 1295].map(n =>
+                    new Intl.NumberFormat(locale, {style: 'currency', currency: 'USD'}).format(n))""", locale)
+                expect(page.locator("#total")).to_have_text(money[0])
+                expect(page.locator("#floor")).to_have_text(money[1])
+                page.locator("#copy").press("Enter")
+                self.assertIn(money[1], page.evaluate("window.quoteTestWrites[0]"))
+                self.assertEqual(page.evaluate("window.quoteTestWrites.length"), 1)
+                page.locator("#tax").fill("")
+                expect(page.locator("#result")).to_be_hidden()
+                expect(page.locator("#brief")).to_have_value("")
+                page.locator("#copy").press("Enter")
+                expect(page.locator("#result")).to_be_hidden()
+                expect(page.locator("#brief")).to_have_value("")
+                expect(page.locator("#tax")).to_be_focused()
+                self.assertEqual(page.evaluate("window.quoteTestWrites.length"), 1)
+
     def test_quote_cost_evidence_returns_to_the_localized_planner_card_after_language_switch(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
