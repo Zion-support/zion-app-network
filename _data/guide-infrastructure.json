@@ -336,7 +336,7 @@
           "resources": [
             {
               "name": "Free Cisco industrial IOS continuity Discovery",
-              "description": "Use a fictional inventory to review compatibility, industrial protocol timing, redundancy, change ownership, staging acceptance and recovery options before an approved maintenance window. No production access, credentials, device changes, procurement or dispatch; no guaranteed rollback or downtime. Paid implementation or field services separately scoped.",
+              "description": "Use a fictional inventory to review compatibility, industrial protocol timing, redundancy, change ownership, staging acceptance and recovery options before an approved maintenance window. No production access, credentials, device changes, procurement or dispatch; no guaranteed rollback or zero downtime. Paid implementation or field services separately scoped.",
               "href": "https://ziontechgroup.com/en/discovery/#dq",
               "language": "en",
               "linkLabel": "Start free online Discovery"
