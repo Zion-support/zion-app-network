@@ -6405,6 +6405,19 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
                 target = guides.render(q4, locale, self.models)
                 self.assertIn('DOC-05', target.split('id="governance"', 1)[1].split('</section>', 1)[0])
+                lang = guides.UI[locale]['lang']
+                return_href = guides.route(catalog, locale) + f'#operational-planning-{locale}'
+                for rendered in (target, (ROOT / guides.local_path(q4, locale)).read_text(encoding='utf-8')):
+                    governance = rendered.split('id="governance"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a for a in Page(governance).find('a') if a['href'] == return_href],
+                                     [{'href': return_href, 'hreflang': lang}])
+                    self.assertEqual(governance.count('SUP-08'), 1)
+                    self.assertEqual(len(Page(governance).find('article')), 9)
+                catalog_page = Page((ROOT / guides.local_path(catalog, locale)).read_text(encoding='utf-8'))
+                self.assertEqual(catalog_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in catalog_page.find('section')
+                                  if s.get('id') == f'operational-planning-{locale}'], ['-1'])
+
 
     def test_industry_planning_returns_to_local_translated_collections(self):
         industry = next(g for g in self.models if g['id'] == 'industry-planning')
