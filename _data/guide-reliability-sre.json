@@ -386,6 +386,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "apigee-llm-gateway-readiness",
+          "title": "Prepare Apigee X LLM gateway readiness",
+          "intro": "The December 3, 2026 Apigee X release 1-18-0-apigee-11 makes native LLM proxy behavior generally available. Rollout can take four or more business days. ProxyOperationMode LLM is per revision; absent mode retains REST behavior. Set defaultFormat even for known targets so request-path faults use the client envelope before target routing; unknown static targets without it fail deployment. Specify format for dynamic or custom targets. Native fault and custom responses differ from successful model responses, which pass through unchanged. OpenAI Chat Completions, Gemini Generate Content, Gemini Chat Completions and Anthropic Messages are supported envelopes, not proof of provider identity. The Gemini wizard uses an OpenAI-compatible endpoint and offers only text models available to the project; validate routes and SDKs. JSON request extraction is limited to recognized content type and bodies up to 1 MB; parsing can fail open. API Hub insights require VerifyAPIKey for app attribution, PromptTokenLimit for prompt tokens and LLMTokenQuota for model and response tokens. Model/token charts exclude semantic cache hits, and model/provider filters do not apply to cache or safety charts; metrics do not establish invoice totals or automatic coverage. https://docs.cloud.google.com/apigee/docs/release/release-notes · https://docs.cloud.google.com/apigee/docs/api-platform/develop/llm-proxies-overview · https://docs.cloud.google.com/apigee/docs/apihub/insights-dashboard",
+          "resources": [
+            {
+              "name": "Free Apigee LLM gateway Discovery",
+              "description": "Review fictional SDK contracts, fault envelopes, target validation, token/cache and blocked-request cohorts, least-privilege access and rollback readiness using synthetic fixtures. No real prompts, credentials, tenant access or production changes; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -728,6 +742,20 @@
             {
               "name": "Discovery gratuito de contratos Azure CLI",
               "description": "Revise versões fixadas de CLI/extensão, entradas booleanas, intenção da identidade, política de sobrescrita, durabilidade das saídas, dependências de monitoramento e padrões aprovados de rede/autenticação sanitizados. Simule contratos de comandos fictícios, persistência das saídas e testes negativos isolados antes da promoção; use plano autorizado de reversão ou recuperação sujeito às versões de API compatíveis. Sem credenciais, comandos reais na nuvem, dados reais ou alterações; implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "apigee-llm-gateway-readiness",
+          "title": "Prepare o gateway LLM do Apigee X",
+          "intro": "A versão 1-18-0-apigee-11 do Apigee X de 3 de dezembro de 2026 disponibiliza de forma geral o comportamento nativo de proxies LLM. A implantação pode levar quatro ou mais dias úteis. ProxyOperationMode LLM é por revisão; sem modo, permanece REST. Defina defaultFormat mesmo para destinos conhecidos, para que falhas no caminho da requisição usem o envelope do cliente antes do roteamento; destinos estáticos desconhecidos sem esse campo impedem o deploy. Especifique o formato para destinos dinâmicos ou personalizados. Respostas nativas de erro e personalizadas diferem das respostas bem-sucedidas do modelo, repassadas sem alteração. OpenAI Chat Completions, Gemini Generate Content, Gemini Chat Completions e Anthropic Messages são envelopes suportados, não prova de identidade do provedor. O assistente Gemini usa endpoint compatível com OpenAI e oferece apenas modelos de texto disponíveis no projeto; valide rotas e SDKs. A extração JSON limita-se ao tipo de conteúdo reconhecido e corpo de até 1 MB; falhas de análise podem não bloquear a requisição. No API Hub, VerifyAPIKey atribui aplicativos, PromptTokenLimit mede tokens de prompt e LLMTokenQuota mede modelo e tokens da resposta. Gráficos de modelo/tokens excluem acertos do cache semântico; filtros de modelo/provedor não se aplicam aos gráficos de cache ou segurança. Métricas não comprovam valores faturados nem cobertura automática. https://docs.cloud.google.com/apigee/docs/release/release-notes · https://docs.cloud.google.com/apigee/docs/api-platform/develop/llm-proxies-overview · https://docs.cloud.google.com/apigee/docs/apihub/insights-dashboard",
+          "resources": [
+            {
+              "name": "Discovery gratuito do gateway LLM Apigee",
+              "description": "Revise contratos fictícios de SDK, envelopes de falha, validação de destino, grupos de tokens/cache e bloqueios, privilégios mínimos e recuperação com cenários sintéticos. Sem prompts reais, credenciais, acesso ao ambiente ou mudanças em produção; implantação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -1080,6 +1108,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "apigee-llm-gateway-readiness",
+          "title": "Prepare el gateway LLM de Apigee X",
+          "intro": "La versión 1-18-0-apigee-11 de Apigee X del 3 de diciembre de 2026 ofrece disponibilidad general del comportamiento nativo de proxies LLM. El despliegue puede tardar cuatro o más días hábiles. ProxyOperationMode LLM se define por revisión; si falta, conserva REST. Configure defaultFormat incluso para destinos conocidos para que los fallos previos al enrutamiento usen el formato del cliente; destinos estáticos desconocidos sin él impiden el despliegue. Especifique el formato para destinos dinámicos o personalizados. Las respuestas nativas de error y personalizadas difieren de las respuestas correctas del modelo, transferidas sin cambios. OpenAI Chat Completions, Gemini Generate Content, Gemini Chat Completions y Anthropic Messages son formatos admitidos, no prueba de identidad del proveedor. El asistente Gemini usa un endpoint compatible con OpenAI y solo ofrece modelos de texto disponibles en el proyecto; valide rutas y SDK. La extracción JSON se limita al tipo de contenido reconocido y cuerpos de hasta 1 MB; un fallo de análisis puede no bloquear la petición. En API Hub, VerifyAPIKey atribuye aplicaciones, PromptTokenLimit mide tokens de prompt y LLMTokenQuota mide modelo y tokens de respuesta. Los gráficos de modelo/tokens excluyen aciertos de caché semántica; los filtros de modelo/proveedor no se aplican a gráficos de caché o seguridad. Las métricas no prueban facturación ni cobertura automática. https://docs.cloud.google.com/apigee/docs/release/release-notes · https://docs.cloud.google.com/apigee/docs/api-platform/develop/llm-proxies-overview · https://docs.cloud.google.com/apigee/docs/apihub/insights-dashboard",
+          "resources": [
+            {
+              "name": "Discovery gratuito del gateway LLM Apigee",
+              "description": "Revise contratos SDK ficticios, formatos de error, validación de destinos, cohortes de tokens/caché y peticiones bloqueadas, mínimos privilegios y recuperación mediante casos sintéticos. Sin prompts reales, credenciales, acceso al entorno o cambios en producción; implantación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -1427,6 +1469,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "apigee-llm-gateway-readiness",
+          "title": "Préparez la passerelle LLM Apigee X",
+          "intro": "La version 1-18-0-apigee-11 d’Apigee X du 3 décembre 2026 rend généralement disponible le comportement natif des proxies LLM. Le déploiement peut prendre quatre jours ouvrés ou plus. ProxyOperationMode LLM est défini par révision ; son absence conserve REST. Définissez defaultFormat même pour les destinations connues afin que les erreurs avant routage utilisent le format client ; une destination statique inconnue sans ce format bloque le déploiement. Indiquez le format pour les destinations dynamiques ou personnalisées. Les erreurs natives et réponses personnalisées diffèrent des réponses réussies du modèle, transmises sans modification. OpenAI Chat Completions, Gemini Generate Content, Gemini Chat Completions et Anthropic Messages sont des formats pris en charge, pas une preuve de l’identité du fournisseur. L’assistant Gemini utilise un endpoint compatible OpenAI et ne propose que les modèles texte accessibles au projet ; validez les routes et SDK. L’extraction JSON est limitée au type de contenu reconnu et aux corps de 1 MB au maximum ; une erreur d’analyse peut ne pas bloquer la requête. Dans API Hub, VerifyAPIKey attribue les applications, PromptTokenLimit mesure les tokens du prompt et LLMTokenQuota mesure le modèle et les tokens de réponse. Les graphiques modèle/tokens excluent les succès du cache sémantique ; les filtres modèle/fournisseur ne s’appliquent pas aux graphiques du cache ou de sécurité. Ces métriques ne prouvent ni la facturation ni une couverture automatique. https://docs.cloud.google.com/apigee/docs/release/release-notes · https://docs.cloud.google.com/apigee/docs/api-platform/develop/llm-proxies-overview · https://docs.cloud.google.com/apigee/docs/apihub/insights-dashboard",
+          "resources": [
+            {
+              "name": "Discovery gratuit de la passerelle LLM Apigee",
+              "description": "Examinez des contrats SDK fictifs, les formats d’erreur, la validation des destinations, les groupes tokens/cache et requêtes bloquées, les privilèges minimaux et la reprise avec des cas synthétiques. Aucun prompt réel, identifiant, accès au tenant ou changement en production ; mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1769,6 +1825,20 @@
             {
               "name": "Kostenlose Azure CLI Vertrags-Discovery",
               "description": "Prüfen Sie bereinigte CLI-/Erweiterungsversionen, boolesche Eingaben, Identitätsabsicht, Überschreibungsregeln, Haltbarkeit der Ausgaben, Monitoring-Abhängigkeiten und genehmigte Netzwerk-/Authentifizierungsstandards. Proben Sie fiktive Befehlsverträge, Persistenz und isolierte Negativtests vor Freigabe; genehmigter Rollback- oder Wiederherstellungsplan abhängig von unterstützten API-Versionen. Keine Zugangsdaten, echten Cloud-Befehle, realen Daten oder Änderungen; kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "apigee-llm-gateway-readiness",
+          "title": "Apigee X LLM-Gateway vorbereiten",
+          "intro": "Apigee X Version 1-18-0-apigee-11 vom 3. Dezember 2026 stellt das native Verhalten der LLM-Proxys allgemein bereit. Der Rollout kann vier oder mehr Werktage dauern. ProxyOperationMode LLM gilt pro Revision; ohne Modus bleibt REST erhalten. Setzen Sie defaultFormat auch für bekannte Ziele, damit Fehler im Anfragepfad vor dem Routing das Clientformat verwenden; unbekannte statische Ziele ohne dieses Format verhindern das Deployment. Geben Sie das Format für dynamische oder benutzerdefinierte Ziele an. Native Fehler und benutzerdefinierte Antworten unterscheiden sich von erfolgreichen Modellantworten, die unverändert weitergeleitet werden. OpenAI Chat Completions, Gemini Generate Content, Gemini Chat Completions und Anthropic Messages sind unterstützte Formate, kein Nachweis der Anbieteridentität. Der Gemini-Assistent nutzt einen OpenAI-kompatiblen Endpoint und bietet nur für das Projekt verfügbare Textmodelle; prüfen Sie Routen und SDKs. JSON-Extraktion beschränkt sich auf erkannte Inhaltstypen und Anfragetexte bis 1 MB; Analysefehler können die Anfrage passieren lassen. In API Hub ordnet VerifyAPIKey Apps zu, PromptTokenLimit misst Prompt-Token und LLMTokenQuota erfasst Modell und Antwort-Token. Modell-/Token-Diagramme schließen semantische Cache-Treffer aus; Modell-/Anbieterfilter gelten nicht für Cache- oder Sicherheitsdiagramme. Die Metriken belegen weder Rechnungsbeträge noch automatische Abdeckung. https://docs.cloud.google.com/apigee/docs/release/release-notes · https://docs.cloud.google.com/apigee/docs/api-platform/develop/llm-proxies-overview · https://docs.cloud.google.com/apigee/docs/apihub/insights-dashboard",
+          "resources": [
+            {
+              "name": "Kostenlose Apigee LLM-Gateway-Discovery",
+              "description": "Prüfen Sie fiktive SDK-Verträge, Fehlerformate, Zielvalidierung, Token-/Cache- und blockierte Anfragegruppen, minimale Rechte und Wiederherstellung anhand synthetischer Fälle. Keine echten Prompts, Zugangsdaten, Mandantenzugriffe oder Produktionsänderungen; kostenpflichtige Umsetzung separat vereinbart.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
