@@ -305,6 +305,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "veeam-data-cloud-salesforce-retention-readiness",
+          "title": "Review Veeam Data Cloud for Salesforce retention readiness",
+          "intro": "Veeam KB4980 changes retention on 2027-01-14 for Veeam Data Cloud for Salesforce, not Veeam Backup & Replication. Production organizations added from that date have a 3-month default for restore points; existing production organizations are unaffected by this change. For non-production Sandbox, Developer and Trial organizations, record and file versions default to 1 month and have a 6-month maximum; deleted records and files are retained for 6 months. On that date, existing non-production policies configured above 6 months are reduced to 6 months and older record and file versions are permanently removed. Customers who need longer retention should work through authorized support before 2027-01-14. Override requests are individually evaluated and available only for subscriptions covering at least 200 users; Veeam Cloud Service Provider (VCSP)-managed customers cannot request custom overrides, regardless of subscription size. This is not a guarantee of an exception or a recovery path. https://www.veeam.com/kb4980",
+          "resources": [
+            {
+              "name": "Free Salesforce backup retention Discovery",
+              "description": "Review a fictional inventory by organization type, onboarding date, existing versions and policy, retention obligations, sampled recovery evidence and approved escalation. An authorized owner can provide required organization IDs only through official Veeam Support when eligible; do not collect IDs, credentials or real records in Discovery. No real case, deletion, policy change, export, guaranteed exception, recovery or service commitment; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -614,6 +628,20 @@
             {
               "name": "Discovery gratuito de continuidade Dell VPLEX",
               "description": "Revise metadados sanitizados de inventário, topologia Local ou Metro, arrays conectados e caminhos dos hosts, grupos de consistência, dependências de witness quando aplicável, prazo de suporte, evidência de disponibilidade de peças e de backup/recuperação independente testado. Ensaie aceitação fictícia de failover, janela, critérios de rollback e aprovação; replicação por si só não comprova backup independente. Sem service tags ou credenciais em formulário público, dados reais de clientes, acesso a dispositivos, mudanças em produção ou garantia de peças, disponibilidade ou recuperação. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "veeam-data-cloud-salesforce-retention-readiness",
+          "title": "Revise a retenção do Veeam Data Cloud for Salesforce",
+          "intro": "A KB4980 da Veeam altera a retenção em 2027-01-14 no Veeam Data Cloud for Salesforce, não no Veeam Backup & Replication. Organizações de produção adicionadas a partir dessa data têm padrão de 3 meses para pontos de restauração; as organizações de produção existentes não são afetadas por essa mudança. Nas organizações não produtivas Sandbox, Developer e Trial, o padrão para versões de registros e arquivos é de 1 mês e o máximo é de 6 meses; registros e arquivos excluídos são retidos por 6 meses. Nessa data, políticas não produtivas existentes configuradas acima de 6 meses são reduzidas a 6 meses e versões mais antigas de registros e arquivos são removidas permanentemente. Quem precisa de prazo maior deve tratar com suporte autorizado antes de 2027-01-14. Pedidos de exceção são avaliados individualmente, apenas para assinaturas que cobrem pelo menos 200 usuários; clientes gerenciados por Veeam Cloud Service Provider (VCSP) não podem solicitar exceções personalizadas, qualquer que seja o tamanho da assinatura. Não há garantia de exceção nem de recuperação. https://www.veeam.com/kb4980",
+          "resources": [
+            {
+              "name": "Discovery gratuito de retenção de backup Salesforce",
+              "description": "Avalie inventário fictício por tipo e data de inclusão da organização, versões e política atuais, obrigações de retenção, evidências de recuperação por amostragem e escalonamento aprovado. Quando elegível, o responsável autorizado informa os IDs das organizações solicitados somente ao suporte oficial Veeam; não coletar IDs, credenciais ou registros reais no Discovery. Sem chamado real, exclusão, alteração de política, exportação, garantia de exceção, recuperação ou compromisso de serviço; implantação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -933,6 +961,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "veeam-data-cloud-salesforce-retention-readiness",
+          "title": "Revise la retención de Veeam Data Cloud for Salesforce",
+          "intro": "La KB4980 de Veeam modifica la retención el 2027-01-14 en Veeam Data Cloud for Salesforce, no en Veeam Backup & Replication. Las organizaciones de producción incorporadas desde esa fecha tienen 3 meses de retención predeterminada para los puntos de restauración; el cambio no afecta a las organizaciones de producción existentes. En las organizaciones no productivas Sandbox, Developer y Trial, las versiones de registros y archivos tienen un valor predeterminado de 1 mes y un máximo de 6 meses; los registros y archivos eliminados se conservan 6 meses. Ese día las políticas no productivas existentes configuradas por encima de 6 meses se reducen a 6 meses y las versiones más antiguas de registros y archivos se eliminan de forma permanente. Quienes necesiten mayor retención deben gestionarla mediante soporte autorizado antes del 2027-01-14. Las solicitudes de excepción se evalúan individualmente y solo están disponibles para suscripciones que cubren al menos 200 usuarios; los clientes gestionados por Veeam Cloud Service Provider (VCSP) no pueden solicitar excepciones personalizadas, independientemente del tamaño de la suscripción. No se garantiza ninguna excepción ni recuperación. https://www.veeam.com/kb4980",
+          "resources": [
+            {
+              "name": "Discovery gratuito de retención de copias Salesforce",
+              "description": "Revise un inventario ficticio por tipo y fecha de alta de organización, versiones y política actuales, obligaciones de retención, evidencias de recuperación de muestra y escalamiento aprobado. Si cumple los requisitos, el responsable autorizado facilita los identificadores de organización requeridos únicamente al soporte oficial de Veeam; no recopile identificadores, credenciales ni registros reales en Discovery. Sin casos reales, eliminación, cambios de política, exportación, garantía de excepción, recuperación ni compromiso de servicio; implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1247,6 +1289,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "veeam-data-cloud-salesforce-retention-readiness",
+          "title": "Vérifiez la rétention de Veeam Data Cloud for Salesforce",
+          "intro": "La KB4980 de Veeam modifie la rétention le 2027-01-14 pour Veeam Data Cloud for Salesforce, et non Veeam Backup & Replication. Les organisations de production ajoutées à partir de cette date ont une rétention par défaut de 3 mois pour les points de restauration ; les organisations de production existantes ne sont pas concernées par ce changement. Pour les organisations hors production Sandbox, Developer et Trial, les versions des enregistrements et fichiers ont une rétention par défaut de 1 mois et un maximum de 6 mois ; les enregistrements et fichiers supprimés sont conservés 6 mois. À cette date, les politiques existantes hors production supérieures à 6 mois sont ramenées à 6 mois et les versions plus anciennes des enregistrements et fichiers sont définitivement supprimées. Si une rétention plus longue est nécessaire, contactez le support autorisé avant le 2027-01-14. Les demandes d’exception sont évaluées individuellement et réservées aux abonnements couvrant au moins 200 utilisateurs ; les clients gérés par un Veeam Cloud Service Provider (VCSP) ne peuvent demander d’exceptions personnalisées, quelle que soit la taille de l’abonnement. Aucune exception ni récupération n’est garantie. https://www.veeam.com/kb4980",
+          "resources": [
+            {
+              "name": "Discovery gratuit de rétention des sauvegardes Salesforce",
+              "description": "Examinez un inventaire fictif par type et date d’ajout d’organisation, versions et politique actuelles, obligations de rétention, preuves de récupération par échantillonnage et escalade approuvée. Si les conditions sont remplies, le responsable autorisé fournit les identifiants d’organisation requis uniquement au support Veeam officiel ; ne recueillez aucun identifiant, secret de connexion ni enregistrement réel dans Discovery. Aucun dossier réel, suppression, changement de politique, exportation, garantie d’exception, de récupération ou engagement de service ; mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1556,6 +1612,20 @@
             {
               "name": "Kostenlose Dell-VPLEX-Kontinuitäts-Discovery",
               "description": "Bereinigte Inventarmetadaten, Local- oder Metro-Topologie, verbundene Arrays und Hostpfade, Konsistenzgruppen, gegebenenfalls Witness-Abhängigkeiten, Supportlaufzeit, Nachweis zur Teileverfügbarkeit sowie getestete unabhängige Backup-/Wiederherstellungsnachweise prüfen. Fiktive Failover-Akzeptanz, Wartungsfenster, Rollback-Kriterien und Genehmigung erproben; Replikation allein belegt kein unabhängiges Backup. Keine Service-Tags oder Zugangsdaten in einem öffentlichen Formular, echten Kundendaten, Gerätezugriffe, Produktionsänderungen oder Teile-, Verfügbarkeits- oder Wiederherstellungsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "veeam-data-cloud-salesforce-retention-readiness",
+          "title": "Aufbewahrung in Veeam Data Cloud for Salesforce prüfen",
+          "intro": "Veeam KB4980 ändert die Aufbewahrung am 2027-01-14 für Veeam Data Cloud for Salesforce, nicht für Veeam Backup & Replication. Ab diesem Datum neu hinzugefügte Produktionsorganisationen haben standardmäßig 3 Monate Aufbewahrung für Wiederherstellungspunkte; bestehende Produktionsorganisationen sind von dieser Änderung nicht betroffen. Für Nichtproduktionsorganisationen Sandbox, Developer und Trial gelten für Datensatz- und Dateiversionen standardmäßig 1 Monat und maximal 6 Monate; gelöschte Datensätze und Dateien werden 6 Monate aufbewahrt. An diesem Datum werden bestehende Nichtproduktionsrichtlinien mit mehr als 6 Monaten auf 6 Monate begrenzt und ältere Datensatz- und Dateiversionen dauerhaft entfernt. Wer längere Aufbewahrung benötigt, sollte dies vor dem 2027-01-14 über autorisierten Support klären. Ausnahmeanträge werden einzeln geprüft und sind nur bei Abonnements für mindestens 200 Benutzer möglich; durch einen Veeam Cloud Service Provider (VCSP) betreute Kunden können unabhängig von der Abonnementgröße keine individuellen Ausnahmen beantragen. Weder Ausnahme noch Wiederherstellung sind garantiert. https://www.veeam.com/kb4980",
+          "resources": [
+            {
+              "name": "Kostenlose Salesforce-Backup-Aufbewahrungs-Discovery",
+              "description": "Fiktives Inventar nach Organisationstyp und Aufnahmedatum, aktuellen Versionen und Richtlinien, Aufbewahrungspflichten, stichprobenartigen Wiederherstellungsnachweisen und freigegebener Eskalation prüfen. Nur ein autorisierter Verantwortlicher übermittelt bei Berechtigung erforderliche Organisations-IDs an den offiziellen Veeam-Support; keine IDs, Zugangsdaten oder echten Datensätze in Discovery erfassen. Keine echten Supportfälle, Löschungen, Richtlinienänderungen, Exporte, Ausnahme- oder Wiederherstellungsgarantie oder Servicezusage; kostenpflichtige Umsetzung separat vereinbaren.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"

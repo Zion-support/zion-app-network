@@ -9958,11 +9958,47 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
 
+    def test_veeam_data_cloud_salesforce_retention_readiness_uses_local_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'storage-maintenance')
+        prior = ('maintenance-brief', 'spare-readiness', 'execution-evidence',
+                 'client-review', 'netapp-unified-maintenance-readiness',
+                 'ontap-tools-106-readiness', 'oracle-autonomous-backup-retention-readiness',
+                 'ibm-vpc-file-storage-nfs-readiness', 'dell-vplex-vs2-continuity-readiness')
+        anchor = 'veeam-data-cloud-salesforce-retention-readiness'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                toc = html.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(toc).find('a')],
+                                 ['#' + item for item in (*prior, anchor, 'practice')])
+                for existing in (*prior, anchor):
+                    self.assertEqual(html.count('id="' + existing + '"'), 1)
+                    self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
+                section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                for term in ('Veeam Data Cloud for Salesforce', 'KB4980', '2027-01-14',
+                             'Veeam Backup &amp; Replication', 'Sandbox', 'Developer', 'Trial',
+                             'VCSP', '200', 'https://www.veeam.com/kb4980'):
+                    self.assertIn(term, section)
+                for term in {'en': ('3-month', '1 month', '6-month', 'permanently removed'),
+                             'pt': ('3 meses', '1 mês', '6 meses', 'removidas permanentemente'),
+                             'es': ('3 meses', '1 mes', '6 meses', 'forma permanente'),
+                             'fr': ('3 mois', '1 mois', '6 mois', 'définitivement supprimées'),
+                             'de': ('3 Monate', '1 Monat', '6 Monate', 'dauerhaft entfernt')}[locale]:
+                    self.assertIn(term, section)
+                for tag in ('form', 'input', 'button', 'iframe', 'script'):
+                    self.assertNotIn('<' + tag, section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
     def test_dell_vplex_vs2_continuity_readiness_uses_local_discovery(self):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#veeam-data-cloud-salesforce-retention-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
@@ -9989,7 +10025,7 @@ class LocalizedGuideTests(unittest.TestCase):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#veeam-data-cloud-salesforce-retention-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
@@ -10016,7 +10052,7 @@ class LocalizedGuideTests(unittest.TestCase):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#veeam-data-cloud-salesforce-retention-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
@@ -10043,7 +10079,7 @@ class LocalizedGuideTests(unittest.TestCase):
         model = next(g for g in self.models if g['id'] == 'storage-maintenance')
         expected_toc = ['#maintenance-brief', '#spare-readiness', '#execution-evidence',
                         '#client-review', '#netapp-unified-maintenance-readiness',
-                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#practice']
+                        '#ontap-tools-106-readiness', '#oracle-autonomous-backup-retention-readiness', '#ibm-vpc-file-storage-nfs-readiness', '#dell-vplex-vs2-continuity-readiness', '#veeam-data-cloud-salesforce-retention-readiness', '#practice']
         for locale in guides.LOCALES:
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
