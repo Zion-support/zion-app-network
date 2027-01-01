@@ -10802,6 +10802,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 for existing in prior:
                     self.assertEqual(html.count('id="' + existing + '"'), 1)
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                if locale == 'es':
+                    self.assertIn('>Iniciar Discovery gratuito en línea</a>', section)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
     def test_dynatrace_account_api_continuity_readiness_uses_local_free_discovery(self):
@@ -10860,6 +10862,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 for existing in prior:
                     self.assertEqual(html.count('id="' + existing + '"'), 1)
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                if locale == 'es':
+                    self.assertIn('>Iniciar Discovery gratuito en línea</a>', section)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
     def test_aws_data_exchange_daas_continuity_readiness_uses_local_free_discovery(self):
@@ -10888,6 +10892,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 for existing in prior:
                     self.assertEqual(html.count('id="' + existing + '"'), 1)
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                if locale == 'es':
+                    self.assertIn('>Iniciar Discovery gratuito en línea</a>', section)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
     def test_snowflake_data_quality_privilege_readiness_uses_local_free_discovery(self):
@@ -10914,6 +10920,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 for existing in prior:
                     self.assertEqual(html.count('id="' + existing + '"'), 1)
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                if locale == 'es':
+                    self.assertIn('>Iniciar Discovery gratuito en línea</a>', section)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
     def test_azure_pipelines_hosted_image_readiness_uses_local_free_discovery(self):
