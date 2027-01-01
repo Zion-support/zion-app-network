@@ -7,6 +7,22 @@ const root = path.join(__dirname, '..');
 const script = fs.readFileSync(path.join(root, 'assets/field-calculators.js'), 'utf8');
 const pages = require('../_data/collection_index.json').filter(r => r.calculator);
 const copy = require('../_data/field_calculators.json');
+const onboarding = require('../_data/project_map.json')['vendor-onboarding-copilot'].standalone;
+const onboardingPaths = {
+  en: '/vendor-onboarding-copilot/#onboarding-example',
+  pt: '/vendor-onboarding-copilot/index-pt-br.html#onboarding-example',
+  es: '/vendor-onboarding-copilot/index-es.html#onboarding-example',
+  fr: '/vendor-onboarding-copilot/index-fr.html#onboarding-example',
+  de: '/vendor-onboarding-copilot/index-de.html#onboarding-example',
+};
+const escapeHtml = value => value.replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;',
+})[c]);
+const canonicalSlug = item => (item.en || item.base).url.replace(/\/$/, '').split('/').pop().replace(/\.html$/, '');
+const destination = (item, id, code) =>
+  id === 'delay' && canonicalSlug(item) === 'vendor-onboarding-copilot'
+    ? onboarding[code] : (item[code] || item.base);
+
 const fixtures = {
   delay: [[120, 40, 60, 20], 'zero', 120, 0, [120, 0, 0, 20]],
   team: [[3, 8, 2], 'positive', 6, 3, [1, 2, 3]],
@@ -27,7 +43,23 @@ for (const page of [...pages, { ...stock, calculator: 'returns' }]) {
       assert.equal((source.match(/rel="alternate"/g) || []).length, 6);
       assert.ok(source.includes('assets/field-calculators.js'));
       for (const item of page.projects) {
-        assert.ok(source.includes('href="' + (item[code] || item.base).url + '"'));
+        assert.ok(source.includes('href="' + destination(item, id, code).url + '"'));
+      }
+      if (id === 'delay') {
+        const expectedLang = code === 'pt' ? 'pt-BR' : code;
+        assert.equal(onboarding[code].url, onboardingPaths[code]);
+        assert.equal(onboarding[code].lang, expectedLang);
+        const tools = source.split('id="tools"')[1].split('</section>')[0];
+        const cards = [...tools.matchAll(/<li><p>(.*?)<\/p><div class="card-links"><a href="([^"]+)" hreflang="([^"]+)">(.*?)<\/a><small>(.*?)<\/small><\/div><\/li>/g)]
+          .map(([, prompt, href, lang, label, badge]) => [prompt, href, lang, label, badge]);
+        const expectedCards = page.projects.map(item => {
+          const dest = destination(item, id, code);
+          return [escapeHtml(text.projects[canonicalSlug(item)]), dest.url, dest.lang,
+            escapeHtml(dest.name), dest.lang.split('-')[0].toUpperCase()];
+        });
+        assert.deepEqual(cards, expectedCards);
+        assert.equal(cards.filter(card => card[1] === onboardingPaths[code]).length, 1);
+        assert.ok(!tools.includes('href="/vendor-onboarding-copilot/"'));
       }
       const section = source.split('data-calculator="' + id + '"')[1].split('</section>')[0];
       const fields = [...section.matchAll(/min="(\d+)" max="(\d+)" step="1" value="(\d+)"/g)]
