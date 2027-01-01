@@ -470,6 +470,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "dynatrace-ai-observability-evaluations-readiness",
+          "title": "Review Dynatrace AI Observability and evaluation continuity",
+          "intro": "OpenLLMetry instrumentation (Traceloop SDK) reaches end of support on 2027-01-31; its GenAI signals continue to be processed, but Dynatrace no longer fixes or investigates related instrumentation issues. For existing OpenLLMetry integrations, plan migration to OpenInference; OpenTelemetry with GenAI semantic conventions and OneAgent for supported Python applications are other supported paths. Separately, dt-evals receives security fixes only from 2027-01-01, and the Evaluations tab reaches end of life on 2027-01-31. Historical evaluation business events remain available only within the configured bucket retention. Arize AX is the recommended alternative for quality evaluation, not a promise of automatic migration or equivalent scoring. It uses a separate account, roles, keys and plan; evaluate prompt and response transfer, data residency and retention before approving it. Add an exporter to the existing tracing setup rather than starting a duplicate instrumentation setup; verify gen_ai.* attribute mapping and both destinations using synthetic traces. https://docs.dynatrace.com/latest/news/end-of-life-announcements · https://docs.dynatrace.com/latest/observe/ai-observability-for-generative-ai · https://docs.dynatrace.com/latest/observe/get-started/evaluate-with-arize-ax",
+          "resources": [
+            {
+              "name": "Free AI observability continuity Discovery",
+              "description": "Review a fictional instrumentation inventory, trace completeness, evaluator mapping and scoring baseline, approved prompt-content handling, access, retention, dual-destination cost and rollback criteria. No real prompts, traces, credentials, customer data, account signup, exporter or live evaluation changes. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -896,6 +910,20 @@
             {
               "name": "Discovery gratuito de continuidade das APIs Dynatrace",
               "description": "Avalie inventário fictício de integrações, dependências, métodos de requisição, esquemas de resposta, acesso mínimo, testes contratuais de custo/uso e notificações e critérios aprovados de homologação para alterações de políticas e reversão. Sem IDs de ambientes, credenciais, tokens, chamadas reais, gravações de políticas ou garantia de equivalência; implantação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
+        },
+        {
+          "id": "dynatrace-ai-observability-evaluations-readiness",
+          "title": "Revise a continuidade de observabilidade de IA e avaliações Dynatrace",
+          "intro": "A instrumentação OpenLLMetry (Traceloop SDK) chega ao fim do suporte em 2027-01-31; seus sinais GenAI continuam processados, mas a Dynatrace deixa de corrigir ou investigar problemas relacionados à instrumentação. Para integrações OpenLLMetry existentes, planeje migração para OpenInference; OpenTelemetry com convenções semânticas GenAI e OneAgent para aplicações Python compatíveis são outras opções suportadas. Separadamente, dt-evals recebe apenas correções de segurança desde 2027-01-01 e a aba Evaluations chega ao fim de vida em 2027-01-31. Eventos de negócio com resultados históricos permanecem disponíveis somente conforme a retenção do bucket configurado. Arize AX é a alternativa recomendada para avaliações de qualidade, sem promessa de migração automática ou pontuação equivalente. Ela usa conta, papéis, chaves e plano separados; avalie transferência de prompts e respostas, residência e retenção de dados antes de aprová-la. Adicione um exportador à configuração de tracing existente, sem iniciar instrumentação duplicada; valide mapeamento de atributos gen_ai.* e ambos os destinos com traces sintéticos. https://docs.dynatrace.com/latest/news/end-of-life-announcements · https://docs.dynatrace.com/latest/observe/ai-observability-for-generative-ai · https://docs.dynatrace.com/latest/observe/get-started/evaluate-with-arize-ax",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade de observabilidade de IA",
+              "description": "Avalie inventário fictício de instrumentação, completude de traces, mapeamento de avaliadores e baseline de pontuação, tratamento aprovado de conteúdo de prompts, acessos, retenção, custos dos dois destinos e critérios de reversão. Sem prompts, traces, credenciais, dados de clientes, cadastro de conta, exportador ou alterações reais de avaliação. Implantação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery gratuito online"
@@ -1332,6 +1360,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "dynatrace-ai-observability-evaluations-readiness",
+          "title": "Revise la continuidad de observabilidad de IA y evaluaciones Dynatrace",
+          "intro": "La instrumentación OpenLLMetry (Traceloop SDK) llega al fin de soporte el 2027-01-31; sus señales GenAI siguen procesándose, pero Dynatrace deja de corregir o investigar problemas de esa instrumentación. Para integraciones OpenLLMetry existentes, planifique la migración a OpenInference; OpenTelemetry con convenciones semánticas GenAI y OneAgent para aplicaciones Python compatibles son otras opciones admitidas. Por separado, dt-evals recibe solo correcciones de seguridad desde el 2027-01-01 y la pestaña Evaluations llega al fin de vida el 2027-01-31. Los eventos de negocio con resultados históricos permanecen disponibles únicamente según la retención del bucket configurado. Arize AX es la alternativa recomendada para evaluar calidad, sin prometer migración automática ni puntuaciones equivalentes. Utiliza cuenta, roles, claves y plan separados; evalúe transferencia de prompts y respuestas, residencia y retención de datos antes de aprobarla. Añada un exportador a la configuración de trazado existente en vez de iniciar una instrumentación duplicada; valide los atributos gen_ai.* y ambos destinos con trazas sintéticas. https://docs.dynatrace.com/latest/news/end-of-life-announcements · https://docs.dynatrace.com/latest/observe/ai-observability-for-generative-ai · https://docs.dynatrace.com/latest/observe/get-started/evaluate-with-arize-ax",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad de observabilidad de IA",
+              "description": "Revise un inventario ficticio de instrumentación, integridad de trazas, mapeo de evaluadores y referencia de puntuación, manejo aprobado del contenido de prompts, acceso, retención, costes de ambos destinos y criterios de reversión. Sin prompts, trazas, credenciales, datos de clientes, alta de cuenta, exportador ni cambios reales de evaluación. Implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -1763,6 +1805,20 @@
               "linkLabel": "Démarrer Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "dynatrace-ai-observability-evaluations-readiness",
+          "title": "Vérifiez la continuité de l’observabilité IA et des évaluations Dynatrace",
+          "intro": "Le support de l’instrumentation OpenLLMetry (Traceloop SDK) prend fin le 2027-01-31 ; ses signaux GenAI restent traités, mais Dynatrace ne corrige ni n’analyse plus les problèmes associés à cette instrumentation. Pour les intégrations OpenLLMetry existantes, planifiez la migration vers OpenInference ; OpenTelemetry avec les conventions sémantiques GenAI et OneAgent pour les applications Python compatibles sont d’autres options prises en charge. Séparément, dt-evals ne reçoit que des correctifs de sécurité depuis le 2027-01-01 et l’onglet Evaluations arrive en fin de vie le 2027-01-31. Les événements métier contenant les résultats historiques restent disponibles uniquement durant la rétention configurée du bucket. Arize AX est l’alternative recommandée pour évaluer la qualité, sans garantie de migration automatique ni de notation équivalente. Il utilise un compte, des rôles, des clés et une offre distincts ; évaluez le transfert des prompts et réponses, la résidence et la rétention des données avant de l’approuver. Ajoutez un exportateur à la configuration de traçage existante, sans démarrer d’instrumentation en double ; validez les attributs gen_ai.* et les deux destinations avec des traces synthétiques. https://docs.dynatrace.com/latest/news/end-of-life-announcements · https://docs.dynatrace.com/latest/observe/ai-observability-for-generative-ai · https://docs.dynatrace.com/latest/observe/get-started/evaluate-with-arize-ax",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité de l’observabilité IA",
+              "description": "Examinez un inventaire fictif d’instrumentation, complétude des traces, correspondance des évaluateurs et référence de notation, traitement approuvé du contenu des prompts, accès, rétention, coûts des deux destinations et critères de retour arrière. Aucun prompt, trace, identifiant, donnée client, inscription, exportateur ou changement d’évaluation réel. Mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -2189,6 +2245,20 @@
             {
               "name": "Kostenlose Discovery zur Kontinuität der Dynatrace-APIs",
               "description": "Fiktives Integrationsinventar, Abhängigkeiten, Anfragemethoden, Antwortschemas, minimale Zugriffsrechte, Vertragstests für Kosten/Nutzung und Benachrichtigungen sowie freigegebene Vorproduktionskriterien für Richtlinienänderungen und Rücksetzung prüfen. Keine Umgebungs-IDs, Zugangsdaten, Tokens, Live-Anfragen, Richtlinienschreibvorgänge oder Gleichwertigkeitsgarantie; kostenpflichtige Umsetzung separat vereinbaren.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "dynatrace-ai-observability-evaluations-readiness",
+          "title": "Kontinuität von Dynatrace AI Observability und Auswertungen prüfen",
+          "intro": "Der Support für OpenLLMetry-Instrumentierung (Traceloop SDK) endet am 2027-01-31; GenAI-Signale werden weiter verarbeitet, doch Dynatrace behebt oder untersucht keine damit verbundenen Instrumentierungsprobleme mehr. Für bestehende OpenLLMetry-Integrationen die Migration zu OpenInference planen; OpenTelemetry mit GenAI-Semantikkonventionen und OneAgent für unterstützte Python-Anwendungen sind weitere unterstützte Wege. Separat erhält dt-evals ab 2027-01-01 nur Sicherheitskorrekturen; die Registerkarte Evaluations erreicht am 2027-01-31 ihr Lebensende. Historische Auswertungsergebnisse bleiben als Geschäftsereignisse nur gemäß konfigurierter Bucket-Aufbewahrung verfügbar. Arize AX ist die empfohlene Alternative zur Qualitätsbewertung, keine Zusage automatischer Migration oder gleichwertiger Bewertungen. Es nutzt ein separates Konto, Rollen, Schlüssel und Tarif; Übertragung von Prompts und Antworten, Datenstandort und Aufbewahrung vor Freigabe prüfen. Einen Exporter zur bestehenden Tracing-Konfiguration hinzufügen, keine doppelte Instrumentierung starten; gen_ai.*-Attribute und beide Ziele mit synthetischen Traces prüfen. https://docs.dynatrace.com/latest/news/end-of-life-announcements · https://docs.dynatrace.com/latest/observe/ai-observability-for-generative-ai · https://docs.dynatrace.com/latest/observe/get-started/evaluate-with-arize-ax",
+          "resources": [
+            {
+              "name": "Kostenlose Discovery zur Kontinuität der KI-Beobachtbarkeit",
+              "description": "Fiktives Instrumentierungsinventar, Trace-Vollständigkeit, Zuordnung der Auswerter und Bewertungsreferenz, freigegebene Prompt-Inhaltsverarbeitung, Zugriff, Aufbewahrung, Kosten beider Ziele und Rücksetzkriterien prüfen. Keine echten Prompts, Traces, Zugangsdaten, Kundendaten, Kontoeröffnung, Exporter- oder Auswertungsänderungen. Kostenpflichtige Umsetzung separat vereinbaren.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
