@@ -428,6 +428,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "aws-data-exchange-daas-continuity-readiness",
+          "title": "Plan AWS Data Exchange continuity with Data as a Service",
+          "intro": "AWS announced the AWS Data Exchange retirement on 2026-12-15. From 2027-01-15, new subscribers cannot join and existing sellers cannot create new ADX products; existing customers may accept agreements with existing sellers only if they end by 2028-02-28. On 2028-02-28, support ends and the console, API, products and subscriptions become unavailable. ADX-managed entitlements, revision exports, API proxy, Amazon S3 data access and Amazon Redshift datashares end; provider assets held by ADX are no longer retrievable. Previously exported data in a subscriber’s own S3 bucket remains subject to the subscription agreement. AWS Marketplace Data as a Service (DaaS) is the recommended alternative, not an automatic migration: providers must establish products, delivery, access grants and revocation; subscribers must arrange new offerings and adapt consuming systems. Inventory ADX API, aws dataexchange CLI and infrastructure-as-code references before cutoff; no automatic equivalence. https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html",
+          "resources": [
+            {
+              "name": "Free AWS data delivery continuity Discovery",
+              "description": "Review a fictional provider/subscriber inventory of contracts, delivery methods, rights to retain data, entitlement lifecycle, API and IaC dependency, validation and rollback evidence. No real datasets, credentials, contracts, endpoint access, export, migration or availability promise; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -812,6 +826,20 @@
             {
               "name": "Discovery gratuito de qualidade de dados Snowflake",
               "description": "Revise matriz fictícia de roles efetivas, application role versus role da conta, propriedade de objetos, continuidade das funções de métrica agendadas, integrações de notificação e custos medidos. Defina critérios de aceitação de privilégio mínimo e controles autorizados antes de remediação. Sem consultas reais, dados, credenciais, concessões, acesso à conta ou alterações; implantação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
+        },
+        {
+          "id": "aws-data-exchange-daas-continuity-readiness",
+          "title": "Planeje a continuidade do AWS Data Exchange com Data as a Service",
+          "intro": "A AWS anunciou a descontinuação do AWS Data Exchange em 2026-12-15. A partir de 2027-01-15, novos assinantes não podem aderir e vendedores existentes não podem criar novos produtos ADX; clientes existentes só podem aceitar novos acordos com vendedores existentes se terminarem até 2028-02-28. Em 2028-02-28, termina o suporte e ficam indisponíveis o console, a API, os produtos e as assinaturas. Encerram-se os direitos de acesso gerenciados pelo ADX, exportações de revisões, proxy de API, acesso a dados Amazon S3 e compartilhamentos Amazon Redshift; ativos de provedores mantidos pelo ADX não poderão ser recuperados. Dados anteriormente exportados ao bucket S3 do próprio assinante continuam sujeitos ao contrato de assinatura. Data as a Service (DaaS) no AWS Marketplace é a alternativa recomendada, não uma migração automática: provedores definem novos produtos, entrega, concessão e revogação de acesso; assinantes contratam novas ofertas e adaptam sistemas consumidores. Inventarie referências à API ADX, CLI aws dataexchange e infraestrutura como código antes do prazo; não há equivalência automática. https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade de entrega de dados AWS",
+              "description": "Avalie inventário fictício de provedor/assinante, contratos, métodos de entrega, direitos de retenção, ciclo de acesso, dependências API e IaC, evidências de validação e reversão. Sem dados reais, credenciais, contratos, acesso a endpoints, exportação, migração ou promessa de disponibilidade; implantação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery gratuito online"
@@ -1206,6 +1234,20 @@
               "linkLabel": "Iniciar Discovery gratuito online"
             }
           ]
+        },
+        {
+          "id": "aws-data-exchange-daas-continuity-readiness",
+          "title": "Planifique la continuidad de AWS Data Exchange con Data as a Service",
+          "intro": "AWS anunció la retirada de AWS Data Exchange el 2026-12-15. Desde el 2027-01-15, no se admiten nuevos suscriptores y los vendedores existentes no pueden crear productos ADX nuevos; los clientes existentes solo pueden aceptar nuevos acuerdos con vendedores existentes si terminan como máximo el 2028-02-28. El 2028-02-28 termina el soporte y dejan de estar disponibles la consola, la API, los productos y las suscripciones. Finalizan los permisos de acceso gestionados por ADX, las exportaciones de revisiones, el proxy de API, el acceso a datos Amazon S3 y los recursos compartidos Amazon Redshift; los activos de proveedores alojados por ADX ya no serán recuperables. Los datos exportados previamente al bucket S3 propio del suscriptor siguen sujetos al contrato de suscripción. Data as a Service (DaaS) en AWS Marketplace es la alternativa recomendada, no una migración automática: los proveedores crean productos, métodos de entrega, concesión y revocación de acceso; los suscriptores contratan nuevas ofertas y adaptan sus sistemas. Inventaríe referencias a la API de ADX, CLI aws dataexchange e infraestructura como código antes del límite; sin equivalencia automática. https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad de entrega de datos AWS",
+              "description": "Revise un inventario ficticio de proveedor/suscriptor, contratos, métodos de entrega, derechos de retención, ciclo de acceso, dependencias API e IaC y evidencias de validación y reversión. Sin datos reales, credenciales, contratos, acceso a endpoints, exportación, migración ni promesa de disponibilidad; implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
         }
       ]
     },
@@ -1595,6 +1637,20 @@
               "linkLabel": "Démarrer Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "aws-data-exchange-daas-continuity-readiness",
+          "title": "Préparez la continuité d’AWS Data Exchange avec Data as a Service",
+          "intro": "AWS a annoncé le retrait d’AWS Data Exchange le 2026-12-15. À partir du 2027-01-15, les nouveaux abonnés ne sont plus acceptés et les vendeurs existants ne peuvent plus créer de nouveaux produits ADX ; les clients existants peuvent accepter de nouveaux accords avec les vendeurs existants uniquement s’ils expirent au plus tard le 2028-02-28. Le 2028-02-28, le support prend fin et la console, l’API, les produits et les abonnements deviennent indisponibles. Les droits d’accès gérés par ADX, les exports de révisions, le proxy d’API, l’accès aux données Amazon S3 et les partages Amazon Redshift prennent fin ; les actifs des fournisseurs hébergés par ADX deviennent irrécupérables. Les données précédemment exportées vers le bucket S3 de l’abonné restent soumises au contrat d’abonnement. Data as a Service (DaaS) sur AWS Marketplace est l’alternative recommandée, sans migration automatique : les fournisseurs créent leurs produits, organisent la livraison, l’attribution et la révocation des accès ; les abonnés souscrivent aux nouvelles offres et adaptent leurs systèmes. Inventoriez les références à l’API ADX, à la CLI aws dataexchange et à l’infrastructure en tant que code avant l’échéance ; aucune équivalence automatique. https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité de livraison de données AWS",
+              "description": "Examinez un inventaire fictif de fournisseur/abonné, les contrats, méthodes de livraison, droits de conservation, cycle d’accès, dépendances API et IaC, preuves de validation et de retour arrière. Sans données réelles, identifiants, contrats, accès aux points de terminaison, export, migration ni promesse de disponibilité ; mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1979,6 +2035,20 @@
             {
               "name": "Kostenlose Snowflake-Datenqualitäts-Discovery",
               "description": "Prüfen Sie eine fiktive Matrix effektiver Rollen, Anwendungs- und Kontorolle, Objekteigentum, Kontinuität geplanter Datenmetrikfunktionen, Benachrichtigungsintegrationen und gemessene Kosten. Definieren Sie minimale Rechte und autorisierte Änderungskontrollen vor einer Behebung. Keine echten Abfragen, Daten, Zugangsdaten, Berechtigungen, Kontozugriffe oder Änderungen; kostenpflichtige Umsetzung separat vereinbart.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "aws-data-exchange-daas-continuity-readiness",
+          "title": "Kontinuität von AWS Data Exchange mit Data as a Service planen",
+          "intro": "AWS kündigte die Einstellung von AWS Data Exchange am 2026-12-15 an. Ab 2027-01-15 werden keine neuen Abonnenten aufgenommen; bestehende Anbieter können keine neuen ADX-Produkte erstellen. Bestehende Kunden können neue Vereinbarungen mit bestehenden Anbietern nur annehmen, wenn diese spätestens am 2028-02-28 enden. Am 2028-02-28 endet der Support; Konsole, API, Produkte und Abonnements sind nicht mehr verfügbar. ADX-verwaltete Zugriffsrechte, Revisionsexporte, API-Proxy, Amazon S3-Datenzugriff und Amazon Redshift-Datenfreigaben enden; von ADX gespeicherte Anbieter-Assets sind nicht mehr abrufbar. Bereits in den eigenen S3-Bucket eines Abonnenten exportierte Daten unterliegen weiterhin dem Abonnementvertrag. Data as a Service (DaaS) auf AWS Marketplace ist die empfohlene Alternative, keine automatische Migration: Anbieter richten Produkte, Bereitstellung, Zugriffsvergabe und -entzug ein; Abonnenten buchen neue Angebote und passen ihre Systeme an. Referenzen auf ADX-API, CLI aws dataexchange und Infrastructure as Code vor dem Stichtag erfassen; keine automatische Gleichwertigkeit. https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html",
+          "resources": [
+            {
+              "name": "Kostenlose Discovery zur Kontinuität der AWS-Datenbereitstellung",
+              "description": "Fiktives Anbieter-/Abonnenteninventar, Verträge, Bereitstellungswege, Aufbewahrungsrechte, Zugriffslebenszyklus, API- und IaC-Abhängigkeiten sowie Validierungs- und Rücksetzungsnachweise prüfen. Keine realen Daten, Zugangsdaten, Verträge, Endpunktzugriffe, Exporte, Migrationen oder Verfügbarkeitszusagen; kostenpflichtige Umsetzung separat vereinbaren.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
