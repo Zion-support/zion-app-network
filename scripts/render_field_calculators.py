@@ -212,6 +212,9 @@ def render(model, code):
         # native example without changing the collection's general fallback.
         if model == 'delay' and slug == 'vendor-onboarding-copilot':
             dest = PROJECT_MAP[slug]['standalone'][code]
+        # The stock checklist asks for quotes; open the same-scope example.
+        elif model == 'stock' and slug == 'ai-procurement-copilot':
+            dest = PROJECT_MAP[slug]['standalone'][code]
         prompt = escape(text['projects'][slug])
         tool = anchor(dest['url'], dest['name'], f' hreflang="{dest["lang"]}"')
         source = ''
