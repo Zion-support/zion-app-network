@@ -6416,6 +6416,46 @@ class LocalizedGuideTests(unittest.TestCase):
                                   if s.get('id') == f'field-ticket-{locale}'], ['-1'])
 
 
+    def test_catalog_and_equipment_guide_open_the_native_fictional_offer_comparison(self):
+        catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
+        gates = {
+            'en': 'Do not purchase or dispatch without written client acceptance, the matching formal purchase order and separate operational release.',
+            'pt': 'Não compre nem mobilize sem aceite escrito do cliente, pedido de compra formal correspondente e liberação operacional separada.',
+            'es': 'No compres ni movilices a nadie sin la aceptación escrita del cliente, la orden de compra formal correspondiente y una autorización operativa independiente.',
+            'fr': 'N’achetez rien et ne mobilisez personne sans l’accord écrit du client, le bon de commande correspondant et l’autorisation opérationnelle distincte.',
+            'de': 'Bestellen Sie nichts und entsenden Sie niemanden ohne schriftliche Kundenfreigabe, die passende formelle Bestellung und gesonderte operative Freigabe.',
+        }
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                equipment = f'equipment-lifecycle-decision-guide-2026{suffix}.html'
+                destination = f'/zion-app-network/{equipment}#equipment-offer-comparison'
+                catalog_href = guides.route(catalog, locale) + f'#operational-planning-{locale}'
+                rendered = guides.render(catalog, locale, self.models)
+                self.assertEqual(rendered, (ROOT / guides.local_path(catalog, locale)).read_text())
+                section = rendered.split(f'id="operational-planning-{locale}"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual([a for a in Page(section).find('a') if a['href'] == destination],
+                                 [{'href': destination, 'hreflang': lang}])
+                self.assertEqual(rendered.count(f'href="{destination}"'), 1)
+                self.assertEqual([s.get('tabindex') for s in Page(rendered).find('section')
+                                  if s.get('id') == f'operational-planning-{locale}'], ['-1'])
+                source = (ROOT / equipment).read_text(encoding='utf-8')
+                self.assertEqual(Page(source).find('html')[0]['lang'], lang)
+                self.assertEqual([s for s in Page(source).find('section') if s.get('id') == 'equipment-offer-comparison'],
+                                 [{'class': 'panel', 'id': 'equipment-offer-comparison', 'tabindex': '-1',
+                                   'aria-labelledby': 'equipment-offer-comparison-title'}])
+                panel = source.split('id="equipment-offer-comparison"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(panel.count('PUR-09'), 1)
+                self.assertEqual(panel.count('DEMO-USB-C-01'), 2)
+                self.assertEqual(panel.count('DEMO-USB-C-02'), 1)
+                self.assertIn(gates[locale], panel)
+                self.assertEqual(Page(panel).find('a'), [{'href': catalog_href, 'hreflang': lang}])
+                self.assertEqual(Page(panel).find('form') + Page(panel).find('script'), [])
+                self.assertEqual(len(Page(panel).find('p')), 5)
+                self.assertIn('preserve-field-guide-fragments-v2.js?v=equipment-cases-3', source)
+
+
     def test_catalog_operational_planning_opens_the_local_supplier_governance_example(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')

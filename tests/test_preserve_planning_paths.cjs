@@ -87,7 +87,7 @@ test('Does not register handlers without the opted-in guide section', () => {
 const fieldGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments.js'), 'utf8');
 const multiSectionGuideScript = fs.readFileSync(path.join(root, 'assets/preserve-field-guide-fragments-v2.js'), 'utf8');
 const pilotSections = ['discovery-scope-example', 'pilot-acceptance-example', 'pilot-unit-cost-example', 'pilot-absolute-stop', 'pilot-readiness-gap', 'pilot-privacy-title'];
-const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot', 'warranty-repair-cost-example'];
+const equipmentSections = ['equipment-destination-example', 'equipment-availability-example', 'equipment-purchase-lot', 'warranty-repair-cost-example', 'equipment-offer-comparison'];
 const datacenterSections = ['review-handoff', 'define-request', 'prepare-quote', 'rescheduled-installation', 'po-site-mismatch-example'];
 const handoffSections = [
   'sample-handoff', 'rack-access-evidence', 'scope-change-example',
@@ -161,7 +161,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
         : isSre ? 'preserve-field-guide-fragments-v2.js?v=incident-evidence'
         : isGreenEducation ? 'preserve-field-guide-fragments-v2.js?v=green-education-energy-anchor'
         : isCalculatorPlanning ? 'preserve-field-guide-fragments-v2.js?v=calculator-planning-sections'
-        : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-2'
+        : isEquipment ? 'preserve-field-guide-fragments-v2.js?v=equipment-cases-3'
         : isDatacenter ? 'preserve-field-guide-fragments-v2.js?v=service-request-po-site'
         : isPilot ? 'preserve-field-guide-fragments-v2.js' : 'preserve-field-guide-fragments-v2.js?v=handoff-worked-examples';
       const helpers = [...page.matchAll(/<script\b[^>]*>/g)].map(([tag]) => tag)
@@ -265,7 +265,7 @@ for (const [family, section, unknown] of fieldGuideCases) {
           : isFieldDoc ? [missing, 'timestamp-reconciliation-example']
           : section === 'sample-handoff' ? [missing, 'replacement-serial-mismatch', 'rented-equipment-site-change']
           : isStorage ? [missing, 'execution-evidence']
-          : isGreenEducation ? [missing, 'energy'] : isEquipment ? [missing, 'warranty-repair-cost-example'] : [missing];
+          : isGreenEducation ? [missing, 'energy'] : isEquipment ? [missing, 'warranty-repair-cost-example', 'equipment-offer-comparison'] : [missing];
         for (const id of missingSections) {
           window.location.hash = '#' + id;
           available.delete(id);

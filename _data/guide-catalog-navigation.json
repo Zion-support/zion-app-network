@@ -127,6 +127,13 @@
               "description": "Check confirmed availability and the skills needed for the work. The guide shows why weekly capacity alone does not guarantee a busy window.",
               "language": "en",
               "linkLabel": "Open the staffing and shift guide"
+            },
+            {
+              "name": "Compare two fictional equipment offers",
+              "description": "Check exact SKU, warranty, availability, arrival and all-in cost before treating an advertised benchmark as a comparable quote.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026.html#equipment-offer-comparison",
+              "language": "en",
+              "linkLabel": "Open the equipment offer comparison"
             }
           ]
         },
@@ -525,6 +532,13 @@
               "description": "Confira a disponibilidade confirmada e as competências necessárias. O guia mostra por que a capacidade semanal, por si só, não garante cobertura no pico.",
               "language": "pt",
               "linkLabel": "Abrir o guia de equipe e escalas"
+            },
+            {
+              "name": "Compare duas ofertas fictícias de equipamentos",
+              "description": "Confira SKU exato, garantia, disponibilidade, chegada e custo integral antes de tratar uma referência anunciada como cotação comparável.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-pt-br.html#equipment-offer-comparison",
+              "language": "pt-BR",
+              "linkLabel": "Abra a comparação de ofertas de equipamentos"
             }
           ]
         },
@@ -922,6 +936,13 @@
               "description": "Compruebe la disponibilidad confirmada y las competencias necesarias. La guía explica por qué la capacidad semanal no garantiza la cobertura en horas punta.",
               "language": "es",
               "linkLabel": "Abrir la guía de personal y turnos"
+            },
+            {
+              "name": "Compara dos ofertas ficticias de equipos",
+              "description": "Verifica el SKU exacto, la garantía, la disponibilidad, la llegada y el coste total antes de tratar una referencia anunciada como una cotización comparable.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-es.html#equipment-offer-comparison",
+              "language": "es",
+              "linkLabel": "Abre la comparación de ofertas de equipos"
             }
           ]
         },
@@ -1319,6 +1340,13 @@
               "description": "Vérifiez les disponibilités confirmées et les compétences requises. Le guide explique pourquoi la capacité hebdomadaire ne garantit pas la couverture en période de pointe.",
               "language": "fr",
               "linkLabel": "Ouvrir le guide de planification des équipes"
+            },
+            {
+              "name": "Comparer deux offres fictives de matériel",
+              "description": "Vérifiez la référence exacte, la garantie, la disponibilité, l’arrivée et le coût complet avant de considérer un prix annoncé comme un devis comparable.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-fr.html#equipment-offer-comparison",
+              "language": "fr",
+              "linkLabel": "Ouvrir la comparaison des offres de matériel"
             }
           ]
         },
@@ -1716,6 +1744,13 @@
               "description": "Prüfen Sie bestätigte Verfügbarkeit und die nötigen Fähigkeiten. Der Leitfaden zeigt, warum Wochenkapazität keine Abdeckung zur Spitzenzeit garantiert.",
               "language": "de",
               "linkLabel": "Leitfaden zur Personal- und Schichtplanung öffnen"
+            },
+            {
+              "name": "Zwei fiktive Geräteangebote vergleichen",
+              "description": "Prüfen Sie genaue Artikelnummer, Garantie, Verfügbarkeit, Ankunft und Gesamtkosten, bevor Sie einen beworbenen Richtpreis als vergleichbares Angebot behandeln.",
+              "href": "/zion-app-network/equipment-lifecycle-decision-guide-2026-de.html#equipment-offer-comparison",
+              "language": "de",
+              "linkLabel": "Geräteangebotsvergleich öffnen"
             }
           ]
         },
