@@ -37,24 +37,52 @@ for (const page of [...pages, { ...stock, calculator: 'returns' }]) {
           get validity() { return { valid: this.value !== '' && +this.value >= +min && +this.value <= +max }; },
         }));
       const events = {};
-      const listen = (name, fn) => { events[name] = fn; };
+      const listen = (name, fn) => { (events[name] ||= []).push(fn); };
+      const fire = name => events[name].forEach(fn => fn());
       const result = { strong: {}, span: {} };
       const output = { dataset: { ...(id === 'returns' ? returns[code] : text[id]) }, querySelector: tag => result[tag] };
       const box = {
         dataset: { calculator: id }, hidden: true, addEventListener: listen,
         querySelectorAll: () => fields, querySelector: tag => tag === 'output' ? output : { addEventListener: listen },
       };
+      const lang = source.match(/<html lang="([^"]+)"/)[1];
+      const nav = source.match(/<nav class="wrap languages"[^>]*>(.*?)<\/nav>/s)[1];
+      const links = [...nav.matchAll(/<a href="([^"]+)"[^>]*hreflang="[^"]+"/g)]
+        .map(([, href]) => ({
+          href,
+          getAttribute(name) { assert.equal(name, 'href'); return this.href; },
+          setAttribute(name, value) { assert.equal(name, 'href'); this.href = value; },
+        }));
+      assert.equal(links.length, 5);
+      const originalLinks = links.map(link => link.href);
+      const sectionIds = new Set([...source.matchAll(/<section[^>]+id="([^"]+)"/g)].map(([, sectionId]) => sectionId));
+      const window = { location: { hash: id === 'returns' ? '#returns' : '#calculator' }, addEventListener: listen };
       vm.runInNewContext(script, {
-        document: { querySelectorAll: () => [box], documentElement: { lang: code } },
-        window: { addEventListener: listen },
+        document: {
+          querySelectorAll(selector) {
+            if (selector === 'nav.languages a[hreflang]') return links;
+            assert.equal(selector, '[data-calculator]');
+            return [box];
+          },
+          getElementById(sectionId) { return sectionIds.has(sectionId) ? {} : null; },
+          documentElement: { lang },
+        },
+        window,
       });
+      assert.deepEqual(links.map(link => link.href), originalLinks.map(href => href + window.location.hash));
+      window.location.hash = '#tools';
+      fire('pageshow');
+      assert.deepEqual(links.map(link => link.href), originalLinks.map(href => href + '#tools'));
+      window.location.hash = '#unknown';
+      fire('hashchange');
+      assert.deepEqual(links.map(link => link.href), originalLinks);
       const initial = result.strong.textContent;
       assert.equal(box.hidden, false);
       const [values, state, metric, difference, bad] = fixtures[id];
       assert.equal(fields.length, values.length);
       const enter = numbers => {
         numbers.forEach((n, i) => { fields[i].value = String(n); });
-        events.input();
+        fire('input');
       };
       enter(values);
       assert.equal(output.dataset.state, state);
@@ -72,7 +100,7 @@ for (const page of [...pages, { ...stock, calculator: 'returns' }]) {
         enter(numbers);
         assert.equal(output.dataset.state, 'error');
         assert.equal(result.span.textContent, '');
-        events.click();
+        fire('click');
         assert.equal(result.strong.textContent, initial);
       }
     });

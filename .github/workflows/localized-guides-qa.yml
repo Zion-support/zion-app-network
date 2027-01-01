@@ -5,6 +5,17 @@ name: Localized guides QA
     paths:
       - '_data/guide-*.json'
       - 'scripts/render_localized_guides.py'
+      - 'scripts/render_field_calculators.py'
+      - '_data/collection_index.json'
+      - '_data/field_calculators.json'
+      - '_data/return_check.json'
+      - 'assets/field-calculators.js'
+      - 'app-network-batch55-sept27*.html'
+      - 'app-network-batch59-sept27*.html'
+      - 'app-network-batch67-sept27*.html'
+      - 'app-network-batch73-oct03*.html'
+      - 'tests/test_field_calculators.cjs'
+      - 'scripts/test_field_calculator_locale.cjs'
       - '_data/network-home.json'
       - 'scripts/render_network_home.py'
       - 'index.html'
@@ -43,6 +54,17 @@ name: Localized guides QA
     paths:
       - '_data/guide-*.json'
       - 'scripts/render_localized_guides.py'
+      - 'scripts/render_field_calculators.py'
+      - '_data/collection_index.json'
+      - '_data/field_calculators.json'
+      - '_data/return_check.json'
+      - 'assets/field-calculators.js'
+      - 'app-network-batch55-sept27*.html'
+      - 'app-network-batch59-sept27*.html'
+      - 'app-network-batch67-sept27*.html'
+      - 'app-network-batch73-oct03*.html'
+      - 'tests/test_field_calculators.cjs'
+      - 'scripts/test_field_calculator_locale.cjs'
       - '_data/network-home.json'
       - 'scripts/render_network_home.py'
       - 'index.html'
@@ -97,3 +119,5 @@ jobs:
       - run: python3 scripts/render_network_home.py --check
       - run: python3 -m unittest discover -s tests -p 'test_localized_guides.py' -v
       - run: node --test tests/test_preserve_planning_paths.cjs
+      - run: python3 scripts/render_field_calculators.py --check
+      - run: node --test tests/test_field_calculators.cjs scripts/test_field_calculator_locale.cjs

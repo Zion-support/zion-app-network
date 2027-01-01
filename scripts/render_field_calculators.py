@@ -197,10 +197,9 @@ def render(model, code):
         indices.append(anchor(f'{BASE}collections-{key}.html#{row["id"]}', locale['name'], attrs))
     for project in row['projects']:
         dest = project.get(code, project.get('base'))
-        # Keep the existing English-source vendor card on the stock simulator.
-        if model == 'stock' and project.get('en', {}).get('url') == '/ai-vendor-comparator/':
-            dest = project['en']
-        slug = dest['url'].rstrip('/').split('/')[-1].removesuffix('.html')
+        # Copy and source repository use the stable canonical project slug.
+        canonical_project = project.get('en', project.get('base'))
+        slug = canonical_project['url'].rstrip('/').split('/')[-1].removesuffix('.html')
         prompt = escape(text['projects'][slug])
         tool = anchor(dest['url'], dest['name'], f' hreflang="{dest["lang"]}"')
         source = ''
