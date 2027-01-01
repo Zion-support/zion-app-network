@@ -82,6 +82,13 @@
               "href": "/zion-app-network/storage-maintenance-briefing-2026.html#spare-readiness",
               "language": "en",
               "linkLabel": "Open the spare-readiness example"
+            },
+            {
+              "name": "Separate facilities access from IT change approval",
+              "description": "Fictional request FAC-09: facilities confirms access to the cable route for 18:00, but the tenant’s IT owner has not approved a service interruption. Record the access permission and proposed technical scope separately; request written approval of the change window and acceptance test. Access alone does not authorize a change, dispatch or supplier commitment.",
+              "href": "/zion-app-network/app/network-batch96-showcase.html#property-resources",
+              "language": "en",
+              "linkLabel": "Return to property and facilities planning"
             }
           ]
         },
@@ -453,6 +460,13 @@
               "href": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html#spare-readiness",
               "language": "pt",
               "linkLabel": "Abrir o exemplo de conferência da peça"
+            },
+            {
+              "name": "Separe o acesso às instalações da aprovação da mudança de TI",
+              "description": "Solicitação fictícia FAC-09: a equipe de facilities confirma o acesso à rota de cabos para as 18h, mas o responsável de TI do ocupante ainda não aprovou uma interrupção do serviço. Registre separadamente a autorização de acesso e o escopo técnico proposto; solicite a aprovação escrita da janela de mudança e do teste de aceite. O acesso, por si só, não autoriza mudança, deslocamento nem compromisso com fornecedor.",
+              "href": "/zion-app-network/app/network-batch96-showcase-pt.html#property-resources",
+              "language": "pt",
+              "linkLabel": "Volte ao planejamento de imóveis e instalações"
             }
           ]
         },
@@ -828,6 +842,13 @@
               "href": "/zion-app-network/storage-maintenance-briefing-2026-es.html#spare-readiness",
               "language": "es",
               "linkLabel": "Abrir el ejemplo de verificación del repuesto"
+            },
+            {
+              "name": "Separe el acceso a las instalaciones de la aprobación del cambio de TI",
+              "description": "Solicitud ficticia FAC-09: el equipo de instalaciones confirma el acceso a la ruta de cableado para las 18:00, pero el responsable de TI del ocupante aún no ha aprobado una interrupción del servicio. Registre por separado el permiso de acceso y el alcance técnico propuesto; solicite la aprobación escrita de la ventana de cambio y la prueba de aceptación. El acceso por sí solo no autoriza un cambio, desplazamiento ni compromiso con un proveedor.",
+              "href": "/zion-app-network/app/network-batch96-showcase-es.html#property-resources",
+              "language": "es",
+              "linkLabel": "Vuelva a la planificación de inmuebles e instalaciones"
             }
           ]
         },
@@ -1199,6 +1220,13 @@
               "href": "/zion-app-network/storage-maintenance-briefing-2026-fr.html#spare-readiness",
               "language": "fr",
               "linkLabel": "Ouvrir l’exemple de vérification de la pièce"
+            },
+            {
+              "name": "Distinguez l’accès aux installations de l’approbation du changement informatique",
+              "description": "Demande fictive FAC-09 : l’équipe de gestion des installations confirme l’accès au cheminement des câbles pour 18 h, mais le responsable informatique de l’occupant n’a pas approuvé d’interruption de service. Consignez séparément l’autorisation d’accès et le périmètre technique proposé ; demandez l’approbation écrite du créneau de changement et du test d’acceptation. L’accès seul n’autorise ni changement, ni déplacement, ni engagement fournisseur.",
+              "href": "/zion-app-network/app/network-batch96-showcase-fr.html#property-resources",
+              "language": "fr",
+              "linkLabel": "Revenir à la planification des biens et installations"
             }
           ]
         },
@@ -1570,6 +1598,13 @@
               "href": "/zion-app-network/storage-maintenance-briefing-2026-de.html#spare-readiness",
               "language": "de",
               "linkLabel": "Beispiel zur Ersatzteilprüfung öffnen"
+            },
+            {
+              "name": "Gebäudezugang von der IT-Änderungsfreigabe trennen",
+              "description": "Fiktive Anfrage FAC-09: Das Facility-Team bestätigt den Zugang zum Kabelweg für 18 Uhr, aber die IT-verantwortliche Person des Nutzers hat keine Serviceunterbrechung freigegeben. Erfassen Sie die Zugangsfreigabe und den vorgeschlagenen technischen Umfang getrennt; fordern Sie die schriftliche Genehmigung des Änderungszeitfensters und des Abnahmetests an. Zugang allein erlaubt weder eine Änderung noch einen Einsatz oder eine Lieferantenverpflichtung.",
+              "href": "/zion-app-network/app/network-batch96-showcase-de.html#property-resources",
+              "language": "de",
+              "linkLabel": "Zur Immobilien- und Anlagenplanung zurückkehren"
             }
           ]
         },

@@ -2528,6 +2528,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(len(destinations), 1)
                 self.assertEqual(destinations[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertIn('id="define-request"', guides.render(service_request, locale, self.models))
+                lang = guides.UI[locale]['lang']
+                return_href = guides.route(property_guide, locale) + '#property-resources'
+                if locale == 'pt':
+                    self.assertTrue(return_href.endswith('network-batch96-showcase-pt.html#property-resources'))
+                for rendered in (guides.render(service_request, locale, self.models),
+                                 (ROOT / guides.local_path(service_request, locale)).read_text(encoding='utf-8')):
+                    intake = rendered.split('id="define-request"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a for a in Page(intake).find('a') if a['href'] == return_href],
+                                     [{'href': return_href, 'hreflang': lang}])
+                    self.assertEqual(intake.count('FAC-09'), 1)
+                    self.assertEqual(len(Page(intake).find('article')), 6)
+                property_page = Page((ROOT / guides.local_path(property_guide, locale)).read_text(encoding='utf-8'))
+                self.assertEqual(property_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in property_page.find('section')
+                                  if s.get('id') == 'property-resources'], ['-1'])
+
 
     def test_property_maintenance_opens_the_local_rack_access_example(self):
         model = next(g for g in self.models if g['id'] == 'real-estate')
