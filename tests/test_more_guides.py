@@ -14,6 +14,166 @@ BASE = '/zion-app-network/'
 DATA = {f.stem: json.loads(f.read_text()) for f in (ROOT / '_data').glob('*.json')}
 ENV = Environment()
 
+# Fixed cross-repository route contract, in EN/PT/ES/FR/DE order.
+# Match full paths and fragments exactly; a standalone page is not a local file.
+CODES = ('en', 'pt', 'es', 'fr', 'de')
+APP_ROUTES = {
+    'cloud-budget-guard': (
+        '/',
+        '/pt/',
+        '/es/',
+        '/fr/',
+        '/de/',
+    ),
+    'cloud-cost-estimator': (
+        '/#estimator-title',
+        '/index-pt-br.html#estimator-title',
+        '/index-es.html#estimator-title',
+        '/index-fr.html#estimator-title',
+        '/index-de.html#estimator-title',
+    ),
+    'contract-obligation-tracker': (
+        '/#obligation-example',
+        '/index-pt-br.html#obligation-example',
+        '/index-es.html#obligation-example',
+        '/index-fr.html#obligation-example',
+        '/index-de.html#obligation-example',
+    ),
+    'deployment-guardian-ai': (
+        '/#rollout-example',
+        '/index-pt-br.html#rollout-example',
+        '/index-es.html#rollout-example',
+        '/index-fr.html#rollout-example',
+        '/index-de.html#rollout-example',
+    ),
+    'depot-stock-balancer': (
+        '/transfer-readiness.html#transfer-example',
+        '/transfer-readiness-pt-br.html#transfer-example',
+        '/transfer-readiness-es.html#transfer-example',
+        '/transfer-readiness-fr.html#transfer-example',
+        '/transfer-readiness-de.html#transfer-example',
+    ),
+    'dispatch-window-optimizer': (
+        '/',
+        '/index-pt-br.html',
+        '/index-es.html',
+        '/index-fr.html',
+        '/index-de.html',
+    ),
+    'energy-usage-optimizer': (
+        '/#energy-title',
+        '/index-pt-br.html#energy-title',
+        '/index-es.html#energy-title',
+        '/index-fr.html#energy-title',
+        '/index-de.html#energy-title',
+    ),
+    'green-cloud-picker': (
+        '/',
+        '/index-pt-br.html',
+        '/index-es.html',
+        '/index-fr.html',
+        '/index-de.html',
+    ),
+    'it-asset-lifecycle-tracker': (
+        '/',
+        '/pt/',
+        '/es/',
+        '/fr/',
+        '/de/',
+    ),
+    'k8s-rightsizer-ai': (
+        '/cpu-requests.html#cpu-request-example',
+        '/cpu-requests-pt-br.html#cpu-request-example',
+        '/cpu-requests-es.html#cpu-request-example',
+        '/cpu-requests-fr.html#cpu-request-example',
+        '/cpu-requests-de.html#cpu-request-example',
+    ),
+    'llm-cost-optimizer': (
+        '/#cost-comparison',
+        '/index-pt-br.html#cost-comparison',
+        '/index-es.html#cost-comparison',
+        '/index-fr.html#cost-comparison',
+        '/index-de.html#cost-comparison',
+    ),
+    'proposal-builder-ai': (
+        '/',
+        '/pt/',
+        '/es/',
+        '/fr/',
+        '/de/',
+    ),
+    'report-scheduler-ai': (
+        '/report-freshness.html#freshness-example',
+        '/report-freshness-pt-br.html#freshness-example',
+        '/report-freshness-es.html#freshness-example',
+        '/report-freshness-fr.html#freshness-example',
+        '/report-freshness-de.html#freshness-example',
+    ),
+    'rto-rpo-planner': (
+        '/#planner-title',
+        '/index-pt-br.html#planner-title',
+        '/index-es.html#planner-title',
+        '/index-fr.html#planner-title',
+        '/index-de.html#planner-title',
+    ),
+    'seo-content-optimizer': (
+        '/',
+        '/pt/',
+        '/es/',
+        '/fr/',
+        '/de/',
+    ),
+    'sla-risk-forecaster': (
+        '/#workload-calculator',
+        '/index-pt-br.html#workload-calculator',
+        '/index-es.html#workload-calculator',
+        '/index-fr.html#workload-calculator',
+        '/index-de.html#workload-calculator',
+    ),
+    'smart-dispatch-optimizer': (
+        '/',
+        '/index-pt-br.html',
+        '/index-es.html',
+        '/index-fr.html',
+        '/index-de.html',
+    ),
+    'terraform-cost-guard': (
+        '/cost-review.html#cost-example',
+        '/cost-review-pt-br.html#cost-example',
+        '/cost-review-es.html#cost-example',
+        '/cost-review-fr.html#cost-example',
+        '/cost-review-de.html#cost-example',
+    ),
+    'ticket-triage-ai': (
+        '/#triage-example',
+        '/index-pt-br.html#triage-example',
+        '/index-es.html#triage-example',
+        '/index-fr.html#triage-example',
+        '/index-de.html#triage-example',
+    ),
+    'vendor-onboarding-copilot': (
+        '/#onboarding-example',
+        '/index-pt-br.html#onboarding-example',
+        '/index-es.html#onboarding-example',
+        '/index-fr.html#onboarding-example',
+        '/index-de.html#onboarding-example',
+    ),
+    'zion-ai-rma-tracker': (
+        '/#rma-example',
+        '/index-pt-br.html#rma-example',
+        '/index-es.html#rma-example',
+        '/index-fr.html#rma-example',
+        '/index-de.html#rma-example',
+    ),
+    'zion-ai-site-survey-planner': (
+        '/#visit-checklist',
+        '/index-pt-br.html#visit-checklist',
+        '/index-es.html#visit-checklist',
+        '/index-fr.html#visit-checklist',
+        '/index-de.html#visit-checklist',
+    ),
+}
+
 
 def render(path):
     page = yaml.safe_load((ROOT / path).read_text().split('---', 2)[1])
@@ -23,23 +183,16 @@ def render(path):
 
 class DirectoryCoverage(unittest.TestCase):
     def test_additional_guides(self):
-        for lang in DATA['guide-ui']:
+        self.assertEqual(set(DATA['guide-ui']), set(CODES))
+        self.assertEqual(len(APP_ROUTES), 22)
+        self.assertTrue(all(len(routes) == len(CODES) for routes in APP_ROUTES.values()))
+        for lang in CODES:
             source = render(f'directory-{lang}.html')
             links = Page(source).links
             self.assertIn('#more-guides', links)
             self.assertEqual(source.count('id="more-guides"'), 1)
             destinations = set()
             local, app = set(), set()
-            external_roots = {
-                'it-asset-lifecycle-tracker', 'smart-dispatch-optimizer', 'zion-ai-rma-tracker',
-                'zion-ai-site-survey-planner', 'vendor-onboarding-copilot', 'depot-stock-balancer',
-                'dispatch-window-optimizer', 'proposal-builder-ai', 'ticket-triage-ai',
-                'sla-risk-forecaster', 'deployment-guardian-ai', 'rto-rpo-planner',
-                'green-cloud-picker', 'energy-usage-optimizer', 'k8s-rightsizer-ai',
-                'cloud-budget-guard', 'llm-cost-optimizer', 'terraform-cost-guard',
-                'report-scheduler-ai', 'cloud-cost-estimator', 'contract-obligation-tracker',
-                'seo-content-optimizer',
-            }
             for group in DATA['more_guides']['groups']:
                 self.assertIn(group['title'][lang], unescape(source))
                 for item in group['links']:
@@ -56,7 +209,7 @@ class DirectoryCoverage(unittest.TestCase):
                         local.add(target)
                         doc_path = ROOT / route.removeprefix(BASE)
                         # GitHub Pages generates .html routes from tracked Markdown.
-                        if not doc_path.is_file():
+                        if not doc_path.is_file() and doc_path.suffix == '.html':
                             doc_path = doc_path.with_suffix('.md')
                         self.assertTrue(doc_path.is_file(), route)
                         doc = doc_path.read_text()
@@ -66,14 +219,12 @@ class DirectoryCoverage(unittest.TestCase):
                     else:
                         # Root-level standalone apps are maintained outside this repository.
                         root = route.split('/')[1]
-                        self.assertIn(root, external_roots)
+                        self.assertIn(root, APP_ROUTES)
+                        expected = f'/{root}{APP_ROUTES[root][CODES.index(lang)]}'
+                        self.assertEqual(target, expected)
                         self.assertNotIn(root, app)
                         app.add(root)
-                        if lang != 'en':
-                            locale_suffix = 'pt-br' if lang == 'pt' else lang
-                            self.assertTrue(route.endswith('/' + lang + '/') or
-                                            route.endswith('-' + locale_suffix + '.html'), route)
-            self.assertEqual(app, external_roots)
+            self.assertEqual(app, set(APP_ROUTES))
             self.assertEqual(len(local), 69)
             self.assertEqual(len(destinations), 91)
 
