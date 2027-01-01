@@ -5831,7 +5831,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 form_html = guides.render(form, locale, self.models)
                 handoff = form_html.split('id="request-to-completion"', 1)[1].split('</section>', 1)[0]
                 links = Page(handoff).find('a')
-                self.assertEqual(len(links), 7)
+                self.assertEqual(len(links), 8)
                 self.assertTrue(links[0]['href'].endswith('/ai-form-builder/'))
                 target = guides.route(intake, locale) + '#define-request'
                 self.assertEqual(links[1], {'href': target, 'hreflang': guides.UI[locale]['lang']})
@@ -5852,6 +5852,20 @@ class LocalizedGuideTests(unittest.TestCase):
                                              'hreflang': guides.UI[locale]['lang']})
                 example = f'/zion-app-network/field-visit-handoff-2026{suffix}.html#rented-equipment-site-change'
                 self.assertEqual(links[6], {'href': example, 'hreflang': guides.UI[locale]['lang']})
+                storage = next(g for g in self.models if g['id'] == 'storage-maintenance')
+                storage_href = guides.route(storage, locale) + '#client-review'
+                lang = guides.UI[locale]['lang']
+                self.assertEqual(links[7], {'href': storage_href, 'hreflang': lang})
+                self.assertEqual([a for a in links if a['href'] == storage_href], [links[7]])
+                self.assertEqual(handoff.count('ST-08'), 1)
+                storage_html = (ROOT / guides.local_path(storage, locale)).read_text(encoding='utf-8')
+                storage_page = Page(storage_html)
+                self.assertEqual(storage_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in storage_page.find('section')
+                                  if s.get('id') == 'client-review'], ['-1'])
+                review = storage_html.split('id="client-review"', 1)[1].split('</section>', 1)[0]
+                self.assertIn({'href': guides.route(form, locale) + '#request-to-completion',
+                               'hreflang': lang}, Page(review).find('a'))
                 self.assertIn('id="define-request"', guides.render(intake, locale, self.models))
 
     def test_form_builder_handoff_opens_the_local_completion_report_template(self):

@@ -142,6 +142,13 @@
                 "href": "/zion-app-network/field-visit-handoff-2026.html#rented-equipment-site-change",
                 "label": "Fictional example: the rented equipment moved to another site"
               }
+            },
+            {
+              "name": "Separate the storage report from client acceptance",
+              "description": "Fictional request ST-08 has a technician’s report and restore-test evidence, but no written client acceptance. Record the report and test separately; keep acceptance pending until the authorized client reviewer confirms it in writing.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026.html#client-review",
+              "language": "en",
+              "linkLabel": "Review storage maintenance acceptance"
             }
           ]
         },
@@ -377,6 +384,13 @@
                 "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rented-equipment-site-change",
                 "label": "Exemplo fictício: o equipamento alugado mudou de unidade"
               }
+            },
+            {
+              "name": "Separe o relatório de storage do aceite do cliente",
+              "description": "A solicitação fictícia ST-08 tem relatório do técnico e evidências de teste de restauração, mas não tem aceite escrito do cliente. Registre o relatório e o teste separadamente; mantenha o aceite pendente até a confirmação por escrito do responsável autorizado pelo cliente.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html#client-review",
+              "language": "pt",
+              "linkLabel": "Revise o aceite da manutenção de storage"
             }
           ]
         },
@@ -612,6 +626,13 @@
                 "href": "/zion-app-network/field-visit-handoff-2026-es.html#rented-equipment-site-change",
                 "label": "Ejemplo ficticio: el equipo alquilado se trasladó a otra sede"
               }
+            },
+            {
+              "name": "Separa el informe de almacenamiento de la aceptación del cliente",
+              "description": "La solicitud ficticia ST-08 tiene un informe técnico y evidencias de una prueba de restauración, pero no la aceptación escrita del cliente. Registra por separado el informe y la prueba; mantén pendiente la aceptación hasta que el responsable autorizado del cliente la confirme por escrito.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-es.html#client-review",
+              "language": "es",
+              "linkLabel": "Revisa la aceptación del mantenimiento de almacenamiento"
             }
           ]
         },
@@ -847,6 +868,13 @@
                 "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rented-equipment-site-change",
                 "label": "Exemple fictif : le matériel loué a changé de site"
               }
+            },
+            {
+              "name": "Distinguez le rapport de stockage de l’acceptation du client",
+              "description": "La demande fictive ST-08 comprend un rapport du technicien et des preuves de test de restauration, mais aucune acceptation écrite du client. Consignez séparément le rapport et le test ; laissez l’acceptation en attente jusqu’à la confirmation écrite du responsable autorisé du client.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-fr.html#client-review",
+              "language": "fr",
+              "linkLabel": "Examinez l’acceptation de la maintenance du stockage"
             }
           ]
         },
@@ -1082,6 +1110,13 @@
                 "href": "/zion-app-network/field-visit-handoff-2026-de.html#rented-equipment-site-change",
                 "label": "Fiktives Beispiel: Das Mietgerät wurde an einen anderen Standort verlegt"
               }
+            },
+            {
+              "name": "Speicherwartungsbericht und Kundenabnahme getrennt behandeln",
+              "description": "Für die fiktive Anfrage ST-08 liegen ein Technikerbericht und Nachweise eines Wiederherstellungstests vor, jedoch keine schriftliche Kundenabnahme. Erfassen Sie Bericht und Test getrennt; lassen Sie die Abnahme offen, bis die zuständige autorisierte Person des Kunden sie schriftlich bestätigt.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-de.html#client-review",
+              "language": "de",
+              "linkLabel": "Abnahme der Speicherwartung prüfen"
             }
           ]
         },
