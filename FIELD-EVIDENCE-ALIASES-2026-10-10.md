@@ -28,7 +28,7 @@ Offline aliases are byte-equal to canonical guides at the alias-generation stage
 
 12 routes had the exact policy metadata keys en/pt-BR/es/fr/de/x-default; 155 lacked the full exact set. This does NOT prove translated variants are absent. Forty lacked a canonical tag; one lacked an H1. All had internal navigation. The graph contained 1,193 links to other destinations in the same scanned set, including self-links. Every other outgoing destination was not requested.
 
-[Machine-readable bounded summary](PUBLIC-APPS-AUDIT-2026-10-10.json) · [Download the full CSV and link graph](https://backend.composio.dev/api/v3/sl/Ba4fUxbflx).
+[Machine-readable bounded summary](PUBLIC-APPS-AUDIT-2026-10-10.json) · Full CSV and link graph (private evidence not published).
 
 [TRANSLATIONS-STATUS.md](TRANSLATIONS-STATUS.md) remains the single coverage authority; [TRANSLATIONS.md](TRANSLATIONS.md) defines policy. Generated/prefix-language routes, other directories, subdomains and per-repository apps are excluded from this source-route count. Interactive functionality and human translation review remain separate gates.
 
