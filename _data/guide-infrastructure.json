@@ -349,6 +349,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "azure-ai-gateway-resource-migration-readiness",
+          "title": "Plan Azure AI Gateway resource migration",
+          "intro": "Microsoft is replacing only the legacy AIGateway SKU of Microsoft.ApiManagement/service with Microsoft.ApiManagement/aigateways. Complete migration before 2027-01-15: the old resources will be permanently removed after retirement; AI Gateway itself and other API Management SKUs are not retiring. The resource ID is immutable, so create a separate gateway and rebuild scoped role assignments and identity permissions. Read the new HTTPS runtime host from properties.frontend.defaultHostname; do not construct it. Key-based clients use Authorization: Bearer instead of api-key. Recreate model providers, aliases, MCP endpoints and tools, supported policies and monitoring; update ARM to 2026-11-01 and dependent clients, DNS and allowlists. Select the VNet/subnet before creation; it cannot be changed afterward. Private endpoints are approval-required public preview, and the existing content safety policy is unsupported: agree an alternative control before cutover. Verify representative calls, access, routing and telemetry. Keep a recovery window only before retirement; do not rely on the legacy gateway afterward. https://learn.microsoft.com/en-us/azure/ai-gateway/ai-gateway-resource",
+          "resources": [
+            {
+              "name": "Free Azure AI Gateway migration Discovery",
+              "description": "Review a sanitized inventory of resource type/SKU, dependencies, identities, alias and tool contracts, network choices and safety controls. Use fictional tests for acceptance, staged cutover and supported recovery. No real keys, tenant IDs, client data or production access; no configuration change, procurement or guaranteed downtime reduction. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -715,6 +729,20 @@
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "azure-ai-gateway-resource-migration-readiness",
+          "title": "Planeje a migração do recurso Azure AI Gateway",
+          "intro": "A Microsoft substitui somente o SKU AIGateway legado de Microsoft.ApiManagement/service pelo tipo Microsoft.ApiManagement/aigateways. Conclua a migração antes de 2027-01-15: os recursos antigos serão removidos permanentemente após a aposentadoria; o AI Gateway e os demais SKUs de API Management não serão aposentados. O ID do recurso é imutável: crie outro gateway e recrie as atribuições de função e permissões de identidade no escopo correto. Leia o host HTTPS de execução em properties.frontend.defaultHostname, sem montá-lo manualmente. Clientes que usam chave passam de api-key para Authorization: Bearer. Recrie provedores de modelos, aliases, endpoints e ferramentas MCP, políticas compatíveis e monitoramento; atualize ARM para 2026-11-01, clientes, DNS e listas de permissão. Defina VNet/sub-rede antes da criação, pois não podem ser alteradas depois. Endpoints privados estão em prévia pública e exigem aprovação; a política existente de segurança de conteúdo não é suportada: defina controle alternativo antes da transição. Valide chamadas representativas, acesso, roteamento e telemetria. Reserve uma janela de recuperação somente antes da aposentadoria, sem depender do gateway antigo depois. https://learn.microsoft.com/en-us/azure/ai-gateway/ai-gateway-resource",
+          "resources": [
+            {
+              "name": "Discovery gratuito de migração do Azure AI Gateway",
+              "description": "Revise inventário sanitizado de tipo/SKU, dependências, identidades, contratos de aliases e ferramentas, rede e controles de segurança. Use testes fictícios para aceite, transição em etapas e recuperação suportada. Sem chaves reais, IDs de tenant, dados de clientes ou acesso à produção; sem mudanças, compras ou garantia de redução de indisponibilidade. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
         }
@@ -1085,6 +1113,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "azure-ai-gateway-resource-migration-readiness",
+          "title": "Planifique la migración del recurso Azure AI Gateway",
+          "intro": "Microsoft sustituye únicamente el SKU AIGateway heredado de Microsoft.ApiManagement/service por Microsoft.ApiManagement/aigateways. Complete la migración antes del 2027-01-15: los recursos antiguos se eliminarán permanentemente tras la retirada; no se retiran AI Gateway ni los demás SKU de API Management. El ID del recurso es inmutable: cree otra puerta de enlace y vuelva a configurar las asignaciones de roles y permisos de identidad. Lea el host HTTPS de ejecución en properties.frontend.defaultHostname sin construirlo manualmente. Los clientes con clave pasan de api-key a Authorization: Bearer. Recree proveedores de modelos, alias, endpoints y herramientas MCP, políticas compatibles y monitorización; actualice ARM a 2026-11-01, clientes, DNS y listas de permitidos. Elija la VNet/subred antes de crear el recurso, ya que no se pueden modificar después. Los endpoints privados están en vista previa pública y requieren aprobación; la política de seguridad de contenido existente no es compatible: acuerde un control alternativo antes del cambio. Valide llamadas representativas, acceso, rutas y telemetría. Reserve una ventana de recuperación solo antes de la retirada; no dependa después del recurso antiguo. https://learn.microsoft.com/en-us/azure/ai-gateway/ai-gateway-resource",
+          "resources": [
+            {
+              "name": "Discovery gratuito para migrar Azure AI Gateway",
+              "description": "Revise un inventario anonimizado del tipo/SKU, dependencias, identidades, contratos de alias y herramientas, red y controles de seguridad. Use pruebas ficticias para aceptación, transición por fases y recuperación compatible. Sin claves reales, IDs de tenant, datos de clientes ni acceso a producción; sin cambios, compras o garantía de menor indisponibilidad. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1453,6 +1495,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "azure-ai-gateway-resource-migration-readiness",
+          "title": "Planifier la migration de la ressource Azure AI Gateway",
+          "intro": "Microsoft remplace uniquement le SKU AIGateway historique de Microsoft.ApiManagement/service par Microsoft.ApiManagement/aigateways. Terminez la migration avant le 2027-01-15 : les anciennes ressources seront définitivement supprimées après le retrait ; AI Gateway et les autres SKU d'API Management ne sont pas retirés. L'ID de ressource est immuable : créez une autre passerelle et recréez les attributions de rôles et autorisations d'identité. Lisez l'hôte HTTPS d'exécution dans properties.frontend.defaultHostname sans le construire manuellement. Les clients utilisant une clé passent de api-key à Authorization: Bearer. Recréez les fournisseurs de modèles, alias, points de terminaison et outils MCP, politiques compatibles et supervision ; actualisez ARM vers 2026-11-01, clients, DNS et listes d'autorisation. Choisissez le VNet/sous-réseau avant la création, car ils ne peuvent plus être modifiés. Les points de terminaison privés sont en préversion publique et nécessitent une approbation ; la politique de sécurité du contenu existante n'est pas prise en charge : définissez un contrôle de remplacement avant la bascule. Validez des appels représentatifs, accès, routage et télémétrie. Prévoyez une fenêtre de récupération uniquement avant le retrait, sans compter sur l'ancienne passerelle après. https://learn.microsoft.com/en-us/azure/ai-gateway/ai-gateway-resource",
+          "resources": [
+            {
+              "name": "Discovery gratuit pour la migration Azure AI Gateway",
+              "description": "Examinez un inventaire anonymisé du type/SKU, dépendances, identités, contrats d'alias et d'outils, réseau et contrôles de sécurité. Utilisez des tests fictifs pour l'acceptation, la bascule progressive et la récupération prise en charge. Sans clés réelles, identifiants de tenant, données client ou accès à la production ; aucun changement, achat ou garantie de réduction d'indisponibilité. Mise en œuvre payante à périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1819,6 +1875,20 @@
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "azure-ai-gateway-resource-migration-readiness",
+          "title": "Die Migration der Azure AI Gateway-Ressource planen",
+          "intro": "Microsoft ersetzt ausschließlich die bisherige AIGateway-SKU von Microsoft.ApiManagement/service durch Microsoft.ApiManagement/aigateways. Schließen Sie die Migration vor dem 2027-01-15 ab: Die alten Ressourcen werden nach der Einstellung dauerhaft entfernt; AI Gateway und andere API Management-SKUs werden nicht eingestellt. Die Ressourcen-ID ist unveränderlich: Erstellen Sie ein separates Gateway und richten Sie Rollenzuweisungen und Identitätsberechtigungen neu ein. Lesen Sie den HTTPS-Laufzeithost aus properties.frontend.defaultHostname, statt ihn selbst zu bilden. Schlüsselbasierte Clients wechseln von api-key zu Authorization: Bearer. Erstellen Sie Modellanbieter, Aliase, MCP-Endpunkte und -Werkzeuge, unterstützte Richtlinien und Überwachung neu; aktualisieren Sie ARM auf 2026-11-01 sowie Clients, DNS und Zulassungslisten. Wählen Sie VNet/Subnetz vor der Erstellung, da sie danach nicht geändert werden können. Private Endpunkte befinden sich in der öffentlichen Vorschau und benötigen eine Genehmigung; die bisherige Richtlinie für Inhaltssicherheit wird nicht unterstützt: Legen Sie vor der Umstellung eine alternative Kontrolle fest. Prüfen Sie repräsentative Aufrufe, Zugriff, Routing und Telemetrie. Planen Sie ein Wiederherstellungsfenster nur vor der Einstellung; verlassen Sie sich danach nicht auf das alte Gateway. https://learn.microsoft.com/en-us/azure/ai-gateway/ai-gateway-resource",
+          "resources": [
+            {
+              "name": "Kostenloses Discovery zur Azure AI Gateway-Migration",
+              "description": "Prüfen Sie ein anonymisiertes Inventar aus Ressourcentyp/SKU, Abhängigkeiten, Identitäten, Alias- und Werkzeugverträgen, Netzwerk und Sicherheitskontrollen. Verwenden Sie fiktive Tests für Abnahme, stufenweise Umstellung und unterstützte Wiederherstellung. Keine echten Schlüssel, Mandanten-IDs, Kundendaten oder Produktionszugriffe; keine Änderungen, Beschaffung oder garantierte Verkürzung der Ausfallzeit. Kostenpflichtige Umsetzung separat vereinbaren.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
             }
           ]
         }
