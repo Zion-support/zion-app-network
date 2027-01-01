@@ -120,7 +120,7 @@
           "resources": [
             {
               "name": "Check how to record an unconfirmed cost",
-              "description": "Use the worksheet’s example before entering zero or treating an estimate as a quote.",
+              "description": "Check unknown costs and expired rate tables before entering zero or treating an estimate as a quote.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026.html#quote-cost-evidence-example",
               "linkLabel": "Open the unconfirmed-cost example"
             },
@@ -498,7 +498,7 @@
           "resources": [
             {
               "name": "Confira como registrar um custo não confirmado",
-              "description": "Use o exemplo da planilha antes de informar zero ou tratar uma estimativa como cotação.",
+              "description": "Verifique custos desconhecidos e tabelas de preços vencidas antes de informar zero ou tratar uma estimativa como cotação.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-pt-br.html#quote-cost-evidence-example",
               "linkLabel": "Abrir o exemplo de custo não confirmado"
             },
@@ -880,7 +880,7 @@
           "resources": [
             {
               "name": "Compruebe cómo registrar un coste sin confirmar",
-              "description": "Consulte el ejemplo de la hoja de trabajo antes de poner cero o tratar una estimación como oferta.",
+              "description": "Compruebe los costes desconocidos y las tarifas caducadas antes de poner cero o tratar una estimación como oferta.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-es.html#quote-cost-evidence-example",
               "linkLabel": "Abrir el ejemplo de coste sin confirmar"
             },
@@ -1258,7 +1258,7 @@
           "resources": [
             {
               "name": "Vérifiez comment consigner un coût non confirmé",
-              "description": "Consultez l’exemple de la fiche avant de saisir zéro ou de traiter une estimation comme un devis.",
+              "description": "Vérifiez les coûts inconnus et les grilles tarifaires expirées avant de saisir zéro ou de traiter une estimation comme un devis.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-fr.html#quote-cost-evidence-example",
               "linkLabel": "Ouvrir l’exemple de coût non confirmé"
             },
@@ -1636,7 +1636,7 @@
           "resources": [
             {
               "name": "Prüfen Sie, wie unbestätigte Kosten erfasst werden",
-              "description": "Nutzen Sie das Beispiel im Arbeitsblatt, bevor Sie null eintragen oder eine Schätzung als Angebot behandeln.",
+              "description": "Prüfen Sie unbekannte Kosten und abgelaufene Preislisten, bevor Sie null eintragen oder eine Schätzung als Angebot behandeln.",
               "href": "https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026-de.html#quote-cost-evidence-example",
               "linkLabel": "Beispiel zu unbestätigten Kosten öffnen"
             },
