@@ -400,6 +400,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "databricks-january-2027-readiness",
+          "title": "Prepare Azure Databricks January 2027 readiness",
+          "intro": "From 2027-01-05, Unity Gateway charges trace writes stored in Databricks-managed system telemetry as UNIFIED_TRACING; writes to a trace table in your own catalog and schema are not billed as managed trace writes, but other costs may apply. No retroactive charges. From 2027-01-15, PAT auto-scoping rolls out by cohort with 14 instead of 30 days of API observation and a reminder 3 instead of 7 days before enforcement; this is not a blanket credential lifetime change. On or after 2027-01-15, with ANSI mode and Databricks Runtime 19 or later, array_contains and map_contains_key return NULL instead of false for a constant empty array or map with NULL input; check filters including NOT. From 2027-01-31, AI Functions Asynchronous API JSONL body row keys for ai_classify and ai_extract (text) and ai_parse_document (path) become content; batches reading a volume directory without row keys are unaffected. Verify your edition, runtime, cohort and billing scope; do not assume impact. https://learn.microsoft.com/en-us/azure/databricks/release-notes/whats-coming · https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/unified-trace-table",
+          "resources": [
+            {
+              "name": "Free Databricks readiness Discovery",
+              "description": "Inventory sanitized job schemas, scoped API dependencies, trace destinations and costs, and ANSI filter logic. Rehearse synthetic JSONL content validation, empty/null cases, least-privilege authorization and usage evidence; compare outputs, retention, review owners and contingency before any change. No credentials, personal data, live tenant access, pricing or availability guarantee. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -759,6 +773,20 @@
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "databricks-january-2027-readiness",
+          "title": "Prepare a continuidade do Azure Databricks em janeiro de 2027",
+          "intro": "A partir de 2027-01-05, Unity Gateway cobra gravações de traces armazenadas na telemetria de sistema gerenciada pelo Databricks como UNIFIED_TRACING; gravações em uma tabela de traces no seu próprio catálogo e esquema não são cobradas como traces gerenciados, mas outros custos podem se aplicar. Sem cobrança retroativa. A partir de 2027-01-15, o escopo automático de PAT entra em implantação por grupos com 14 em vez de 30 dias de observação de API e aviso 3 em vez de 7 dias antes da aplicação; não é mudança geral da validade das credenciais. Em ou após 2027-01-15, com modo ANSI e Databricks Runtime 19 ou superior, array_contains e map_contains_key retornam NULL em vez de false para array ou mapa vazio constante com entrada NULL; revise filtros com NOT. A partir de 2027-01-31, as chaves de linha no body JSONL da AI Functions Asynchronous API de ai_classify e ai_extract (text) e ai_parse_document (path) passam a ser content; lotes que leem diretório de volume sem chaves de linha não são afetados. Confirme edição, runtime, grupo de implantação e escopo de cobrança; não presuma impacto. https://learn.microsoft.com/en-us/azure/databricks/release-notes/whats-coming · https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/unified-trace-table",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão Databricks",
+              "description": "Inventarie esquemas sanitizados de jobs, dependências de APIs com escopo, destinos e custos de traces e lógica de filtros ANSI. Simule validação fictícia de JSONL content, casos vazio/nulo, autorização de privilégio mínimo e evidência de uso; compare saídas, retenção, responsáveis e contingência antes de mudanças. Sem credenciais, dados pessoais, acesso real ao tenant ou garantia de preço/disponibilidade. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery gratuito online"
             }
           ]
         }
@@ -1122,6 +1150,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "databricks-january-2027-readiness",
+          "title": "Prepare Azure Databricks para enero de 2027",
+          "intro": "Desde 2027-01-05, Unity Gateway cobra las escrituras de trazas almacenadas en la telemetría de sistema gestionada por Databricks como UNIFIED_TRACING; las escrituras en una tabla de trazas de su propio catálogo y esquema no se facturan como trazas gestionadas, pero pueden existir otros costes. Sin cargos retroactivos. Desde 2027-01-15, el alcance automático de PAT se despliega por cohortes con 14 en lugar de 30 días de observación de API y aviso 3 en lugar de 7 días antes de aplicarlo; no es un cambio general de caducidad de credenciales. En o después de 2027-01-15, con modo ANSI y Databricks Runtime 19 o superior, array_contains y map_contains_key devuelven NULL en lugar de false para una matriz o mapa vacío constante con entrada NULL; revise filtros con NOT. Desde 2027-01-31, las claves de fila del body JSONL de AI Functions Asynchronous API para ai_classify y ai_extract (text) y ai_parse_document (path) pasan a ser content; los lotes que leen un directorio de volumen sin claves de fila no se ven afectados. Confirme edición, runtime, cohorte y alcance de facturación; no suponga impacto. https://learn.microsoft.com/en-us/azure/databricks/release-notes/whats-coming · https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/unified-trace-table",
+          "resources": [
+            {
+              "name": "Discovery gratuito para preparación Databricks",
+              "description": "Inventaríe esquemas saneados de jobs, dependencias de API con alcance, destinos y costes de trazas y lógica de filtros ANSI. Ensaye validación ficticia de JSONL content, casos vacío/nulo, autorización de privilegio mínimo y evidencia de uso; compare resultados, retención, responsables y contingencia antes de cambios. Sin credenciales, datos personales, acceso real al tenant ni garantía de precio/disponibilidad. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
         }
       ]
     },
@@ -1483,6 +1525,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "databricks-january-2027-readiness",
+          "title": "Préparez Azure Databricks pour janvier 2027",
+          "intro": "À partir du 2027-01-05, Unity Gateway facture les écritures de traces stockées dans la télémétrie système gérée par Databricks comme UNIFIED_TRACING ; les écritures dans une table de traces de votre propre catalogue et schéma ne sont pas facturées comme traces gérées, mais d’autres coûts peuvent s’appliquer. Aucune facturation rétroactive. À partir du 2027-01-15, la limitation automatique des PAT est déployée par cohortes avec 14 au lieu de 30 jours d’observation API et rappel 3 au lieu de 7 jours avant application ; ce n’est pas un changement général de durée des identifiants. À compter du 2027-01-15, en mode ANSI avec Databricks Runtime 19 ou ultérieur, array_contains et map_contains_key renvoient NULL au lieu de false pour un tableau ou une carte vide constante avec entrée NULL ; vérifiez les filtres avec NOT. À partir du 2027-01-31, les clés de ligne du body JSONL d’AI Functions Asynchronous API pour ai_classify et ai_extract (text) et ai_parse_document (path) deviennent content ; les lots lisant un répertoire de volume sans clé de ligne ne sont pas concernés. Vérifiez édition, runtime, cohorte et périmètre de facturation ; ne supposez pas l’impact. https://learn.microsoft.com/en-us/azure/databricks/release-notes/whats-coming · https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/unified-trace-table",
+          "resources": [
+            {
+              "name": "Discovery gratuit de préparation Databricks",
+              "description": "Inventoriez les schémas assainis des jobs, les dépendances API à portée limitée, les destinations et coûts des traces et la logique des filtres ANSI. Répétez avec des données fictives la validation JSONL content, les cas vide/nul, les autorisations minimales et les preuves d’usage ; comparez résultats, rétention, responsables et secours avant modification. Sans identifiants, données personnelles, accès réel au tenant ni garantie de prix/disponibilité. Mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1839,6 +1895,20 @@
             {
               "name": "Kostenlose Apigee LLM-Gateway-Discovery",
               "description": "Prüfen Sie fiktive SDK-Verträge, Fehlerformate, Zielvalidierung, Token-/Cache- und blockierte Anfragegruppen, minimale Rechte und Wiederherstellung anhand synthetischer Fälle. Keine echten Prompts, Zugangsdaten, Mandantenzugriffe oder Produktionsänderungen; kostenpflichtige Umsetzung separat vereinbart.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "databricks-january-2027-readiness",
+          "title": "Bereiten Sie Azure Databricks auf Januar 2027 vor",
+          "intro": "Ab 2027-01-05 berechnet Unity Gateway Trace-Schreibvorgänge in der von Databricks verwalteten Systemtelemetrie als UNIFIED_TRACING; Schreibvorgänge in einer Trace-Tabelle im eigenen Katalog und Schema werden nicht als verwaltete Traces berechnet, andere Kosten können jedoch anfallen. Keine rückwirkenden Gebühren. Ab 2027-01-15 wird PAT-Auto-Scoping nach Kohorten mit 14 statt 30 Tagen API-Beobachtung und Erinnerung 3 statt 7 Tage vor Durchsetzung ausgerollt; dies ist keine allgemeine Änderung der Gültigkeit von Zugangsdaten. Ab 2027-01-15 liefern array_contains und map_contains_key im ANSI-Modus ab Databricks Runtime 19 bei konstantem leerem Array oder Map und NULL-Eingabe NULL statt false; prüfen Sie Filter mit NOT. Ab 2027-01-31 werden JSONL-body-Zeilenschlüssel der AI Functions Asynchronous API für ai_classify und ai_extract (text) und ai_parse_document (path) zu content; Batches, die ein Volume-Verzeichnis ohne Zeilenschlüssel lesen, sind nicht betroffen. Prüfen Sie Edition, Runtime, Kohorte und Abrechnungsumfang; keine Auswirkung voraussetzen. https://learn.microsoft.com/en-us/azure/databricks/release-notes/whats-coming · https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/unified-trace-table",
+          "resources": [
+            {
+              "name": "Kostenlose Databricks-Readiness-Discovery",
+              "description": "Erfassen Sie bereinigte Job-Schemata, API-Abhängigkeiten mit begrenzten Berechtigungen, Trace-Ziele und Kosten sowie ANSI-Filterlogik. Proben Sie fiktive JSONL content-Validierung, Leer-/Null-Fälle, minimale Berechtigungen und Nutzungsnachweise; vergleichen Sie Ergebnisse, Aufbewahrung, Verantwortliche und Notfallplan vor Änderungen. Keine Zugangsdaten, personenbezogenen Daten, Live-Tenant-Zugriffe oder Preis-/Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
