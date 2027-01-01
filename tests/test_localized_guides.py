@@ -6549,6 +6549,20 @@ class LocalizedGuideTests(unittest.TestCase):
                 target = guides.render(people, locale, self.models).split('id="people-planning"', 1)[1].split('</section>', 1)[0]
                 self.assertIn('Shift Scheduler AI', target)
                 self.assertIn('#planning-tools', target)
+                lang = guides.UI[locale]['lang']
+                return_href = guides.route(catalog, locale) + f'#operational-planning-{locale}'
+                for rendered in (guides.render(people, locale, self.models),
+                                 (ROOT / guides.local_path(people, locale)).read_text(encoding='utf-8')):
+                    planning = rendered.split('id="people-planning"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a for a in Page(planning).find('a') if a['href'] == return_href],
+                                     [{'href': return_href, 'hreflang': lang}])
+                    self.assertEqual(planning.count('WL-06'), 1)
+                    self.assertEqual(len(Page(planning).find('article')), 6)
+                catalog_page = Page((ROOT / guides.local_path(catalog, locale)).read_text(encoding='utf-8'))
+                self.assertEqual(catalog_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in catalog_page.find('section')
+                                  if s.get('id') == f'operational-planning-{locale}'], ['-1'])
+
 
     def test_infrastructure_capacity_opens_local_planning_calculators(self):
         infra = next(g for g in self.models if g['id'] == 'infrastructure')

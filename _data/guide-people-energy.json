@@ -114,6 +114,13 @@
               "description": "Return to the industry guide to compare workplace planning with property and IT operations.",
               "language": "en",
               "linkLabel": "Return to the industry planning paths"
+            },
+            {
+              "name": "Separate remote workload from on-site visit demand",
+              "description": "Fictional workload sample WL-06: of 30 distinct requests, 18 were resolved remotely and 12 required on-site work. If each of those 12 requires one visit by one technician for two hours, the scenario totals 24 on-site technician-hours before travel or repeat visits. Do not count 30 visits or treat the scenario as confirmed availability, billable hours or a customer order. Review the recorded workload, scope and terms before estimating service costs.",
+              "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
+              "language": "en",
+              "linkLabel": "Return to operational and commercial planning"
             }
           ]
         },
@@ -366,6 +373,13 @@
               "description": "Volte ao guia para comparar o planejamento de equipes com os caminhos para imóveis e operações de TI.",
               "language": "pt",
               "linkLabel": "Voltar aos caminhos de planejamento por setor"
+            },
+            {
+              "name": "Separe a demanda remota da demanda por visitas presenciais",
+              "description": "Amostra fictícia de chamados WL-06: de 30 solicitações distintas, 18 foram resolvidas remotamente e 12 precisaram de atendimento presencial. Se cada uma dessas 12 exigir uma visita de duas horas por um técnico, o cenário totaliza 24 horas-técnico presenciais, sem deslocamentos nem revisitas. Não conte 30 visitas nem trate o cenário como disponibilidade confirmada, horas faturáveis ou pedido do cliente. Revise a demanda registrada, o escopo e as condições antes de estimar os custos de serviço.",
+              "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
+              "language": "pt",
+              "linkLabel": "Volte ao planejamento operacional e comercial"
             }
           ]
         },
@@ -618,6 +632,13 @@
               "description": "Vuelva a la guía para comparar la planificación de equipos con las rutas para inmuebles y operaciones de TI.",
               "language": "es",
               "linkLabel": "Volver a las rutas de planificación por sector"
+            },
+            {
+              "name": "Separe la carga remota de la demanda de visitas presenciales",
+              "description": "Muestra ficticia de carga de trabajo WL-06: de 30 solicitudes distintas, 18 se resolvieron de forma remota y 12 necesitaron trabajo presencial. Si cada una de esas 12 requiere una visita de dos horas de un técnico, el escenario suma 24 horas de técnico presenciales, sin desplazamientos ni visitas repetidas. No contabilice 30 visitas ni trate el escenario como disponibilidad confirmada, horas facturables o un pedido del cliente. Revise la carga registrada, el alcance y las condiciones antes de estimar los costes del servicio.",
+              "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
+              "language": "es",
+              "linkLabel": "Vuelva a la planificación operativa y comercial"
             }
           ]
         },
@@ -870,6 +891,13 @@
               "description": "Revenez au guide pour comparer la planification des équipes aux parcours pour l’immobilier et l’exploitation informatique.",
               "language": "fr",
               "linkLabel": "Revenir aux parcours de planification par secteur"
+            },
+            {
+              "name": "Distinguez la charge à distance des besoins d’intervention sur site",
+              "description": "Échantillon fictif de charge de travail WL-06 : sur 30 demandes distinctes, 18 ont été résolues à distance et 12 ont nécessité une intervention sur site. Si chacune de ces 12 demandes nécessite une visite de deux heures par un technicien, le scénario totalise 24 heures-technicien sur site, hors déplacements et visites répétées. Ne comptez pas 30 visites et ne considérez pas ce scénario comme une disponibilité confirmée, des heures facturables ou une commande du client. Examinez la charge constatée, le périmètre et les conditions avant d’estimer les coûts du service.",
+              "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
+              "language": "fr",
+              "linkLabel": "Revenir à la planification opérationnelle et commerciale"
             }
           ]
         },
@@ -1122,6 +1150,13 @@
               "description": "Kehren Sie zum Leitfaden zurück, um die Teamplanung mit den Wegen für Immobilien und IT-Betrieb zu vergleichen.",
               "language": "de",
               "linkLabel": "Zu den Planungswegen nach Branche zurückkehren"
+            },
+            {
+              "name": "Fernarbeitsaufwand vom Bedarf an Vor-Ort-Einsätzen trennen",
+              "description": "Fiktive Arbeitslaststichprobe WL-06: Von 30 unterschiedlichen Anfragen wurden 18 aus der Ferne gelöst; 12 erforderten Arbeiten vor Ort. Wenn jede dieser 12 Anfragen einen zweistündigen Besuch durch eine Fachkraft erfordert, ergibt das Szenario 24 Technikerstunden vor Ort, ohne Fahrtzeiten oder Wiederholungsbesuche. Zählen Sie nicht 30 Besuche und behandeln Sie das Szenario weder als bestätigte Verfügbarkeit noch als abrechenbare Stunden oder Kundenauftrag. Prüfen Sie die dokumentierte Arbeitslast, den Leistungsumfang und die Konditionen vor der Schätzung der Servicekosten.",
+              "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
+              "language": "de",
+              "linkLabel": "Zur operativen und kaufmännischen Planung zurückkehren"
             }
           ]
         },
