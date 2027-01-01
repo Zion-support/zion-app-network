@@ -1,11 +1,12 @@
 (() => {
   'use strict';
   const localeLinks = document.querySelectorAll('nav.languages a[hreflang]');
-  const localSections = new Set(['#calculator', '#returns', '#tools']);
+  // The collection reader and planning cases deliberately link to the first input.
+  const localTargets = new Set(['#calculator', '#returns', '#tools', '#v0']);
 
   function syncLocaleLinks() {
     const { hash } = window.location;
-    const section = localSections.has(hash) && document.getElementById(hash.slice(1)) ? hash : '';
+    const section = localTargets.has(hash) && document.getElementById(hash.slice(1)) ? hash : '';
     localeLinks.forEach(link => {
       const destination = link.getAttribute('href').split('#', 1)[0];
       link.setAttribute('href', destination + section);
