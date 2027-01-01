@@ -329,6 +329,13 @@
               "href": "https://ziontechgroup.com/security-training-tracker/",
               "description": "Define course-completion evidence, review periods and coverage. Use authorized training records and check gaps with the responsible team.",
               "language": "en"
+            },
+            {
+              "name": "Keep the end-client identity out of an unconfirmed RFQ",
+              "description": "Fictional supplier review SUP-08: a supplier returns an indicative quote and asks for the end-client name and site address. The customer has not confirmed the purchase. Keep the identity and confidential site details withheld; share only authorized, non-identifying requirements. Revisit disclosure only after formal purchase confirmation and approval of the sharing scope. A quote or NDA alone does not authorize disclosure, purchase or dispatch.",
+              "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
+              "language": "en",
+              "linkLabel": "Return to operational and commercial planning"
             }
           ]
         },
@@ -695,6 +702,13 @@
               "href": "https://ziontechgroup.com/security-training-tracker/",
               "description": "Defina evidências de conclusão dos cursos, períodos de revisão e cobertura. Utilize registros de treinamento autorizados e confira lacunas com a equipe responsável.",
               "language": "en"
+            },
+            {
+              "name": "Preserve a identidade do cliente final em uma RFQ ainda não confirmada",
+              "description": "Análise fictícia de fornecedor SUP-08: o fornecedor envia uma cotação indicativa e solicita o nome do cliente final e o endereço do local. O cliente ainda não confirmou a compra. Não divulgue a identidade nem os dados confidenciais do local; compartilhe apenas requisitos autorizados e não identificáveis. Reavalie a divulgação somente após a confirmação formal da compra e a aprovação do escopo de compartilhamento. Uma cotação ou NDA, por si só, não autoriza divulgação, compra nem deslocamento.",
+              "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
+              "language": "pt",
+              "linkLabel": "Volte ao planejamento operacional e comercial"
             }
           ]
         },
@@ -1061,6 +1075,13 @@
               "href": "https://ziontechgroup.com/security-training-tracker/",
               "description": "Defina evidencias de finalización de cursos, períodos de revisión y cobertura. Utilice registros de formación autorizados y revise las carencias con el equipo responsable.",
               "language": "en"
+            },
+            {
+              "name": "Proteja la identidad del cliente final en una solicitud de presupuesto no confirmada",
+              "description": "Revisión ficticia de proveedor SUP-08: un proveedor presenta un presupuesto indicativo y solicita el nombre del cliente final y la dirección del centro. El cliente todavía no ha confirmado la compra. No divulgue la identidad ni los datos confidenciales del centro; comparta únicamente requisitos autorizados que no permitan identificarlo. Reconsidere la divulgación solo después de la confirmación formal de la compra y de aprobar el alcance del intercambio. Un presupuesto o un acuerdo de confidencialidad (NDA) por sí solo no autoriza la divulgación, la compra ni el desplazamiento.",
+              "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
+              "language": "es",
+              "linkLabel": "Vuelva a la planificación operativa y comercial"
             }
           ]
         },
@@ -1427,6 +1448,13 @@
               "href": "https://ziontechgroup.com/security-training-tracker/",
               "description": "Définissez les preuves de formation suivie, les périodes de revue et la couverture. Utilisez des dossiers autorisés et examinez les lacunes avec l’équipe responsable.",
               "language": "en"
+            },
+            {
+              "name": "Protégez l’identité du client final dans une demande de devis non confirmée",
+              "description": "Examen fictif d’un fournisseur SUP-08 : un fournisseur transmet un devis indicatif et demande le nom du client final ainsi que l’adresse du site. Le client n’a pas encore confirmé l’achat. Ne divulguez ni son identité ni les informations confidentielles du site ; partagez uniquement des exigences autorisées et non identifiantes. Réexaminez la divulgation seulement après la confirmation formelle de l’achat et la validation du périmètre de partage. Un devis ou un accord de confidentialité (NDA) seul n’autorise ni divulgation, ni achat, ni déplacement.",
+              "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
+              "language": "fr",
+              "linkLabel": "Revenir à la planification opérationnelle et commerciale"
             }
           ]
         },
@@ -1793,6 +1821,13 @@
               "href": "https://ziontechgroup.com/security-training-tracker/",
               "description": "Definieren Sie Teilnahme- und Abschlussnachweise, Prüfzeiträume und Abdeckung. Nutzen Sie freigegebene Schulungsdaten und klären Sie Lücken mit dem verantwortlichen Team.",
               "language": "en"
+            },
+            {
+              "name": "Endkundenidentität in einer unbestätigten Angebotsanfrage schützen",
+              "description": "Fiktive Lieferantenprüfung SUP-08: Ein Lieferant sendet ein unverbindliches Angebot und bittet um den Namen des Endkunden und die Standortadresse. Der Kunde hat den Kauf noch nicht bestätigt. Geben Sie weder die Identität noch vertrauliche Standortdaten weiter; teilen Sie nur freigegebene, nicht identifizierende Anforderungen. Prüfen Sie eine Offenlegung erst nach formeller Kaufbestätigung und Freigabe des Weitergabeumfangs. Ein Angebot oder eine Vertraulichkeitsvereinbarung (NDA) allein berechtigt weder zur Offenlegung noch zum Kauf oder Einsatz.",
+              "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
+              "language": "de",
+              "linkLabel": "Zur operativen und kaufmännischen Planung zurückkehren"
             }
           ]
         },
