@@ -75,6 +75,40 @@ class FieldQuoteReleaseTests(unittest.TestCase):
                 self.assertIn('id="quote-landed-cost-example" tabindex="-1"', source)
                 self.assertEqual(tags.links.count(f"/zion-app-network/supplier-coverage.html#confirmed-quote-{short}"), 1)
 
+    def test_expired_rate_table_requires_new_written_confirmation(self):
+        cases = {
+            'en': ('Fictional example RATE-01:', 'A supplier’s rate table for a two-hour visit during business hours was valid through 31 December. A visit is requested in January. The expired table establishes neither the current price nor availability, even if the task is unchanged. Keep the estimate provisional and obtain fresh written confirmation of scope, all-in cost (including taxes, travel and extras), terms, validity and availability. Separately require written client acceptance of the scope, the corresponding PO and Zion’s operational release before any purchase, reservation or dispatch.', 'Check unknown costs and expired rate tables before entering zero or treating an estimate as a quote.'),
+            'pt': ('Exemplo fictício RATE-01:', 'A tabela de um fornecedor para uma visita de duas horas em horário comercial tinha validade até 31 de dezembro. Foi solicitada uma visita em janeiro. A tabela vencida não comprova preço atual nem disponibilidade, mesmo que o serviço seja o mesmo. Mantenha a estimativa provisória e obtenha nova confirmação por escrito do escopo, custo integral (incluindo impostos, deslocamento e adicionais), condições, validade e disponibilidade. Exija separadamente o aceite escrito do escopo pelo cliente, o PO correspondente e a liberação operacional da Zion antes de qualquer compra, reserva ou deslocamento.', 'Verifique custos desconhecidos e tabelas de preços vencidas antes de informar zero ou tratar uma estimativa como cotação.'),
+            'es': ('Ejemplo ficticio RATE-01:', 'La tabla de tarifas de un proveedor para una visita de dos horas en horario laboral era válida hasta el 31 de diciembre. Se solicita una visita en enero. La tabla caducada no acredita el precio actual ni la disponibilidad, aunque el servicio sea el mismo. Mantenga la estimación provisional y obtenga una nueva confirmación por escrito del alcance, coste total (incluidos impuestos, desplazamientos y suplementos), condiciones, período de validez y disponibilidad. Exija por separado la aceptación escrita del alcance por el cliente, el pedido de compra correspondiente y la autorización operativa de Zion antes de comprar, reservar o movilizar personal.', 'Compruebe los costes desconocidos y las tarifas caducadas antes de poner cero o tratar una estimación como oferta.'),
+            'fr': ('Exemple fictif RATE-01 :', 'La grille tarifaire d’un prestataire pour une intervention de deux heures pendant les heures ouvrées était valable jusqu’au 31 décembre. Une intervention est demandée en janvier. La grille expirée ne confirme ni le prix actuel ni la disponibilité, même si la prestation est identique. Gardez l’estimation provisoire et obtenez une nouvelle confirmation écrite du périmètre, du coût total (taxes, déplacement et suppléments compris), des conditions, de la durée de validité et de la disponibilité. Exigez séparément l’acceptation écrite du périmètre par le client, le bon de commande correspondant et l’autorisation opérationnelle de Zion avant tout achat, réservation ou déplacement sur site.', 'Vérifiez les coûts inconnus et les grilles tarifaires expirées avant de saisir zéro ou de traiter une estimation comme un devis.'),
+            'de': ('Fiktives Beispiel RATE-01:', 'Die Preisliste eines Dienstleisters für einen zweistündigen Einsatz während der Geschäftszeiten war bis zum 31. Dezember gültig. Ein Einsatz wird für Januar angefragt. Die abgelaufene Preisliste belegt weder den aktuellen Preis noch die Verfügbarkeit, auch wenn die Leistung unverändert ist. Lassen Sie die Schätzung vorläufig und holen Sie eine neue schriftliche Bestätigung zu Leistungsumfang, Gesamtkosten (einschließlich Steuern, Anfahrt und Zuschlägen), Konditionen, Gültigkeitsdauer und Verfügbarkeit ein. Verlangen Sie getrennt davon die schriftliche Kundenzustimmung zum Leistungsumfang, die passende Bestellung und Zions operative Freigabe vor Kauf, Reservierung oder Entsendung.', 'Prüfen Sie unbekannte Kosten und abgelaufene Preislisten, bevor Sie null eintragen oder eine Schätzung als Angebot behandeln.'),
+        }
+        for filename, lang, short, _, source, tags in self.each_page():
+            with self.subTest(filename=filename):
+                label, body, description = cases[short]
+                suffix = filename.removeprefix("field-quote-readiness-2026").removesuffix(".html")
+                request_name = f"datacenter-service-request-guide-2026{suffix}.html"
+                request_source = (ROOT / request_name).read_text(encoding="utf-8")
+                request = Tags()
+                request.feed(request_source)
+                self.assertEqual(request.html_lang, lang)
+                self.assertEqual(tags.ids.count("quote-cost-evidence-example"), 1)
+                self.assertEqual(request.ids.count("prepare-quote"), 1)
+                worksheet_block = source.split('id="quote-cost-evidence-example"', 1)[1].split("</section>", 1)[0]
+                request_block = request_source.split('id="prepare-quote"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(source.count("RATE-01"), 1)
+                self.assertEqual(worksheet_block.count(f"<p><strong>{label}</strong> {body}</p>"), 1)
+                self.assertEqual(request_block.count(description), 1)
+                worksheet_links, request_links = Tags(), Tags()
+                worksheet_links.feed(worksheet_block)
+                request_links.feed(request_block)
+                self.assertEqual([(a["href"], a.get("hreflang")) for a in worksheet_links.link_attributes
+                                  if a["href"].endswith("#prepare-quote")],
+                                 [(f"/zion-app-network/{request_name}#prepare-quote", lang)])
+                self.assertEqual([(a["href"], a.get("hreflang")) for a in request_links.link_attributes
+                                  if a["href"].endswith("#quote-cost-evidence-example")],
+                                 [(BASE + filename + "#quote-cost-evidence-example", lang)])
+
     def test_five_localized_standalone_html_pages(self):
         for filename, lang, _, _, source, tags in self.each_page():
             with self.subTest(filename=filename):
