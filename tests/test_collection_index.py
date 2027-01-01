@@ -105,16 +105,46 @@ class Collections(unittest.TestCase):
         from html import unescape
         topics = json.loads((ROOT / '_data/project_topics.json').read_text())
         rows = json.loads((ROOT / '_data/collection_index.json').read_text())
-        targets = [entry['base'] for row in rows for entry in row['projects'] if 'base' in entry]
-        self.assertEqual(set(topics), {dest['url'] for dest in targets})
+        entries = [entry for row in rows for entry in row['projects'] if 'base' in entry]
+        targets = [entry['base'] for entry in entries]
+        localized_base = {'/deployment-guardian-ai/', '/ai-readiness-assessment/',
+                          '/ai-model-cost-calculator/', '/llm-cost-optimizer/',
+                          '/proposal-builder-ai/', '/seo-content-optimizer/', '/cloud-budget-guard/',
+                          '/it-asset-lifecycle-tracker/', '/contract-obligation-tracker/'}
+        self.assertEqual({entry['base']['url'] for entry in entries if set(entry) != {'base'}}, localized_base)
+        for entry in entries:
+            if entry['base']['url'] in localized_base:
+                self.assertTrue(set(CODES) - {'en'} <= set(entry))
+        native_projects = {'/knowledge-gap-finder/', '/ai-vendor-comparator/'}
+        self.assertEqual(set(topics), {dest['url'] for dest in targets} | native_projects)
+        # These formerly English-only projects now have real localized destinations.
+        migrated = [entry for row in rows for entry in row['projects']
+                    if entry.get('en', {}).get('url') in native_projects]
+        self.assertCountEqual([entry['en']['url'] for entry in migrated],
+                              ['/knowledge-gap-finder/', '/knowledge-gap-finder/', '/ai-vendor-comparator/'])
+        for entry in migrated:
+            self.assertEqual(set(entry), set(CODES))
+            for code in CODES:
+                self.assertEqual(entry[code]['url'], entry['en']['url'] + ('' if code == 'en' else code + '/'))
+                self.assertEqual(entry[code]['lang'], 'pt-BR' if code == 'pt' else code)
         for labels in topics.values():
             self.assertEqual(set(labels), set(CODES) - {'en'})
             self.assertTrue(all(label.strip() for label in labels.values()))
         for code in CODES:
             source = unescape(render(code))
-            count = len(targets) if code != 'en' else 0
+            fallback = [entry['base'] for entry in entries if code not in entry]
+            self.assertEqual(len(fallback), len(targets) if code == 'en' else len(targets) - 9)
+            count = len(fallback) if code != 'en' else 0
             self.assertEqual(source.count('class="project-name"'), count)
-            for dest in targets:
+            for entry in migrated:
+                dest = entry[code]
+                self.assertIn(f'<a href="{dest["url"]}" hreflang="{dest["lang"]}"><span>{dest["name"]}</span>', source)
+            for entry in entries:
+                if code in entry:
+                    dest = entry[code]
+                    self.assertEqual(dest['lang'], 'pt-BR' if code == 'pt' else code)
+                    self.assertIn(f'<a href="{dest["url"]}" hreflang="{dest["lang"]}"><span>{dest["name"]}</span>', source)
+            for dest in fallback:
                 name = dest['name']
                 self.assertIn(name, source)
                 if code != 'en':

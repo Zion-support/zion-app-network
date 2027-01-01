@@ -180,6 +180,13 @@ def stock_request(code):
     return f'\n<p class="scope">{escape(note)} {anchor(url, label, metadata)}</p>'
 
 
+def delay_reader(code):
+    url = f"{BASE}read/{code}/batch67-sept27.html#example"
+    label = COPY[code]["ui"]["read"]
+    attrs = f' hreflang="{GUIDE[code]["lang"]}"'
+    return f'\n<p class="scope">{anchor(url, label, attrs)}</p>'
+
+
 def render(model, code):
     line_example_attrs = ' id="line-worked-example" tabindex="-1" role="group" aria-label="' + escape(GUIDE[code]['example']) + '"' if model == 'line' else ''
     row, lang = ROWS[model], GUIDE[code]['lang']
@@ -256,7 +263,7 @@ def render(model, code):
 <div class="reading"><output for="{controls}" aria-label="{escape(ui['result'])}" {messages} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
 <button type="button">{escape(ui['reset'])}</button></div></div></section>
 <p class="scope">{escape(ui['scope'])}</p>{team_visit_return(code) if model == 'team' else ''}{stock_spare_readiness(code) + stock_request(code) if model == 'stock' else ''}
-<p class="scope">{anchor(exercise_url, PRACTICE_BACK[code], f' hreflang="{lang}"')}</p>
+<p class="scope">{anchor(exercise_url, PRACTICE_BACK[code], f' hreflang="{lang}"')}</p>{delay_reader(code) if model == "delay" else ""}
 <details class="answer"><summary>{escape(exercise['question'])}</summary><p>{escape(exercise['answer'])}</p></details>
 {returns}<section class="section" id="tools"><h2>{escape(ui['tools'])}</h2><p class="section-intro">{escape(ui['note'])}</p>
 <ul class="grid resources">{chr(10).join(tools)}</ul></section>

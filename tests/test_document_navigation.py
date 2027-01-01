@@ -26,7 +26,11 @@ class Documents(unittest.TestCase):
             page = Page(html)
             self.assertEqual(html.count(content), 1)
             for c in CODES:
-                if row.get('guide') or row.get('calculator'):
+                if row['id'] == 'batch67-sept27':
+                    # Archive language options intentionally open the translated reader, which links the delay calculator.
+                    self.assertEqual(row['calculator'], 'delay')
+                    target = f'read/{c}/{row["id"]}.html'
+                elif row.get('guide') or row.get('calculator'):
                     suffix = '' if c == 'en' else '-' + c
                     target = row['file'].removesuffix('.html') + suffix + '.html'
                 else:

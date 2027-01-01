@@ -4,6 +4,7 @@ from html import unescape
 import json
 import unittest
 import yaml
+from urllib.parse import urlsplit
 from liquid import Environment
 
 from test_practice import Page
@@ -28,6 +29,17 @@ class DirectoryCoverage(unittest.TestCase):
             self.assertIn('#more-guides', links)
             self.assertEqual(source.count('id="more-guides"'), 1)
             destinations = set()
+            local, app = set(), set()
+            external_roots = {
+                'it-asset-lifecycle-tracker', 'smart-dispatch-optimizer', 'zion-ai-rma-tracker',
+                'zion-ai-site-survey-planner', 'vendor-onboarding-copilot', 'depot-stock-balancer',
+                'dispatch-window-optimizer', 'proposal-builder-ai', 'ticket-triage-ai',
+                'sla-risk-forecaster', 'deployment-guardian-ai', 'rto-rpo-planner',
+                'green-cloud-picker', 'energy-usage-optimizer', 'k8s-rightsizer-ai',
+                'cloud-budget-guard', 'llm-cost-optimizer', 'terraform-cost-guard',
+                'report-scheduler-ai', 'cloud-cost-estimator', 'contract-obligation-tracker',
+                'seo-content-optimizer',
+            }
             for group in DATA['more_guides']['groups']:
                 self.assertIn(group['title'][lang], unescape(source))
                 for item in group['links']:
@@ -36,12 +48,34 @@ class DirectoryCoverage(unittest.TestCase):
                     self.assertIn(item['label'][lang], unescape(source))
                     self.assertNotIn(target, destinations)
                     destinations.add(target)
-                    route, _, fragment = target.partition('#')
-                    doc = (ROOT / route.removeprefix(BASE)).read_text()
-                    if fragment:
-                        self.assertEqual(fragment, lang)
-                        self.assertIn(f'id="{lang}"', doc)
-            self.assertEqual(len(destinations), 68)
+                    url = urlsplit(target)
+                    self.assertFalse(url.scheme or url.netloc or url.query)
+                    self.assertTrue(url.path.startswith('/'))
+                    route, fragment = url.path, url.fragment
+                    if route.startswith(BASE):
+                        local.add(target)
+                        doc_path = ROOT / route.removeprefix(BASE)
+                        # GitHub Pages generates .html routes from tracked Markdown.
+                        if not doc_path.is_file():
+                            doc_path = doc_path.with_suffix('.md')
+                        self.assertTrue(doc_path.is_file(), route)
+                        doc = doc_path.read_text()
+                        if fragment:
+                            self.assertEqual(fragment, lang)
+                            self.assertIn(f'id="{lang}"', doc)
+                    else:
+                        # Root-level standalone apps are maintained outside this repository.
+                        root = route.split('/')[1]
+                        self.assertIn(root, external_roots)
+                        self.assertNotIn(root, app)
+                        app.add(root)
+                        if lang != 'en':
+                            locale_suffix = 'pt-br' if lang == 'pt' else lang
+                            self.assertTrue(route.endswith('/' + lang + '/') or
+                                            route.endswith('-' + locale_suffix + '.html'), route)
+            self.assertEqual(app, external_roots)
+            self.assertEqual(len(local), 69)
+            self.assertEqual(len(destinations), 91)
 
     def test_sector_language_and_practice_links(self):
         for sector in DATA['sectors'].values():
