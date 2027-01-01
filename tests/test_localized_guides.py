@@ -10830,6 +10830,8 @@ class LocalizedGuideTests(unittest.TestCase):
                 for existing in prior:
                     self.assertEqual(html.count('id="' + existing + '"'), 1)
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                if locale == 'es':
+                    self.assertIn('>Iniciar Discovery gratuito en línea</a>', section)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
     def test_apple_developer_id_g2_continuity_readiness_uses_local_free_discovery(self):
