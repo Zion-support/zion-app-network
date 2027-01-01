@@ -7,7 +7,17 @@ const root = path.join(__dirname, '..');
 const script = fs.readFileSync(path.join(root, 'assets/field-calculators.js'), 'utf8');
 const pages = require('../_data/collection_index.json').filter(r => r.calculator);
 const copy = require('../_data/field_calculators.json');
-const onboarding = require('../_data/project_map.json')['vendor-onboarding-copilot'].standalone;
+const projectMap = require('../_data/project_map.json');
+const onboarding = projectMap['vendor-onboarding-copilot'].standalone;
+const procurement = projectMap['ai-procurement-copilot'].standalone;
+const guide = require('../_data/guide-ui.json');
+const procurementPaths = {
+  en: '/ai-procurement-copilot/#scope-example',
+  pt: '/ai-procurement-copilot/index-pt-br.html#scope-example',
+  es: '/ai-procurement-copilot/index-es.html#scope-example',
+  fr: '/ai-procurement-copilot/index-fr.html#scope-example',
+  de: '/ai-procurement-copilot/index-de.html#scope-example',
+};
 const onboardingPaths = {
   en: '/vendor-onboarding-copilot/#onboarding-example',
   pt: '/vendor-onboarding-copilot/index-pt-br.html#onboarding-example',
@@ -19,9 +29,12 @@ const escapeHtml = value => value.replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;',
 })[c]);
 const canonicalSlug = item => (item.en || item.base).url.replace(/\/$/, '').split('/').pop().replace(/\.html$/, '');
-const destination = (item, id, code) =>
-  id === 'delay' && canonicalSlug(item) === 'vendor-onboarding-copilot'
-    ? onboarding[code] : (item[code] || item.base);
+const destination = (item, id, code) => {
+  const slug = canonicalSlug(item);
+  if (id === 'delay' && slug === 'vendor-onboarding-copilot') return onboarding[code];
+  if ((id === 'stock' || id === 'returns') && slug === 'ai-procurement-copilot') return procurement[code];
+  return item[code] || item.base;
+};
 
 const fixtures = {
   delay: [[120, 40, 60, 20], 'zero', 120, 0, [120, 0, 0, 20]],
@@ -60,6 +73,25 @@ for (const page of [...pages, { ...stock, calculator: 'returns' }]) {
         assert.deepEqual(cards, expectedCards);
         assert.equal(cards.filter(card => card[1] === onboardingPaths[code]).length, 1);
         assert.ok(!tools.includes('href="/vendor-onboarding-copilot/"'));
+      }
+      if (id === 'stock' || id === 'returns') {
+        const expectedLang = code === 'pt' ? 'pt-BR' : code;
+        assert.equal(procurement[code].url, procurementPaths[code]);
+        assert.equal(procurement[code].lang, expectedLang);
+        const tools = source.split('id="tools"')[1].split('</section>')[0];
+        const cards = [...tools.matchAll(/<li><p>(.*?)<\/p><div class="card-links"><a href="([^"]+)" hreflang="([^"]+)">(.*?)<\/a><small>(.*?)<\/small><a href="([^"]+)" hreflang="en">(.*?)<\/a><\/div><\/li>/g)]
+          .map(([, prompt, href, lang, label, badge, sourceHref, sourceLabel]) =>
+            [prompt, href, lang, label, badge, sourceHref, sourceLabel]);
+        const expectedCards = page.projects.map(item => {
+          const slug = canonicalSlug(item);
+          const dest = destination(item, id, code);
+          return [escapeHtml(text.projects[slug]), dest.url, dest.lang, escapeHtml(dest.name),
+            dest.lang.split('-')[0].toUpperCase(), 'https://github.com/Zion-support/' + slug,
+            escapeHtml(guide[code].source)];
+        });
+        assert.deepEqual(cards, expectedCards);
+        assert.equal(cards.filter(card => card[1] === procurementPaths[code]).length, 1);
+        assert.ok(!tools.includes('href="/ai-procurement-copilot/"'));
       }
       const section = source.split('data-calculator="' + id + '"')[1].split('</section>')[0];
       const fields = [...section.matchAll(/min="(\d+)" max="(\d+)" step="1" value="(\d+)"/g)]
