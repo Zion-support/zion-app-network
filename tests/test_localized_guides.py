@@ -10804,6 +10804,34 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
+    def test_dynatrace_account_api_continuity_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        prior = ('incident-evidence', 'controlled-change', 'on-call-planning', 'source-history',
+                 'oci-opensearch-continuity', 'opensearch-dls-patch-readiness',
+                 'gemini-request-id-readiness', 'lakewatch-explorations-continuity', 'azure-pipelines-hosted-image-readiness', 'ibm-cloud-elasticsearch-gen1-readiness', 'splunk-uba-continuity-readiness', 'cloud-sql-mysql-80-extended-support-readiness', 'azure-cli-contract-readiness', 'apigee-llm-gateway-readiness', 'databricks-january-2027-readiness', 'snowflake-data-quality-privilege-readiness', 'aws-data-exchange-daas-continuity-readiness', 'apple-developer-id-g2-continuity-readiness')
+        anchor = 'dynatrace-account-api-continuity-readiness'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                toc = html.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
+                self.assertEqual([a['href'] for a in Page(toc).find('a')], ['#' + item for item in (*prior, anchor, 'practice')])
+                self.assertEqual(html.count('id="' + anchor + '"'), 1)
+                self.assertEqual(html.count('href="#' + anchor + '"'), 1)
+                self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
+                section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                for term in ('Dynatrace SaaS 1.341', '2026-06-15', '2027-01-11', '/sub/v2', '/sub/v3', 'POST /v1/accounts/AccountUuid/notifications', 'GET /v2/accounts/{accountUuid}/notifications', 'policies/validation', 'policyUuid', 'IAM', 'permissions', 'sprint-341'):
+                    self.assertIn(term, section)
+                for tag in ('form', 'input', 'button', 'iframe', 'script'):
+                    self.assertNotIn('<' + tag, section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                for existing in prior:
+                    self.assertEqual(html.count('id="' + existing + '"'), 1)
+                    self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
     def test_apple_developer_id_g2_continuity_readiness_uses_local_free_discovery(self):
         model = next(g for g in self.models if g['id'] == 'reliability-sre')
         prior = ('incident-evidence', 'controlled-change', 'on-call-planning', 'source-history',
@@ -10814,7 +10842,7 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
                 toc = html.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
-                self.assertEqual([a['href'] for a in Page(toc).find('a')], ['#' + item for item in (*prior, anchor, 'practice')])
+                self.assertEqual([a['href'] for a in Page(toc).find('a')], ['#' + item for item in (*prior, anchor, 'dynatrace-account-api-continuity-readiness', 'practice')])
                 self.assertEqual(html.count('id="' + anchor + '"'), 1)
                 self.assertEqual(html.count('href="#' + anchor + '"'), 1)
                 self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
@@ -10842,7 +10870,7 @@ class LocalizedGuideTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 html = guides.render(model, locale, self.models)
                 toc = html.split('<div class="guide-contents">', 1)[1].split('</div>', 1)[0]
-                self.assertEqual([a['href'] for a in Page(toc).find('a')], ['#' + item for item in (*prior, anchor, 'apple-developer-id-g2-continuity-readiness', 'practice')])
+                self.assertEqual([a['href'] for a in Page(toc).find('a')], ['#' + item for item in (*prior, anchor, 'apple-developer-id-g2-continuity-readiness', 'dynatrace-account-api-continuity-readiness', 'practice')])
                 self.assertEqual(html.count('id="' + anchor + '"'), 1)
                 self.assertEqual(html.count('href="#' + anchor + '"'), 1)
                 self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
