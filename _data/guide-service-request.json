@@ -340,6 +340,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "ibm-maas360-support-channel-readiness",
+          "title": "Prepare IBM MaaS360 support channel continuity",
+          "intro": "IBM MaaS360 ended direct chat support on 2026-11-15 and transitions direct phone support to its web support portal on 2027-01-01. This change applies only to customers contacting IBM MaaS360 directly; customers supported through an IBM MaaS360 partner, MSP or reseller retain their existing provider channel. IBM's separate product support details describe general IBM telephone case intake from that date. Do not infer that all telephone contact is unavailable, the product is discontinued, or contracted support and response times are unchanged or guaranteed. Confirm entitlement, authorized contact, IBMid registration, portal access and the account-specific escalation path before relying on them. https://www.ibm.com/support/pages/ibm-maas360-upcoming-changes-support-channels · https://www.ibm.com/support/pages/node/6445463",
+          "resources": [
+            {
+              "name": "Free IBM MaaS360 support continuity Discovery",
+              "description": "Review a fictional device incident, severity classification, authorized primary and backup contacts, support provider, redacted evidence checklist, case tracking and escalation responsibilities. No credentials, device identifiers, production access or real support ticket creation; no SLA, response or resolution guarantee. Paid implementation or field support separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -692,6 +706,20 @@
             {
               "name": "Discovery gratuito de continuidade Amazon WorkMail",
               "description": "Revise contagens sanitizadas, tamanhos de caixas, calendários, contatos/tarefas/notas, aliases, acesso compartilhado, retenção, DNS MX/SPF/DKIM/DMARC, SSO/MFA, capacidade e responsáveis pelo cutover. Ensaie exportação/importação criptografada fictícia, reconciliação e aceitação de fluxo de e-mail antes de cutover autorizado. Sem conteúdo de e-mails, credenciais, acesso a tenant ou DNS real, garantia de migração ou restauração. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "ibm-maas360-support-channel-readiness",
+          "title": "Prepare a continuidade dos canais de suporte IBM MaaS360",
+          "intro": "O IBM MaaS360 encerrou o chat direto em 2026-11-15 e transfere o suporte telefônico direto para o portal web em 2027-01-01. A mudança aplica-se apenas aos clientes que contatam diretamente o suporte IBM MaaS360; clientes atendidos por parceiro IBM MaaS360, MSP ou revendedor mantêm o canal atual do prestador. Os detalhes separados de suporte do produto descrevem a abertura de casos gerais IBM por telefone a partir dessa data. Não deduza que todo contato telefônico deixou de existir, que o produto foi descontinuado ou que a cobertura contratada e os prazos de resposta permanecem inalterados ou garantidos. Confirme cobertura, contato autorizado, cadastro IBMid, acesso ao portal e escalonamento específico da conta antes de depender desses recursos. https://www.ibm.com/support/pages/ibm-maas360-upcoming-changes-support-channels · https://www.ibm.com/support/pages/node/6445463",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade do suporte IBM MaaS360",
+              "description": "Avalie um incidente fictício de dispositivo, classificação de severidade, contatos autorizados principal e suplente, prestador de suporte, checklist de evidências sanitizadas, acompanhamento de casos e responsáveis pelo escalonamento. Sem credenciais, identificadores de dispositivos, acesso à produção ou abertura de chamados reais; sem garantia de SLA, resposta ou resolução. Implantação ou suporte de campo pagos com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -1058,6 +1086,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "ibm-maas360-support-channel-readiness",
+          "title": "Prepare la continuidad de los canales de soporte IBM MaaS360",
+          "intro": "IBM MaaS360 finalizó el chat directo el 2026-11-15 y traslada el soporte telefónico directo al portal web el 2027-01-01. El cambio solo afecta a clientes que contactan directamente con IBM MaaS360; quienes reciben soporte de un socio IBM MaaS360, MSP o revendedor mantienen el canal actual del proveedor. La documentación separada de soporte describe la recepción telefónica de casos generales IBM desde esa fecha. No deduzca que desaparece todo contacto telefónico, que el producto queda discontinuado ni que la cobertura contratada o los tiempos de respuesta permanecen inalterados o garantizados. Confirme derechos de soporte, contacto autorizado, registro IBMid, acceso al portal y escalamiento específico de la cuenta antes de depender de ellos. https://www.ibm.com/support/pages/ibm-maas360-upcoming-changes-support-channels · https://www.ibm.com/support/pages/node/6445463",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad del soporte IBM MaaS360",
+              "description": "Revise un incidente ficticio de dispositivo, clasificación de gravedad, contactos autorizados principal y suplente, proveedor de soporte, lista de evidencias depuradas, seguimiento de casos y responsables de escalamiento. Sin credenciales, identificadores de dispositivos, acceso a producción ni apertura de casos reales; sin garantía de SLA, respuesta o resolución. Implementación o soporte de campo de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1415,6 +1457,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "ibm-maas360-support-channel-readiness",
+          "title": "Préparez la continuité des canaux de support IBM MaaS360",
+          "intro": "IBM MaaS360 a arrêté le chat direct le 2026-11-15 et transfère le support téléphonique direct vers le portail web le 2027-01-01. Le changement concerne uniquement les clients contactant directement IBM MaaS360 ; ceux accompagnés par un partenaire IBM MaaS360, un MSP ou un revendeur conservent le canal de leur prestataire. La documentation distincte du support produit décrit la réception par téléphone des demandes générales IBM à compter de cette date. N'en déduisez pas la disparition de tout contact téléphonique, l'arrêt du produit ni le maintien ou la garantie de la couverture contractuelle et des délais de réponse. Confirmez les droits de support, le contact autorisé, l'inscription IBMid, l'accès au portail et l'escalade propre au compte avant de vous y fier. https://www.ibm.com/support/pages/ibm-maas360-upcoming-changes-support-channels · https://www.ibm.com/support/pages/node/6445463",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité du support IBM MaaS360",
+              "description": "Examinez un incident fictif d'appareil, la gravité, les contacts autorisés principal et suppléant, le prestataire de support, une liste de preuves anonymisées, le suivi des dossiers et les responsabilités d'escalade. Aucun identifiant de connexion ou d'appareil, accès à la production ou ouverture de dossier réel ; aucune garantie de SLA, de réponse ou de résolution. Mise en œuvre ou support sur site payants définis séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1767,6 +1823,20 @@
             {
               "name": "Kostenlose Amazon-WorkMail-Kontinuitäts-Discovery",
               "description": "Bereinigte Zählwerte, Postfachgrößen, Kalender, Kontakte/Aufgaben/Notizen, Aliase, gemeinsame Zugriffe, Aufbewahrung, DNS MX/SPF/DKIM/DMARC, SSO/MFA, Kapazität und Cutover-Verantwortliche prüfen. Fiktiven verschlüsselten Export/Import, Abgleich und Mailfluss-Akzeptanz vor autorisiertem Cutover erproben. Keine E-Mail-Inhalte, Zugangsdaten, echten Tenant- oder DNS-Zugriffe, Migrations- oder Wiederherstellungsgarantie. Kostenpflichtige Umsetzung separat abgrenzen.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "ibm-maas360-support-channel-readiness",
+          "title": "Kontinuität der IBM-MaaS360-Supportkanäle vorbereiten",
+          "intro": "IBM MaaS360 stellte den direkten Chat-Support am 2026-11-15 ein und verlagert den direkten Telefonsupport am 2027-01-01 auf das Webportal. Die Änderung betrifft nur Kunden, die IBM MaaS360 direkt kontaktieren; Kunden mit Support durch einen IBM-MaaS360-Partner, MSP oder Wiederverkäufer behalten den bisherigen Kanal ihres Anbieters. Die gesonderten Produktsupportdetails beschreiben ab diesem Datum eine allgemeine telefonische IBM-Fallannahme. Daraus folgt weder das Ende sämtlicher Telefonkontakte noch die Einstellung des Produkts oder eine unveränderte beziehungsweise garantierte vertragliche Abdeckung und Reaktionszeit. Supportanspruch, autorisierten Kontakt, IBMid-Registrierung, Portalzugang und kontospezifischen Eskalationsweg vorab prüfen. https://www.ibm.com/support/pages/ibm-maas360-upcoming-changes-support-channels · https://www.ibm.com/support/pages/node/6445463",
+          "resources": [
+            {
+              "name": "Kostenlose Discovery zur IBM-MaaS360-Supportkontinuität",
+              "description": "Einen fiktiven Gerätevorfall, Schweregrad, autorisierte Haupt- und Ersatzkontakte, Supportanbieter, bereinigte Nachweisliste, Fallverfolgung und Eskalationsverantwortung prüfen. Keine Zugangsdaten, Gerätekennungen, Produktivzugriffe oder echten Supportfälle; keine Garantie für SLA, Antwort oder Lösung. Kostenpflichtige Umsetzung oder Vor-Ort-Support getrennt vereinbaren.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
