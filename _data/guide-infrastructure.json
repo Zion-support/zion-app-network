@@ -328,6 +328,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "cisco-industrial-ios-15-2-7e-continuity-readiness",
+          "title": "Plan Cisco industrial IOS continuity",
+          "intro": "Cisco bulletin EOL13797 covers IOS 15.2(7)E for industrial IoT switches: security fixes ended 2024-03-30 and the final support date is 2027-03-31, subject to active entitlement. Its historical recommendation to use 15.2(8)E is not a universal long-term upgrade path. Separate amended EOL15271 applies to 15.2(8)E on IE2000, IE2000U, IE4000, IE5000 and CGS2520 only: security and final support end 2027-07-31. EOL15754 is specifically for IE4010 running 15.2(8)E: maintenance ends 2027-07-31, security 2029-07-30 and final support 2031-07-31. These notices concern software, not blanket hardware retirement, forced shutdown or evidence of compromise. Confirm exact platform, image, bootloader, flash, licenses and entitlement against current vendor guidance; neither 8E bulletin lists a replacement at publication. Do not upgrade blindly. https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-7e-industrial-iot-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-8e-industrial-series-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-4010-series-switches/ios-15-2-8e-ie4010-eol.html",
+          "resources": [
+            {
+              "name": "Free Cisco industrial IOS continuity Discovery",
+              "description": "Use a fictional inventory to review compatibility, industrial protocol timing, redundancy, change ownership, staging acceptance and recovery options before an approved maintenance window. No production access, credentials, device changes, procurement or dispatch; no guaranteed rollback or downtime. Paid implementation or field services separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -670,6 +684,20 @@
             {
               "name": "Discovery gratuito de continuidade Cisco X2",
               "description": "Revise IDs de produto e contratos sanitizados, topologia, medições ópticas, redundância e janelas de mudança com cenários fictícios. Planeje aceitação e recuperação segundo orientação autorizada, sem garantir indisponibilidade zero, compatibilidade ou estoque. Sem acesso real à rede, credenciais, compra, despacho ou alterações; implantação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "cisco-industrial-ios-15-2-7e-continuity-readiness",
+          "title": "Planeje a continuidade do IOS industrial Cisco",
+          "intro": "O boletim Cisco EOL13797 trata do IOS 15.2(7)E para switches IoT industriais: correções de segurança terminaram em 2024-03-30 e a última data de suporte é 2027-03-31, sujeita à cobertura contratual vigente. A recomendação histórica de 15.2(8)E não é um caminho universal de atualização duradoura. O boletim separado EOL15271 revisado aplica-se ao 15.2(8)E somente em IE2000, IE2000U, IE4000, IE5000 e CGS2520: segurança e suporte final terminam em 2027-07-31. EOL15754 é específico do IE4010 com 15.2(8)E: manutenção termina em 2027-07-31, segurança em 2029-07-30 e suporte em 2031-07-31. São avisos de software, não de descontinuação geral do hardware, desligamento forçado ou evidência de comprometimento. Confirme plataforma, imagem, bootloader, flash, licenças e cobertura nas orientações atuais do fabricante; os dois boletins 8E não indicam substituto na publicação. Não atualize sem validação. https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-7e-industrial-iot-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-8e-industrial-series-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-4010-series-switches/ios-15-2-8e-ie4010-eol.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade do IOS industrial Cisco",
+              "description": "Use inventário fictício para avaliar compatibilidade, temporização de protocolos industriais, redundância, responsável pela mudança, critérios de aceite em laboratório e opções de recuperação antes de janela aprovada. Sem acesso à produção, credenciais, alterações, compras ou despacho; sem garantia de reversão ou indisponibilidade zero. Implantação e serviços de campo pagos com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -1022,6 +1050,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "cisco-industrial-ios-15-2-7e-continuity-readiness",
+          "title": "Planifique la continuidad de Cisco IOS industrial",
+          "intro": "El boletín Cisco EOL13797 cubre IOS 15.2(7)E para switches IoT industriales: las correcciones de seguridad finalizaron el 2024-03-30 y el soporte final es el 2027-03-31, sujeto a cobertura vigente. La recomendación histórica de 15.2(8)E no es una ruta universal de actualización a largo plazo. EOL15271 revisado aplica por separado a 15.2(8)E solo en IE2000, IE2000U, IE4000, IE5000 y CGS2520: seguridad y soporte final terminan el 2027-07-31. EOL15754 corresponde específicamente a IE4010 con 15.2(8)E: mantenimiento hasta 2027-07-31, seguridad hasta 2029-07-30 y soporte hasta 2031-07-31. Son avisos de software, no de retirada general de hardware, apagado forzoso ni pruebas de compromiso. Confirme plataforma, imagen, bootloader, memoria flash, licencias y cobertura con las instrucciones actuales del fabricante; los dos boletines 8E no identifican reemplazo al publicarse. No actualice sin validar. https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-7e-industrial-iot-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-8e-industrial-series-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-4010-series-switches/ios-15-2-8e-ie4010-eol.html",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad de Cisco IOS industrial",
+              "description": "Revise un inventario ficticio, compatibilidad, tiempos de protocolos industriales, redundancia, responsable del cambio, aceptación de pruebas y opciones de recuperación antes de una ventana aprobada. Sin acceso a producción, credenciales, cambios, compras ni despliegue de técnicos; sin garantía de reversión o de cero interrupciones. Implementación o servicios de campo de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1369,6 +1411,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "cisco-industrial-ios-15-2-7e-continuity-readiness",
+          "title": "Préparez la continuité du Cisco IOS industriel",
+          "intro": "Le bulletin Cisco EOL13797 concerne IOS 15.2(7)E pour les commutateurs IoT industriels : les correctifs de sécurité ont pris fin le 2024-03-30 et le support final expire le 2027-03-31, selon les droits de support actifs. La recommandation historique de 15.2(8)E n'est pas une voie universelle de mise à niveau durable. Le bulletin distinct EOL15271 amendé concerne 15.2(8)E uniquement sur IE2000, IE2000U, IE4000, IE5000 et CGS2520 : sécurité et support final expirent le 2027-07-31. EOL15754 vise spécifiquement IE4010 avec 15.2(8)E : maintenance jusqu'au 2027-07-31, sécurité jusqu'au 2029-07-30 et support jusqu'au 2031-07-31. Ces avis concernent le logiciel, non le retrait général du matériel, l'arrêt forcé ou une preuve de compromission. Vérifiez plateforme, image, bootloader, mémoire flash, licences et couverture selon les recommandations actuelles du fabricant ; les deux bulletins 8E ne désignent aucun remplacement à leur publication. Ne mettez pas à niveau sans validation. https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-7e-industrial-iot-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-8e-industrial-series-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-4010-series-switches/ios-15-2-8e-ie4010-eol.html",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité du Cisco IOS industriel",
+              "description": "Examinez un inventaire fictif, la compatibilité, les délais des protocoles industriels, la redondance, le responsable du changement, les critères d'acceptation en test et les options de reprise avant une fenêtre approuvée. Aucun accès à la production, identifiant, changement, achat ou déplacement ; aucune garantie de retour arrière ou d'absence d'interruption. Mise en œuvre ou services sur site payants séparément définis.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1711,6 +1767,20 @@
             {
               "name": "Kostenlose Cisco-X2-Kontinuitäts-Discovery",
               "description": "Prüfen Sie bereinigte Produkt-IDs und Vertragsdaten, Topologie, optische Messwerte, Redundanz und Wartungsfenster anhand fiktiver Szenarien. Planen Sie Abnahme und Wiederherstellung nach autorisierten Vorgaben, ohne Ausfallfreiheit, Kompatibilität oder Lagerbestand zu garantieren. Keine realen Netzwerkzugriffe, Zugangsdaten, Käufe, Einsätze oder Änderungen; kostenpflichtige Umsetzung separat vereinbart.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "cisco-industrial-ios-15-2-7e-continuity-readiness",
+          "title": "Cisco-Industrial-IOS-Kontinuität planen",
+          "intro": "Cisco-Mitteilung EOL13797 betrifft IOS 15.2(7)E für industrielle IoT-Switches: Sicherheitskorrekturen endeten am 2024-03-30, der letzte Supporttermin ist der 2027-03-31, abhängig vom gültigen Supportanspruch. Die historische Empfehlung für 15.2(8)E ist kein allgemeiner langfristiger Upgradepfad. Die separate, geänderte Mitteilung EOL15271 betrifft 15.2(8)E nur auf IE2000, IE2000U, IE4000, IE5000 und CGS2520: Sicherheits- und letzter Support enden am 2027-07-31. EOL15754 gilt speziell für IE4010 mit 15.2(8)E: Wartung endet am 2027-07-31, Sicherheitsupport am 2029-07-30 und letzter Support am 2031-07-31. Es handelt sich um Softwaremitteilungen, nicht um eine allgemeine Hardwareabkündigung, Zwangsabschaltung oder einen Nachweis einer Kompromittierung. Plattform, Image, Bootloader, Flash, Lizenzen und Supportanspruch anhand aktueller Herstellerhinweise prüfen; die beiden 8E-Mitteilungen nannten bei Veröffentlichung keinen Ersatz. Keine ungeprüfte Aktualisierung. https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-7e-industrial-iot-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-8e-industrial-series-switches-eol.html · https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-4010-series-switches/ios-15-2-8e-ie4010-eol.html",
+          "resources": [
+            {
+              "name": "Kostenlose Cisco-Industrial-IOS-Kontinuitäts-Discovery",
+              "description": "Anhand eines fiktiven Inventars Kompatibilität, industrielle Protokollzeiten, Redundanz, Änderungsverantwortung, Testabnahme und Wiederherstellungsoptionen vor einem genehmigten Wartungsfenster prüfen. Kein Produktivzugriff, keine Zugangsdaten, Änderungen, Beschaffung oder Entsendung; keine Garantie für Rückkehr oder Ausfallfreiheit. Kostenpflichtige Umsetzung oder Vor-Ort-Dienste getrennt vereinbaren.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
