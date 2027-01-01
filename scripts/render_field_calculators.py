@@ -34,6 +34,7 @@ RETURNS = load('return_check')
 GUIDE = load('guide-ui')
 COPY = load('field_calculators')
 INDEX = load('collection_index')
+PROJECT_MAP = load('project_map')
 ROWS = {r['calculator']: r for r in INDEX if 'calculator' in r}
 
 
@@ -207,6 +208,10 @@ def render(model, code):
         # Copy and source repository use the stable canonical project slug.
         canonical_project = project.get('en', project.get('base'))
         slug = canonical_project['url'].rstrip('/').split('/')[-1].removesuffix('.html')
+        # The delay checklist asks for supplier documents; open that verified
+        # native example without changing the collection's general fallback.
+        if model == 'delay' and slug == 'vendor-onboarding-copilot':
+            dest = PROJECT_MAP[slug]['standalone'][code]
         prompt = escape(text['projects'][slug])
         tool = anchor(dest['url'], dest['name'], f' hreflang="{dest["lang"]}"')
         source = ''
