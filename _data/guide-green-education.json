@@ -70,7 +70,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/app-to-pilot-paths-2026.html#pilot-unit-cost-example",
                 "label": "Compare cost per correct result"
-              }}
+              }},
+            {"name": "Compare the teaching criteria before claiming a gain", "href": "/zion-app-network/app/network-q4-2026-showcase.html#education", "description": "Fictional teaching pilot EDU-12: 12 of 12 activities were reviewed in each session. Under rubric v1, 8 of 12 met the criterion; under rubric v2, 10 of 12 met it. The recorded difference is 2 activities, not demonstrated learning gain while the criteria differ. Have the educator confirm equivalent criteria or review the work again before recommending continuation.", "language": "en", "linkLabel": "Return to teaching and learning planning"}
           ]
         }
       ],
@@ -147,7 +148,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/app-to-pilot-paths-2026-pt-br.html#pilot-unit-cost-example",
                 "label": "Compare o custo por acerto"
-              }}
+              }},
+            {"name": "Compare os critérios de ensino antes de afirmar um avanço", "href": "/zion-app-network/app/network-q4-2026-showcase-pt.html#education", "description": "Piloto de ensino fictício EDU-12: 12 de 12 atividades foram revisadas em cada sessão. Pela rubrica v1, 8 de 12 atenderam ao critério; pela rubrica v2, 10 de 12 atenderam. A diferença registrada é de 2 atividades, não um avanço de aprendizagem demonstrado enquanto os critérios forem diferentes. Peça ao educador que confirme critérios equivalentes ou revise os trabalhos novamente antes de recomendar a continuidade.", "language": "pt", "linkLabel": "Volte ao planejamento de ensino e aprendizagem"}
           ]
         }
       ],
@@ -224,7 +226,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/app-to-pilot-paths-2026-es.html#pilot-unit-cost-example",
                 "label": "Compara el coste por acierto"
-              }}
+              }},
+            {"name": "Compare los criterios de enseñanza antes de afirmar una mejora", "href": "/zion-app-network/app/network-q4-2026-showcase-es.html#education", "description": "Piloto educativo ficticio EDU-12: se revisaron 12 de 12 actividades en cada sesión. Con la rúbrica v1, 8 de 12 cumplieron el criterio; con la rúbrica v2, 10 de 12 lo cumplieron. La diferencia registrada es de 2 actividades, no una mejora del aprendizaje demostrada mientras los criterios sean distintos. Pida al educador que confirme criterios equivalentes o vuelva a revisar los trabajos antes de recomendar la continuación.", "language": "es", "linkLabel": "Vuelva a la planificación de la enseñanza y el aprendizaje"}
           ]
         }
       ],
@@ -301,7 +304,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/app-to-pilot-paths-2026-fr.html#pilot-unit-cost-example",
                 "label": "Comparez le coût par résultat correct"
-              }}
+              }},
+            {"name": "Comparez les critères pédagogiques avant d’affirmer un progrès", "href": "/zion-app-network/app/network-q4-2026-showcase-fr.html#education", "description": "Pilote pédagogique fictif EDU-12 : 12 activités sur 12 ont été examinées à chaque séance. Avec la grille v1, 8 sur 12 satisfaisaient au critère ; avec la grille v2, 10 sur 12 y satisfaisaient. L’écart constaté est de 2 activités, pas un progrès d’apprentissage démontré tant que les critères diffèrent. Demandez à l’enseignant de confirmer l’équivalence des critères ou de réexaminer les travaux avant de recommander la poursuite.", "language": "fr", "linkLabel": "Revenir à la planification de l’enseignement et de l’apprentissage"}
           ]
         }
       ],
@@ -378,7 +382,8 @@
               "relatedLink": {
                 "href": "/zion-app-network/app-to-pilot-paths-2026-de.html#pilot-unit-cost-example",
                 "label": "Kosten pro richtigem Ergebnis vergleichen"
-              }}
+              }},
+            {"name": "Unterrichtskriterien vor einer Fortschrittsaussage vergleichen", "href": "/zion-app-network/app/network-q4-2026-showcase-de.html#education", "description": "Fiktiver Unterrichtspilot EDU-12: In beiden Einheiten wurden 12 von 12 Aufgaben bewertet. Mit dem Bewertungsraster v1 erfüllten 8 von 12 das Kriterium; mit Raster v2 waren es 10 von 12. Die dokumentierte Differenz beträgt 2 Aufgaben und belegt keinen Lernfortschritt, solange sich die Kriterien unterscheiden. Lassen Sie die Lehrkraft die Gleichwertigkeit der Kriterien bestätigen oder die Arbeiten erneut bewerten, bevor sie die Fortsetzung empfiehlt.", "language": "de", "linkLabel": "Zur Unterrichts- und Lernplanung zurückkehren"}
           ]
         }
       ],
