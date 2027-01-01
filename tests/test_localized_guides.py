@@ -2077,7 +2077,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['href'] for a in Page(contents).find('a')],
                                  ['#define-request', '#prepare-quote', '#rescheduled-installation',
                                   '#review-handoff', '#gdc-air-gapped-readiness',
-                                  '#azure-arc-agent-certificate-readiness', '#ibm-hpcs-private-pki-readiness', '#amazon-workmail-continuity-readiness', '#ibm-maas360-support-channel-readiness', '#practice'])
+                                  '#azure-arc-agent-certificate-readiness', '#ibm-hpcs-private-pki-readiness', '#amazon-workmail-continuity-readiness', '#ibm-maas360-support-channel-readiness', '#azure-apss-continuity-readiness', '#practice'])
                 self.assertEqual([s for s in page.find('section') if s.get('id') == 'practice'],
                                  [{'class': 'section', 'id': 'practice', 'tabindex': '-1',
                                    'aria-labelledby': 'practice-title'}])
@@ -8802,8 +8802,8 @@ class LocalizedGuideTests(unittest.TestCase):
                         exact_discovery += '#dq'
                     absolute_links = [a.get('hreflang') for a in anchors if a['href'] == exact_discovery]
                     if model['id'] == 'service-request':
-                        # Existing intake, GDC, Azure Arc, IBM HPCS, WorkMail and MaaS360 readiness cards.
-                        expected = ['en', 'en', 'en', 'en', 'en', 'en']
+                        # Existing intake, GDC, Azure Arc, IBM HPCS, WorkMail, MaaS360 and APSS readiness cards.
+                        expected = ['en', 'en', 'en', 'en', 'en', 'en', 'en']
                     elif model['id'] == 'catalog-navigation':
                         # Existing intake, KMS and EPM readiness cards.
                         expected = ['en', 'en', 'en']
@@ -10878,6 +10878,30 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
                 section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
                 for term in ('2026-11-15','2027-01-01','MaaS360','MSP','IBMid','SLA','ibm-maas360-upcoming-changes-support-channels','6445463'):
+                    self.assertIn(term, section)
+                for tag in ('form', 'input', 'button', 'iframe', 'script'):
+                    self.assertNotIn('<' + tag, section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                for existing in prior:
+                    self.assertEqual(html.count('id="' + existing + '"'), 1)
+                    self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
+    def test_azure_apss_continuity_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'service-request')
+        prior = ('define-request', 'prepare-quote', 'rescheduled-installation', 'review-handoff', 'gdc-air-gapped-readiness', 'azure-arc-agent-certificate-readiness', 'ibm-hpcs-private-pki-readiness', 'amazon-workmail-continuity-readiness', 'ibm-maas360-support-channel-readiness')
+        anchor = 'azure-apss-continuity-readiness'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="' + anchor + '"'), 1)
+                self.assertEqual(html.count('href="#' + anchor + '"'), 1)
+                self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
+                section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                for term in ('2027-01-04','2027-02-01','2027-06-30','2027-07-01','MS-AZR-159P','MCA-E','APSS','2026-november','customers/shared-services'):
                     self.assertIn(term, section)
                 for tag in ('form', 'input', 'button', 'iframe', 'script'):
                     self.assertNotIn('<' + tag, section)

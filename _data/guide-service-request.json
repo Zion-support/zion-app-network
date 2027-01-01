@@ -361,6 +361,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "azure-apss-continuity-readiness",
+          "title": "Prepare Azure Partner Shared Services continuity",
+          "intro": "Azure Partner Shared Services (APSS), offer MS-AZR-159P, is a legacy Azure offer for CSP direct-bill partners and distributors using their own development, internal or shared-service workloads, not all Azure or CSP subscriptions. Microsoft blocks new APSS subscriptions on 2027-01-04, withdraws the legacy price list on 2027-02-01 and retires APSS on 2027-06-30. Move workloads you need to retain to a direct agreement or Microsoft Customer Agreement for Enterprise (MCA-E) before 2027-06-30; back up needed data from workloads to be closed. On 2027-07-01 remaining subscriptions are disabled, resources stopped and deallocated, and reactivation is unavailable. Legacy APSS subscriptions cannot migrate to the new commerce Azure plan; workload migration is distinct from a subscription/contract conversion. Verify actual offer, owner, dependencies and target entitlement; no automatic migration or availability guarantee. https://learn.microsoft.com/en-us/partner-center/announcements/2026-november · https://learn.microsoft.com/en-us/partner-center/customers/shared-services",
+          "resources": [
+            {
+              "name": "Free APSS continuity Discovery",
+              "description": "Review a fictional workload inventory, RBAC, network and service dependencies, backup/restore evidence, target-owner responsibilities, cost and acceptance/fallback criteria. No credentials, tenant access, real data, contracts, purchase or migration. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -734,6 +748,20 @@
             {
               "name": "Discovery gratuito de continuidade do suporte IBM MaaS360",
               "description": "Avalie um incidente fictício de dispositivo, classificação de severidade, contatos autorizados principal e suplente, prestador de suporte, checklist de evidências sanitizadas, acompanhamento de casos e responsáveis pelo escalonamento. Sem credenciais, identificadores de dispositivos, acesso à produção ou abertura de chamados reais; sem garantia de SLA, resposta ou resolução. Implantação ou suporte de campo pagos com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "azure-apss-continuity-readiness",
+          "title": "Prepare a continuidade do Azure Partner Shared Services",
+          "intro": "Azure Partner Shared Services (APSS), oferta MS-AZR-159P, é uma modalidade legada para parceiros CSP de faturamento direto e distribuidores com cargas próprias de desenvolvimento, internas ou serviços compartilhados, não todas as assinaturas Azure/CSP. A Microsoft bloqueia novas assinaturas APSS em 2027-01-04, retira a lista de preços legada em 2027-02-01 e encerra APSS em 2027-06-30. Transfira as cargas que precisa preservar para um acordo direto ou Microsoft Customer Agreement for Enterprise (MCA-E) antes de 2027-06-30; faça backup dos dados necessários das cargas a encerrar. Em 2027-07-01 as assinaturas restantes são desativadas, os recursos parados e desalocados, sem reativação. Assinaturas legadas APSS não podem migrar para o Azure plan de new commerce; migração de cargas não é conversão de assinatura/contrato. Confirme oferta real, responsável, dependências e elegibilidade do destino; sem migração automática ou garantia de disponibilidade. https://learn.microsoft.com/en-us/partner-center/announcements/2026-november · https://learn.microsoft.com/en-us/partner-center/customers/shared-services",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade APSS",
+              "description": "Revise inventário fictício de cargas, RBAC, dependências de rede e serviços, evidência de backup/restauração, responsabilidades do destino, custos e critérios de aceite/contingência. Sem credenciais, acesso ao tenant, dados reais, contratos, compra ou migração. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -1121,6 +1149,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "azure-apss-continuity-readiness",
+          "title": "Prepare la continuidad de Azure Partner Shared Services",
+          "intro": "Azure Partner Shared Services (APSS), oferta MS-AZR-159P, es una modalidad heredada para socios CSP de facturación directa y distribuidores con cargas propias de desarrollo, internas o de servicios compartidos, no todas las suscripciones Azure/CSP. Microsoft bloquea nuevas suscripciones APSS el 2027-01-04, retira la lista de precios heredada el 2027-02-01 y retira APSS el 2027-06-30. Traslade las cargas que necesite conservar a un acuerdo directo o Microsoft Customer Agreement for Enterprise (MCA-E) antes del 2027-06-30; haga copias de los datos necesarios de las cargas a cerrar. El 2027-07-01 las suscripciones restantes se deshabilitan, los recursos se detienen y desasignan sin reactivación. Las suscripciones APSS heredadas no pueden migrarse al Azure plan de new commerce; migrar cargas no equivale a convertir una suscripción/contrato. Compruebe oferta real, responsable, dependencias y elegibilidad de destino; sin migración automática ni garantía de disponibilidad. https://learn.microsoft.com/en-us/partner-center/announcements/2026-november · https://learn.microsoft.com/en-us/partner-center/customers/shared-services",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad APSS",
+              "description": "Revise un inventario ficticio de cargas, RBAC, dependencias de red y servicios, evidencias de copia/restauración, responsabilidades del destino, coste y criterios de aceptación/contingencia. Sin credenciales, acceso al tenant, datos reales, contratos, compra ni migración. Implementación con alcance y pago separados.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1499,6 +1541,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "azure-apss-continuity-readiness",
+          "title": "Préparez la continuité d’Azure Partner Shared Services",
+          "intro": "Azure Partner Shared Services (APSS), offre MS-AZR-159P, est une offre Azure héritée pour les partenaires CSP à facturation directe et les distributeurs utilisant leurs propres charges de développement, internes ou services partagés, et non tous les abonnements Azure/CSP. Microsoft bloque les nouveaux abonnements APSS le 2027-01-04, retire l’ancien tarif le 2027-02-01 et met fin à APSS le 2027-06-30. Déplacez les charges à conserver vers un contrat direct ou Microsoft Customer Agreement for Enterprise (MCA-E) avant le 2027-06-30 ; sauvegardez les données nécessaires des charges à arrêter. Le 2027-07-01 les abonnements restants sont désactivés, les ressources arrêtées et désallouées, sans réactivation. Les abonnements APSS hérités ne peuvent pas migrer vers l’Azure plan de new commerce ; la migration des charges est distincte de la conversion d’un abonnement/contrat. Vérifiez l’offre réelle, le responsable, les dépendances et l’éligibilité de la cible, sans migration automatique ni garantie de disponibilité. https://learn.microsoft.com/en-us/partner-center/announcements/2026-november · https://learn.microsoft.com/en-us/partner-center/customers/shared-services",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité APSS",
+              "description": "Examinez un inventaire fictif des charges, le RBAC, les dépendances réseau et services, les preuves de sauvegarde/restauration, les responsabilités de la cible, les coûts et les critères d’acceptation/repli. Ni identifiants, ni accès au tenant, ni données réelles, contrat, achat ou migration. Mise en œuvre cadrée et facturée séparément.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1872,6 +1928,20 @@
             {
               "name": "Kostenlose Discovery zur IBM-MaaS360-Supportkontinuität",
               "description": "Einen fiktiven Gerätevorfall, Schweregrad, autorisierte Haupt- und Ersatzkontakte, Supportanbieter, bereinigte Nachweisliste, Fallverfolgung und Eskalationsverantwortung prüfen. Keine Zugangsdaten, Gerätekennungen, Produktivzugriffe oder echten Supportfälle; keine Garantie für SLA, Antwort oder Lösung. Kostenpflichtige Umsetzung oder Vor-Ort-Support getrennt vereinbaren.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "azure-apss-continuity-readiness",
+          "title": "Bereiten Sie die Kontinuität von Azure Partner Shared Services vor",
+          "intro": "Azure Partner Shared Services (APSS), Angebot MS-AZR-159P, ist ein Azure-Legacy-Angebot für CSP-Direktabrechnungspartner und Distributoren mit eigenen Entwicklungs-, internen oder Shared-Service-Workloads, nicht für alle Azure-/CSP-Abonnements. Microsoft blockiert ab 2027-01-04 neue APSS-Abonnements, entfernt die Legacy-Preisliste am 2027-02-01 und stellt APSS am 2027-06-30 ein. Verschieben Sie zu erhaltende Workloads vor 2027-06-30 in einen Direktvertrag oder Microsoft Customer Agreement for Enterprise (MCA-E); sichern Sie benötigte Daten aus stillzulegenden Workloads. Am 2027-07-01 werden verbleibende Abonnements deaktiviert, Ressourcen gestoppt und freigegeben; Reaktivierung ist nicht möglich. Legacy-APSS-Abonnements können nicht in den New-Commerce-Azure-Plan migriert werden; Workload-Migration ist keine Abonnement-/Vertragsumstellung. Prüfen Sie tatsächliches Angebot, Verantwortlichkeit, Abhängigkeiten und Zieleignung, ohne automatische Migration oder Verfügbarkeitszusage. https://learn.microsoft.com/en-us/partner-center/announcements/2026-november · https://learn.microsoft.com/en-us/partner-center/customers/shared-services",
+          "resources": [
+            {
+              "name": "Kostenlose Discovery zur APSS-Kontinuität",
+              "description": "Prüfen Sie ein fiktives Workload-Inventar, RBAC, Netzwerk-/Dienstabhängigkeiten, Backup-/Restore-Nachweise, Zielverantwortlichkeiten, Kosten und Abnahme-/Ausweichkriterien. Keine Zugangsdaten, Mandantenzugriffe, Echtdaten, Verträge, Käufe oder Migrationen. Bezahlte Umsetzung separat vereinbart.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
