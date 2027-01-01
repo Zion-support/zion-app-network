@@ -10759,8 +10759,19 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertNotIn('<' + tag, section)
                 prefix = '' if locale == 'pt' else '/' + locale
                 target = guides.ORIGIN + prefix + '/discovery/#dq'
+                suffix = {'en': '', 'pt': '-pt-br'}.get(locale, '-' + locale)
+                destination_file = 'app-network-batch57-sept27' + suffix + '.html'
+                destination = '/zion-app-network/' + destination_file + '#apigee-llm-gateway-readiness'
+                lang = guides.UI[locale]['lang']
                 self.assertEqual(Page(section).find('a'),
-                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                                 [{'href': target, 'hreflang': lang},
+                                  {'href': destination, 'hreflang': lang}])
+                target_html = (ROOT / destination_file).read_text()
+                self.assertEqual(target_html.count('id="apigee-llm-gateway-readiness" tabindex="-1"'), 1)
+                target_section = target_html.split('id="apigee-llm-gateway-readiness"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(target_section).find('a'),
+                                 [{'href': target, 'hreflang': lang},
+                                  {'href': guides.route(model, locale) + '#' + anchor, 'hreflang': lang}])
                 for existing in prior:
                     self.assertEqual(html.count('id="' + existing + '"'), 1)
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
@@ -11042,6 +11053,24 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
+    def test_gateway_guides_keep_separate_platform_acceptance_contracts(self):
+        notes = {
+            'en': 'Use the separate guide only to compare acceptance-test questions; do not reuse configurations or assume the services are equivalent.',
+            'pt': 'Use o guia separado somente para comparar perguntas dos testes de aceite; não reutilize configurações nem presuma equivalência entre os serviços.',
+            'es': 'Use la guía separada solo para comparar preguntas de las pruebas de aceptación; no reutilice configuraciones ni suponga que los servicios son equivalentes.',
+            'fr': 'Utilisez le guide distinct uniquement pour comparer les questions des tests d’acceptation ; ne réutilisez pas les configurations et ne supposez pas que les services sont équivalents.',
+            'de': 'Nutzen Sie den separaten Leitfaden nur zum Vergleich der Fragen für Abnahmetests; übernehmen Sie keine Konfigurationen und gehen Sie nicht davon aus, dass die Dienste gleichwertig sind.',
+        }
+        for guide_id, anchor in (('infrastructure', 'azure-ai-gateway-resource-migration-readiness'),
+                                 ('reliability-sre', 'apigee-llm-gateway-readiness')):
+            model = next(g for g in self.models if g['id'] == guide_id)
+            for locale, note in notes.items():
+                with self.subTest(guide=guide_id, locale=locale):
+                    html = guides.render(model, locale, self.models)
+                    section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(section.count(note), 1)
+                    self.assertEqual(section.count('<article class="card"'), 1)
+
     def test_apigee_llm_gateway_readiness_uses_local_free_discovery(self):
         model = next(g for g in self.models if g['id'] == 'reliability-sre')
         prior = ('incident-evidence', 'controlled-change', 'on-call-planning', 'source-history',
@@ -11061,8 +11090,19 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertNotIn('<' + tag, section)
                 prefix = '' if locale == 'pt' else '/' + locale
                 target = guides.ORIGIN + prefix + '/discovery/#dq'
+                suffix = {'en': '', 'pt': '-pt-br'}.get(locale, '-' + locale)
+                destination_file = 'app-network-batch77-oct04' + suffix + '.html'
+                destination = '/zion-app-network/' + destination_file + '#azure-ai-gateway-resource-migration-readiness'
+                lang = guides.UI[locale]['lang']
                 self.assertEqual(Page(section).find('a'),
-                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                                 [{'href': target, 'hreflang': lang},
+                                  {'href': destination, 'hreflang': lang}])
+                target_html = (ROOT / destination_file).read_text()
+                self.assertEqual(target_html.count('id="azure-ai-gateway-resource-migration-readiness" tabindex="-1"'), 1)
+                target_section = target_html.split('id="azure-ai-gateway-resource-migration-readiness"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(Page(target_section).find('a'),
+                                 [{'href': target, 'hreflang': lang},
+                                  {'href': guides.route(model, locale) + '#' + anchor, 'hreflang': lang}])
                 for existing in prior:
                     self.assertEqual(html.count('id="' + existing + '"'), 1)
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)

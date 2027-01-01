@@ -357,10 +357,14 @@
           "resources": [
             {
               "name": "Free Azure AI Gateway migration Discovery",
-              "description": "Review a sanitized inventory of resource type/SKU, dependencies, identities, alias and tool contracts, network choices and safety controls. Use fictional tests for acceptance, staged cutover and supported recovery. No real keys, tenant IDs, client data or production access; no configuration change, procurement or guaranteed downtime reduction. Paid implementation separately scoped.",
+              "description": "Review a sanitized inventory of resource type/SKU, dependencies, identities, alias and tool contracts, network choices and safety controls. Use fictional tests for acceptance, staged cutover and supported recovery. No real keys, tenant IDs, client data or production access; no configuration change, procurement or guaranteed downtime reduction. Paid implementation separately scoped. Use the separate guide only to compare acceptance-test questions; do not reuse configurations or assume the services are equivalent.",
               "href": "https://ziontechgroup.com/en/discovery/#dq",
               "language": "en",
-              "linkLabel": "Start free online Discovery"
+              "linkLabel": "Start free online Discovery",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27.html#apigee-llm-gateway-readiness",
+                "label": "Compare Apigee gateway validation"
+              }
             }
           ]
         }
@@ -739,10 +743,14 @@
           "resources": [
             {
               "name": "Discovery gratuito de migração do Azure AI Gateway",
-              "description": "Revise inventário sanitizado de tipo/SKU, dependências, identidades, contratos de aliases e ferramentas, rede e controles de segurança. Use testes fictícios para aceite, transição em etapas e recuperação suportada. Sem chaves reais, IDs de tenant, dados de clientes ou acesso à produção; sem mudanças, compras ou garantia de redução de indisponibilidade. Implementação paga com escopo separado.",
+              "description": "Revise inventário sanitizado de tipo/SKU, dependências, identidades, contratos de aliases e ferramentas, rede e controles de segurança. Use testes fictícios para aceite, transição em etapas e recuperação suportada. Sem chaves reais, IDs de tenant, dados de clientes ou acesso à produção; sem mudanças, compras ou garantia de redução de indisponibilidade. Implementação paga com escopo separado. Use o guia separado somente para comparar perguntas dos testes de aceite; não reutilize configurações nem presuma equivalência entre os serviços.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
-              "linkLabel": "Iniciar Discovery online gratuito"
+              "linkLabel": "Iniciar Discovery online gratuito",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#apigee-llm-gateway-readiness",
+                "label": "Comparar validação do gateway Apigee"
+              }
             }
           ]
         }
@@ -1121,10 +1129,14 @@
           "resources": [
             {
               "name": "Discovery gratuito para migrar Azure AI Gateway",
-              "description": "Revise un inventario anonimizado del tipo/SKU, dependencias, identidades, contratos de alias y herramientas, red y controles de seguridad. Use pruebas ficticias para aceptación, transición por fases y recuperación compatible. Sin claves reales, IDs de tenant, datos de clientes ni acceso a producción; sin cambios, compras o garantía de menor indisponibilidad. Implementación de pago con alcance separado.",
+              "description": "Revise un inventario anonimizado del tipo/SKU, dependencias, identidades, contratos de alias y herramientas, red y controles de seguridad. Use pruebas ficticias para aceptación, transición por fases y recuperación compatible. Sin claves reales, IDs de tenant, datos de clientes ni acceso a producción; sin cambios, compras o garantía de menor indisponibilidad. Implementación de pago con alcance separado. Use la guía separada solo para comparar preguntas de las pruebas de aceptación; no reutilice configuraciones ni suponga que los servicios son equivalentes.",
               "href": "https://ziontechgroup.com/es/discovery/#dq",
               "language": "es",
-              "linkLabel": "Iniciar Discovery gratuito en línea"
+              "linkLabel": "Iniciar Discovery gratuito en línea",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27-es.html#apigee-llm-gateway-readiness",
+                "label": "Comparar validación de la pasarela Apigee"
+              }
             }
           ]
         }
@@ -1503,10 +1515,14 @@
           "resources": [
             {
               "name": "Discovery gratuit pour la migration Azure AI Gateway",
-              "description": "Examinez un inventaire anonymisé du type/SKU, dépendances, identités, contrats d'alias et d'outils, réseau et contrôles de sécurité. Utilisez des tests fictifs pour l'acceptation, la bascule progressive et la récupération prise en charge. Sans clés réelles, identifiants de tenant, données client ou accès à la production ; aucun changement, achat ou garantie de réduction d'indisponibilité. Mise en œuvre payante à périmètre distinct.",
+              "description": "Examinez un inventaire anonymisé du type/SKU, dépendances, identités, contrats d'alias et d'outils, réseau et contrôles de sécurité. Utilisez des tests fictifs pour l'acceptation, la bascule progressive et la récupération prise en charge. Sans clés réelles, identifiants de tenant, données client ou accès à la production ; aucun changement, achat ou garantie de réduction d'indisponibilité. Mise en œuvre payante à périmètre distinct. Utilisez le guide distinct uniquement pour comparer les questions des tests d’acceptation ; ne réutilisez pas les configurations et ne supposez pas que les services sont équivalents.",
               "href": "https://ziontechgroup.com/fr/discovery/#dq",
               "language": "fr",
-              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+              "linkLabel": "Démarrer le Discovery gratuit en ligne",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27-fr.html#apigee-llm-gateway-readiness",
+                "label": "Comparer la validation de la passerelle Apigee"
+              }
             }
           ]
         }
@@ -1885,10 +1901,14 @@
           "resources": [
             {
               "name": "Kostenloses Discovery zur Azure AI Gateway-Migration",
-              "description": "Prüfen Sie ein anonymisiertes Inventar aus Ressourcentyp/SKU, Abhängigkeiten, Identitäten, Alias- und Werkzeugverträgen, Netzwerk und Sicherheitskontrollen. Verwenden Sie fiktive Tests für Abnahme, stufenweise Umstellung und unterstützte Wiederherstellung. Keine echten Schlüssel, Mandanten-IDs, Kundendaten oder Produktionszugriffe; keine Änderungen, Beschaffung oder garantierte Verkürzung der Ausfallzeit. Kostenpflichtige Umsetzung separat vereinbaren.",
+              "description": "Prüfen Sie ein anonymisiertes Inventar aus Ressourcentyp/SKU, Abhängigkeiten, Identitäten, Alias- und Werkzeugverträgen, Netzwerk und Sicherheitskontrollen. Verwenden Sie fiktive Tests für Abnahme, stufenweise Umstellung und unterstützte Wiederherstellung. Keine echten Schlüssel, Mandanten-IDs, Kundendaten oder Produktionszugriffe; keine Änderungen, Beschaffung oder garantierte Verkürzung der Ausfallzeit. Kostenpflichtige Umsetzung separat vereinbaren. Nutzen Sie den separaten Leitfaden nur zum Vergleich der Fragen für Abnahmetests; übernehmen Sie keine Konfigurationen und gehen Sie nicht davon aus, dass die Dienste gleichwertig sind.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
-              "linkLabel": "Kostenloses Online-Discovery starten"
+              "linkLabel": "Kostenloses Online-Discovery starten",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch57-sept27-de.html#apigee-llm-gateway-readiness",
+                "label": "Validierung des Apigee-Gateways vergleichen"
+              }
             }
           ]
         }
