@@ -286,6 +286,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "model-armor-v4-readiness",
+          "title": "Prepare Google Model Armor v4 filter readiness",
+          "intro": "Google plans by 2027-01-15 to make v4 Stable and v3 Legacy in supported regions including southamerica-east1, except asia-northeast3. Templates without a specified filter version or using the Stable alias switch automatically; pinned v3 can sanitize during the 90-day Legacy period, but new or updated templates cannot select Legacy or Retired and retired pins fall back to regional Stable. Latest tracks its assigned version; pins are not permanent. Gemini floor settings default to Stable, and a Gemini call can reference an eligible same-region template that conforms to its floor. Google and Google Cloud MCP floor filter versions cannot be overridden. Floor settings screen text only; advanced regional Sensitive Data Protection (SDP) templates are skipped outside their region (logged only); Google recommends a global SDP template. Filter versioning does not change SDP, malicious URL or antivirus filters. https://docs.cloud.google.com/model-armor/set-filter-version · https://docs.cloud.google.com/model-armor/configure-floor-settings",
+          "resources": [
+            {
+              "name": "Free Model Armor readiness Discovery",
+              "description": "Map fictional regions, versions, aliases, applicable floors and template conformance; compare detection on sanitized data, false positives/negatives, latency and SDP coverage in staged representative cases. No credentials, personal data, live access or changes; no detection or rollback guarantee. Paid implementation scoped separately.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -586,6 +600,20 @@
             {
               "name": "Discovery gratuito de continuidade SUSE Edge",
               "description": "Revise dados sanitizados de clusters de gestão/downstream, conectividade dos locais, SUSE Linux Micro, K3s/RKE2, Rancher, Longhorn, NeuVector, Metal3, assinaturas, registro privado, dependências de rede/ingress e armazenamento. Simule backups independentes e recuperação fictícios, sequência de patches e aceite de transição com janelas de manutenção e responsáveis. Sem credenciais, sistemas ativos, implantação ou atualização; implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "model-armor-v4-readiness",
+          "title": "Prepare a prontidão dos filtros Google Model Armor v4",
+          "intro": "O Google planeja até 2027-01-15 tornar v4 Stable e v3 Legacy nas regiões compatíveis, incluindo southamerica-east1, exceto asia-northeast3. Templates sem versão de filtro especificada ou com alias Stable mudam automaticamente; v3 fixada pode sanitizar durante os 90 dias Legacy, mas templates novos ou alterados não podem selecionar Legacy ou Retired, e versões fixadas aposentadas recorrem à Stable regional. Latest acompanha a versão atribuída; fixar versão não é permanente. O piso Gemini usa Stable por padrão, e a chamada Gemini pode referenciar template elegível na mesma região que respeite o piso. As versões de filtro do piso MCP Google e Google Cloud não podem ser substituídas. Pisos inspecionam só texto; templates regionais avançados de Sensitive Data Protection (SDP) são ignorados fora da região (apenas registro em logs); o Google recomenda template SDP global. Versionar filtros não altera SDP, URLs maliciosas ou antivírus. https://docs.cloud.google.com/model-armor/set-filter-version · https://docs.cloud.google.com/model-armor/configure-floor-settings",
+          "resources": [
+            {
+              "name": "Discovery gratuito de prontidão Model Armor",
+              "description": "Mapeie regiões, versões, aliases, pisos aplicáveis e conformidade de templates fictícios; compare detecção com dados sanitizados, falsos positivos/negativos, latência e cobertura SDP em cenários representativos de homologação. Sem credenciais, dados pessoais, acesso ou alterações reais; sem garantia de detecção ou reversão. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -896,6 +924,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "model-armor-v4-readiness",
+          "title": "Prepare la disponibilidad de filtros Google Model Armor v4",
+          "intro": "Google prevé que v4 pase a Stable y v3 a Legacy hasta 2027-01-15 en las regiones compatibles, incluida southamerica-east1, excepto asia-northeast3. Las plantillas sin versión de filtro especificada o con alias Stable adoptan automáticamente el cambio; v3 fija puede sanear durante 90 días en Legacy, pero las plantillas nuevas o modificadas no pueden seleccionar Legacy ni Retired, y las versiones fijas retiradas recurren a Stable regional. Latest sigue su versión asignada; fijar una versión no es permanente. El nivel mínimo de seguridad de Gemini utiliza Stable por defecto y una llamada Gemini puede indicar una plantilla elegible en la misma región que cumpla ese nivel mínimo. La versión del filtro de nivel mínimo de MCP Google y Google Cloud no admite sustitución. Estos niveles inspeccionan solo texto; las plantillas avanzadas regionales de Sensitive Data Protection (SDP) se omiten fuera de su región (solo se registra en logs); Google recomienda plantilla SDP global. El versionado no modifica SDP, URL maliciosas ni antivirus. https://docs.cloud.google.com/model-armor/set-filter-version · https://docs.cloud.google.com/model-armor/configure-floor-settings",
+          "resources": [
+            {
+              "name": "Discovery gratuito de preparación Model Armor",
+              "description": "Mapee regiones, versiones, alias, niveles mínimos y conformidad de plantillas ficticias; compare detección con datos saneados, falsos positivos/negativos, latencia y cobertura SDP en escenarios de prueba representativos. Sin credenciales, datos personales, acceso ni cambios reales; sin garantías de detección o reversión. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1201,6 +1243,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "model-armor-v4-readiness",
+          "title": "Préparez les filtres Google Model Armor v4",
+          "intro": "Google prévoit d’ici le 2027-01-15 de promouvoir v4 en Stable et v3 en Legacy dans les régions compatibles, dont southamerica-east1, sauf asia-northeast3. Les modèles sans version de filtre précisée ou utilisant l’alias Stable suivent automatiquement le changement ; v3 explicitement fixée peut filtrer pendant les 90 jours Legacy, mais les modèles neufs ou modifiés ne peuvent pas choisir Legacy ou Retired ; les versions fixées retirées basculent vers Stable de la région. Latest suit sa version attribuée ; une version fixée n’est pas permanente. Le socle Gemini utilise Stable par défaut et un appel Gemini peut employer un modèle admissible de même région qui respecte le socle. La version des filtres du socle MCP Google et Google Cloud ne peut pas être remplacée. Les socles analysent seulement le texte ; les modèles avancés régionaux de Sensitive Data Protection (SDP) sont ignorés hors de leur région (uniquement consigné dans les journaux) ; Google recommande un modèle SDP global. Le versionnage ne modifie ni SDP, ni URL malveillantes, ni antivirus. https://docs.cloud.google.com/model-armor/set-filter-version · https://docs.cloud.google.com/model-armor/configure-floor-settings",
+          "resources": [
+            {
+              "name": "Discovery gratuit de préparation Model Armor",
+              "description": "Cartographiez régions, versions, alias, socles et conformité de modèles fictifs ; comparez détection avec données assainies, faux positifs/négatifs, latence et couverture SDP en scénarios de recette représentatifs. Sans identifiants, données personnelles, accès ni changements réels ; aucune garantie de détection ou de retour en arrière. Mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1501,6 +1557,20 @@
             {
               "name": "Kostenlose SUSE Edge Kontinuitäts-Discovery",
               "description": "Prüfen Sie anonymisierte Angaben zu Management-/Downstream-Clustern, Standortkonnektivität, SUSE Linux Micro, K3s/RKE2, Rancher, Longhorn, NeuVector, Metal3, Abonnements, privater Registry sowie Netzwerk-/Ingress- und Speicherabhängigkeiten. Proben Sie fiktive unabhängige Sicherungen und Wiederherstellung, Patch-Reihenfolge und Übergangsabnahme mit Wartungsfenstern und Verantwortlichen. Keine Zugangsdaten, Live-Systeme, Bereitstellung oder Upgrades; kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "model-armor-v4-readiness",
+          "title": "Bereiten Sie die Google Model Armor v4 Filterbereitschaft vor",
+          "intro": "Google plant bis 2027-01-15, v4 als Stable und v3 als Legacy in unterstützten Regionen einschließlich southamerica-east1 einzustufen, ausgenommen asia-northeast3. Vorlagen ohne Filterversionsangabe oder mit Alias Stable folgen der Änderung automatisch; festgelegtes v3 kann während der 90 Tage in Legacy weiter filtern, jedoch dürfen neue oder geänderte Vorlagen weder Legacy noch Retired wählen; eingestellte festgelegte Versionen wechseln auf das regionale Stable. Latest folgt seiner zugewiesenen Version; eine feste Version ist keine dauerhafte Zusage. Die Gemini-Sicherheitsbasis verwendet standardmäßig Stable; ein Gemini-Aufruf kann eine zulässige Vorlage derselben Region nutzen, die der Sicherheitsbasis entspricht. Die Filterversion der MCP-Sicherheitsbasis von Google und Google Cloud ist nicht überschreibbar. Sicherheitsbasen prüfen nur Text; regionale erweiterte Sensitive Data Protection (SDP)-Vorlagen werden außerhalb ihrer Region übersprungen (nur in Logs erfasst); Google empfiehlt eine globale SDP-Vorlage. Die Filterversion ändert weder SDP noch Prüfung bösartiger URLs noch Antivirus. https://docs.cloud.google.com/model-armor/set-filter-version · https://docs.cloud.google.com/model-armor/configure-floor-settings",
+          "resources": [
+            {
+              "name": "Kostenlose Model Armor Readiness-Discovery",
+              "description": "Erfassen Sie fiktive Regionen, Versionen, Aliase, Sicherheitsbasen und Vorlagenkonformität; vergleichen Sie Erkennung mit bereinigten Daten, Fehlalarme/übersehene Ereignisse, Latenz und SDP-Abdeckung in repräsentativen Testfällen. Keine Zugangsdaten, personenbezogenen Daten, Live-Zugriffe oder Änderungen; keine Erkennungs- oder Rollback-Garantie. Kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
