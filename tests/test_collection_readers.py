@@ -27,8 +27,11 @@ class ReaderTests(unittest.TestCase):
     def test_every_language_and_destination(self):
         rows = DATA['collection_index']
         notes = DATA['reading_notes']
-        self.assertEqual(set(notes), {r['id'] for r in rows if not (r.get('guide') or r.get('calculator'))})
-        self.assertEqual(len(notes), 54)
+        # The delay collection is deliberately available as both a reader and a calculator.
+        dual_reader = 'batch67-sept27'
+        self.assertEqual(set(notes), {r['id'] for r in rows if not (r.get('guide') or r.get('calculator'))} | {dual_reader})
+        self.assertEqual(len(notes), 55)
+        self.assertEqual(next(r for r in rows if r['id'] == dual_reader)['calculator'], 'delay')
         for row in rows:
             key = row['id']
             if key not in notes:
@@ -55,7 +58,19 @@ class ReaderTests(unittest.TestCase):
                 for other in CODES:
                     url = f'{BASE}read/{other}/{key}.html'
                     self.assertIn(url, page.links)
-                    self.assertIn(url, (ROOT / row['file']).read_text())
+                    if key != dual_reader:
+                        self.assertIn(url, (ROOT / row['file']).read_text())
+                if key == dual_reader:
+                    suffix = '' if code == 'en' else '-' + code
+                    calculator = row['file'].removesuffix('.html') + suffix + '.html'
+                    self.assertEqual(page.links.count(BASE + calculator + '#v0'), 1)
+                    self.assertIn(f'href="{BASE + calculator}#v0" hreflang="{lang}"', html)
+                    calculator_html = (ROOT / calculator).read_text()
+                    back = f'{BASE}read/{code}/{key}.html#example'
+                    self.assertEqual(Page(calculator_html).links.count(back), 1)
+                    self.assertIn(f'href="{back}" hreflang="{lang}">{DATA["field_calculators"][code]["ui"]["read"]}</a>', calculator_html)
+                    self.assertEqual(html.count('id="example" tabindex="-1"'), 1)
+                    self.assertIn(f'{BASE}collections-{code}.html#{key}', Page(calculator_html).links)
                 for item in row['projects']:
                     dest = item.get(code, item.get('base'))
                     self.assertIn(dest['url'], page.links)

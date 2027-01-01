@@ -17,7 +17,12 @@ class ScenarioPages(unittest.TestCase):
         lab = DATA['scenarios']
         template = Environment().from_string((ROOT / '_layouts/scenario.html').read_text())
         for slug, project in lab['projects'].items():
-            self.assertEqual(len(set(project['links']) - {slug}), 3)
+            expected_links = 4 if slug == 'ai-inventory-forecaster' else 3
+            self.assertEqual(len(project['links']), expected_links)
+            self.assertEqual(len(set(project['links']) - {slug}), expected_links)
+            if slug == 'ai-inventory-forecaster':
+                self.assertEqual(project['links'], ['inventory-forecast-ai', 'ai-pricing-optimizer',
+                                                     'ai-infrastructure-monitor', 'ai-capacity-planner'])
             group, position = DATA['project_map'][slug]['ref']
             routes = DATA['collection_index'][group]['projects'][position]
             model = lab['models'][project['model']]
@@ -44,6 +49,8 @@ class ScenarioPages(unittest.TestCase):
                     self.assertEqual(len(model[code]['labels']), len(model['inputs']))
                     self.assertNotIn('href=""', html)
                     self.assertNotIn('<h2></h2>', html)
+                    if slug == 'ai-inventory-forecaster':
+                        self.assertIn(f'href="/zion-app-network/lab/{code}/inventory-forecast-ai.html#task-example"', html)
                     for related in project['links']:
                         self.assertIn(related, lab['projects'])
                         self.assertIn(f'lab/{code}/{related}.html', html)
