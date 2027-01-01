@@ -6456,6 +6456,40 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertIn('preserve-field-guide-fragments-v2.js?v=equipment-cases-3', source)
 
 
+    def test_q4_governance_vendor_card_opens_the_native_qualification_example(self):
+        q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+        labels = {
+            'en': 'Fictional supplier qualification example',
+            'pt': 'Exemplo fictício de qualificação de fornecedores',
+            'es': 'Ejemplo ficticio de cualificación de proveedores',
+            'fr': 'Exemple fictif de qualification de fournisseurs',
+            'de': 'Fiktives Beispiel zur Lieferantenqualifizierung',
+        }
+        routes = {
+            'en': '/vendor-onboarding-copilot/#onboarding-example',
+            'pt': '/vendor-onboarding-copilot/index-pt-br.html#onboarding-example',
+            'es': '/vendor-onboarding-copilot/index-es.html#onboarding-example',
+            'fr': '/vendor-onboarding-copilot/index-fr.html#onboarding-example',
+            'de': '/vendor-onboarding-copilot/index-de.html#onboarding-example',
+        }
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                href = guides.ORIGIN + routes[locale]
+                source = guides.render(q4, locale, self.models)
+                self.assertEqual(source, (ROOT / guides.local_path(q4, locale)).read_text())
+                section = source.split('id="governance"', 1)[1].split('</section>', 1)[0]
+                cards = section.split('</article>')
+                card = [c for c in cards if '<h3>Vendor Onboarding Copilot</h3>' in c]
+                self.assertEqual(len(card), 1)
+                self.assertEqual(Page(card[0]).find('a'), [{'href': href, 'hreflang': lang}])
+                self.assertIn(f'>{guides.esc(labels[locale])}</a>', card[0])
+                self.assertNotIn('class="language-note"', card[0])
+                self.assertEqual(source.count(f'href="{href}"'), 1)
+                self.assertNotIn('href="https://ziontechgroup.com/vendor-onboarding-copilot/"', section)
+                self.assertEqual(len(Page(section).find('article')), 9)
+
+
     def test_catalog_operational_planning_opens_the_local_supplier_governance_example(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
         q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
@@ -8300,6 +8334,13 @@ class LocalizedGuideTests(unittest.TestCase):
                         if route in expected:
                             expected.remove(route)
                             expected.add(route + locale + '/')
+                if model['id'] == 'q4-showcase':
+                    # The original vendor resource opens its verified localized qualification example.
+                    path = guides.ORIGIN + '/vendor-onboarding-copilot/'
+                    expected.remove(path)
+                    lang = guides.UI[locale]['lang'].lower()
+                    suffix = '' if locale == 'en' else f'index-{lang}.html'
+                    expected.add(path + suffix + '#onboarding-example')
                 if model['id'] == 'reliability-sre':
                     # The same app resource opens the published example in the visitor's language.
                     path = guides.ORIGIN + '/deployment-guardian-ai/'

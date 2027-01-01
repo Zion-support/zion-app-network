@@ -296,9 +296,10 @@
             },
             {
               "name": "Vendor Onboarding Copilot",
-              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/",
+              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/#onboarding-example",
               "description": "Describe required supplier documents, approval stages and access permissions. Verify the proposed process before onboarding a supplier or sharing records.",
-              "language": "en"
+              "language": "en",
+              "linkLabel": "Fictional supplier qualification example"
             },
             {
               "name": "Policy Writer AI",
@@ -669,9 +670,10 @@
             },
             {
               "name": "Vendor Onboarding Copilot",
-              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/",
+              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/index-pt-br.html#onboarding-example",
               "description": "Descreva documentos de fornecedores, etapas de aprovação e permissões de acesso. Verifique o processo proposto antes de cadastrar um fornecedor ou compartilhar registros.",
-              "language": "en"
+              "language": "pt-BR",
+              "linkLabel": "Exemplo fictício de qualificação de fornecedores"
             },
             {
               "name": "Policy Writer AI",
@@ -1042,9 +1044,10 @@
             },
             {
               "name": "Vendor Onboarding Copilot",
-              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/",
+              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/index-es.html#onboarding-example",
               "description": "Describa los documentos de proveedores, las etapas de aprobación y los permisos de acceso. Verifique el proceso antes de incorporar un proveedor o compartir registros.",
-              "language": "en"
+              "language": "es",
+              "linkLabel": "Ejemplo ficticio de cualificación de proveedores"
             },
             {
               "name": "Policy Writer AI",
@@ -1415,9 +1418,10 @@
             },
             {
               "name": "Vendor Onboarding Copilot",
-              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/",
+              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/index-fr.html#onboarding-example",
               "description": "Décrivez les documents fournisseurs, les étapes de validation et les droits d’accès. Vérifiez le processus avant d’intégrer un fournisseur ou de partager des dossiers.",
-              "language": "en"
+              "language": "fr",
+              "linkLabel": "Exemple fictif de qualification de fournisseurs"
             },
             {
               "name": "Policy Writer AI",
@@ -1788,9 +1792,10 @@
             },
             {
               "name": "Vendor Onboarding Copilot",
-              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/",
+              "href": "https://ziontechgroup.com/vendor-onboarding-copilot/index-de.html#onboarding-example",
               "description": "Beschreiben Sie Lieferantenunterlagen, Freigabestufen und Zugriffsrechte. Prüfen Sie den Ablauf, bevor Sie einen Lieferanten aufnehmen oder Unterlagen weitergeben.",
-              "language": "en"
+              "language": "de",
+              "linkLabel": "Fiktives Beispiel zur Lieferantenqualifizierung"
             },
             {
               "name": "Policy Writer AI",
