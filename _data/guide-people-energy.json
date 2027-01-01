@@ -121,6 +121,13 @@
               "href": "/zion-app-network/catalog-navigation.html#operational-planning-en",
               "language": "en",
               "linkLabel": "Return to operational and commercial planning"
+            },
+            {
+              "name": "Compare rates only after confirming equivalent qualification and scope",
+              "description": "Fictional technician review QUAL-07: supplier A indicates USD 100 per visit but has not confirmed the required equipment-model qualification; supplier B indicates USD 140 and has documented the relevant skill. Neither has confirmed comparable scope, travel, all-in costs or availability. Do not compare the rates as equivalent or select a supplier yet. Verify qualification, scope, terms, travel, full costs and availability in writing before making a decision. This is not a quote, supplier commitment or dispatch authorization.",
+              "href": "/zion-app-network/app/network-field-service-showcase.html#field-resources",
+              "language": "en",
+              "linkLabel": "Return to field service resources and technician selection"
             }
           ]
         },
@@ -380,6 +387,13 @@
               "href": "/zion-app-network/catalog-navigation-pt-br.html#operational-planning-pt",
               "language": "pt",
               "linkLabel": "Volte ao planejamento operacional e comercial"
+            },
+            {
+              "name": "Compare as tarifas somente após confirmar qualificação e escopo equivalentes",
+              "description": "Análise fictícia de técnicos QUAL-07: o fornecedor A indica USD 100 por visita, mas ainda não confirmou a qualificação exigida para o modelo do equipamento; o fornecedor B indica USD 140 e documentou a competência relevante. Nenhum confirmou escopo, deslocamento, custos integrais ou disponibilidade comparáveis. Não compare as tarifas como equivalentes nem selecione um fornecedor ainda. Confirme por escrito qualificação, escopo, condições, deslocamento, custos integrais e disponibilidade antes de decidir. Isto não é cotação, compromisso com fornecedor nem autorização de deslocamento.",
+              "href": "/zion-app-network/app/network-field-service-showcase-pt-br.html#field-resources",
+              "language": "pt",
+              "linkLabel": "Volte aos recursos de campo e à escolha do técnico"
             }
           ]
         },
@@ -639,6 +653,13 @@
               "href": "/zion-app-network/catalog-navigation-es.html#operational-planning-es",
               "language": "es",
               "linkLabel": "Vuelva a la planificación operativa y comercial"
+            },
+            {
+              "name": "Compare las tarifas solo después de confirmar cualificación y alcance equivalentes",
+              "description": "Revisión ficticia de técnicos QUAL-07: el proveedor A indica USD 100 por visita, pero aún no ha confirmado la cualificación exigida para el modelo de equipo; el proveedor B indica USD 140 y ha documentado la competencia pertinente. Ninguno ha confirmado un alcance, desplazamiento, costes totales o disponibilidad comparables. No compare las tarifas como equivalentes ni seleccione aún a un proveedor. Confirme por escrito la cualificación, el alcance, las condiciones, el desplazamiento, los costes totales y la disponibilidad antes de decidir. Esto no es un presupuesto, compromiso con un proveedor ni autorización de desplazamiento.",
+              "href": "/zion-app-network/app/network-field-service-showcase-es.html#field-resources",
+              "language": "es",
+              "linkLabel": "Vuelva a los recursos de campo y a la selección del técnico"
             }
           ]
         },
@@ -898,6 +919,13 @@
               "href": "/zion-app-network/catalog-navigation-fr.html#operational-planning-fr",
               "language": "fr",
               "linkLabel": "Revenir à la planification opérationnelle et commerciale"
+            },
+            {
+              "name": "Comparez les tarifs seulement après avoir confirmé des compétences et un périmètre équivalents",
+              "description": "Examen fictif de techniciens QUAL-07 : le fournisseur A indique 100 USD par visite mais n’a pas confirmé la qualification requise pour le modèle de matériel ; le fournisseur B indique 140 USD et a documenté la compétence pertinente. Aucun n’a confirmé un périmètre, des déplacements, des coûts complets ou une disponibilité comparables. Ne comparez pas les tarifs comme équivalents et ne sélectionnez pas encore de fournisseur. Confirmez par écrit la qualification, le périmètre, les conditions, les déplacements, les coûts complets et la disponibilité avant de décider. Ceci n’est ni un devis, ni un engagement fournisseur, ni une autorisation de déplacement.",
+              "href": "/zion-app-network/app/network-field-service-showcase-fr.html#field-resources",
+              "language": "fr",
+              "linkLabel": "Revenir aux ressources terrain et au choix du technicien"
             }
           ]
         },
@@ -1157,6 +1185,13 @@
               "href": "/zion-app-network/catalog-navigation-de.html#operational-planning-de",
               "language": "de",
               "linkLabel": "Zur operativen und kaufmännischen Planung zurückkehren"
+            },
+            {
+              "name": "Tarife erst nach bestätigter gleichwertiger Qualifikation und Leistung vergleichen",
+              "description": "Fiktive Technikerprüfung QUAL-07: Anbieter A nennt 100 USD pro Besuch, hat aber die erforderliche Qualifikation für das Gerätemodell noch nicht bestätigt; Anbieter B nennt 140 USD und hat die relevante Kompetenz dokumentiert. Keiner hat vergleichbaren Leistungsumfang, Anfahrt, Gesamtkosten oder Verfügbarkeit bestätigt. Vergleichen Sie die Tarife noch nicht als gleichwertig und wählen Sie noch keinen Anbieter. Bestätigen Sie Qualifikation, Umfang, Konditionen, Anfahrt, Gesamtkosten und Verfügbarkeit schriftlich vor einer Entscheidung. Dies ist weder Angebot noch Lieferantenverpflichtung oder Einsatzfreigabe.",
+              "href": "/zion-app-network/app/network-field-service-showcase-de.html#field-resources",
+              "language": "de",
+              "linkLabel": "Zu Außendienstressourcen und Fachkraftauswahl zurückkehren"
             }
           ]
         },
