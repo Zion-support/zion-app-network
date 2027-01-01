@@ -358,6 +358,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "cloud-sql-mysql-80-extended-support-readiness",
+          "title": "Prepare Cloud SQL MySQL 8.0 extended support readiness",
+          "intro": "Google lists 2027-01-01 as the start of extended support for Cloud SQL MySQL 8.0 and 2029-07-01 as its deprecation date. This is not immediate shutdown; Google's deprecation policy automatically upgrades instances on deprecated versions to the then-default major and minor version. Extended support adds region-dependent charges for running time: dedicated cores per vCPU, shared cores per instance, read replicas at standalone rates, HA at regional-instance rates, and no committed use discounts (CUDs) on extended support. Verify the available upgrade target, disk capacity and application compatibility. An in-place upgrade makes the instance unavailable and cannot be cancelled once started. Upgrade separate read replicas first; they cannot be downgraded. If including all replicas via CLI/API (not Console or Terraform), the primary upgrades first and replicas are recreated from its post-upgrade backup. External replicas cannot be upgraded in place. Recovery to the prior version requires restoring the pre-upgrade backup to a new recovery instance and reconnecting applications and replicas. Blue-green major upgrades support 8.0 to 8.4, excluding 8.0.18; legacy HA is unsupported. A read pool on an earlier version blocks switchover: plan replacement or approved conversion to a replica, upgrade and conversion back. All replicas must match or exceed green's version, cascading children first; green is not an unplanned failover target. No guaranteed outage duration or rollback. https://docs.cloud.google.com/sql/docs/mysql/db-versions · https://cloud.google.com/sql/pricing · https://docs.cloud.google.com/sql/docs/mysql/upgrade-major-db-version-inplace · https://docs.cloud.google.com/sql/docs/mysql/about-blue-green-deployments",
+          "resources": [
+            {
+              "name": "Free Cloud SQL MySQL continuity Discovery",
+              "description": "Review fictional version, region, vCPU or shared instance type, HA, replica/read pool topology, maintenance windows, budget, backup retention and app dependencies. Rehearse sanitized prechecks, recovery to a separate instance, compatibility, replica health and traffic acceptance. No credentials, real data, access or changes; paid implementation scoped separately.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -672,6 +686,20 @@
             {
               "name": "Discovery gratuito de continuidade Splunk UBA",
               "description": "Revise dados sanitizados de edição/versão, categorias de fontes, normalização, modelos de detecção, dependências de alertas e casos, interfaces SOAR, retenção e acesso. Simule detecção paralela fictícia, falsos positivos/negativos, aceite e contingência antes de desativar dependências legadas. Sem credenciais, dados pessoais, acesso ou alterações reais; sem garantia de detecção, disponibilidade ou reversão. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "cloud-sql-mysql-80-extended-support-readiness",
+          "title": "Prepare a prontidão do suporte estendido Cloud SQL MySQL 8.0",
+          "intro": "O Google indica 2027-01-01 como início do suporte estendido do Cloud SQL MySQL 8.0 e 2029-07-01 como data de descontinuação da versão. Não é desligamento imediato; a política de descontinuação do Google atualiza automaticamente instâncias em versões descontinuadas para a versão principal e secundária padrão da época. O suporte estendido acrescenta cobranças por tempo em execução conforme região: núcleos dedicados por vCPU, compartilhados por instância, réplicas de leitura com tarifa de instância isolada, HA com tarifa regional, sem descontos por compromisso (CUDs) no suporte estendido. Verifique a versão de destino disponível, capacidade em disco e compatibilidade da aplicação. Atualização in-place deixa a instância indisponível e não pode ser cancelada após início. Atualize réplicas de leitura separadas primeiro; não podem regredir de versão. Ao incluir todas as réplicas via CLI/API (não Console nem Terraform), a principal é atualizada primeiro e as réplicas são recriadas do backup posterior. Réplicas externas não podem ser atualizadas in-place. Recuperar a versão anterior exige restaurar o backup anterior em nova instância de recuperação e reconectar aplicativos e réplicas. Blue-green aceita atualização principal 8.0 para 8.4, exceto 8.0.18; HA legado não é compatível. Read pool em versão anterior bloqueia o switchover: planeje substituição ou conversão autorizada em réplica, atualização e conversão de volta. Todas as réplicas devem igualar ou superar a versão green, descendentes em cascata primeiro; green não é destino de failover não planejado. Sem garantia de duração de indisponibilidade ou reversão. https://docs.cloud.google.com/sql/docs/mysql/db-versions · https://cloud.google.com/sql/pricing · https://docs.cloud.google.com/sql/docs/mysql/upgrade-major-db-version-inplace · https://docs.cloud.google.com/sql/docs/mysql/about-blue-green-deployments",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Cloud SQL MySQL",
+              "description": "Revise versão, região, vCPU ou tipo compartilhado, HA, topologia de réplicas/read pool, janelas de manutenção, orçamento, retenção de backup e dependências fictícias. Simule pré-validação sanitizada, recuperação em instância separada, compatibilidade, saúde das réplicas e aceite de tráfego. Sem credenciais, dados reais, acesso ou alterações; implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -996,6 +1024,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "cloud-sql-mysql-80-extended-support-readiness",
+          "title": "Prepare la continuidad del soporte ampliado Cloud SQL MySQL 8.0",
+          "intro": "Google indica 2027-01-01 como inicio del soporte ampliado de Cloud SQL MySQL 8.0 y 2029-07-01 como fecha de retirada de esta versión. No es un apagado inmediato; la política de retirada de Google actualiza automáticamente las instancias con versiones retiradas a las versiones principal y secundaria predeterminadas de ese momento. El soporte ampliado añade cargos por tiempo de ejecución según región: núcleos dedicados por vCPU, compartidos por instancia, réplicas de lectura a tarifa de instancia autónoma, HA a tarifa regional, sin descuentos por compromiso (CUDs) para el soporte ampliado. Verifique destino disponible, capacidad de disco y compatibilidad. La actualización in-place deja la instancia inaccesible y no se puede cancelar una vez iniciada. Actualice primero las réplicas de lectura separadas; no se puede regresar su versión. Al incluir todas las réplicas mediante CLI/API (no Console ni Terraform), primero se actualiza la principal y se recrean las réplicas desde la copia posterior. Las réplicas externas no admiten actualización in-place. Recuperar la versión anterior requiere restaurar la copia previa en una instancia nueva y reconectar aplicaciones y réplicas. Blue-green admite actualización principal 8.0 a 8.4, excepto 8.0.18; HA heredada no compatible. Un read pool en versión anterior bloquea el switchover: planifique sustitución o conversión autorizada a réplica, actualización y conversión inversa. Todas las réplicas deben igualar o superar la versión green, primero las descendientes en cascada; green no es destino de failover imprevisto. Sin garantías de duración de indisponibilidad o reversión. https://docs.cloud.google.com/sql/docs/mysql/db-versions · https://cloud.google.com/sql/pricing · https://docs.cloud.google.com/sql/docs/mysql/upgrade-major-db-version-inplace · https://docs.cloud.google.com/sql/docs/mysql/about-blue-green-deployments",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad Cloud SQL MySQL",
+              "description": "Revise versión, región, vCPU o tipo compartido, HA, topología de réplicas/read pool, mantenimiento, presupuesto, retención de copias y dependencias ficticias. Ensaye precomprobaciones saneadas, recuperación en instancia separada, compatibilidad, salud de réplicas y aceptación de tráfico. Sin credenciales, datos reales, acceso ni cambios; implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ]
     },
@@ -1315,6 +1357,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "cloud-sql-mysql-80-extended-support-readiness",
+          "title": "Préparez la continuité du support étendu Cloud SQL MySQL 8.0",
+          "intro": "Google indique le 2027-01-01 comme début du support étendu de Cloud SQL MySQL 8.0 et le 2029-07-01 comme date de retrait de cette version. Ce n’est pas un arrêt immédiat ; la politique de retrait de Google met automatiquement à niveau les instances concernées vers les versions majeure et mineure par défaut du moment. Le support étendu ajoute des frais régionaux selon le temps d’exécution : cœurs dédiés par vCPU, partagés par instance, réplicas de lecture au tarif autonome, HA au tarif régional, sans remise d’engagement (CUDs) pour le support étendu. Vérifiez cible disponible, espace disque et compatibilité. La mise à niveau in-place rend l’instance indisponible et ne peut être annulée après son lancement. Mettez à niveau d’abord les réplicas de lecture séparés ; leur version ne peut pas être rétrogradée. Si tous les réplicas sont inclus via CLI/API (pas Console ni Terraform), le principal est mis à niveau en premier et les réplicas sont recréés à partir de sa sauvegarde ultérieure. Les réplicas externes ne peuvent être mis à niveau in-place. Pour retrouver l’ancienne version, restaurez la sauvegarde préalable sur une nouvelle instance de récupération et reconnectez applications et réplicas. Blue-green prend en charge 8.0 vers 8.4, sauf 8.0.18 ; HA héritée non prise en charge. Un read pool de version antérieure bloque le switchover : planifiez remplacement ou conversion autorisée en réplica, mise à niveau et conversion inverse. Tous les réplicas doivent atteindre ou dépasser la version green, descendants en cascade d’abord ; green n’est pas une cible de failover imprévu. Sans garantie de durée d’indisponibilité ni de retour. https://docs.cloud.google.com/sql/docs/mysql/db-versions · https://cloud.google.com/sql/pricing · https://docs.cloud.google.com/sql/docs/mysql/upgrade-major-db-version-inplace · https://docs.cloud.google.com/sql/docs/mysql/about-blue-green-deployments",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Cloud SQL MySQL",
+              "description": "Examinez versions, régions, vCPU ou type partagé, HA, topologie réplicas/read pool, maintenance, budget, rétention des sauvegardes et dépendances fictives. Simulez précontrôles assainis, récupération sur instance distincte, compatibilité, santé des réplicas et acceptation du trafic. Sans identifiants, données réelles, accès ni changements ; mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1629,6 +1685,20 @@
             {
               "name": "Kostenlose Splunk UBA Kontinuitäts-Discovery",
               "description": "Prüfen Sie anonymisierte Angaben zu Edition/Version, Datenquellenkategorien, Normalisierung, Erkennungsmodellen, Alarm- und Fallabhängigkeiten, SOAR-Schnittstellen, Aufbewahrung und Zugriff. Proben Sie fiktive parallele Erkennung, Fehlalarme/übersehene Ereignisse, Abnahme und Notfallplan vor Stilllegung alter Abhängigkeiten. Keine Zugangsdaten, personenbezogenen Daten, Live-Zugriffe oder Änderungen; keine Erkennungs-, Verfügbarkeits- oder Rollback-Garantie. Kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "cloud-sql-mysql-80-extended-support-readiness",
+          "title": "Bereiten Sie die erweiterte Support-Kontinuität für Cloud SQL MySQL 8.0 vor",
+          "intro": "Google nennt 2027-01-01 als Beginn des erweiterten Supports für Cloud SQL MySQL 8.0 und 2029-07-01 als Datum der Einstellung dieser Version. Dies ist keine sofortige Abschaltung; Googles Einstellungspolitik aktualisiert Instanzen mit eingestellten Versionen automatisch auf die dann standardmäßige Haupt- und Nebenversion. Erweiterter Support kostet regional abhängig von der Laufzeit zusätzlich: dedizierte Kerne pro vCPU, geteilte Kerne pro Instanz, Lesereplikate zum Einzelinstanzpreis, HA zum Regionaltarif, keine Rabatte für zugesicherte Nutzung (CUDs) für erweiterten Support. Prüfen Sie verfügbares Ziel, Speicherplatz und Kompatibilität. Ein in-place Upgrade macht die Instanz nicht verfügbar und kann nach Beginn nicht abgebrochen werden. Aktualisieren Sie separate Lesereplikate zuerst; ein Downgrade ist nicht möglich. Bei Einschluss aller Replikate per CLI/API (nicht Console oder Terraform) wird zuerst die Primärinstanz aktualisiert; Replikate werden aus ihrer Sicherung nach dem Upgrade neu erstellt. Externe Replikate lassen sich nicht in-place aktualisieren. Die Wiederherstellung der alten Version erfordert eine neue Wiederherstellungsinstanz aus dem vorherigen Backup und erneutes Verbinden von Anwendungen und Replikaten. Blue-green unterstützt 8.0 auf 8.4 außer 8.0.18; älteres HA wird nicht unterstützt. Ein read pool mit älterer Version blockiert den switchover: planen Sie Ersatz oder genehmigte Umwandlung in ein Replikat, Upgrade und Rückumwandlung. Alle Replikate müssen mindestens die green-Version erreichen, kaskadierte Nachfolger zuerst; green ist kein ungeplantes failover-Ziel. Keine Garantie für Ausfallzeit oder Rollback. https://docs.cloud.google.com/sql/docs/mysql/db-versions · https://cloud.google.com/sql/pricing · https://docs.cloud.google.com/sql/docs/mysql/upgrade-major-db-version-inplace · https://docs.cloud.google.com/sql/docs/mysql/about-blue-green-deployments",
+          "resources": [
+            {
+              "name": "Kostenlose Cloud SQL MySQL Kontinuitäts-Discovery",
+              "description": "Prüfen Sie fiktive Version, Region, vCPU oder geteilten Instanztyp, HA, Replikat/read pool Topologie, Wartungsfenster, Budget, Backup-Aufbewahrung und Abhängigkeiten. Proben Sie bereinigte Vorprüfungen, Wiederherstellung auf getrennter Instanz, Kompatibilität, Replikatstatus und Verkehrsabnahme. Keine Zugangsdaten, realen Daten, Live-Zugriffe oder Änderungen; kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
