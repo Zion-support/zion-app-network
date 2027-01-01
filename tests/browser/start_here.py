@@ -3987,6 +3987,69 @@ class StartHereBrowserTests(unittest.TestCase):
         fallback.press("Enter")
         expect(no_script).to_have_url(base + urls["en"])
 
+    def test_equipment_and_confirmed_supplier_quotes_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        hub = "supplier-coverage.html"
+        page.route(root + hub, lambda route: route.fulfill(
+            path=ROOT / hub, content_type="text/html; charset=utf-8"))
+        asset = "assets/preserve-field-guide-fragments-v2.js"
+        page.route(root + asset + "?v=equipment-cases-3", lambda route: route.fulfill(
+            path=ROOT / asset, content_type="text/javascript"))
+        for locale, (suffix, _) in LOCALES.items():
+            code = locale[:2]
+            equipment = f"equipment-lifecycle-decision-guide-2026{suffix}.html"
+            page.route(root + equipment, lambda route, *, path=equipment: route.fulfill(
+                path=ROOT / path, content_type="text/html; charset=utf-8"))
+            fragment = "#equipment-offer-comparison"
+            supplier = f"#confirmed-quote-{code}"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + equipment + fragment).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    panel = page.locator(fragment)
+                    expect(panel).to_be_focused()
+                    expect(panel.get_by_role("heading")).to_be_in_viewport()
+                    expect(panel).to_contain_text("PUR-09")
+                    expect(panel.locator("form, input, script")).to_have_count(0)
+                    links = panel.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    expect(links.nth(0)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"catalog-navigation{suffix}.html#operational-planning-{code}")
+                    expect(links.nth(1)).to_have_attribute("href", GUIDE_ROOT + hub + supplier)
+                    for link in (links.nth(0), links.nth(1)):
+                        expect(link).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + hub + supplier)
+                    confirmed = page.locator(f'section#{code}[lang="{locale}"] {supplier}')
+                    expect(confirmed).to_be_focused()
+                    expect(confirmed.get_by_role("heading")).to_be_in_viewport()
+                    expect(confirmed).to_contain_text("868")
+                    expect(confirmed.locator("form, input, script")).to_have_count(0)
+                    returns = confirmed.get_by_role("link")
+                    expect(returns).to_have_count(3)
+                    expected = (
+                        GUIDE_ROOT + f"field-visit-handoff-2026{suffix}.html#scope-change-message",
+                        GUIDE_ROOT + f"field-quote-readiness-2026{suffix}.html#quote-landed-cost-example",
+                        GUIDE_ROOT + equipment + fragment,
+                    )
+                    for index, href in enumerate(expected):
+                        link = returns.nth(index)
+                        expect(link).to_have_attribute("href", href)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + equipment + fragment)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(panel).to_be_focused()
+                    expect(panel.get_by_role("heading")).to_be_in_viewport()
+                    expect(panel).to_contain_text("PUR-09")
+
     def test_reader_returns_to_the_same_collection_topic_at_both_viewports(self):
         import json
         from liquid import Environment
@@ -8867,7 +8930,10 @@ class StartHereBrowserTests(unittest.TestCase):
                     expected = page.locator(f'section#{short}[lang="{locale}"] {target}')
                     expect(expected).to_be_focused()
                     expect(expected.get_by_role("heading")).to_be_in_viewport()
-                    expect(expected.get_by_role("link")).to_have_count(2)
+                    expect(expected.get_by_role("link")).to_have_count(3)
+                    expect(expected.get_by_role("link").nth(2)).to_have_attribute(
+                        "href", GUIDE_ROOT + f"equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-offer-comparison")
+                    expect(expected.get_by_role("link").nth(2)).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Tab")
                     scope_return = expected.locator("[data-confirmed-quote-return]")
                     expect(scope_return).to_be_focused()
