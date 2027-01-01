@@ -456,6 +456,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "dynatrace-account-api-continuity-readiness",
+          "title": "Review Dynatrace Account Management API continuity",
+          "intro": "Dynatrace SaaS 1.341 announced that specific Account Management endpoints deprecated on 2026-06-15 will sunset on 2027-01-11. For environment cost and usage, migrate GET requests under /sub/v2/accounts/.../subscriptions/.../environments/ to /sub/v3 with the same cost or usage suffix. The notification endpoint changes from POST /v1/accounts/AccountUuid/notifications to GET /v2/accounts/{accountUuid}/notifications; verify the request method and response contract. The two POST /iam/v1/repo/{levelType}/{levelId}/policies/validation routes (with and without /{policyUuid}) are unavailable globally; validation moves into policy creation and update, which are writes, not a read-only substitute. For GET, POST, PUT and DELETE /iam/v1/accounts/{accountUuid}/{groupUuid}/permissions, plan migration from role-based permissions to IAM policies. This is not retirement of all Dynatrace APIs or the entire service. https://docs.dynatrace.com/latest/news/saas/sprint-341",
+          "resources": [
+            {
+              "name": "Free Dynatrace API continuity Discovery",
+              "description": "Review a fictional integration inventory, dependencies, request methods, response schemas, minimum access, cost/usage and notification contract tests, and approved staging criteria for policy changes and rollback. No tenant IDs, credentials, tokens, live requests, policy writes or guarantee of migration equivalence; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -868,6 +882,20 @@
             {
               "name": "Discovery gratuito de continuidade de assinatura Apple",
               "description": "Avalie inventário fictício de emissores de certificados finais, tipos Application e Installer separados, pipelines de publicação, distribuição de pacotes, evidências de carimbo de tempo e notarização, responsável por renovação e testes controlados de homologação. Não coletar chaves privadas, credenciais, identidades de assinatura ou pacotes reais. Sem emissão, revogação, assinatura, notarização ou publicação; implantação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
+        },
+        {
+          "id": "dynatrace-account-api-continuity-readiness",
+          "title": "Revise a continuidade das APIs de gerenciamento de contas Dynatrace",
+          "intro": "O Dynatrace SaaS 1.341 anunciou que endpoints específicos de Account Management descontinuados em 2026-06-15 serão retirados em 2027-01-11. Para custo e uso de ambientes, migre solicitações GET em /sub/v2/accounts/.../subscriptions/.../environments/ para /sub/v3 com o mesmo sufixo cost ou usage. O endpoint de notificações muda de POST /v1/accounts/AccountUuid/notifications para GET /v2/accounts/{accountUuid}/notifications; valide método e contrato de resposta. As duas rotas POST /iam/v1/repo/{levelType}/{levelId}/policies/validation (com e sem /{policyUuid}) estão indisponíveis no nível global; a validação passa para criação e atualização de políticas, que são gravações, não uma alternativa somente leitura. Para GET, POST, PUT e DELETE /iam/v1/accounts/{accountUuid}/{groupUuid}/permissions, planeje migrar permissões baseadas em papéis para políticas IAM. Não é descontinuação de todas as APIs ou de todo o serviço Dynatrace. https://docs.dynatrace.com/latest/news/saas/sprint-341",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade das APIs Dynatrace",
+              "description": "Avalie inventário fictício de integrações, dependências, métodos de requisição, esquemas de resposta, acesso mínimo, testes contratuais de custo/uso e notificações e critérios aprovados de homologação para alterações de políticas e reversão. Sem IDs de ambientes, credenciais, tokens, chamadas reais, gravações de políticas ou garantia de equivalência; implantação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery gratuito online"
@@ -1290,6 +1318,20 @@
               "linkLabel": "Iniciar Discovery gratuito online"
             }
           ]
+        },
+        {
+          "id": "dynatrace-account-api-continuity-readiness",
+          "title": "Revise la continuidad de las API de gestión de cuentas Dynatrace",
+          "intro": "Dynatrace SaaS 1.341 anunció que los endpoints específicos de Account Management obsoletos desde el 2026-06-15 se retirarán el 2027-01-11. Para coste y uso de entornos, migre las solicitudes GET de /sub/v2/accounts/.../subscriptions/.../environments/ a /sub/v3 con el mismo sufijo cost o usage. El endpoint de notificaciones cambia de POST /v1/accounts/AccountUuid/notifications a GET /v2/accounts/{accountUuid}/notifications; valide el método y el contrato de respuesta. Las dos rutas POST /iam/v1/repo/{levelType}/{levelId}/policies/validation (con y sin /{policyUuid}) no están disponibles en el ámbito global; la validación pasa a la creación y actualización de políticas, operaciones de escritura y no un sustituto de solo lectura. Para GET, POST, PUT y DELETE /iam/v1/accounts/{accountUuid}/{groupUuid}/permissions, planifique migrar los permisos basados en roles a políticas IAM. No se retiran todas las API ni todo el servicio Dynatrace. https://docs.dynatrace.com/latest/news/saas/sprint-341",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad de API Dynatrace",
+              "description": "Revise un inventario ficticio de integraciones, dependencias, métodos de solicitud, esquemas de respuesta, acceso mínimo, pruebas de contrato de coste/uso y notificaciones y criterios aprobados de preproducción para cambios de políticas y reversión. Sin identificadores de entornos, credenciales, tokens, solicitudes reales, escritura de políticas ni garantía de equivalencia; implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
         }
       ]
     },
@@ -1707,6 +1749,20 @@
               "linkLabel": "Démarrer Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "dynatrace-account-api-continuity-readiness",
+          "title": "Vérifiez la continuité des API de gestion des comptes Dynatrace",
+          "intro": "Dynatrace SaaS 1.341 a annoncé le retrait le 2027-01-11 de points de terminaison Account Management précis, dépréciés depuis le 2026-06-15. Pour le coût et l’utilisation des environnements, migrez les requêtes GET de /sub/v2/accounts/.../subscriptions/.../environments/ vers /sub/v3 avec le même suffixe cost ou usage. Le point de terminaison des notifications passe de POST /v1/accounts/AccountUuid/notifications à GET /v2/accounts/{accountUuid}/notifications ; vérifiez la méthode et le contrat de réponse. Les deux routes POST /iam/v1/repo/{levelType}/{levelId}/policies/validation (avec et sans /{policyUuid}) sont indisponibles au niveau global ; la validation est intégrée à la création et mise à jour des politiques, opérations d’écriture et non substitut en lecture seule. Pour GET, POST, PUT et DELETE /iam/v1/accounts/{accountUuid}/{groupUuid}/permissions, planifiez la migration des permissions basées sur les rôles vers les politiques IAM. Il ne s’agit pas du retrait de toutes les API ni de tout le service Dynatrace. https://docs.dynatrace.com/latest/news/saas/sprint-341",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité des API Dynatrace",
+              "description": "Examinez un inventaire fictif des intégrations, dépendances, méthodes de requête, schémas de réponse, accès minimal, tests de contrat de coût/utilisation et notifications et critères approuvés de préproduction pour les changements de politiques et le retour arrière. Aucun identifiant d’environnement, identifiant de connexion, jeton, appel réel, écriture de politique ni garantie d’équivalence ; mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -2119,6 +2175,20 @@
             {
               "name": "Kostenlose Discovery zur Kontinuität der Apple-Signierung",
               "description": "Fiktives Inventar der Endzertifikatsaussteller, getrennte Typen Application und Installer, Release-Pipelines, Paketverteilung, Zeitstempel- und Notarisierungsnachweise, Erneuerungsverantwortung sowie kontrollierte Vorproduktionstests prüfen. Keine privaten Schlüssel, Zugangsdaten, Signieridentitäten oder echten Pakete erfassen. Keine Ausstellung, Sperrung, Signierung, Notarisierung oder Veröffentlichung; kostenpflichtige Umsetzung separat vereinbaren.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "dynatrace-account-api-continuity-readiness",
+          "title": "Kontinuität der Dynatrace Account Management-APIs prüfen",
+          "intro": "Dynatrace SaaS 1.341 kündigte an, dass bestimmte seit 2026-06-15 veraltete Account Management-Endpunkte am 2027-01-11 eingestellt werden. Für Umgebungskosten und -nutzung GET-Anfragen unter /sub/v2/accounts/.../subscriptions/.../environments/ auf /sub/v3 mit demselben Suffix cost oder usage umstellen. Der Benachrichtigungsendpunkt wechselt von POST /v1/accounts/AccountUuid/notifications zu GET /v2/accounts/{accountUuid}/notifications; Methode und Antwortvertrag prüfen. Die beiden POST-Routen /iam/v1/repo/{levelType}/{levelId}/policies/validation (mit und ohne /{policyUuid}) sind global nicht verfügbar; Validierung erfolgt nun beim Erstellen und Aktualisieren von Richtlinien, also Schreibvorgängen und keinem reinen Leseersatz. Für GET, POST, PUT und DELETE /iam/v1/accounts/{accountUuid}/{groupUuid}/permissions die Umstellung rollenbasierter Berechtigungen auf IAM-Richtlinien planen. Dies ist keine Einstellung aller Dynatrace-APIs oder des gesamten Dienstes. https://docs.dynatrace.com/latest/news/saas/sprint-341",
+          "resources": [
+            {
+              "name": "Kostenlose Discovery zur Kontinuität der Dynatrace-APIs",
+              "description": "Fiktives Integrationsinventar, Abhängigkeiten, Anfragemethoden, Antwortschemas, minimale Zugriffsrechte, Vertragstests für Kosten/Nutzung und Benachrichtigungen sowie freigegebene Vorproduktionskriterien für Richtlinienänderungen und Rücksetzung prüfen. Keine Umgebungs-IDs, Zugangsdaten, Tokens, Live-Anfragen, Richtlinienschreibvorgänge oder Gleichwertigkeitsgarantie; kostenpflichtige Umsetzung separat vereinbaren.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
