@@ -2686,6 +2686,20 @@ class LocalizedGuideTests(unittest.TestCase):
                                  [('-1', 'shift-qualification-example-title')])
                 self.assertEqual(sum(a.get('id') == 'shift-qualification-example-title'
                                      for a in target.find('h3')), 1)
+                people = next(g for g in self.models if g['id'] == 'people-energy')
+                return_href = guides.route(model, locale) + '#field-resources'
+                for text in (guides.render(people, locale, self.models),
+                             (ROOT / route).read_text(encoding='utf-8')):
+                    planning = text.split('id="people-planning"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a for a in Page(planning).find('a') if a['href'] == return_href],
+                                     [{'href': return_href, 'hreflang': lang}])
+                    self.assertEqual(planning.count('QUAL-07'), 1)
+                    self.assertEqual(len(Page(planning).find('article')), 7)
+                    self.assertEqual(planning.count('WL-06'), 1)
+                field_page = Page((ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8'))
+                self.assertEqual(field_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in field_page.find('section')
+                                  if s.get('id') == 'field-resources'], ['-1'])
         self.assertEqual(len(labels), len(suffixes))
 
     def test_field_onsite_testing_links_to_the_local_scanner_incident_handoff(self):
@@ -6566,7 +6580,7 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual([a for a in Page(planning).find('a') if a['href'] == return_href],
                                      [{'href': return_href, 'hreflang': lang}])
                     self.assertEqual(planning.count('WL-06'), 1)
-                    self.assertEqual(len(Page(planning).find('article')), 6)
+                    self.assertEqual(len(Page(planning).find('article')), 7)
                 catalog_page = Page((ROOT / guides.local_path(catalog, locale)).read_text(encoding='utf-8'))
                 self.assertEqual(catalog_page.find('html')[0]['lang'], lang)
                 self.assertEqual([s.get('tabindex') for s in catalog_page.find('section')
