@@ -414,6 +414,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "snowflake-data-quality-privilege-readiness",
+          "title": "Review Snowflake data quality privilege readiness",
+          "intro": "Snowflake unbundled behavior changes BCR-2471 and BCR-2472 completed rollout with 10.44 on 2026-12-09; bundle toggles do not control them. BCR-2471 grants EXECUTE DATA METRIC FUNCTION to the SNOWFLAKE.PUBLIC application role, inherited through the account-level PUBLIC role by account roles. This differs from a direct grant to account PUBLIC and is not listed by inspecting that account role alone. Database roles and native apps do not inherit this grant. An inheriting account role with any table privilege can set DATA_METRIC_SCHEDULE; USAGE on the data metric function and OWNERSHIP or SELECT with EXECUTE AS ROLE on its table remain unchanged. DISABLE_EXECUTE_DATA_METRIC_FUNCTION_GRANT_TO_PUBLIC prevents automatic grants only before setup or upgrade creates the grant; it does not remove existing grants. Before any authorized revocation through the dedicated application-role procedure, preserve direct grants needed for scheduled functions. BCR-2472 makes database or schema OWNERSHIP sufficient for MANAGE DATA QUALITY in the owned scope; explicit grants at schema, database or account remain distinct. The owner has no separate grant and no opt-out to the former account-only check. GRANT ALL on database/schema excludes this privilege, account-level GRANT ALL includes it; removing an explicit grant does not remove ownership-implied authorization. Creating a database with monitoring settings still requires CREATE DATABASE and USAGE on configured notification integrations. This does not imply unauthorized access or an incident. https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2471 · https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2472",
+          "resources": [
+            {
+              "name": "Free Snowflake data quality readiness Discovery",
+              "description": "Review a fictional effective-role matrix, application role versus account role, object ownership, scheduled data metric function continuity, notification integrations and metered usage costs. Establish least-privilege acceptance criteria and authorized change controls before any remediation. No live queries, real datasets, credentials, grants, account access or changes; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -784,6 +798,20 @@
             {
               "name": "Discovery gratuito de prontidão Databricks",
               "description": "Inventarie esquemas sanitizados de jobs, dependências de APIs com escopo, destinos e custos de traces e lógica de filtros ANSI. Simule validação fictícia de JSONL content, casos vazio/nulo, autorização de privilégio mínimo e evidência de uso; compare saídas, retenção, responsáveis e contingência antes de mudanças. Sem credenciais, dados pessoais, acesso real ao tenant ou garantia de preço/disponibilidade. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
+        },
+        {
+          "id": "snowflake-data-quality-privilege-readiness",
+          "title": "Revise os privilégios de qualidade de dados do Snowflake",
+          "intro": "As mudanças avulsas de comportamento BCR-2471 e BCR-2472 do Snowflake concluíram a implantação na versão 10.44 em 2026-12-09; os controles de pacotes de mudanças não se aplicam. A BCR-2471 concede EXECUTE DATA METRIC FUNCTION à application role SNOWFLAKE.PUBLIC, herdada pelas roles de conta via PUBLIC da conta. É diferente de uma concessão direta à PUBLIC da conta e não aparece ao inspecionar apenas essa role. Roles de banco de dados e aplicativos nativos não herdam essa concessão. Uma role de conta que a herda e possui qualquer privilégio na tabela pode definir DATA_METRIC_SCHEDULE; USAGE na função de métrica e OWNERSHIP ou SELECT com EXECUTE AS ROLE na tabela continuam exigidos. DISABLE_EXECUTE_DATA_METRIC_FUNCTION_GRANT_TO_PUBLIC impede a concessão automática somente antes que configuração ou atualização a crie; não remove concessões existentes. Antes de revogação autorizada pelo procedimento específico da application role, preserve as concessões diretas necessárias às funções agendadas. A BCR-2472 torna OWNERSHIP do banco ou esquema suficiente para MANAGE DATA QUALITY no escopo próprio; concessões explícitas no esquema, banco ou conta continuam distintas. O proprietário não tem concessão separada e não há opção para manter a verificação antiga apenas na conta. GRANT ALL de banco/esquema exclui esse privilégio, GRANT ALL na conta o inclui; remover concessão explícita não elimina a autorização implícita pela propriedade. Criar banco com configurações de monitoramento ainda requer CREATE DATABASE e USAGE nas integrações de notificação configuradas. Isso não implica acesso indevido nem incidente. https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2471 · https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2472",
+          "resources": [
+            {
+              "name": "Discovery gratuito de qualidade de dados Snowflake",
+              "description": "Revise matriz fictícia de roles efetivas, application role versus role da conta, propriedade de objetos, continuidade das funções de métrica agendadas, integrações de notificação e custos medidos. Defina critérios de aceitação de privilégio mínimo e controles autorizados antes de remediação. Sem consultas reais, dados, credenciais, concessões, acesso à conta ou alterações; implantação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery gratuito online"
@@ -1164,6 +1192,20 @@
               "linkLabel": "Iniciar Discovery gratuito online"
             }
           ]
+        },
+        {
+          "id": "snowflake-data-quality-privilege-readiness",
+          "title": "Revise los privilegios de calidad de datos de Snowflake",
+          "intro": "Los cambios de comportamiento independientes BCR-2471 y BCR-2472 de Snowflake completaron su despliegue con 10.44 el 2026-12-09; los controles de paquetes de cambios no se aplican. BCR-2471 concede EXECUTE DATA METRIC FUNCTION a la application role SNOWFLAKE.PUBLIC, heredada por roles de cuenta a través de PUBLIC de cuenta. No es una concesión directa a PUBLIC de cuenta ni se muestra al consultar solo ese rol. Los roles de base de datos y aplicaciones nativas no heredan esta concesión. Un rol de cuenta heredero con cualquier privilegio sobre la tabla puede definir DATA_METRIC_SCHEDULE; USAGE sobre la función de métrica y OWNERSHIP o SELECT con EXECUTE AS ROLE sobre la tabla siguen siendo necesarios. DISABLE_EXECUTE_DATA_METRIC_FUNCTION_GRANT_TO_PUBLIC impide concesiones automáticas solo antes de que la configuración o actualización cree la concesión; no elimina concesiones existentes. Antes de una revocación autorizada mediante el procedimiento específico de application role, preserve las concesiones directas necesarias para funciones programadas. BCR-2472 hace que OWNERSHIP de base de datos o esquema baste para MANAGE DATA QUALITY dentro de su alcance; las concesiones explícitas de esquema, base o cuenta son distintas. El propietario no tiene una concesión separada y no existe opción para conservar la comprobación anterior solo en la cuenta. GRANT ALL de base/esquema excluye este privilegio, GRANT ALL de cuenta lo incluye; retirar una concesión explícita no elimina la autorización implícita por propiedad. Crear una base con configuración de monitorización aún requiere CREATE DATABASE y USAGE en las integraciones de notificación configuradas. Esto no implica acceso indebido ni incidente. https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2471 · https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2472",
+          "resources": [
+            {
+              "name": "Discovery gratuito de calidad de datos Snowflake",
+              "description": "Revise una matriz ficticia de roles efectivos, application role frente a rol de cuenta, propiedad de objetos, continuidad de funciones de métricas programadas, integraciones de notificación y costes medidos. Defina aceptación de mínimo privilegio y control autorizado antes de remediar. Sin consultas reales, datos, credenciales, concesiones, acceso a cuenta ni cambios; implantación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
         }
       ]
     },
@@ -1539,6 +1581,20 @@
               "linkLabel": "Démarrer Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "snowflake-data-quality-privilege-readiness",
+          "title": "Vérifiez les privilèges de qualité des données Snowflake",
+          "intro": "Les changements de comportement indépendants BCR-2471 et BCR-2472 de Snowflake ont achevé leur déploiement avec 10.44 le 2026-12-09 ; les contrôles des bundles ne s’appliquent pas. BCR-2471 accorde EXECUTE DATA METRIC FUNCTION au rôle d’application SNOWFLAKE.PUBLIC, hérité par les rôles de compte via PUBLIC du compte. Il ne s’agit pas d’un octroi direct à PUBLIC du compte et l’inspection de ce seul rôle ne le révèle pas. Les rôles de base de données et applications natives n’héritent pas de cet octroi. Un rôle de compte héritier disposant d’un quelconque privilège sur la table peut définir DATA_METRIC_SCHEDULE ; USAGE sur la fonction de métrique et OWNERSHIP ou SELECT avec EXECUTE AS ROLE sur la table restent requis. DISABLE_EXECUTE_DATA_METRIC_FUNCTION_GRANT_TO_PUBLIC empêche l’octroi automatique uniquement avant sa création lors de la configuration ou mise à niveau ; ne retire pas les octrois existants. Avant toute révocation autorisée via la procédure dédiée au rôle d’application, préservez les octrois directs nécessaires aux fonctions planifiées. BCR-2472 rend OWNERSHIP de la base ou du schéma suffisant pour MANAGE DATA QUALITY dans le périmètre détenu ; les octrois explicites au schéma, à la base ou au compte restent distincts. Le propriétaire n’a pas d’octroi séparé et aucun opt-out ne rétablit l’ancien contrôle limité au compte. GRANT ALL sur base/schéma exclut ce privilège, GRANT ALL au compte l’inclut ; retirer un octroi explicite ne supprime pas l’autorisation implicite de propriété. Créer une base avec paramètres de surveillance exige toujours CREATE DATABASE et USAGE sur les intégrations de notification configurées. Cela n’implique ni accès abusif ni incident. https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2471 · https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2472",
+          "resources": [
+            {
+              "name": "Discovery gratuit de qualité des données Snowflake",
+              "description": "Examinez une matrice fictive des rôles effectifs, rôle d’application et de compte, propriété des objets, continuité des fonctions de métrique planifiées, intégrations de notification et coûts mesurés. Définissez les critères de moindre privilège et contrôles autorisés avant correction. Aucune requête réelle, donnée, identifiant, octroi, accès au compte ou modification ; mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -1909,6 +1965,20 @@
             {
               "name": "Kostenlose Databricks-Readiness-Discovery",
               "description": "Erfassen Sie bereinigte Job-Schemata, API-Abhängigkeiten mit begrenzten Berechtigungen, Trace-Ziele und Kosten sowie ANSI-Filterlogik. Proben Sie fiktive JSONL content-Validierung, Leer-/Null-Fälle, minimale Berechtigungen und Nutzungsnachweise; vergleichen Sie Ergebnisse, Aufbewahrung, Verantwortliche und Notfallplan vor Änderungen. Keine Zugangsdaten, personenbezogenen Daten, Live-Tenant-Zugriffe oder Preis-/Verfügbarkeitsgarantie. Kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "snowflake-data-quality-privilege-readiness",
+          "title": "Snowflake-Datenqualitätsberechtigungen prüfen",
+          "intro": "Die unabhängigen Verhaltensänderungen BCR-2471 und BCR-2472 von Snowflake wurden mit 10.44 am 2026-12-09 vollständig ausgerollt; Bundle-Schalter gelten dafür nicht. BCR-2471 gewährt EXECUTE DATA METRIC FUNCTION der Anwendungsrolle SNOWFLAKE.PUBLIC, die Kontorollen über PUBLIC auf Kontoebene erben. Dies ist keine direkte Berechtigung für PUBLIC des Kontos und bei Prüfung allein dieser Kontorolle nicht sichtbar. Datenbankrollen und native Apps erben diese Berechtigung nicht. Eine erbende Kontorolle mit einem beliebigen Tabellenprivileg kann DATA_METRIC_SCHEDULE setzen; USAGE auf der Metrikfunktion und OWNERSHIP oder SELECT mit EXECUTE AS ROLE auf der Tabelle bleiben erforderlich. DISABLE_EXECUTE_DATA_METRIC_FUNCTION_GRANT_TO_PUBLIC verhindert automatische Berechtigungen nur vor ihrer Erstellung bei Einrichtung oder Upgrade; bestehende Berechtigungen werden nicht entfernt. Vor autorisiertem Entzug über die besondere Anwendungsrollenprozedur die für geplante Funktionen benötigten direkten Berechtigungen erhalten. BCR-2472 lässt OWNERSHIP an Datenbank oder Schema für MANAGE DATA QUALITY im eigenen Geltungsbereich ausreichen; explizite Berechtigungen auf Schema-, Datenbank- oder Kontoebene bleiben getrennt. Der Eigentümer erhält keine separate Berechtigung; kein Opt-out stellt die frühere reine Kontoprüfung wieder her. GRANT ALL auf Datenbank/Schema schließt diese Berechtigung aus, GRANT ALL auf Kontoebene schließt sie ein; der Entzug einer expliziten Berechtigung beseitigt nicht die aus Eigentum folgende Autorisierung. Das Erstellen einer Datenbank mit Überwachungseinstellungen erfordert weiterhin CREATE DATABASE und USAGE auf konfigurierten Benachrichtigungsintegrationen. Daraus folgt weder ein unbefugter Zugriff noch ein Vorfall. https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2471 · https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-2472",
+          "resources": [
+            {
+              "name": "Kostenlose Snowflake-Datenqualitäts-Discovery",
+              "description": "Prüfen Sie eine fiktive Matrix effektiver Rollen, Anwendungs- und Kontorolle, Objekteigentum, Kontinuität geplanter Datenmetrikfunktionen, Benachrichtigungsintegrationen und gemessene Kosten. Definieren Sie minimale Rechte und autorisierte Änderungskontrollen vor einer Behebung. Keine echten Abfragen, Daten, Zugangsdaten, Berechtigungen, Kontozugriffe oder Änderungen; kostenpflichtige Umsetzung separat vereinbart.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"

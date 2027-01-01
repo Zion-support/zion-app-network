@@ -10719,6 +10719,32 @@ class LocalizedGuideTests(unittest.TestCase):
                     self.assertEqual(html.count('href="#' + existing + '"'), 1)
                 self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
 
+    def test_snowflake_data_quality_privilege_readiness_uses_local_free_discovery(self):
+        model = next(g for g in self.models if g['id'] == 'reliability-sre')
+        prior = ('incident-evidence', 'controlled-change', 'on-call-planning', 'source-history',
+                 'oci-opensearch-continuity', 'opensearch-dls-patch-readiness',
+                 'gemini-request-id-readiness', 'lakewatch-explorations-continuity', 'azure-pipelines-hosted-image-readiness', 'ibm-cloud-elasticsearch-gen1-readiness', 'splunk-uba-continuity-readiness', 'cloud-sql-mysql-80-extended-support-readiness', 'azure-cli-contract-readiness', 'apigee-llm-gateway-readiness', 'databricks-january-2027-readiness')
+        anchor = 'snowflake-data-quality-privilege-readiness'
+        for locale in guides.LOCALES:
+            with self.subTest(locale=locale):
+                html = guides.render(model, locale, self.models)
+                self.assertEqual(html.count('id="' + anchor + '"'), 1)
+                self.assertEqual(html.count('href="#' + anchor + '"'), 1)
+                self.assertIn('id="' + anchor + '" tabindex="-1" aria-labelledby="' + anchor + '-title"', html)
+                section = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                for term in ('Snowflake', 'BCR-2471', 'BCR-2472', '2026-12-09', '10.44', 'SNOWFLAKE.PUBLIC', 'EXECUTE DATA METRIC FUNCTION', 'DATA_METRIC_SCHEDULE', 'USAGE', 'OWNERSHIP', 'SELECT', 'EXECUTE AS ROLE', 'DISABLE_EXECUTE_DATA_METRIC_FUNCTION_GRANT_TO_PUBLIC', 'MANAGE DATA QUALITY', 'GRANT ALL', 'CREATE DATABASE', 'bcr-2471', 'bcr-2472'):
+                    self.assertIn(term, section)
+                for tag in ('form', 'input', 'button', 'iframe', 'script'):
+                    self.assertNotIn('<' + tag, section)
+                prefix = '' if locale == 'pt' else '/' + locale
+                target = guides.ORIGIN + prefix + '/discovery/#dq'
+                self.assertEqual(Page(section).find('a'),
+                                 [{'href': target, 'hreflang': guides.UI[locale]['lang']}])
+                for existing in prior:
+                    self.assertEqual(html.count('id="' + existing + '"'), 1)
+                    self.assertEqual(html.count('href="#' + existing + '"'), 1)
+                self.assertEqual((ROOT / guides.local_path(model, locale)).read_text(), html)
+
     def test_azure_pipelines_hosted_image_readiness_uses_local_free_discovery(self):
         model = next(g for g in self.models if g['id'] == 'reliability-sre')
         dates = {
