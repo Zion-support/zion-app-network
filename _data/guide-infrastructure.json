@@ -130,6 +130,13 @@
                 "href": "/zion-app-network/brief/en/ai-backup-recovery.html#task-example",
                 "label": "Compare downtime with the data gap"
               }
+            },
+            {
+              "name": "Measure recovery time against the agreed clock",
+              "description": "Fictional recovery exercise DR-18: the agreed recovery time objective (RTO) is 30 minutes from 10:00. The restore job starts at 10:15 and finishes at 10:35 on the same clock. The job takes 20 minutes, but 35 minutes have elapsed from the agreed start; the 10:30 target has already been missed by job completion. Business-service validation is still pending. Record the agreed start, job times and validation evidence separately; do not infer an exact total recovery time or a real SLA outcome.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026.html#client-review",
+              "language": "en",
+              "linkLabel": "Return to storage maintenance and client acceptance"
             }
           ]
         },
@@ -491,6 +498,13 @@
                 "href": "/zion-app-network/brief/pt/ai-backup-recovery.html#task-example",
                 "label": "Comparar a indisponibilidade com a lacuna de dados"
               }
+            },
+            {
+              "name": "Meça o tempo de recuperação pelo relógio acordado",
+              "description": "Exercício fictício de recuperação DR-18: o objetivo de tempo de recuperação (RTO) acordado é de 30 minutos a partir das 10h. A tarefa de restauração começa às 10h15 e termina às 10h35 no mesmo relógio. A tarefa dura 20 minutos, mas já se passaram 35 minutos desde o início acordado; a meta das 10h30 já foi ultrapassada ao término da tarefa. A validação do serviço de negócio ainda está pendente. Registre separadamente o início acordado, os horários da tarefa e as evidências de validação; não deduza o tempo total exato de recuperação nem um resultado real do SLA.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-pt-br.html#client-review",
+              "language": "pt",
+              "linkLabel": "Volte à manutenção de storage e ao aceite do cliente"
             }
           ]
         },
@@ -852,6 +866,13 @@
                 "href": "/zion-app-network/brief/es/ai-backup-recovery.html#task-example",
                 "label": "Comparar la interrupción con la pérdida de datos"
               }
+            },
+            {
+              "name": "Mida el tiempo de recuperación según el reloj acordado",
+              "description": "Ejercicio ficticio de recuperación DR-18: el objetivo de tiempo de recuperación (RTO) acordado es de 30 minutos desde las 10:00. La tarea de restauración empieza a las 10:15 y termina a las 10:35 en el mismo reloj. La tarea dura 20 minutos, pero han transcurrido 35 minutos desde el inicio acordado; al terminar la tarea ya se ha superado el plazo de las 10:30. La validación del servicio de negocio sigue pendiente. Registre por separado el inicio acordado, los horarios de la tarea y las evidencias de validación; no deduzca un tiempo total exacto de recuperación ni un resultado real del SLA.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-es.html#client-review",
+              "language": "es",
+              "linkLabel": "Vuelva al mantenimiento de almacenamiento y la aceptación del cliente"
             }
           ]
         },
@@ -1213,6 +1234,13 @@
                 "href": "/zion-app-network/brief/fr/ai-backup-recovery.html#task-example",
                 "label": "Comparer l’interruption à la période de données manquantes"
               }
+            },
+            {
+              "name": "Mesurez le délai de reprise selon le point de départ convenu",
+              "description": "Exercice fictif de reprise DR-18 : l’objectif de délai de reprise (RTO) convenu est de 30 minutes à partir de 10 h. La tâche de restauration commence à 10 h 15 et se termine à 10 h 35 sur la même horloge. La tâche dure 20 minutes, mais 35 minutes se sont écoulées depuis le départ convenu ; l’échéance de 10 h 30 est déjà dépassée à la fin de la tâche. La validation du service métier reste en attente. Consignez séparément le départ convenu, les horaires de la tâche et les preuves de validation ; ne déduisez ni un délai total de reprise exact ni un résultat réel de SLA.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-fr.html#client-review",
+              "language": "fr",
+              "linkLabel": "Revenir à la maintenance du stockage et à l’acceptation du client"
             }
           ]
         },
@@ -1574,6 +1602,13 @@
                 "href": "/zion-app-network/brief/de/ai-backup-recovery.html#task-example",
                 "label": "Ausfallzeit mit der Datenlücke vergleichen"
               }
+            },
+            {
+              "name": "Wiederherstellungszeit am vereinbarten Startpunkt messen",
+              "description": "Fiktive Wiederherstellungsübung DR-18: Das vereinbarte Wiederherstellungszeitziel (RTO) beträgt 30 Minuten ab 10 Uhr. Der Wiederherstellungsjob beginnt um 10:15 Uhr und endet um 10:35 Uhr auf derselben Uhr. Der Job dauert 20 Minuten, seit dem vereinbarten Start sind jedoch 35 Minuten vergangen; das Ziel um 10:30 Uhr ist bei Jobende bereits überschritten. Die Validierung des Geschäftsservices steht noch aus. Dokumentieren Sie den vereinbarten Start, die Jobzeiten und die Validierungsnachweise getrennt; leiten Sie weder eine exakte Gesamtwiederherstellungszeit noch ein tatsächliches SLA-Ergebnis ab.",
+              "href": "/zion-app-network/storage-maintenance-briefing-2026-de.html#client-review",
+              "language": "de",
+              "linkLabel": "Zur Speicherwartung und Kundenabnahme zurückkehren"
             }
           ]
         },

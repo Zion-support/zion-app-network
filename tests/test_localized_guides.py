@@ -2037,6 +2037,15 @@ class LocalizedGuideTests(unittest.TestCase):
                     {"href": acceptance_href, "hreflang": language},
                     {"href": partial_href, "hreflang": language},
                 ])
+                infrastructure = next(g for g in self.models if g['id'] == 'infrastructure')
+                return_href = guides.route(guide, locale) + '#client-review'
+                for rendered in (guides.render(infrastructure, locale, self.models),
+                                 (ROOT / guides.local_path(infrastructure, locale)).read_text(encoding='utf-8')):
+                    reliability = rendered.split('id="reliability"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a for a in Page(reliability).find('a') if a['href'] == return_href],
+                                     [{'href': return_href, 'hreflang': language}])
+                    self.assertEqual(reliability.count('DR-18'), 1)
+                    self.assertEqual(len(Page(reliability).find('article')), 9)
                 partial_text = (ROOT / partial_name).read_text(encoding="utf-8")
                 partial_page = Page(partial_text)
                 self.assertEqual(partial_page.find("html")[0]["lang"], language)
