@@ -4596,8 +4596,10 @@ class LocalizedGuideTests(unittest.TestCase):
                                    'aria-labelledby': 'pilot-decision-title'}])
                 decision_links = Page(decision.split('id="pilot-decision"', 1)[1].split('</section>', 1)[0]).find('a')
                 unit_cost = f'/zion-app-network/{pilot_name}#pilot-unit-cost-example'
+                q4_suffix = '-pt' if locale == 'pt' else suffix
+                education_return = f'/zion-app-network/app/network-q4-2026-showcase{q4_suffix}.html#education'
                 self.assertEqual([(a['href'], a['hreflang']) for a in decision_links],
-                                 [(outgoing, lang), (unit_cost, lang)])
+                                 [(outgoing, lang), (unit_cost, lang), (education_return, lang)])
                 self.assertEqual(len([s for s in Page(pilot).find('div')
                                       if s.get('id') == 'pilot-unit-cost-example' and s.get('tabindex') == '-1']), 1)
                 pilot_links = Page(pilot.split('id="pilot-acceptance-example"', 1)[1].split('</section>', 1)[0]).find('a')
@@ -7044,6 +7046,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual([a['hreflang'] for a in actions], [guides.UI[locale]['lang']])
                 target = guides.render(education, locale, self.models)
                 self.assertIn('id="pilot-decision"', target)
+                lang = guides.UI[locale]['lang']
+                return_href = guides.route(q4, locale) + '#education'
+                if locale == 'pt':
+                    self.assertTrue(return_href.endswith('network-q4-2026-showcase-pt.html#education'))
+                for rendered in (target, (ROOT / guides.local_path(education, locale)).read_text(encoding='utf-8')):
+                    decision = rendered.split('id="pilot-decision"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a for a in Page(decision).find('a') if a['href'] == return_href],
+                                     [{'href': return_href, 'hreflang': lang}])
+                    self.assertEqual(decision.count('EDU-12'), 1)
+                    self.assertEqual(len(Page(decision).find('article')), 2)
+                q4_page = Page((ROOT / guides.local_path(q4, locale)).read_text(encoding='utf-8'))
+                self.assertEqual(q4_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in q4_page.find('section')
+                                  if s.get('id') == 'education'], ['-1'])
+
 
     def test_field_catalog_opens_local_two_ticket_example_without_replacing_report(self):
         catalog = next(g for g in self.models if g['id'] == 'catalog-navigation')
@@ -8055,7 +8072,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 href = '/zion-app-network/app-to-pilot-paths-2026' + suffix + '.html#pilot-acceptance-example'
                 sections = guide['locales'][locale]['sections']
                 self.assertEqual([section['id'] for section in sections], ['energy', 'education', 'pilot-decision'])
-                self.assertEqual([r['href'] for r in sections[-1]['resources']], [href])
+                q4 = next(g for g in self.models if g['id'] == 'q4-showcase')
+                education_return = guides.route(q4, locale) + '#education'
+                self.assertEqual([r['href'] for r in sections[-1]['resources']], [href, education_return])
                 self.assertEqual(sections[-1]['resources'][0]['language'], locale)
 
     def test_field_decisions_prefers_portuguese_plans_when_available(self):
