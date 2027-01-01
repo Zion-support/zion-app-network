@@ -2031,12 +2031,32 @@ class StartHereBrowserTests(unittest.TestCase):
                     comparison = page.locator("#energy-water")
                     expect(comparison).to_be_focused()
                     comparison_links = comparison.get_by_role("link")
-                    expect(comparison_links).to_have_count(14)
-                    for index in range(13):
+                    q4_suffix = "-pt" if lang == "pt-BR" else suffix
+                    forward_href = GUIDE_ROOT + missing + "#energy"
+                    expected_comparison_links = [
+                        (GUIDE_ROOT + f"app-network-energy-utilities{suffix}.html#operating-hours", lang),
+                        (ORIGIN + "/building-efficiency-auditor/", "en"),
+                        ("https://github.com/Zion-support/building-efficiency-auditor", None),
+                        (ORIGIN + "/solar-roi-optimizer/", "en"),
+                        ("https://github.com/Zion-support/solar-roi-optimizer", None),
+                        (GUIDE_ROOT + missing + "#pilot-decision", lang),
+                        (ORIGIN + "/energy-consumption-forecaster/", "en"),
+                        ("https://github.com/Zion-support/energy-consumption-forecaster", None),
+                        (ORIGIN + "/grid-demand-balancer/", "en"),
+                        ("https://github.com/Zion-support/grid-demand-balancer", None),
+                        (ORIGIN + "/water-usage-optimizer/", "en"),
+                        ("https://github.com/Zion-support/water-usage-optimizer", None),
+                        (forward_href, lang),
+                        (GUIDE_ROOT + f"cases-{lang[:2]}.html#capacity", lang),
+                        (GUIDE_ROOT + f"app/network-q4-2026-showcase{q4_suffix}.html#energy", lang),
+                    ]
+                    self._expect_exact_link_sequence(comparison_links, expected_comparison_links)
+                    for index in range(expected_comparison_links.index((forward_href, lang)) + 1):
                         page.keyboard.press("Tab")
                         expect(comparison_links.nth(index)).to_be_focused()
-                    forward = comparison_links.nth(12)
-                    expect(forward).to_have_attribute("href", GUIDE_ROOT + missing + "#energy")
+                    forward = comparison.locator(f'a[href="{forward_href}"]')
+                    expect(forward).to_have_count(1)
+                    expect(forward).to_have_attribute("href", forward_href)
                     expect(forward).to_have_attribute("hreflang", lang)
                     expect(forward).to_be_in_viewport()
                     page.keyboard.press("Enter")
@@ -2048,11 +2068,20 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(energy.get_by_role("heading", level=2)).to_be_in_viewport()
                     expect(energy.get_by_role("table")).to_contain_text("117 kWh")
                     energy_links = energy.get_by_role("link")
-                    expect(energy_links).to_have_count(6)
+                    back_href = root + baseline + "#energy-water"
+                    self._expect_exact_link_sequence(energy_links, [
+                        (ORIGIN + "/energy-audit-copilot/", "en"),
+                        (back_href, lang),
+                        (ORIGIN + "/smart-grid-load-balancer/", "en"),
+                        (ORIGIN + "/renewable-energy-forecaster/", "en"),
+                        (ORIGIN + "/carbon-footprint-tracker/", "en"),
+                        (ORIGIN + "/energy-optimizer-ai/", "en"),
+                    ])
                     page.keyboard.press("Tab")
                     expect(energy_links.first).to_be_focused()
                     page.keyboard.press("Tab")
-                    back = energy_links.nth(1)
+                    back = energy.locator(f'a[href="{back_href}"]')
+                    expect(back).to_have_count(1)
                     expect(back).to_be_focused()
                     expect(back).to_have_attribute("href", root + baseline + "#energy-water")
                     expect(back).to_have_attribute("hreflang", lang)
@@ -17196,6 +17225,27 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Tab")
                     expect(choices.first).to_be_focused()
 
+    def _expect_exact_link_sequence(self, links, expected):
+        expect(links).to_have_count(len(expected))
+        actual = links.evaluate_all("""elements => elements.map(link =>
+            [link.getAttribute('href'), link.getAttribute('hreflang')])""")
+        self.assertEqual(actual, [list(pair) for pair in expected])
+
+    @staticmethod
+    def _request_to_completion_links(locale, suffix):
+        home = '' if locale == 'en' else f'home-{locale[:2]}.html'
+        builder = '/ai-form-builder/' if locale == 'en' else f'/{locale[:2]}/ai-form-builder/'
+        return [
+            (builder, locale),
+            (GUIDE_ROOT + f'datacenter-service-request-guide-2026{suffix}.html#define-request', locale),
+            (GUIDE_ROOT + f'field-visit-handoff-2026{suffix}.html#scope-change-message', locale),
+            (GUIDE_ROOT + f'field-service-completion-pack-2026{suffix}.html#report', locale),
+            (GUIDE_ROOT + home + '#form-builder-planning', locale),
+            (GUIDE_ROOT + f'app/network-field-service-showcase{suffix}.html#service-intake', locale),
+            (GUIDE_ROOT + f'field-visit-handoff-2026{suffix}.html#rented-equipment-site-change', locale),
+            (GUIDE_ROOT + f'storage-maintenance-briefing-2026{suffix}.html#client-review', locale),
+        ]
+
     def test_rented_site_change_returns_to_local_request_example_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
@@ -17214,11 +17264,14 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#request-to-completion")
                     expect(section).to_be_focused()
                     choices = section.get_by_role("link")
-                    expect(choices).to_have_count(7)
-                    forward = choices.last
-                    expect(forward).to_have_attribute("href", GUIDE_ROOT + handoff + "#rented-equipment-site-change")
+                    expected_choices = self._request_to_completion_links(locale, suffix)
+                    self._expect_exact_link_sequence(choices, expected_choices)
+                    forward_href = GUIDE_ROOT + handoff + "#rented-equipment-site-change"
+                    forward = section.locator(f'a[href="{forward_href}"]')
+                    expect(forward).to_have_count(1)
+                    expect(forward).to_have_attribute("href", forward_href)
                     expect(forward).to_have_attribute("hreflang", locale)
-                    for index in range(7):
+                    for index in range(expected_choices.index((forward_href, locale)) + 1):
                         page.keyboard.press("Tab")
                         expect(choices.nth(index)).to_be_focused()
                     expect(forward).to_be_in_viewport()
@@ -17231,11 +17284,15 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(example).to_contain_text("DEMO-R22")
                     expect(example.locator("ol li").nth(1)).to_contain_text("(PO)")
                     links = example.get_by_role("link")
-                    expect(links).to_have_count(4)
-                    expect(links.nth(0)).to_have_attribute("href", "#main")
-                    expect(links.nth(1)).to_have_attribute("href", f"field-service-completion-pack-2026{suffix}.html#report")
-                    expect(links.nth(2)).to_have_attribute("href", f"asset-return-verification-guide{suffix}.html#split-custody")
-                    back = links.nth(3)
+                    back_href = GUIDE_ROOT + form + "#request-to-completion"
+                    self._expect_exact_link_sequence(links, [
+                        ("#main", None),
+                        (f"field-service-completion-pack-2026{suffix}.html#report", locale),
+                        (f"asset-return-verification-guide{suffix}.html#split-custody", locale),
+                        (back_href, locale),
+                    ])
+                    back = example.locator(f'a[href="{back_href}"]')
+                    expect(back).to_have_count(1)
                     expect(back).to_have_attribute("data-rented-site-request-return", "")
                     expect(back).to_have_attribute("href", GUIDE_ROOT + form + "#request-to-completion")
                     expect(back).to_have_attribute("hreflang", locale)
@@ -17271,9 +17328,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(section).to_contain_text("SW-014")
                     expect(section).to_contain_text("SW-015")
                     choices = section.get_by_role("link")
-                    expect(choices).to_have_count(7)
-                    forward = choices.nth(1)
-                    expect(forward).to_have_attribute("href", GUIDE_ROOT + intake + "#define-request")
+                    self._expect_exact_link_sequence(choices, self._request_to_completion_links(locale, suffix))
+                    forward_href = GUIDE_ROOT + intake + "#define-request"
+                    forward = section.locator(f'a[href="{forward_href}"]')
+                    expect(forward).to_have_count(1)
+                    expect(forward).to_have_attribute("href", forward_href)
                     expect(forward).to_have_attribute("hreflang", locale)
                     page.keyboard.press("Tab")
                     expect(choices.first).to_be_focused()
@@ -17287,10 +17346,20 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(definition).to_be_focused()
                     expect(definition.get_by_role("heading", level=2)).to_be_in_viewport()
                     links = definition.get_by_role("link")
-                    expect(links).to_have_count(6)
-                    expect(links.nth(3)).to_have_attribute("href", GUIDE_ROOT + form + "#practice")
-                    expect(links.last).to_have_attribute("href", GUIDE_ROOT + f"storage-maintenance-briefing-2026{suffix}.html#spare-readiness")
-                    back = links.nth(4)
+                    discovery_prefix = "" if locale == "pt-BR" else f"/{locale}"
+                    property_suffix = "-pt" if locale == "pt-BR" else suffix
+                    back_href = GUIDE_ROOT + form + "#request-to-completion"
+                    self._expect_exact_link_sequence(links, [
+                        (ORIGIN + discovery_prefix + "/discovery/#dq", locale),
+                        (ORIGIN + GUIDE_ROOT + f"equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-availability-example", locale),
+                        (GUIDE_ROOT + f"app/network-field-service-showcase{suffix}.html#service-intake", locale),
+                        (GUIDE_ROOT + form + "#practice", locale),
+                        (back_href, locale),
+                        (GUIDE_ROOT + f"storage-maintenance-briefing-2026{suffix}.html#spare-readiness", locale),
+                        (GUIDE_ROOT + f"app/network-batch96-showcase{property_suffix}.html#property-resources", locale),
+                    ])
+                    back = definition.locator(f'a[href="{back_href}"]')
+                    expect(back).to_have_count(1)
                     expect(back).to_have_attribute("href", GUIDE_ROOT + form + "#request-to-completion")
                     expect(back).to_have_attribute("hreflang", locale)
                     for index in range(5):
