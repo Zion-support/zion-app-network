@@ -300,6 +300,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "prisma-access-colo-connect-100g-readiness",
+          "title": "Plan Prisma Access Colo Connect 100G SKU continuity",
+          "intro": "Palo Alto Networks announced the end of sale (EOS) of Prisma Access Colo Connect 100G, SKU PAN-PRISMA-ACCESS-COLO-CONNECT-100G, on 2026-12-15, effective 2027-01-13. This is a commercial SKU change, not end of life (EOL) of the technology or an announced shutdown of the service. Existing active environments and valid support contracts continue through their current term under the vendor lifecycle policy. For future bandwidth requirements, the vendor identifies the Colo Connect 10G SKU, PAN-PRISMA-ACCESS-COLO-CONNECT-10G, in quantities appropriate to the deployment. Do not assume that adding 10G quantities reproduces 100G per-flow capacity, port topology or failover behavior. Verify actual entitlement, orderability, contract dates and supported architecture with the authorized vendor. Evaluate traffic mix, capacity during a link failure, link diversity, HA and monitoring before agreeing a migration or renewal plan. No guaranteed equivalence, availability or rollback. https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale",
+          "resources": [
+            {
+              "name": "Free Prisma Access Colo Connect continuity Discovery",
+              "description": "Review sanitized contract/SKU, renewal horizon, site and link topology, traffic distribution, peak and per-flow requirements, HA headroom and dependencies. Rehearse fictional failover and acceptance criteria, stage change windows and a vendor-approved recovery plan. No real traffic, credentials or network access; no purchase, dispatch or changes. Paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -614,6 +628,20 @@
             {
               "name": "Discovery gratuito de prontidão Model Armor",
               "description": "Mapeie regiões, versões, aliases, pisos aplicáveis e conformidade de templates fictícios; compare detecção com dados sanitizados, falsos positivos/negativos, latência e cobertura SDP em cenários representativos de homologação. Sem credenciais, dados pessoais, acesso ou alterações reais; sem garantia de detecção ou reversão. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "prisma-access-colo-connect-100g-readiness",
+          "title": "Planeje a continuidade do SKU Prisma Access Colo Connect 100G",
+          "intro": "A Palo Alto Networks anunciou em 2026-12-15 o fim de venda (EOS) do Prisma Access Colo Connect 100G, SKU PAN-PRISMA-ACCESS-COLO-CONNECT-100G, efetivo em 2027-01-13. É uma mudança comercial de SKU, não fim de vida (EOL) da tecnologia nem desligamento anunciado do serviço. Ambientes ativos e contratos de suporte válidos continuam durante a vigência atual conforme política do fabricante. Para futuras necessidades de banda, o fabricante indica o SKU Colo Connect 10G, PAN-PRISMA-ACCESS-COLO-CONNECT-10G, nas quantidades adequadas à implantação. Não presuma que somar quantidades de 10G reproduza capacidade de 100G por fluxo, topologia das portas ou comportamento de failover. Confirme direitos de uso, disponibilidade para compra, datas de contrato e arquitetura compatível com o fabricante autorizado. Avalie perfil de tráfego, capacidade durante falha de enlace, diversidade de enlaces, HA e monitoramento antes de acordar migração ou renovação. Sem garantia de equivalência, disponibilidade ou reversão. https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Prisma Access Colo Connect",
+              "description": "Revise contrato/SKU, horizonte de renovação, topologia de sites e enlaces, distribuição do tráfego, requisitos de pico e por fluxo, reserva HA e dependências sanitizados. Simule failover fictício e critérios de aceite, planeje janelas de mudança e recuperação aprovada pelo fabricante. Sem tráfego real, credenciais ou acesso à rede; sem compra, despacho ou alterações. Implementação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -938,6 +966,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "prisma-access-colo-connect-100g-readiness",
+          "title": "Planifique la continuidad del SKU Prisma Access Colo Connect 100G",
+          "intro": "Palo Alto Networks anunció el 2026-12-15 el fin de venta (EOS) de Prisma Access Colo Connect 100G, SKU PAN-PRISMA-ACCESS-COLO-CONNECT-100G, efectivo el 2027-01-13. Es un cambio comercial de SKU, no fin de vida (EOL) de la tecnología ni apagado anunciado del servicio. Los entornos activos y contratos de soporte válidos continúan durante su vigencia actual conforme a la política del fabricante. Para requisitos futuros de ancho de banda, el fabricante indica el SKU Colo Connect 10G, PAN-PRISMA-ACCESS-COLO-CONNECT-10G, en cantidades adecuadas al despliegue. No suponga que sumar cantidades de 10G reproduce la capacidad de 100G por flujo, la topología de puertos ni el comportamiento de failover. Confirme derechos de uso, disponibilidad de compra, fechas contractuales y arquitectura compatible con el fabricante autorizado. Evalúe tráfico, capacidad ante fallo de enlace, diversidad de enlaces, HA y monitorización antes de acordar migración o renovación. Sin garantías de equivalencia, disponibilidad o reversión. https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad Prisma Access Colo Connect",
+              "description": "Revise contrato/SKU, horizonte de renovación, topología de sitios y enlaces, distribución de tráfico, requisitos de pico y por flujo, margen HA y dependencias saneados. Ensaye failover ficticio y criterios de aceptación, planifique ventanas de cambio y recuperación aprobada por el fabricante. Sin tráfico real, credenciales ni acceso a redes; sin compras, envíos de técnicos ni cambios. Implementación de pago con alcance separado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1257,6 +1299,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "prisma-access-colo-connect-100g-readiness",
+          "title": "Planifiez la continuité du SKU Prisma Access Colo Connect 100G",
+          "intro": "Palo Alto Networks a annoncé le 2026-12-15 la fin de commercialisation (EOS) de Prisma Access Colo Connect 100G, SKU PAN-PRISMA-ACCESS-COLO-CONNECT-100G, effective le 2027-01-13. Il s’agit d’un changement commercial de SKU, non de fin de vie (EOL) de la technologie ni d’un arrêt annoncé du service. Les environnements actifs et contrats de support valides continuent pendant leur durée contractuelle actuelle selon la politique du fabricant. Pour les futurs besoins de bande passante, le fabricant indique le SKU Colo Connect 10G, PAN-PRISMA-ACCESS-COLO-CONNECT-10G, en quantités adaptées au déploiement. Ne supposez pas que l’addition de quantités 10G reproduise la capacité 100G par flux, la topologie des ports ou le comportement de failover. Confirmez droits, possibilité de commande, dates contractuelles et architecture prise en charge avec le fabricant autorisé. Évaluez le trafic, la capacité en cas de défaillance de liaison, la diversité des liaisons, HA et supervision avant de convenir d’une migration ou d’un renouvellement. Aucune garantie d’équivalence, de disponibilité ou de retour. https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Prisma Access Colo Connect",
+              "description": "Examinez des données assainies sur contrat/SKU, renouvellement, topologie sites/liaisons, répartition du trafic, exigences de pointe et par flux, marge HA et dépendances. Simulez le failover fictif et les critères d’acceptation, planifiez les fenêtres de changement et une récupération approuvée par le fabricant. Sans trafic réel, identifiants ni accès réseau ; aucun achat, déplacement de technicien ou changement. Mise en œuvre payante au périmètre distinct.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1571,6 +1627,20 @@
             {
               "name": "Kostenlose Model Armor Readiness-Discovery",
               "description": "Erfassen Sie fiktive Regionen, Versionen, Aliase, Sicherheitsbasen und Vorlagenkonformität; vergleichen Sie Erkennung mit bereinigten Daten, Fehlalarme/übersehene Ereignisse, Latenz und SDP-Abdeckung in repräsentativen Testfällen. Keine Zugangsdaten, personenbezogenen Daten, Live-Zugriffe oder Änderungen; keine Erkennungs- oder Rollback-Garantie. Kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "prisma-access-colo-connect-100g-readiness",
+          "title": "Planen Sie die SKU-Kontinuität für Prisma Access Colo Connect 100G",
+          "intro": "Palo Alto Networks kündigte am 2026-12-15 das Verkaufsende (EOS) von Prisma Access Colo Connect 100G, SKU PAN-PRISMA-ACCESS-COLO-CONNECT-100G, zum 2027-01-13 an. Dies ist eine kommerzielle SKU-Änderung, kein Lebenszyklusende (EOL) der Technologie und keine angekündigte Dienstabschaltung. Aktive Umgebungen und gültige Support-Verträge laufen nach Herstellerpolitik bis zum Ende ihrer aktuellen Laufzeit weiter. Für künftigen Bandbreitenbedarf nennt der Hersteller den Colo Connect 10G SKU PAN-PRISMA-ACCESS-COLO-CONNECT-10G in bedarfsgerechter Anzahl. Setzen Sie nicht voraus, dass mehrere 10G-Einheiten 100G-Kapazität pro Datenfluss, Port-Topologie oder Failover-Verhalten reproduzieren. Prüfen Sie Berechtigung, Bestellbarkeit, Vertragsdaten und unterstützte Architektur beim autorisierten Hersteller. Bewerten Sie Traffic-Mix, Kapazität bei Leitungsausfall, Leitungsdiversität, HA und Monitoring vor einer Migrations- oder Verlängerungsentscheidung. Keine Garantie für Gleichwertigkeit, Verfügbarkeit oder Rollback. https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale",
+          "resources": [
+            {
+              "name": "Kostenlose Prisma Access Colo Connect Kontinuitäts-Discovery",
+              "description": "Prüfen Sie bereinigte Vertrags-/SKU-Daten, Verlängerungshorizont, Standort- und Leitungstopologie, Traffic-Verteilung, Spitzen- und Einzel-Flow-Anforderungen, HA-Reserve und Abhängigkeiten. Proben Sie fiktives Failover und Abnahmekriterien, planen Sie Änderungsfenster und genehmigte Wiederherstellung. Kein realer Traffic, keine Zugangsdaten oder Netzwerkzugriffe; keine Käufe, Technikerentsendung oder Änderungen. Kostenpflichtige Umsetzung mit getrenntem Umfang.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
