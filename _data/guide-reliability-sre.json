@@ -442,6 +442,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "apple-developer-id-g2-continuity-readiness",
+          "title": "Review Apple Developer ID G2 signing continuity",
+          "intro": "Apple’s original Developer ID Certification Authority expires on 2027-02-01. Affected certificates can no longer sign software after that date. Verify the issuer of each Developer ID Application and Developer ID Installer leaf certificate, not only its name or expiry date: G2 indicates the current authority. The Account Holder can arrange separate replacements for each affected certificate type. Choose G2 Sub-CA using Xcode 11.4.1 or later; G2 authority remains valid until 2031 but its issued signing certificates last one year and need annual renewal. Affected installer packages (.pkg) must be re-signed before the deadline or new installation will fail. Previously signed and notarized Mac apps with a secure timestamp remain usable; future releases need the new signing certificate and secure timestamp for notarization. This is not a retirement of macOS, all Apple certificates or all existing apps. https://developer.apple.com/news/?id=w4atic4c · https://developer.apple.com/help/account/certificates/replace-developer-id-certificates",
+          "resources": [
+            {
+              "name": "Free Apple signing continuity Discovery",
+              "description": "Review a fictional inventory of leaf issuers, separate Application and Installer types, release pipelines, package distribution, timestamp and notarization evidence, renewal ownership and controlled staging checks. Do not collect private keys, credentials, signing identities or real packages. No certificate issuance, revocation, signing, notarization or release action; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ]
     },
@@ -840,6 +854,20 @@
             {
               "name": "Discovery gratuito de continuidade de entrega de dados AWS",
               "description": "Avalie inventário fictício de provedor/assinante, contratos, métodos de entrega, direitos de retenção, ciclo de acesso, dependências API e IaC, evidências de validação e reversão. Sem dados reais, credenciais, contratos, acesso a endpoints, exportação, migração ou promessa de disponibilidade; implantação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
+        },
+        {
+          "id": "apple-developer-id-g2-continuity-readiness",
+          "title": "Revise a continuidade de assinatura Apple Developer ID G2",
+          "intro": "A autoridade de certificação original do Apple Developer ID expira em 2027-02-01. Os certificados afetados não poderão mais assinar software após essa data. Verifique o emissor de cada certificado final Developer ID Application e Developer ID Installer, não apenas nome ou validade: G2 indica a autoridade atual. O titular da conta pode providenciar substituições separadas para cada tipo afetado. Selecione G2 Sub-CA com Xcode 11.4.1 ou posterior; a autoridade G2 é válida até 2031, mas seus certificados de assinatura duram um ano e exigem renovação anual. Pacotes instaladores (.pkg) afetados devem ser assinados novamente antes do prazo ou novas instalações falharão. Apps Mac já assinados e notarizados com carimbo de tempo seguro continuam utilizáveis; versões futuras precisam do novo certificado e carimbo de tempo seguro para notarização. Não é descontinuação do macOS, de todos os certificados Apple ou de todos os apps existentes. https://developer.apple.com/news/?id=w4atic4c · https://developer.apple.com/help/account/certificates/replace-developer-id-certificates",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade de assinatura Apple",
+              "description": "Avalie inventário fictício de emissores de certificados finais, tipos Application e Installer separados, pipelines de publicação, distribuição de pacotes, evidências de carimbo de tempo e notarização, responsável por renovação e testes controlados de homologação. Não coletar chaves privadas, credenciais, identidades de assinatura ou pacotes reais. Sem emissão, revogação, assinatura, notarização ou publicação; implantação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery gratuito online"
@@ -1248,6 +1276,20 @@
               "linkLabel": "Iniciar Discovery gratuito online"
             }
           ]
+        },
+        {
+          "id": "apple-developer-id-g2-continuity-readiness",
+          "title": "Revise la continuidad de firma de Apple Developer ID G2",
+          "intro": "La autoridad de certificación original de Apple Developer ID vence el 2027-02-01. Los certificados afectados ya no podrán firmar software después de esa fecha. Verifique el emisor de cada certificado final Developer ID Application y Developer ID Installer, no solo su nombre o vencimiento: G2 identifica la autoridad actual. El titular de la cuenta puede gestionar reemplazos separados para cada tipo afectado. Seleccione G2 Sub-CA con Xcode 11.4.1 o posterior; la autoridad G2 es válida hasta 2031, pero sus certificados de firma duran un año y deben renovarse anualmente. Los paquetes instaladores (.pkg) afectados deben volver a firmarse antes del plazo o fallarán las nuevas instalaciones. Las apps Mac previamente firmadas y notarizadas con marca de tiempo segura siguen siendo utilizables; las versiones futuras requieren el nuevo certificado y marca de tiempo segura para notarización. No es la retirada de macOS, todos los certificados Apple ni todas las apps existentes. https://developer.apple.com/news/?id=w4atic4c · https://developer.apple.com/help/account/certificates/replace-developer-id-certificates",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad de firma Apple",
+              "description": "Revise un inventario ficticio de emisores de certificados finales, tipos Application e Installer separados, pipelines de publicación, distribución de paquetes, evidencias de marca de tiempo y notarización, responsable de renovación y pruebas controladas de preproducción. Sin recopilar claves privadas, credenciales, identidades de firma ni paquetes reales. Sin emisión, revocación, firma, notarización ni publicación; implementación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito online"
+            }
+          ]
         }
       ]
     },
@@ -1651,6 +1693,20 @@
               "linkLabel": "Démarrer Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "apple-developer-id-g2-continuity-readiness",
+          "title": "Vérifiez la continuité de signature Apple Developer ID G2",
+          "intro": "L’autorité de certification Apple Developer ID d’origine arrive à expiration le 2027-02-01. Les certificats concernés ne pourront plus signer de logiciels après cette date. Vérifiez l’émetteur de chaque certificat final Developer ID Application et Developer ID Installer, pas seulement son nom ou son échéance : G2 identifie l’autorité actuelle. Le titulaire du compte peut organiser des remplacements distincts pour chaque type concerné. Sélectionnez G2 Sub-CA avec Xcode 11.4.1 ou ultérieur ; l’autorité G2 reste valide jusqu’en 2031, mais ses certificats de signature durent un an et doivent être renouvelés annuellement. Les paquets d’installation (.pkg) concernés doivent être signés à nouveau avant l’échéance, sans quoi les nouvelles installations échoueront. Les apps Mac déjà signées et notarisées avec un horodatage sécurisé restent utilisables ; les versions futures nécessitent le nouveau certificat et un horodatage sécurisé pour la notarisation. Il ne s’agit pas du retrait de macOS, de tous les certificats Apple ni de toutes les apps existantes. https://developer.apple.com/news/?id=w4atic4c · https://developer.apple.com/help/account/certificates/replace-developer-id-certificates",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité de signature Apple",
+              "description": "Examinez un inventaire fictif des émetteurs de certificats finaux, types Application et Installer distincts, chaînes de publication, distribution des paquets, preuves d’horodatage et de notarisation, responsable des renouvellements et essais contrôlés en préproduction. Ne recueillez ni clés privées, ni identifiants, ni identités de signature, ni paquets réels. Aucune émission, révocation, signature, notarisation ou publication ; mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer Discovery gratuit en ligne"
+            }
+          ]
         }
       ]
     },
@@ -2049,6 +2105,20 @@
             {
               "name": "Kostenlose Discovery zur Kontinuität der AWS-Datenbereitstellung",
               "description": "Fiktives Anbieter-/Abonnenteninventar, Verträge, Bereitstellungswege, Aufbewahrungsrechte, Zugriffslebenszyklus, API- und IaC-Abhängigkeiten sowie Validierungs- und Rücksetzungsnachweise prüfen. Keine realen Daten, Zugangsdaten, Verträge, Endpunktzugriffe, Exporte, Migrationen oder Verfügbarkeitszusagen; kostenpflichtige Umsetzung separat vereinbaren.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "apple-developer-id-g2-continuity-readiness",
+          "title": "Kontinuität der Apple Developer ID G2-Signierung prüfen",
+          "intro": "Die ursprüngliche Apple Developer ID-Zertifizierungsstelle läuft am 2027-02-01 ab. Betroffene Zertifikate können danach keine Software mehr signieren. Prüfen Sie den Aussteller jedes Endzertifikats Developer ID Application und Developer ID Installer, nicht nur Namen oder Ablaufdatum: G2 kennzeichnet die aktuelle Zertifizierungsstelle. Der Accountinhaber kann für jeden betroffenen Typ einen eigenen Ersatz veranlassen. Wählen Sie G2 Sub-CA mit Xcode 11.4.1 oder neuer; die G2-Zertifizierungsstelle ist bis 2031 gültig, ihre Signaturzertifikate gelten jedoch ein Jahr und müssen jährlich erneuert werden. Betroffene Installationspakete (.pkg) müssen vor dem Stichtag neu signiert werden, andernfalls scheitern Neuinstallationen. Bereits signierte und notarisierte Mac-Apps mit sicherem Zeitstempel bleiben nutzbar; künftige Versionen benötigen das neue Zertifikat und einen sicheren Zeitstempel zur Notarisierung. Dies ist keine Einstellung von macOS, aller Apple-Zertifikate oder aller bestehenden Apps. https://developer.apple.com/news/?id=w4atic4c · https://developer.apple.com/help/account/certificates/replace-developer-id-certificates",
+          "resources": [
+            {
+              "name": "Kostenlose Discovery zur Kontinuität der Apple-Signierung",
+              "description": "Fiktives Inventar der Endzertifikatsaussteller, getrennte Typen Application und Installer, Release-Pipelines, Paketverteilung, Zeitstempel- und Notarisierungsnachweise, Erneuerungsverantwortung sowie kontrollierte Vorproduktionstests prüfen. Keine privaten Schlüssel, Zugangsdaten, Signieridentitäten oder echten Pakete erfassen. Keine Ausstellung, Sperrung, Signierung, Notarisierung oder Veröffentlichung; kostenpflichtige Umsetzung separat vereinbaren.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
