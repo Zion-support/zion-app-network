@@ -7934,6 +7934,21 @@ class LocalizedGuideTests(unittest.TestCase):
                 example = dest.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
                 self.assertIn('420 kWh', example)
                 self.assertIn('330 kWh', example)
+                lang = guides.UI[locale]['lang']
+                return_href = guides.route(q4, locale) + '#energy'
+                if locale == 'pt':
+                    self.assertTrue(return_href.endswith('network-q4-2026-showcase-pt.html#energy'))
+                for rendered in (dest, (ROOT / guides.local_path(meter, locale)).read_text(encoding='utf-8')):
+                    energy = rendered.split('id="energy-water"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual([a for a in Page(energy).find('a') if a['href'] == return_href],
+                                     [{'href': return_href, 'hreflang': lang}])
+                    self.assertEqual(energy.count('EN-08'), 1)
+                    self.assertEqual(len(Page(energy).find('article')), 9)
+                q4_page = Page((ROOT / guides.local_path(q4, locale)).read_text(encoding='utf-8'))
+                self.assertEqual(q4_page.find('html')[0]['lang'], lang)
+                self.assertEqual([s.get('tabindex') for s in q4_page.find('section')
+                                  if s.get('id') == 'energy'], ['-1'])
+
 
     def test_missing_meter_reading_has_a_focusable_local_round_trip(self):
         for suffix, lang in (('', 'en'), ('-pt-br', 'pt-BR'), ('-es', 'es'),
@@ -7942,7 +7957,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 baseline = f'app-network-batch78-oct04{suffix}.html'
                 missing = f'app/network-green-energy-education-showcase{suffix}.html'
                 for filename, section_id, link_index, expected_count, href in (
-                    (baseline, 'energy-water', 12, 14, f'/zion-app-network/{missing}#energy'),
+                    (baseline, 'energy-water', 12, 15, f'/zion-app-network/{missing}#energy'),
                     (missing, 'energy', 1, 6,
                      f'https://ziontechgroup.com/zion-app-network/{baseline}#energy-water'),
                 ):
@@ -8635,7 +8650,7 @@ class LocalizedGuideTests(unittest.TestCase):
                 cases_href = f'/zion-app-network/cases-{locale}.html#capacity'
                 self.assertEqual([a for a in Page(source).find('a') if a['href'] == cases_href],
                                  [{'href': cases_href, 'hreflang': lang}])
-                self.assertEqual(len(Page(source).find('article')), 8)
+                self.assertEqual(len(Page(source).find('article')), 9)
                 self.assertEqual(len(Page(source).find('table')), 1)
                 case_layout = (ROOT / '_layouts/work_cases.html').read_text(encoding='utf-8')
                 self.assertIn('<section id="{{ pair[0] }}" class="card" tabindex="-1">', case_layout)

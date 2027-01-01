@@ -227,6 +227,13 @@
               "href": "/zion-app-network/cases-en.html#capacity",
               "description": "If a workload completes fewer jobs, total energy can fall even as energy per finished job rises. Compare jobs with equivalent scope and check the completed count.",
               "linkLabel": "Return to the cloud energy example"
+            },
+            {
+              "name": "Separate the energy tariff from measured consumption",
+              "description": "Fictional scenario EN-08: the same meter records 1,000 kWh in each comparable period. At illustrative rates of USD 0.20 and USD 0.18 per kWh, the variable charge is USD 200 and USD 180. The modeled charge falls by USD 20, while consumption is unchanged. This is not measured energy savings, an emissions result or the total bill. Check fixed charges, taxes and the confirmed tariff before a purchase decision.",
+              "href": "/zion-app-network/app/network-q4-2026-showcase.html#energy",
+              "language": "en",
+              "linkLabel": "Return to energy and sustainability planning"
             }
           ],
           "table": {
@@ -472,6 +479,13 @@
               "href": "/zion-app-network/cases-pt.html#capacity",
               "description": "Se a carga termina menos tarefas, o total de energia pode cair mesmo com aumento por tarefa concluída. Compare tarefas de escopo equivalente e confira quantas terminaram.",
               "linkLabel": "Voltar ao exemplo de energia em nuvem"
+            },
+            {
+              "name": "Separe a tarifa de energia do consumo medido",
+              "description": "Cenário fictício EN-08: o mesmo medidor registra 1.000 kWh em cada período comparável. Às tarifas ilustrativas de USD 0,20 e USD 0,18 por kWh, a parcela variável é de USD 200 e USD 180. O valor simulado cai USD 20, enquanto o consumo permanece igual. Isso não representa economia de energia medida, resultado de emissões nem a fatura total. Confira os encargos fixos, tributos e a tarifa confirmada antes de decidir pela compra.",
+              "href": "/zion-app-network/app/network-q4-2026-showcase-pt.html#energy",
+              "language": "pt",
+              "linkLabel": "Volte ao planejamento de energia e sustentabilidade"
             }
           ],
           "table": {
@@ -717,6 +731,13 @@
               "href": "/zion-app-network/cases-es.html#capacity",
               "description": "Si se terminan menos tareas, el consumo total puede bajar aunque aumente el consumo por tarea completada. Compare tareas de alcance equivalente y compruebe cuántas terminaron.",
               "linkLabel": "Volver al ejemplo de energía en la nube"
+            },
+            {
+              "name": "Separe la tarifa energética del consumo medido",
+              "description": "Escenario ficticio EN-08: el mismo contador registra 1.000 kWh en cada periodo comparable. Con tarifas ilustrativas de USD 0,20 y USD 0,18 por kWh, el cargo variable es de USD 200 y USD 180. El cargo modelado disminuye USD 20, mientras el consumo no cambia. Esto no representa un ahorro energético medido, un resultado de emisiones ni la factura total. Compruebe los cargos fijos, los impuestos y la tarifa confirmada antes de decidir una compra.",
+              "href": "/zion-app-network/app/network-q4-2026-showcase-es.html#energy",
+              "language": "es",
+              "linkLabel": "Vuelva a la planificación de energía y sostenibilidad"
             }
           ],
           "table": {
@@ -962,6 +983,13 @@
               "href": "/zion-app-network/cases-fr.html#capacity",
               "description": "Un lot peut consommer moins d’énergie au total tout en consommant plus par tâche terminée. Comparez des tâches de périmètre équivalent et contrôlez le nombre de tâches terminées.",
               "linkLabel": "Revenir à l’exemple d’énergie dans le cloud"
+            },
+            {
+              "name": "Distinguez le tarif de l’énergie de la consommation mesurée",
+              "description": "Scénario fictif EN-08 : le même compteur enregistre 1 000 kWh sur chaque période comparable. Aux tarifs indicatifs de 0,20 USD et 0,18 USD par kWh, la part variable s’élève à 200 USD et 180 USD. La part simulée diminue de 20 USD, tandis que la consommation reste inchangée. Cela ne représente ni économie d’énergie mesurée, ni résultat d’émissions, ni facture totale. Vérifiez les charges fixes, les taxes et le tarif confirmé avant toute décision d’achat.",
+              "href": "/zion-app-network/app/network-q4-2026-showcase-fr.html#energy",
+              "language": "fr",
+              "linkLabel": "Revenir à la planification de l’énergie et de la durabilité"
             }
           ],
           "table": {
@@ -1207,6 +1235,13 @@
               "href": "/zion-app-network/cases-de.html#capacity",
               "description": "Wenn weniger Aufgaben abgeschlossen werden, kann der Gesamtverbrauch sinken und der Verbrauch je Aufgabe trotzdem steigen. Vergleichen Sie Aufgaben mit gleichem Umfang und prüfen Sie die Anzahl der abgeschlossenen Aufgaben.",
               "linkLabel": "Zum Beispiel für Cloud-Energie zurückkehren"
+            },
+            {
+              "name": "Energietarif vom gemessenen Verbrauch trennen",
+              "description": "Fiktives Szenario EN-08: Derselbe Zähler erfasst in jedem vergleichbaren Zeitraum 1.000 kWh. Bei beispielhaften Tarifen von 0,20 USD und 0,18 USD je kWh beträgt der variable Kostenanteil 200 USD bzw. 180 USD. Der modellierte Betrag sinkt um 20 USD, während der Verbrauch unverändert bleibt. Das belegt weder eine gemessene Energieeinsparung noch ein Emissionsergebnis oder die Gesamtrechnung. Prüfen Sie Fixkosten, Steuern und den bestätigten Tarif vor einer Kaufentscheidung.",
+              "href": "/zion-app-network/app/network-q4-2026-showcase-de.html#energy",
+              "language": "de",
+              "linkLabel": "Zur Energie- und Nachhaltigkeitsplanung zurückkehren"
             }
           ],
           "table": {
