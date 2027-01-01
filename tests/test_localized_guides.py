@@ -5998,6 +5998,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 }, {
                     "href": f"/zion-app-network/{quote}#quote-landed-cost-example",
                     "hreflang": lang, "data-landed-cost-return": None,
+                }, {
+                    "href": f"/zion-app-network/equipment-lifecycle-decision-guide-2026{suffix}.html#equipment-offer-comparison",
+                    "hreflang": lang,
                 }])
                 quote_html = (ROOT / quote).read_text(encoding="utf-8")
                 self.assertEqual(Page(quote_html).find("html")[0]["lang"], lang)
@@ -6478,7 +6481,38 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(panel.count('DEMO-USB-C-01'), 2)
                 self.assertEqual(panel.count('DEMO-USB-C-02'), 1)
                 self.assertIn(gates[locale], panel)
-                self.assertEqual(Page(panel).find('a'), [{'href': catalog_href, 'hreflang': lang}])
+                forward_labels = {
+                    'en': 'Compare confirmed costs for the same service scope (separate fictional example)',
+                    'pt': 'Compare custos confirmados para o mesmo escopo de serviço (exemplo fictício separado)',
+                    'es': 'Compare los costes confirmados para el mismo alcance del servicio (ejemplo ficticio aparte)',
+                    'fr': 'Comparez les coûts confirmés pour un même périmètre de prestation (exemple fictif distinct)',
+                    'de': 'Bestätigte Kosten bei gleichem Leistungsumfang vergleichen (separates fiktives Beispiel)',
+                }
+                back_labels = {
+                    'en': 'Check whether equipment offers are comparable (separate fictional example)',
+                    'pt': 'Verifique se as ofertas de equipamentos são comparáveis (exemplo fictício separado)',
+                    'es': 'Compruebe si las ofertas de equipos son comparables (ejemplo ficticio aparte)',
+                    'fr': 'Vérifiez si les offres de matériel sont comparables (exemple fictif distinct)',
+                    'de': 'Prüfen, ob Geräteangebote vergleichbar sind (separates fiktives Beispiel)',
+                }
+                supplier_href = f'/zion-app-network/supplier-coverage.html#confirmed-quote-{locale}'
+                self.assertIn(f'<a href="{supplier_href}" hreflang="{lang}">{forward_labels[locale]}</a>', panel)
+                self.assertEqual(Page(panel).find('a'), [
+                    {'href': catalog_href, 'hreflang': lang},
+                    {'href': supplier_href, 'hreflang': lang},
+                ])
+                self.assertEqual(source.count(f'href="{supplier_href}"'), 1)
+                supplier = (ROOT / "supplier-coverage.html").read_text(encoding='utf-8')
+                native = supplier.split(f'<section id="{locale}" lang="{lang}"', 1)[1].split('</section>', 1)[0]
+                supplier_panel = native.split(f'id="confirmed-quote-{locale}"', 1)[1].split('</div>', 1)[0]
+                self.assertIn('tabindex="-1"', supplier_panel.split('>', 1)[0])
+                self.assertEqual(len(Page(supplier_panel).find('p')), 3)
+                self.assertEqual([a for a in Page(supplier_panel).find('a') if a['href'] == destination],
+                                 [{'href': destination, 'hreflang': lang}])
+                self.assertEqual(supplier.count(f'href="{destination}"'), 1)
+                self.assertIn(f'<a href="{destination}" hreflang="{lang}">{back_labels[locale]}</a>', supplier_panel)
+                self.assertEqual(Page(supplier_panel).find('form') + Page(supplier_panel).find('script')
+                                 + Page(supplier_panel).find('input'), [])
                 self.assertEqual(Page(panel).find('form') + Page(panel).find('script'), [])
                 self.assertEqual(len(Page(panel).find('p')), 5)
                 self.assertIn('preserve-field-guide-fragments-v2.js?v=equipment-cases-3', source)
