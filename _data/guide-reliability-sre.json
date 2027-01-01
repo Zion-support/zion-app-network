@@ -1273,7 +1273,7 @@
               "description": "Inventaríe esquemas saneados de jobs, dependencias de API con alcance, destinos y costes de trazas y lógica de filtros ANSI. Ensaye validación ficticia de JSONL content, casos vacío/nulo, autorización de privilegio mínimo y evidencia de uso; compare resultados, retención, responsables y contingencia antes de cambios. Sin credenciales, datos personales, acceso real al tenant ni garantía de precio/disponibilidad. Implementación de pago con alcance separado.",
               "href": "https://ziontechgroup.com/es/discovery/#dq",
               "language": "es",
-              "linkLabel": "Iniciar Discovery gratuito online"
+              "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
         },
@@ -1287,7 +1287,7 @@
               "description": "Revise una matriz ficticia de roles efectivos, application role frente a rol de cuenta, propiedad de objetos, continuidad de funciones de métricas programadas, integraciones de notificación y costes medidos. Defina aceptación de mínimo privilegio y control autorizado antes de remediar. Sin consultas reales, datos, credenciales, concesiones, acceso a cuenta ni cambios; implantación de pago separada.",
               "href": "https://ziontechgroup.com/es/discovery/#dq",
               "language": "es",
-              "linkLabel": "Iniciar Discovery gratuito online"
+              "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
         },
@@ -1301,7 +1301,7 @@
               "description": "Revise un inventario ficticio de proveedor/suscriptor, contratos, métodos de entrega, derechos de retención, ciclo de acceso, dependencias API e IaC y evidencias de validación y reversión. Sin datos reales, credenciales, contratos, acceso a endpoints, exportación, migración ni promesa de disponibilidad; implementación de pago separada.",
               "href": "https://ziontechgroup.com/es/discovery/#dq",
               "language": "es",
-              "linkLabel": "Iniciar Discovery gratuito online"
+              "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
         },
@@ -1315,7 +1315,7 @@
               "description": "Revise un inventario ficticio de emisores de certificados finales, tipos Application e Installer separados, pipelines de publicación, distribución de paquetes, evidencias de marca de tiempo y notarización, responsable de renovación y pruebas controladas de preproducción. Sin recopilar claves privadas, credenciales, identidades de firma ni paquetes reales. Sin emisión, revocación, firma, notarización ni publicación; implementación de pago separada.",
               "href": "https://ziontechgroup.com/es/discovery/#dq",
               "language": "es",
-              "linkLabel": "Iniciar Discovery gratuito online"
+              "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
         },
