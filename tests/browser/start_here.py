@@ -2971,7 +2971,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         helper = "assets/preserve-field-guide-fragments-v2.js"
-        page.route(root + helper + "?v=equipment-cases-2", lambda route:
+        page.route(root + helper + "?v=equipment-cases-3", lambda route:
                    route.fulfill(path=ROOT / helper, content_type="text/javascript"))
         for lang, (suffix, _) in LOCALES.items():
             collection_suffix = "-pt" if lang == "pt-BR" else suffix
@@ -3907,7 +3907,7 @@ class StartHereBrowserTests(unittest.TestCase):
         page.set_viewport_size({"width": 390, "height": 640})
         base = ORIGIN + GUIDE_ROOT
         asset = "assets/preserve-field-guide-fragments-v2.js"
-        version = asset + "?v=equipment-cases-2"
+        version = asset + "?v=equipment-cases-3"
         page.route(base + version, lambda route: route.fulfill(
             path=ROOT / asset, content_type="text/javascript"
         ))
@@ -3919,7 +3919,7 @@ class StartHereBrowserTests(unittest.TestCase):
             page.route(base + filename, lambda route, *, path=ROOT / filename:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
         sections = ("equipment-availability-example", "equipment-purchase-lot", "equipment-destination-example",
-                    "warranty-repair-cost-example")
+                    "warranty-repair-cost-example", "equipment-offer-comparison")
         locales = list(urls)
         for index, locale in enumerate(locales):
             other = locales[(index + 1) % len(locales)]
