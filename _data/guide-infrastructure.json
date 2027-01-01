@@ -314,6 +314,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "cisco-x2-optics-continuity-readiness",
+          "title": "Plan Cisco X2 optics continuity",
+          "intro": "Cisco EOL13807 covers 10G optical modules X2-10GB-SR, X2-10GB-SR=, X2-10GB-LR, X2-10GB-LR= and X2-10GB-LR++=; hardware end of sale was 2022-03-01, maintenance and new service attachment ended 2023-03-01, and contract renewal ended 2026-05-30. Separate bulletin EOL14481 covers the X2-to-SFP+ adapter CVR-X2-SFP10G and CVR-X2-SFP10G=; end of sale was 2022-02-16, new service attachment ended 2023-02-16 and renewal ended 2026-05-14. Both list hardware last date of support 2027-02-28, subject to existing service entitlement or warranty. Neither bulletin identifies a direct replacement; certified refurbished equipment may be limited by country and availability until the support deadline. This is not a shutdown announcement or retirement of all SFP+ optics or switches. Confirm actual chassis, line card, software, both endpoint optics, fiber type, connector, distance, optical loss and power budget against authorized compatibility and interoperability guidance. Do not assume a replacement port or adapter is equivalent, available or supported. https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/eos-eol-notice-c51-2358104.html · https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/x2-port-adpater-eol.html · https://tmgmatrix.cisco.com/ · https://optsel.cisco.com/",
+          "resources": [
+            {
+              "name": "Free Cisco X2 continuity Discovery",
+              "description": "Review sanitized product IDs, support entitlement, link topology, optical measurements, redundancy and change windows with fictional scenarios. Plan acceptance and recovery with authorized vendor guidance; no promised zero downtime, compatibility or stock. No real network access, credentials, purchase, dispatch or changes; paid implementation separately scoped.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -642,6 +656,20 @@
             {
               "name": "Discovery gratuito de continuidade Prisma Access Colo Connect",
               "description": "Revise contrato/SKU, horizonte de renovação, topologia de sites e enlaces, distribuição do tráfego, requisitos de pico e por fluxo, reserva HA e dependências sanitizados. Simule failover fictício e critérios de aceite, planeje janelas de mudança e recuperação aprovada pelo fabricante. Sem tráfego real, credenciais ou acesso à rede; sem compra, despacho ou alterações. Implementação paga com escopo separado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Inicie o Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "cisco-x2-optics-continuity-readiness",
+          "title": "Planeje a continuidade das ópticas Cisco X2",
+          "intro": "O boletim Cisco EOL13807 abrange os módulos ópticos 10G X2-10GB-SR, X2-10GB-SR=, X2-10GB-LR, X2-10GB-LR= e X2-10GB-LR++=; fim de venda de hardware em 2022-03-01, manutenção e inclusão em novos contratos encerradas em 2023-03-01, renovação encerrada em 2026-05-30. O boletim separado EOL14481 abrange os adaptadores X2 para SFP+ CVR-X2-SFP10G e CVR-X2-SFP10G=; fim de venda em 2022-02-16, inclusão em novos contratos encerrada em 2023-02-16 e renovação encerrada em 2026-05-14. Ambos indicam última data de suporte de hardware em 2027-02-28, condicionada ao contrato ou garantia vigente. Nenhum boletim indica substituto direto; equipamento recondicionado certificado pode ter disponibilidade limitada por país até o prazo de suporte. Não é anúncio de desligamento nem aposentadoria de todas as ópticas SFP+ ou switches. Confirme chassi, placa de linha, software, ópticas nas duas pontas, tipo de fibra, conector, distância, perdas ópticas e orçamento de potência com orientação autorizada de compatibilidade e interoperabilidade. Não presuma equivalência, disponibilidade ou suporte de outra porta ou adaptador. https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/eos-eol-notice-c51-2358104.html · https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/x2-port-adpater-eol.html · https://tmgmatrix.cisco.com/ · https://optsel.cisco.com/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidade Cisco X2",
+              "description": "Revise IDs de produto e contratos sanitizados, topologia, medições ópticas, redundância e janelas de mudança com cenários fictícios. Planeje aceitação e recuperação segundo orientação autorizada, sem garantir indisponibilidade zero, compatibilidade ou estoque. Sem acesso real à rede, credenciais, compra, despacho ou alterações; implantação paga com escopo separado.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Inicie o Discovery online gratuito"
@@ -980,6 +1008,20 @@
               "linkLabel": "Inicia Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "cisco-x2-optics-continuity-readiness",
+          "title": "Planifique la continuidad de ópticas Cisco X2",
+          "intro": "El boletín Cisco EOL13807 cubre módulos ópticos 10G X2-10GB-SR, X2-10GB-SR=, X2-10GB-LR, X2-10GB-LR= y X2-10GB-LR++=; fin de venta de hardware el 2022-03-01, mantenimiento y alta en nuevos contratos el 2023-03-01, renovación hasta el 2026-05-30. El boletín independiente EOL14481 cubre los adaptadores X2 a SFP+ CVR-X2-SFP10G y CVR-X2-SFP10G=; fin de venta el 2022-02-16, alta en nuevos contratos el 2023-02-16 y renovación hasta el 2026-05-14. Ambos indican último día de soporte de hardware el 2027-02-28, sujeto a contrato o garantía vigente. Ninguno identifica sustituto directo; los equipos reacondicionados certificados pueden tener disponibilidad limitada por país hasta la fecha de soporte. No es un anuncio de apagado ni retirada de todos los módulos SFP+ o switches. Confirme chasis, tarjeta de línea, software, ópticas en ambos extremos, tipo de fibra, conector, distancia, pérdida óptica y presupuesto de potencia según orientación autorizada de compatibilidad e interoperabilidad. No presuma equivalencia, disponibilidad o soporte de otro puerto o adaptador. https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/eos-eol-notice-c51-2358104.html · https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/x2-port-adpater-eol.html · https://tmgmatrix.cisco.com/ · https://optsel.cisco.com/",
+          "resources": [
+            {
+              "name": "Discovery gratuito de continuidad Cisco X2",
+              "description": "Revise IDs de producto y contratos anonimizados, topología, mediciones ópticas, redundancia y ventanas de cambio mediante casos ficticios. Planifique aceptación y recuperación con orientación autorizada, sin garantizar cero interrupciones, compatibilidad ni existencias. Sin acceso real a redes, credenciales, compras, desplazamientos o cambios; implantación de pago separada.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Inicia Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1313,6 +1355,20 @@
               "linkLabel": "Commencer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "cisco-x2-optics-continuity-readiness",
+          "title": "Préparez la continuité des optiques Cisco X2",
+          "intro": "Le bulletin Cisco EOL13807 couvre les modules optiques 10G X2-10GB-SR, X2-10GB-SR=, X2-10GB-LR, X2-10GB-LR= et X2-10GB-LR++= ; fin de vente matérielle le 2022-03-01, maintenance et nouveaux contrats le 2023-03-01, renouvellement jusqu’au 2026-05-30. Le bulletin distinct EOL14481 concerne les adaptateurs X2 vers SFP+ CVR-X2-SFP10G et CVR-X2-SFP10G= ; fin de vente le 2022-02-16, nouveaux contrats le 2023-02-16 et renouvellement jusqu’au 2026-05-14. Les deux fixent la dernière date de support matériel au 2027-02-28, sous réserve du contrat ou de la garantie en vigueur. Aucun bulletin n’indique de remplacement direct ; les équipements reconditionnés certifiés peuvent être disponibles en quantité limitée selon le pays jusqu’à la date de support. Il ne s’agit ni d’une annonce d’arrêt ni du retrait de toutes les optiques SFP+ ou des commutateurs. Vérifiez le châssis, la carte de ligne, le logiciel, les optiques aux deux extrémités, le type de fibre, le connecteur, la distance, la perte optique et le budget de puissance avec les références autorisées de compatibilité et d’interopérabilité. Ne présumez ni équivalence, ni disponibilité, ni prise en charge d’un autre port ou adaptateur. https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/eos-eol-notice-c51-2358104.html · https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/x2-port-adpater-eol.html · https://tmgmatrix.cisco.com/ · https://optsel.cisco.com/",
+          "resources": [
+            {
+              "name": "Discovery gratuit de continuité Cisco X2",
+              "description": "Examinez les IDs produit et contrats expurgés, la topologie, les mesures optiques, la redondance et les fenêtres de changement à partir de cas fictifs. Planifiez la recette et la reprise selon les références autorisées, sans garantir absence d’interruption, compatibilité ou stock. Aucun accès réel au réseau, identifiant, achat, intervention ou changement ; mise en œuvre payante distincte.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Commencer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1641,6 +1697,20 @@
             {
               "name": "Kostenlose Prisma Access Colo Connect Kontinuitäts-Discovery",
               "description": "Prüfen Sie bereinigte Vertrags-/SKU-Daten, Verlängerungshorizont, Standort- und Leitungstopologie, Traffic-Verteilung, Spitzen- und Einzel-Flow-Anforderungen, HA-Reserve und Abhängigkeiten. Proben Sie fiktives Failover und Abnahmekriterien, planen Sie Änderungsfenster und genehmigte Wiederherstellung. Kein realer Traffic, keine Zugangsdaten oder Netzwerkzugriffe; keine Käufe, Technikerentsendung oder Änderungen. Kostenpflichtige Umsetzung mit getrenntem Umfang.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenlose Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "cisco-x2-optics-continuity-readiness",
+          "title": "Cisco-X2-Optik-Kontinuität planen",
+          "intro": "Cisco EOL13807 betrifft die 10G-Optikmodule X2-10GB-SR, X2-10GB-SR=, X2-10GB-LR, X2-10GB-LR= und X2-10GB-LR++=; Verkaufsende der Hardware am 2022-03-01, Ende von Wartung und neuer Vertragsaufnahme am 2023-03-01, Vertragsverlängerung bis 2026-05-30. Das separate Bulletin EOL14481 betrifft die X2-zu-SFP+-Adapter CVR-X2-SFP10G und CVR-X2-SFP10G=; Verkaufsende am 2022-02-16, neue Vertragsaufnahme bis 2023-02-16 und Verlängerung bis 2026-05-14. Beide nennen 2027-02-28 als letzten Hardware-Supporttag unter bestehendem Supportvertrag oder Garantie. Keines der Bulletins nennt einen direkten Ersatz; zertifizierte Gebrauchtgeräte sind bis zum Supporttermin möglicherweise nur begrenzt und länderabhängig erhältlich. Dies ist keine Abschaltankündigung und kein Ende aller SFP+-Optiken oder Switches. Prüfen Sie Chassis, Linecard, Software, Optiken beider Endpunkte, Fasertyp, Stecker, Strecke, optische Dämpfung und Leistungsbudget anhand autorisierter Kompatibilitäts- und Interoperabilitätsangaben. Unterstellen Sie weder Gleichwertigkeit noch Verfügbarkeit oder Support eines anderen Ports oder Adapters. https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/eos-eol-notice-c51-2358104.html · https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/x2-port-adpater-eol.html · https://tmgmatrix.cisco.com/ · https://optsel.cisco.com/",
+          "resources": [
+            {
+              "name": "Kostenlose Cisco-X2-Kontinuitäts-Discovery",
+              "description": "Prüfen Sie bereinigte Produkt-IDs und Vertragsdaten, Topologie, optische Messwerte, Redundanz und Wartungsfenster anhand fiktiver Szenarien. Planen Sie Abnahme und Wiederherstellung nach autorisierten Vorgaben, ohne Ausfallfreiheit, Kompatibilität oder Lagerbestand zu garantieren. Keine realen Netzwerkzugriffe, Zugangsdaten, Käufe, Einsätze oder Änderungen; kostenpflichtige Umsetzung separat vereinbart.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenlose Online-Discovery starten"
