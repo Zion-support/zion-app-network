@@ -9852,7 +9852,9 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertEqual(html.count('href="#secops-labs-continuity"'), 1)
                 section = html.split('id="secops-labs-continuity"', 1)[1].split('</section>', 1)[0]
                 for term in ('SecOps Labs', '2026', '2027', '11',
-                             'chronicle/docs/deprecations', 'secops/google-secops-labs'):
+                             'chronicle/docs/deprecations', 'secops/google-secops-labs',
+                             'Alert Response Recommender', 'Pre-GA', 'LLM', 'Content Hub',
+                             'secops/alert-response-recommender'):
                     self.assertIn(term, section)
                 self.assertNotIn('<form', section)
                 prefix = '' if locale == 'pt' else '/' + locale
