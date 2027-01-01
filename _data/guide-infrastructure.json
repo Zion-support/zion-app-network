@@ -364,7 +364,7 @@
       ],
       "example": {
         "title": "Illustrative example: a capacity review",
-        "body": "With a hypothetical baseline of 50 virtual machines and annual growth of 20%, the capacity calculator shows 60 virtual machines in year one. This is a formula result, not observed demand or remaining capacity. Record who owns the baseline and compare the scenario with real measurements before using it in an equipment request. Backup acceptance still requires separate restore-test evidence."
+        "body": "With a hypothetical baseline of 50 virtual machines and annual growth of 20%, the capacity calculator shows 60 virtual machines in year one. This is a formula result, not observed demand or remaining capacity. Record who owns the baseline and compare the scenario with real measurements before using it in an equipment request. Backup acceptance still requires separate restore-test evidence. For a fictional pool of identical VM profiles, assume an illustrative envelope of 70 slots and reserve 5 slots for recovery. The usable planning envelope is 65 slots; projected demand of 60 leaves 5 planning slots. This does not establish actual CPU, RAM, storage or host capacity, or approve a purchase."
       }
     },
     "pt": {
@@ -725,7 +725,7 @@
       ],
       "example": {
         "title": "Exemplo ilustrativo: uma revisão de capacidade",
-        "body": "Com uma base hipotética de 50 máquinas virtuais e crescimento anual de 20%, a calculadora mostra 60 máquinas virtuais no primeiro ano. É um resultado de fórmula, não demanda observada ou capacidade restante. Registre o responsável pela base e compare o cenário com medições reais antes de usá-lo em uma solicitação de equipamentos. A aceitação do backup exige evidências separadas de testes de restauração."
+        "body": "Com uma base hipotética de 50 máquinas virtuais e crescimento anual de 20%, a calculadora mostra 60 máquinas virtuais no primeiro ano. É um resultado de fórmula, não demanda observada ou capacidade restante. Registre o responsável pela base e compare o cenário com medições reais antes de usá-lo em uma solicitação de equipamentos. A aceitação do backup exige evidências separadas de testes de restauração. Para um conjunto fictício de VMs com perfis idênticos, considere um limite ilustrativo de 70 vagas e reserve 5 para recuperação. O limite utilizável no planejamento é de 65 vagas; a demanda projetada de 60 deixa 5 vagas no cenário. Isso não comprova capacidade real de CPU, RAM, armazenamento ou hosts, nem aprova uma compra."
       }
     },
     "es": {
@@ -1086,7 +1086,7 @@
       ],
       "example": {
         "title": "Ejemplo ilustrativo: una revisión de capacidad",
-        "body": "Con una base hipotética de 50 máquinas virtuales y un crecimiento anual del 20%, la calculadora muestra 60 máquinas virtuales en el primer año. Es el resultado de una fórmula, no demanda observada ni capacidad restante. Registre quién es responsable de la base y compare el escenario con mediciones reales antes de utilizarlo en una solicitud de equipos. La aceptación del respaldo requiere pruebas independientes de restauración."
+        "body": "Con una base hipotética de 50 máquinas virtuales y un crecimiento anual del 20%, la calculadora muestra 60 máquinas virtuales en el primer año. Es el resultado de una fórmula, no demanda observada ni capacidad restante. Registre quién es responsable de la base y compare el escenario con mediciones reales antes de utilizarlo en una solicitud de equipos. La aceptación del respaldo requiere pruebas independientes de restauración. Para un conjunto ficticio de máquinas virtuales con perfiles idénticos, suponga un límite ilustrativo de 70 plazas y reserve 5 para recuperación. El límite utilizable para planificar es de 65 plazas; la demanda proyectada de 60 deja 5 plazas en el escenario. Esto no acredita capacidad real de CPU, RAM, almacenamiento o servidores anfitriones ni autoriza una compra."
       }
     },
     "fr": {
@@ -1447,7 +1447,7 @@
       ],
       "example": {
         "title": "Exemple illustratif : une revue de capacité",
-        "body": "Avec une base hypothétique de 50 machines virtuelles et une croissance annuelle de 20 %, le calculateur affiche 60 machines virtuelles la première année. Il s’agit d’un résultat de formule, pas d’une demande observée ni d’une capacité restante. Identifiez le responsable de la référence et comparez le scénario aux mesures réelles avant toute demande d’équipement. L’acceptation des sauvegardes exige des preuves distinctes de tests de restauration."
+        "body": "Avec une base hypothétique de 50 machines virtuelles et une croissance annuelle de 20 %, le calculateur affiche 60 machines virtuelles la première année. Il s’agit d’un résultat de formule, pas d’une demande observée ni d’une capacité restante. Identifiez le responsable de la référence et comparez le scénario aux mesures réelles avant toute demande d’équipement. L’acceptation des sauvegardes exige des preuves distinctes de tests de restauration. Pour un ensemble fictif de machines virtuelles de profils identiques, supposez une enveloppe indicative de 70 places et réservez-en 5 pour la reprise. L’enveloppe utilisable pour la planification est de 65 places ; la demande projetée de 60 laisse 5 places dans le scénario. Cela ne démontre aucune capacité réelle de CPU, de RAM, de stockage ou d’hôtes et n’autorise aucun achat."
       }
     },
     "de": {
@@ -1808,7 +1808,7 @@
       ],
       "example": {
         "title": "Illustratives Beispiel: eine Kapazitätsprüfung",
-        "body": "Bei einer hypothetischen Ausgangsbasis von 50 virtuellen Maschinen und 20 % jährlichem Wachstum zeigt der Rechner im ersten Jahr 60 virtuelle Maschinen. Das ist ein Formelergebnis, kein beobachteter Bedarf und keine verbleibende Kapazität. Dokumentieren Sie die Verantwortung für den Ausgangswert und vergleichen Sie das Szenario vor einer Geräteanforderung mit echten Messwerten. Die Abnahme von Sicherungen erfordert gesonderte Nachweise aus Wiederherstellungstests."
+        "body": "Bei einer hypothetischen Ausgangsbasis von 50 virtuellen Maschinen und 20 % jährlichem Wachstum zeigt der Rechner im ersten Jahr 60 virtuelle Maschinen. Das ist ein Formelergebnis, kein beobachteter Bedarf und keine verbleibende Kapazität. Dokumentieren Sie die Verantwortung für den Ausgangswert und vergleichen Sie das Szenario vor einer Geräteanforderung mit echten Messwerten. Die Abnahme von Sicherungen erfordert gesonderte Nachweise aus Wiederherstellungstests. Nehmen Sie für einen fiktiven Pool mit identischen VM-Profilen einen beispielhaften Rahmen von 70 Plätzen an und reservieren Sie 5 für die Wiederherstellung. Der nutzbare Planungsrahmen beträgt 65 Plätze; bei einem prognostizierten Bedarf von 60 bleiben im Szenario 5 Plätze. Dies belegt keine tatsächliche CPU-, RAM-, Speicher- oder Hostkapazität und gibt keinen Kauf frei."
       }
     }
   },
