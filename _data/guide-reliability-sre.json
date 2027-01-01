@@ -394,10 +394,14 @@
           "resources": [
             {
               "name": "Free Apigee LLM gateway Discovery",
-              "description": "Review fictional SDK contracts, fault envelopes, target validation, token/cache and blocked-request cohorts, least-privilege access and rollback readiness using synthetic fixtures. No real prompts, credentials, tenant access or production changes; paid implementation separately scoped.",
+              "description": "Review fictional SDK contracts, fault envelopes, target validation, token/cache and blocked-request cohorts, least-privilege access and rollback readiness using synthetic fixtures. No real prompts, credentials, tenant access or production changes; paid implementation separately scoped. Use the separate guide only to compare acceptance-test questions; do not reuse configurations or assume the services are equivalent.",
               "href": "https://ziontechgroup.com/en/discovery/#dq",
               "language": "en",
-              "linkLabel": "Start free online Discovery"
+              "linkLabel": "Start free online Discovery",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch77-oct04.html#azure-ai-gateway-resource-migration-readiness",
+                "label": "Review Azure AI Gateway migration"
+              }
             }
           ]
         },
@@ -839,10 +843,14 @@
           "resources": [
             {
               "name": "Discovery gratuito do gateway LLM Apigee",
-              "description": "Revise contratos fictícios de SDK, envelopes de falha, validação de destino, grupos de tokens/cache e bloqueios, privilégios mínimos e recuperação com cenários sintéticos. Sem prompts reais, credenciais, acesso ao ambiente ou mudanças em produção; implantação paga com escopo separado.",
+              "description": "Revise contratos fictícios de SDK, envelopes de falha, validação de destino, grupos de tokens/cache e bloqueios, privilégios mínimos e recuperação com cenários sintéticos. Sem prompts reais, credenciais, acesso ao ambiente ou mudanças em produção; implantação paga com escopo separado. Use o guia separado somente para comparar perguntas dos testes de aceite; não reutilize configurações nem presuma equivalência entre os serviços.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
-              "linkLabel": "Inicie o Discovery online gratuito"
+              "linkLabel": "Inicie o Discovery online gratuito",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch77-oct04-pt-br.html#azure-ai-gateway-resource-migration-readiness",
+                "label": "Revisar migração do Azure AI Gateway"
+              }
             }
           ]
         },
@@ -1284,10 +1292,14 @@
           "resources": [
             {
               "name": "Discovery gratuito del gateway LLM Apigee",
-              "description": "Revise contratos SDK ficticios, formatos de error, validación de destinos, cohortes de tokens/caché y peticiones bloqueadas, mínimos privilegios y recuperación mediante casos sintéticos. Sin prompts reales, credenciales, acceso al entorno o cambios en producción; implantación de pago con alcance separado.",
+              "description": "Revise contratos SDK ficticios, formatos de error, validación de destinos, cohortes de tokens/caché y peticiones bloqueadas, mínimos privilegios y recuperación mediante casos sintéticos. Sin prompts reales, credenciales, acceso al entorno o cambios en producción; implantación de pago con alcance separado. Use la guía separada solo para comparar preguntas de las pruebas de aceptación; no reutilice configuraciones ni suponga que los servicios son equivalentes.",
               "href": "https://ziontechgroup.com/es/discovery/#dq",
               "language": "es",
-              "linkLabel": "Inicia Discovery gratuito en línea"
+              "linkLabel": "Inicia Discovery gratuito en línea",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch77-oct04-es.html#azure-ai-gateway-resource-migration-readiness",
+                "label": "Revisar la migración de Azure AI Gateway"
+              }
             }
           ]
         },
@@ -1729,10 +1741,14 @@
           "resources": [
             {
               "name": "Discovery gratuit de la passerelle LLM Apigee",
-              "description": "Examinez des contrats SDK fictifs, les formats d’erreur, la validation des destinations, les groupes tokens/cache et requêtes bloquées, les privilèges minimaux et la reprise avec des cas synthétiques. Aucun prompt réel, identifiant, accès au tenant ou changement en production ; mise en œuvre payante distincte.",
+              "description": "Examinez des contrats SDK fictifs, les formats d’erreur, la validation des destinations, les groupes tokens/cache et requêtes bloquées, les privilèges minimaux et la reprise avec des cas synthétiques. Aucun prompt réel, identifiant, accès au tenant ou changement en production ; mise en œuvre payante distincte. Utilisez le guide distinct uniquement pour comparer les questions des tests d’acceptation ; ne réutilisez pas les configurations et ne supposez pas que les services sont équivalents.",
               "href": "https://ziontechgroup.com/fr/discovery/#dq",
               "language": "fr",
-              "linkLabel": "Commencer le Discovery gratuit en ligne"
+              "linkLabel": "Commencer le Discovery gratuit en ligne",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch77-oct04-fr.html#azure-ai-gateway-resource-migration-readiness",
+                "label": "Examiner la migration d’Azure AI Gateway"
+              }
             }
           ]
         },
@@ -2174,10 +2190,14 @@
           "resources": [
             {
               "name": "Kostenlose Apigee LLM-Gateway-Discovery",
-              "description": "Prüfen Sie fiktive SDK-Verträge, Fehlerformate, Zielvalidierung, Token-/Cache- und blockierte Anfragegruppen, minimale Rechte und Wiederherstellung anhand synthetischer Fälle. Keine echten Prompts, Zugangsdaten, Mandantenzugriffe oder Produktionsänderungen; kostenpflichtige Umsetzung separat vereinbart.",
+              "description": "Prüfen Sie fiktive SDK-Verträge, Fehlerformate, Zielvalidierung, Token-/Cache- und blockierte Anfragegruppen, minimale Rechte und Wiederherstellung anhand synthetischer Fälle. Keine echten Prompts, Zugangsdaten, Mandantenzugriffe oder Produktionsänderungen; kostenpflichtige Umsetzung separat vereinbart. Nutzen Sie den separaten Leitfaden nur zum Vergleich der Fragen für Abnahmetests; übernehmen Sie keine Konfigurationen und gehen Sie nicht davon aus, dass die Dienste gleichwertig sind.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
-              "linkLabel": "Kostenlose Online-Discovery starten"
+              "linkLabel": "Kostenlose Online-Discovery starten",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch77-oct04-de.html#azure-ai-gateway-resource-migration-readiness",
+                "label": "Azure AI Gateway-Migration prüfen"
+              }
             }
           ]
         },

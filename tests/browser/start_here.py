@@ -7351,6 +7351,11 @@ class StartHereBrowserTests(unittest.TestCase):
             guide = root + name
             page.route(guide, lambda route, *, path=ROOT / name:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            related_name = f"app-network-batch57-sept27{suffix}.html"
+            related_guide = root + related_name
+            related_anchor = "apigee-llm-gateway-readiness"
+            page.route(related_guide, lambda route, *, path=ROOT / related_name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
             prefix = "" if locale == "pt-BR" else "/" + locale
             discovery = ORIGIN + prefix + "/discovery/#dq"
             for width, height in ((390, 640), (1366, 768)):
@@ -7385,10 +7390,38 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#azure-ai-gateway-resource-migration-readiness-title")).to_be_in_viewport()
                     expect(section).to_contain_text("2027-01-15")
                     expect(section.locator("form, input, button, iframe, script")).to_have_count(0)
-                    cta = section.get_by_role("link")
-                    expect(cta).to_have_count(1)
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    cta = links.nth(0)
+                    reciprocal = links.nth(1)
                     expect(cta).to_have_attribute("href", discovery)
                     expect(cta).to_have_attribute("hreflang", locale)
+                    expect(reciprocal).to_have_attribute("href", GUIDE_ROOT + related_name + "#" + related_anchor)
+                    expect(reciprocal).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(cta).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(reciprocal).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(related_guide + "#" + related_anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    related_section = page.locator("#" + related_anchor)
+                    expect(related_section).to_have_count(1)
+                    expect(related_section).to_be_focused()
+                    expect(related_section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    related_links = related_section.get_by_role("link")
+                    expect(related_links).to_have_count(2)
+                    expect(related_links.nth(0)).to_have_attribute("href", discovery)
+                    expect(related_links.nth(0)).to_have_attribute("hreflang", locale)
+                    expect(related_links.nth(1)).to_have_attribute("href", GUIDE_ROOT + name + "#azure-ai-gateway-resource-migration-readiness")
+                    expect(related_links.nth(1)).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(related_links.nth(0)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(related_links.nth(1)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(guide + "#azure-ai-gateway-resource-migration-readiness")
+                    expect(section).to_be_focused()
                     page.keyboard.press("Tab")
                     expect(cta).to_be_focused()
                     page.keyboard.press("Enter")
@@ -7770,6 +7803,11 @@ class StartHereBrowserTests(unittest.TestCase):
             guide = root + name
             page.route(guide, lambda route, *, path=ROOT / name:
                        route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            related_name = f"app-network-batch77-oct04{suffix}.html"
+            related_guide = root + related_name
+            related_anchor = "azure-ai-gateway-resource-migration-readiness"
+            page.route(related_guide, lambda route, *, path=ROOT / related_name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
             prefix = "" if locale == "pt-BR" else "/" + locale
             discovery = ORIGIN + prefix + "/discovery/#dq"
             for width, height in ((390, 640), (1366, 768)):
@@ -7804,10 +7842,38 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#apigee-llm-gateway-readiness-title")).to_be_in_viewport()
                     expect(section).to_contain_text("1-18-0-apigee-11")
                     expect(section.locator("form, input, button, iframe, script")).to_have_count(0)
-                    cta = section.get_by_role("link")
-                    expect(cta).to_have_count(1)
+                    links = section.get_by_role("link")
+                    expect(links).to_have_count(2)
+                    cta = links.nth(0)
+                    reciprocal = links.nth(1)
                     expect(cta).to_have_attribute("href", discovery)
                     expect(cta).to_have_attribute("hreflang", locale)
+                    expect(reciprocal).to_have_attribute("href", GUIDE_ROOT + related_name + "#" + related_anchor)
+                    expect(reciprocal).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(cta).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(reciprocal).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(related_guide + "#" + related_anchor)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    related_section = page.locator("#" + related_anchor)
+                    expect(related_section).to_have_count(1)
+                    expect(related_section).to_be_focused()
+                    expect(related_section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    related_links = related_section.get_by_role("link")
+                    expect(related_links).to_have_count(2)
+                    expect(related_links.nth(0)).to_have_attribute("href", discovery)
+                    expect(related_links.nth(0)).to_have_attribute("hreflang", locale)
+                    expect(related_links.nth(1)).to_have_attribute("href", GUIDE_ROOT + name + "#apigee-llm-gateway-readiness")
+                    expect(related_links.nth(1)).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(related_links.nth(0)).to_be_focused()
+                    page.keyboard.press("Tab")
+                    expect(related_links.nth(1)).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(guide + "#apigee-llm-gateway-readiness")
+                    expect(section).to_be_focused()
                     page.keyboard.press("Tab")
                     expect(cta).to_be_focused()
                     page.keyboard.press("Enter")
