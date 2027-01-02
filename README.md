@@ -3,7 +3,7 @@
 Interconnected apps, tools, workflow concepts and field playbooks by [Zion Tech Group](https://ziontechgroup.com/). Repository counts are not verified counts of functioning AI engines; check each entry's implementation status before selecting a pilot.
 
 - 💼 Plans & pricing: https://ziontechgroup.com/en/plans/
-- 🔎 Free online Discovery (no call required): [English](https://ziontechgroup.com/en/discovery/#dq) · [Português](https://ziontechgroup.com/pt/discovery/#dq) · [Español](https://ziontechgroup.com/es/discovery/#dq) · [Français](https://ziontechgroup.com/fr/discovery/#dq) · [Deutsch](https://ziontechgroup.com/de/discovery/#dq)
+- 🔎 Free online Discovery (no call required): [English](https://ziontechgroup.com/en/discovery/#dq) · [Português](https://ziontechgroup.com/discovery/#dq) · [Español](https://ziontechgroup.com/es/discovery/#dq) · [Français](https://ziontechgroup.com/fr/discovery/#dq) · [Deutsch](https://ziontechgroup.com/de/discovery/#dq)
 - 🛠️ All tools: https://ziontechgroup.com/tools/
 - 🌐 Hub page: https://ziontechgroup.com/zion-app-network/
 - 🗂️ [Master index](APPS_INDEX.md) · [Catalog](CATALOG.md) · [Insurance catalog supplement](CATALOG-INSURANCE-EVIDENCE.md)
@@ -19,7 +19,7 @@ Um índice pode ajudar quem recebe um lote de PDFs a localizar a revisão de uma
 
 No [guia AI Form Builder](https://ziontechgroup.com/pt/ai-form-builder/), defina os campos de identificação, disciplina, revisão e responsável pela conferência. Compare o índice sugerido com a leitura humana do mesmo lote. Conte as revisões corretas, as incorretas e as que ficaram para revisão antes de ampliar o piloto. A decisão de liberar um desenho cabe à equipe responsável pelo acervo.
 
-O [Discovery online gratuito](https://ziontechgroup.com/pt/discovery/#dq) ajuda a definir o lote de teste e o critério de aceite. Para uma implantação, consulte o [escopo e os preços dos planos da Zion](https://ziontechgroup.com/#paid-ai-services).
+O [Discovery online gratuito](https://ziontechgroup.com/discovery/#dq) ajuda a definir o lote de teste e o critério de aceite. Para uma implantação, consulte o [escopo e os preços dos planos da Zion](https://ziontechgroup.com/#paid-ai-services).
 
 ## Assistência técnica de equipamentos em locação
 
@@ -29,7 +29,7 @@ Quando um cliente abre um chamado sobre um equipamento alugado, a primeira infor
 
 1. [Monte a ficha de abertura no guia AI Form Builder](https://ziontechgroup.com/pt/ai-form-builder/). Inclua identificação, endereço atual, horário do relato e contato no local.
 2. [Prepare o relatório da visita](https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html). Registre trabalho, evidência do teste e pendências.
-3. [Experimente o Discovery online gratuito](https://ziontechgroup.com/pt/discovery/#dq). Use um caso fictício para escolher quais campos testar com a sua equipe.
+3. [Experimente o Discovery online gratuito](https://ziontechgroup.com/discovery/#dq). Use um caso fictício para escolher quais campos testar com a sua equipe.
 
 ### Conferência de acessórios na devolução de um kit
 
@@ -44,7 +44,7 @@ Em uma locação de um medidor de espessura, o balcão encontrou o aparelho e o 
 
 Se a quantidade na retirada estiver em branco, peça o comprovante à equipe que entregou a maleta antes de atribuir a falta ao cliente. O retorno físico e a liberação técnica para a próxima locação são decisões separadas.
 
-Para testar a ficha, use o [Discovery gratuito em português](https://ziontechgroup.com/pt/discovery/#dq) com um kit fictício. Escolha um critério de aceite simples para o teste. Verifique se outra pessoa consegue identificar o único item pendente usando apenas a ficha.
+Para testar a ficha, use o [Discovery gratuito em português](https://ziontechgroup.com/discovery/#dq) com um kit fictício. Escolha um critério de aceite simples para o teste. Verifique se outra pessoa consegue identificar o único item pendente usando apenas a ficha.
 
 ## Triagem de pedidos de orçamento para rótulos e embalagens
 
@@ -52,7 +52,7 @@ Use o Discovery para avaliar como o Comercial pode conferir formato, material, a
 
 **Exemplo fictício.** Um pedido de 20 mil rótulos traz duas revisões da arte e omite o acabamento. A triagem registra a tiragem, sinaliza a divergência de revisão e prepara uma pergunta sobre o acabamento. O Comercial confere o resumo antes de responder.
 
-[Começar o Discovery online gratuito](https://ziontechgroup.com/pt/discovery/#dq) · [Escolher um recurso para a próxima etapa](https://ziontechgroup.com/pt/apps/discovery-app-paths.html) · [Consultar planos e opções de pagamento](https://ziontechgroup.com/plans/)
+[Começar o Discovery online gratuito](https://ziontechgroup.com/discovery/#dq) · [Escolher um recurso para a próxima etapa](https://ziontechgroup.com/pt/apps/discovery-app-paths.html) · [Consultar planos e opções de pagamento](https://ziontechgroup.com/plans/)
 
 ## AI Form Builder — five languages
 
