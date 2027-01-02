@@ -7021,7 +7021,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7078,7 +7078,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7135,7 +7135,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7192,7 +7192,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7249,7 +7249,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7306,7 +7306,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7363,7 +7363,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7420,7 +7420,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7472,12 +7472,71 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#dq")).to_have_count(1)
                     # The context serves a local landing marker, not the live questionnaire.
 
+    def test_ibm_rational_clearcase_clearquest_continuity_readiness_toc_and_discovery_are_local_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
+                   "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
+        for locale, (suffix, _) in LOCALES.items():
+            name = f"app-network-batch77-oct04{suffix}.html"
+            guide = root + name
+            page.route(guide, lambda route, *, path=ROOT / name:
+                       route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+            prefix = "" if locale == "pt-BR" else "/" + locale
+            discovery = ORIGIN + prefix + "/discovery/#dq"
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(guide).status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", guide)
+                    toc = page.locator(".guide-contents a")
+                    expect(toc).to_have_count(len(anchors))
+                    for index, fragment in enumerate(anchors):
+                        expect(toc.nth(index)).to_have_attribute("href", "#" + fragment)
+                        expect(page.locator("#" + fragment)).to_have_count(1)
+                        if index:
+                            toc.nth(index - 1).press("Tab")
+                            expect(toc.nth(index)).to_be_focused()
+
+                    toc.nth(1).press("Enter")
+                    expect(page).to_have_url(guide + "#reliability")
+                    expect(page.locator("#reliability")).to_be_focused()
+                    expect(page.locator("#reliability-title")).to_be_in_viewport()
+                    toc.last.press("Enter")
+                    expect(page).to_have_url(guide + "#practice")
+                    expect(page.locator("#practice-title")).to_be_in_viewport()
+
+                    section = page.locator("#ibm-rational-clearcase-clearquest-continuity-readiness")
+                    toc.nth(anchors.index("ibm-rational-clearcase-clearquest-continuity-readiness")).press("Enter")
+                    expect(page).to_have_url(guide + "#ibm-rational-clearcase-clearquest-continuity-readiness")
+                    expect(section).to_have_attribute("tabindex", "-1")
+                    expect(section).to_be_focused()
+                    expect(page.locator("#ibm-rational-clearcase-clearquest-continuity-readiness-title")).to_be_in_viewport()
+                    for term in ("2027-01-29", "2030-01-29", "AD25-1334", "5724-G34", "5724-G38", "Linux x86_64", "10.0.1"):
+                        expect(section).to_contain_text(term)
+                    expect(section.locator("form, input, button, iframe, script")).to_have_count(0)
+                    cta = section.get_by_role("link")
+                    expect(cta).to_have_count(1)
+                    expect(cta).to_have_attribute("href", discovery)
+                    expect(cta).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    expect(cta).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(discovery)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("#dq")).to_have_count(1)
+                    # The context serves a local landing marker, not the live questionnaire.
+
+
     def test_red_hat_rhel6_els_long_life_readiness_toc_and_discovery_are_local_by_keyboard(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7536,7 +7595,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7593,7 +7652,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7683,7 +7742,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
@@ -7740,7 +7799,7 @@ class StartHereBrowserTests(unittest.TestCase):
         root = ORIGIN + GUIDE_ROOT
         anchors = ("space", "reliability", "ocvs-upgrade-readiness", "ec2-allowed-amis-readiness",
                    "gke-node-patch-readiness", "scc-sensitive-data-discovery-readiness",
-                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "practice")
+                   "azure-blueprints-retirement-readiness", "ibm-cos-flex-to-csi-readiness", "red-hat-satellite-620-readiness", "azure-front-door-classic-readiness", "rhosp-director-operator-continuity-readiness", "session-smart-router-62-continuity-readiness", "suse-edge-32-continuity-readiness", "model-armor-v4-readiness", "prisma-access-colo-connect-100g-readiness", "cisco-x2-optics-continuity-readiness", "cisco-industrial-ios-15-2-7e-continuity-readiness", "azure-ai-gateway-resource-migration-readiness", "red-hat-rhel6-els-long-life-readiness", "ibm-rational-clearcase-clearquest-continuity-readiness", "practice")
         for locale, (suffix, _) in LOCALES.items():
             name = f"app-network-batch77-oct04{suffix}.html"
             guide = root + name
