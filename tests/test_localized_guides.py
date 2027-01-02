@@ -8585,6 +8585,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      "hreflang": language},
                     {"href": f"/zion-app-network/field-visit-handoff-2026{suffix}.html#rented-equipment-site-change",
                      "hreflang": language},
+                    {"href": f"/zion-app-network/app-network-batch73-oct03{('-pt' if locale == 'pt' else suffix)}.html#returns",
+                     "hreflang": language},
                 ])
                 logistics = next(g for g in self.models if g["id"] == "industry-planning")
                 handoff = guides.render(logistics, locale, self.models).split('id="logistics-shift-handoff"', 1)[1].split("</section>", 1)[0]
@@ -9572,11 +9574,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 dest = f"asset-return-verification-guide{suffix}.html"
                 lang = guides.UI[locale]["lang"]
                 expected = [{"href": f"/zion-app-network/{dest}#{anchor}", "hreflang": lang}
-                            for anchor in ("rental-kit", "verify-return")]
+                            for anchor in ("rental-kit", "verify-return", "split-custody")]
                 self.assertEqual(parsed.find("a"), expected)
                 self.assertIn(renderer.escape(renderer.RETURNS[locale]["reuseNote"]), section)
                 example = section.split('<p id="return-serial-example">', 1)[1].split("</p>", 1)[0]
-                self.assertEqual(Page(example).find("a"), expected[1:])
+                self.assertEqual(Page(example).find("a"), expected[1:2])
+                receipt = section.split('<p id="return-receipt-evidence">', 1)[1].split("</p>", 1)[0]
+                self.assertIn(renderer.escape(renderer.RETURNS[locale]["receiptNote"]), receipt)
+                self.assertEqual(Page(receipt).find("a"), expected[2:])
+                self.assertEqual([a["id"] for a in parsed.find("p") if a.get("id") == "return-receipt-evidence"],
+                                 ["return-receipt-evidence"])
+                return_path = f"/zion-app-network/{source}#returns"
+                custody = (ROOT / dest).read_text(encoding="utf-8").split('id="split-custody"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual([a for a in Page(custody).find("a") if a["href"] == return_path],
+                                 [{"href": return_path, "hreflang": lang}])
+                self.assertEqual(Page(custody).find("a")[-1], {"href": return_path, "hreflang": lang})
+
                 self.assertEqual([a["value"] for a in parsed.find("input")], ["10", "8", "2"])
                 target = Page((ROOT / dest).read_text(encoding="utf-8"))
                 self.assertEqual(target.find("html")[0]["lang"], lang)
