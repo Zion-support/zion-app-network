@@ -1,6 +1,6 @@
 # 🔗 Zion App Network — Master Interlink Map (Q4 2026)
 
-**Every app cross-linked: GitHub repo ↔ live page on ziontechgroup.com.**
+**GitHub repositories ↔ public pages on ziontechgroup.com.** A public route or reference page does not establish that an AI engine or service capability is implemented; check the implementation evidence before choosing a pilot.
 
 🏠 [Homepage](https://ziontechgroup.com/) · 💳 [Plans](https://ziontechgroup.com/en/plans/) · 📞 [Discovery](https://ziontechgroup.com/discovery/) · 🧰 [Tools](https://ziontechgroup.com/tools/) · 🗂 [Hub README](README.md) · [INTERLINKS.md](INTERLINKS.md)
 
