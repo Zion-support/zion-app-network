@@ -39,8 +39,12 @@
               "name": "Contract Clause Extractor",
               "href": "https://ziontechgroup.com/contract-clause-extractor/",
               "source": "https://github.com/Zion-support/contract-clause-extractor",
-              "description": "Prepare a small authorized sample and a clause-to-source table. Check every proposed obligation, date and party against the original document.",
-              "language": "en"
+              "description": "Prepare a small authorized sample and a clause-to-source table. Check every proposed obligation, date and party against the original document. Fictional RFQ-04: a structured quantity of 2 and a description of 1 in the same request are conflicting evidence, not confirmation. Record both source locations, ask the issuer for a corrected version or written clarification and keep the quote and order pending.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide.html#starting-point",
+                "label": "Return to the request intake example"
+              }
             },
             {
               "name": "NDA Review AI",
@@ -177,8 +181,12 @@
               "name": "Contract Clause Extractor",
               "href": "https://ziontechgroup.com/contract-clause-extractor/",
               "source": "https://github.com/Zion-support/contract-clause-extractor",
-              "description": "Prepare uma pequena amostra autorizada e uma tabela que relacione cláusulas às fontes. Confira cada obrigação, data e parte sugeridas no documento original.",
-              "language": "en"
+              "description": "Prepare uma pequena amostra autorizada e uma tabela que relacione cláusulas às fontes. Confira cada obrigação, data e parte sugeridas no documento original. RFQ-04 fictícia: a quantidade estruturada de 2 e a descrição de 1 na mesma solicitação são evidências divergentes, não confirmação. Registre as duas fontes, peça ao emissor uma versão corrigida ou esclarecimento por escrito e mantenha a cotação e o pedido pendentes.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide-pt-br.html#starting-point",
+                "label": "Volte ao exemplo de recebimento da solicitação"
+              }
             },
             {
               "name": "NDA Review AI",
@@ -315,8 +323,12 @@
               "name": "Contract Clause Extractor",
               "href": "https://ziontechgroup.com/contract-clause-extractor/",
               "source": "https://github.com/Zion-support/contract-clause-extractor",
-              "description": "Prepare una pequeña muestra autorizada y una tabla que relacione cláusulas con fuentes. Compruebe cada obligación, fecha y parte propuestas en el documento original.",
-              "language": "en"
+              "description": "Prepare una pequeña muestra autorizada y una tabla que relacione cláusulas con fuentes. Compruebe cada obligación, fecha y parte propuestas en el documento original. RFQ-04 ficticia: una cantidad estructurada de 2 y una descripción de 1 en la misma solicitud son evidencias discrepantes, no una confirmación. Registre ambas referencias, pida al emisor una versión corregida o una aclaración por escrito y mantenga pendientes la cotización y el pedido.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide-es.html#starting-point",
+                "label": "Volver al ejemplo de recepción de solicitudes"
+              }
             },
             {
               "name": "NDA Review AI",
@@ -453,8 +465,12 @@
               "name": "Contract Clause Extractor",
               "href": "https://ziontechgroup.com/contract-clause-extractor/",
               "source": "https://github.com/Zion-support/contract-clause-extractor",
-              "description": "Préparez un petit échantillon autorisé et une table reliant les clauses à leurs sources. Vérifiez chaque obligation, date et partie proposées dans le document original.",
-              "language": "en"
+              "description": "Préparez un petit échantillon autorisé et une table reliant les clauses à leurs sources. Vérifiez chaque obligation, date et partie proposées dans le document original. RFQ-04 fictive : une quantité structurée de 2 et une description de 1 dans la même demande sont des éléments contradictoires, et non une confirmation. Consignez les deux références, demandez à l’émetteur une version corrigée ou une clarification écrite et laissez le devis et la commande en attente.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide-fr.html#starting-point",
+                "label": "Revenir à l’exemple de réception de la demande"
+              }
             },
             {
               "name": "NDA Review AI",
@@ -591,8 +607,12 @@
               "name": "Contract Clause Extractor",
               "href": "https://ziontechgroup.com/contract-clause-extractor/",
               "source": "https://github.com/Zion-support/contract-clause-extractor",
-              "description": "Bereiten Sie eine kleine freigegebene Stichprobe und eine Tabelle mit Klauseln und Fundstellen vor. Prüfen Sie vorgeschlagene Pflichten, Termine und Parteien am Originaldokument.",
-              "language": "en"
+              "description": "Bereiten Sie eine kleine freigegebene Stichprobe und eine Tabelle mit Klauseln und Fundstellen vor. Prüfen Sie vorgeschlagene Pflichten, Termine und Parteien am Originaldokument. Fiktive RFQ-04: Eine strukturierte Menge von 2 und eine Beschreibung mit 1 in derselben Anfrage sind widersprüchliche Nachweise, keine Bestätigung. Dokumentieren Sie beide Fundstellen, bitten Sie den Aussteller schriftlich um eine korrigierte Fassung oder Klarstellung und lassen Sie Angebot und Bestellung offen.",
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/form-builder-planning-guide-de.html#starting-point",
+                "label": "Zum Beispiel für die Anforderungserfassung zurückkehren"
+              }
             },
             {
               "name": "NDA Review AI",

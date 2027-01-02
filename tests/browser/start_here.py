@@ -12036,6 +12036,56 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("#dq")).to_have_count(1)
 
 
+    def test_rfq_quantity_conflict_round_trip_from_local_form_card(self):
+        page = self.page
+        base = ORIGIN + GUIDE_ROOT
+        for width, height in ((390, 640), (1366, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            for locale, (suffix, _) in LOCALES.items():
+                with self.subTest(locale=locale, width=width):
+                    homepage = "" if not suffix else f"home-{locale[:2]}.html"
+                    form = f"form-builder-planning-guide{suffix}.html"
+                    legal = f"app-network-batch80-oct05{suffix}.html"
+                    for filename in (form, legal):
+                        page.route(base + filename, lambda route, *, path=ROOT / filename:
+                                   route.fulfill(path=path, content_type="text/html; charset=utf-8"))
+                    self.assertEqual(page.goto(base + homepage + "#form-builder-planning").status, 200)
+                    page.locator("#form-builder-planning").locator(
+                        f'a[href="{GUIDE_ROOT}{form}#request-to-completion"]').press("Enter")
+                    expect(page).to_have_url(base + form + "#request-to-completion")
+                    page.locator('.guide-contents a[href="#starting-point"]').press("Enter")
+                    expect(page).to_have_url(base + form + "#starting-point")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    start = page.locator("#starting-point")
+                    expect(start).to_be_focused()
+                    expect(start).to_contain_text("RFQ-04")
+                    expect(start.locator("tbody tr")).to_have_count(4)
+                    expect(start.locator("form, input")).to_have_count(0)
+                    review = start.locator(f'a[href="{GUIDE_ROOT}{legal}#documents"]')
+                    expect(review).to_have_count(1)
+                    expect(review).to_have_attribute("hreflang", locale)
+                    for _ in range(4):
+                        page.keyboard.press("Tab")
+                    expect(review).to_be_focused()
+                    review.press("Enter")
+                    expect(page).to_have_url(base + legal + "#documents")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    docs = page.locator("#documents")
+                    expect(docs).to_be_focused()
+                    expect(docs).to_contain_text("RFQ-04")
+                    expect(docs.locator("form, input")).to_have_count(0)
+                    back = docs.locator(f'a[href="{GUIDE_ROOT}{form}#starting-point"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    page.keyboard.press("Tab")
+                    page.keyboard.press("Tab")
+                    expect(back).to_be_focused()
+                    back.press("Enter")
+                    expect(page).to_have_url(base + form + "#starting-point")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(start).to_be_focused()
+                    expect(start.get_by_role("heading", level=2)).to_be_in_viewport()
+
     def test_form_builder_contents_focus_the_local_worked_examples(self):
         page = self.page
         root = ORIGIN + GUIDE_ROOT

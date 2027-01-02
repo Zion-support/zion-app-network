@@ -63,9 +63,13 @@
             },
             {
               "name": "Open AI Form Builder",
-              "description": "Explore the product guide and compare its scope with the workflow you mapped.",
+              "description": "Explore the product guide and compare its scope with the workflow you mapped. Fictional RFQ-04: the quantity field says 2 laptops, but the text of the same request says 1. Keep the quote pending; ask the issuer to confirm the applicable line quantity and document version in writing. Do not infer the quantity from the total or authorize purchase or dispatch.",
               "href": "/ai-form-builder/",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch80-oct05.html#documents",
+                "label": "Review the original request and its conflicting quantity"
+              }
             }
           ]
         },
@@ -305,9 +309,13 @@
             },
             {
               "name": "Abra o AI Form Builder",
-              "description": "Consulte o guia do produto e compare seu escopo com o fluxo que você mapeou.",
+              "description": "Consulte o guia do produto e compare seu escopo com o fluxo que você mapeou. RFQ-04 fictícia: o campo de quantidade indica 2 notebooks, mas o texto da mesma solicitação indica 1. Mantenha a cotação pendente; peça ao emissor que confirme por escrito a quantidade do item e a versão aplicável do documento. Não deduza a quantidade pelo total nem autorize compra ou mobilização.",
               "href": "/pt/ai-form-builder/",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch80-oct05-pt-br.html#documents",
+                "label": "Revise a solicitação original e a quantidade divergente"
+              }
             }
           ]
         },
@@ -547,9 +555,13 @@
             },
             {
               "name": "Abre AI Form Builder",
-              "description": "Consulta la guía del producto y compara su alcance con el flujo que has definido.",
+              "description": "Consulta la guía del producto y compara su alcance con el flujo que has definido. RFQ-04 ficticia: el campo de cantidad indica 2 portátiles, pero el texto de la misma solicitud indica 1. Mantén la cotización pendiente; pide al emisor que confirme por escrito la cantidad de la partida y la versión aplicable del documento. No deduzcas la cantidad a partir del total ni autorices la compra o el desplazamiento.",
               "href": "/es/ai-form-builder/",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch80-oct05-es.html#documents",
+                "label": "Revisa la solicitud original y la cantidad discrepante"
+              }
             }
           ]
         },
@@ -789,9 +801,13 @@
             },
             {
               "name": "Ouvrir AI Form Builder",
-              "description": "Consultez le guide produit et comparez son périmètre au processus que vous avez décrit.",
+              "description": "Consultez le guide produit et comparez son périmètre au processus que vous avez décrit. RFQ-04 fictive : le champ de quantité indique 2 ordinateurs portables, mais le texte de la même demande en indique 1. Laissez le devis en attente ; demandez à l’émetteur de confirmer par écrit la quantité du poste et la version applicable du document. Ne déduisez pas la quantité du montant total et n’autorisez ni achat ni déplacement.",
               "href": "/fr/ai-form-builder/",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch80-oct05-fr.html#documents",
+                "label": "Vérifier la demande initiale et la quantité contradictoire"
+              }
             }
           ]
         },
@@ -1031,9 +1047,13 @@
             },
             {
               "name": "AI Form Builder öffnen",
-              "description": "Lesen Sie den Produktleitfaden und vergleichen Sie seinen Umfang mit dem geplanten Ablauf.",
+              "description": "Lesen Sie den Produktleitfaden und vergleichen Sie seinen Umfang mit dem geplanten Ablauf. Fiktive RFQ-04: Im Mengenfeld stehen 2 Notebooks, im Text derselben Anfrage steht 1. Lassen Sie das Angebot offen und bitten Sie den Aussteller, die maßgebliche Positionsmenge und Dokumentversion schriftlich zu bestätigen. Leiten Sie die Menge nicht aus der Gesamtsumme ab und geben Sie weder Einkauf noch Einsatz frei.",
               "href": "/de/ai-form-builder/",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-batch80-oct05-de.html#documents",
+                "label": "Ursprüngliche Anfrage und widersprüchliche Menge prüfen"
+              }
             }
           ]
         },
