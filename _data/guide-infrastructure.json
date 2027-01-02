@@ -381,6 +381,20 @@
               "linkLabel": "Start free online Discovery"
             }
           ]
+        },
+        {
+          "id": "ibm-rational-clearcase-clearquest-continuity-readiness",
+          "title": "IBM Rational ClearCase/ClearQuest 9.1.x continuity",
+          "intro": "For products 5724-G34 and 5724-G38, IBM lists standard support ending January 29, 2027, and Extended Support availability through January 29, 2030, subject to entitlement and contract; announcement dates are US-only, verify local terms. This is distinct from 10.0.x. On Linux x86_64, moving earlier ClearCase versions to 10.0.1 or later requires uninstall/reinstall rather than an in-place update. (2027-01-29 — 2030-01-29; AD25-1334.) https://www.ibm.com/support/pages/rational-clearcase-change-management-solution91x · https://www.ibm.com/support/pages/ibm-rational-clearquest-and-clearquest-multisite91x · https://www.ibm.com/support/pages/new-features-and-other-changes-rational-clearcase-version-1001x",
+          "resources": [
+            {
+              "name": "Free online Discovery",
+              "description": "Synthetic inventory of platform/version/license, VOBs and views, ClearQuest databases, MultiSite replicas/CMI, dependencies and SPCR compatibility; backup/restore evidence and isolated checkout, trigger and replication tests before an approved window. Paid implementation separately scoped; no rollback, equivalence or availability guarantee.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -776,6 +790,20 @@
             {
               "name": "Discovery online gratuito",
               "description": "Inventário fictício de versão/arquitetura, direito de suporte e pacotes/repositórios, dependências de aplicações, compatibilidade de alvo suportado e evidência de backup/restauração antes de planejar a transição. Implementação paga separadamente, sem compra ou salto de versão não validado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
+            }
+          ]
+        },
+        {
+          "id": "ibm-rational-clearcase-clearquest-continuity-readiness",
+          "title": "Continuidade IBM Rational ClearCase/ClearQuest 9.1.x",
+          "intro": "Para os produtos 5724-G34 e 5724-G38, o calendário IBM indica fim do suporte padrão em 29/01/2027 e disponibilidade de suporte estendido até 29/01/2030, conforme elegibilidade e contrato; as datas das cartas são dos EUA, confirmar condições locais. Não confundir com a linha 10.0.x. Em Linux x86_64, o caminho para ClearCase 10.0.1 ou posterior exige desinstalação e nova instalação para versões anteriores, não simples atualização. (2027-01-29 — 2030-01-29; AD25-1334.) https://www.ibm.com/support/pages/rational-clearcase-change-management-solution91x · https://www.ibm.com/support/pages/ibm-rational-clearquest-and-clearquest-multisite91x · https://www.ibm.com/support/pages/new-features-and-other-changes-rational-clearcase-version-1001x",
+          "resources": [
+            {
+              "name": "Discovery online gratuito",
+              "description": "Inventário fictício de plataforma/versão/licença, VOBs e views, bancos ClearQuest, réplicas MultiSite/CMI, dependências e compatibilidade SPCR; evidência de backup/restauração e testes isolados de checkout, triggers e replicação antes de uma janela aprovada. Implementação paga separadamente, sem garantia de rollback, paridade ou disponibilidade.",
               "href": "https://ziontechgroup.com/discovery/#dq",
               "language": "pt-BR",
               "linkLabel": "Iniciar Discovery online gratuito"
@@ -1181,6 +1209,20 @@
               "linkLabel": "Iniciar Discovery gratuito en línea"
             }
           ]
+        },
+        {
+          "id": "ibm-rational-clearcase-clearquest-continuity-readiness",
+          "title": "Continuidad de IBM Rational ClearCase/ClearQuest 9.1.x",
+          "intro": "Para los productos 5724-G34 y 5724-G38, IBM indica fin del soporte estándar el 29/01/2027 y disponibilidad de soporte extendido hasta el 29/01/2030, sujeto a elegibilidad y contrato; las fechas de los anuncios corresponden a EE. UU., confirmar condiciones locales. No confundir con 10.0.x. En Linux x86_64, pasar de versiones anteriores de ClearCase a 10.0.1 o posterior exige desinstalar y reinstalar, no una actualización directa. (2027-01-29 — 2030-01-29; AD25-1334.) https://www.ibm.com/support/pages/rational-clearcase-change-management-solution91x · https://www.ibm.com/support/pages/ibm-rational-clearquest-and-clearquest-multisite91x · https://www.ibm.com/support/pages/new-features-and-other-changes-rational-clearcase-version-1001x",
+          "resources": [
+            {
+              "name": "Discovery gratuito en línea",
+              "description": "Inventario ficticio de plataforma/versión/licencia, VOB y vistas, bases de ClearQuest, réplicas MultiSite/CMI, dependencias y compatibilidad SPCR; evidencia de copia/restauración y pruebas aisladas de checkout, triggers y replicación antes de una ventana aprobada. Implementación de pago por separado; sin garantía de reversión, equivalencia o disponibilidad.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1581,6 +1623,20 @@
               "linkLabel": "Démarrer le Discovery gratuit en ligne"
             }
           ]
+        },
+        {
+          "id": "ibm-rational-clearcase-clearquest-continuity-readiness",
+          "title": "Continuité IBM Rational ClearCase/ClearQuest 9.1.x",
+          "intro": "Pour les produits 5724-G34 et 5724-G38, IBM indique la fin du support standard le 29/01/2027 et une disponibilité de support étendu jusqu'au 29/01/2030, sous réserve des droits et du contrat ; les dates des annonces concernent les États-Unis, vérifier les conditions locales. Ne pas confondre avec 10.0.x. Sous Linux x86_64, passer d'anciennes versions de ClearCase à 10.0.1 ou ultérieure exige une désinstallation/réinstallation, pas une mise à jour directe. (2027-01-29 — 2030-01-29; AD25-1334.) https://www.ibm.com/support/pages/rational-clearcase-change-management-solution91x · https://www.ibm.com/support/pages/ibm-rational-clearquest-and-clearquest-multisite91x · https://www.ibm.com/support/pages/new-features-and-other-changes-rational-clearcase-version-1001x",
+          "resources": [
+            {
+              "name": "Discovery gratuit en ligne",
+              "description": "Inventaire fictif de plateforme/version/licence, VOB et vues, bases ClearQuest, répliques MultiSite/CMI, dépendances et compatibilité SPCR ; preuves de sauvegarde/restauration et essais isolés de checkout, déclencheurs et réplication avant une fenêtre approuvée. Mise en œuvre payante distincte ; aucune garantie de retour arrière, d'équivalence ou de disponibilité.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1976,6 +2032,20 @@
             {
               "name": "Kostenloses Online-Discovery",
               "description": "Fiktives Inventar zu Version/Architektur, Supportanspruch und Paket-/Repository-Abdeckung, Abhängigkeiten, Kompatibilität eines unterstützten Ziels sowie Backup-/Wiederherstellungsnachweise vor der Übergangsplanung. Kostenpflichtige Umsetzung separat, ohne Kauf oder ungeprüften Versionssprung.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
+            }
+          ]
+        },
+        {
+          "id": "ibm-rational-clearcase-clearquest-continuity-readiness",
+          "title": "IBM Rational ClearCase/ClearQuest 9.1.x-Kontinuität",
+          "intro": "Für die Produkte 5724-G34 und 5724-G38 nennt IBM das Ende des Standardsupports am 29.01.2027 und die Verfügbarkeit von Extended Support bis 29.01.2030, abhängig von Berechtigung und Vertrag; Ankündigungstermine gelten für die USA, lokale Bedingungen prüfen. Nicht mit 10.0.x verwechseln. Unter Linux x86_64 erfordert der Wechsel früherer ClearCase-Versionen auf 10.0.1 oder neuer eine Deinstallation/Neuinstallation statt eines direkten Updates. (2027-01-29 — 2030-01-29; AD25-1334.) https://www.ibm.com/support/pages/rational-clearcase-change-management-solution91x · https://www.ibm.com/support/pages/ibm-rational-clearquest-and-clearquest-multisite91x · https://www.ibm.com/support/pages/new-features-and-other-changes-rational-clearcase-version-1001x",
+          "resources": [
+            {
+              "name": "Kostenloses Online-Discovery",
+              "description": "Fiktives Inventar von Plattform/Version/Lizenz, VOBs und Views, ClearQuest-Datenbanken, MultiSite-Replikaten/CMI, Abhängigkeiten und SPCR-Kompatibilität; Backup-/Wiederherstellungsnachweise und isolierte Checkout-, Trigger- und Replikationstests vor einem genehmigten Wartungsfenster. Kostenpflichtige Umsetzung separat; keine Garantie für Rückkehr, Gleichwertigkeit oder Verfügbarkeit.",
               "href": "https://ziontechgroup.com/de/discovery/#dq",
               "language": "de",
               "linkLabel": "Kostenloses Online-Discovery starten"
