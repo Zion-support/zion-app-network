@@ -1,0 +1,23 @@
+name: Finance catalog preflight QA
+on:
+  pull_request:
+    paths:
+      - 'scripts/sync-finance-discovery-catalog.cjs'
+      - 'scripts/test-sync-finance-discovery-catalog.cjs'
+      - '.github/workflows/finance-catalog-preflight-qa.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Test catalog input preflight and preservation
+        run: node --test scripts/test-sync-finance-discovery-catalog.cjs
