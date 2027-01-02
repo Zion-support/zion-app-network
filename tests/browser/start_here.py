@@ -4181,14 +4181,17 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#review-handoff")
                     expect(section).to_be_focused()
                     links = section.locator("a")
-                    expect(links).to_have_count(9)
+                    expect(links).to_have_count(10)
+                    expect(links.nth(3)).to_have_attribute("href", GUIDE_ROOT +
+                        f"app-network-operations-evidence-checklist-2026{suffix}.html#acceptance-pending-example")
+                    expect(links.nth(3)).to_have_attribute("hreflang", locale)
                     expect(links.nth(0)).to_have_attribute("data-guide-section-follow-up", "")
-                    expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT +
+                    expect(links.nth(8)).to_have_attribute("href", GUIDE_ROOT +
                         f"app-network-operations-evidence-checklist-2026{suffix}.html#late-po-window-example")
-                    for i in range(9):
+                    for i in range(10):
                         page.keyboard.press("Tab")
                         expect(links.nth(i)).to_be_focused()
-                    back = links.nth(8)
+                    back = links.nth(9)
                     expect(back).to_have_attribute("href", GUIDE_ROOT + quote)
                     expect(back).to_have_attribute("hreflang", locale)
                     expect(back).to_be_in_viewport()
@@ -4206,6 +4209,64 @@ class StartHereBrowserTests(unittest.TestCase):
                     page.keyboard.press("Enter")
                     expect(page).to_have_url(root + request)
                     expect(page.locator("#review-handoff")).to_be_focused()
+
+    def test_prework_approval_and_posttest_acceptance_round_trip_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for locale, (suffix, _) in LOCALES.items():
+            review = f"datacenter-service-request-guide-2026{suffix}.html"
+            checklist = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+            for filename in (review, checklist):
+                page.route(root + filename, lambda route, *, path=filename: route.fulfill(
+                    path=ROOT / path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + review + "#review-handoff").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    panel = page.locator("#review-handoff")
+                    expect(panel).to_be_focused()
+                    expect(panel.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(panel.locator("tbody tr")).to_have_count(2)
+                    expect(panel.locator("tbody tr").nth(0)).to_contain_text("V2")
+                    expect(panel.locator("tbody tr").nth(1)).to_contain_text("V3")
+                    expect(panel.locator("form, input, script")).to_have_count(0)
+                    links = panel.get_by_role("link")
+                    expect(links).to_have_count(10)
+                    forward = links.nth(3)
+                    expect(forward).to_have_attribute("href", GUIDE_ROOT + checklist + "#acceptance-pending-example")
+                    expect(forward).to_have_attribute("hreflang", locale)
+                    for index in range(4):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(index)).to_be_focused()
+                    expect(forward).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + checklist + "#acceptance-pending-example")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    heading = page.locator("#acceptance-pending-example")
+                    expect(heading).to_be_focused()
+                    expect(heading).to_be_in_viewport()
+                    evidence = page.locator('dl[aria-labelledby="acceptance-pending-example"]')
+                    expect(evidence.locator("dd")).to_have_count(3)
+                    expect(evidence.locator("dd").last).to_contain_text("16")
+                    block = page.locator(".card:has(> #acceptance-pending-example)")
+                    expect(block.locator("form, input, script")).to_have_count(0)
+                    returns = block.get_by_role("link")
+                    expect(returns).to_have_count(10)
+                    back = returns.nth(9)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + review + "#review-handoff")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    # The representative test link precedes the focused heading.
+                    for index in range(1, 10):
+                        page.keyboard.press("Tab")
+                        expect(returns.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + review + "#review-handoff")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(panel).to_be_focused()
+                    expect(panel.get_by_role("heading", level=2)).to_be_in_viewport()
 
     def test_visit_quote_extra_opens_local_versioned_approval_evidence_by_keyboard(self):
         page = self.page
@@ -4279,13 +4340,14 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(handoff).to_be_focused()
                     expect(handoff.locator("tbody tr")).to_have_count(2)
                     choices = handoff.get_by_role("link")
-                    expect(choices).to_have_count(9)
+                    expect(choices).to_have_count(10)
                     visit = f"field-visit-handoff-2026{suffix}.html"
                     completion = f"field-service-completion-pack-2026{suffix}.html"
                     expected_hrefs = (
                         GUIDE_ROOT + visit + "#scope-change-title",
                         root + visit + "#checklist-title",
                         root + completion + "#report",
+                        GUIDE_ROOT + checklist + "#acceptance-pending-example",
                         root + completion,
                         GUIDE_ROOT + f"asset-return-verification-guide{suffix}.html#split-custody",
                         root + f"cases-{locale[:2]}.html#dispatch",
@@ -4295,9 +4357,9 @@ class StartHereBrowserTests(unittest.TestCase):
                     for index, href in enumerate(expected_hrefs):
                         expect(choices.nth(index)).to_have_attribute("href", href)
                         expect(choices.nth(index)).to_have_attribute("hreflang", locale)
-                    expect(choices.nth(8)).to_have_attribute("href", GUIDE_ROOT +
+                    expect(choices.nth(9)).to_have_attribute("href", GUIDE_ROOT +
                         f"field-quote-readiness-2026{suffix}.html#quote-fixed-and-extra")
-                    expect(choices.nth(8)).to_have_attribute("hreflang", locale)
+                    expect(choices.nth(9)).to_have_attribute("hreflang", locale)
                     sample = handoff.locator("#po-site-mismatch-example")
                     expect(sample).to_have_attribute("tabindex", "-1")
                     link = sample.get_by_role("link")
@@ -16178,12 +16240,15 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("lang", locale)
                     expect(page.locator("#acceptance-pending-example")).to_be_focused()
                     links = page.locator(".card:has(> #acceptance-pending-example) a[href]")
-                    expect(links).to_have_count(9)
+                    expect(links).to_have_count(10)
+                    expect(links.nth(9)).to_have_attribute("href", GUIDE_ROOT +
+                        f"datacenter-service-request-guide-2026{suffix}.html#review-handoff")
+                    expect(links.nth(9)).to_have_attribute("hreflang", locale)
                     # The representative test is before the focused acceptance heading.
                     for index in range(1, 9):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
-                    back = links.last
+                    back = links.nth(8)
                     expect(back).to_have_attribute("data-acceptance-incident-timing", "")
                     expect(back).to_have_attribute("href", report + "#" + heading)
                     expect(back).to_have_attribute("hreflang", locale)
@@ -16278,11 +16343,14 @@ class StartHereBrowserTests(unittest.TestCase):
                         document_name + "#report-handoff-example",
                         name + "#rollback-example",
                     )
-                    expect(choices).to_have_count(len(ordered) + 1)
+                    expect(choices).to_have_count(len(ordered) + 2)
+                    expect(choices.last).to_have_attribute("href", GUIDE_ROOT +
+                        f"datacenter-service-request-guide-2026{suffix}.html#review-handoff")
+                    expect(choices.last).to_have_attribute("hreflang", locale)
                     timing_anchor = 'tempos-do-incidente' if locale == 'pt-BR' else 'incident-timing'
-                    expect(choices.last).to_have_attribute('href', name + '#' + timing_anchor)
-                    expect(choices.last).to_have_attribute('hreflang', locale)
-                    expect(choices.last).to_have_attribute('data-acceptance-incident-timing', '')
+                    expect(choices.nth(len(ordered))).to_have_attribute('href', name + '#' + timing_anchor)
+                    expect(choices.nth(len(ordered))).to_have_attribute('hreflang', locale)
+                    expect(choices.nth(len(ordered))).to_have_attribute('data-acceptance-incident-timing', '')
                     for index, href in enumerate(ordered):
                         choice = choices.nth(index)
                         expect(choice).to_have_attribute("href", href)
