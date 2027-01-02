@@ -222,6 +222,34 @@ class DirectoryTests(unittest.TestCase):
                 back = f'/zion-app-network/directory-{loc}.html#service-planning-title'
                 self.assertEqual([a for a in guide.attrs('a') if a.get('href') == back],
                                  [{'href': back, 'hreflang': page['lang']}])
+    def test_field_preparation_card_opens_the_local_late_po_example_after_the_checklist(self):
+        for loc, page in self.pages.items():
+            with self.subTest(locale=loc):
+                suffix = '' if loc == 'en' else '-' + ('pt-br' if loc == 'pt' else loc)
+                name = f'app-network-operations-evidence-checklist-2026{suffix}.html'
+                base = '/zion-app-network/' + name
+                rendered = self.render(page)
+                card, = (part for part in rendered.split('</article>') if f'href="{base}#before-work"' in part)
+                self.assertEqual(Document(card).attrs('a'), [
+                    {'href': base + '#before-work'},
+                    {'href': base + '#late-po-window-example', 'class': 'field-preparation-late-po-link',
+                     'hreflang': page['lang']},
+                ])
+                self.assertEqual(len([a for a in Document(rendered).attrs('a')
+                                      if a.get('class') == 'field-preparation-late-po-link']), 1)
+                source = (ROOT / name).read_text(encoding='utf-8')
+                guide = Document(source)
+                self.assertEqual(guide.attrs('html')[0]['lang'], page['lang'])
+                self.assertEqual([h for h in guide.attrs('h3') if h.get('id') == 'late-po-window-example'],
+                                 [{'id': 'late-po-window-example', 'tabindex': '-1'}])
+                copy = source.split('id="late-po-window-example" tabindex="-1">', 1)[1].split('</h3>', 1)[0]
+                self.assertEqual(page['services']['late_po_window_example_label'], copy)
+                self.assertIn(f'>{copy}</a>', card)
+                segment = source.split('id="late-po-window-example"', 1)[1].split('</div>', 1)[0]
+                self.assertFalse(any(Document(segment).attrs(tag) for tag in
+                                     ('form', 'input', 'select', 'textarea', 'button', 'script', 'iframe')))
+        self.assertEqual(len({p['services']['late_po_window_example_label'] for p in self.pages.values()}), 5)
+
     def test_field_closeout_links_have_same_language_and_report_section(self):
         for loc, page in self.pages.items():
             with self.subTest(locale=loc):
