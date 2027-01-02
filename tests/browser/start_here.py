@@ -3307,6 +3307,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(returns.locator("#r2")).to_have_value("2")
                     expect(output).to_have_attribute("data-state", "zero")
                     page.keyboard.press("Shift+Tab")
+                    receipt = returns.locator("#return-receipt-evidence a")
+                    expect(receipt).to_be_focused()
+                    expect(receipt).to_have_attribute("href", GUIDE_ROOT + guide + "#split-custody")
+                    expect(receipt).to_have_attribute("hreflang", lang)
+                    page.keyboard.press("Shift+Tab")
                     link = example.get_by_role("link")
                     expect(link).to_be_focused()
                     page.keyboard.press("Shift+Tab")
@@ -3323,6 +3328,65 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", root + guide)
                     expect(page.locator("#verify-return")).to_be_focused()
                     expect(page.locator("#verify-return h2")).to_be_in_viewport()
+
+    def test_verified_transfer_receipts_round_trip_to_returns_calculator_by_keyboard(self):
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        for name in ("assets/field-calculators.js", "assets/field-calculators.css", "assets/operations-cases.css"):
+            page.route(root + name, lambda route, *, asset=name: route.fulfill(
+                path=ROOT / asset, content_type="text/javascript" if asset.endswith(".js") else "text/css"))
+        for locale, (suffix, _) in LOCALES.items():
+            collection_suffix = "-pt" if locale == "pt-BR" else suffix
+            calculator = f"app-network-batch73-oct03{collection_suffix}.html"
+            guide = f"asset-return-verification-guide{suffix}.html"
+            for filename in (calculator, guide):
+                page.route(root + filename, lambda route, *, path=filename: route.fulfill(
+                    path=ROOT / path, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + calculator + "#returns").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    returns = page.locator("#returns")
+                    expect(returns).to_be_focused()
+                    expect(returns.locator("#returns-title")).to_be_in_viewport()
+                    links = returns.get_by_role("link")
+                    expect(links).to_have_count(3)
+                    for index, fragment in enumerate(("#rental-kit", "#verify-return", "#split-custody")):
+                        link = links.nth(index)
+                        expect(link).to_have_attribute("href", GUIDE_ROOT + guide + fragment)
+                        expect(link).to_have_attribute("hreflang", locale)
+                        page.keyboard.press("Tab")
+                        expect(link).to_be_focused()
+                    expect(returns.locator("#return-receipt-evidence a")).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + guide + "#split-custody")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    section = page.locator("#split-custody")
+                    expect(section).to_be_focused()
+                    expect(section.get_by_role("heading", level=2)).to_be_in_viewport()
+                    expect(section.locator("tbody tr")).to_have_count(4)
+                    expect(section.locator("tbody tr").first).to_contain_text("RA-01")
+                    expect(section.locator("tbody tr").nth(1)).not_to_contain_text("RA-01")
+                    expect(section.locator("form, input, script")).to_have_count(0)
+                    choices = section.get_by_role("link")
+                    expect(choices).to_have_count(10)
+                    back = choices.nth(9)
+                    expect(back).to_have_attribute("href", GUIDE_ROOT + calculator + "#returns")
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for index in range(10):
+                        page.keyboard.press("Tab")
+                        expect(choices.nth(index)).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(root + calculator + "#returns")
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(returns).to_be_focused()
+                    expect(returns.locator("#returns-title")).to_be_in_viewport()
+                    for field, value in (("#r0", "10"), ("#r1", "8"), ("#r2", "2")):
+                        expect(returns.locator(field)).to_have_value(value)
+                    expect(returns.locator("output")).to_have_attribute("data-state", "zero")
 
     def test_simulator_returns_focus_the_local_home_shortcuts_by_keyboard(self):
         page = self.page
@@ -10540,7 +10604,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(page.locator('a[href^="/zion-ai-rma-tracker/"]')).to_have_count(1)
                     expect(target).to_have_attribute("hreflang", lang)
                     links = section.locator("a")
-                    expect(links).to_have_count(9)
+                    expect(links).to_have_count(10)
+                    collection_suffix = "-pt" if lang == "pt-BR" else suffix
+                    expect(links.nth(9)).to_have_attribute("href", GUIDE_ROOT +
+                        f"app-network-batch73-oct03{collection_suffix}.html#returns")
+                    expect(links.nth(9)).to_have_attribute("hreflang", lang)
                     ticket_anchor = "dois-chamados" if lang == "pt-BR" else "two-tickets"
                     expect(links.nth(6)).to_have_attribute("href", GUIDE_ROOT + f"field-service-completion-pack-2026{suffix}.html#{ticket_anchor}")
                     expect(links.nth(5)).to_have_attribute("href", expected.removeprefix(ORIGIN))
@@ -10582,7 +10650,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     section = page.locator("#split-custody")
                     expect(section).to_be_focused()
                     links = section.get_by_role("link")
-                    expect(links).to_have_count(9)
+                    expect(links).to_have_count(10)
+                    collection_suffix = "-pt" if locale == "pt-BR" else suffix
+                    expect(links.nth(9)).to_have_attribute("href", GUIDE_ROOT +
+                        f"app-network-batch73-oct03{collection_suffix}.html#returns")
+                    expect(links.nth(9)).to_have_attribute("hreflang", locale)
                     expect(links.nth(2)).to_have_attribute("href", GUIDE_ROOT + report + "#report")
                     expect(links.nth(7)).to_have_attribute("href", GUIDE_ROOT + f"app/network-industry-planning{suffix}.html#logistics-shift-handoff")
                     for index in range(7):
@@ -10645,7 +10717,11 @@ class StartHereBrowserTests(unittest.TestCase):
                     split = page.locator("#split-custody")
                     expect(split).to_be_focused()
                     links = split.get_by_role("link")
-                    expect(links).to_have_count(9)
+                    expect(links).to_have_count(10)
+                    collection_suffix = "-pt" if locale == "pt-BR" else suffix
+                    expect(links.nth(9)).to_have_attribute("href", GUIDE_ROOT +
+                        f"app-network-batch73-oct03{collection_suffix}.html#returns")
+                    expect(links.nth(9)).to_have_attribute("hreflang", locale)
                     for index in range(8):
                         page.keyboard.press("Tab")
                         expect(links.nth(index)).to_be_focused()
@@ -16190,7 +16266,11 @@ class StartHereBrowserTests(unittest.TestCase):
 
                     split = page.locator("#split-custody")
                     links = split.get_by_role("link")
-                    expect(links).to_have_count(9)
+                    expect(links).to_have_count(10)
+                    collection_suffix = "-pt" if locale == "pt-BR" else suffix
+                    expect(links.nth(9)).to_have_attribute("href", GUIDE_ROOT +
+                        f"app-network-batch73-oct03{collection_suffix}.html#returns")
+                    expect(links.nth(9)).to_have_attribute("hreflang", locale)
                     expect(links.nth(7)).to_have_attribute(
                         "href", GUIDE_ROOT + f"app/network-industry-planning{suffix}.html#logistics-shift-handoff")
                     for index in range(9):

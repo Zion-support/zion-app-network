@@ -62,7 +62,8 @@ def return_check(code):
 <div class="sample"><h2 id="returns-title">{escape(case['title'])}</h2><p>{escape(case['example'])}</p>
 <p>{anchor(guide + '#rental-kit',case['verify'],lang_attr)}</p>
 <p>{escape(case['reuseNote'])}</p>
-<p id="return-serial-example"><strong>{escape(case['serialExampleTitle'])}.</strong> {escape(case['serialExample'])} {anchor(guide + '#verify-return', case['serialEvidence'], lang_attr)}</p></div>
+<p id="return-serial-example"><strong>{escape(case['serialExampleTitle'])}.</strong> {escape(case['serialExample'])} {anchor(guide + '#verify-return', case['serialEvidence'], lang_attr)}</p>
+<p id="return-receipt-evidence">{escape(case['receiptNote'])} {anchor(guide + '#split-custody', case['receiptEvidence'], lang_attr)}</p></div>
 <div class="controls" hidden data-calculator="returns">
 <h2>{escape(ui['try'])}</h2><div class="values">{inputs}</div>
 <div class="reading"><output for="r0 r1 r2" aria-label="{escape(ui['result'])}" {attrs} aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>

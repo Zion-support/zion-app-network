@@ -215,6 +215,10 @@
                 {
                   "href": "/zion-app-network/field-visit-handoff-2026.html#rented-equipment-site-change",
                   "label": "Return to the rental site-change example to review authorization before dispatch"
+                },
+                {
+                  "href": "/zion-app-network/app-network-batch73-oct03.html#returns",
+                  "label": "Reconcile verified transfers without treating the count as stock release or customer acceptance"
                 }
               ]
             }
@@ -452,6 +456,10 @@
                 {
                   "href": "/zion-app-network/field-visit-handoff-2026-pt-br.html#rented-equipment-site-change",
                   "label": "Voltar ao exemplo de mudança de local do equipamento locado para revisar a autorização antes do despacho"
+                },
+                {
+                  "href": "/zion-app-network/app-network-batch73-oct03-pt.html#returns",
+                  "label": "Confira as transferências comprovadas sem tratar a contagem como liberação de estoque ou aceite do cliente"
                 }
               ]
             }
@@ -689,6 +697,10 @@
                 {
                   "href": "/zion-app-network/field-visit-handoff-2026-es.html#rented-equipment-site-change",
                   "label": "Volver al ejemplo del cambio de ubicación del equipo alquilado para revisar la autorización antes del envío del técnico"
+                },
+                {
+                  "href": "/zion-app-network/app-network-batch73-oct03-es.html#returns",
+                  "label": "Concilia los traslados documentados sin tratar el recuento como liberación de inventario ni aceptación del cliente"
                 }
               ]
             }
@@ -926,6 +938,10 @@
                 {
                   "href": "/zion-app-network/field-visit-handoff-2026-fr.html#rented-equipment-site-change",
                   "label": "Revenir à l’exemple du changement de site de l’équipement loué pour vérifier l’autorisation avant l’intervention"
+                },
+                {
+                  "href": "/zion-app-network/app-network-batch73-oct03-fr.html#returns",
+                  "label": "Rapprochez les transferts vérifiés sans assimiler le décompte à une remise en stock ou à une acceptation du client"
                 }
               ]
             }
@@ -1163,6 +1179,10 @@
                 {
                   "href": "/zion-app-network/field-visit-handoff-2026-de.html#rented-equipment-site-change",
                   "label": "Zum Beispiel für den Standortwechsel eines Mietgeräts zurückkehren, um die Freigabe vor der Entsendung zu prüfen"
+                },
+                {
+                  "href": "/zion-app-network/app-network-batch73-oct03-de.html#returns",
+                  "label": "Belegte Weitergaben abgleichen, ohne die Anzahl als Bestandsfreigabe oder Kundenabnahme zu werten"
                 }
               ]
             }
