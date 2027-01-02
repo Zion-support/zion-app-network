@@ -367,6 +367,20 @@
               }
             }
           ]
+        },
+        {
+          "id": "red-hat-rhel6-els-long-life-readiness",
+          "title": "RHEL 6 continuity: ELS Long-Life Term 5",
+          "intro": "January 1 through December 31, 2027, Term 5 is an optional annual add-on for eligible RHEL Server Standard/Premium subscriptions, limited to RHEL 6.10 on IBM z Systems or 32/64-bit x86; Desktop, Workstation and add-ons are excluded. Selected Critical/Important security fixes and urgent priority bugs are covered at Red Hat's discretion; this is neither full maintenance nor automatic renewal. (2027-01-01 — 2027-12-31; RHEL 6.10.) https://access.redhat.com/support/policy/updates/rhel-els-long-life · https://access.redhat.com/kb/4997301",
+          "resources": [
+            {
+              "name": "Free online Discovery",
+              "description": "Synthetic inventory of version/architecture, support entitlement and package/repository coverage, application dependencies, supported target compatibility and backup/restore evidence before planning transition. Paid implementation separately scoped; no purchase or unvalidated version jump.",
+              "href": "https://ziontechgroup.com/en/discovery/#dq",
+              "language": "en",
+              "linkLabel": "Start free online Discovery"
+            }
+          ]
         }
       ],
       "steps": [
@@ -751,6 +765,20 @@
                 "href": "/zion-app-network/app-network-batch57-sept27-pt-br.html#apigee-llm-gateway-readiness",
                 "label": "Comparar validação do gateway Apigee"
               }
+            }
+          ]
+        },
+        {
+          "id": "red-hat-rhel6-els-long-life-readiness",
+          "title": "Continuidade do RHEL 6: ELS Long-Life Termo 5",
+          "intro": "De 1º de janeiro a 31 de dezembro de 2027, o Termo 5 é um complemento anual opcional para assinaturas elegíveis RHEL Server Standard/Premium, somente RHEL 6.10 em IBM z Systems ou x86 de 32/64 bits; Desktop, Workstation e complementos ficam fora. O suporte inclui correções selecionadas de segurança críticas/importantes e bugs urgentes prioritários, a critério da Red Hat; não restaura a manutenção integral nem implica renovação automática. (2027-01-01 — 2027-12-31; RHEL 6.10.) https://access.redhat.com/support/policy/updates/rhel-els-long-life · https://access.redhat.com/kb/4997301",
+          "resources": [
+            {
+              "name": "Discovery online gratuito",
+              "description": "Inventário fictício de versão/arquitetura, direito de suporte e pacotes/repositórios, dependências de aplicações, compatibilidade de alvo suportado e evidência de backup/restauração antes de planejar a transição. Implementação paga separadamente, sem compra ou salto de versão não validado.",
+              "href": "https://ziontechgroup.com/discovery/#dq",
+              "language": "pt-BR",
+              "linkLabel": "Iniciar Discovery online gratuito"
             }
           ]
         }
@@ -1139,6 +1167,20 @@
               }
             }
           ]
+        },
+        {
+          "id": "red-hat-rhel6-els-long-life-readiness",
+          "title": "Continuidad de RHEL 6: ELS Long-Life, período 5",
+          "intro": "Del 1 de enero al 31 de diciembre de 2027, el período 5 es un complemento anual opcional para suscripciones RHEL Server Standard/Premium elegibles, solo RHEL 6.10 en IBM z Systems o x86 de 32/64 bits; Desktop, Workstation y complementos están excluidos. Cubre correcciones seleccionadas de seguridad críticas/importantes y errores urgentes prioritarios, a criterio de Red Hat; no restablece el mantenimiento completo ni implica renovación automática. (2027-01-01 — 2027-12-31; RHEL 6.10.) https://access.redhat.com/support/policy/updates/rhel-els-long-life · https://access.redhat.com/kb/4997301",
+          "resources": [
+            {
+              "name": "Discovery gratuito en línea",
+              "description": "Inventario ficticio de versión/arquitectura, derecho a soporte y cobertura de paquetes/repositorios, dependencias, compatibilidad del destino admitido y evidencia de copia/restauración antes de planificar la transición. Implementación de pago por separado, sin compra ni salto de versión no validado.",
+              "href": "https://ziontechgroup.com/es/discovery/#dq",
+              "language": "es",
+              "linkLabel": "Iniciar Discovery gratuito en línea"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1525,6 +1567,20 @@
               }
             }
           ]
+        },
+        {
+          "id": "red-hat-rhel6-els-long-life-readiness",
+          "title": "Continuité de RHEL 6 : ELS Long-Life, période 5",
+          "intro": "Du 1er janvier au 31 décembre 2027, la période 5 constitue une option annuelle pour les abonnements RHEL Server Standard/Premium éligibles, uniquement RHEL 6.10 sur IBM z Systems ou x86 32/64 bits ; Desktop, Workstation et modules complémentaires sont exclus. Seuls certains correctifs critiques/importants de sécurité et anomalies urgentes prioritaires sont couverts, à la discrétion de Red Hat ; ni maintenance complète ni renouvellement automatique. (2027-01-01 — 2027-12-31; RHEL 6.10.) https://access.redhat.com/support/policy/updates/rhel-els-long-life · https://access.redhat.com/kb/4997301",
+          "resources": [
+            {
+              "name": "Discovery gratuit en ligne",
+              "description": "Inventaire fictif de version/architecture, droits de support et couverture paquets/dépôts, dépendances, compatibilité d'une cible prise en charge et preuves de sauvegarde/restauration avant de planifier la transition. Mise en œuvre payante distincte, sans achat ni saut de version non validé.",
+              "href": "https://ziontechgroup.com/fr/discovery/#dq",
+              "language": "fr",
+              "linkLabel": "Démarrer le Discovery gratuit en ligne"
+            }
+          ]
         }
       ],
       "steps": [
@@ -1909,6 +1965,20 @@
                 "href": "/zion-app-network/app-network-batch57-sept27-de.html#apigee-llm-gateway-readiness",
                 "label": "Validierung des Apigee-Gateways vergleichen"
               }
+            }
+          ]
+        },
+        {
+          "id": "red-hat-rhel6-els-long-life-readiness",
+          "title": "RHEL 6-Kontinuität: ELS Long-Life, Laufzeit 5",
+          "intro": "Vom 1. Januar bis zum 31. Dezember 2027 ist Laufzeit 5 ein optionales jährliches Zusatzangebot für berechtigte RHEL Server Standard/Premium-Abonnements, ausschließlich RHEL 6.10 auf IBM z Systems oder 32/64-Bit-x86; Desktop, Workstation und Zusatzprodukte sind ausgeschlossen. Ausgewählte kritische/wichtige Sicherheitskorrekturen und dringende Fehler hoher Priorität liegen im Ermessen von Red Hat; keine vollständige Wartung oder automatische Verlängerung. (2027-01-01 — 2027-12-31; RHEL 6.10.) https://access.redhat.com/support/policy/updates/rhel-els-long-life · https://access.redhat.com/kb/4997301",
+          "resources": [
+            {
+              "name": "Kostenloses Online-Discovery",
+              "description": "Fiktives Inventar zu Version/Architektur, Supportanspruch und Paket-/Repository-Abdeckung, Abhängigkeiten, Kompatibilität eines unterstützten Ziels sowie Backup-/Wiederherstellungsnachweise vor der Übergangsplanung. Kostenpflichtige Umsetzung separat, ohne Kauf oder ungeprüften Versionssprung.",
+              "href": "https://ziontechgroup.com/de/discovery/#dq",
+              "language": "de",
+              "linkLabel": "Kostenloses Online-Discovery starten"
             }
           ]
         }
