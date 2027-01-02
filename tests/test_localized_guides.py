@@ -2142,6 +2142,22 @@ class LocalizedGuideTests(unittest.TestCase):
                 quote = f"field-quote-readiness-2026{suffix}.html"
                 return_href = f"/zion-app-network/{quote}#quote-fixed-and-extra"
                 self.assertEqual(model["resources"][5]["href"], return_href)
+                acceptance = f"app-network-operations-evidence-checklist-2026{suffix}.html"
+                acceptance_href = f"/zion-app-network/{acceptance}#acceptance-pending-example"
+                lang = guides.UI[locale]["lang"]
+                self.assertEqual(model["resources"][1]["relatedLink"]["href"], acceptance_href)
+                self.assertEqual(Page(source).find("a")[3], {"href": acceptance_href, "hreflang": lang})
+                self.assertEqual(source.count(f'href="{acceptance_href}"'), 1)
+                target = (ROOT / acceptance).read_text(encoding="utf-8")
+                self.assertEqual(Page(target).find("html")[0]["lang"], lang)
+                self.assertEqual([h for h in Page(target).find("h3") if h.get("id") == "acceptance-pending-example"],
+                                 [{"id": "acceptance-pending-example", "tabindex": "-1"}])
+                block = target.split('id="acceptance-pending-example"', 1)[1].split("</div>", 1)[0]
+                back = guides.route(guide, locale) + "#review-handoff"
+                self.assertEqual(Page(block).find("a")[-1], {"href": back, "hreflang": lang})
+                self.assertEqual(target.count(f'href="{back}"'), 1)
+                self.assertFalse(Page(block).find("form") or Page(block).find("input") or Page(block).find("script"))
+
                 self.assertEqual(Page(source).find("a")[-1], {"href": return_href, "hreflang": guides.UI[locale]["lang"]})
                 self.assertEqual([a["href"] for a in Page(source).find("a")].count(return_href), 1)
                 quote_page = Page((ROOT / quote).read_text(encoding="utf-8"))
@@ -4876,6 +4892,8 @@ class LocalizedGuideTests(unittest.TestCase):
                     {'href': f'field-service-completion-pack-2026{suffix}.html' +
                              ('#tempos-do-incidente' if locale == 'pt' else '#incident-timing'),
                      'hreflang': lang, 'data-acceptance-incident-timing': None},
+                    {'href': f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#review-handoff',
+                     'hreflang': lang},
                 ])
                 self.assertIn(related, [a.get('href') for a in Page(page).find('a')])
                 destination = Page((ROOT / related).read_text())
@@ -5702,6 +5720,8 @@ class LocalizedGuideTests(unittest.TestCase):
                      'data-acceptance-rollback-example': None},
                     {'href': report_name + ('#tempos-do-incidente' if locale == 'pt' else '#incident-timing'),
                      'hreflang': lang, 'data-acceptance-incident-timing': None},
+                    {'href': f'/zion-app-network/datacenter-service-request-guide-2026{suffix}.html#review-handoff',
+                     'hreflang': lang},
                 ])
                 self.assertEqual([s.get('id') for s in report.find('section')].count('report'), 1)
 

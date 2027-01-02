@@ -232,7 +232,11 @@
               "description": "Use the copyable template to define the expected report in advance: actual work, timestamps, test results, exceptions, open items and the client's separate acceptance. Keep each remaining action attached to an owner.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026.html#report",
               "linkLabel": "Open the completion report",
-              "language": "en"
+              "language": "en",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026.html#acceptance-pending-example",
+                "label": "See why a passed test is not customer acceptance"
+              }
             },
             {
               "name": "Physical server relocation: what to record",
@@ -624,7 +628,11 @@
               "description": "Use o modelo copiável para definir antecipadamente o relatório esperado: trabalho realizado, horários, resultados dos testes, exceções, pendências e aceite separado do cliente. Mantenha cada ação restante associada a um responsável.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-pt-br.html#report",
               "linkLabel": "Abrir o relatório de conclusão",
-              "language": "pt"
+              "language": "pt",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-pt-br.html#acceptance-pending-example",
+                "label": "Veja por que um teste aprovado não significa aceite do cliente"
+              }
             },
             {
               "name": "Mudança física de servidor: o que registrar",
@@ -1020,7 +1028,11 @@
               "description": "Use la plantilla copiable para definir de antemano el informe esperado: trabajo realizado, horarios, resultados de pruebas, excepciones, pendientes y aceptación separada del cliente. Mantenga cada acción restante vinculada a un responsable.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-es.html#report",
               "linkLabel": "Abrir el informe de finalización",
-              "language": "es"
+              "language": "es",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-es.html#acceptance-pending-example",
+                "label": "Vea por qué superar la prueba no equivale a la aceptación del cliente"
+              }
             },
             {
               "name": "Traslado físico de un servidor: qué registrar",
@@ -1412,7 +1424,11 @@
               "description": "Utilisez le modèle à copier pour définir à l’avance le rapport attendu : travaux réalisés, horaires, résultats des tests, exceptions, points ouverts et acceptation distincte du client. Associez chaque action restante à un responsable.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-fr.html#report",
               "linkLabel": "Ouvrir le compte rendu de réalisation",
-              "language": "fr"
+              "language": "fr",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-fr.html#acceptance-pending-example",
+                "label": "Voyez pourquoi un test réussi ne vaut pas acceptation du client"
+              }
             },
             {
               "name": "Déplacement physique d’un serveur : que consigner ?",
@@ -1804,7 +1820,11 @@
               "description": "Definieren Sie mit der kopierbaren Vorlage vorab den erwarteten Bericht: tatsächliche Arbeiten, Zeitpunkte, Prüfergebnisse, Abweichungen, offene Punkte und separate Kundenabnahme. Weisen Sie jeder verbleibenden Aufgabe eine verantwortliche Person zu.",
               "href": "https://ziontechgroup.com/zion-app-network/field-service-completion-pack-2026-de.html#report",
               "linkLabel": "Abschlussbericht öffnen",
-              "language": "de"
+              "language": "de",
+              "relatedLink": {
+                "href": "/zion-app-network/app-network-operations-evidence-checklist-2026-de.html#acceptance-pending-example",
+                "label": "Warum eine bestandene Prüfung keine Kundenabnahme ist"
+              }
             },
             {
               "name": "Physischer Serverumzug: Was ist zu dokumentieren?",
