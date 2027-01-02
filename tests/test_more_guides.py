@@ -1,6 +1,7 @@
 """Render the additional directory links and their localized sector destinations."""
 from pathlib import Path
 from html import unescape
+from html.parser import HTMLParser
 import json
 import unittest
 import yaml
@@ -227,6 +228,41 @@ class DirectoryCoverage(unittest.TestCase):
             self.assertEqual(app, set(APP_ROUTES))
             self.assertEqual(len(local), 69)
             self.assertEqual(len(destinations), 91)
+
+    def test_task_paths_return_to_the_same_language_network_hub(self):
+        class Attributes(HTMLParser):
+            def __init__(self, html):
+                super().__init__()
+                self.tags = []
+                self.feed(html)
+
+            def handle_starttag(self, tag, attrs):
+                self.tags.append((tag, dict(attrs)))
+
+        source = (ROOT / 'task-paths.html').read_text()
+        document = Attributes(source)
+        for code in CODES:
+            with self.subTest(code=code):
+                lang = DATA['guide-ui'][code]['lang']
+                filename = 'index.html' if code == 'en' else f'home-{code}.html'
+                href = BASE if code == 'en' else BASE + filename
+                entry = BASE + 'task-paths.html#' + code
+                self.assertEqual(Page(render(f'directory-{code}.html')).links.count(entry), 1)
+                articles = [attrs for tag, attrs in document.tags
+                            if tag == 'article' and attrs.get('id') == code]
+                self.assertEqual(len(articles), 1)
+                self.assertEqual(articles[0]['lang'], lang)
+                self.assertEqual(articles[0]['tabindex'], '-1')
+                article = source.split(f'id="{code}"', 1)[1].split('</article>', 1)[0]
+                links = [attrs for tag, attrs in Attributes(article).tags if tag == 'a']
+                self.assertEqual(len(links), 10)
+                self.assertEqual([a for a in links if a['href'] == BASE + 'supplier-evidence.html#' + code],
+                                 [{'href': BASE + 'supplier-evidence.html#' + code, 'hreflang': lang}])
+                self.assertEqual(links[-2]['href'], BASE + 'CATALOG-SUPPLIER-EVIDENCE.html')
+                self.assertEqual(links[-1], {'href': href, 'hreflang': lang})
+                self.assertEqual(sum(a['href'] == href for a in links), 1)
+                target = Attributes((ROOT / filename).read_text())
+                self.assertEqual([attrs.get('lang') for tag, attrs in target.tags if tag == 'html'], [lang])
 
     def test_sector_language_and_practice_links(self):
         for sector in DATA['sectors'].values():
