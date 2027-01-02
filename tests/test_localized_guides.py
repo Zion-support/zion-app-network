@@ -3307,7 +3307,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
                 filename = f'field-quote-readiness-2026{suffix}.html'
                 quote_href = f'/zion-app-network/{filename}#quote-deadline-conflict-title'
-                self.assertEqual([a['href'] for a in page.find('a')], expected + [case_href, quote_href])
+                form_href = f'/zion-app-network/form-builder-planning-guide{suffix}.html#starting-point'
+                self.assertEqual([a['href'] for a in page.find('a')],
+                                 expected[:1] + [form_href] + expected[1:] + [case_href, quote_href])
+                self.assertEqual(page.find('a')[1], {'href': form_href, 'hreflang': guides.UI[locale]['lang']})
                 self.assertEqual(page.find('a')[-2:], [
                     {'href': case_href, 'hreflang': guides.UI[locale]['lang']},
                     {'href': quote_href, 'hreflang': guides.UI[locale]['lang']},
@@ -3521,6 +3524,36 @@ class LocalizedGuideTests(unittest.TestCase):
                 html = guides.render(guide, locale, self.models)
                 self.assertIn(guides.comparison_table(table), html.split('id="governance"', 1)[1].split('</section>', 1)[0])
 
+    def test_rfq_quantity_conflict_has_native_source_review_round_trip(self):
+        forms = next(g for g in self.models if g['id'] == 'form-builder-planning')
+        legal = next(g for g in self.models if g['id'] == 'legal-ops')
+        for locale, suffix in (('en', ''), ('pt', '-pt-br'), ('es', '-es'), ('fr', '-fr'), ('de', '-de')):
+            with self.subTest(locale=locale):
+                lang = guides.UI[locale]['lang']
+                for model, anchor, card_index, target, destination in (
+                    (forms, 'starting-point', 2, legal, 'documents'),
+                    (legal, 'documents', 0, forms, 'starting-point'),
+                ):
+                    section = model['locales'][locale]['sections'][0]
+                    self.assertEqual(section['id'], anchor)
+                    card = section['resources'][card_index]
+                    href = '/zion-app-network/' + guides.local_path(target, locale) + '#' + destination
+                    self.assertEqual(card['relatedLink']['href'], href)
+                    self.assertIn('RFQ-04', card['description'])
+                    self.assertRegex(card['description'], r'\b2\b.*\b1\b')
+                    for html in (guides.render(model, locale, self.models),
+                                 (ROOT / guides.local_path(model, locale)).read_text(encoding='utf-8')):
+                        panel = html.split('id="' + anchor + '"', 1)[1].split('</section>', 1)[0]
+                        links = Page(panel).find('a')
+                        self.assertEqual([a for a in links if a['href'] == href],
+                                         [{'href': href, 'hreflang': lang}])
+                        self.assertIn('RFQ-04', panel)
+                        self.assertIn('tabindex="-1"', panel.split('>', 1)[0])
+                        self.assertFalse(Page(panel).find('form') + Page(panel).find('input'))
+                    actual_target = Page((ROOT / guides.local_path(target, locale)).read_text(encoding='utf-8'))
+                    self.assertEqual(actual_target.find('html')[0]['lang'], lang)
+                    self.assertEqual(len([a for _, a in actual_target.tags if a.get('id') == destination]), 1)
+
     def test_form_planning_start_distinguishes_questionnaire_from_after_discovery_paths(self):
         model = next(g for g in self.models if g['id'] == 'form-builder-planning')
         for locale in guides.LOCALES:
@@ -3533,7 +3566,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 self.assertTrue(actions[1]['href'].endswith('/apps/discovery-app-paths.html'))
                 self.assertEqual(actions[0]['hreflang'], guides.UI[locale]['lang'])
                 self.assertEqual(actions[1]['hreflang'], guides.UI[locale]['lang'])
-                self.assertEqual(len(actions), 3)
+                self.assertEqual(len(actions), 4)
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                self.assertEqual(actions[-1], {'href': f'/zion-app-network/app-network-batch80-oct05{suffix}.html#documents',
+                                                  'hreflang': guides.UI[locale]['lang']})
 
     def test_restore_access_review_records_exception_in_same_language(self):
         model = next(g for g in self.models if g["id"] == "infrastructure")
@@ -3986,7 +4022,10 @@ class LocalizedGuideTests(unittest.TestCase):
                 page = Page(section)
                 self.assertEqual(page.find('th'), [{'scope': 'col'}] * 3 + [{'scope': 'row'}] * 4)
                 self.assertEqual(page.find('input') + page.find('form'), [])
-                self.assertEqual(len(page.find('a')), 3)
+                self.assertEqual(len(page.find('a')), 4)
+                suffix = '' if locale == 'en' else '-pt-br' if locale == 'pt' else '-' + locale
+                self.assertEqual(page.find('a')[-1], {'href': f'/zion-app-network/app-network-batch80-oct05{suffix}.html#documents',
+                                                  'hreflang': guides.UI[locale]['lang']})
 
     def test_sre_incident_evidence_opens_the_matching_timing_example(self):
         sre = next(g for g in self.models if g['id'] == 'reliability-sre')
