@@ -15218,6 +15218,56 @@ class StartHereBrowserTests(unittest.TestCase):
                     expect(supplier.locator('a[href*="supplier-quote-evidence-workbench"]')).to_be_focused()
 
 
+    def test_task_paths_return_to_the_local_network_hub_by_keyboard(self):
+        import json
+        from liquid import Environment
+        import yaml
+
+        page = self.page
+        root = ORIGIN + GUIDE_ROOT
+        template = Environment().from_string((ROOT / "_layouts/network_directory.html").read_text())
+        site = {"data": {name: json.loads((ROOT / "_data" / f"{name}.json").read_text())
+                         for name in ("more_guides", "practice_ui", "sectors")}}
+        page.route(root + "task-paths.html", lambda route: route.fulfill(
+            path=ROOT / "task-paths.html", content_type="text/html; charset=utf-8"))
+        for locale in LOCALES:
+            code = locale[:2]
+            directory = f"directory-{code}.html"
+            href = GUIDE_ROOT if code == "en" else GUIDE_ROOT + f"home-{code}.html"
+            metadata = yaml.safe_load((ROOT / directory).read_text().split("---")[1])
+            html = template.render(page=metadata, site=site)
+            page.route(root + directory, lambda route, *, body=html: route.fulfill(
+                body=body, content_type="text/html; charset=utf-8"))
+            for width, height in ((390, 640), (1366, 768)):
+                with self.subTest(locale=locale, width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto("about:blank")
+                    self.assertEqual(page.goto(root + directory + "#more-guides").status, 200)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    entry = f'a[href="{GUIDE_ROOT}task-paths.html#{code}"]'
+                    group = page.locator("#more-guides details").filter(has=page.locator(entry))
+                    group.locator("summary").press("Enter")
+                    group.locator(entry).press("Enter")
+                    expect(page).to_have_url(root + "task-paths.html#" + code)
+                    article = page.locator(f"article#{code}")
+                    expect(article).to_have_attribute("lang", locale)
+                    expect(article).to_have_attribute("tabindex", "-1")
+                    expect(article).to_be_focused()
+                    links = article.locator("a")
+                    expect(links).to_have_count(10)
+                    back = article.locator(f'a[href="{href}"]')
+                    expect(back).to_have_count(1)
+                    expect(back).to_have_attribute("hreflang", locale)
+                    for link_index in range(10):
+                        page.keyboard.press("Tab")
+                        expect(links.nth(link_index)).to_be_focused()
+                    expect(back).to_be_focused()
+                    expect(back).to_be_in_viewport()
+                    page.keyboard.press("Enter")
+                    expect(page).to_have_url(ORIGIN + href)
+                    expect(page.locator("html")).to_have_attribute("lang", locale)
+                    expect(page.locator("h1")).to_be_visible()
+
     def test_telecom_and_agriculture_q4_return_focuses_the_local_sector_by_keyboard(self):
         import json
         import re
